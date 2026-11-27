@@ -12,7 +12,9 @@
 #include "UserManager.h"
 #include "../FrontServer/Log.h"
 
+#ifdef _IOVATION
 #include "cltIOVATION.h"
+#endif
 
 #include "ITZList.h"
 
@@ -21,7 +23,7 @@
 	#include "./HanAuth/HanAuthForSvr.h"
 	// - NHN ASM -
 
-	// ÇÑ°ÔÀÓ Àü¿ë ¼­ºñ½º ÄÚµå
+	// í•œê²Œì„ ì „ìš© ì„œë¹„ìŠ¤ ì½”ë“œ
 #if defined (_KOREA)
 	#define HANAUTH_SERVICECODE_FOR_ALPHA	SERVICE_KOR | SERVICE_ALPHA
 	#define HANAUTH_SERVICECODE_FOR_REAL	SERVICE_KOR | SERVICE_REAL
@@ -32,12 +34,12 @@
 
 #endif //USE_HANAUTH
 
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 #ifdef USE_PORTEAUTH
 	#include "./Porte/PorteAuthForSvr.h"	
 	using namespace Porte::PorteAuthSystem;
 
-//KHY - 0218 - Áß±¹ NHN ÇÇ·Îµµ ¸ğµâ Àû¿ë - ÀÎÁõ¸ğµâÀÌ Àû¿ëµÇ¾î¾ß¸¸ ÇÑ´Ù.
+//KHY - 0218 - ì¤‘êµ­ NHN í”¼ë¡œë„ ëª¨ë“ˆ ì ìš© - ì¸ì¦ëª¨ë“ˆì´ ì ìš©ë˜ì–´ì•¼ë§Œ í•œë‹¤.
 #ifdef USE_HANANTITOXIC
 	#include "./HanAntiToxic/HanAntiToxic.h"	
 
@@ -68,8 +70,8 @@ AgentProcess		g_agent;
 CGash				g_gash;
 CUserManager		g_usermanager;
 
-BOOL				g_bInitReady;							// ÃÊ±âÈ­ ÁØºñ°¡ µÊ 
-BOOL				g_bInitComplete;						// ÃÊ±âÈ­ ¿Ï·á µÊ 
+BOOL				g_bInitReady;							// ì´ˆê¸°í™” ì¤€ë¹„ê°€ ë¨ 
+BOOL				g_bInitComplete;						// ì´ˆê¸°í™” ì™„ë£Œ ë¨ 
 
 SI32				g_siServerID;
 
@@ -83,7 +85,7 @@ char				g_szServiceArea[12];
 char				g_szServiceMode[8];
 
 //--------------------------------------------------------------------------------------------------
-// MINI DUMP - by LEEKH 2007.11.15 - ¾ÆÆ²¶õÆ¼Ä«ÆÀ¿¡¼­ °¡¸£ÃÄÁØ ´ıÇÁ »ı¼º
+// MINI DUMP - by LEEKH 2007.11.15 - ì•„í‹€ë€í‹°ì¹´íŒ€ì—ì„œ ê°€ë¥´ì³ì¤€ ë¤í”„ ìƒì„±
 //--------------------------------------------------------------------------------------------------
 #if defined (USE_MINIDUMP)
 
@@ -133,7 +135,7 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 
 			if ( true )
 			{
-				// ÀúÀåÆÄÀÏ¸í ¼ÂÆÃ
+				// ì €ì¥íŒŒì¼ëª… ì…‹íŒ…
 				SYSTEMTIME st_Time;
 				GetLocalTime(&st_Time);
 
@@ -146,7 +148,7 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 			HANDLE hFile = NULL;
 			if(_tcslen(szDumpFileName) > 0)
 			{
-				// ´ıÇÁÆÄÀÏ »ı¼º
+				// ë¤í”„íŒŒì¼ ìƒì„±
 				hFile = ::CreateFile( szDumpFileName, 
 					GENERIC_WRITE, 
 					FILE_SHARE_WRITE, 
@@ -213,7 +215,7 @@ void main()
 	// webservice-
 	CoInitialize(NULL);
 
-	// ÇÑ°ÔÀÓ ¼­ºñ½º ÆÄÀÏ ÀĞ±â
+	// í•œê²Œì„ ì„œë¹„ìŠ¤ íŒŒì¼ ì½ê¸°
 	GetHanGameInfo();
 
 	dispInitView();
@@ -223,7 +225,7 @@ void main()
 
 #ifdef USE_HANAUTH
 
-	// Han Auth ÃÊ±âÈ­
+	// Han Auth ì´ˆê¸°í™”
 	#if defined(_KOREA)
 		HanAuthInit( "K_GOONZU", g_nServiceCode, 10 );
 	#elif defined(_USA)
@@ -232,13 +234,13 @@ void main()
 
 #endif //USE_HANAUTH
 
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ 		//¼­¹ö - ÃÊ±âÈ­
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ 		//ì„œë²„ - ì´ˆê¸°í™”
 #ifdef USE_PORTEAUTH
 		SI32	siPorteAuthRet = 0;
 
-		//¼­¹ö - ÃÊ±âÈ­ - ÀÎÁõÃ³¸® ¾²·¹µå °¹¼ö  -10 ÀÓ½Ã.
-		//siPorteAuthRet = PubAuthInit("C_GZ", SERVICE_CHN|SERVICE_ALPHA|SERVICE_IDC01 , 10);	<- º¯°æÀü
-		// ÃÊ±âÈ­ ÇÔ¼ö º¯°æ 2009.09.08
+		//ì„œë²„ - ì´ˆê¸°í™” - ì¸ì¦ì²˜ë¦¬ ì“°ë ˆë“œ ê°¯ìˆ˜  -10 ì„ì‹œ.
+		//siPorteAuthRet = PubAuthInit("C_GZ", SERVICE_CHN|SERVICE_ALPHA|SERVICE_IDC01 , 10);	<- ë³€ê²½ì „
+		// ì´ˆê¸°í™” í•¨ìˆ˜ ë³€ê²½ 2009.09.08
 		TCHAR* szCustomConfigFileName = NULL	;
 		siPorteAuthRet = PubAuthInit("C_GZ", SERVICE_CHN|SERVICE_ALPHA|SERVICE_IDC01 , 10,  szCustomConfigFileName );
 		if(siPorteAuthRet != 0)		
@@ -246,7 +248,7 @@ void main()
 			g_CLogPrint.WriteFileLog("AuthserverProcessLog_PorteAuth.txt", __FILE__, __LINE__, "Ret=%d", siPorteAuthRet);	
 		}
 
-//KHY - 0218 - Áß±¹ NHN ÇÇ·Îµµ ¸ğµâ Àû¿ë
+//KHY - 0218 - ì¤‘êµ­ NHN í”¼ë¡œë„ ëª¨ë“ˆ ì ìš©
 #ifdef USE_HANANTITOXIC
 		SI32	siHanAntiToxicRet = 0;
 
@@ -259,7 +261,7 @@ void main()
 #endif //USE_HANANTITOXIC
 #endif // USE_PORTEAUTH
 
-	// ÃÊ±âÈ­
+	// ì´ˆê¸°í™”
 	//g_agp.Init(); 
 	//g_afp.Init();
 
@@ -269,7 +271,7 @@ void main()
 	//g_afp.CreateThread();
 
 	// GASH
-	// 2008³â 7¿ù 1ÀÏ Ndoors Entertainment ¼­ºñ½º·Î ÀÌ°üÇÏ¸é¼­ ÀÎÁõ¹æ½ÄÀÌ º¯°æµÇ¾î »èÁ¦µÊ - by LEEKH 2008.06.28
+	// 2008ë…„ 7ì›” 1ì¼ Ndoors Entertainment ì„œë¹„ìŠ¤ë¡œ ì´ê´€í•˜ë©´ì„œ ì¸ì¦ë°©ì‹ì´ ë³€ê²½ë˜ì–´ ì‚­ì œë¨ - by LEEKH 2008.06.28
 
 	//g_gash.Init( 1024, "192.168.6.13" );
 	//g_gash.Init( 1024, "127.0.0.1" );
@@ -298,7 +300,7 @@ void main()
 
 		g_agent.Run();
 
-		// ÃÊ±âÈ­°¡ ÁØºñ µÇ¾úÀ¸¸é, ¸®½¼ Æ÷Æ®¸¦ ¿­°í ÃÊ±âÈ­¸¦ ¿Ï·áÇÑ´Ù 
+		// ì´ˆê¸°í™”ê°€ ì¤€ë¹„ ë˜ì—ˆìœ¼ë©´, ë¦¬ìŠ¨ í¬íŠ¸ë¥¼ ì—´ê³  ì´ˆê¸°í™”ë¥¼ ì™„ë£Œí•œë‹¤ 
 		if( g_bInitReady == TRUE && g_bInitComplete == FALSE ) {
 
 			g_agp.GetListen()->Start();
@@ -320,12 +322,12 @@ void main()
 			switch( getch() )
 			{
 			case '1':
-				// 2008³â 7¿ù 1ÀÏ Ndoors Entertainment ¼­ºñ½º·Î ÀÌ°üÇÏ¸é¼­ ÀÎÁõ¹æ½ÄÀÌ º¯°æµÇ¾î »èÁ¦µÊ - by LEEKH 2008.06.28
+				// 2008ë…„ 7ì›” 1ì¼ Ndoors Entertainment ì„œë¹„ìŠ¤ë¡œ ì´ê´€í•˜ë©´ì„œ ì¸ì¦ë°©ì‹ì´ ë³€ê²½ë˜ì–´ ì‚­ì œë¨ - by LEEKH 2008.06.28
 				//g_gash.AddRequestInfo( REQUESTCODE_AUTH, 1, 1, "test", "test", "111.111.111.111", 0, 0 );
 				break;
 			
 			case '2':
-				// 2008³â 7¿ù 1ÀÏ Ndoors Entertainment ¼­ºñ½º·Î ÀÌ°üÇÏ¸é¼­ ÀÎÁõ¹æ½ÄÀÌ º¯°æµÇ¾î »èÁ¦µÊ - by LEEKH 2008.06.28
+				// 2008ë…„ 7ì›” 1ì¼ Ndoors Entertainment ì„œë¹„ìŠ¤ë¡œ ì´ê´€í•˜ë©´ì„œ ì¸ì¦ë°©ì‹ì´ ë³€ê²½ë˜ì–´ ì‚­ì œë¨ - by LEEKH 2008.06.28
 				//g_gash.AddRequestInfo( REQUESTCODE_AUTH, 1, 1, "gamagpkstst", "gamepottest", "111.111.111.111", 0, 0 );
 				break;
 
@@ -337,11 +339,11 @@ void main()
 		}
 
 	}
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 #ifdef USE_PORTEAUTH
 	PubDestroy();
 #endif // USE_PORTEAUTH
-//KHY - 0218 - Áß±¹ NHN ÇÇ·Îµµ ¸ğµâ Àû¿ë
+//KHY - 0218 - ì¤‘êµ­ NHN í”¼ë¡œë„ ëª¨ë“ˆ ì ìš©
 #ifdef USE_HANANTITOXIC
 	HanAntiToxicTerm();
 #endif //USE_HANANTITOXIC
@@ -352,7 +354,7 @@ void main()
 }
 
 
-// ÄÜ¼Ö Ãâ·Â ÇÔ¼ö
+// ì½˜ì†” ì¶œë ¥ í•¨ìˆ˜
 void WriteConsole( HANDLE hConsole, int x, int y, char *str, ... )
 {
 	DWORD dwWritten;

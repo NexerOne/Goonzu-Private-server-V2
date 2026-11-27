@@ -126,7 +126,6 @@
     <ClCompile Include="..\..\NLib\md5.cpp" />
     <ClCompile Include="..\..\NLib\NTCHARString.cpp" />
     <ClCompile Include="AccountDBProcess.cpp" />
-    <ClCompile Include="cltIOVATION.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AuthFrontProtocol.h" />
@@ -171,7 +170,6 @@
     <ClInclude Include="..\..\NLib\NUpdateTimer.h" />
     <ClInclude Include="..\..\DBManager\AccountDBManager\AccountDBMsg.h" />
     <ClInclude Include="AccountDBProcess.h" />
-    <ClInclude Include="cltIOVATION.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

@@ -7,7 +7,9 @@
 #include "GASH.h"
 #include "UserManager.h"
 
+#ifdef _IOVATION
 #include "cltIOVATION.h"
+#endif
 
 #ifdef _CHINA
 	#include "GleeService.h"
@@ -20,7 +22,7 @@
 	extern cltIOVATION		g_clioVation;
 #endif
 
-//KHY - 0218 - Áß±¹ NHN ÇÇ·Îµµ ¸ğµâ Àû¿ë - ÀÎÁõ¸ğµâÀÌ Àû¿ëµÇ¾î¾ß¸¸ ÇÑ´Ù.
+//KHY - 0218 - ì¤‘êµ­ NHN í”¼ë¡œë„ ëª¨ë“ˆ ì ìš© - ì¸ì¦ëª¨ë“ˆì´ ì ìš©ë˜ì–´ì•¼ë§Œ í•œë‹¤.
 #ifdef USE_HANANTITOXIC
 #include "./HanAntiToxic/HanAntiToxic.h"
 
@@ -76,7 +78,7 @@ void AccountDBProcess::Run()
 
 	for( i = 0; i < DBCONNECTION_NUMBER; ++i ) {
 
-		// ¼¼¼ÇÀÌ ¿¬°áµÇÁö ¾ÊÀº »óÅÂÀÌ¸é,
+		// ì„¸ì…˜ì´ ì—°ê²°ë˜ì§€ ì•Šì€ ìƒíƒœì´ë©´,
 		if( m_pAccountDBSession[ i ]->GetState() == SESSION_STATE_NONE )
 		{
 
@@ -87,7 +89,7 @@ void AccountDBProcess::Run()
 			}
 			
 		} 
-		// ¼¼¼ÇÀÌ ¼º°øÀûÀ¸·Î ¿¬°áµÈ »óÅÂÀÌ¸é,
+		// ì„¸ì…˜ì´ ì„±ê³µì ìœ¼ë¡œ ì—°ê²°ëœ ìƒíƒœì´ë©´,
 		else if( m_pAccountDBSession[ i ]->GetState() == SESSION_STATE_ESTABLISHED )
 		{
 
@@ -96,11 +98,11 @@ void AccountDBProcess::Run()
 			for( j = 0; j < count; ++j ) {
 
 
-				// ¹öÆÛ¿¡¼­ ÆĞÅ¶À» ÇÏ³ª ²¨³»¿Â´Ù
+				// ë²„í¼ì—ì„œ íŒ¨í‚·ì„ í•˜ë‚˜ êº¼ë‚´ì˜¨ë‹¤
 				pPacket = (sPacketHeader *)m_pAccountDBSession[ i ]->GetRecvBuffer()->GetFirstPacket();
 					
 				if( pPacket != NULL ) {										
-					// ÆĞÅ¶ÀÌ ÀÖÀ¸¸é,
+					// íŒ¨í‚·ì´ ìˆìœ¼ë©´,
 
 					switch( pPacket->usCmd ) {
 					case DBMSG_RESPONSE_IDNUMGET:
@@ -110,7 +112,7 @@ void AccountDBProcess::Run()
 
 							printf( "DBMSG_RESPONSE_IDNUMGET\n" );
 
-							// ¾ÆÀÌµğ°¡ ¾øÀ¸¸é ÀÚµ¿ µî·ÏÇÑ´Ù
+							// ì•„ì´ë””ê°€ ì—†ìœ¼ë©´ ìë™ ë“±ë¡í•œë‹¤
 							if( -1 == pRecvMsg->idnum )
 							{
 								char md5buf[ 256 ];
@@ -146,7 +148,7 @@ void AccountDBProcess::Run()
 								{
 								case 0:
 									{
-										// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+										// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 										sDBRequest_IDNumGet	sendMsg;
 
 										sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -179,7 +181,7 @@ void AccountDBProcess::Run()
 								}
 
 
-								// ÀÀ´ä º¸³»±â
+								// ì‘ë‹µ ë³´ë‚´ê¸°
 								sResponse_FrontAuth	sendMsg;
 
 								sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -216,8 +218,8 @@ void AccountDBProcess::Run()
 									sendMsg.usResult = -pRecvMsg->idnum;
 								}							
 
-								// °¨¸¶´Ï¾Æ °èÁ¤ÀÌ¶ó¸é,
-								// 2008³â 7¿ù 1ÀÏ Ndoors Entertainment ¼­ºñ½º·Î ÀÌ°üÇÏ¸é¼­ ÀÎÁõ¹æ½ÄÀÌ º¯°æµÇ¾î »èÁ¦µÊ - by LEEKH 2008.06.28
+								// ê°ë§ˆë‹ˆì•„ ê³„ì •ì´ë¼ë©´,
+								// 2008ë…„ 7ì›” 1ì¼ Ndoors Entertainment ì„œë¹„ìŠ¤ë¡œ ì´ê´€í•˜ë©´ì„œ ì¸ì¦ë°©ì‹ì´ ë³€ê²½ë˜ì–´ ì‚­ì œë¨ - by LEEKH 2008.06.28
 								//if( pRecvMsg->siAccountStatus == 2 )
 								//{
 								//	g_gash.AddRequestInfo( REQUESTCODE_AUTH, 
@@ -241,7 +243,7 @@ void AccountDBProcess::Run()
 							}
 							else
 							{
-								// ÀÀ´ä º¸³»±â
+								// ì‘ë‹µ ë³´ë‚´ê¸°
 								sResponse_FrontAuth	sendMsg;
 
 								sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -278,8 +280,8 @@ void AccountDBProcess::Run()
 									sendMsg.usResult = -pRecvMsg->idnum;
 								}							
 
-								// °¨¸¶´Ï¾Æ °èÁ¤ÀÌ¶ó¸é,
-								// 2008³â 7¿ù 1ÀÏ Ndoors Entertainment ¼­ºñ½º·Î ÀÌ°üÇÏ¸é¼­ ÀÎÁõ¹æ½ÄÀÌ º¯°æµÇ¾î »èÁ¦µÊ - by LEEKH 2008.06.28
+								// ê°ë§ˆë‹ˆì•„ ê³„ì •ì´ë¼ë©´,
+								// 2008ë…„ 7ì›” 1ì¼ Ndoors Entertainment ì„œë¹„ìŠ¤ë¡œ ì´ê´€í•˜ë©´ì„œ ì¸ì¦ë°©ì‹ì´ ë³€ê²½ë˜ì–´ ì‚­ì œë¨ - by LEEKH 2008.06.28
 								//if( pRecvMsg->siAccountStatus == 2 )
 								//{
 								//	g_gash.AddRequestInfo( REQUESTCODE_AUTH, 
@@ -306,7 +308,7 @@ void AccountDBProcess::Run()
 
 							sDBResponse_IDNumGet *pRecvMsg = (sDBResponse_IDNumGet *)pPacket;
 
-							// ÀÀ´ä º¸³»±â
+							// ì‘ë‹µ ë³´ë‚´ê¸°
 
 							sResponse_FrontAuth	sendMsg;
 
@@ -316,7 +318,7 @@ void AccountDBProcess::Run()
 							sendMsg.usPacketUnique = pRecvMsg->usPacketUnique;
 							sendMsg.usFrontCharID = pRecvMsg->usFrontCharID;
 
-							// ³Ø½¼ Ã¤³Î¸µÀ» À§ÇÑ IDÃ¼Å© -³Ø½¼Àº DB¿¡¼­ ID°¡ º¯È¯µÇ¾î µé¾î¿Í¾ß ÇÑ´Ù.
+							// ë„¥ìŠ¨ ì±„ë„ë§ì„ ìœ„í•œ IDì²´í¬ -ë„¥ìŠ¨ì€ DBì—ì„œ IDê°€ ë³€í™˜ë˜ì–´ ë“¤ì–´ì™€ì•¼ í•œë‹¤.
 							memcpy( sendMsg.userid, pRecvMsg->userid, 20 );
 							sendMsg.szBlockReason[ 19 ] = NULL;
 
@@ -349,8 +351,8 @@ void AccountDBProcess::Run()
 								sendMsg.usResult = -pRecvMsg->idnum;
 							}							
 
-							// °¨¸¶´Ï¾Æ °èÁ¤ÀÌ¶ó¸é,
-							// 2008³â 7¿ù 1ÀÏ Ndoors Entertainment ¼­ºñ½º·Î ÀÌ°üÇÏ¸é¼­ ÀÎÁõ¹æ½ÄÀÌ º¯°æµÇ¾î »èÁ¦µÊ - by LEEKH 2008.06.28
+							// ê°ë§ˆë‹ˆì•„ ê³„ì •ì´ë¼ë©´,
+							// 2008ë…„ 7ì›” 1ì¼ Ndoors Entertainment ì„œë¹„ìŠ¤ë¡œ ì´ê´€í•˜ë©´ì„œ ì¸ì¦ë°©ì‹ì´ ë³€ê²½ë˜ì–´ ì‚­ì œë¨ - by LEEKH 2008.06.28
 							//if( pRecvMsg->siAccountStatus == 2 )
 							//{
 							//	g_gash.AddRequestInfo( REQUESTCODE_AUTH, 
@@ -374,14 +376,14 @@ void AccountDBProcess::Run()
 #endif
 						}
 						break;
-					// PCK : IOVATION ÀÎÁõ (2009.02.03)
+					// PCK : IOVATION ì¸ì¦ (2009.02.03)
 					case DBMSG_RESPONSE_ENGLISH_IDNUMGET:
 						{
 							printf( "DBMSG_RESPONSE_ENGLISH_IDNUMGET\n" );
 
 							sDBResponse_English_IDNumGet *pRecvMsg = (sDBResponse_English_IDNumGet *)pPacket;
 
-							// ÀÀ´ä º¸³»±â
+							// ì‘ë‹µ ë³´ë‚´ê¸°
 
 							sResponse_FrontAuth	sendMsg;
 
@@ -424,12 +426,12 @@ void AccountDBProcess::Run()
 							}
 
 #ifdef _IOVATION
-							// DBÀÎÁõÀÌ ¼º°øÇÑ °æ¿ì¿¡¸¸ IOVATIONÀÎÁõÀ» Ã³¸®ÇÑ´Ù.
+							// DBì¸ì¦ì´ ì„±ê³µí•œ ê²½ìš°ì—ë§Œ IOVATIONì¸ì¦ì„ ì²˜ë¦¬í•œë‹¤.
 							if( sendMsg.usResult == 0 )
 							{
 								if( g_clioVation.CheckTransantion( pRecvMsg->userid, pRecvMsg->Blackbox, pRecvMsg->userIP ) == false)
 								{
-									// ÀÎÁõ ½ÇÆĞ ¸Ş½ÃÁö¸¦ º¸³½´Ù.
+									// ì¸ì¦ ì‹¤íŒ¨ ë©”ì‹œì§€ë¥¼ ë³´ë‚¸ë‹¤.
 									sResponse_FrontAuth	sendFailMsg;			ZeroMemory(&sendFailMsg, sizeof(sendFailMsg));
 
 									sendFailMsg.packetHeader.usSize = sizeof( sendFailMsg );
@@ -446,7 +448,7 @@ void AccountDBProcess::Run()
 									memcpy( sendFailMsg.szServerName, pRecvMsg->szServerName, 20 );
 									sendFailMsg.szServerName[ 19 ] = NULL;
 
-									sendFailMsg.usResult = 18;		// ½ÇÆĞ - IOVATION ÀÎÁõ ½ÇÆĞ
+									sendFailMsg.usResult = 18;		// ì‹¤íŒ¨ - IOVATION ì¸ì¦ ì‹¤íŒ¨
 
 									pSession = g_afp.GetSessionManager()->GetSession(0);
 									if( pSession ) pSession->GetSendBuffer()->Write( (BYTE *)&sendFailMsg );	
@@ -470,7 +472,7 @@ void AccountDBProcess::Run()
 
 							sDBResponse_GameAuth *pRecvMsg = (sDBResponse_GameAuth *)pPacket;
 
-							// ÀÀ´ä º¸³»±â
+							// ì‘ë‹µ ë³´ë‚´ê¸°
 
 							sResponse_GameAuth	sendMsg;
 
@@ -498,7 +500,7 @@ void AccountDBProcess::Run()
 							if( pRecvMsg->idnum > 0 ) {
 								sendMsg.uiIDNum = pRecvMsg->idnum;								
 
-								// µ¿Á¢¼ö Áõ°¡
+								// ë™ì ‘ìˆ˜ ì¦ê°€
 								switch(pRecvMsg->siAccountStatus)
 								{
 								case 4:		g_usermanager.m_HanGameJPCount++;	break;
@@ -513,7 +515,7 @@ void AccountDBProcess::Run()
 								sendMsg.uiIDNum = 0;
 							}
 
-//KHY - 0218 - Áß±¹ NHN ÇÇ·Îµµ ¸ğµâ Àû¿ë
+//KHY - 0218 - ì¤‘êµ­ NHN í”¼ë¡œë„ ëª¨ë“ˆ ì ìš©
 #ifdef USE_HANANTITOXIC
 							SI32 HanAntiToxicresult = -1;
 							SI32 HanAntiToxicPlayTime = -1;
@@ -530,11 +532,11 @@ void AccountDBProcess::Run()
 
 									printf( "DBMSG_RESPONSE_GAMEAUTH - HanAntiToxicresult =%d, HanAntiToxicPlayTime = %d \n", HanAntiToxicresult ,HanAntiToxicPlayTime );
 									
-									while(HanAntiToxicresult < 0) //²À ¼º°ø ÇØ¾ß ÇÑ´Ù.
+									while(HanAntiToxicresult < 0) //ê¼­ ì„±ê³µ í•´ì•¼ í•œë‹¤.
 									{
 										HanAntiToxicReTryCount++;
 
-										if(HanAntiToxicReTryCount < 10) // 10¹ø¸¸ µ¹ÀÚ.
+										if(HanAntiToxicReTryCount < 10) // 10ë²ˆë§Œ ëŒì.
 										{
 											SI32	siHanAntiToxicInitRet = 0;
 
@@ -546,14 +548,14 @@ void AccountDBProcess::Run()
 											}
 											else
 											{
-												//Àç½Ãµµ.
+												//ì¬ì‹œë„.
 												Sleep(1);
 												HanAntiToxicresult = HanGetAntiToxic("N", pRecvMsg->userid, g_HanSID, &HanAntiToxicPlayTime);
 											}
 										}
 										else
 										{
-											HanAntiToxicresult = 100; //ºüÁ®³ª¿ÀÀÚ.
+											HanAntiToxicresult = 100; //ë¹ ì ¸ë‚˜ì˜¤ì.
 										}
 									}								
 								}
@@ -563,7 +565,7 @@ void AccountDBProcess::Run()
 #else
 							sendMsg.siPlayingTime = pRecvMsg->siPlayingTime;
 #endif
-							sendMsg.uiIDNo        = pRecvMsg->uiIDNo;		// ÇÑ°ÔÀÓ¿ë IDNO - by LEEKH 2007.11.11
+							sendMsg.uiIDNo        = pRecvMsg->uiIDNo;		// í•œê²Œì„ìš© IDNO - by LEEKH 2007.11.11
 
 							printf( "CharID:%d, idnum:%d, GameMasterLevel:%d, Sex:%d, IDNo:%d PlayTime: %d, DormancyState: %d\n", 
 								sendMsg.usCharID, 
@@ -637,7 +639,7 @@ void AccountDBProcess::Run()
 						break;
 					}
 
-					// Ã³¸® ÈÄ ÆĞÅ¶À» ¹öÆÛ¿¡¼­ Áö¿î´Ù
+					// ì²˜ë¦¬ í›„ íŒ¨í‚·ì„ ë²„í¼ì—ì„œ ì§€ìš´ë‹¤
 					m_pAccountDBSession[ i ]->GetRecvBuffer()->RemoveFirstPacket();
 
 				} // if  packet

@@ -11,7 +11,7 @@
 #endif //USE_HANAUTH
 
 #ifdef _CHINA
-	// Áß±¹ À¥¼­ºñ½º
+	// ì¤‘êµ­ ì›¹ì„œë¹„ìŠ¤
 	#include <comutil.h>
 	#include "../../NLib/md5.h"
 	#include "TiredSystem.h"
@@ -25,15 +25,17 @@ extern BOOL					g_bRun;
 //extern bool GamePotReport(int nCount);
 //extern BOOL HTTPHangameRTA(int Count);
 
+#ifdef USE_JAPAN_AUTH
 #include "./JapanAuth/JapanAuth.h"
+#endif
 
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 #ifdef USE_PORTEAUTH
 	#include "./Porte/PorteAuthForSvr.h"	
 	using namespace Porte::PorteAuthSystem;
 #endif // USE_PORTEAUTH
 
-	//KHY - 0218 - Áß±¹ NHN ÇÇ·Îµµ ¸ğµâ Àû¿ë - ÀÎÁõ¸ğµâÀÌ Àû¿ëµÇ¾î¾ß¸¸ ÇÑ´Ù.
+	//KHY - 0218 - ì¤‘êµ­ NHN í”¼ë¡œë„ ëª¨ë“ˆ ì ìš© - ì¸ì¦ëª¨ë“ˆì´ ì ìš©ë˜ì–´ì•¼ë§Œ í•œë‹¤.
 #ifdef USE_HANANTITOXIC
 	#include "./HanAntiToxic/HanAntiToxic.h"
 #endif
@@ -77,12 +79,12 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 
 	for( int i = 0; i < count; ++i ) {
 
-		// ¹öÆÛ¿¡¼­ ÆĞÅ¶À» ÇÏ³ª ²¨³»¿Â´Ù 
+		// ë²„í¼ì—ì„œ íŒ¨í‚·ì„ í•˜ë‚˜ êº¼ë‚´ì˜¨ë‹¤ 
 		sPacketHeader *pPacket = (sPacketHeader *)( pSession->GetRecvBuffer()->GetFirstPacket() );
 																								
-		if( pPacket == NULL ) return;										// ÆĞÅ¶ÀÌ ¾øÀ¸¸é ³ª°£´Ù
+		if( pPacket == NULL ) return;										// íŒ¨í‚·ì´ ì—†ìœ¼ë©´ ë‚˜ê°„ë‹¤
 		
-		// ÆĞÅ¶ Ä¿¸Çµå¿¡ µû¸¥ Ã³¸®
+		// íŒ¨í‚· ì»¤ë§¨ë“œì— ë”°ë¥¸ ì²˜ë¦¬
 		switch( pPacket->usCmd ) {
 
 		case AUTHMSG_REPORT_GAMEHEARTBEAT:
@@ -98,10 +100,10 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 
 				printf( "Request user auth from GameServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_GameAuth	*pRecvMsg = (sRequest_GameAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_GameAuth	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_GAMEAUTH;
@@ -164,10 +166,10 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 #else
 				printf( "Request user auth from GameServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_GameAuth	*pRecvMsg = (sRequest_GameAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_GameAuth	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_GAMEAUTH;
@@ -196,34 +198,34 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 		case AUTHMSG_REQUEST_HANAUTH_GAMEAUTH:
 			{
 #ifdef USE_HANAUTH
-				// È­¸é¿¡ ·Î±× Ãâ·Â
+				// í™”ë©´ì— ë¡œê·¸ ì¶œë ¥
 				printf( "[HANAUTH] Request user HanAuth from GameServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_HanAuth_GameAuth	*pRecvMsg = (sRequest_HanAuth_GameAuth *)pPacket;
 
-				// HanAuth ÀÎÁõ°úÁ¤À» °ÅÄ£´Ù.
+				// HanAuth ì¸ì¦ê³¼ì •ì„ ê±°ì¹œë‹¤.
 				char szOutBuf[ SIZE_OUTBUFFER ] = {0x00};
 				//int ret = HanAuthForSvr( pRecvMsg->userid, pRecvMsg->authstring, szOutBuf, SIZE_OUTBUFFER );
 				if ( pRecvMsg->userid == NULL)	break	;
 				if ( pRecvMsg->authstring == NULL)	break	;
 				int ret = HanAuthForSvr( pRecvMsg->userid, pRecvMsg->authstring, szOutBuf, sizeof( szOutBuf ) );
-				// ·Î±× Ãâ·Â
+				// ë¡œê·¸ ì¶œë ¥
 				g_CLogPrint.WriteFileLog("HanAuth.txt", __FILE__, __LINE__, "[GAMEAUTH] UserID : [%s], OutBuf : [%s]", pRecvMsg->userid, szOutBuf);
 
 				if( ret == 0 )
 				{
-					// AccountDBManager·Î º¸³»±â Àü¿¡ ³ªÀÌ¸¦ ¸ÕÀú Ã¼Å©ÇÑ´Ù.
+					// AccountDBManagerë¡œ ë³´ë‚´ê¸° ì „ì— ë‚˜ì´ë¥¼ ë¨¼ì € ì²´í¬í•œë‹¤.
 					char szTempOutBuf[ SIZE_OUTBUFFER ] = {0x00};
 
-					// ÇÑ°ÔÀÓ µ¥ÀÌÅÍ ÃßÃâ
+					// í•œê²Œì„ ë°ì´í„° ì¶”ì¶œ
 					strcpy(szTempOutBuf, szOutBuf);
 					char* pRet = NULL;
 					char* pID = NULL;
 					char* pAge = NULL;
 					char* pIDNo = NULL;
 
-					char szAge[32] = {0, };		// ³ªÀÌ - for KOREA
+					char szAge[32] = {0, };		// ë‚˜ì´ - for KOREA
 					char szIDNo[32] = {0, };	// IDNO - for USA
 
 					SI32 siAge = 0;
@@ -231,18 +233,18 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 
 					pRet = strtok(szTempOutBuf, "|");
 					if(pRet != NULL)		pID   = strtok(NULL, "|");
-					if(pID  != NULL)		pAge  = strtok(NULL, "|");	// ³ªÀÌ - for KOREA
+					if(pID  != NULL)		pAge  = strtok(NULL, "|");	// ë‚˜ì´ - for KOREA
 					if(pAge != NULL)		pIDNo = strtok(NULL, "|");	// IDNO - for USA
 
 					if(pAge != NULL)		strncpy(szAge, pAge, sizeof(szAge));
-					if(strlen(szAge))		siAge = atoi(szAge);		// ³ªÀÌ - for KOREA
+					if(strlen(szAge))		siAge = atoi(szAge);		// ë‚˜ì´ - for KOREA
 
 					if(pIDNo != NULL)		strncpy(szIDNo, pIDNo, sizeof(szIDNo));
 					if(strlen(szIDNo))		uiIDNo = (UI32)atoi(szIDNo);		// IDNO - for USA
 
 					if(!(pRecvMsg->usServerAge <= siAge))
 					{
-						// ³ªÀÌ°¡ ¾ÈµÇ¼­ ¼­¹ö¿¡ ÀÔÀå ÇÒ ¼ö ¾ø´Ù.
+						// ë‚˜ì´ê°€ ì•ˆë˜ì„œ ì„œë²„ì— ì…ì¥ í•  ìˆ˜ ì—†ë‹¤.
 						sResponse_GameAuth	sendMsg;
 
 						sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -267,12 +269,12 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 						sendMsg.szBlockReason[ 0 ] = NULL;
 						sendMsg.siPlayingTime = -1;
 
-						sendMsg.uiIDNo = 0;		// ÇÑ°ÔÀÓ¿ë IDNO - by LEEKH 2007.11.11
+						sendMsg.uiIDNo = 0;		// í•œê²Œì„ìš© IDNO - by LEEKH 2007.11.11
 
-						// È­¸é¿¡ ·Î±× Ãâ·Â
+						// í™”ë©´ì— ë¡œê·¸ ì¶œë ¥
 						printf( "[HANAUTH] IDNUM:%d, ServerAge:%d, UserAge:%d, AccountStatus:%d\n", sendMsg.uiIDNum, pRecvMsg->usServerAge, siAge, sendMsg.siAccountStatus);
 
-						// ·Î±× Ãâ·Â
+						// ë¡œê·¸ ì¶œë ¥
 						g_CLogPrint.WriteFileLog("HanAuth_Error.txt", __FILE__, __LINE__, "[GAMEAUTH] refuse to enter server - UserID : [%s], ServerAge : [%d], UserAge : [%d]", pRecvMsg->userid, pRecvMsg->usServerAge, siAge);
 
 						if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED )					
@@ -283,7 +285,7 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 						break;
 					}
 
-					// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+					// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 					sDBRequest_GameAuth	sendMsg;
 
 					sendMsg.packetHeader.usCmd = DBMSG_REQUEST_GAMEAUTH;
@@ -296,20 +298,20 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 					memcpy( sendMsg.userid, pRecvMsg->userid, 20 );			sendMsg.userid[ 19 ] = NULL;
 					sendMsg.userpw[ 0 ]		= NULL;
 
-					sendMsg.uiIDNo = uiIDNo;		// ÇÑ°ÔÀÓ¿ë IDNO - by LEEKH 2007.11.11
+					sendMsg.uiIDNo = uiIDNo;		// í•œê²Œì„ìš© IDNO - by LEEKH 2007.11.11
 
 					g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-					// È­¸é¿¡ ·Î±× Ãâ·Â
+					// í™”ë©´ì— ë¡œê·¸ ì¶œë ¥
 					printf( "[HANAUTH] IDNUM:%d, ID:%s, PW:%s IDNO: %d \n", sendMsg.idnum, sendMsg.userid, sendMsg.userpw, sendMsg.uiIDNo );
 
-					// ·Î±× Ãâ·Â
+					// ë¡œê·¸ ì¶œë ¥
 					g_CLogPrint.WriteFileLog("HanAuth.txt", __FILE__, __LINE__, "[GAMEAUTH] allow to enter server - UserID : [%s], ServerAge : [%d], UserAge : [%d]", pRecvMsg->userid, pRecvMsg->usServerAge, siAge);
 				}
 				else
 				{
 					//------------------------------------------------------------
-					// ÇÑ°ÔÀÓ ÀÎÁõ ÇÔ¼ö ½ÇÆĞ
+					// í•œê²Œì„ ì¸ì¦ í•¨ìˆ˜ ì‹¤íŒ¨
 					sResponse_GameAuth	sendMsg;
 
 					sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -332,17 +334,17 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 					sendMsg.szBlockReason[ 0 ]	= NULL;
 					sendMsg.siPlayingTime		= -1;
 
-					sendMsg.uiIDNo				= 0;		// ÇÑ°ÔÀÓ¿ë IDNO - by LEEKH 2007.11.11
+					sendMsg.uiIDNo				= 0;		// í•œê²Œì„ìš© IDNO - by LEEKH 2007.11.11
 
 					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED )
 					{
 						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
 					}
 
-					// ·Î±× Ãâ·Â
+					// ë¡œê·¸ ì¶œë ¥
 					g_CLogPrint.WriteFileLog("HanAuth_Error.txt", __FILE__, __LINE__, "[GAMEAUTH] HanAuthForServer() Error - UserID : [%s], ErrorCode : [%d]", pRecvMsg->userid, ret);
 
-					// ÇÁ·Î±×·¥ °­Á¦ Á¾·á
+					// í”„ë¡œê·¸ë¨ ê°•ì œ ì¢…ë£Œ
 					if( ret == HAN_AUTHSVR_DLL_UNEXPECTED)
 					{
 						g_bRun = FALSE;
@@ -358,10 +360,10 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 #ifdef _TAIWAN
 				printf( "[TAIWAN] Request user auth from GameServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_Taiwan_GameAuth	*pRecvMsg = (sRequest_Taiwan_GameAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_GameAuth	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_GAMEAUTH;
@@ -458,26 +460,26 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 				
 				sRequest_GameLogout	*pRecvMsg = (sRequest_GameLogout *)pPacket;
 
-//KHY - 0218 - Áß±¹ NHN ÇÇ·Îµµ ¸ğµâ Àû¿ë - ÇÃ·¹ÀÌ Å¸ÀÓ ÀúÀå.
+//KHY - 0218 - ì¤‘êµ­ NHN í”¼ë¡œë„ ëª¨ë“ˆ ì ìš© - í”Œë ˆì´ íƒ€ì„ ì €ì¥.
 #ifdef USE_HANANTITOXIC							
 				SI32	siHanAntiToxicSetRet = 0;
 
 				printf( "AUTHMSG_REQUEST_GAMELOGOUT - szAccountID = %s,  siPlayTimeMinute =%d  \n", pRecvMsg->szAccountID, pRecvMsg->siPlayTimeMinute );
 							
-				if(pRecvMsg->siPlayTimeMinute > 0) // 0º¸´Ù ÀÛ´Ù¸é, ÇÇ·Îµµ Àû¿ë´ë»óÀÌ ¾Æ´Ï¾ú´Ù.
+				if(pRecvMsg->siPlayTimeMinute > 0) // 0ë³´ë‹¤ ì‘ë‹¤ë©´, í”¼ë¡œë„ ì ìš©ëŒ€ìƒì´ ì•„ë‹ˆì—ˆë‹¤.
 				{
 					siHanAntiToxicSetRet = HanSetAntiToxic("N",pRecvMsg->szAccountID,pRecvMsg->siPlayTimeMinute);
 					if(siHanAntiToxicSetRet < 0)		
 					{	
 						SI32 HanAntiToxicReTryCount = 0;
 
-						while(siHanAntiToxicSetRet < 0) //²À ¼º°ø ÇØ¾ß ÇÑ´Ù.
+						while(siHanAntiToxicSetRet < 0) //ê¼­ ì„±ê³µ í•´ì•¼ í•œë‹¤.
 						{
 							HanAntiToxicReTryCount++;
 
 							g_CLogPrint.WriteFileLog("AuthserverProcessLog_HanAntiToxicRet.txt", __FILE__, __LINE__, "HanAntiToxicReTryCount = %d, HanSetAntiToxic Ret=%d, szAccountID = %s,  siPlayTimeMinute =%d", HanAntiToxicReTryCount , siHanAntiToxicSetRet , pRecvMsg->szAccountID , pRecvMsg->siPlayTimeMinute);	
 
-							if(HanAntiToxicReTryCount < 10) // 10¹ø¸¸ µ¹ÀÚ.
+							if(HanAntiToxicReTryCount < 10) // 10ë²ˆë§Œ ëŒì.
 							{
 								SI32	siHanAntiToxicInitRet = 0;
 
@@ -488,13 +490,13 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 								}
 								else
 								{
-									//Àç½Ãµµ.
+									//ì¬ì‹œë„.
 									siHanAntiToxicSetRet = HanSetAntiToxic("N",pRecvMsg->szAccountID,pRecvMsg->siPlayTimeMinute);
 								}
 							}
 							else
 							{
-								siHanAntiToxicSetRet = 100; // ºüÁ®³ª¿ÀÀÚ.
+								siHanAntiToxicSetRet = 100; // ë¹ ì ¸ë‚˜ì˜¤ì.
 							}
 						}								
 
@@ -509,7 +511,7 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 				else if( _tcsstr(pRecvMsg->szAccountID, TEXT("@GP")) != NULL )
 					siAccountStatus = 8;
 
-				// µ¿Á¢¼ö °¨¼Ò
+				// ë™ì ‘ìˆ˜ ê°ì†Œ
 				switch(siAccountStatus)
 				{
 				case 2:		g_usermanager.m_GamaniaJPCount--;	break;
@@ -527,14 +529,14 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 		case AUTHMSG_REQUEST_HANAUTH_GAMERUNAUTH:
 			{
 #ifdef USE_HANAUTH
-#ifdef _KOREA  // -- ½Ç½Ã°£ ³ªÀÌÃ¼Å©´Â ÇÑ±¹ NHN¸¸ Àû¿ëÇÑ´Ù.
-				// ½Ç½Ã°£ ³ªÀÌÃ¼Å© »èÁ¦
+#ifdef _KOREA  // -- ì‹¤ì‹œê°„ ë‚˜ì´ì²´í¬ëŠ” í•œêµ­ NHNë§Œ ì ìš©í•œë‹¤.
+				// ì‹¤ì‹œê°„ ë‚˜ì´ì²´í¬ ì‚­ì œ
 /*				printf( "Request user HanAuth from GameServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_HanAuth_GameRunAuth	*pRecvMsg = (sRequest_HanAuth_GameRunAuth *)pPacket;
 
-				// HanAuth ÀÎÁõ°úÁ¤À» °ÅÄ£´Ù.
+				// HanAuth ì¸ì¦ê³¼ì •ì„ ê±°ì¹œë‹¤.
 
 				char szOutBuf[ SIZE_OUTBUFFER ] = {0x00};
 
@@ -542,10 +544,10 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 
 				if( ret == 0 )
 				{
-					// AccountDBManager·Î º¸³»±â Àü¿¡ ³ªÀÌ¸¦ ¸ÕÀú Ã¼Å©ÇÑ´Ù.
+					// AccountDBManagerë¡œ ë³´ë‚´ê¸° ì „ì— ë‚˜ì´ë¥¼ ë¨¼ì € ì²´í¬í•œë‹¤.
 					char szTempOutBuf[ SIZE_OUTBUFFER ] = {0x00};
 
-					// ³ªÀÌ µ¥ÀÌÅÍ ÃßÃâ
+					// ë‚˜ì´ ë°ì´í„° ì¶”ì¶œ
 					strcpy(szTempOutBuf, szOutBuf);
 					char* pToken = NULL;
 					char szAge[32];
@@ -556,10 +558,10 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 					strncpy(szAge, pToken, sizeof(szAge));
 					SI32 siAge = atoi(szAge);
 
-					// ¼­¹öÀÇ ³ªÀÌ¿Í ºñ±³
+					// ì„œë²„ì˜ ë‚˜ì´ì™€ ë¹„êµ
 					if(!(pRecvMsg->usServerAge <= siAge))
 					{
-						// ³ªÀÌ°¡ ¾ÈµÇ¼­ ¼­¹ö¿¡ ÀÔÀå ÇÒ ¼ö ¾ø´Ù.
+						// ë‚˜ì´ê°€ ì•ˆë˜ì„œ ì„œë²„ì— ì…ì¥ í•  ìˆ˜ ì—†ë‹¤.
 						sResponse_GameRunAuth	sendMsg;
 
 						sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -567,10 +569,10 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 
 						sendMsg.usCharID = pRecvMsg->usCharID;
 
-						sendMsg.siResult = 0;	// ÀÎÁõ¿¡ ½ÇÆĞ
+						sendMsg.siResult = 0;	// ì¸ì¦ì— ì‹¤íŒ¨
 						printf( "CharID:%s, ServerAge:%d, UserAge:%d\n", sendMsg.usCharID, pRecvMsg->usServerAge, siAge);
 
-						// ·Î±× Ãâ·Â
+						// ë¡œê·¸ ì¶œë ¥
 						g_CLogPrint.WriteFileLog("HanAuth_Error.txt", __FILE__, __LINE__, "[GAMERUNAUTH] refuse to use server - UserID : [%s], ServerAge : [%d], UserAge : [%d]", pRecvMsg->userid, pRecvMsg->usServerAge, siAge);
 
 						if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED ) 
@@ -587,14 +589,14 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 
 					sendMsg.usCharID = pRecvMsg->usCharID;
 
-					sendMsg.siResult = 1;	// ÀÎÁõ¿¡ ¼º°ø
+					sendMsg.siResult = 1;	// ì¸ì¦ì— ì„±ê³µ
 
 					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED )
 					{
 						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
 					}
 
-					// ·Î±× Ãâ·Â
+					// ë¡œê·¸ ì¶œë ¥
 					//g_CLogPrint.WriteFileLog("HanAuth.txt", __FILE__, __LINE__, "[GAMERUNAUTH] allow to use server - UserID : [%s], ServerAge : [%d], UserAge : [%d]", pRecvMsg->userid, pRecvMsg->usServerAge, siAge);
 
 				}
@@ -607,14 +609,14 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 
 					sendMsg.usCharID = pRecvMsg->usCharID;
 
-					sendMsg.siResult = 1;	// ÀÎÁõ¿¡ ¼º°ø
+					sendMsg.siResult = 1;	// ì¸ì¦ì— ì„±ê³µ
 
 					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED )
 					{
 						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
 					}
 
-					// ·Î±× Ãâ·Â
+					// ë¡œê·¸ ì¶œë ¥
 					//g_CLogPrint.WriteFileLog("HanAuth_Error.txt", __FILE__, __LINE__, "[GAMERUNAUTH] HanAuthForServer() Error - UserID : [%s], ErrorCode : [%d]", pRecvMsg->userid, ret);
 				}*/
 #endif
@@ -626,10 +628,10 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 			{
 				printf( "Request GMTOOL auth from GameServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_GMToolAuth*	pRecvMsg = (sRequest_GMToolAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_GMTOOLLogin	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_GMTOOLLOGIN;
