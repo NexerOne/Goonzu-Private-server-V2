@@ -45,3 +45,7 @@ runtime/**/ProcessLog*.txt
 tools/launcher/*.exe
 tools/launcher/*.pdb
 patch_files/
+
+# GameServer synced runtime assets (junctions/copies from client dir)
+runtime/GameServer/*
+!runtime/GameServer/gamemode_server.dat
