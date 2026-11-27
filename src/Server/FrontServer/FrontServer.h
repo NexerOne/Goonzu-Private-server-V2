@@ -14,14 +14,11 @@
 
 #include "../../GoonZuWorld/Apex/gamecode.h"
 
-//#import "cryptcom.tlb" named_guids
-//using namespace CRYPTCOMLib;
 
 extern "C" const GUID __declspec(selectany) IID_SIMPLECRYPT =
 {0xfee2b996,0x789c,0x499b,{0x9f,0xc4,0x50,0x05,0x75,0xd4,0x61,0x5f}};
 
 // 일본 넷마블 서비스 종료
-//extern ISimpleCrypt*			g_pCrypt;
 
 extern char					g_szServiceArea[12];
 extern char					g_szServiceMode[8];
@@ -49,12 +46,6 @@ extern SI32			g_patchselect;
 extern DWORD		g_dwClientProtocolTick;
 extern DWORD		g_dwGameProtocolTick;
 
-#ifdef USE_PROMOTOR_FRONT_SERVER
-	
-	#include "PromoterManager/clPromoterManager.h"
-
-	extern	clPromoterManager		g_clPromoterManager;
-#endif
 
 
 /*

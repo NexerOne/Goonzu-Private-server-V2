@@ -8,45 +8,14 @@
 #include "AuthUserList.h"
 #include "AccountDBProcess.h"
 #include "AgentProcess.h"
-#include "GASH.h"
 #include "UserManager.h"
 #include "../FrontServer/Log.h"
 
-#ifdef _IOVATION
-#include "cltIOVATION.h"
-#endif
 
 #include "ITZList.h"
 
-#ifdef USE_HANAUTH
-	// - NHN ASM -
-	#include "./HanAuth/HanAuthForSvr.h"
-	// - NHN ASM -
-
-	// 한게임 전용 서비스 코드
-#if defined (_KOREA)
-	#define HANAUTH_SERVICECODE_FOR_ALPHA	SERVICE_KOR | SERVICE_ALPHA
-	#define HANAUTH_SERVICECODE_FOR_REAL	SERVICE_KOR | SERVICE_REAL
-#elif defined (_USA)
-	#define HANAUTH_SERVICECODE_FOR_ALPHA	SERVICE_USA | SERVICE_ALPHA
-	#define HANAUTH_SERVICECODE_FOR_REAL	SERVICE_USA | SERVICE_REAL
-#endif
-
-#endif //USE_HANAUTH
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	#include "./Porte/PorteAuthForSvr.h"	
-	using namespace Porte::PorteAuthSystem;
-
-//KHY - 0218 - 중국 NHN 피로도 모듈 적용 - 인증모듈이 적용되어야만 한다.
-#ifdef USE_HANANTITOXIC
-	#include "./HanAntiToxic/HanAntiToxic.h"	
-
-	TCHAR g_HanSID[MAX_SID_BUF];
-	BOOL g_Tired; 
-#endif
-#endif // USE_PORTEAUTH
 
 
 void WriteConsole( HANDLE hConsole, int x, int y, char *str, ... );
@@ -59,15 +28,11 @@ void dispMainRefresh();
 HANDLE g_hStdIn, g_hStdOut;
 HANDLE g_hMainView;
 
-#ifdef _IOVATION
-	cltIOVATION		g_clioVation;
-#endif
 
 AccountDBProcess	g_accountDB;
 AuthGameProtocol	g_agp;
 AuthFrontProtocol	g_afp;
 AgentProcess		g_agent;
-CGash				g_gash;
 CUserManager		g_usermanager;
 
 BOOL				g_bInitReady;							// 초기화 준비가 됨 
@@ -75,7 +40,6 @@ BOOL				g_bInitComplete;						// 초기화 완료 됨
 
 SI32				g_siServerID;
 
-SI32				g_nServiceCode;
 
 CLogPrint			g_CLogPrint;
 
@@ -179,32 +143,6 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 #endif
 //--------------------------------------------------------------------------------------------------
 
-void GetHanGameInfo()
-{
-	FILE* fp;
-	TCHAR buffer[1024];
-	TCHAR* pfilename = TEXT("HanGameInfo.txt");
-	fp = _tfopen(pfilename, TEXT("rt"));
-	if(fp == NULL)							return;
-
-	TCHAR key[256], value[256];
-
-	while(_fgetts(buffer, 1024, fp) != NULL)
-	{
-		_stscanf(buffer, TEXT("%s %s"), key, value);
-
-		if(		strcmp(key, "ServiceType") == 0)
-		{
-#ifdef USE_HANAUTH
-			if (	strcmp(value, "ALPHA") == 0)		{	g_nServiceCode = HANAUTH_SERVICECODE_FOR_ALPHA;		}
-			else if(strcmp(value, "REAL") == 0)			{	g_nServiceCode = HANAUTH_SERVICECODE_FOR_REAL;		}
-#endif // USE_HANAUTH
-		}
-		else if(strcmp(key, "ServiceAge") == 0)		{												}
-	}
-
-	fclose(fp);
-}
 
 void main()
 {
@@ -216,50 +154,14 @@ void main()
 	CoInitialize(NULL);
 
 	// 한게임 서비스 파일 읽기
-	GetHanGameInfo();
 
 	dispInitView();
 
 	g_bInitReady = FALSE;
 	g_bInitComplete = FALSE;
 
-#ifdef USE_HANAUTH
-
-	// Han Auth 초기화
-	#if defined(_KOREA)
-		HanAuthInit( "K_GOONZU", g_nServiceCode, 10 );
-	#elif defined(_USA)
-		HanAuthInit( "U_GOONZU", g_nServiceCode, 10 );
-	#endif
-
-#endif //USE_HANAUTH
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈 		//서버 - 초기화
-#ifdef USE_PORTEAUTH
-		SI32	siPorteAuthRet = 0;
-
-		//서버 - 초기화 - 인증처리 쓰레드 갯수  -10 임시.
-		//siPorteAuthRet = PubAuthInit("C_GZ", SERVICE_CHN|SERVICE_ALPHA|SERVICE_IDC01 , 10);	<- 변경전
-		// 초기화 함수 변경 2009.09.08
-		TCHAR* szCustomConfigFileName = NULL	;
-		siPorteAuthRet = PubAuthInit("C_GZ", SERVICE_CHN|SERVICE_ALPHA|SERVICE_IDC01 , 10,  szCustomConfigFileName );
-		if(siPorteAuthRet != 0)		
-		{	
-			g_CLogPrint.WriteFileLog("AuthserverProcessLog_PorteAuth.txt", __FILE__, __LINE__, "Ret=%d", siPorteAuthRet);	
-		}
-
-//KHY - 0218 - 중국 NHN 피로도 모듈 적용
-#ifdef USE_HANANTITOXIC
-		SI32	siHanAntiToxicRet = 0;
-
-		siHanAntiToxicRet = HanAntiToxicInit("C_GZ");
-		if(siHanAntiToxicRet != 0)		
-		{	
-			g_CLogPrint.WriteFileLog("AuthserverProcessLog_HanAntiToxicRet.txt", __FILE__, __LINE__, "Ret=%d", siHanAntiToxicRet);	
-		}
-
-#endif //USE_HANANTITOXIC
-#endif // USE_PORTEAUTH
 
 	// 초기화
 	//g_agp.Init(); 
@@ -340,13 +242,7 @@ void main()
 
 	}
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	PubDestroy();
-#endif // USE_PORTEAUTH
 //KHY - 0218 - 중국 NHN 피로도 모듈 적용
-#ifdef USE_HANANTITOXIC
-	HanAntiToxicTerm();
-#endif //USE_HANANTITOXIC
 	CloseHandle( g_hMainView );
 
 	// webservice-

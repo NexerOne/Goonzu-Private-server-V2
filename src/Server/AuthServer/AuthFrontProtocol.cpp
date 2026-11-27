@@ -19,35 +19,15 @@
 
 #include "NUtil.h"
 
-#ifdef USE_HANAUTH
-	// - NHN ASM -
-	#include "./HanAuth/HanAuthForSvr.h"
-	// - NHN ASM -
-#endif //USE_HANAUTH
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	#include "./Porte/PorteAuthForSvr.h"	
-	using namespace Porte::PorteAuthSystem;
-#endif // USE_PORTEAUTH
 
 //KHY - 0218 - 중국 NHN 피로도 모듈 적용 - 인증모듈이 적용되어야만 한다.
-#ifdef USE_HANANTITOXIC
-	#include "./HanAntiToxic/HanAntiToxic.h"
-
-	extern TCHAR g_HanSID[MAX_SID_BUF];
-	extern BOOL g_Tired;
-#endif
 
 
 extern CLogPrint			g_CLogPrint;
 extern BOOL					g_bRun;
 
-#ifdef USE_JAPAN_AUTH
-#include "./JapanAuth/JapanAuth.h"
-
-int CALLBACK JapanAuthCallBackFunc(AuthInfo info, int nRet);
-#endif
 
 AuthFrontProtocol::AuthFrontProtocol()
 {
@@ -56,9 +36,6 @@ AuthFrontProtocol::AuthFrontProtocol()
 
 AuthFrontProtocol::~AuthFrontProtocol()
 {
-#ifdef USE_JAPAN_AUTH
-	JapanAuthShutdown();
-#endif
 }
 
 void AuthFrontProtocol::Init(UI16 usFrontServerListenPort)
@@ -71,9 +48,6 @@ void AuthFrontProtocol::Init(UI16 usFrontServerListenPort)
 
 	SetFPS( 200 );
 
-#ifdef USE_JAPAN_AUTH
-	JapanAuthInit(20, JapanAuthCallBackFunc);
-#endif
 }
 
 
@@ -225,16 +199,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 				DeltPublisherID(pRecvMsg->userid ,GA_userid);
 				
 				//int ret  = HttpsPostAuth(GA_userid , pRecvMsg->userpw); 
-#ifdef USE_JAPAN_AUTH
-				AuthInfo info;
-				info.Set(GA_userid, pRecvMsg->userpw, pRecvMsg->userIP, pRecvMsg->macaddress);
-				info.m_usPacketUnique	= pRecvMsg->usPacketUnique;
-				info.m_usFrontCharID	= pRecvMsg->usFrontCharID;
-
-				int ret = JapanAuth_GamaniaAuth(info);	// 감마니아는 자체 인증이 필요하다.
-#else
 				int ret = 0;
-#endif
 
 				if( ret == 0)	// 인증 모듈에서 실패!
 				{
@@ -287,16 +252,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 				sRequest_GAMEPOTJP_FrontAuth	*pRecvMsg = (sRequest_GAMEPOTJP_FrontAuth *)pPacket;
 
 				//int ret = SoapAuth(pRecvMsg->userid , pRecvMsg->userpw ,pRecvMsg->userIP ); 
-#ifdef USE_JAPAN_AUTH
-				AuthInfo info;
-				info.Set(pRecvMsg->userid, pRecvMsg->userpw, pRecvMsg->userIP, pRecvMsg->macaddress);
-				info.m_usPacketUnique	= pRecvMsg->usPacketUnique;
-				info.m_usFrontCharID	= pRecvMsg->usFrontCharID;
-
-				int ret = JapanAuth_GamepotAuth(info);
-#else
 				int ret = 0;
-#endif
 
 				if(ret == 0) // 인증모듈에서 실패 했음!!// 게임팟은 자체 인증이 필요하다.
 				{
@@ -424,101 +380,6 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 //---------------------------------------------------------
 		case AUTHMSG_REQUEST_HANAUTH_FRONTAUTH:
 			{
-#ifdef USE_HANAUTH
-				// 화면에 로그 출력
-				printf( "[HANAUTH] Request user HanAuth from FrontServer\n" );
-
-				// 커맨드에 따른 메시지 구조체 캐스팅
-				sRequest_HanAuth_FrontAuth	*pRecvMsg = (sRequest_HanAuth_FrontAuth *)pPacket;
-				// HanAuth 인증과정을 거친다.
-				char szOutBuf[ SIZE_OUTBUFFER ] = {0x00};
-				int ret = HanAuthForSvr( pRecvMsg->userid, pRecvMsg->authstring, szOutBuf, SIZE_OUTBUFFER, pRecvMsg->userIP );
-
-				// 로그 출력
-				g_CLogPrint.WriteFileLog("HanAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], OutBuf : [%s]", pRecvMsg->userid, szOutBuf);
-
-				if( ret == 0 )
-				{
-					TCHAR szSSN[24] = { '\0', };
-
-					SI32 siAge = HanAuthGetUserAge(szOutBuf);
-					SI32 siSex = HanAuthGetUserSex(szOutBuf);
-
-					switch(siSex)
-					{
-					case HAN_AUTHSVR_USER_IS_MALE:		siSex = 0;		break;
-					case HAN_AUTHSVR_USER_IS_FEMALE:	siSex = 1;		break;
-					default:							siSex = -1;		break;
-					}
-					if(siSex >= 0 && siAge > 0 && siAge < 200)
-                        SSNCreate(siAge, siSex, szSSN, sizeof(szSSN));
-
-					// AccountDBManager로 인증 요청
-					sDBRequest_IDNumGet	sendMsg;
-
-					sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
-					sendMsg.packetHeader.usSize = sizeof( sendMsg );
-
-					sendMsg.usPacketUnique	= pRecvMsg->usPacketUnique;
-					sendMsg.usFrontCharID	= pRecvMsg->usFrontCharID;
-
-					memcpy( sendMsg.userid, 	pRecvMsg->userid, 		20 );	sendMsg.userid[ 19 ] = NULL;
-					memcpy( sendMsg.userpw, 	pRecvMsg->userpw, 		20 );	sendMsg.userpw[ 19 ] = NULL;
-					memcpy( sendMsg.userIP, 	pRecvMsg->userIP, 		20 );	sendMsg.userIP[ 19 ] = NULL;
-					memcpy( sendMsg.macaddress, pRecvMsg->macaddress,	20 );	sendMsg.macaddress[ 19 ] = NULL;
-					memcpy( sendMsg.jumin,		szSSN,					20 );	sendMsg.jumin[ 19 ] = NULL;
-
-					g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
-
-					// 화면에 로그 출력
-					printf( "[HANAUTH] ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
-				}
-				// HanAuth 인증 함수 실패
-				else
-				{
-					// FrontServer로 인증 실패 전송
-					sResponse_FrontAuth	sendMsg;
-
-					sendMsg.packetHeader.usSize = sizeof( sendMsg );
-					sendMsg.packetHeader.usCmd = AUTHMSG_RESPONSE_FRONTAUTH;
-
-					// 한게임 인증실패
-					sendMsg.usResult = 12;
-
-					sendMsg.usPacketUnique = pRecvMsg->usPacketUnique;
-					sendMsg.usFrontCharID = pRecvMsg->usFrontCharID;
-
-					sendMsg.siAuthKey = 0;
-
-					sendMsg.siGameMasterLevel = 0;
-
-					sendMsg.siBlockMode = 0;
-					sendMsg.siBlockYear = 0;
-					sendMsg.siBlockMonth = 0;
-					sendMsg.siBlockDay = 0;
-					sendMsg.siBlockHour = 0;
-					sendMsg.siBlockMin = 0;
-
-					sendMsg.szBlockReason[ 0 ] = NULL;
-					sendMsg.bAlreadyMakeCharSwitch = 0;
-					sendMsg.szServerName[ 0 ] = NULL;
-
-					sendMsg.siAccountStatus = 0;
-
-					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED) 
-						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
-
-					// 로그 출력
-					g_CLogPrint.WriteFileLog("HanAuth_Error.txt", __FILE__, __LINE__, "[FRONTAUTH] HanAuthForServer() Error - UserID : [%s], ErrorCode : [%d]", pRecvMsg->userid, ret);
-
-					// 프로그램 강제 종료
-					if( ret == HAN_AUTHSVR_DLL_UNEXPECTED)
-					{
-						g_bRun = FALSE;
-						break;
-					}
-				}
-#endif // USE_HANAUTH
 			}
 			break;
 
@@ -526,169 +387,11 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 		case AUTHMSG_REQUEST_PORTEAUTH_FRONTAUTH:
 			{
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-
-				// 화면에 로그 출력
-				printf( "[PORTEAUTH] Request user PorteAuth from FrontServer\n" );
-
-				// 커맨드에 따른 메시지 구조체 캐스팅
-				sRequest_PorteAuth_FrontAuth	*pRecvMsg = (sRequest_PorteAuth_FrontAuth *)pPacket;
-				// HanAuth 인증과정을 거친다.
-				char szOutBuf[ SIZE_USERINFORMATION ] = {0x00};
-				int ret = PubCheckAuth( pRecvMsg->userid, pRecvMsg->authstring, pRecvMsg->userIP, szOutBuf, sizeof(szOutBuf) );
-
-				// 로그 출력
-				g_CLogPrint.WriteFileLog("PorteAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], OutBuf : [%s]", pRecvMsg->userid, szOutBuf);
-
-				if( ret == 0 )
-				{
-					TCHAR szSex[8] = { '\0', };
-					TCHAR szAge[8] = { '\0', };
-					TCHAR szSIDval[MAX_SID_BUF] = { '\0', };
-					TCHAR szTIREDval[8] = { '\0', };
-
-					SI32 siSex = 0; 
-					SI32 siAge = 0; 
-
-					int GetValueret  = PubGetValue(szOutBuf,"SEX",szSex, sizeof(szSex));
-					if(GetValueret ==0)
-					{
-						g_CLogPrint.WriteFileLog("PorteAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], Sex : [%s]", pRecvMsg->userid, szSex);
-					}
-
-					GetValueret  = PubGetValue(szOutBuf,"AGE",szAge, sizeof(szAge));
-					if(GetValueret ==0)
-					{
-						g_CLogPrint.WriteFileLog("PorteAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], AGE : [%s]", pRecvMsg->userid, szAge);
-					}
-
-//KHY - 0218 - 중국 NHN 피로도 모듈 적용
-#ifdef USE_HANANTITOXIC
-					// 중독방지 모듈용, SID ( 신분증 번호)를 받는다. 
-					GetValueret  = PubGetValue(szOutBuf,"SID",szSIDval, sizeof(szSIDval));
-					if(GetValueret ==0)
-					{						
-						memcpy( g_HanSID, 	szSIDval, 	MAX_SID_BUF );
-						g_CLogPrint.WriteFileLog("PorteAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], SID : [%s]", pRecvMsg->userid, szSIDval);
-					}
-
-					// 중독방지 모듈용, TIRED 적용 여부를 판단한다.
-					g_Tired = FALSE;	
-
-					GetValueret  = PubGetValue(szOutBuf,"TIRED",szTIREDval, sizeof(szTIREDval));
-					if(GetValueret ==0)
-					{	
-						if(strcmp("Y", &szTIREDval[0]) ==0)
-							 g_Tired = TRUE;							
-						else
-							 g_Tired = FALSE;						
-						
-						g_CLogPrint.WriteFileLog("PorteAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], szTIREDval : [%c]", pRecvMsg->userid, szTIREDval[0]);
-					}
-#endif
-					// AccountDBManager로 인증 요청
-					sDBRequest_IDNumGet	sendMsg;
-
-					sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
-					sendMsg.packetHeader.usSize = sizeof( sendMsg );
-
-					sendMsg.usPacketUnique	= pRecvMsg->usPacketUnique;
-					sendMsg.usFrontCharID	= pRecvMsg->usFrontCharID;
-
-					memcpy( sendMsg.userid, 	pRecvMsg->userid, 		20 );	sendMsg.userid[ 19 ] = NULL;
-					memcpy( sendMsg.userpw, 	pRecvMsg->userpw, 		20 );	sendMsg.userpw[ 19 ] = NULL;
-					memcpy( sendMsg.userIP, 	pRecvMsg->userIP, 		20 );	sendMsg.userIP[ 19 ] = NULL;
-					memcpy( sendMsg.macaddress, pRecvMsg->macaddress,	20 );	sendMsg.macaddress[ 19 ] = NULL;
-
-					g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
-
-					// 화면에 로그 출력
-					printf( "[PORTEAUTH] ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
-				}
-				// HanAuth 인증 함수 실패
-				else
-				{
-					// FrontServer로 인증 실패 전송
-					sResponse_FrontAuth	sendMsg;
-
-					sendMsg.packetHeader.usSize = sizeof( sendMsg );
-					sendMsg.packetHeader.usCmd = AUTHMSG_RESPONSE_FRONTAUTH;
-
-					// 한게임 인증실패
-					sendMsg.usResult = 20;
-
-					sendMsg.usPacketUnique = pRecvMsg->usPacketUnique;
-					sendMsg.usFrontCharID = pRecvMsg->usFrontCharID;
-
-					sendMsg.siAuthKey = 0;
-
-					sendMsg.siGameMasterLevel = 0;
-
-					sendMsg.siBlockMode = 0;
-					sendMsg.siBlockYear = 0;
-					sendMsg.siBlockMonth = 0;
-					sendMsg.siBlockDay = 0;
-					sendMsg.siBlockHour = 0;
-					sendMsg.siBlockMin = 0;
-
-					sendMsg.szBlockReason[ 0 ] = NULL;
-					sendMsg.bAlreadyMakeCharSwitch = 0;
-					sendMsg.szServerName[ 0 ] = NULL;
-
-					sendMsg.siAccountStatus = 0;
-
-					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED) 
-						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
-
-					// 로그 출력
-					g_CLogPrint.WriteFileLog("PorteAuth_Error.txt", __FILE__, __LINE__, "[FRONTAUTH] AUTHMSG_REQUEST_PORTEAUTH_FRONTAUTH() Error - UserID : [%s], ErrorCode : [%d]", pRecvMsg->userid, ret);
-
-					// 프로그램 강제 종료
-					/*if( ret == HAN_AUTHSVR_DLL_UNEXPECTED)
-					{
-						g_bRun = FALSE;
-						break;
-					}*/
-				}
-#endif // USE_PORTEAUTH
 			}
 			break;
 			
 		case AUTHMSG_REQUEST_TAIWAN_FRONTAUTH:
 			{
-#ifdef _TAIWAN
-				printf( "Request user auth (TAIWAN) from FrontServer\n" );
-
-				// 커맨드에 따른 메시지 구조체 캐스팅
-				sRequest_Taiwan_FrontAuth	*pRecvMsg = (sRequest_Taiwan_FrontAuth *)pPacket;
-
-				// AccountDBManager로 인증 요청
-				sDBRequest_IDNumGet	sendMsg;
-
-				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
-				sendMsg.packetHeader.usSize = sizeof( sendMsg );
-
-				sendMsg.usPacketUnique = pRecvMsg->usPacketUnique;
-				sendMsg.usFrontCharID = pRecvMsg->usFrontCharID;
-
-				memcpy( sendMsg.userid, pRecvMsg->gameaccount, sizeof(sendMsg.userid) );
-				sendMsg.userid[ sizeof(sendMsg.userid) - 1 ] = NULL;
-
-				memcpy( sendMsg.userpw, pRecvMsg->onetimepassword, sizeof(sendMsg.userpw) );
-				sendMsg.userpw[ sizeof(sendMsg.userpw) - 1 ] = NULL;
-
-				memcpy( sendMsg.userIP, pRecvMsg->userIP, sizeof(sendMsg.userIP) );
-				sendMsg.userIP[ sizeof(sendMsg.userIP) - 1 ] = NULL;
-
-				memcpy( sendMsg.macaddress, pRecvMsg->macaddress, sizeof(sendMsg.macaddress) );
-				sendMsg.macaddress[ sizeof(sendMsg.macaddress) - 1 ] = NULL;
-
-				sendMsg.jumin[ 0 ] = NULL;
-
-				g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
-
-				printf( "ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
-#endif
 			}
 			break;
 			
@@ -739,18 +442,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 				// 커맨드에 따른 메시지 구조체 캐스팅
 				sRequest_USA_FrontAuth	*pRecvMsg = (sRequest_USA_FrontAuth*)pPacket;
 
-#ifdef USE_JAPAN_AUTH
-				AuthInfo info;
-				info.Init();
-				
-				info.SetUSAAuthString( pRecvMsg->authstring );
-				info.m_usPacketUnique	= pRecvMsg->usPacketUnique;
-				info.m_usFrontCharID	= pRecvMsg->usFrontCharID;
-
-				int ret = USAAuth_NHNAuth( info );	
-#else
 				int ret = 0;
-#endif
 
 				// 인증 모듈에서 실패!
 				if( ret == 0 )	
@@ -887,108 +579,6 @@ void DeltPublisherID(TCHAR * Input_userid ,TCHAR * Output_userid)
 	}	
 }
 
-#ifdef USE_JAPAN_AUTH
-int CALLBACK JapanAuthCallBackFunc(AuthInfo info, int nRet)
-{
-	switch(info.m_nAuthType)
-	{
-	case AUTH_TYPE_GAMEPOT:
-		{
-			if( 0 != nRet ) return 0;
-
-			// AccountDBManager로 인증 요청
-			sDBRequest_IDNumGet	sendMsg;
-
-			sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
-			sendMsg.packetHeader.usSize = sizeof( sendMsg );
-
-			sendMsg.usPacketUnique	= info.m_usPacketUnique;
-			sendMsg.usFrontCharID	= info.m_usFrontCharID;
-
-			memcpy( sendMsg.userid, info.m_szID, 20 );
-			sendMsg.userid[ 19 ] = NULL;
-
-			memcpy( sendMsg.userpw, info.m_szPW, 20 );
-			sendMsg.userpw[ 19 ] = NULL;
-
-			memcpy( sendMsg.userIP, info.m_szIP, 20 );
-			sendMsg.userIP[ 19 ] = NULL;
-
-			memcpy( sendMsg.macaddress, info.m_szMAC, 20 );
-			sendMsg.macaddress[ 19 ] = NULL;
-
-			sendMsg.jumin[ 0 ] = NULL;
-
-			g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
-
-			printf( "ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
-		}
-		break;
-	case AUTH_TYPE_GAMANIA:
-		{
-			if( 0 != nRet ) return 0;
-
-			// AccountDBManager로 인증 요청
-			sDBRequest_IDNumGet	sendMsg;
-
-			sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
-			sendMsg.packetHeader.usSize = sizeof( sendMsg );
-
-			sendMsg.usPacketUnique	= info.m_usPacketUnique;
-			sendMsg.usFrontCharID	= info.m_usFrontCharID;
-
-			memcpy( sendMsg.userid, info.m_szID, 20 );
-			if( strlen(sendMsg.userid) <= 16 )	{		strcat(sendMsg.userid, "@GA");		}
-			sendMsg.userid[ 19 ] = NULL;
-
-			memcpy( sendMsg.userpw, info.m_szPW, 20 );
-			sendMsg.userpw[ 19 ] = NULL;
-
-			memcpy( sendMsg.userIP, info.m_szIP, 20 );
-			sendMsg.userIP[ 19 ] = NULL;
-
-			memcpy( sendMsg.macaddress, info.m_szMAC, 20 );
-			sendMsg.macaddress[ 19 ] = NULL;
-
-			sendMsg.jumin[ 0 ] = NULL;
-
-			g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
-
-			printf( "ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
-		}
-		break;
-	case AUTH_TYPE_USA:
-		{
-			// AccountDBManager로 인증 요청
-			sDBRequest_IDNumGet	sendMsg;
-
-			sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
-			sendMsg.packetHeader.usSize = sizeof( sendMsg );
-
-			sendMsg.usPacketUnique	= info.m_usPacketUnique;
-			sendMsg.usFrontCharID	= info.m_usFrontCharID;
-			sendMsg.accountstatus   = 100;							// 100 => USA 에서 보냄을 AccountDBManager에 알림.
-		
-			printf( "USA AUTH STRING:%s\n", info.m_Authstring );	
-
-			memcpy( sendMsg.userid, info.m_szID, 20 );
-			sendMsg.userid[ 19 ] = NULL;
-
-			memcpy( sendMsg.userIP, info.m_szIP, 20 );
-			sendMsg.userIP[ 19 ] = NULL;
-
-			sendMsg.jumin[ 0 ]	= NULL;
-
-			g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
-
-			printf( "ID:%s, IP:%s\n", sendMsg.userid, sendMsg.userIP );
-		}
-		break;
-	}
-
-	return 0;
-}
-#endif // USE_JAPAN_AUTH
 
 
 //---------------------------------------------------------

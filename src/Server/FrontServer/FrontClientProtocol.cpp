@@ -789,15 +789,6 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send sResponse_WorldList" );
 
-#ifdef USE_PROMOTOR_FRONT_SERVER
-			sRequest_WorldList* pRecvMsg = (sRequest_WorldList*)pPacket;
-
-			clPromoterInfo PromoterInfo;
-			PromoterInfo.SetOperatorType(clPromoterInfo::GET_PROMOTER_INFO);
-			PromoterInfo.SetSession( pSession );
-			PromoterInfo.SetName( pRecvMsg->szAccountID );
-			g_clPromoterManager.Push( PromoterInfo );
-#endif
 		}
 		break;
 

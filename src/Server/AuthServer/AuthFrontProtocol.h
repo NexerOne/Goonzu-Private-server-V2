@@ -4,9 +4,6 @@
 #include "AuthServer.h"
 #include "ITZNetworkThread.h"
 //KHY - 0218 - 중국 NHN 피로도 모듈 적용
-#ifdef USE_HANANTITOXIC
-	#define MAX_SID_BUF 64
-#endif
 
 class AuthFrontProtocol : public ITZNetworkThread
 {

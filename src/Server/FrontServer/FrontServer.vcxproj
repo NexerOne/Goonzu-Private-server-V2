@@ -125,7 +125,6 @@
     <ClCompile Include="..\..\GoonZuWorld\Apex\dhkey.cpp" />
     <ClCompile Include="..\..\GoonZuWorld\Apex\gamecode.cpp" />
     <ClCompile Include="..\..\NLib\NTCHARString.cpp" />
-    <ClCompile Include="PromoterManager\clPromoterManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\AuthServer\AuthMsg.h" />
@@ -165,7 +164,6 @@
     <ClInclude Include="..\..\GoonZuWorld\Apex\gamecode.h" />
     <ClInclude Include="..\..\NLib\NMap.h" />
     <ClInclude Include="..\..\NLib\NTCHARString.h" />
-    <ClInclude Include="PromoterManager\clPromoterManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />

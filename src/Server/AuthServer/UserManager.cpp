@@ -1,5 +1,4 @@
 #include "UserManager.h"
-#include "GASH.h"
 #include "AuthServer.h"
 
 unsigned int MyHashFunc( int key )

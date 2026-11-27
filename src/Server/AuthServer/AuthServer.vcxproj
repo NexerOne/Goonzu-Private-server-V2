@@ -122,7 +122,6 @@
     <ClCompile Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf_c.c" />
     <ClCompile Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf_d.c" />
     <ClCompile Include="AgentProcess.cpp" />
-    <ClCompile Include="GASH.cpp" />
     <ClCompile Include="..\..\NLib\md5.cpp" />
     <ClCompile Include="..\..\NLib\NTCHARString.cpp" />
     <ClCompile Include="AccountDBProcess.cpp" />
@@ -133,13 +132,10 @@
     <ClInclude Include="AuthMsg.h" />
     <ClInclude Include="AuthServer.h" />
     <ClInclude Include="AuthUserList.h" />
-    <ClInclude Include="GleeService.h" />
     <ClInclude Include="..\FrontServer\Log.h" />
     <ClInclude Include="NDataTypes.h" />
     <ClInclude Include="NUtil.h" />
-    <ClInclude Include="TiredSystem.h" />
     <ClInclude Include="UserManager.h" />
-    <ClInclude Include="WebService.h" />
     <ClInclude Include="..\..\NetworkLib\itznetlib\itzbase.h" />
     <ClInclude Include="..\..\NetworkLib\itznetlib\ITZEncrypt.h" />
     <ClInclude Include="..\..\NetworkLib\itznetlib\ITZList.h" />
@@ -163,7 +159,6 @@
     <ClInclude Include="..\..\NetworkLib\ITZNetLib\libLZF\lzfP.h" />
     <ClInclude Include="AgentProcess.h" />
     <ClInclude Include="..\..\AdminSystem\MasterServer\MasterMsg.h" />
-    <ClInclude Include="GASH.h" />
     <ClInclude Include="..\..\NLib\md5.h" />
     <ClInclude Include="..\..\NLib\NMap.h" />
     <ClInclude Include="..\..\NLib\NTCHARString.h" />

@@ -11,9 +11,6 @@
 
 #include "Log.h"
 
-#ifdef USE_PROMOTOR_FRONT_SERVER
-	#include "PromoterManager/clPromoterManager.h"
-#endif
 
 void WriteConsole( HANDLE hConsole, int x, int y, char *str, ... );
 void WriteConsoleAttr( HANDLE hConsole, int x, int y, int len, WORD attr );
@@ -52,57 +49,20 @@ DWORD					g_dwClientProtocolTick;
 DWORD					g_dwGameProtocolTick;
 
 // 일본 넷마블 서비스 종료
-//ISimpleCrypt*			g_pCrypt;
 
 CLogPrint				g_CLogPrint;
 
 char					g_szServiceArea[12];
 char					g_szServiceMode[8];
 
-#ifdef USE_PROMOTOR_FRONT_SERVER
-	clPromoterManager		g_clPromoterManager;
-#endif
 
 void main()
 {
 
-	bool bCrypt = false;
-	HRESULT hr;
 
 	CoInitialize(NULL);
 
 // 컴파일 옵션에서 중국은 뺐음 - KKM
-// 일본 넷마블 서비스 종료
-/*#ifdef _JAPAN
-
-	bCrypt = true;
-
-	CLSID clsid;
-	hr = ::CLSIDFromProgID( OLESTR("CryptCom.SimpleCrypt.1"), &clsid );
-
-	if( FAILED(hr) ) {
-		printf( "Please Install Netmarble_CryptCOM.\n" );
-		bCrypt = false;
-	}
-
-	if( bCrypt ) {
-
-		hr = CoCreateInstance(
-			clsid, 
-			NULL, 
-			CLSCTX_INPROC_SERVER,
-			IID_SIMPLECRYPT,
-			(void**)&g_pCrypt );
-
-		if( FAILED( hr ) ) {
-			MessageBox( NULL, "Please Install Netmarble_CryptCOM.\r\n\r\n", 0, 0 );
-			g_pCrypt = NULL;
-			CoUninitialize();
-			return;
-		}
-	}
-
-#endif*/
 
 	// patchinfo
 	FILE *pf = fopen( "patchinfo.txt", "r" );
@@ -202,9 +162,6 @@ void main()
 		if( g_bInitComplete == TRUE ) 
 		{
 			g_auth.Run();
-#ifdef USE_PROMOTOR_FRONT_SERVER
-			g_clPromoterManager.Action();
-#endif
 		}
 
 		if( kbhit() ) 

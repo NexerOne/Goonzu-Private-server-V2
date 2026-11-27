@@ -6,14 +6,12 @@
 
 #include "../../DBManager/AccountDBManager/AccountDBMsg.h"
 
-#define MAX_SBSLOGIN_NUMBER				9
 
 class AuthUserList;
 class AccountDBProcess;
 class AuthGameProtocol;
 class AuthFrontProtocol;
 class AgentProcess;
-class CGash;
 class CUserManager;
 
 //extern AuthUserList			g_authUserList;
@@ -21,7 +19,6 @@ extern AccountDBProcess		g_accountDB;
 extern AuthGameProtocol		g_agp;
 extern AuthFrontProtocol	g_afp;
 extern AgentProcess			g_agent;
-extern CGash				g_gash;
 
 extern BOOL					g_bInitReady;						// 초기화 준비가 됨 
 extern BOOL					g_bInitComplete;					// 초기화 완료 됨 
@@ -31,7 +28,6 @@ extern SI32					g_siServerID;
 extern CUserManager			g_usermanager;
 
 // 한게임 전용 서비스 코드
-extern SI32					g_nServiceCode;
 
 class cFront : public ITZPerson
 {
