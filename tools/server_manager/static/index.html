@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luminary V2 — Unified Server Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">GZ</div>
+        <div>
+          <div class="brand-title">Luminary V2</div>
+          <div class="brand-sub">Unified Server Manager</div>
+        </div>
+      </div>
+
+      <div class="cluster-pill-box">
+        <div class="cluster-status-row">
+          <span class="dot" id="cluster-dot"></span>
+          <span id="cluster-state-text">OFFLINE</span>
+          <span class="badge-muted" id="game-version-badge">v---</span>
+        </div>
+        <div class="master-link-row">
+          <span class="mini-dot" id="master-dot"></span>
+          <span id="master-link-text">Master TCP: Disconnected</span>
+        </div>
+      </div>
+
+      <div class="cluster-actions">
+        <button class="btn btn-primary" id="btn-start-all">Start Cluster</button>
+        <button class="btn btn-danger" id="btn-stop-all">Stop Cluster</button>
+        <button class="btn btn-warn" id="btn-open-graceful">Graceful Restart...</button>
+      </div>
+
+      <nav class="nav-menu" id="nav-menu">
+        <button class="nav-item active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-item" data-tab="services">Services &amp; Logs</button>
+        <button class="nav-item" data-tab="admin">Admin &amp; GM</button>
+        <button class="nav-item" data-tab="database">Database &amp; Accounts</button>
+        <button class="nav-item" data-tab="config">Config &amp; Network</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Services: <strong id="side-services-up">0 / 8</strong></div>
+        <div>Players: <strong id="side-players">0</strong></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="op-banner hidden" id="op-banner">
+        <div class="op-info">
+          <strong id="op-phase">Working...</strong>
+          <span id="op-countdown" class="op-countdown"></span>
+        </div>
+        <div class="op-progress-wrap">
+          <div class="op-progress-bar" id="op-progress-bar"></div>
+        </div>
+        <button class="btn btn-sm btn-danger hidden" id="btn-cancel-graceful">Cancel Countdown</button>
+      </div>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <header class="page-header">
+          <div>
+            <h1>Cluster Overview</h1>
+            <p class="muted">Real-time health telemetry across all 8 Luminary services</p>
+          </div>
+          <div class="state-badges">
+            <span class="pill" id="pill-maint">Logins: Open</span>
+            <span class="pill" id="pill-bonus-exp">EXP Bonus: Off</span>
+            <span class="pill" id="pill-bonus-make">Craft Bonus: Off</span>
+          </div>
+        </header>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Services Online</div>
+            <div class="kpi-value" id="kpi-services">0 / 8</div>
+            <div class="kpi-sub" id="kpi-services-sub">All services stopped</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Online Players</div>
+            <div class="kpi-value" id="kpi-players">0</div>
+            <div class="kpi-sub" id="kpi-players-sub">Peak: 0 | NPCs: 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">GameServer Tick</div>
+            <div class="kpi-value" id="kpi-fps">0 FPS</div>
+            <div class="kpi-sub" id="kpi-db-init">DB Init: Waiting</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Database Health</div>
+            <div class="kpi-value" id="kpi-db-latency">-- ms</div>
+            <div class="kpi-sub" id="kpi-sql-status">Checking SQL Server...</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Cluster Resource</div>
+            <div class="kpi-value" id="kpi-ram">0 MB</div>
+            <div class="kpi-sub" id="kpi-cpu">CPU: 0.0%</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Service Health Matrix</h2>
+            <button class="btn btn-sm" id="btn-goto-logs">Open Live Logs</button>
+          </div>
+          <div class="matrix-grid" id="dashboard-matrix"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Online Players (<span id="online-count-badge">0</span>)</h2>
+            <span class="muted">Live snapshot synced from GameServer every 2s</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Character</th>
+                  <th>Account</th>
+                  <th>Level</th>
+                  <th>Map</th>
+                  <th>Coords</th>
+                  <th>Gold</th>
+                  <th>GM</th>
+                  <th>IP</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="online-players-body">
+                <tr><td colspan="9" class="empty-cell">No online players</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SERVICES & LOGS -->
+      <section class="tab-panel" id="tab-services">
+        <header class="page-header">
+          <div>
+            <h1>Services &amp; Unified Log Viewer</h1>
+            <p class="muted">Headless process control and real-time filtered stdout/file log stream</p>
+          </div>
+        </header>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Cluster Processes (Boot Tier Order)</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Service</th>
+                  <th>Status</th>
+                  <th>PID</th>
+                  <th>CPU %</th>
+                  <th>RAM</th>
+                  <th>Ports</th>
+                  <th>Uptime</th>
+                  <th>Controls</th>
+                </tr>
+              </thead>
+              <tbody id="services-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Real-Time Unified Logs</h2>
+            <div class="log-controls">
+              <select id="log-service-filter">
+                <option value="all">All Services</option>
+                <option value="ServerAgent">ServerAgent</option>
+                <option value="MasterServer">MasterServer</option>
+                <option value="LogDBManager">LogDBManager</option>
+                <option value="AccountDBManager">AccountDBManager</option>
+                <option value="GameDBManager">GameDBManager</option>
+                <option value="AuthServer">AuthServer</option>
+                <option value="FrontServer">FrontServer</option>
+                <option value="GameServer">GameServer</option>
+                <option value="MasterClient">MasterClient</option>
+                <option value="Manager">Manager</option>
+              </select>
+              <select id="log-level-filter">
+                <option value="ALL">All Levels</option>
+                <option value="INFO">INFO</option>
+                <option value="WARN">WARN</option>
+                <option value="ERROR">ERROR</option>
+              </select>
+              <input type="text" id="log-search" placeholder="Filter log text...">
+              <label class="checkbox-inline"><input type="checkbox" id="log-autoscroll" checked> Auto-scroll</label>
+              <button class="btn btn-sm" id="btn-clear-logs">Clear</button>
+              <a class="btn btn-sm" href="/api/logs/download" target="_blank">Download</a>
+            </div>
+          </div>
+          <div class="log-viewer" id="log-viewer"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ADMIN & GM -->
+      <section class="tab-panel" id="tab-admin">
+        <header class="page-header">
+          <div>
+            <h1>Admin &amp; GM Controls</h1>
+            <p class="muted">Native MasterServer TCP GMOrder controls, moderation, and hot-reload</p>
+          </div>
+        </header>
+
+        <div class="two-col">
+          <div class="panel">
+            <h2>Server Announcement</h2>
+            <div class="form-row">
+              <input type="text" id="announce-text" placeholder="Announcement message to all players...">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btn-announce-nt">Send Notice (/nt)</button>
+              <button class="btn btn-warn" id="btn-announce-admin">Admin Banner (/ntadmin)</button>
+            </div>
+            <div class="preset-row">
+              <button class="btn btn-xs preset-msg" data-msg="Welcome to Luminary Global!">Welcome</button>
+              <button class="btn btn-xs preset-msg" data-msg="Scheduled server maintenance starting soon.">Maint Warning</button>
+              <button class="btn btn-xs preset-msg" data-msg="Bonus EXP event is now active!">Event Active</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Maintenance &amp; Events</h2>
+            <div class="control-group">
+              <span class="label-inline">Maintenance Mode:</span>
+              <button class="btn btn-warn btn-sm" id="btn-maint-on">Lock Logins (/block)</button>
+              <button class="btn btn-primary btn-sm" id="btn-maint-off">Open World (/unblock)</button>
+              <button class="btn btn-danger btn-sm" id="btn-kick-all">Disconnect All (/out)</button>
+            </div>
+            <div class="control-group">
+              <span class="label-inline">Battle EXP Bonus:</span>
+              <button class="btn btn-sm" data-bonus="exp" data-on="1">Enable (/sbonus)</button>
+              <button class="btn btn-sm" data-bonus="exp" data-on="0">Disable (/ebonus)</button>
+            </div>
+            <div class="control-group">
+              <span class="label-inline">Craft Bonus:</span>
+              <button class="btn btn-sm" data-bonus="make" data-on="1">Enable (/smakebonus)</button>
+              <button class="btn btn-sm" data-bonus="make" data-on="0">Disable (/emakebonus)</button>
+            </div>
+            <div class="control-group">
+              <span class="label-inline">Koinobory Event:</span>
+              <button class="btn btn-sm" data-bonus="koinobory" data-on="1">Start</button>
+              <button class="btn btn-sm" data-bonus="koinobory" data-on="0">End</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Player Moderation</h2>
+            <div class="form-grid">
+              <label>Character Name <input type="text" id="mod-char-name" placeholder="Exact character name"></label>
+              <label>Ban Days (0 = Perm) <input type="number" id="mod-ban-days" value="1" min="0" max="10"></label>
+            </div>
+            <div class="form-row">
+              <label>Reason <input type="text" id="mod-ban-reason" value="Rule violation"></label>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-warn" id="btn-player-kick">Kick Player</button>
+              <button class="btn btn-danger" id="btn-player-ban">Ban Account</button>
+              <button class="btn btn-primary" id="btn-player-unban">Unban</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Hot-Reload Data &amp; Configs</h2>
+            <p class="muted">Safely reload runtime tables without restarting GameServer or MasterServer</p>
+            <div class="btn-wrap">
+              <button class="btn btn-primary reload-btn" data-target="all">Reload All Game Data</button>
+              <button class="btn reload-btn" data-target="boxitem">Reload Box Items</button>
+              <button class="btn reload-btn" data-target="reward">Reload Reward List</button>
+              <button class="btn reload-btn" data-target="kingguri">Reload KingGuri Event</button>
+              <button class="btn reload-btn" data-target="global">Reload GlobalValue</button>
+              <button class="btn reload-btn" data-target="master">Reload Master accessip/version</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Raw GMOrder Console</h2>
+          <div class="form-row-inline">
+            <input type="text" id="gm-raw-input" placeholder="/nt Server message...">
+            <button class="btn btn-primary" id="btn-gm-send">Execute</button>
+          </div>
+          <div class="gm-console-out" id="gm-console-out">Ready. Commands are sent natively over TCP to MasterServer:8200.</div>
+        </div>
+      </section>
+
+      <!-- TAB 4: DATABASE & ACCOUNTS -->
+      <section class="tab-panel" id="tab-database">
+        <header class="page-header">
+          <div>
+            <h1>Database Health &amp; Accounts</h1>
+            <p class="muted">SQL Server instance telemetry, provisioning status, and account administration</p>
+          </div>
+          <button class="btn" id="btn-refresh-db">Refresh DB Health</button>
+        </header>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>SQL Server Instance (<span id="db-server-name">--</span>)</h2>
+            <span class="badge-muted" id="db-meta-badge">Probing...</span>
+          </div>
+          <div class="db-cards" id="db-cards"></div>
+          <div class="alert-box hidden" id="db-alert-box"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h2>Create Account</h2>
+            <div class="form-grid">
+              <label>Account ID <input type="text" id="acc-new-id" placeholder="username"></label>
+              <label>Password <input type="password" id="acc-new-pw" placeholder="password"></label>
+              <label>GM Level <input type="number" id="acc-new-gm" value="0" min="0" max="110"></label>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btn-create-account">Create Account</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Account Directory</h2>
+              <div class="form-row-inline">
+                <input type="text" id="acc-search" placeholder="Search ID...">
+                <button class="btn btn-sm" id="btn-search-accounts">Search</button>
+              </div>
+            </div>
+            <div class="table-wrap compact-table">
+              <table>
+                <thead><tr><th>IDNum</th><th>Account</th><th>GM</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="accounts-body"><tr><td colspan="5" class="empty-cell">Click Search or Refresh</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Character Directory</h2>
+            <div class="form-row-inline">
+              <input type="text" id="char-search" placeholder="Search character name...">
+              <button class="btn btn-sm" id="btn-search-chars">Search</button>
+            </div>
+          </div>
+          <div class="table-wrap compact-table">
+            <table>
+              <thead><tr><th>PersonID</th><th>Name</th><th>Level</th><th>Money</th><th>Map</th></tr></thead>
+              <tbody id="chars-body"><tr><td colspan="5" class="empty-cell">Click Search to query GameDB</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CONFIG & NETWORK -->
+      <section class="tab-panel" id="tab-config">
+        <header class="page-header">
+          <div>
+            <h1>Configuration &amp; Network Sync</h1>
+            <p class="muted">Manage serverinfo.txt, versioninfo.txt, accessip.txt, Setting.ini, and PatchInfo.txt</p>
+          </div>
+        </header>
+
+        <div class="panel">
+          <h2>One-Click Cluster IP &amp; Path Sync</h2>
+          <p class="muted">Updates PublicIP / PrivateIP and normalizes all ExecFile paths to this repository (automatic .bak backups)</p>
+          <div class="form-grid">
+            <label>Public IP (Clients) <input type="text" id="sync-public-ip" value="127.0.0.1"></label>
+            <label>Private IP (IPC) <input type="text" id="sync-private-ip" value="127.0.0.1"></label>
+            <label>SQL DB IP <input type="text" id="sync-db-ip" value="127.0.0.1"></label>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-sync-ip">Sync IPs &amp; Paths</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Config File Editor</h2>
+            <div class="form-row-inline">
+              <select id="cfg-file-select">
+                <option value="serverinfo">MasterServer/serverinfo.txt</option>
+                <option value="versioninfo">MasterServer/versioninfo.txt</option>
+                <option value="accessip">MasterServer/accessip.txt</option>
+                <option value="logdb_ini">LogDBManager/Setting.ini</option>
+                <option value="patchinfo">FrontServer/PatchInfo.txt</option>
+              </select>
+              <button class="btn btn-sm" id="btn-cfg-load">Reload</button>
+              <button class="btn btn-primary btn-sm" id="btn-cfg-save">Save File</button>
+            </div>
+          </div>
+          <div class="muted" id="cfg-file-path"></div>
+          <textarea id="cfg-editor" class="code-editor" spellcheck="false"></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- GRACEFUL RESTART MODAL -->
+  <div class="modal-backdrop hidden" id="graceful-modal">
+    <div class="modal">
+      <h2>Graceful Cluster Shutdown / Restart</h2>
+      <p class="muted">Locks logins (/block), broadcasts countdown notices (/nt), disconnects players cleanly (/out), stops all services in reverse order, and optionally restarts.</p>
+      <div class="form-row">
+        <label>Countdown Seconds
+          <input type="number" id="graceful-sec" value="30" min="0" max="600">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Broadcast Message
+          <input type="text" id="graceful-msg" value="Server restarting for maintenance">
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="checkbox-inline">
+          <input type="checkbox" id="graceful-restart-chk" checked> Restart cluster automatically after stop
+        </label>
+      </div>
+      <div class="btn-row right">
+        <button class="btn" id="btn-graceful-close">Cancel</button>
+        <button class="btn btn-warn" id="btn-graceful-confirm">Begin Countdown</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
