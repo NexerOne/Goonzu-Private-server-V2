@@ -1,0 +1,466 @@
+"""HTTP REST API, SSE event stream, and static dashboard server."""
+
+from __future__ import annotations
+
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import mimetypes
+from pathlib import Path
+import queue
+import threading
+import time
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+from .config import (
+    CONFIG_FILES,
+    LOG_DIR,
+    RUNTIME_DIR,
+    STATIC_DIR,
+    load_manager_config,
+    parse_latest_version,
+    parse_serverinfo,
+    parse_setting_ini,
+    read_config_file,
+    read_live_telemetry,
+    save_manager_config,
+    sync_ip_and_paths,
+    write_config_file,
+)
+from .db_client import DbClient
+from .log_aggregator import LogAggregator
+from .master_client import MasterProtocolClient
+from .process_manager import ProcessManager
+
+
+class ManagerContext:
+    """Holds shared backend services for HTTP handlers."""
+
+    def __init__(self, master_host: str | None = None, master_port: int | None = None) -> None:
+        cfg = load_manager_config()
+        self.logs = LogAggregator(LOG_DIR, RUNTIME_DIR)
+        self.master = MasterProtocolClient(
+            host=master_host or str(cfg.get("master_host", "127.0.0.1")),
+            port=int(master_port or cfg.get("master_port", 8200)),
+            logs=self.logs,
+            world_id=int(cfg.get("world_id", 1)),
+        )
+        self.procs = ProcessManager(self.logs, self.master)
+        self.db = DbClient()
+
+    def build_status(self) -> dict[str, Any]:
+        services = self.procs.get_services_status()
+        running_count = sum(1 for s in services if s["running"])
+        total_cpu = round(sum(float(s["cpu_percent"]) for s in services), 1)
+        total_ram = round(sum(float(s["ram_mb"]) for s in services), 1)
+        game_live = read_live_telemetry()
+        master_snap = self.master.get_snapshot()
+        db_health = self.db.get_health(force=False)
+        op = self.procs.get_cluster_op()
+
+        game_running = any(s["name"] == "GameServer" and s["running"] for s in services)
+        maint_state = game_live.get("maintenance_state", -1) if game_live else -1
+
+        if op["active"]:
+            cluster_state = op["mode"].upper()
+        elif running_count == 0:
+            cluster_state = "OFFLINE"
+        elif game_running and maint_state == 2:
+            cluster_state = "MAINTENANCE"
+        elif running_count == len(services) and (not game_live or game_live.get("db_init_complete", True)):
+            cluster_state = "ONLINE"
+        else:
+            cluster_state = "PARTIAL"
+
+        # Merge FPS / users / DB latency from GameServer LiveTelemetry + MasterServer refresh
+        world0 = ((master_snap.get("refresh") or {}).get("worlds") or [{}])[0] if master_snap.get("refresh") else {}
+        fps = (game_live or {}).get("fps") if game_live else world0.get("fps", 0)
+        user_count = (game_live or {}).get("user_count") if game_live else world0.get("user_num", 0)
+        max_user_count = (game_live or {}).get("max_user_count") if game_live else world0.get("max_user_num", 0)
+        npc_count = (game_live or {}).get("npc_count") if game_live else world0.get("npc_num", 0)
+        db_latency = (game_live or {}).get("db_latency") if game_live else world0.get("db_latency", 0)
+
+        return {
+            "timestamp": time.time(),
+            "cluster_state": cluster_state,
+            "running_count": running_count,
+            "total_count": len(services),
+            "total_cpu_percent": total_cpu,
+            "total_ram_mb": total_ram,
+            "operation": op,
+            "services": services,
+            "telemetry": {
+                "fps": int(fps or 0),
+                "user_count": int(user_count or 0),
+                "max_user_count": int(max_user_count or 0),
+                "npc_count": int(npc_count or 0),
+                "db_latency_ms": int(db_latency or 0),
+                "maintenance_mode": maint_state == 2,
+                "bonus_exp": bool((game_live or {}).get("bonus_exp", False)),
+                "bonus_make": bool((game_live or {}).get("bonus_make", False)),
+                "db_init_complete": bool((game_live or {}).get("db_init_complete", False)),
+                "players": (game_live or {}).get("players", []),
+            },
+            "master_protocol": master_snap,
+            "db_health": db_health,
+            "game_version": parse_latest_version(),
+        }
+
+    def close(self) -> None:
+        self.master.stop()
+        self.logs.stop()
+
+
+def make_handler(ctx: ManagerContext):
+    """Create HTTP request handler bound to ManagerContext."""
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+            return
+
+        def _send_json(self, payload: Any, status: int = 200) -> None:
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _read_json(self) -> dict[str, Any]:
+            length = int(self.headers.get("Content-Length", "0") or 0)
+            if length <= 0:
+                return {}
+            raw = self.rfile.read(length)
+            data = json.loads(raw.decode("utf-8"))
+            return data if isinstance(data, dict) else {}
+
+        def do_GET(self) -> None:  # noqa: N802
+            parsed = urlparse(self.path)
+            path = parsed.path
+            qs = parse_qs(parsed.query)
+
+            if path == "/api/status":
+                self._send_json(ctx.build_status())
+                return
+
+            if path == "/api/events":
+                self._handle_sse()
+                return
+
+            if path == "/api/logs":
+                service = (qs.get("service") or ["all"])[0]
+                level = (qs.get("level") or ["ALL"])[0]
+                q = (qs.get("q") or [""])[0]
+                since_id = int((qs.get("since_id") or ["0"])[0] or 0)
+                limit = int((qs.get("limit") or ["300"])[0] or 300)
+                entries = ctx.logs.query(service=service, level=level, q=q, since_id=since_id, limit=limit)
+                self._send_json({"entries": entries})
+                return
+
+            if path == "/api/logs/download":
+                entries = ctx.logs.query(limit=4000)
+                txt = "\n".join(f"[{e['ts']}] [{e['service']}] [{e['level']}] {e['message']}" for e in entries) + "\n"
+                raw = txt.encode("utf-8")
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.send_header("Content-Disposition", 'attachment; filename="goonzu_cluster.log"')
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+
+            if path == "/api/players":
+                live = read_live_telemetry() or {}
+                self._send_json({"players": live.get("players", [])})
+                return
+
+            if path == "/api/db/health":
+                force = (qs.get("force") or ["0"])[0] == "1"
+                self._send_json(ctx.db.get_health(force=force))
+                return
+
+            if path == "/api/db/accounts":
+                q = (qs.get("q") or [""])[0]
+                self._send_json(ctx.db.list_accounts(query=q))
+                return
+
+            if path == "/api/db/characters":
+                q = (qs.get("q") or [""])[0]
+                self._send_json(ctx.db.list_characters(query=q))
+                return
+
+            if path == "/api/config":
+                self._send_json(
+                    {
+                        "manager": load_manager_config(),
+                        "serverinfo": parse_serverinfo(),
+                        "setting_ini": parse_setting_ini(),
+                        "latest_version": parse_latest_version(),
+                        "files": {k: str(v) for k, v in CONFIG_FILES.items()},
+                    }
+                )
+                return
+
+            if path == "/api/config/file":
+                key = (qs.get("key") or ["serverinfo"])[0]
+                try:
+                    fpath, content = read_config_file(key)
+                    self._send_json({"ok": True, "key": key, "path": fpath, "content": content})
+                except KeyError as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=404)
+                return
+
+            self._serve_static(path)
+
+        def do_POST(self) -> None:  # noqa: N802
+            parsed = urlparse(self.path)
+            path = parsed.path
+            try:
+                body = self._read_json()
+            except Exception as exc:
+                self._send_json({"ok": False, "error": f"Invalid JSON: {exc}"}, status=400)
+                return
+
+            if path == "/api/cluster/start":
+                ok, msg = ctx.procs.start_all_async()
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 409)
+                return
+
+            if path == "/api/cluster/stop":
+                ok, msg = ctx.procs.stop_all_async()
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 409)
+                return
+
+            if path == "/api/cluster/restart":
+                ok, msg = ctx.procs.graceful_restart_async(countdown_sec=0, message="Server restarting", restart=True)
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 409)
+                return
+
+            if path == "/api/cluster/graceful-restart":
+                sec = int(body.get("countdown_sec", 30))
+                msg_text = str(body.get("message", "Server restarting for maintenance"))
+                restart = bool(body.get("restart", True))
+                ok, msg = ctx.procs.graceful_restart_async(countdown_sec=sec, message=msg_text, restart=restart)
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 409)
+                return
+
+            if path == "/api/cluster/graceful-cancel":
+                ok, msg = ctx.procs.cancel_graceful_restart()
+                self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path.startswith("/api/service/"):
+                parts = [p for p in path.split("/") if p]
+                if len(parts) == 4:
+                    _, _, svc_name, action = parts
+                    if action == "start":
+                        ok, msg = ctx.procs.start_service(svc_name)
+                    elif action == "stop":
+                        ok, msg = ctx.procs.stop_service(svc_name)
+                    elif action == "restart":
+                        ok, msg = ctx.procs.restart_service(svc_name)
+                    elif action == "window":
+                        ok, msg = ctx.procs.toggle_window(svc_name, bool(body.get("visible", True)))
+                    else:
+                        self._send_json({"ok": False, "error": "Unknown service action"}, status=404)
+                        return
+                    self._send_json({"ok": ok, "message": msg}, status=200 if ok else 400)
+                    return
+
+            if path == "/api/logs/clear":
+                ctx.logs.clear()
+                self._send_json({"ok": True})
+                return
+
+            if path == "/api/admin/announce":
+                message = str(body.get("message", "")).strip()
+                if not message:
+                    self._send_json({"ok": False, "error": "Message cannot be empty"}, status=400)
+                    return
+                mode = "ntadmin" if body.get("mode") == "ntadmin" else "nt"
+                ok, msg = ctx.master.send_gm_order(f"/{mode} {message}")
+                self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/admin/maintenance":
+                enabled = bool(body.get("enabled", True))
+                ok, msg = ctx.master.send_gm_order("/block" if enabled else "/unblock")
+                if ok and enabled and body.get("kick_all"):
+                    ctx.master.send_gm_order("/out")
+                self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/admin/bonus":
+                btype = str(body.get("type", "exp")).lower()
+                enabled = bool(body.get("enabled", True))
+                cmd_map = {
+                    ("exp", True): "/sbonus",
+                    ("exp", False): "/ebonus",
+                    ("make", True): "/smakebonus",
+                    ("make", False): "/emakebonus",
+                    ("koinobory", True): "/skoinobory",
+                    ("koinobory", False): "/ekoinobory",
+                }
+                cmd = cmd_map.get((btype, enabled))
+                if not cmd:
+                    self._send_json({"ok": False, "error": "Unsupported bonus type"}, status=400)
+                    return
+                ok, msg = ctx.master.send_gm_order(cmd)
+                self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/admin/player/kick":
+                name = str(body.get("name", "")).strip().replace(" ", "_")
+                if not name:
+                    self._send_json({"ok": False, "error": "Character name required"}, status=400)
+                    return
+                ok, msg = ctx.master.send_gm_order(f"/userkick {name}")
+                self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/admin/player/ban":
+                name = str(body.get("name", "")).strip().replace(" ", "_")
+                days = int(body.get("days", 1))
+                reason = str(body.get("reason", "Admin ban")).strip() or "Admin ban"
+                if not name:
+                    self._send_json({"ok": False, "error": "Character name required"}, status=400)
+                    return
+                ok, msg = ctx.master.send_gm_order(f"/userblock {name} {days} {reason}")
+                self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/admin/player/unban":
+                name = str(body.get("name", "")).strip().replace(" ", "_")
+                if not name:
+                    self._send_json({"ok": False, "error": "Character name required"}, status=400)
+                    return
+                ok, msg = ctx.master.send_gm_order(f"/userunblock {name}")
+                self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/admin/reload":
+                target = str(body.get("target", "all")).strip().lower()
+                if target == "master":
+                    ok, msg = ctx.master.send_gm_order("/reload_master")
+                else:
+                    allowed = {"all", "boxitem", "reward", "kingguri", "global"}
+                    if target not in allowed:
+                        self._send_json({"ok": False, "error": f"Unknown reload target: {target}"}, status=400)
+                        return
+                    ok, msg = ctx.master.send_gm_order(f"/reload {target}")
+                self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/admin/gm-command":
+                cmd = str(body.get("command", "")).strip()
+                if not cmd.startswith("/"):
+                    self._send_json({"ok": False, "error": "Commands must start with /"}, status=400)
+                    return
+                ok, msg = ctx.master.send_gm_order(cmd)
+                self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/db/accounts":
+                res = ctx.db.create_account(
+                    account_id=str(body.get("account_id", "")),
+                    password=str(body.get("password", "")),
+                    gm_level=int(body.get("gm_level", 0)),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/db/accounts/update":
+                res = ctx.db.update_account(
+                    account_id=str(body.get("account_id", "")),
+                    gm_level=body.get("gm_level"),
+                    banned=body.get("banned"),
+                )
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/config/manager":
+                saved = save_manager_config(body)
+                self._send_json({"ok": True, "manager": saved})
+                return
+
+            if path == "/api/config/sync-ip":
+                try:
+                    res = sync_ip_and_paths(
+                        public_ip=str(body.get("public_ip", "127.0.0.1")),
+                        private_ip=body.get("private_ip"),
+                        db_ip=body.get("db_ip"),
+                    )
+                    ctx.logs.append("Manager", f"Synced cluster IPs -> {res['public_ip']} (DB={res['db_ip']})", source="manager")
+                    self._send_json({"ok": True, "result": res})
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=400)
+                return
+
+            if path == "/api/config/file":
+                key = str(body.get("key", ""))
+                content = str(body.get("content", ""))
+                try:
+                    fpath = write_config_file(key, content)
+                    ctx.logs.append("Manager", f"Saved config file: {key} ({fpath})", source="manager")
+                    self._send_json({"ok": True, "path": fpath})
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=400)
+                return
+
+            self._send_json({"ok": False, "error": f"Not found: {path}"}, status=404)
+
+        def _handle_sse(self) -> None:
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "keep-alive")
+            self.end_headers()
+
+            sub = ctx.logs.subscribe()
+            last_status = 0.0
+            try:
+                while True:
+                    now = time.monotonic()
+                    if now - last_status >= 1.5:
+                        snap = f"event: status\ndata: {json.dumps(ctx.build_status())}\n\n".encode("utf-8")
+                        self.wfile.write(snap)
+                        self.wfile.flush()
+                        last_status = now
+                    try:
+                        msg = sub.get(timeout=0.3)
+                        self.wfile.write(msg.encode("utf-8"))
+                        self.wfile.flush()
+                    except queue.Empty:
+                        continue
+            except (BrokenPipeError, ConnectionResetError, OSError):
+                pass
+            finally:
+                ctx.logs.unsubscribe(sub)
+
+        def _serve_static(self, req_path: str) -> None:
+            rel = "index.html" if req_path in ("/", "") else req_path.lstrip("/")
+            candidate = (STATIC_DIR / rel).resolve()
+            if not str(candidate).startswith(str(STATIC_DIR.resolve())) or not candidate.is_file():
+                self.send_error(HTTPStatus.NOT_FOUND, "Not found")
+                return
+            mime, _ = mimetypes.guess_type(str(candidate))
+            raw = candidate.read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", f"{mime or 'application/octet-stream'}; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+
+    return Handler
+
+
+def create_server(host: str = "127.0.0.1", port: int = 9090, ctx: ManagerContext | None = None) -> tuple[ThreadingHTTPServer, ManagerContext]:
+    """Instantiate the ThreadingHTTPServer and its shared ManagerContext."""
+    shared = ctx or ManagerContext()
+    httpd = ThreadingHTTPServer((host, port), make_handler(shared))
+    return httpd, shared
