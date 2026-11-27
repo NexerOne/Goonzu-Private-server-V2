@@ -137,7 +137,7 @@ DEFAULT_MANAGER_CONFIG: dict[str, Any] = {
     "db_user": "GZServer",
     "db_password": "um7aZd/",
     "account_db": "GZAccountDB",
-    "game_db": "GoonZuAsia",
+    "game_db": "GoonzuSpecial01",
     "log_db": "GameLog",
 }
 

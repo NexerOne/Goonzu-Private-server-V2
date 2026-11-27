@@ -33,8 +33,8 @@ ExecFile	= "C:\Users\abovevm\Documents\GZ Server Setup\Goonzu Private server V2\
 
 [AccountDB]
 ServerID		=	4
-PublicIP	= 127.0.0.1
-PrivateIP	= 127.0.0.1
+PublicIP	= .\SQLEXPRESS
+PrivateIP	= .\SQLEXPRESS
 Database		=	GZAccountDB
 UserID			=	GZServer
 UserPW			=	um7aZd/
@@ -70,17 +70,17 @@ ExecFile	= "C:\Users\abovevm\Documents\GZ Server Setup\Goonzu Private server V2\
 [GameDB]
 ServerID		=	102
 WorldID			=	1
-PublicIP	= 127.0.0.1
-PrivateIP	= 127.0.0.1
-Database		=	GoonZuAsia
+PublicIP	= .\SQLEXPRESS
+PrivateIP	= .\SQLEXPRESS
+Database		=	GoonzuSpecial01
 UserID			=	GZServer
 UserPW			=	um7aZd/
 
 [LogDB]
 ServerID		=	103
 WorldID			=	1
-PublicIP	= 127.0.0.1
-PrivateIP	= 127.0.0.1
+PublicIP	= .\SQLEXPRESS
+PrivateIP	= .\SQLEXPRESS
 Database		=	GameLog
 UserID			=	GZServer
 UserPW			=	um7aZd/

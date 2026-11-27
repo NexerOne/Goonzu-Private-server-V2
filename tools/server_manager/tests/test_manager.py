@@ -115,7 +115,7 @@ class ConfigParserTests(unittest.TestCase):
         self.assertEqual(master["ServiceArea"], "ENGLISH")
         self.assertEqual(len(si["worlds"]), 1)
         ini = parse_setting_ini(CONFIG_FILES["logdb_ini"])
-        self.assertEqual(ini["LOGDB"]["ServerIP"], "127.0.0.1")
+        self.assertEqual(ini["LOGDB"]["ServerIP"], r".\SQLEXPRESS")
         self.assertEqual(parse_latest_version(CONFIG_FILES["versioninfo"]), 573)
 
 

@@ -40,7 +40,7 @@ class DbClient:
             "user": accdb_sec.get("UserID") or cfg.get("db_user", "GZServer"),
             "password": accdb_sec.get("UserPW") or cfg.get("db_password", "um7aZd/"),
             "account_db": accdb_sec.get("Database") or cfg.get("account_db", "GZAccountDB"),
-            "game_db": gamedb_sec.get("Database") or cfg.get("game_db", "GoonZuAsia"),
+            "game_db": gamedb_sec.get("Database") or cfg.get("game_db", "GoonzuSpecial01"),
             "log_db": logdb_sec.get("Database") or cfg.get("log_db", "GameLog"),
         }
 
@@ -261,8 +261,8 @@ SELECT TOP (@lim)
        ID AS account_id,
        GameMasterLevel AS gm_level,
        ISNULL(AccountStatus, 0) AS status,
-       BlockStartDate AS block_start,
-       BlockEndDate AS block_end
+       ISNULL(BlockMode, 0) AS block_mode,
+       ISNULL(BlockReason, '') AS block_reason
 FROM dbo.[{table}]
 WHERE (@q = '' OR ID LIKE '%' + @q + '%')
 ORDER BY IDNum DESC;
@@ -287,7 +287,7 @@ IF EXISTS (SELECT 1 FROM dbo.[{table}] WHERE ID = @id)
     SELECT -1 AS code;
 ELSE
 BEGIN
-    INSERT INTO dbo.[{table}] (ID, Password, GameMasterLevel, AccountStatus)
+    INSERT INTO dbo.[{table}] (ID, UserPW, GameMasterLevel, AccountStatus)
     VALUES (@id, @pw, @gm, 0);
     SELECT 1 AS code;
 END
@@ -337,14 +337,15 @@ IF OBJECT_ID('dbo.tbl_Person', 'U') IS NULL
     SELECT CAST(NULL AS INT) AS person_id WHERE 1 = 0;
 ELSE
     SELECT TOP (@lim)
-           PersonID AS person_id,
-           Name AS name,
-           ISNULL(Level, 1) AS level,
-           ISNULL(Money, 0) AS money,
-           ISNULL(MapIndex, 0) AS map_index
-    FROM dbo.tbl_Person
-    WHERE (@q = '' OR Name LIKE '%' + @q + '%')
-    ORDER BY Level DESC, PersonID ASC;
+           p.PersonID AS person_id,
+           p.Name AS name,
+           ISNULL(i.[Level], 1) AS level,
+           ISNULL(i.[Money], 0) AS money,
+           ISNULL(p.MapIndex, 0) AS map_index
+    FROM dbo.tbl_Person p
+    LEFT JOIN dbo.tbl_IP i ON p.PersonID = i.PersonID
+    WHERE (@q = '' OR p.Name LIKE '%' + @q + '%')
+    ORDER BY ISNULL(i.[Level], 1) DESC, p.PersonID ASC;
 """
         res = self._run_ps_sql(conn["game_db"], sql, {"lim": max(1, min(limit, 500)), "q": q})
         if not res.get("ok"):

@@ -14,7 +14,7 @@
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-#define REGULAR_SERVER	FALSE // TRUE¸é Á¤½Ä ¼­¹ö¿¡ ¿Ã¸®´Â »óÅÂ , FALSE¸é Å×½ºÆ® ¼­¹ö¿¡ ¿Ã¸®´Â »óÅÂ
+#define REGULAR_SERVER	FALSE // TRUEë©´ ì •ì‹ ì„œë²„ì— ì˜¬ë¦¬ëŠ” ìƒíƒœ , FALSEë©´ í…ŒìŠ¤íŠ¸ ì„œë²„ì— ì˜¬ë¦¬ëŠ” ìƒíƒœ
 
 RichODBC::RichODBC()
 {
@@ -42,7 +42,7 @@ RichODBC::~RichODBC()
 /*////////////////////////////////////////////////////////////////////
 Function Name : Destructor
 Param : N/A
-Desc : ¸Ş¸ğ¸® ÇØÁ¦
+Desc : ë©”ëª¨ë¦¬ í•´ì œ
 	   ////////////////////////////////////////////////////////////////////*/
 	   void RichODBC::ReleaseODBC()
 {
@@ -57,7 +57,7 @@ Desc : ¸Ş¸ğ¸® ÇØÁ¦
 /*////////////////////////////////////////////////////////////////////
 Function Name : Constructor
 Param : N/A
-Desc : ¸â¹ö º¯¼öµéÀÇ ÃÊ±âÈ­
+Desc : ë©¤ë²„ ë³€ìˆ˜ë“¤ì˜ ì´ˆê¸°í™”
 	   ////////////////////////////////////////////////////////////////////*/
 	   void RichODBC::InitODBC()
 {
@@ -102,7 +102,7 @@ Param2 : Server (char*) ex) "111.111.111.111"
 Param3 : Database (char*) ex) "TestDB"
 Param4 : USER ID (char*) ex) "sa"
 Param5 : Password (char*) ex) "password"
-Desc : Database¿¡ Á¢¼Ó
+Desc : Databaseì— ì ‘ì†
 	   return : void
 	   ////////////////////////////////////////////////////////////////////*/
 	   BOOL RichODBC::Connect(char *cDriver, char *cServer, char *cDatabase, char *cUserID, char *cPasswd)
@@ -153,7 +153,7 @@ BOOL RichODBC::ConnectProcess()
 		}
 	}
 
-	// ODBC È¯°æ ¼³Á¤À» À§ÇÑ ¸Ş¸ğ¸® ÇÒ´ç
+	// ODBC í™˜ê²½ ì„¤ì •ì„ ìœ„í•œ ë©”ëª¨ë¦¬ í• ë‹¹
 	// Allocate the ODBC environment and save handle.
 	m_retcode = SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, &m_henv);
 	if(!IsSuccess())
@@ -162,7 +162,7 @@ BOOL RichODBC::ConnectProcess()
 		return FALSE;
 	}
 
-	// ODBC È¯°æ ¼Ó¼º ¼³Á¤ (ODBC¹öÀü 3.0)
+	// ODBC í™˜ê²½ ì†ì„± ì„¤ì • (ODBCë²„ì „ 3.0)
 	// Notify ODBC that this is an ODBC 3.0 app.
 	m_retcode = SQLSetEnvAttr(m_henv, SQL_ATTR_ODBC_VERSION, (SQLPOINTER) SQL_OV_ODBC3, SQL_IS_INTEGER);
 	if(!IsSuccess())
@@ -171,7 +171,7 @@ BOOL RichODBC::ConnectProcess()
 		return FALSE;
 	}
 
-	// ODBC ¿¬°áÀ» À§ÇÑ ¸Ş¸ğ¸® ÇÒ´ç
+	// ODBC ì—°ê²°ì„ ìœ„í•œ ë©”ëª¨ë¦¬ í• ë‹¹
 	// Allocate ODBC connection handle and connect.
 	m_retcode = SQLAllocHandle(SQL_HANDLE_DBC, m_henv, &m_hdbc);
 	if(!IsSuccess())
@@ -180,7 +180,7 @@ BOOL RichODBC::ConnectProcess()
 		return FALSE;
 	}
 
-	// ODBC¸¦ ÀÌ¿ëÇÑ µ¥ÀÌÅÍº£ÀÌ½º¿ÍÀÇ ¿¬°á¼Ó¼º ¼³Á¤
+	// ODBCë¥¼ ì´ìš©í•œ ë°ì´í„°ë² ì´ìŠ¤ì™€ì˜ ì—°ê²°ì†ì„± ì„¤ì •
 	//Make sure that autocommit is set to ON.
 	m_retcode = SQLSetConnectAttr(m_hdbc,SQL_ATTR_AUTOCOMMIT,(void *)SQL_AUTOCOMMIT_ON,0);
 
@@ -190,9 +190,7 @@ BOOL RichODBC::ConnectProcess()
 	if(!IsSuccess())
 	{
 		CheckError( SQL_HANDLE_DBC, m_hdbc );
-		char szMessage[1024] = "";
-		sprintf(szMessage, "Connect Fail\n", m_cConnectionString);
-		MessageBox(NULL, szMessage, "SQLDriverConnect", MB_OK);
+		printf("[RichODBC] SQLDriverConnect failed (ret=%d)\n", (int)m_retcode);
 		return FALSE;
 	}
 
@@ -214,7 +212,7 @@ BOOL RichODBC::Reconnect()
 /*////////////////////////////////////////////////////////////////////
 Function Name : Prepare
 Param1 : N/A
-Desc : ´Ù¸¥ Äõ¸®¸¦ »ı¼ºÇÏ¿© ½ÇÇàÇÒ¶§ È£ÃâÇÑ´Ù.
+Desc : ë‹¤ë¥¸ ì¿¼ë¦¬ë¥¼ ìƒì„±í•˜ì—¬ ì‹¤í–‰í• ë•Œ í˜¸ì¶œí•œë‹¤.
 	   return : N/A
 	   ////////////////////////////////////////////////////////////////////*/
 	   void RichODBC::Prepare()
@@ -241,9 +239,9 @@ Desc : ´Ù¸¥ Äõ¸®¸¦ »ı¼ºÇÏ¿© ½ÇÇàÇÒ¶§ È£ÃâÇÑ´Ù.
 
 /*////////////////////////////////////////////////////////////////////
 Function Name : SetQuery
-Param1 : Äõ¸® (char*)
-Desc : ½ÇÇàÇÒ Äõ¸®¸¦ ÀÔ·Â¹ŞÀ½.
-	   return : int(¼º°ø½Ã ¾ç¼ö, ½ÇÆĞ½Ã À½¼ö)
+Param1 : ì¿¼ë¦¬ (char*)
+Desc : ì‹¤í–‰í•  ì¿¼ë¦¬ë¥¼ ì…ë ¥ë°›ìŒ.
+	   return : int(ì„±ê³µì‹œ ì–‘ìˆ˜, ì‹¤íŒ¨ì‹œ ìŒìˆ˜)
 	   ////////////////////////////////////////////////////////////////////*/
 	   int RichODBC::SetQuery(char *pszQuery)
 {
@@ -256,7 +254,7 @@ Desc : ½ÇÇàÇÒ Äõ¸®¸¦ ÀÔ·Â¹ŞÀ½.
 	m_pszQuery = new char[strlen(pszQuery) + 1];
 	*/
 //	if( sizeof(pszQuery) >= MAX_QUERY_SIZE )
-//		MessageBox(NULL, "Äõ¸®¸¦ ´ãÀ» ¹öÆÛÀÇ Å©±â°¡ ¸ğÀÚ¸¨´Ï´Ù.", "Error", MB_OK);
+//		MessageBox(NULL, "ì¿¼ë¦¬ë¥¼ ë‹´ì„ ë²„í¼ì˜ í¬ê¸°ê°€ ëª¨ìë¦…ë‹ˆë‹¤.", "Error", MB_OK);
 
 //	strncpy(m_pszQuery, pszQuery, MAX_QUERY_SIZE);
 	m_kQuery = pszQuery;
@@ -269,8 +267,8 @@ Desc : ½ÇÇàÇÒ Äõ¸®¸¦ ÀÔ·Â¹ŞÀ½.
 /*////////////////////////////////////////////////////////////////////
 Function Name : Disconnect
 Param1 : N/A
-Desc : Á¢¼ÓÀ» ÇØÁ¦ÇÏ°í DBÇÚµéÀ» ÇØÁ¦ ½ÃÄÑÁØ´Ù.
-	   return : int(¼º°ø½Ã ¾ç¼ö, ½ÇÆĞ½Ã À½¼ö)
+Desc : ì ‘ì†ì„ í•´ì œí•˜ê³  DBí•¸ë“¤ì„ í•´ì œ ì‹œì¼œì¤€ë‹¤.
+	   return : int(ì„±ê³µì‹œ ì–‘ìˆ˜, ì‹¤íŒ¨ì‹œ ìŒìˆ˜)
 	   ////////////////////////////////////////////////////////////////////*/
 	   int RichODBC::Disconnect()
 {
@@ -289,11 +287,11 @@ Desc : Á¢¼ÓÀ» ÇØÁ¦ÇÏ°í DBÇÚµéÀ» ÇØÁ¦ ½ÃÄÑÁØ´Ù.
 
 /*////////////////////////////////////////////////////////////////////
 Function Name : GetData
-Param1 : ÄÃ·³ ¹øÈ£
-Param2 : ¹Ş¾Æ¿Ã µ¥ÀÌÅÍÀÇ Å©±â
-Param3 : µ¥ÀÌÅÍ Æ÷ÀÎÅÍ 
-Desc	  : Äõ¸® ½ÇÇàÀ¸·Î ¾ò¾î¿Â µ¥ÀÌÅÍ¸¦ ¹Ş´Â´Ù.
-			return : int(¼º°ø½Ã ¾ç¼ö, ½ÇÆĞ½Ã À½¼ö)
+Param1 : ì»¬ëŸ¼ ë²ˆí˜¸
+Param2 : ë°›ì•„ì˜¬ ë°ì´í„°ì˜ í¬ê¸°
+Param3 : ë°ì´í„° í¬ì¸í„° 
+Desc	  : ì¿¼ë¦¬ ì‹¤í–‰ìœ¼ë¡œ ì–»ì–´ì˜¨ ë°ì´í„°ë¥¼ ë°›ëŠ”ë‹¤.
+			return : int(ì„±ê³µì‹œ ì–‘ìˆ˜, ì‹¤íŒ¨ì‹œ ìŒìˆ˜)
 			////////////////////////////////////////////////////////////////////*/
 			int RichODBC::GetData(int iColNo, void* pvData, long lDataSize)
 {
@@ -309,12 +307,12 @@ Desc	  : Äõ¸® ½ÇÇàÀ¸·Î ¾ò¾î¿Â µ¥ÀÌÅÍ¸¦ ¹Ş´Â´Ù.
 
 /*////////////////////////////////////////////////////////////////////
 Function Name : GetData
-Param1 : ÄÃ·³ ¹øÈ£
-Param2 : µ¥ÀÌÅÍ Å¸ÀÔ (SQL_INTEGER, SQL_BINARY, SQL_CHAR)
-Param3 : ¹Ş¾Æ¿Ã µ¥ÀÌÅÍÀÇ Å©±â
-Param4 : µ¥ÀÌÅÍ Æ÷ÀÎÅÍ 
-Desc : Äõ¸® ½ÇÇàÀ¸·Î ¾ò¾î¿Â µ¥ÀÌÅÍ¸¦ ¹Ş´Â´Ù.
-	   return : int(¼º°ø½Ã ¾ç¼ö, ½ÇÆĞ½Ã À½¼ö)
+Param1 : ì»¬ëŸ¼ ë²ˆí˜¸
+Param2 : ë°ì´í„° íƒ€ì… (SQL_INTEGER, SQL_BINARY, SQL_CHAR)
+Param3 : ë°›ì•„ì˜¬ ë°ì´í„°ì˜ í¬ê¸°
+Param4 : ë°ì´í„° í¬ì¸í„° 
+Desc : ì¿¼ë¦¬ ì‹¤í–‰ìœ¼ë¡œ ì–»ì–´ì˜¨ ë°ì´í„°ë¥¼ ë°›ëŠ”ë‹¤.
+	   return : int(ì„±ê³µì‹œ ì–‘ìˆ˜, ì‹¤íŒ¨ì‹œ ìŒìˆ˜)
 	   ////////////////////////////////////////////////////////////////////*/
 	   int RichODBC::GetData(int iColNo, int iType, void* pvData, long lDataSize)
 {
@@ -330,8 +328,8 @@ Desc : Äõ¸® ½ÇÇàÀ¸·Î ¾ò¾î¿Â µ¥ÀÌÅÍ¸¦ ¹Ş´Â´Ù.
 /*////////////////////////////////////////////////////////////////////
 Function Name : FetchData
 Param1 : N/A
-Desc : ´ÙÀ½ µ¥ÀÌÅÍ¸¦ Fetch½ÃÅ²´Ù.
-return : int(¼º°ø½Ã ¾ç¼ö, ½ÇÆĞ½Ã À½¼ö)
+Desc : ë‹¤ìŒ ë°ì´í„°ë¥¼ Fetchì‹œí‚¨ë‹¤.
+return : int(ì„±ê³µì‹œ ì–‘ìˆ˜, ì‹¤íŒ¨ì‹œ ìŒìˆ˜)
 ////////////////////////////////////////////////////////////////////*/
 int RichODBC::FetchData()
 {	
@@ -353,8 +351,8 @@ int RichODBC::FetchData()
 /*////////////////////////////////////////////////////////////////////
 Function Name : NextRecordSet
 Param1 : N/A
-Desc : ´ÙÀ½ ·¹ÄÚµå¼ÂÀ¸·Î ÀÌµ¿ÇÑ´Ù.
-	   return : int(¼º°ø½Ã ¾ç¼ö, ´õÀÌ»ó µ¥ÀÌÅÍ°¡ ¾øÀ»½Ã 0, ½ÇÆĞ½Ã À½¼ö)
+Desc : ë‹¤ìŒ ë ˆì½”ë“œì…‹ìœ¼ë¡œ ì´ë™í•œë‹¤.
+	   return : int(ì„±ê³µì‹œ ì–‘ìˆ˜, ë”ì´ìƒ ë°ì´í„°ê°€ ì—†ì„ì‹œ 0, ì‹¤íŒ¨ì‹œ ìŒìˆ˜)
 	   ////////////////////////////////////////////////////////////////////*/
 	   int RichODBC::NextRecordSet()
 {
@@ -373,8 +371,8 @@ Desc : ´ÙÀ½ ·¹ÄÚµå¼ÂÀ¸·Î ÀÌµ¿ÇÑ´Ù.
 /*////////////////////////////////////////////////////////////////////
 Function Name : ExecSQL
 Param1 : N/A
-Desc : ¼ÂÆÃµÈ Äõ¸®¸¦ ½ÇÇàÇÑ´Ù.
-	   return : int(¼º°ø½Ã ¾ç¼ö, ½ÇÆĞ½Ã À½¼ö)
+Desc : ì…‹íŒ…ëœ ì¿¼ë¦¬ë¥¼ ì‹¤í–‰í•œë‹¤.
+	   return : int(ì„±ê³µì‹œ ì–‘ìˆ˜, ì‹¤íŒ¨ì‹œ ìŒìˆ˜)
 	   ////////////////////////////////////////////////////////////////////*/
 	   int RichODBC::ExecSQL()
 {
@@ -399,8 +397,8 @@ Desc : ¼ÂÆÃµÈ Äõ¸®¸¦ ½ÇÇàÇÑ´Ù.
 /*////////////////////////////////////////////////////////////////////
 Function Name : IsSuccess
 Param1 : N/A
-Desc : ODBC°ü·Ã ¸í·ÉÀÌ ¼º°øÇß´ÂÁö ½ÇÆĞÇß´ÂÁö ÆÇ´ÜÇÑ´Ù.
-	   return : BOOL (¼º°ø½Ã TRUE, ½ÇÆĞ½Ã FALSE)
+Desc : ODBCê´€ë ¨ ëª…ë ¹ì´ ì„±ê³µí–ˆëŠ”ì§€ ì‹¤íŒ¨í–ˆëŠ”ì§€ íŒë‹¨í•œë‹¤.
+	   return : BOOL (ì„±ê³µì‹œ TRUE, ì‹¤íŒ¨ì‹œ FALSE)
 	   ////////////////////////////////////////////////////////////////////*/
 	   BOOL RichODBC::IsSuccess(void)
 {
@@ -415,10 +413,10 @@ Desc : ODBC°ü·Ã ¸í·ÉÀÌ ¼º°øÇß´ÂÁö ½ÇÆĞÇß´ÂÁö ÆÇ´ÜÇÑ´Ù.
 
 /*////////////////////////////////////////////////////////////////////
 Function Name : CheckError
-Param1 : ÇÚµéÀÇ Á¾·ù (SQL_HANDLE_STMT, SQL_HANDLE_DBC, SQL_HANDLE_ENVµîµî)
-Param2 : ÇÚµé
-Param3 : ¿¡·¯¸Ş½ÃÁö¿¡ Ãß°¡·Î Ç¥½ÃµÉ ÈùÆ®...
-Desc : ¿¡·¯ ¹ß»ı½Ã ¹ß»ıµÈ ¿¡·¯¸¦ Ç¥½ÃÇÑ´Ù.
+Param1 : í•¸ë“¤ì˜ ì¢…ë¥˜ (SQL_HANDLE_STMT, SQL_HANDLE_DBC, SQL_HANDLE_ENVë“±ë“±)
+Param2 : í•¸ë“¤
+Param3 : ì—ëŸ¬ë©”ì‹œì§€ì— ì¶”ê°€ë¡œ í‘œì‹œë  íŒíŠ¸...
+Desc : ì—ëŸ¬ ë°œìƒì‹œ ë°œìƒëœ ì—ëŸ¬ë¥¼ í‘œì‹œí•œë‹¤.
 	   return : N/A
 	   ////////////////////////////////////////////////////////////////////*/
 	   BOOL RichODBC::CheckError(SQLSMALLINT hType, SQLHANDLE handle, char* hint, HWND hwnd)
@@ -509,7 +507,7 @@ BOOL RichODBC::CheckMDAC(char *cRequire)
 			ret = TRUE;
 		else
 		{
-			sprintf(msg, "¿ä±¸¹öÀü : %s\nÇöÀç¹öÀü : %s", cRequire, cData);
+			sprintf(msg, "ìš”êµ¬ë²„ì „ : %s\ní˜„ì¬ë²„ì „ : %s", cRequire, cData);
 			MessageBox(NULL, msg, "MDAC Version", MB_OK);
 		}
 	}
@@ -520,9 +518,9 @@ BOOL RichODBC::CheckMDAC(char *cRequire)
 
 /*////////////////////////////////////////////////////////////////////
 Function Name : GetResult
-Param1 : °á°ú¸¦ ´ãÀ» µ¥ÀÌÅÍ
-Param2 : µ¥ÀÌÅÍÀÇ ÃÖ´ëÅ©±â.
-Desc : Äõ¸®¸¦ ½ÇÇàÇÑ °á°ú°ªÀ» ¾ò´Â´Ù. ( Äõ¸®ÀÇ °á°ú°¡ 1·Î¿ì/1ÄÃ·³ÀÏ °æ¿ì¸¸.)
+Param1 : ê²°ê³¼ë¥¼ ë‹´ì„ ë°ì´í„°
+Param2 : ë°ì´í„°ì˜ ìµœëŒ€í¬ê¸°.
+Desc : ì¿¼ë¦¬ë¥¼ ì‹¤í–‰í•œ ê²°ê³¼ê°’ì„ ì–»ëŠ”ë‹¤. ( ì¿¼ë¦¬ì˜ ê²°ê³¼ê°€ 1ë¡œìš°/1ì»¬ëŸ¼ì¼ ê²½ìš°ë§Œ.)
 	   return : N/A
 	   ////////////////////////////////////////////////////////////////////*/
 	   VOID RichODBC::GetResult(VOID *pvResult, long siDatasize)
@@ -542,7 +540,7 @@ Desc : Äõ¸®¸¦ ½ÇÇàÇÑ °á°ú°ªÀ» ¾ò´Â´Ù. ( Äõ¸®ÀÇ °á°ú°¡ 1·Î¿ì/1ÄÃ·³ÀÏ °æ¿ì¸¸.)
 /*////////////////////////////////////////////////////////////////////
 Function Name : GetRowcount
 Param1 : N/A
-Desc : ¸®ÅÏµÈ °á°úÀÇ ÃÖ´ë ÁÙ ¼ö¸¦ ¾ò´Â´Ù.
+Desc : ë¦¬í„´ëœ ê²°ê³¼ì˜ ìµœëŒ€ ì¤„ ìˆ˜ë¥¼ ì–»ëŠ”ë‹¤.
 	   return : int
 	   ////////////////////////////////////////////////////////////////////*/
 	   int RichODBC::GetRowcount()
@@ -554,25 +552,25 @@ Desc : ¸®ÅÏµÈ °á°úÀÇ ÃÖ´ë ÁÙ ¼ö¸¦ ¾ò´Â´Ù.
 
 /*////////////////////////////////////////////////////////////////////
 Function Name : SetParam
-Param1 : ÆÄ¶ó¸ŞÅ¸ ¹øÈ£
-Param2 : µ¥ÀÌÅ¸ Å¸ÀÔ
-Param3 : µ¥ÀÌÅ¸
-Param4 : µ¥ÀÌÅ¸ ±æÀÌ
-Desc : Äõ¸®¸¦ È£ÃâÇÒ¶§ »ç¿ëÇÒ ÆÄ¶ó¸ŞÅ¸¸¦ ¼³Á¤ÇÑ´Ù.
+Param1 : íŒŒë¼ë©”íƒ€ ë²ˆí˜¸
+Param2 : ë°ì´íƒ€ íƒ€ì…
+Param3 : ë°ì´íƒ€
+Param4 : ë°ì´íƒ€ ê¸¸ì´
+Desc : ì¿¼ë¦¬ë¥¼ í˜¸ì¶œí• ë•Œ ì‚¬ìš©í•  íŒŒë¼ë©”íƒ€ë¥¼ ì„¤ì •í•œë‹¤.
 	   return : N/A
 	   ////////////////////////////////////////////////////////////////////*/
 	   VOID RichODBC::SetParam(int siParamNo, int siType, void *pData, int siDatasize, SQLSMALLINT siParamType, bool bNull)
 {
 	/*///////////////////////////////////////////////////////////////////
-	siTypeÀÇ Á¾·ù
-SQL_CHAR		: char * (¹®ÀÚ¿­)
-SQL_VARCHAR		: char * (¹®ÀÚ¿­)
+	siTypeì˜ ì¢…ë¥˜
+SQL_CHAR		: char * (ë¬¸ìì—´)
+SQL_VARCHAR		: char * (ë¬¸ìì—´)
 SQL_TINYINT		: unsigned char (1byte)
 SQL_SMALLINT	: small int (2byte)
 SQL_INT			: long int	(4byte)
 SQL_BIGINT		: _int64	(8byte)
 SQL_REAL		: float		(4byte)
-SQL_BINARY		: unsigned char * (ÀÌÁø¹®ÀÚ¿­, ÃÖ´ë±æÀÌ 8000¹ÙÀÌÆ®)
+SQL_BINARY		: unsigned char * (ì´ì§„ë¬¸ìì—´, ìµœëŒ€ê¸¸ì´ 8000ë°”ì´íŠ¸)
 SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 					 ///////////////////////////////////////////////////////////////////*/
 					 char buffer[100];
@@ -610,7 +608,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 				wsprintf( err, "ParamNo = %d, RequireSize = SQL_BIT(1Byte), InputSize = %d\n%s\n", siParamNo, siDatasize, (TCHAR*)m_kQuery);
 				BOOL bServer = REGULAR_SERVER ;
 				if ( !bServer )
-					MessageBox(NULL, err, "µ¥ÀÌÅÍ Å¸ÀÔÀÌ Æ²¸®´Ù", MB_OK);
+					MessageBox(NULL, err, "ë°ì´í„° íƒ€ì…ì´ í‹€ë¦¬ë‹¤", MB_OK);
 			}
 #endif
 			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_BIT, SQL_BIT, 0, 0, pData, 0, pStrLen_or_IndPtr);
@@ -629,7 +627,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 				wsprintf( err, "ParamNo = %d, RequireSize = SQL_TINYINT(1Byte), InputSize = %d\n%s\n", siParamNo, siDatasize, (TCHAR*)m_kQuery);
 				BOOL bServer = REGULAR_SERVER ;
 				if ( !bServer )
-					MessageBox(NULL, err, "µ¥ÀÌÅÍ Å¸ÀÔÀÌ Æ²¸®´Ù", MB_OK);
+					MessageBox(NULL, err, "ë°ì´í„° íƒ€ì…ì´ í‹€ë¦¬ë‹¤", MB_OK);
 			}
 #endif
 			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_TINYINT, SQL_TINYINT, 0, 0, pData, 0, pStrLen_or_IndPtr);
@@ -648,7 +646,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 				wsprintf( err, "ParamNo = %d, RequireSize = SQL_SMALLINT(2Byte), InputSize = %d\n%s\n", siParamNo, siDatasize, (TCHAR*)m_kQuery);
 				BOOL bServer = REGULAR_SERVER ;
 				if ( !bServer )
-					MessageBox(NULL, err, "µ¥ÀÌÅÍ Å¸ÀÔÀÌ Æ²¸®´Ù", MB_OK);
+					MessageBox(NULL, err, "ë°ì´í„° íƒ€ì…ì´ í‹€ë¦¬ë‹¤", MB_OK);
 			}
 #endif
 			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_SHORT, SQL_SMALLINT, 0, 0, pData, 0,pStrLen_or_IndPtr);
@@ -667,7 +665,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 				wsprintf( err, "ParamNo = %d, RequireSize = SQL_INTEGER(4Byte), InputSize = %d\n%s\n", siParamNo, siDatasize, (TCHAR*)m_kQuery);
 				BOOL bServer = REGULAR_SERVER ;
 				if ( !bServer )
-					MessageBox(NULL, err, "µ¥ÀÌÅÍ Å¸ÀÔÀÌ Æ²¸®´Ù", MB_OK);
+					MessageBox(NULL, err, "ë°ì´í„° íƒ€ì…ì´ í‹€ë¦¬ë‹¤", MB_OK);
 			}
 #endif
 			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_LONG, SQL_INTEGER, 0, 0, pData, 0, pStrLen_or_IndPtr);
@@ -686,7 +684,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 				wsprintf( err, "ParamNo = %d, RequireSize = SQL_BIGINT(8Byte), InputSize = %d\n%s\n", siParamNo, siDatasize, (TCHAR*)m_kQuery);
 				BOOL bServer = REGULAR_SERVER ;
 				if ( !bServer )
-					MessageBox(NULL, err, "µ¥ÀÌÅÍ Å¸ÀÔÀÌ Æ²¸®´Ù", MB_OK);
+					MessageBox(NULL, err, "ë°ì´í„° íƒ€ì…ì´ í‹€ë¦¬ë‹¤", MB_OK);
 			}
 #endif
 			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_SBIGINT, SQL_BIGINT, 0, 0, pData, 0, pStrLen_or_IndPtr);
@@ -705,7 +703,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 				wsprintf( err, "ParamNo = %d, RequireSize = SQL_REAL(4Byte), InputSize = %d\n%s\n", siParamNo, siDatasize, (TCHAR*)m_kQuery);
 				BOOL bServer = REGULAR_SERVER ;
 				if ( !bServer )
-					MessageBox(NULL, err, "µ¥ÀÌÅÍ Å¸ÀÔÀÌ Æ²¸®´Ù", MB_OK);
+					MessageBox(NULL, err, "ë°ì´í„° íƒ€ì…ì´ í‹€ë¦¬ë‹¤", MB_OK);
 			}
 #endif
 			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_FLOAT, SQL_REAL, 0, 0, pData, 0, pStrLen_or_IndPtr);
@@ -724,7 +722,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 				wsprintf( err, "ParamNo = %d, RequireSize = SQL_FLOAT(8Byte), InputSize = %d\n%s\n", siParamNo, siDatasize, (TCHAR*)m_kQuery);
 				BOOL bServer = REGULAR_SERVER ;
 				if ( !bServer )
-					MessageBox(NULL, err, "µ¥ÀÌÅÍ Å¸ÀÔÀÌ Æ²¸®´Ù", MB_OK);
+					MessageBox(NULL, err, "ë°ì´í„° íƒ€ì…ì´ í‹€ë¦¬ë‹¤", MB_OK);
 			}
 #endif
 			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_DOUBLE, SQL_FLOAT, 0, 0, pData, 0, &m_siZero);
@@ -735,7 +733,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 	case SQL_BINARY:
 		{
 			pStrLen_or_IndPtr = bNull?&m_siNULL:&m_siParamSize;
-			m_siParamSize = siDatasize; // StrLen_or_IndPtrÀÎÀÚ´Â °ªÀ» Execute½Ã¿¡ ÂüÁ¶ÇÏ¹Ç·Î Áö¿ªº¯¼ö·Î °ªÀ» ´ëÀÔÇÏ¸é ¾ÊµÈ´Ù.
+			m_siParamSize = siDatasize; // StrLen_or_IndPtrì¸ìëŠ” ê°’ì„ Executeì‹œì— ì°¸ì¡°í•˜ë¯€ë¡œ ì§€ì—­ë³€ìˆ˜ë¡œ ê°’ì„ ëŒ€ì…í•˜ë©´ ì•Šëœë‹¤.
 			m_retcode = SQLBindParameter(m_hstmt, siParamNo, SQL_PARAM_INPUT, SQL_C_BINARY, SQL_BINARY, siDatasize, 0, pData, siDatasize, pStrLen_or_IndPtr);
 			PrintParam("binary data");
 		}
@@ -752,7 +750,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 				wsprintf( err, "ParamNo = %d, RequireSize = SQL_TIMESTAMP(16Byte), InputSize = %d\n%s\n", siParamNo, siDatasize, (TCHAR*)m_kQuery);
 				BOOL bServer = REGULAR_SERVER ;
 				if ( !bServer )
-					MessageBox(NULL, err, "µ¥ÀÌÅÍ Å¸ÀÔÀÌ Æ²¸®´Ù", MB_OK);
+					MessageBox(NULL, err, "ë°ì´í„° íƒ€ì…ì´ í‹€ë¦¬ë‹¤", MB_OK);
 			}
 #endif
 			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_TYPE_TIMESTAMP, SQL_TYPE_TIMESTAMP, 23, 0, pData, 16, pStrLen_or_IndPtr);
@@ -857,13 +855,13 @@ void RichODBC::BeginSP(char *pszQuery)
 
 	PrintQuery((TCHAR*)pszQuery);
 
-/*	if( GetTickCount() - dwLastTick > 300000 )		// 5ºĞ¿¡ ÇÑ¹ø¾¿ ÀúÀå
+/*	if( GetTickCount() - dwLastTick > 300000 )		// 5ë¶„ì— í•œë²ˆì”© ì €ì¥
 	{
 		dwCurrentTick += GetTickCount() - dwLastTick;
 
 		dwLastTick = GetTickCount();
 
-		// ÀÏ´Ü °³¼ö·Î ·Î±×ÀÎÁö, °ÔÀÓÀÎÁö ÆÇ´ÜÇÑ´Ù.
+		// ì¼ë‹¨ ê°œìˆ˜ë¡œ ë¡œê·¸ì¸ì§€, ê²Œì„ì¸ì§€ íŒë‹¨í•œë‹¤.
 		TCHAR	szFileName[256];
 		if( siPerformanceCount < 10 )	{		strncpy(szFileName, "Procedure_Performance_Log.log", 256);		}
 		else							{		strncpy(szFileName, "Procedure_Performance_Game.log", 256);		}
