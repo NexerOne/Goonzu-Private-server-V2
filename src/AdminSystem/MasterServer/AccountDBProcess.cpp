@@ -87,10 +87,6 @@ void AccountDBProcess::Run()
 						{
 							InterlockedExchange( (LPLONG)&pClient->m_bLoginOK, TRUE );
 							pClient->m_nMasterLevel = pRecvMsg->usResult;
-#ifdef _CHINA
-							sDBRequest_ToolsLog clSendMsg( "NULL", "GMTool LogIn", pRecvMsg->userid, "", "GMTool LogIn" );
-							g_ToolsLog.SendMsg( (sPacketHeader *)&clSendMsg );
-#endif
 						}
 						else
 						{

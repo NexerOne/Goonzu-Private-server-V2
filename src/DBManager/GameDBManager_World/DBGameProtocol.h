@@ -9,9 +9,6 @@
 #include "DBMsg-System.h"
 #include "ITZNetworkThread.h"
 #include "..\..\GoonzuWorld\CommonLogic\House\House.h"
-#include "HanGameBillingProcess/NHanGameBillingProcess.h"
-#include "HanGameBillingProcess/NIJJIBillingProcess.h"
-#include "HanGameBillingProcess/NHannEverBillingProcess.h"
 #include "BillManager_Germany.h"
 
 struct givecash
@@ -703,20 +700,10 @@ public:
 	void	ItemMallBuyItem_China();
 	void	ItemMallGetItem_China();
 
-	void	ItemMallMyCashInfo_Korea();
-	void	ItemMallBuyItem_Korea();
-	void	ItemMallGiftItem_Korea();
 	void	ItemMallGetItem_Korea();
 
-	bool	BuyItemProcess_Korea(char *accountid, signed int *price, signed int *realmoney, signed int *bonusmoney, signed int *eventmoney, char *txcode, bool bGift );
 
-	void	ItemMallMyCashInfo_nDoors_Korea();
-	void	ItemMallBuyItem_nDoors_Korea();
-	void	ItemMallGiftItem_nDoors_Korea();
 
-	void	ItemMallMyCashInfo_USA();
-	void	ItemMallBuyItem_USA();
-	void	ItemMallGiftItem_USA();
 	void	ItemMallGetItem_USA();
 
 	void	ItemMallBuyItem_XNoti();
@@ -756,19 +743,12 @@ public:
 	void	ItemMallGetItem_NHNChina();
 	
 
-	SI32	ItemMallProductBuyProcess_Korea(IN char * accountid , IN SI32 siPrice , 
-		IN SI32 siProductKey ,IN SI32 siProductNum );
 
-	SI32	ItemMallProductBuyProcess_USA(IN char * accountid , IN SI32 siIDNo, TCHAR* pszIP, IN SI32 siPrice ,
-		IN SI32 siProductKey ,IN TCHAR* pszProductName, IN SI32 siProductNum );
 	
-	SI32	ItemMallProductGiftProcess_USA(IN TCHAR* pszGiftSendID , IN TCHAR* pszGiftRecvID , IN SI32 siIDNo, TCHAR* pszIP, IN SI32 siPrice ,
-		IN SI32 siProductKey ,IN TCHAR* pszProductName, IN SI32 siProductNum );
 	
 
 	void	ItemMallItemInfo();
 	void	ItemMallSelPGList();
-	void	ItemMallSellLimitCheck(SI32 siPersonID, SI32 siOrderPrice, bool *pbResult, char *accountid, SI32 siProductKey, SI32 siProductNum);
 	bool	ItemMallIPGProcess(char *accountid, long *price, long *realmoney, long *bonusmoney, 	long *eventmoney, char *txcode, SI32 ProductKey, char *ProductName, char *UserIP, SI32 ProductNum);
 	bool	ItemMallIPGCashInfo(char *accountid, long *realmoney, long *bonusmoney, long *eventmoney);
 
@@ -1168,9 +1148,6 @@ public:
 
 	SI32		m_siBillingMode;
 
-	NHanGameBillingProcess	clHangameBillingProcess;
-	NIJJIBillingProcess		clIJJIBillingProcess;
-	NHannEverBillingProcess	clHannEverBillingProcess;
 	CBillManager_Germany	cBillBalanceManager;			//	[종호] 독일 빌링Manager
 
 };

@@ -832,11 +832,6 @@ void ServerProcess::Run()
 					sRequest_Send_ToolsLog_MasterServer *pRecvMsg =
 						(sRequest_Send_ToolsLog_MasterServer *)pPacket;
 
-#ifdef _CHINA
-					sDBRequest_ToolsLog clSendMsg( pRecvMsg->szServerName, pRecvMsg->szCommand, 
-						                           pRecvMsg->szAccountID, pRecvMsg->szCharName, pRecvMsg->szLog );
-					g_ToolsLog.SendMsg( (sPacketHeader *)&clSendMsg );
-#endif
 				}
 				break;
 

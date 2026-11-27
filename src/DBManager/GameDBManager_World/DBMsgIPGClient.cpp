@@ -1,14 +1,6 @@
 #include "DBGameProtocol.h"
 #include "DBMsg-IPGClient.h"
 
-#ifdef _KOREA
-#include <objbase.h>
-#import "bxpgincli.tlb" named_guids
-
-using namespace BXPGINCLILib;
-
-extern IPGTXCli *g_pIPGTXCli;
-#endif
 
 void DBGameProtocol::GiveCash()
 {

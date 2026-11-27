@@ -204,15 +204,10 @@
     <ClCompile Include="BillComponent\Bill.cpp" />
     <ClCompile Include="BillComponent\BillSocket.cpp" />
     <ClCompile Include="BillComponent\SyncSocket.cpp" />
-    <ClCompile Include="..\..\RichODBC\DBGW\DBGW.cpp" />
-    <ClCompile Include="HanGameBillingProcess\NHanGameBillingProcess.cpp" />
-    <ClCompile Include="HanGameBillingProcess\NHannEverBillingProcess.cpp" />
-    <ClCompile Include="HanGameBillingProcess\NIJJIBillingProcess.cpp" />
     <ClCompile Include="..\..\GoonZuWorld\GMSystem\GMSectionData.cpp" />
     <ClCompile Include="BillManager_Germany.cpp" />
     <ClCompile Include="BillSocket_Germany.cpp" />
     <ClCompile Include="..\..\GoonZuWorld\CommonLogic\DormancyAccountSystem\DormancyInfo.cpp" />
-    <ClCompile Include="BillManager_nDoors_Korea.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DBGameProtocol.h" />
@@ -315,18 +310,10 @@
     <ClInclude Include="BillComponent\BillSocket.h" />
     <ClInclude Include="BillComponent\CashHeader.h" />
     <ClInclude Include="BillComponent\SyncSocket.h" />
-    <ClInclude Include="..\..\RichODBC\DBGW\DBGW.h" />
-    <ClInclude Include="HanGameBillingProcess\include\HannEverBillForSvr.h" />
-    <ClInclude Include="HanGameBillingProcess\NHanGameBillingProcess.h" />
-    <ClInclude Include="HanGameBillingProcess\NHannEverBillingProcess.h" />
-    <ClInclude Include="HanGameBillingProcess\NIJJIBillingProcess.h" />
     <ClInclude Include="..\..\GoonZuWorld\GMSystem\GMSectionData.h" />
-    <ClInclude Include="NHNChinaBilling\NHNChinaBilling.h" />
-    <ClInclude Include="NHNChinaBilling\NHNChinaUtil.h" />
     <ClInclude Include="BillManager_Germany.h" />
     <ClInclude Include="BillSocket_Germany.h" />
     <ClInclude Include="..\..\GoonZuWorld\CommonLogic\DormancyAccountSystem\DormancyInfo.h" />
-    <ClInclude Include="BillManager_nDoors_Korea.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\NLib\NTech\Src_NkCore\NkCommon\NkCommon.vcxproj">

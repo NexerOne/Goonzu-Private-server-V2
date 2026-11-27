@@ -15,22 +15,9 @@
 
 #include "AgentProcess.h"
 
-#include "HanGameBillingProcess/NHanGameBillingProcess.h"
 
 #include "..\..\GoonzuWorld\Common\Item\ItemCommon\cltItem.h"		// 아이템 헤더. 
 
-#ifdef _KOREA
-// [종호_NHN->NDOORS] 빌링 모듈
-#include <objbase.h>
-#import "bxpgincli.tlb" named_guids
-#import "bxPGCLI.tlb" named_guids
-
-using namespace BXPGINCLILib;
-using namespace BXPGCLILib;
-
-IPGTXCli *g_pIPGTXCli;
-IIPGCli	*g_plPGCli;
-#endif
 
 #define LOGPORT		20002
 
@@ -54,7 +41,6 @@ DBGameProtocol2			g_dgp2;
 DBLogProtocol			g_dbLogProtocol;
 DBLogProcess			g_dbLogProcess;
 
-//NHanGameBillingProcess	g_HangameBilling;
 
 BOOL					g_bInitComplete;
 

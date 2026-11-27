@@ -196,9 +196,6 @@ void ServerInfo::ReadFromFile()
 
 				case SECTION_TOOLSLOG:
 					{
-#ifdef _CHINA
-					_setToolsLogInfo( buf[ 0 ], buf[ 1 ] );
-#endif
 					}
 					break;
 

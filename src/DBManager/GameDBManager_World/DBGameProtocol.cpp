@@ -628,27 +628,18 @@ DBGameProtocol::DBGameProtocol()
 		DBMessageMap(DBMSG_REQUEST_ITEMMALLGETITEM_CHINA, ItemMallGetItem_China);
 
 		// Special
-		DBMessageMap(DBMSG_REQUEST_GET_MYCASH_INFO_KOREA, ItemMallMyCashInfo_Korea);
-		DBMessageMap(DBMSG_REQUEST_ITEMMALL_GIFTITEM_KOREA, ItemMallGiftItem_Korea);
-		DBMessageMap(DBMSG_REQUEST_ITEMMALL_BUYITEM_KOREA, ItemMallBuyItem_Korea);
 		DBMessageMap(DBMSG_REQUEST_ITEMMALLGETITEM_KOREA, ItemMallGetItem_Korea);
 		DBMessageMap(DBMSG_REQUEST_ITEMMALL_BUYITEM_FORXNOTI, ItemMallBuyItem_XNoti);
 		DBMessageMap(DBMSG_REQUEST_ITEMMALL_GIFTITEM_FORXNOTI, ItemMallGiftItem_XNoti);
 		DBMessageMap(DBMSG_REQUEST_ITEMMALL_CANCELORDER_XNOTI, ItemMall_CancelOrder_XNoti);
 
 		// [종호_NHN->NDOORS] 금액조희
-		DBMessageMap(DBMSG_REQUEST_GET_MYCASH_INFO_NDOORS_KOREA, ItemMallMyCashInfo_nDoors_Korea);
-		DBMessageMap(DBMSG_REQUEST_ITEMMALL_BUYITEM_NDOORS_KOREA, ItemMallBuyItem_nDoors_Korea);
-		DBMessageMap(DBMSG_REQUEST_ITEMMALL_GIFTITEM_NDOORS_KOREA, ItemMallGiftItem_nDoors_Korea);
 		
 		
 		// Taiwan
 		DBMessageMap(DBMSG_REQUEST_ITEMMALLGETITEM_TAIWAN,		ItemMallGetItem_Taiwan);
 
 		// USA
-		DBMessageMap(DBMSG_REQUEST_GET_MYCASH_INFO_USA, ItemMallMyCashInfo_USA);
-		DBMessageMap(DBMSG_REQUEST_ITEMMALL_GIFTITEM_USA, ItemMallGiftItem_USA);
-		DBMessageMap(DBMSG_REQUEST_ITEMMALL_BUYITEM_USA, ItemMallBuyItem_USA);
 		DBMessageMap(DBMSG_REQUEST_ITEMMALLGETITEM_USA, ItemMallGetItem_USA);
 
 		//KHY - 0304 - 중국 NHNChinaBilling - 
@@ -1020,12 +1011,6 @@ void DBGameProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *sz
 
 void DBGameProtocol::InitBillingProcess( )
 {
-	if(g_BillingMode == HANGAME_BILLINGMODE_SOCKET)
-		clHangameBillingProcess.Init( g_BillingServerIP, g_BillingServerPort);
-	else if(g_BillingMode == HANGAME_BILLINGMODE_NEVERBILL)
-		clHannEverBillingProcess.Init( "K_GOONZU" );
-
-	clIJJIBillingProcess.Init(g_BillingServerIP, g_BillingServerPort, g_BillingTimeOut );
 }
 
 void DBGameProtocol::Update()

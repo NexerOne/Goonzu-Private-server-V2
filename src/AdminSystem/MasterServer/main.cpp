@@ -25,10 +25,6 @@
 #include <tchar.h>
 #include <atlcomcli.h>
 
-#ifdef USE_MSSOAP_GAMEPOT
-#include "C:\Program Files\MSSOAP\Inc\mssoap30.h"
-#pragma comment(lib, "C:\\Program Files\\MSSOAP\\Lib\\mssoap30.lib") 
-#endif 
 #pragma comment(lib, "Wininet.lib")
 #pragma comment(lib, "comsupp.lib")
 
@@ -62,15 +58,8 @@ DWORD					g_dwLastRecordUserNum;
 DWORD					g_dwLastServerUserNum;
 
 // 일본 동접 보고용 함수
-BOOL HTTPHangameRTA(int Count);	// For HangameJP
-bool GamePotReport(int nCount);	// For Gamepot
-BOOL HTTPNexonRTA(int Count);	// For NexonJP
 
 // 일본 동접 보고용 스레드
-unsigned __stdcall JapanUserCountReportFunc(void* pParameter);
-HANDLE					g_hJapanUserCountReport;
-BOOL					g_bJapanUserCountReportRun;
-UINT					g_uiJapanUserCountReportID;
 
 CLogPrint				g_CLogPrint;
 
@@ -99,9 +88,6 @@ void main()
 	g_sp.Init();
 	g_ap.Init( g_serverinfo.m_accountDBManagerInfo.szPrivateIP, 9100 );
 	
-#ifdef _CHINA
-	g_ToolsLog.Init( g_serverinfo.m_ToolsLogInfo.szPrivateIP, g_serverinfo.m_ToolsLogInfo.usToolsLogServerListenPort );
-#endif
 	
 	// standard console handle
 	g_hStdIn = GetStdHandle( STD_INPUT_HANDLE );
@@ -128,13 +114,6 @@ void main()
 
 	g_dwLastRecordUserNum = 0;
 
-	g_hJapanUserCountReport = INVALID_HANDLE_VALUE;
-	if( _tcscmp(g_serverinfo.m_masterServerInfo.szServiceArea, "JAPAN") == 0)
-	{
-		g_bJapanUserCountReportRun = TRUE;
-		// 일본 동접보고용 스레드 생성
-		g_hJapanUserCountReport = (HANDLE)_beginthreadex(NULL, 0, &JapanUserCountReportFunc, NULL, 0, &g_uiJapanUserCountReportID);
-	}
 
 	// console
 	while( bRun )
@@ -264,9 +243,6 @@ void main()
 
 		g_ap.Run();
 
-#ifdef _CHINA
-		g_ToolsLog.Run();
-#endif
 
 		dwCurrentTick = GetTickCount();
 		if( dwCurrentTick - dwLastTick >= 1000 )
@@ -345,12 +321,6 @@ void main()
 	if ( logFile ) delete logFile ;
 	logFile = NULL ;
 
-	g_bJapanUserCountReportRun = FALSE;
-	if( g_hJapanUserCountReport != INVALID_HANDLE_VALUE )
-	{		
-		WaitForSingleObject(g_hJapanUserCountReport, 10 * 1000);
-		TerminateThread(g_hJapanUserCountReport, 0);
-	}
 }
 
 
@@ -536,341 +506,7 @@ void dispMainRefresh()
 		WriteConsole( g_hMainView, 0, 22, " AccountDBManager: Not Connected" );
 	}
 
-#ifdef _CHINA
-	if( g_ToolsLog.GetToolsLogSession()->GetState() == SESSION_STATE_ESTABLISHED ) {
-		WriteConsole( g_hMainView, 35, 22, " ToolsLogDBManager: Established  " );
-	} else {
-		WriteConsole( g_hMainView, 35, 22, " ToolsLogDBManager: Not Connected" );
-	}
-#endif
 
 	WriteConsole( g_hMainView, 70, 22, "[%d/%d]", g_view + 1, g_serverinfo.m_usWorldCount + 1 );
-}
-
-unsigned __stdcall JapanUserCountReportFunc(void* pParameter)
-{
-	CoInitialize(NULL);
-
-	// 서로 같은 시간에 호출하면 간섭이 생길 우려가 있으므로 간격을 둔다.
-	DWORD	dwHangameJPClock	= GetTickCount();
-	DWORD	dwGamepotJPClock	= GetTickCount() - (30 * 1000);
-	DWORD	dwNexonJPClock	= GetTickCount() - (60 * 1000);
-
-	BOOL	bExecuteReport = FALSE;
-	g_serverinfo.Wait();
-	{
-		if( _tcscmp(g_serverinfo.m_masterServerInfo.szServiceMode, "REAL") == 0 )
-		{
-			bExecuteReport = TRUE;
-		}
-	}
-	g_serverinfo.Release();
-
-	UI16	uiUserCount;
-	while(g_bJapanUserCountReportRun)
-	{
-		DWORD dw = GetTickCount() - dwHangameJPClock;
-		if( (GetTickCount() - dwHangameJPClock) >= (10 * 60 * 1000) )		// 10분
-		{
-			dwHangameJPClock += 10 * 60 * 1000;
-
-			g_CLogPrint.WriteFileLog("HTTPHangameRTA.txt", __FILE__, __LINE__, "m_uiHangemeJP:%d", g_UserCountInfo.m_uiHangemeJP);
-
-			g_serverinfo.Wait();
-			{
-				uiUserCount = g_UserCountInfo.m_uiHangemeJP;
-			}
-			g_serverinfo.Release();			
-			if(bExecuteReport)		HTTPHangameRTA( uiUserCount );
-		}
-
-		dw = GetTickCount() - dwGamepotJPClock;
-		if( (GetTickCount() - dwGamepotJPClock) >= (1 * 60 * 1000) )		// 1분
-		{
-			dwGamepotJPClock += 1 * 60 * 1000;
-
-			g_CLogPrint.WriteFileLog("SOAPGamepotRTA.txt", __FILE__, __LINE__, "m_uiGamepotJP:%d", g_UserCountInfo.m_uiGamepotJP);
-
-			g_serverinfo.Wait();
-			{
-				uiUserCount = g_UserCountInfo.m_uiGamepotJP;
-			}
-			g_serverinfo.Release();
-			if(bExecuteReport)		GamePotReport( uiUserCount );
-		}
-
-		// 넥슨 동시접속자 ( RTA )보내기.
-		dw = GetTickCount() - dwNexonJPClock;
-		if( (GetTickCount() - dwNexonJPClock) >= (5 * 60 * 1000) )		// 5분
-		{
-			dwNexonJPClock += 5 * 60 * 1000;
-
-			g_CLogPrint.WriteFileLog("HTTPNexonRTA.txt", __FILE__, __LINE__, "m_uiNexonJP:%d", g_UserCountInfo.m_uiNexonJP);
-
-			g_serverinfo.Wait();
-			{
-				uiUserCount = g_UserCountInfo.m_uiNexonJP;
-			}
-			g_serverinfo.Release();			
-			if(bExecuteReport)		HTTPNexonRTA( uiUserCount );
-		}
-		
-		Sleep(100);
-	}
-
-	CoUninitialize();
-
-	return 1;
-}
-
-bool GamePotReport(int nCount)
-{
-#ifdef USE_MSSOAP_GAMEPOT
-	bool			bRet = false;
-	HRESULT			hr;
-	TCHAR			szMethodName[] = "GameReport";
-	LPOLESTR		fszMemberFunc = new OLECHAR[strlen(szMethodName) + 1];
-
-	_bstr_t			bstrWSDLFile = (_T("https://kunshu.postar.jp/api/channeling.asmx?wsdl"));
-
-	DISPPARAMS		dispparams;
-	EXCEPINFO		excepinfo;
-	VARIANT			returnval;
-	unsigned int	uArgErr = 0;
-
-	CComPtr<ISoapClient>	pSoapClient;
-
-	if(fszMemberFunc)		ZeroMemory(fszMemberFunc, sizeof(OLECHAR) * (strlen(szMethodName) + 1));
-	::MultiByteToWideChar(CP_ACP, 0, szMethodName, (int)strlen(szMethodName), fszMemberFunc, (int)strlen(szMethodName));
-
-	dispparams.rgvarg = NULL;
-
-	hr = pSoapClient.CoCreateInstance(__uuidof(SoapClient30));
-	if( hr == S_OK )
-	{
-		_bstr_t			empty(_T(""));
-		DISPID			dispid;
-
-		hr = pSoapClient->MSSoapInit(bstrWSDLFile, empty, empty, empty);		
-		hr = pSoapClient->GetIDsOfNames(IID_NULL, &fszMemberFunc, 1, LOCALE_SYSTEM_DEFAULT, &dispid);
-
-		dispparams.rgvarg				= new VARIANTARG[2];
-		dispparams.cArgs				= 2;
-		dispparams.cNamedArgs			= 0;
-		dispparams.rgdispidNamedArgs	= NULL;
-
-		dispparams.rgvarg[0].vt			= VT_DATE;
-		SYSTEMTIME	curTime;
-		GetLocalTime(&curTime);
-		SystemTimeToVariantTime(&curTime, &dispparams.rgvarg[0].date);
-
-		dispparams.rgvarg[1].vt			= VT_INT;
-		dispparams.rgvarg[1].intVal		= nCount;
-
-		VariantInit(&returnval);
-
-		excepinfo.wCode					= 0;
-		excepinfo.bstrSource			= NULL;
-		excepinfo.bstrDescription		= NULL;
-		excepinfo.bstrHelpFile			= NULL;
-
-		hr = pSoapClient->Invoke(dispid, IID_NULL, LOCALE_USER_DEFAULT, DISPATCH_METHOD, &dispparams, &returnval, &excepinfo, &uArgErr);
-
-		g_CLogPrint.WriteFileLog("SOAPGamepotRTA.txt", __FILE__, __LINE__, "HRESULT:%d", hr);
-
-		if( hr == S_OK )
-		{
-			if( returnval.vt == VT_BOOL )
-			{
-				if( returnval.boolVal == VARIANT_TRUE )
-				{
-					bRet = true;
-				}
-				else
-				{
-				}
-			}
-		}
-	}
-
-	if(pSoapClient)				pSoapClient.Release();
-	if(dispparams.rgvarg)		delete[] dispparams.rgvarg;
-
-	return bRet;
-#else
-	return false;
-#endif
-}
-
-BOOL HTTPHangameRTA(int Count)	// For HangameJP
-{
-	BOOL bResult = FALSE;
-
-	HINTERNET	hSession = NULL;
-	hSession = ::InternetOpen("HTTPHangameRTA", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
-
-	char szPostData[128] = { '\0', };
-	char szObject[1024] = { '\0', };
-	BOOL bRet = FALSE;
-
-	//sprintf(szObject, "publish/common/rta.asp?gameid=pubkunshu&cnt=%d", Count);
-	sprintf(szObject, "rta.nhn?cnt=%d", Count);
-	
-	if(hSession)
-	{
-		HINTERNET hConnect = ::InternetConnect(hSession,
-			//"ssl.hangame.co.jp",
-			"kunshu.hangame.co.jp",
-			INTERNET_DEFAULT_HTTP_PORT,
-			"",
-			"",
-			INTERNET_SERVICE_HTTP,
-			0,
-			0);
-
-		if(hConnect)
-		{
-			// connected server..
-			HINTERNET hObject = ::HttpOpenRequest( hConnect,
-				"GET",
-				szObject,
-				HTTP_VERSION,
-				"",
-				NULL,
-				NULL,
-				0);
-
-			if(hObject)
-			{
-				// post header
-				char szLen[MAX_PATH] = { '\0', };
-				char aHeader[1024] = { '\0', };
-
-				sprintf(szLen, "%d", strlen(szPostData));
-				strcat(aHeader, "Accept: text/*\r\n");
-				strcat(aHeader, "User-Agent: Mozilla/4.0 (compatible; MSIE 5.0;* Windows NT)\r\n");
-				strcat(aHeader, "Content-type: application/x-www-form-urlencoded\r\n");
-				strcat(aHeader, "Content-length: ");
-				strcat(aHeader, szLen);
-				strcat(aHeader, "\r\n\n");
-
-				bRet = ::HttpAddRequestHeaders(hObject,(LPCTSTR)aHeader,-1L,HTTP_ADDREQ_FLAG_ADD);
-				bRet = ::HttpSendRequest(hObject, NULL, 0, (LPVOID)NULL, (DWORD)0);
-
-				// open object
-				char szBuffer[1024] = { '\0', };
-				DWORD dwRead = 0;
-				DWORD dwTotalRead = 0;
-				char szResult[2048] = { '\0', };
-
-				g_CLogPrint.WriteFileLog("HTTPHangameRTA.txt", __FILE__, __LINE__, "Result:%d", bRet);
-
-				while (::InternetReadFile(hObject, szBuffer, 1023, &dwRead) && dwRead > 0)
-				{
-					szBuffer[dwRead] = 0;
-					dwTotalRead += dwRead;
-					if( strlen(szResult) + dwRead >= sizeof(szResult) )
-						break;
-					strcat(szResult, szBuffer);
-					Sleep(1);
-				}
-
-				::InternetCloseHandle(hObject);
-			}
-
-			::InternetCloseHandle(hConnect);
-		}
-		::InternetCloseHandle(hSession);
-	}
-
-	return bResult;
-}
-
-
-BOOL HTTPNexonRTA(int Count)	// For HangameJP
-{
-	BOOL bResult = FALSE;
-
-	HINTERNET	hSession = NULL;
-	hSession = ::InternetOpen("HTTPNexonRTA", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
-
-	char szPostData[1024] = { '\0', };
-	char szTimeDate[128]  = { '\0', };
-
-	int bRet1 = -1;
-	int bRet2 = -1;
-
-	SYSTEMTIME	curTime;
-	GetLocalTime(&curTime);
-	//sprintf(szTimeDate, "request_time=\"%04d-%02d-%02d %02d:%02d:%02d\"",curTime.wYear,curTime.wMonth, curTime.wDay, curTime.wHour, curTime.wMinute, curTime.wSecond);
-	sprintf(szTimeDate, "request_time=%04d-%02d-%02d+%02d:%02d:%02d",curTime.wYear,curTime.wMonth, curTime.wDay, curTime.wHour, curTime.wMinute, curTime.wSecond);
-
-	sprintf(szPostData, "game_name=kunshu&%s&cnt=%d",szTimeDate, Count);
-
-	if(hSession)
-	{
-		HINTERNET hConnect = ::InternetConnect(hSession,
-			"webservice.nexon.co.jp",
-			INTERNET_DEFAULT_HTTP_PORT,
-			"",
-			"",
-			INTERNET_SERVICE_HTTP,
-			0,
-			0);
-
-		if(hConnect)
-		{
-			// connected server..
-			HINTERNET hObject = ::HttpOpenRequest( hConnect,
-				"POST",
-				"/channeling/cnt/getChannelingCnt.asp",
-				HTTP_VERSION,
-				"",
-				NULL,
-				NULL,
-				0);
-
-			if(hObject)
-			{
-				// post header
-				char szLen[MAX_PATH] = { '\0', };
-				char aHeader[1024] = { '\0', };
-
-				sprintf(szLen, "%d", strlen(szPostData));
-				strcat(aHeader, "Accept: text/*\r\n");
-				strcat(aHeader, "User-Agent: Mozilla/4.0 (compatible; MSIE 5.0;* Windows NT)\r\n");
-				strcat(aHeader, "Content-type: application/x-www-form-urlencoded\r\n");
-				strcat(aHeader, "Content-length: ");
-				strcat(aHeader, szLen);
-				strcat(aHeader, "\r\n\n");
-
-				bRet1 = ::HttpAddRequestHeaders(hObject,(LPCTSTR)aHeader,-1L,HTTP_ADDREQ_FLAG_ADD);
-				bRet2 = ::HttpSendRequest(hObject, NULL, 0, (LPVOID)szPostData, (DWORD)strlen(szPostData));
-
-				DWORD dwErr = GetLastError();
-
-				// open object
-				char szBuffer[1024] = { '\0', };
-				DWORD dwRead = 0;
-				char szResult[2048] = { '\0', };
-
-				g_CLogPrint.WriteFileLog("HTTPNexonRTA.txt", __FILE__, __LINE__, "Result= %d : %d", bRet1, bRet2);
-
-				while (::InternetReadFile(hObject, szBuffer, 1023, &dwRead) && dwRead > 0)
-				{
-					szBuffer[dwRead] = 0;
-					strcat(szResult, szBuffer);
-					Sleep(1);
-				}
-
-				::InternetCloseHandle(hObject);
-			}
-
-			::InternetCloseHandle(hConnect);
-		}
-		::InternetCloseHandle(hSession);
-	}
-
-	return bResult;
 }
 
