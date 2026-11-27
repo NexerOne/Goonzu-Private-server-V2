@@ -48,6 +48,7 @@ private:
 
 	ITZSession*		m_pSession;
 	bool			m_bEncrypt;
+	BYTE*			m_pEncBuf;
 
 };
 

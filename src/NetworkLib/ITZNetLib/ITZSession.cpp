@@ -178,8 +178,8 @@ BOOL ITZSession::SetSocket( SOCKET socket, SOCKADDR_IN sockaddr )
 
 		StringCchCopy( m_szIPTCHAR, 64, m_szIP );
 
-		m_pRecvBuffer->ClearBuffer();
-		m_pSendBuffer->ClearBuffer();
+		if( m_pRecvBuffer ) m_pRecvBuffer->ClearBuffer();
+		if( m_pSendBuffer ) m_pSendBuffer->ClearBuffer();
 
 		SetState( SESSION_STATE_CONNECTED );
 
@@ -210,7 +210,7 @@ BOOL ITZSession::_connect()
 	int err;
 	BOOL ret = FALSE;
 
-	if( abs( (int)(GetTickCount() - m_dwCloseTick) ) < 600 ) {
+	if( (DWORD)(GetTickCount() - m_dwCloseTick) < 600 ) {
 		goto end;
 	}
 	
@@ -264,7 +264,11 @@ BOOL ITZSession::_connect()
 	ioctlsocket( m_socket, FIONBIO, (unsigned long *)&ul );
 
 	m_bAttempting = FALSE;
-
+	{
+		BOOL opt = TRUE;
+		setsockopt( m_socket, IPPROTO_TCP, TCP_NODELAY, (const char*)&opt, sizeof(opt) );
+		setsockopt( m_socket, SOL_SOCKET, SO_KEEPALIVE, (const char*)&opt, sizeof(opt) );
+	}
 	ret = TRUE;
 
 end:
@@ -285,7 +289,7 @@ BOOL ITZSession::_closesocket()
 			int ret = ioctlsocket( m_socket, FIONBIO, (unsigned long *)&ul );
 
 			if( ret == SOCKET_ERROR ) {
-				MessageBox( NULL, TEXT("ERROR"), 0, 0 );
+				printf( "[ITZSession] ioctlsocket FIONBIO failed (%d)\n", WSAGetLastError() );
 			}
 		}
 

@@ -53,12 +53,8 @@ unsigned __stdcall listen_worker( LPVOID param )
 						continue;
 					}
 
-					linger lg;
-
-					lg.l_onoff = 1;
-					lg.l_linger = 0;
-
-					setsockopt( listenSocket, SOL_SOCKET, SO_LINGER, (char*)&lg, sizeof(lg) );
+					BOOL bReuse = TRUE;
+					setsockopt( listenSocket, SOL_SOCKET, SO_REUSEADDR, (const char*)&bReuse, sizeof(bReuse) );
 
 
 					err = bind( listenSocket, (SOCKADDR *)&pClass->m_sockaddr, sizeof( pClass->m_sockaddr ) );
@@ -140,6 +136,15 @@ unsigned __stdcall listen_worker( LPVOID param )
 				}
 
 				// 연결을 받아들인다				
+				{
+					BOOL opt = TRUE;
+					int bufSize = 131072;
+					setsockopt( newSocket, IPPROTO_TCP, TCP_NODELAY, (const char*)&opt, sizeof(opt) );
+					setsockopt( newSocket, SOL_SOCKET, SO_KEEPALIVE, (const char*)&opt, sizeof(opt) );
+					setsockopt( newSocket, SOL_SOCKET, SO_SNDBUF, (const char*)&bufSize, sizeof(bufSize) );
+					setsockopt( newSocket, SOL_SOCKET, SO_RCVBUF, (const char*)&bufSize, sizeof(bufSize) );
+				}
+
 				if( pClass->m_pSessionManager->NewSocket( newSocket, sockaddr ) == NULL ) {
 
 					closesocket( newSocket );

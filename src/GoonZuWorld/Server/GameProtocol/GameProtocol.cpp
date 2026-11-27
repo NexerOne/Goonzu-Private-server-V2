@@ -19,9 +19,9 @@ cltGameProtocol::cltGameProtocol(cltCommonLogic* pclclient)
 {
 	pclClient = pclclient;
 
-	m_SF.CreateFactory(GetSessionManager(), MAX_PERSON_NUMBER-1, 50000, 50000, 0, true );
+	m_SF.CreateFactory(GetSessionManager(), MAX_PERSON_NUMBER-1, 262144, 262144, 0, true );
 
-	GetNetIOCP()->CreateIOCP(GetSessionManager(), 1);
+	GetNetIOCP()->CreateIOCP(GetSessionManager(), 2);
 
 	//GetListen()->CreateListen(GetSessionManager(), 4010);
 	

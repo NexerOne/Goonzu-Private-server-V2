@@ -14,7 +14,7 @@
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-#define REGULAR_SERVER	FALSE // TRUE면 정식 서버에 올리는 상태 , FALSE면 테스트 서버에 올리는 상태
+#define REGULAR_SERVER	TRUE // TRUE면 정식 서버에 올리는 상태 , FALSE면 테스트 서버에 올리는 상태
 
 RichODBC::RichODBC()
 {
@@ -109,18 +109,11 @@ Desc : Database에 접속
 {
 	ZeroMemory(m_cConnectionString, sizeof(m_cConnectionString));
 
-	strcpy(m_cConnectionString, "DRIVER={");
-	strcat(m_cConnectionString, cDriver);
-	strcat(m_cConnectionString, "};SERVER=");
-	strcat(m_cConnectionString, cServer);
-	strcat(m_cConnectionString, ";DATABASE=");
-	strcat(m_cConnectionString, cDatabase);
-	strcat(m_cConnectionString, ";UID=");
-	strcat(m_cConnectionString, cUserID);
-	strcat(m_cConnectionString, ";PWD=");
-	strcat(m_cConnectionString, cPasswd);
-	strcat(m_cConnectionString, ";APP=RichODBC");
-	strcat(m_cConnectionString, ";Auto Translate=FALSE");
+	_snprintf(m_cConnectionString, sizeof(m_cConnectionString) - 1,
+		"DRIVER={%s};SERVER=%s;DATABASE=%s;UID=%s;PWD=%s;APP=RichODBC;Auto Translate=FALSE",
+		cDriver ? cDriver : "", cServer ? cServer : "", cDatabase ? cDatabase : "",
+		cUserID ? cUserID : "", cPasswd ? cPasswd : "");
+	m_cConnectionString[sizeof(m_cConnectionString) - 1] = '\0';
 
 	if(ConnectProcess() == TRUE)
 	{
@@ -508,7 +501,7 @@ BOOL RichODBC::CheckMDAC(char *cRequire)
 		else
 		{
 			sprintf(msg, "요구버전 : %s\n현재버전 : %s", cRequire, cData);
-			MessageBox(NULL, msg, "MDAC Version", MB_OK);
+			printf("[RichODBC] MDAC version mismatch: need %s, got %s\n", cRequire, cData);
 		}
 	}
 

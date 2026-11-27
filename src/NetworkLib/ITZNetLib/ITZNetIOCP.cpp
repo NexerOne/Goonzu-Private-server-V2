@@ -19,9 +19,10 @@ unsigned __stdcall iocp_worker( LPVOID param )
 	DWORD tick;
 
 	bool loop = true;
+	BOOL bDidWork = FALSE;
 	while( loop ) {
-		
-		Sleep( 20 );
+		Sleep( bDidWork ? 1 : 4 );
+		bDidWork = FALSE;
 
 		if( pClass->m_bRun == FALSE ) bClosing = TRUE;
 
@@ -50,6 +51,7 @@ unsigned __stdcall iocp_worker( LPVOID param )
 
 			if( pSession->GetState() == SESSION_STATE_CONNECTED ) {
 			
+				bDidWork = TRUE;
 				pClass->_beginSession( pSession );
 				continue;
 			
@@ -71,6 +73,7 @@ unsigned __stdcall iocp_worker( LPVOID param )
 
 			pSession->m_sendIoData.dwOperationType = SEND_POSTED;
 
+			bDidWork = TRUE;
 			ret = WSASend( pSession->GetSocket(), &wsabuf, 1, 
 				&pSession->m_sendIoData.dwIoSize, 
 				pSession->m_sendIoData.dwFlags,

@@ -6,6 +6,8 @@ ITZSendBuffer::ITZSendBuffer()
 {
 
 	m_pSendBuf = NULL;
+	m_pEncBuf = NULL;
+	m_bEncrypt = false;
 
 	m_siBufSize = 0;
 
@@ -17,6 +19,7 @@ ITZSendBuffer::~ITZSendBuffer()
 {
 
 	if( m_pSendBuf ) delete [] m_pSendBuf;
+	if( m_pEncBuf ) { delete [] m_pEncBuf; m_pEncBuf = NULL; }
 	m_pSendBuf = NULL;
 
 	DeleteCriticalSection( &m_cs );
@@ -59,6 +62,9 @@ void ITZSendBuffer::CreateSendBuffer( ITZSession* pSession, SI32 size, SI32 head
 
 	m_pSession = pSession;
 	m_bEncrypt = bEncrypt;
+	if( m_bEncrypt && m_pEncBuf == NULL ) {
+		m_pEncBuf = new BYTE[ 100000 ];
+	}
 	
 	LeaveCriticalSection( &m_cs );
 
@@ -115,30 +121,27 @@ void ITZSendBuffer::Completion( SI32 siSentBytes )
 BOOL ITZSendBuffer::Write( BYTE *pPacket )
 {
 
-	EnterCriticalSection( &m_cs );	
+	if( pPacket == NULL || m_pSendBuf == NULL ) return FALSE;
 
-	BYTE encBuf[ 100000 ];
+	EnterCriticalSection( &m_cs );
 
 	if( m_bEncrypt )
 	{
-		m_pSession->GetEncrypt2()->Encode( pPacket, encBuf );
-		pPacket = encBuf;		
+		SI32 rawLen = (SI32)( *(UI16 *)pPacket );
+		if( rawLen <= 0 || rawLen >= 99990 || m_pEncBuf == NULL ) {
+			LeaveCriticalSection( &m_cs );
+			return FALSE;
+		}
+		m_pSession->GetEncrypt2()->Encode( pPacket, m_pEncBuf );
+		pPacket = m_pEncBuf;
 	}
 
-	// local_siLenA : 쓸 패킷 길이 
-	// local_siLenB : 나눠서 넣을 경우 패킷의 앞 부분 길이
-	// local_siLenC : 나눠서 넣을 경우 패킷의 뒷 부분 길이
-	
 	local_siLenA = (SI32)( *(UI16 *)pPacket );
-
 	if( m_headerType == 1 ) {
-
 		local_siLenA = ntohs( local_siLenA ) + 8;
-
 	}
 
-	// 버퍼에 여유 공간이 없으면 FALSE를 반환한다
-	if( local_siLenA > m_siBufSize - m_siDataLen ) {
+	if( local_siLenA <= 0 || local_siLenA > m_siBufSize - m_siDataLen ) {
 
 		LeaveCriticalSection( &m_cs );
 		
