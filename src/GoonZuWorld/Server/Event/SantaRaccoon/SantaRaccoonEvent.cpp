@@ -28,16 +28,16 @@ CSantaRaccoon::CSantaRaccoon() : cltEvent()
 	SI32 i;
 	for( i = 0; i < MAX_SANTARACCOON_NUM; ++i )
 	{
-		if ( i >= MAX_SANTARACCOON_NUM )	continue	;	// ¹è¿­ÀÌ ³Ñ¾î¼­¸é ´ÙÀ½µ¥ÀÌÅÍ ÀÐ´Â´ë·Î ³Ñ±ä´Ù.	ÃÊ±âÈ­´Â ´Ù ÇßÀÝ¾Æ.
+		if ( i >= MAX_SANTARACCOON_NUM )	continue	;	// ë°°ì—´ì´ ë„˜ì–´ì„œë©´ ë‹¤ìŒë°ì´í„° ì½ëŠ”ëŒ€ë¡œ ë„˜ê¸´ë‹¤.	ì´ˆê¸°í™”ëŠ” ë‹¤ í–ˆìž–ì•„.
 		m_bKilledSantaRaccoon[i] = false;
 		m_siSantaRaccoonID[i] = 0;
 	}
 
-	// ´ë¿Õ±¸¸®´ì°ú °°Àº °÷¿¡¼­ ÃâÇöÇÏ¹Ç·Î ÁÂÇ¥Á¤º¸´Â ±¸¸®´ì °ÍÀ» ÀÌ¿ëÇÑ´Ù.
+	// ëŒ€ì™•êµ¬ë¦¬ëŒê³¼ ê°™ì€ ê³³ì—ì„œ ì¶œí˜„í•˜ë¯€ë¡œ ì¢Œí‘œì •ë³´ëŠ” êµ¬ë¦¬ëŒ ê²ƒì„ ì´ìš©í•œë‹¤.
 	FILE* fp = fopen("ServerData\\KingGuri\\KingGuriInfo.txt", "rt");
 	if(fp == NULL)
 	{
-		MessageBox( NULL, "SantaRaccoon Failed", "SantaRaccoon", MB_OK );
+		printf("[SantaRaccoon] Missing ServerData\\KingGuri\\KingGuriInfo.txt; skipping event coordinates\n");
 		return;
 	}
 
@@ -54,7 +54,7 @@ CSantaRaccoon::CSantaRaccoon() : cltEvent()
 		{
 			break;
 		}
-		if ( count >= MAX_SANTARACCOON_POSITION_NUM )	continue	;	// ¸®¼Ò½º°¡ Àß¸øµé¾î°¬À»¶§¸¦ ´ëºñÇØ¼­ ¸Æ½º¸¸Å­ ÀÐ¾î ´òÀ¸¸é ´õÀÌ»ó ¹è¿­¿¡ Áý¾î ³ÖÁö ¾Ê°í ÄÁÆ¼´º ÇØ¼­ ÆÄÀÏÀ» Å¬·ÎÁî ½ÃÅµ´Ï´Ù
+		if ( count >= MAX_SANTARACCOON_POSITION_NUM )	continue	;	// ë¦¬ì†ŒìŠ¤ê°€ ìž˜ëª»ë“¤ì–´ê°”ì„ë•Œë¥¼ ëŒ€ë¹„í•´ì„œ ë§¥ìŠ¤ë§Œí¼ ì½ì–´ ëŒ”ìœ¼ë©´ ë”ì´ìƒ ë°°ì—´ì— ì§‘ì–´ ë„£ì§€ ì•Šê³  ì»¨í‹°ë‰´ í•´ì„œ íŒŒì¼ì„ í´ë¡œì¦ˆ ì‹œí‚µë‹ˆë‹¤
 		sscanf( buffer, "%s %d %d", m_szAreaName[count], &m_ptPosition[count].x, &m_ptPosition[count].y );
 		count++;
 	}
@@ -107,16 +107,16 @@ void CSantaRaccoon::Action()
 		{
 			End();
 		}
-		//[Ãß°¡ : È²Áø¼º 2007. 11. 29 »êÅ¸¶óÄï ¸ó½ºÅÍ°¡ ´Ù Á×¾úÀ¸¸é ÀÌº¥Æ® Á¾·á.]
+		//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 29 ì‚°íƒ€ë¼ì¿¤ ëª¬ìŠ¤í„°ê°€ ë‹¤ ì£½ì—ˆìœ¼ë©´ ì´ë²¤íŠ¸ ì¢…ë£Œ.]
 		else if(true == MonsterAllDie())
 		{
 			End();
 		}
 		else
 		{
-			DWORD SendTime = 1000 * 60 * 3; //3ºÐ 20ÃÊ
+			DWORD SendTime = 1000 * 60 * 3; //3ë¶„ 20ì´ˆ
 
-			// ÀüÃ¼À¯Àú¿¡°Ô ¸Þ¼¼Áö Àü¼Û
+			// ì „ì²´ìœ ì €ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡
 			if( pclClient->CurrentClock - dwLastInfoClock > SendTime )
 			{
 				DWORD leftClock = dwLeftClock - ( pclClient->CurrentClock - dwStartClock ); 
@@ -146,7 +146,7 @@ void CSantaRaccoon::End()
 
 			if( pclchar->siCharMode == CHARMODE_SANTARACCOON )	
 			{
-				// ¼¿ ³»¿¡¼­ÀÇ Á¤º¸¸¦ »èÁ¦ÇÑ´Ù. 
+				// ì…€ ë‚´ì—ì„œì˜ ì •ë³´ë¥¼ ì‚­ì œí•œë‹¤. 
 				pclClient->pclCM->CR[id]->DeleteInCell();
 				if( pclClient->pclCM->DeleteChar( id ) == TRUE )
 				{
@@ -166,7 +166,7 @@ void CSantaRaccoon::MakeSantaRaccoon()
 {
 	Start();
 
-	// ¸ó½ºÅÍ¸¦ ¹èÄ¡ÇÒ ÀûÀýÇÑ °÷À» Ã£´Â´Ù. 
+	// ëª¬ìŠ¤í„°ë¥¼ ë°°ì¹˜í•  ì ì ˆí•œ ê³³ì„ ì°¾ëŠ”ë‹¤. 
 	SI32 count = 0;
 	SI32 randValue = 0;
 	SI32 oldRandValue = -1;
@@ -200,7 +200,7 @@ void CSantaRaccoon::MakeSantaRaccoon()
 				if ( count >= MAX_SANTARACCOON_NUM)	continue	;
 				StringCchCopy( m_szSelectedAreaName[count], 32, m_szAreaName[randValue] );
 
-				//[Ãß°¡ : È²Áø¼º 2007. 11. 29 ¸Ê ÀÎµ¦½º ¹øÈ£.]
+				//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 29 ë§µ ì¸ë±ìŠ¤ ë²ˆí˜¸.]
 				m_siAreaIndex[count] = randValue;
 
 				cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
@@ -229,7 +229,7 @@ void CSantaRaccoon::SendInfo( SI32 Type, DWORD LeftTime, TCHAR* UserNmae )
 	{
 		index++;
 
-		// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ÞÇÑ´Ù. 
+		// ì‚¬ìš©ìžì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 		if( true == pclClient->pclCM->CR[id]->IsValidConnection() )
 		{
 			pclClient->pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
@@ -247,7 +247,7 @@ void CSantaRaccoon::SetDieSantaRaccoon( bool Flag, SI32 SantaRaccoonID, SI32 Use
 			{
 				m_bKilledSantaRaccoon[i] = Flag;
 
-				//[Ãß°¡ : È²Áø¼º 2007. 11. 13. »êÅ¸¶óÄïÀÌ Á×¾î¼­ ÇØ´ç ¾ÆÀÌµð Á¦°Å¿Í ¸ÊÀÌ¸§.]
+				//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 13. ì‚°íƒ€ë¼ì¿¤ì´ ì£½ì–´ì„œ í•´ë‹¹ ì•„ì´ë”” ì œê±°ì™€ ë§µì´ë¦„.]
 				m_siSantaRaccoonID[i]	 = 0;
 				ZeroMemory(m_szSelectedAreaName[i], sizeof(m_szSelectedAreaName[i]));
 
@@ -260,15 +260,15 @@ void CSantaRaccoon::SetDieSantaRaccoon( bool Flag, SI32 SantaRaccoonID, SI32 Use
 		}
 	}
 
-	// ¸ó½ºÅÍ°¡ ¸ðµÎ Á×¾úÀ¸¸é ÀÌº¥Æ® Á¾·á.
+	// ëª¬ìŠ¤í„°ê°€ ëª¨ë‘ ì£½ì—ˆìœ¼ë©´ ì´ë²¤íŠ¸ ì¢…ë£Œ.
 	if(true == MonsterAllDie())
 	{
 		SendInfo( END, 0 );
 	}
-	// ¸ó½ºÅÍ°¡ »ì¾Æ ÀÖÀ¸¸é ¸ó½ºÅÍÀÇ À§Ä¡¸¦ ´Ù½Ã °øÁö.
+	// ëª¬ìŠ¤í„°ê°€ ì‚´ì•„ ìžˆìœ¼ë©´ ëª¬ìŠ¤í„°ì˜ ìœ„ì¹˜ë¥¼ ë‹¤ì‹œ ê³µì§€.
 	else
 	{
-		//[Ãß°¡Áß : È²Áø¼º 2007. 11. 13 »êÅ¸¶óÄïÀÌ Á×¾î¼­ À§Ä¡¸¦ °øÁöÇÔ.]
+		//[ì¶”ê°€ì¤‘ : í™©ì§„ì„± 2007. 11. 13 ì‚°íƒ€ë¼ì¿¤ì´ ì£½ì–´ì„œ ìœ„ì¹˜ë¥¼ ê³µì§€í•¨.]
 		DWORD leftClock = dwLeftClock - ( pclClient->CurrentClock - dwStartClock ); 
 		SendInfo( ACTION, leftClock );
 		dwLastInfoClock = pclClient->CurrentClock;
@@ -277,7 +277,7 @@ void CSantaRaccoon::SetDieSantaRaccoon( bool Flag, SI32 SantaRaccoonID, SI32 Use
 
 bool CSantaRaccoon::MonsterAllDie(void)
 {
-	// ¸ó½ºÅÍ°¡ ¸ðÁ¶¸® Á×¾ú´Â°¡ ¾Æ´Ñ°¡?
+	// ëª¬ìŠ¤í„°ê°€ ëª¨ì¡°ë¦¬ ì£½ì—ˆëŠ”ê°€ ì•„ë‹Œê°€?
 	bool MonAllDie = true;
 	for( SI32 i = 0; i < MAX_SANTARACCOON_NUM; ++i )
 	{

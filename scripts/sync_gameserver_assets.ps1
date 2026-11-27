@@ -93,11 +93,31 @@ if (Test-Path -LiteralPath $serverModeSrc) {
     Copy-Item -LiteralPath $serverModeSrc -Destination $serverModeDst -Force
 }
 
-foreach ($runtimeSubDir in @("ServerData", "Statistics")) {
+foreach ($runtimeSubDir in @("ServerData", "ServerData\KingGuri", "ServerData\War", "Statistics")) {
     $subPath = Join-Path $gameServerDir $runtimeSubDir
     if (-not (Test-Path -LiteralPath $subPath)) {
         New-Item -ItemType Directory -Path $subPath -Force | Out-Null
     }
+}
+
+$kingGuriSrc = Join-Path $ClientDir "Data\KingGuriInfo.txt"
+$kingGuriDst = Join-Path $gameServerDir "ServerData\KingGuri\KingGuriInfo.txt"
+if ((Test-Path -LiteralPath $kingGuriSrc) -and -not (Test-Path -LiteralPath $kingGuriDst)) {
+    Copy-Item -LiteralPath $kingGuriSrc -Destination $kingGuriDst -Force
+}
+
+$blackWarDst = Join-Path $gameServerDir "ServerData\War\BlackWarInfo.txt"
+if (-not (Test-Path -LiteralPath $blackWarDst)) {
+    @"
+BlackWar
+2007-04-18
+v0.1
+default
+Kind`tNum`tRate`tBasicLevel`tRandomLevel`tMode
+KIND_NEWCATAR`t120`t50`t1`t5`t0
+KIND_NEWRIFLE`t120`t50`t1`t5`t0
+KIND_NEWDAEGUM`t80`t30`t1`t5`t0
+"@ | Set-Content -LiteralPath $blackWarDst -Encoding Ascii
 }
 
 Write-Host "GameServer asset sync complete: $linkedCount new junctions, $copiedFiles root files copied." -ForegroundColor Green

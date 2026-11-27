@@ -29,7 +29,7 @@ CKingGuriEvent::CKingGuriEvent() : cltEvent()
 	SI32 i;
 	for( i = 0; i < MAX_KINGGURI_NUM; ++i )
 	{
-		if ( i >= MAX_KINGGURI_NUM )	continue	;	// ¹è¿­ÀÌ ³Ñ¾î¼­¸é ´ÙÀ½µ¥ÀÌÅÍ ÀĞ´Â´ë·Î ³Ñ±ä´Ù.	ÃÊ±âÈ­´Â ´Ù ÇßÀİ¾Æ.
+		if ( i >= MAX_KINGGURI_NUM )	continue	;	// ë°°ì—´ì´ ë„˜ì–´ì„œë©´ ë‹¤ìŒë°ì´í„° ì½ëŠ”ëŒ€ë¡œ ë„˜ê¸´ë‹¤.	ì´ˆê¸°í™”ëŠ” ë‹¤ í–ˆì–ì•„.
 		m_bKilledKingGuri[i] = false;
 		m_siKingGuriID[i] = 0;
 	}
@@ -37,7 +37,7 @@ CKingGuriEvent::CKingGuriEvent() : cltEvent()
 	FILE* fp = fopen("ServerData\\KingGuri\\KingGuriInfo.txt", "rt");
 	if(fp == NULL)
 	{
-		MessageBox( NULL, "KingGuri Failed", "KingGuri", MB_OK );
+		printf("[KingGuri] Missing ServerData\\KingGuri\\KingGuriInfo.txt; skipping event coordinates\n");
 		return;
 	}
 
@@ -45,16 +45,16 @@ CKingGuriEvent::CKingGuriEvent() : cltEvent()
 	for( i = 0;i< 7;i++ )
 	{
 		fgets(buffer, 256, fp);
-	}// µ¥ÀÌÅÍ¿Í »ó°ü¾ø´Â ºÎºĞÀ» ÀĞ¾î µéÀÎ´Ù.7ÁÙ±îÁö´Â ÀÇ¹Ì ¾øÀ½ ½ºÅ¸Æ®µîµî ´Ù ÀÇ¹Ì ¾øÀ½
+	}// ë°ì´í„°ì™€ ìƒê´€ì—†ëŠ” ë¶€ë¶„ì„ ì½ì–´ ë“¤ì¸ë‹¤.7ì¤„ê¹Œì§€ëŠ” ì˜ë¯¸ ì—†ìŒ ìŠ¤íƒ€íŠ¸ë“±ë“± ë‹¤ ì˜ë¯¸ ì—†ìŒ
 
 	SI32 count = 0;
 	while( fgets( buffer, 256, fp ) != NULL )
 	{
-		if( _tcscmp( buffer, "<END>") == 0 )	// °¡Àå Áß¿äÇÑ ºÎºĞ ¿©±â¿¡ ½ºÆäÀÌ½º¹Ù³ª ¿£ÅÍ µîÀÌ µé¾î°¡¸é ¿£µå·Î ÀÎ½Ä ¾ÈÇÕ´Ï´Ù .
+		if( _tcscmp( buffer, "<END>") == 0 )	// ê°€ì¥ ì¤‘ìš”í•œ ë¶€ë¶„ ì—¬ê¸°ì— ìŠ¤í˜ì´ìŠ¤ë°”ë‚˜ ì—”í„° ë“±ì´ ë“¤ì–´ê°€ë©´ ì—”ë“œë¡œ ì¸ì‹ ì•ˆí•©ë‹ˆë‹¤ .
 		{
 			break;
 		}
-		if ( count >= MAX_POSITION_NUM )	continue	;	// ¸®¼Ò½º°¡ Àß¸øµé¾î°¬À»¶§¸¦ ´ëºñÇØ¼­ ¸Æ½º¸¸Å­ ÀĞ¾î ´òÀ¸¸é ´õÀÌ»ó ¹è¿­¿¡ Áı¾î ³ÖÁö ¾Ê°í ÄÁÆ¼´º ÇØ¼­ ÆÄÀÏÀ» Å¬·ÎÁî ½ÃÅµ´Ï´Ù
+		if ( count >= MAX_POSITION_NUM )	continue	;	// ë¦¬ì†ŒìŠ¤ê°€ ì˜ëª»ë“¤ì–´ê°”ì„ë•Œë¥¼ ëŒ€ë¹„í•´ì„œ ë§¥ìŠ¤ë§Œí¼ ì½ì–´ ëŒ”ìœ¼ë©´ ë”ì´ìƒ ë°°ì—´ì— ì§‘ì–´ ë„£ì§€ ì•Šê³  ì»¨í‹°ë‰´ í•´ì„œ íŒŒì¼ì„ í´ë¡œì¦ˆ ì‹œí‚µë‹ˆë‹¤
 		sscanf( buffer, "%s %d %d", m_szAreaName[count], &m_ptPosition[count].x, &m_ptPosition[count].y );
 		count++;
 	}
@@ -70,7 +70,7 @@ void CKingGuriEvent::Init()
 {
 	for( SI32 i = 0; i < MAX_KINGGURI_NUM; ++i )
 	{
-		if ( i >= MAX_KINGGURI_NUM )	continue	;	// ¹è¿­ÀÌ ³Ñ¾î¼­¸é ´ÙÀ½µ¥ÀÌÅÍ ÀĞ´Â´ë·Î ³Ñ±ä´Ù.	ÃÊ±âÈ­´Â ´Ù ÇßÀİ¾Æ.
+		if ( i >= MAX_KINGGURI_NUM )	continue	;	// ë°°ì—´ì´ ë„˜ì–´ì„œë©´ ë‹¤ìŒë°ì´í„° ì½ëŠ”ëŒ€ë¡œ ë„˜ê¸´ë‹¤.	ì´ˆê¸°í™”ëŠ” ë‹¤ í–ˆì–ì•„.
 		m_bKilledKingGuri[i] = false;
 		m_siKingGuriID[i] = 0;
 	}
@@ -91,7 +91,7 @@ void CKingGuriEvent::Start()
 	dwStartClock = pclClient->CurrentClock;
 	dwLastInfoClock = pclClient->CurrentClock;
 
-	//[Ãß°¡ : È²Áø¼º 2007. 11. 13 ÀÏº»Àº ´ë¿Õ ±¸¸®´ì ÀÌº¥Æ®°¡ 50 ºĞµ¿¾È.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 13 ì¼ë³¸ì€ ëŒ€ì™• êµ¬ë¦¬ëŒ ì´ë²¤íŠ¸ê°€ 50 ë¶„ë™ì•ˆ.]
 	if( pclClient->siServiceArea == ConstServiceArea_Japan )
 	{
 #ifdef _DEBUG
@@ -110,7 +110,7 @@ void CKingGuriEvent::Action()
 		{
 			cltServer* pclserver = (cltServer*)pclClient;
 
-			//[Ãß°¡ : È²Áø¼º 2007. 11. 13 ÀÏº»Àº ´ë¿Õ ±¸¸®´ì ÀÌº¥Æ®´Â Á¤°¢¿¡ ¹ßµ¿]
+			//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 13 ì¼ë³¸ì€ ëŒ€ì™• êµ¬ë¦¬ëŒ ì´ë²¤íŠ¸ëŠ” ì •ê°ì— ë°œë™]
 			if( (pclClient->siServiceArea == ConstServiceArea_Japan	||
 				pclClient->siServiceArea == ConstServiceArea_USA		)
 				)
@@ -121,7 +121,7 @@ void CKingGuriEvent::Action()
 					pclserver->pclLog->FileConfigPrint( "KingGuri", "Start" );
 				}
 			}
-			// [¿µÈÆ] 2008.01.14 ÇÑ±¹Àº ¿ÀÀü/¿ÀÈÄ 3,7,11 Á¤½Ã¿¡ ¹ßµ¿(ÇÏ·ç¿¡ ÃÑ 6¹ø ¹ßµ¿)
+			// [ì˜í›ˆ] 2008.01.14 í•œêµ­ì€ ì˜¤ì „/ì˜¤í›„ 3,7,11 ì •ì‹œì— ë°œë™(í•˜ë£¨ì— ì´ 6ë²ˆ ë°œë™)
 			else if ( pclClient->siServiceArea == ConstServiceArea_Korea	||
 				pclClient->siServiceArea == ConstServiceArea_English		||
 				pclClient->siServiceArea == ConstServiceArea_NHNChina		||
@@ -159,25 +159,25 @@ void CKingGuriEvent::Action()
 			{
 				End();
 			}
-			//[Ãß°¡ : È²Áø¼º 2007. 11. 14 ´ë¿Õ ±¸¸®´ì ¸ó½ºÅÍ°¡ ´Ù Á×¾úÀ¸¸é ÀÌº¥Æ® Á¾·á.]
+			//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 14 ëŒ€ì™• êµ¬ë¦¬ëŒ ëª¬ìŠ¤í„°ê°€ ë‹¤ ì£½ì—ˆìœ¼ë©´ ì´ë²¤íŠ¸ ì¢…ë£Œ.]
 			else if(true == MonsterAllDie())
 			{
 				End();
 			}
 			else
 			{
-				SI32 SendTime = 20 * 1000; //15ÃÊ ¸¶´Ù
+				SI32 SendTime = 20 * 1000; //15ì´ˆ ë§ˆë‹¤
 
-				//[Ãß°¡ : È²Áø¼º 2007. 11. 13 ÀÏº»Àº ´ë¿Õ ±¸¸®´ì ÃâÇö ¸Ş½ÃÁö Àü´Ş.]
+				//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 13 ì¼ë³¸ì€ ëŒ€ì™• êµ¬ë¦¬ëŒ ì¶œí˜„ ë©”ì‹œì§€ ì „ë‹¬.]
 				if( pclClient->siServiceArea == ConstServiceArea_Japan ||
 					pclClient->siServiceArea == ConstServiceArea_USA   ||
 					pclClient->siServiceArea == ConstServiceArea_NHNChina	||
 					pclClient->siServiceArea == ConstServiceArea_Korea	)
 				{
-					SendTime = 200000; // 3ºĞ20ÃÊ¸¶´Ù.
+					SendTime = 200000; // 3ë¶„20ì´ˆë§ˆë‹¤.
 				}
 
-				// ÀüÃ¼À¯Àú¿¡°Ô ¸Ş¼¼Áö Àü¼Û
+				// ì „ì²´ìœ ì €ì—ê²Œ ë©”ì„¸ì§€ ì „ì†¡
 				if( pclClient->CurrentClock - dwLastInfoClock > (DWORD)SendTime )
 				{
 					DWORD leftClock = dwLeftClock - ( pclClient->CurrentClock - dwStartClock ); 
@@ -208,7 +208,7 @@ void CKingGuriEvent::End()
 
 			if( pclchar->siCharMode == CHARMODE_KINGGURI )	
 			{
-				// ¼¿ ³»¿¡¼­ÀÇ Á¤º¸¸¦ »èÁ¦ÇÑ´Ù. 
+				// ì…€ ë‚´ì—ì„œì˜ ì •ë³´ë¥¼ ì‚­ì œí•œë‹¤. 
 				pclClient->pclCM->CR[id]->DeleteInCell();
 				if( pclClient->pclCM->DeleteChar( id ) == TRUE )
 				{
@@ -228,16 +228,16 @@ void CKingGuriEvent::MakeKingGuri()
 {
 	Start();
 
-	// ¸Ê¹øÈ£ ÃÊ±âÇÏ.
+	// ë§µë²ˆí˜¸ ì´ˆê¸°í•˜.
 	m_siAreaIndex[0] = m_siAreaIndex[1] = m_siAreaIndex[2] = -1;
 
-	// ¸ó½ºÅÍ¸¦ ¹èÄ¡ÇÒ ÀûÀıÇÑ °÷À» Ã£´Â´Ù. 
+	// ëª¬ìŠ¤í„°ë¥¼ ë°°ì¹˜í•  ì ì ˆí•œ ê³³ì„ ì°¾ëŠ”ë‹¤. 
 	SI32 count		  =  0;
 	SI32 randValue	  =  0;
 	SI32 oldRandValue = -1;
 	bool created	  =  false;
 
-	SI32 siSafeCount	=	0	;	// ¸¸¾à ¸¸¾à ¸¸¾à ¿ÏÀü ¸¸¾à¿¡ ÀÌµµÀúµµ ¾È°É¸®¸é ÃÖÈÄÀÇ ¼ö´Ü
+	SI32 siSafeCount	=	0	;	// ë§Œì•½ ë§Œì•½ ë§Œì•½ ì™„ì „ ë§Œì•½ì— ì´ë„ì €ë„ ì•ˆê±¸ë¦¬ë©´ ìµœí›„ì˜ ìˆ˜ë‹¨
 
 
 	while( !created )
@@ -256,7 +256,7 @@ void CKingGuriEvent::MakeKingGuri()
 		oldRandValue = randValue;
 
 		SI32 Kind = 0;
-		//[Ãß°¡ : È²Áø¼º 2007. 11. 13 ÀÏº»Àº ´ë¿Õ ±¸¸®´ì ÀÌº¥Æ®´Â Á¤°¢¿¡ ¹ßµ¿]
+		//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 13 ì¼ë³¸ì€ ëŒ€ì™• êµ¬ë¦¬ëŒ ì´ë²¤íŠ¸ëŠ” ì •ê°ì— ë°œë™]
 		if( (pclClient->siServiceArea == ConstServiceArea_Japan		||
 			pclClient->siServiceArea == ConstServiceArea_USA		||
 			pclClient->siServiceArea == ConstServiceArea_Korea		||
@@ -292,7 +292,7 @@ void CKingGuriEvent::MakeKingGuri()
 				m_siKingGuriID[count] = id;
 				StringCchCopy( m_szSelectedAreaName[count], 32, m_szAreaName[randValue] );
 
-				//[Ãß°¡Áß : È²Áø¼º 2007. 11. 13 ¸Ê ÀÎµ¦½º ¹øÈ£.]
+				//[ì¶”ê°€ì¤‘ : í™©ì§„ì„± 2007. 11. 13 ë§µ ì¸ë±ìŠ¤ ë²ˆí˜¸.]
 				m_siAreaIndex[count] = randValue;
 
 				cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
@@ -305,7 +305,7 @@ void CKingGuriEvent::MakeKingGuri()
 			}
 		}
 		siSafeCount++;
-		if( siSafeCount >= 10000)	break	;	// ¸¸¾à ¸¸¾à ¸¸¾à ¸¸¾àÀ» À§ÇÑ 1¸¸¹øÀ» µ¹¾Æ¼­ ÀÌ°É ¸øÇÏ¸é ¹«ÇÑ·çÇÁ¿¡ µ¹¾Ò´Ù°í »ı°¢ ÇÔ ±×³É ÇöÁ¦ ¼ÒÈ¯ÇÑ³ğ¿¡¼­ ³Ñ°Ü ÀÌ°Ç ÁøÂ¥ ¸¸¾à ¸¸¾à¸¸¾à ¸¸¾à À» À§ÇÑ ÄÚµå
+		if( siSafeCount >= 10000)	break	;	// ë§Œì•½ ë§Œì•½ ë§Œì•½ ë§Œì•½ì„ ìœ„í•œ 1ë§Œë²ˆì„ ëŒì•„ì„œ ì´ê±¸ ëª»í•˜ë©´ ë¬´í•œë£¨í”„ì— ëŒì•˜ë‹¤ê³  ìƒê° í•¨ ê·¸ëƒ¥ í˜„ì œ ì†Œí™˜í•œë†ˆì—ì„œ ë„˜ê²¨ ì´ê±´ ì§„ì§œ ë§Œì•½ ë§Œì•½ë§Œì•½ ë§Œì•½ ì„ ìœ„í•œ ì½”ë“œ
 	}
 
 
@@ -323,7 +323,7 @@ void CKingGuriEvent::SendInfo( SI32 Type, DWORD LeftTime, TCHAR* UserNmae )
 	{
 		index++;
 
-		// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+		// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 		if( true == pclClient->pclCM->CR[id]->IsValidConnection() )
 		{
 			pclClient->pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
@@ -341,7 +341,7 @@ void CKingGuriEvent::SetDieKingGuri( bool Flag, SI32 KingGuriID, SI32 UserID )
 			{
 				m_bKilledKingGuri[i] = Flag;
 
-				//[Ãß°¡ : È²Áø¼º 2007. 11. 13. ´ë¿Õ ±¸¸®´ìÀÌ Á×¾î¼­ ÇØ´ç ¾ÆÀÌµğ Á¦°Å¿Í ¸ÊÀÌ¸§.]
+				//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 13. ëŒ€ì™• êµ¬ë¦¬ëŒì´ ì£½ì–´ì„œ í•´ë‹¹ ì•„ì´ë”” ì œê±°ì™€ ë§µì´ë¦„.]
 				m_siKingGuriID[i]	 = 0;
 				ZeroMemory(m_szSelectedAreaName[i], sizeof(m_szSelectedAreaName[i]));
 
@@ -354,15 +354,15 @@ void CKingGuriEvent::SetDieKingGuri( bool Flag, SI32 KingGuriID, SI32 UserID )
 		}
 	}
 
-	// ¸ó½ºÅÍ°¡ ¸ğµÎ Á×¾úÀ¸¸é ÀÌº¥Æ® Á¾·á.
+	// ëª¬ìŠ¤í„°ê°€ ëª¨ë‘ ì£½ì—ˆìœ¼ë©´ ì´ë²¤íŠ¸ ì¢…ë£Œ.
 	if(true == MonsterAllDie())
 	{
 		SendInfo( END, 0 );
 	}
-	// ¸ó½ºÅÍ°¡ »ì¾Æ ÀÖÀ¸¸é ¸ó½ºÅÍÀÇ À§Ä¡¸¦ ´Ù½Ã °øÁö.
+	// ëª¬ìŠ¤í„°ê°€ ì‚´ì•„ ìˆìœ¼ë©´ ëª¬ìŠ¤í„°ì˜ ìœ„ì¹˜ë¥¼ ë‹¤ì‹œ ê³µì§€.
 	else
 	{
-		//[Ãß°¡Áß : È²Áø¼º 2007. 11. 13 ´ë¿Õ ±¸¸®´ìÀÌ Á×¾î¼­ À§Ä¡¸¦ °øÁöÇÔ.]
+		//[ì¶”ê°€ì¤‘ : í™©ì§„ì„± 2007. 11. 13 ëŒ€ì™• êµ¬ë¦¬ëŒì´ ì£½ì–´ì„œ ìœ„ì¹˜ë¥¼ ê³µì§€í•¨.]
 		DWORD leftClock = dwLeftClock - ( pclClient->CurrentClock - dwStartClock ); 
 		SendInfo( ACTION, leftClock );
 		dwLastInfoClock = pclClient->CurrentClock;
@@ -371,7 +371,7 @@ void CKingGuriEvent::SetDieKingGuri( bool Flag, SI32 KingGuriID, SI32 UserID )
 
 bool CKingGuriEvent::MonsterAllDie(void)
 {
-	// ¸ó½ºÅÍ°¡ ¸ğÁ¶¸® Á×¾ú´Â°¡ ¾Æ´Ñ°¡?
+	// ëª¬ìŠ¤í„°ê°€ ëª¨ì¡°ë¦¬ ì£½ì—ˆëŠ”ê°€ ì•„ë‹Œê°€?
 	bool MonAllDie = true;
 	for( SI32 i = 0; i < MAX_KINGGURI_NUM; ++i )
 	{
