@@ -44,12 +44,14 @@ public:
 	bool			IsEndOfData();
 
 	void			SkipRow( int rowcount );
+	void			ParseHeaderRow();
 	void			ReadyToRead();
 
 	bool			ReadData(bool bCheckColumnCount = false);
 
 	NDataTypeInfo	m_pDataTypeInfo[ NDATA_MAX_COLUMN ];
 	int				m_iColumnNum;
+	bool			m_bSkipCol[ 128 ];
 
 	BOOL			m_bDataSection;
 

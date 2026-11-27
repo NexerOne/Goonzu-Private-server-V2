@@ -35,7 +35,7 @@
 // Include main BugTrap header.
 #include "../BugTrap/BugTrap.h"
 
-#include "../NLib/NUpdateTimer.h"//µô·¹ÀÌÀ§ÇÑ Çì´õ
+#include "../NLib/NUpdateTimer.h"//ë”œë ˆì´ìœ„í•œ í—¤ë”
 
 // Link with one of BugTrap libraries.
 #ifdef _UNICODE
@@ -50,7 +50,7 @@ NkCoreInitImplement( NkStaticDataInitor, 0 );
 INT_PTR g_iLogHandle = -1;
 
 //--------------------------------------------------------------------------------------------------
-// MINI DUMP - by LEEKH 2007.11.15 - ¾ÆÆ²¶õÆ¼Ä«ÆÀ¿¡¼­ °¡¸£ÃÄÁØ ´ıÇÁ »ı¼º
+// MINI DUMP - by LEEKH 2007.11.15 - ì•„í‹€ë€í‹°ì¹´íŒ€ì—ì„œ ê°€ë¥´ì³ì¤€ ë¤í”„ ìƒì„±
 //--------------------------------------------------------------------------------------------------
 #if defined (USE_MINIDUMP)
 
@@ -80,7 +80,7 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 
 	bool bEXCEPTION_ARRAY_BOUNDS_EXCEEDED = true;
 
-	// ´ıÇÁ Ãâ·Â ¿É¼ÇÆÄÀÏÀ» ÀĞ´Â´Ù.
+	// ë¤í”„ ì¶œë ¥ ì˜µì…˜íŒŒì¼ì„ ì½ëŠ”ë‹¤.
 	FILE* fp = fopen("WriteDump.txt", "r");
 	if(fp != NULL)
 	{
@@ -128,11 +128,11 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 #ifdef _CLIENT_MINIDUMP
 				if ( true )
 #else
-				// ¼­¹öÀÏ°æ¿ì
+				// ì„œë²„ì¼ê²½ìš°
 				if( siGameMode == GAMEMODE_SERVER )
 #endif
 				{
-					// ÀúÀåÆÄÀÏ¸í ¼ÂÆÃ
+					// ì €ì¥íŒŒì¼ëª… ì…‹íŒ…
 					SYSTEMTIME st_Time;
 					GetLocalTime(&st_Time);
 
@@ -145,7 +145,7 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 				HANDLE hFile = NULL;
 				if(_tcslen(szDumpFileName) > 0)
 				{
-					// ´ıÇÁÆÄÀÏ »ı¼º
+					// ë¤í”„íŒŒì¼ ìƒì„±
 					hFile = ::CreateFile(	szDumpFileName, 
 											GENERIC_WRITE, 
 											FILE_SHARE_WRITE, 
@@ -173,7 +173,7 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 		}
 	}
 
-	// ¹è¿­ ÀÎµ¦½º ÃÊ°ú´Â Á¤»óÃ³¸®·Î µ¹¸°´Ù.
+	// ë°°ì—´ ì¸ë±ìŠ¤ ì´ˆê³¼ëŠ” ì •ìƒì²˜ë¦¬ë¡œ ëŒë¦°ë‹¤.
 	if( exceptioninfo->ExceptionRecord->ExceptionCode == EXCEPTION_ARRAY_BOUNDS_EXCEEDED )
 		retval = EXCEPTION_CONTINUE_EXECUTION;
 
@@ -198,38 +198,38 @@ bool g_bWebLoginService;
 bool g_bHanAuth;
 
 
-//[Áø¼º] USA »õ·Î¿î ÀÎÁõ.
+//[ì§„ì„±] USA ìƒˆë¡œìš´ ì¸ì¦.
 bool g_bUSA_Auth;
 
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 
-//PCK : IOVATION ÀÎÁõ ¸ğµâ
+//PCK : IOVATION ì¸ì¦ ëª¨ë“ˆ
 bool	g_bIovationAuth;
 
 DWORD dwQuitTimer;
 
-// Å¬¶óÀÌ¾ğÆ® ÅëÇÕ °´Ã¼. 
+// í´ë¼ì´ì–¸íŠ¸ í†µí•© ê°ì²´. 
 cltCommonLogic *pclClient;
 
-// °ÔÀÓ°¡µå Àü¿ª °´Ã¼
+// ê²Œì„ê°€ë“œ ì „ì—­ ê°ì²´
 
-// È°¼ºÈ­ ¿©ºÎ 
+// í™œì„±í™” ì—¬ë¶€ 
 bool		bActiveSwitch;	
-SI32		gsiResolution;				// °ÔÀÓÀÇ ÇØ»óµµ. 
-BOOL		g_bFullScreen = TRUE;		// Ç®½ºÅ©¸° ¿©ºÎ 
-SI32		g_siContryCode = 0;			// ±¹°¡(¾ğ¾î) ÄÚµå
-//SI32		g_siRunMode = 0;			// ½ÇÇà ¸ğµå
+SI32		gsiResolution;				// ê²Œì„ì˜ í•´ìƒë„. 
+BOOL		g_bFullScreen = TRUE;		// í’€ìŠ¤í¬ë¦° ì—¬ë¶€ 
+SI32		g_siContryCode = 0;			// êµ­ê°€(ì–¸ì–´) ì½”ë“œ
+//SI32		g_siRunMode = 0;			// ì‹¤í–‰ ëª¨ë“œ
 
-SI32		g_siServiceAreaCode = 0 ;	// ¼­ºñ½º ÄÚµå
+SI32		g_siServiceAreaCode = 0 ;	// ì„œë¹„ìŠ¤ ì½”ë“œ
 
-// °ÔÀÓ¿¡¼­ »ç¿ëµÇ´Â º¯¼ö 
-RECT		ScreenRect;					// Áöµµ°¡ Ç¥½ÃµÇ´Â ¿µ¿ª 
+// ê²Œì„ì—ì„œ ì‚¬ìš©ë˜ëŠ” ë³€ìˆ˜ 
+RECT		ScreenRect;					// ì§€ë„ê°€ í‘œì‹œë˜ëŠ” ì˜ì—­ 
 
 HINSTANCE	g_hInstance;
 HINSTANCE	g_hIMEDll = NULL;
 HINSTANCE	g_hVersionIMEDll = NULL;
 
-LPDIRECTDRAWSURFACE7 g_lpBackScreen = NULL;	// °ÔÀÓÀÌ ±×·ÁÁú È­¸é µÚÀÇ ¼­ÇÇ½º. 
+LPDIRECTDRAWSURFACE7 g_lpBackScreen = NULL;	// ê²Œì„ì´ ê·¸ë ¤ì§ˆ í™”ë©´ ë’¤ì˜ ì„œí”¼ìŠ¤. 
 bool		g_bCreate = false;
 
 HANDLE FileMapHandle1;
@@ -261,26 +261,26 @@ BOOL CheckMultiClient()
 	
 	for ( siCheckIndex=0; siCheckIndex<MAX_MULTICLIENT_NUM; siCheckIndex++ )
 	{
-		// À¯´ÏÅ©ÇÑ ¹ÂÅØ½º ÀÎµ¦½º ¼³Á¤ÈÄ
+		// ìœ ë‹ˆí¬í•œ ë®¤í…ìŠ¤ ì¸ë±ìŠ¤ ì„¤ì •í›„
 		ZeroMemory( szUniqueMutex, sizeof(szUniqueMutex) );
 		sprintf( szUniqueMutex, "GOONZU_MUTEX_UNIQUE_%02d", siCheckIndex );
 
-		// ¹«ÅØ½º »ı¼º
+		// ë¬´í…ìŠ¤ ìƒì„±
 		HANDLE hUniqueMutex = CreateMutex( NULL, TRUE, szUniqueMutex );
 
-		// ÀÌ¹Ì ¸¸µé¾îÁø °ÍÀÌ¶ó¸é ÀÌ°ÍÀº ±âÁ¸¿¡ ´Ù¸¥ Å¬¶ó°¡ »ı¼ºÇÑ °ÍÀÌ´Ù
+		// ì´ë¯¸ ë§Œë“¤ì–´ì§„ ê²ƒì´ë¼ë©´ ì´ê²ƒì€ ê¸°ì¡´ì— ë‹¤ë¥¸ í´ë¼ê°€ ìƒì„±í•œ ê²ƒì´ë‹¤
 		if ( ::GetLastError() == ERROR_ALREADY_EXISTS )
 		{
 			CloseHandle( hUniqueMutex );
 
-			// ´ÙÀ½ ¹ÂÅØ½º°¡ Á¸ÀçÇÏ´ÂÁö °Ë»çÇÏ±âÀ§ÇØ¼­ ¿©±â¿¡¼­ ÄÁÆ¼´º
+			// ë‹¤ìŒ ë®¤í…ìŠ¤ê°€ ì¡´ì¬í•˜ëŠ”ì§€ ê²€ì‚¬í•˜ê¸°ìœ„í•´ì„œ ì—¬ê¸°ì—ì„œ ì»¨í‹°ë‰´
 			continue;
 		}
 
 		break;
 	}
 
-	// °Ë»çÇÑ ÈÄ 
+	// ê²€ì‚¬í•œ í›„ 
 	if ( MAX_MULTICLIENT_NUM <= siCheckIndex )
 	{
 		return TRUE;
@@ -366,26 +366,26 @@ int MakeArgument( TCHAR* pszString, TCHAR** pszArgc )
 
 //--------------------------------------------------------------------------
 // Name: WinMain()
-// Desc: À©µµ¿ì Main ÇÔ¼ö 
+// Desc: ìœˆë„ìš° Main í•¨ìˆ˜ 
 //--------------------------------------------------------------------------
 int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
-	// -USE_NELO Å©·¡½Ì ¸ğµâÀÌ¶ó¼­ »ı¼º ÇÏ¸é¼­ ¹Ù·Î ÇÚµéÀ» ¸¸µç´Ù.
+	// -USE_NELO í¬ë˜ì‹± ëª¨ë“ˆì´ë¼ì„œ ìƒì„± í•˜ë©´ì„œ ë°”ë¡œ í•¸ë“¤ì„ ë§Œë“ ë‹¤.
 	// -USE_NELO
 
 	//_CrtSetBreakAlloc(6920);
 
-	// Å©¸®Æ¼ÄÃ ¿À·ù ÆË¾÷
+	// í¬ë¦¬í‹°ì»¬ ì˜¤ë¥˜ íŒì—…
 	size_t	size_Item =		sizeof(cltItem);
 	size_t	size_Itemdata	= sizeof(cltItemData);
 	if( size_Item != size_Itemdata )
 	{
-		MessageBox( NULL, "ERROR", "¾ÆÀÌÅÛ±¸Á¶Ã¼ÀÇ Å©±â°¡ Æ²¸³´Ï´Ù.", MB_OK );
+		MessageBox( NULL, "ERROR", "ì•„ì´í…œêµ¬ì¡°ì²´ì˜ í¬ê¸°ê°€ í‹€ë¦½ë‹ˆë‹¤.", MB_OK );
 	}
 
 	//-------------------------------------------------------------------------------
-	// ½ÇÇàÆÄÀÏ¿¡ ºÙ¾î¿À´Â ÀÎÀÚ°ª Ã³¸®
-	// ¹è¿­ 0¹øÂ° Argument´Â Ç×»ó ½ÇÇàÆÄÀÏ¸íÀÌµµ·Ï Ã³¸®ÇÑ´Ù.
+	// ì‹¤í–‰íŒŒì¼ì— ë¶™ì–´ì˜¤ëŠ” ì¸ìê°’ ì²˜ë¦¬
+	// ë°°ì—´ 0ë²ˆì§¸ ArgumentëŠ” í•­ìƒ ì‹¤í–‰íŒŒì¼ëª…ì´ë„ë¡ ì²˜ë¦¬í•œë‹¤.
 	//-------------------------------------------------------------------------------
 	TCHAR* pszCmdLine = GetCommandLine();
 	SI32 siCmdLineSize = _tcslen(pszCmdLine);
@@ -405,7 +405,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	if( pszArgv[0][0] == '\"' ||  pszArgv[0][0] == '\'' )	{		pszArg0 = &pszArgv[0][1];		}
 	if( _tcsncmp( pszArg0, szModuleFileName, sizeof(szModuleFileName) ) != 0 )
 	{
-		// ARG0ÀÌ ½ÇÇà ÆÄÀÏÀÌ ¾Æ´Ñ °æ¿ì
+		// ARG0ì´ ì‹¤í–‰ íŒŒì¼ì´ ì•„ë‹Œ ê²½ìš°
 		for( SI32 i=siArgc; i >= 0; i-- )
 		{
 			pszArgv[i+1] = pszArgv[i];
@@ -419,32 +419,36 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 #if defined (USE_MINIDUMP)
 	MiniDumper		GoonZuDump;
 #endif
+#ifdef _SERVER
 	InstallCrashHandler( "GameServer" );
+#else
+	InstallCrashHandler( "GameClient" );
+#endif
 	//---------------------------------------------------------------------------------
-	// ³İ¸¶ºí id, pw ÀÎÀÚ¸¦ ³Ñ°Ü ¹Ş´ÂÁö °Ë»ç..
+	// ë„·ë§ˆë¸” id, pw ì¸ìë¥¼ ë„˜ê²¨ ë°›ëŠ”ì§€ ê²€ì‚¬..
 	g_siChannelingCode = 0;
 
 	//---------------------------------------------------------------------------------
 	// NHN GameString
 	g_bHanAuth	= false;
 
-	//[Áø¼º] USA »õ·Î¿î ÀÎÁõ.
+	//[ì§„ì„±] USA ìƒˆë¡œìš´ ì¸ì¦.
 	g_bUSA_Auth		 = false;
 	
-	//PCK : IOVATION ÀÎÁõ ¸ğµâ
+	//PCK : IOVATION ì¸ì¦ ëª¨ë“ˆ
 	g_bIovationAuth = false;
 
 
 
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 
 
-// ÀÏº» ¼­ºñ½º
+// ì¼ë³¸ ì„œë¹„ìŠ¤
 
-	// ´ë¸¸ ¼­ºñ½º
+	// ëŒ€ë§Œ ì„œë¹„ìŠ¤
 
 
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 
 
 	#ifdef _DEBUG
@@ -452,7 +456,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 //		_CrtSetBreakAlloc( 25146 );
 	#endif
 
-	// ÀÔ·Â Argument Ã³¸® ¸Ş¸ğ¸® ÇØÁ¦
+	// ì…ë ¥ Argument ì²˜ë¦¬ ë©”ëª¨ë¦¬ í•´ì œ
 	delete[] pszArgs;
 
 	SI32 gamemode	= 0; // 1: Server 2: Client 3: MapEdit
@@ -463,7 +467,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		return FALSE ;
 	}
 
-	// FullScreen ¿©ºÎ¸¦ ¾ò¾î¿Â´Ù.
+	// FullScreen ì—¬ë¶€ë¥¼ ì–»ì–´ì˜¨ë‹¤.
 	GetFullScreenInFile( &g_bFullScreen );
 
 	int status=0;
@@ -478,14 +482,14 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 	DWORD dwwidth, dwheight, dwcaptionheight;
 
-	// µğÆúÆ® ¼­ºñ½º Áö¿ªÀ» Ã£´Â´Ù. 
+	// ë””í´íŠ¸ ì„œë¹„ìŠ¤ ì§€ì—­ì„ ì°¾ëŠ”ë‹¤. 
 	SI32 defaultservicearea = 0;
 	if(GetDefaultServiceArea(&defaultservicearea) == false)
 	{
 	}
 
 /*
-	// µğÆúÆ® ¼­ºñ½º Áö¿ªÀÌ¶û ¼­ºñ½º ÄÚµå°¡ ´Ù¸£¸é ½ÇÇà ¸øÇÑ´Ù.
+	// ë””í´íŠ¸ ì„œë¹„ìŠ¤ ì§€ì—­ì´ë‘ ì„œë¹„ìŠ¤ ì½”ë“œê°€ ë‹¤ë¥´ë©´ ì‹¤í–‰ ëª»í•œë‹¤.
 	if ( g_siServiceAreaCode != 0 && g_siServiceAreaCode != defaultservicearea )
 		return FALSE ;
 */
@@ -493,18 +497,18 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	TCHAR NAME[20] = TEXT("") ;
 	TCHAR TITLE[20] = TEXT("") ;
 
-	// ÇÑ±¹ HANGAME ¼­ºñ½º ¸í
+	// í•œêµ­ HANGAME ì„œë¹„ìŠ¤ ëª…
 	if ( defaultservicearea == ConstServiceArea_Korea )
 	{
-		MStrCpy(NAME,TEXT("±ºÁÖ Special"),20);
-		MStrCpy(TITLE,TEXT("±ºÁÖ Special"),20);
+		MStrCpy(NAME,TEXT("êµ°ì£¼ Special"),20);
+		MStrCpy(TITLE,TEXT("êµ°ì£¼ Special"),20);
 	}
 	else if ( defaultservicearea == ConstServiceArea_China )
 	{
 		if( GAMEMODE_CLIENT == gamemode )
 		{
-			MStrCpy(NAME,TEXT("»¶ÀÖ¾ıÖ÷"),20);
-			MStrCpy(TITLE,TEXT("»¶ÀÖ¾ıÖ÷"),20);
+			MStrCpy(NAME,TEXT("ë»‘ìˆì—Œå¯®"),20);
+			MStrCpy(TITLE,TEXT("ë»‘ìˆì—Œå¯®"),20);
 		}
 		else
 		{
@@ -514,8 +518,8 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	}
 	else if ( defaultservicearea == ConstServiceArea_Japan )
 	{
-		MStrCpy(NAME,TEXT("ŒNå"),20);
-		MStrCpy(TITLE,TEXT("ŒNå"),20);
+		MStrCpy(NAME,TEXT("ë˜ë¡¥"),20);
+		MStrCpy(TITLE,TEXT("ë˜ë¡¥"),20);
 	}
 	else if ( defaultservicearea == ConstServiceArea_English )
 	{
@@ -539,12 +543,12 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	}
 	else if ( defaultservicearea == ConstServiceArea_NHNChina )
 	{
-		MStrCpy(NAME,TEXT("»¶ÀÖ¾ıÖ÷"),20);
-		MStrCpy(TITLE,TEXT("»¶ÀÖ¾ıÖ÷"),20);
+		MStrCpy(NAME,TEXT("ë»‘ìˆì—Œå¯®"),20);
+		MStrCpy(TITLE,TEXT("ë»‘ìˆì—Œå¯®"),20);
 	}
 
 	//------------------------------------------------------------
-	// À©µµ¿ì ¸¸µé±â 
+	// ìœˆë„ìš° ë§Œë“¤ê¸° 
 	//------------------------------------------------------------
 	HWND hwnd;
 	WNDCLASS wc;
@@ -584,8 +588,8 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		dwwidth = 800;
 		dwheight = 600;
 		
-		// ºñ½ºÅ¸ ÀÎÁö Ã¼Å© ÇØ¼­ Ã¢ »çÀÌÁî¸¦ °¡·Î, ¼¼·Î 3ÇÈ¼¿½Ä ÁÙ¿©ÁØ´Ù. 
-		// ¿©ÀÇÄ¡ ¾Ê´Ù¸é ¼­ÆäÀÌ½º¸¦ ´Ã·ÁÁÖ´Â ¹æ¾ÈÀ» °ËÅäÇØ º¼Âü. [¿µÁø]
+		// ë¹„ìŠ¤íƒ€ ì¸ì§€ ì²´í¬ í•´ì„œ ì°½ ì‚¬ì´ì¦ˆë¥¼ ê°€ë¡œ, ì„¸ë¡œ 3í”½ì…€ì‹ ì¤„ì—¬ì¤€ë‹¤. 
+		// ì—¬ì˜ì¹˜ ì•Šë‹¤ë©´ ì„œí˜ì´ìŠ¤ë¥¼ ëŠ˜ë ¤ì£¼ëŠ” ë°©ì•ˆì„ ê²€í† í•´ ë³¼ì°¸. [ì˜ì§„]
 		
 		
 		
@@ -595,11 +599,11 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		ZeroMemory( &osvi , sizeof(OSVERSIONINFOEX) );
 		osvi.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEX);
 		
-		// ¼º°øÀûÀ¸·Î ¿î¿µÃ¼Á¦ Á¤º¸¸¦ ÀĞ¾î¿Ô´Ù¸é
+		// ì„±ê³µì ìœ¼ë¡œ ìš´ì˜ì²´ì œ ì •ë³´ë¥¼ ì½ì–´ì™”ë‹¤ë©´
 		bool bOsVersinInfoGet = false;
 		bool bIsVista = false;
 
-		// Ex ÇÔ¼ö·Î ¸øÀĞ¾î ¿À¸é °Á ÇÔ¼ö·Î ÀĞ¾î¿Â´Ù
+		// Ex í•¨ìˆ˜ë¡œ ëª»ì½ì–´ ì˜¤ë©´ ê± í•¨ìˆ˜ë¡œ ì½ì–´ì˜¨ë‹¤
 		if( GetVersionEx((OSVERSIONINFO*)&osvi) )
 		{
 			bOsVersinInfoGet = true;			
@@ -617,12 +621,12 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 			}
 		}
 
-		// OS Á¤º¸¸¦ ¼º°øÀûÀ¸·Î ÀĞ¾î¿Â °æ¿ì ºñ½ºÅ¸ÀÎÁö ÆÇº°ÇÑ´Ù
+		// OS ì •ë³´ë¥¼ ì„±ê³µì ìœ¼ë¡œ ì½ì–´ì˜¨ ê²½ìš° ë¹„ìŠ¤íƒ€ì¸ì§€ íŒë³„í•œë‹¤
 		if(bOsVersinInfoGet == true)
 		{
 			if( osvi.dwPlatformId == VER_PLATFORM_WIN32_NT )
 			{
-				// ºñ½ºÅ¸ÀÎ°¡?
+				// ë¹„ìŠ¤íƒ€ì¸ê°€?
 				if( osvi.dwMajorVersion == 6 && osvi.dwMinorVersion == 0 && osvi.wProductType == VER_NT_WORKSTATION )
 				{
                     bIsVista = true;
@@ -630,7 +634,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 					dwwidth = 797;
 					dwheight = 597;
 				}
-				// À©µµ¿ì 7
+				// ìœˆë„ìš° 7
 				else if( osvi.dwMajorVersion == 6 && osvi.dwMinorVersion == 1 && osvi.wProductType == VER_NT_WORKSTATION )
 				{
 					dwwidth = 797;
@@ -671,7 +675,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 #ifndef _DEBUG
 
-		// Áßº¹µÈ °ÔÀÓÀÌ ÀÖ´ÂÁö È®ÀÎÇÑ´Ù. 
+		// ì¤‘ë³µëœ ê²Œì„ì´ ìˆëŠ”ì§€ í™•ì¸í•œë‹¤. 
 		if( (_taccess( TEXT("Config/master.dat"), 0 )) == -1)
 		{
 			if( CheckDupGame1(NAME, TITLE) == TRUE )
@@ -697,14 +701,14 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 
 	//-----------------------------------------
-	// ÇØ»óµµ¸¦ °áÁ¤ÇÑ´Ù. 
+	// í•´ìƒë„ë¥¼ ê²°ì •í•œë‹¤. 
 	//-----------------------------------------
 	//-------------------------------------
-	// À©µµ¿ì ÇØ»óµµ Ã¼Å©
+	// ìœˆë„ìš° í•´ìƒë„ ì²´í¬
 	//-------------------------------------
-	// KHY - 1218 - 1024x600 ÇØ»óµµ Ãß°¡. imsi
+	// KHY - 1218 - 1024x600 í•´ìƒë„ ì¶”ê°€. imsi
 
-	if(g_SoundOnOffDlg.m_bBigDisplayMode == 1) // µğÆúÆ®°¡ true ÀÌ±â ¶§¹®¿¡  Ç×»ó 1024x768 ÀÌ ±âº»ÀÌ´Ù.
+	if(g_SoundOnOffDlg.m_bBigDisplayMode == 1) // ë””í´íŠ¸ê°€ true ì´ê¸° ë•Œë¬¸ì—  í•­ìƒ 1024x768 ì´ ê¸°ë³¸ì´ë‹¤.
 	{
 		gsiResolution	= 2; // 1024x768
 		
@@ -715,10 +719,10 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	}
 	else
 	{
-		gsiResolution	= 1; // 800x600 - µé¾î°¥ ÀÏÀÌ ¾ø´Ù.
+		gsiResolution	= 1; // 800x600 - ë“¤ì–´ê°ˆ ì¼ì´ ì—†ë‹¤.
 	}
 
-	//°ÔÀÓ¸ğµå°¡ ¼­¹ö°¡ ¾Æ´Ò¶§ ÇØ»óµµ Ã¼Å©.
+	//ê²Œì„ëª¨ë“œê°€ ì„œë²„ê°€ ì•„ë‹ë•Œ í•´ìƒë„ ì²´í¬.
 	if( gamemode != 1) 
 	{
 		
@@ -734,7 +738,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 				MsgBox(pTitle, pText);
 				SAFE_DELETE(pclClient);
 				
-				// ÇÁ·Î±×·¥ Á¾·á
+				// í”„ë¡œê·¸ë¨ ì¢…ë£Œ
 				return FALSE;
 			}
 		
@@ -749,18 +753,18 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	//----------------------------------------
 
 	//-----------------------------------------
-	// ´ÙÀÌ¾ó·Î±× À§Ä¡ ÆÄÀÏÀ» ºÒ·¯¿Â´Ù. 
+	// ë‹¤ì´ì–¼ë¡œê·¸ ìœ„ì¹˜ íŒŒì¼ì„ ë¶ˆëŸ¬ì˜¨ë‹¤. 
 	//-----------------------------------------
 	g_DlgPositionSave.LoadPosition();
 
-	// Å¬¶óÀÌ¾ğÆ® °´Ã¼¸¦ ¸¸µç´Ù.
+	// í´ë¼ì´ì–¸íŠ¸ ê°ì²´ë¥¼ ë§Œë“ ë‹¤.
 	if(gamemode == 1)
 	{
 		ShowWindow(hwnd, (nCmdShow == SW_HIDE) ? SW_HIDE : SW_SHOWNORMAL );
 		UpdateWindow(hwnd);
 
 //----------------------------------------------------------------
-// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 //----------------------------------------------------------------
 #ifdef _SERVER
 //----------------------------------------------------------------
@@ -773,7 +777,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		return FALSE;
 
 //----------------------------------------------------------------
-// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 //----------------------------------------------------------------
 #endif //_SERVER
 //----------------------------------------------------------------
@@ -791,7 +795,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		{
 			//g_ServerOnStepNotifyDlg.Create( hInstance, hwnd, GAMEMODE_CLIENT ,g_SoundOnOffDlg.m_bBigDisplayMode?MODE_GRAPHICS1024_768:MODE_GRAPHICS800_600 , defaultservicearea );
 
-			// KHY - 1218 - 1024x600 ÇØ»óµµ Ãß°¡. imsi
+			// KHY - 1218 - 1024x600 í•´ìƒë„ ì¶”ê°€. imsi
 			SI16 ScreenMode = 0;
 
 			switch(gsiResolution)
@@ -811,13 +815,13 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 			g_ServerOnStepNotifyDlg.Create( hInstance, hwnd, GAMEMODE_CLIENT ,ScreenMode , defaultservicearea );
 
-		//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+		//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 				pclClient = NkNew cltClient( NAME, hwnd, hInstance, GAMEMODE_CLIENT, defaultservicearea, NULL, runmode);
 
 			cltClient* pclclient = (cltClient*)pclClient;
 
 
-			// °ÔÀÓ°¡µå ÃÊ±âÈ­ ¹× °á°ú Ã³¸®
+			// ê²Œì„ê°€ë“œ ì´ˆê¸°í™” ë° ê²°ê³¼ ì²˜ë¦¬
 
 
 			//cltClient* pclclient = (cltClient*)pclClient;
@@ -837,7 +841,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 			}
 
 #ifndef _DEBUG
-			// Serverinfo Æú´õ, ÆÄÀÏ »èÁ¦
+			// Serverinfo í´ë”, íŒŒì¼ ì‚­ì œ
 			/*DeleteFile(TEXT("Serverinfo/Serverinfo.txt"));
 			DeleteFile(TEXT("Serverinfo/Serverinfo.txt"));
 			RemoveDirectory(TEXT("Serverinfo"));*/
@@ -857,8 +861,8 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 	if(pclClient)
 	{
-		// ºñ½ºÅ¸ ÀÎÁö Ã¼Å© ÇØ¼­ Ã¢ »çÀÌÁî¸¦ °¡·Î, ¼¼·Î 3ÇÈ¼¿½Ä ÁÙ¿©ÁØ´Ù. 
-		// ¿©ÀÇÄ¡ ¾Ê´Ù¸é ¼­ÆäÀÌ½º¸¦ ´Ã·ÁÁÖ´Â ¹æ¾ÈÀ» °ËÅäÇØ º¼Âü. [¿µÁø]
+		// ë¹„ìŠ¤íƒ€ ì¸ì§€ ì²´í¬ í•´ì„œ ì°½ ì‚¬ì´ì¦ˆë¥¼ ê°€ë¡œ, ì„¸ë¡œ 3í”½ì…€ì‹ ì¤„ì—¬ì¤€ë‹¤. 
+		// ì—¬ì˜ì¹˜ ì•Šë‹¤ë©´ ì„œí˜ì´ìŠ¤ë¥¼ ëŠ˜ë ¤ì£¼ëŠ” ë°©ì•ˆì„ ê²€í† í•´ ë³¼ì°¸. [ì˜ì§„]
 
 		OSVERSIONINFOEX osvi;
 		//BOOL bOsVersionInfoEx;
@@ -866,10 +870,10 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		ZeroMemory( &osvi , sizeof(OSVERSIONINFOEX) );
 		osvi.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEX);
 
-		// ¼º°øÀûÀ¸·Î ¿î¿µÃ¼Á¦ Á¤º¸¸¦ ÀĞ¾î¿Ô´Ù¸é
+		// ì„±ê³µì ìœ¼ë¡œ ìš´ì˜ì²´ì œ ì •ë³´ë¥¼ ì½ì–´ì™”ë‹¤ë©´
 		bool bOsVersinInfoGet = false;
 
-		// Ex ÇÔ¼ö·Î ¸øÀĞ¾î ¿À¸é °Á ÇÔ¼ö·Î ÀĞ¾î¿Â´Ù
+		// Ex í•¨ìˆ˜ë¡œ ëª»ì½ì–´ ì˜¤ë©´ ê± í•¨ìˆ˜ë¡œ ì½ì–´ì˜¨ë‹¤
 		if( GetVersionEx((OSVERSIONINFO*)&osvi) )
 		{
 			bOsVersinInfoGet = true;			
@@ -887,7 +891,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 			}
 		}
 
-		// OS Á¤º¸¸¦ ¼º°øÀûÀ¸·Î ÀĞ¾î¿Â °æ¿ì ºñ½ºÅ¸ÀÎÁö ÆÇº°ÇÑ´Ù
+		// OS ì •ë³´ë¥¼ ì„±ê³µì ìœ¼ë¡œ ì½ì–´ì˜¨ ê²½ìš° ë¹„ìŠ¤íƒ€ì¸ì§€ íŒë³„í•œë‹¤
 		if(bOsVersinInfoGet == true)
 		{
 			
@@ -909,15 +913,15 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		MessageBox(NULL, TEXT("ds9f37jf"), TEXT("fd927jff"), MB_OK|MB_TOPMOST);
 	}
 
-// À©µµ¿ì ÇØ»óµµ Ã¼Å©¸¦ ¸ÕÀúÇÑ´Ù.	
+// ìœˆë„ìš° í•´ìƒë„ ì²´í¬ë¥¼ ë¨¼ì €í•œë‹¤.	
 /*	
 	//-------------------------------------
-	// À©µµ¿ì ÇØ»óµµ Ã¼Å©
+	// ìœˆë„ìš° í•´ìƒë„ ì²´í¬
 	//-------------------------------------
 	RECT rc;
 	::GetWindowRect(GetDesktopWindow(), &rc);
 
-	// KHY - 1218 - 1024x600 ÇØ»óµµ Ãß°¡. imsi
+	// KHY - 1218 - 1024x600 í•´ìƒë„ ì¶”ê°€. imsi
 	//if( (rc.right - rc.left < 1024) || (rc.bottom - rc.top < 768) )
 	if( (rc.right - rc.left < 1024) || (rc.bottom - rc.top < 600) )
 	{
@@ -930,7 +934,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 #endif
 		SAFE_DELETE(pclClient);
 		
-		// ÇÁ·Î±×·¥ Á¾·á
+		// í”„ë¡œê·¸ë¨ ì¢…ë£Œ
 		return FALSE;
 	}
 */
@@ -938,13 +942,13 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	haccel = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDR_ACCELERATOR)); 
 
 
-	//°ÔÀÓ°¡µå¿¡ °ÔÀÓ Å¬¶óÀÌ¾ğÆ®ÀÇ ¸ŞÀÎ À©µµ¿ì ÇÚµé Àü´Ş
+	//ê²Œì„ê°€ë“œì— ê²Œì„ í´ë¼ì´ì–¸íŠ¸ì˜ ë©”ì¸ ìœˆë„ìš° í•¸ë“¤ ì „ë‹¬
 
 
 
 
 
-	// Config Æú´õ »ı¼º
+	// Config í´ë” ìƒì„±
 	CreateDirectory("Config", NULL);
 
 	HANDLE hServerStopEvent = NULL;
@@ -971,7 +975,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 				
 				SI32 siTranslated = 0;
-				// login ÈÄ¿¡³ª Translate µÇµµ·Ï ÇÑ´Ù.
+				// login í›„ì—ë‚˜ Translate ë˜ë„ë¡ í•œë‹¤.
 				if(pclClient && pclClient->GetFrame()>0 
 				  && pclClient->GetGameStatus() == GS_GAME )
 				{
@@ -994,7 +998,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 			}
 		}
 		
-		// Á¾·áÀÚ°¡¼³Á¤µÇ¾î ÀÖ´Ù¸é Á¾·áÇÑ´Ù. 
+		// ì¢…ë£Œìê°€ì„¤ì •ë˜ì–´ ìˆë‹¤ë©´ ì¢…ë£Œí•œë‹¤. 
 		if(dwQuitTimer)
 		{
 			bool bquitswitch = false;
@@ -1029,7 +1033,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		{
 			pclClient->CurrentClock	= timeGetTime();
 			
-			// ³×Æ®¿öÅ© °ÔÀÓ ¸Ş½ÃÁö¸¦ Ã³¸®ÇÑ´Ù. 
+			// ë„¤íŠ¸ì›Œí¬ ê²Œì„ ë©”ì‹œì§€ë¥¼ ì²˜ë¦¬í•œë‹¤. 
 			pclClient->NetworkOperation();
 
 			pclClient->ClientWinMain();
@@ -1121,7 +1125,7 @@ bool GetDefaultServiceArea(SI32* pservicearea)//, SI32* psiAge /* = NULL */ )
 	return true;
 }
 
-// ¼­ºñ½º Áö¿ª ÄÚµå¸¦ ±Ù°Å·Î ¼­ºñ½ºÁö¿ª Á¤º¸¸¦ ¾ò´Â´Ù. 
+// ì„œë¹„ìŠ¤ ì§€ì—­ ì½”ë“œë¥¼ ê·¼ê±°ë¡œ ì„œë¹„ìŠ¤ì§€ì—­ ì •ë³´ë¥¼ ì–»ëŠ”ë‹¤. 
 SI32 GetServiceAreaFromCode(TCHAR* sztext)
 {
 	if(_tcscmp(sztext, TEXT("SERVICEAREA_KOREA")) == 0)
@@ -1169,7 +1173,7 @@ SI32 GetServiceAreaFromCode(TCHAR* sztext)
 	return 0;
 }
 
-// ÆÄÀÏ¿¡¼­ GameMode¸¦ ¾ò¾î¿Â´Ù. 
+// íŒŒì¼ì—ì„œ GameModeë¥¼ ì–»ì–´ì˜¨ë‹¤. 
 bool GetGameModeInFile( SI32* pgamemode, SI32* pres, BOOL* bFullScreen, SI32* siContryCode, SI32* siRunMode )
 {
 	FILE* fp = NULL;
@@ -1365,13 +1369,13 @@ bool SetGameVersionInFile(SI32 siVersion)
 	return true;
 }
 
-// ÆÄÀÏ¿¡¼­ FullScreen ¿©ºÎ¸¦ ¾ò¾î¿Â´Ù. 
+// íŒŒì¼ì—ì„œ FullScreen ì—¬ë¶€ë¥¼ ì–»ì–´ì˜¨ë‹¤. 
 bool GetFullScreenInFile( BOOL* bFullScreen )
 {
 	FILE* fp;
 	TCHAR buffer[1024];
 
-	//*bFullScreen = 0;	// Ã¢¸ğµå¸¦ µğÆúÆ®·Î
+	//*bFullScreen = 0;	// ì°½ëª¨ë“œë¥¼ ë””í´íŠ¸ë¡œ
 	SI32 bfull = 0;
 
 	SI16 siSuccess = 0;
@@ -1433,11 +1437,11 @@ void GetServerNameFromServerUnique(SI32 ServerUnique, TCHAR* szServername)
 
 	switch(ServerUnique)
 	{
-	case 0:  sprintf(szServername,"%s","Å×½ºÆ®"); break;
+	case 0:  sprintf(szServername,"%s","í…ŒìŠ¤íŠ¸"); break;
 	case 1:  sprintf(szServername,"%s","global"); break;
 	default: 
 			 {
-				 sprintf(szServername,"%s","¾øÀ½"); break;
+				 sprintf(szServername,"%s","ì—†ìŒ"); break;
 				 //MsgBox("fhjskhfjd", "servername:%s", szServername);			
 			 }		
 	}	

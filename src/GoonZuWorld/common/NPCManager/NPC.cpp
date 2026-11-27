@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/5/17 ±èÅÂ°ï
+// 2003/5/17 ê¹€íƒœê³¤
 //---------------------------------
 
 #include <CommonLogic.h>
@@ -61,7 +61,7 @@ cltNPCGroup::~cltNPCGroup()
 
 }
 
-// ±×·ì¿¡ ¼ÓÇÒ NPCÀÇ Á¾·ù¿Í ±× ¼ö¸¦ Ãß°¡ÇÑ´Ù.
+// ê·¸ë£¹ì— ì†í•  NPCì˜ ì¢…ë¥˜ì™€ ê·¸ ìˆ˜ë¥¼ ì¶”ê°€í•œë‹¤.
 BOOL cltNPCGroup::AddNPCKind(SI32 kind, SI32 num, SI32 level)
 {
 
@@ -104,7 +104,7 @@ bool cltNPCGroup::SubChar(SI32 idindex)
 
 }
 
-// NPCGroup¹üÀ§¾È¿¡ Á¸ÀçÇÏ´Â°¡ ?
+// NPCGroupë²”ìœ„ì•ˆì— ì¡´ì¬í•˜ëŠ”ê°€ ?
 bool cltNPCGroup::IsInNPCGroup(SI32 mapindex, SI32 x, SI32 y)
 {
 	if(siMapIndex == mapindex
@@ -118,7 +118,7 @@ bool cltNPCGroup::IsInNPCGroup(SI32 mapindex, SI32 x, SI32 y)
 	return false;
 }
 
-// Æ¯Á¤ kind°¡ ÀÌ ±×·ì¿¡ Á¸ÀçÇÏ´Â°¡?
+// íŠ¹ì • kindê°€ ì´ ê·¸ë£¹ì— ì¡´ì¬í•˜ëŠ”ê°€?
 bool cltNPCGroup::IsInKind(SI32 kind)
 {
 	SI32 i;
@@ -138,7 +138,7 @@ cltNPCManagerCommon::cltNPCManagerCommon(cltCharManager* pclcm)
 {
 	SI32 i;
 
-	// Ä³¸¯ÅÍ ¸Å´ÏÀú ¼³Á¤. 
+	// ìºë¦­í„° ë§¤ë‹ˆì € ì„¤ì •. 
 	pclCM	= pclcm;
 
 	for(i = 0;i < MAX_NPC_GROUP_NUMBER;i++)
@@ -178,17 +178,17 @@ BOOL cltNPCManagerCommon::SetNPCGroup(SI32& group, TCHAR* npcgroupname, bool clo
 	fp = _tfopen(filename, TEXT("rt"));
 	if(fp)
 	{
-		// Ã¹ 6ÁÙÀº ¹«½ÃÇÑ´Ù. 
+		// ì²« 6ì¤„ì€ ë¬´ì‹œí•œë‹¤. 
 		for(i= 0;i < 6;i++)
 		{
 			_fgetts(buffer, 100, fp);
 		}
 
-		// µ¥ÀÌÅÍ ÀĞ¾î¿À±â.
+		// ë°ì´í„° ì½ì–´ì˜¤ê¸°.
 		_fgetts(buffer, 100, fp);
 
 
-		// µ¥ÀÌÅÍ ºĞ¼®ÇÏ±â. 
+		// ë°ì´í„° ë¶„ì„í•˜ê¸°. 
 		SI32 groupnum;
 		SI32 maxnum;
 		SI32 mapindex;
@@ -203,15 +203,17 @@ BOOL cltNPCManagerCommon::SetNPCGroup(SI32& group, TCHAR* npcgroupname, bool clo
 
 		bool bossGroup = DATA_TO_BOOL(boss);
 
+		if ( group < 0 || group >= MAX_NPC_GROUP_NUMBER ) { fclose(fp); return FALSE; }
 		if ( pclNPCGroup[group] == NULL )
 		{
 			if( clonemap  )
 			{
 				mapindex = clonemapindex;
 			}
+			if ( mapindex < 0 || mapindex >= MAX_MAP_NUMBER ) { fclose(fp); return FALSE; }
 			pclNPCGroup[group] = new cltNPCGroup(group, maxnum, mapindex, centerx, centery, radius, interval * 1000, bossGroup );
 
-			// Ã¹ 3ÁÙÀº ¹«½ÃÇÑ´Ù. 
+			// ì²« 3ì¤„ì€ ë¬´ì‹œí•œë‹¤. 
 			for(i= 0;i < 3;i++)
 			{
 				_fgetts(buffer, 100, fp);
@@ -243,7 +245,7 @@ BOOL cltNPCManagerCommon::SetNPCGroup(SI32& group, TCHAR* npcgroupname, bool clo
 				}
 			}
 
-			// ±×·ìÇü ¸ó½ºÅÍ´Â ¾È ¾²´Ï ÁÖ¼®Ã³¸® KKM 2007 / 08 / 22
+			// ê·¸ë£¹í˜• ëª¬ìŠ¤í„°ëŠ” ì•ˆ ì“°ë‹ˆ ì£¼ì„ì²˜ë¦¬ KKM 2007 / 08 / 22
 			/*	if ( bGroup == true && pclClient->pclMonsterGroupManager )
 			{
 			if ( pclClient->pclMonsterGroupManager->SetInitFromFile(groupnum,mapindex,centerx,centery,radius,
@@ -253,7 +255,7 @@ BOOL cltNPCManagerCommon::SetNPCGroup(SI32& group, TCHAR* npcgroupname, bool clo
 			}
 			}*/
 
-			// Å¬·Ğ ¸ÊÀÌ ¾Æ´Ï°í Å¬·Ğ ¸ÊÀ» °¡Áö°í ÀÖÀ¸¸é NPCÁ¤º¸µµ º¹»çÇÑ´Ù.
+			// í´ë¡  ë§µì´ ì•„ë‹ˆê³  í´ë¡  ë§µì„ ê°€ì§€ê³  ìˆìœ¼ë©´ NPCì •ë³´ë„ ë³µì‚¬í•œë‹¤.
 			if ( clonemap == false && pclClient->pclMapManager->HaveCloneMap(mapindex) )
 			{
 				SI32 cloneindex = pclClient->pclMapManager->clUnitMapInfo[mapindex].siCloneIndex;
@@ -285,7 +287,7 @@ BOOL cltNPCManagerCommon::SetNPCGroup(SI32& group, TCHAR* npcgroupname, bool clo
 }
 
 
-// NPC ±×·ìÀ» ¼³Á¤ÇÑ´Ù.
+// NPC ê·¸ë£¹ì„ ì„¤ì •í•œë‹¤.
 BOOL cltNPCManagerCommon::SetNPCGroup()
 {
 	SI32 i;
@@ -294,7 +296,7 @@ BOOL cltNPCManagerCommon::SetNPCGroup()
 	TCHAR buffer[256];
 
 	//-----------------------------------
-	// NPCGroupÀÇ ÀÌ¸§À» È®º¸ÇÑ´Ù. 
+	// NPCGroupì˜ ì´ë¦„ì„ í™•ë³´í•œë‹¤. 
 	//-----------------------------------
 
 	if( pclClient->siServiceArea == ConstServiceArea_English )
@@ -345,7 +347,7 @@ BOOL cltNPCManagerCommon::SetNPCGroup()
 		_stscanf(buffer, TEXT("%s"), list);
 		if(_tcscmp(list, TEXT("END")) == 0)break;
 
-		// È®º¸µÈ NPCGroupÀ» ±Ù°Å·Î NPCGroupÀ» ¸¸µç´Ù. 
+		// í™•ë³´ëœ NPCGroupì„ ê·¼ê±°ë¡œ NPCGroupì„ ë§Œë“ ë‹¤. 
 		SetNPCGroup(group, list);
 		group++;
 	}
@@ -483,7 +485,7 @@ BOOL cltNPCManagerCommon::SetNPCGroup()
 	//return TRUE;
 }
 
-// NPCGroup¹üÀ§¾È¿¡ Á¸ÀçÇÏ´Â°¡ ?
+// NPCGroupë²”ìœ„ì•ˆì— ì¡´ì¬í•˜ëŠ”ê°€ ?
 bool cltNPCManagerCommon::IsInNPCGroup(SI32 npcgroup, SI32 mapindex, SI32 x, SI32 y)
 {
 	if(npcgroup <= 0 || npcgroup >= MAX_NPC_GROUP_NUMBER)return false;
@@ -550,7 +552,7 @@ cltNPCManagerClient::~cltNPCManagerClient()
 
 }
 
-// npc ±×·ì¿¡¼­ Æ¯Á¤ kindÀÇ À§Ä¡ Á¤º¸ text¸¦ ¾ò¾î¿Â´Ù.
+// npc ê·¸ë£¹ì—ì„œ íŠ¹ì • kindì˜ ìœ„ì¹˜ ì •ë³´ textë¥¼ ì–»ì–´ì˜¨ë‹¤.
 bool cltNPCManagerClient::GetKindPos(SI32 kind, TCHAR* ptext, SI16 txtSize)
 {
 	SI32 i;
@@ -565,7 +567,7 @@ bool cltNPCManagerClient::GetKindPos(SI32 kind, TCHAR* ptext, SI16 txtSize)
 	{
 		if(pclNPCGroup[i] == NULL)continue;
 
-		// kind°¡ ¼ÓÇÑ ±×·ìÀ» Ã£´Â´Ù. 
+		// kindê°€ ì†í•œ ê·¸ë£¹ì„ ì°¾ëŠ”ë‹¤. 
 		if(pclNPCGroup[i]->IsInKind(kind) == true)
 		{
 			SI32 mapindex = pclNPCGroup[i]->siMapIndex;
@@ -584,7 +586,7 @@ bool cltNPCManagerClient::GetKindPos(SI32 kind, TCHAR* ptext, SI16 txtSize)
 }
 
 
-// npc ±×·ì¿¡¼­ Æ¯Á¤ kindÀÇ À§Ä¡ Á¤º¸ text¸¦ ¾ò¾î¿Â´Ù.
+// npc ê·¸ë£¹ì—ì„œ íŠ¹ì • kindì˜ ìœ„ì¹˜ ì •ë³´ textë¥¼ ì–»ì–´ì˜¨ë‹¤.
 bool cltNPCManagerClient::GetKindPos(SI32 kind, cltRegenPos *regenpos, SI32 *siCount)
 {
 	cltClient* pclclient = (cltClient*)pclClient;
@@ -600,7 +602,7 @@ bool cltNPCManagerClient::GetKindPos(SI32 kind, cltRegenPos *regenpos, SI32 *siC
 	{
 		if(pclNPCGroup[i] == NULL)continue;
 
-		// kind°¡ ¼ÓÇÑ ±×·ìÀ» Ã£´Â´Ù. 
+		// kindê°€ ì†í•œ ê·¸ë£¹ì„ ì°¾ëŠ”ë‹¤. 
 		if(pclNPCGroup[i]->IsInKind(kind) == true)
 		{
 			SI32 mapindex = pclNPCGroup[i]->siMapIndex;
@@ -617,7 +619,7 @@ bool cltNPCManagerClient::GetKindPos(SI32 kind, cltRegenPos *regenpos, SI32 *siC
 			/*			SI32 siVillageUnique;
 			TCHAR strdir[30] = TEXT("") ;
 
-			// ¾ß¿ÜÁö¿ª 
+			// ì•¼ì™¸ì§€ì—­ 
 			if(mapindex == 0)
 			{
 			siVillageUnique = pclClient->pclVillageManager->FindNearVillage(pclNPCGroup[i]->siX, pclNPCGroup[i]->siY);
@@ -632,31 +634,31 @@ bool cltNPCManagerClient::GetKindPos(SI32 kind, cltRegenPos *regenpos, SI32 *siC
 			else
 			{
 			_tcscpy(strdir, TEXT(""));
-			if(_tcsstr(pmapname,      "¼ö¾îÀå´ë"))		{	_tcscpy(strdir, TEXT("³²ÇÑ»ê¼º »óºÎ"));	}
-			else if(_tcsstr(pmapname, TEXT("ÁöÇÏ°¨¿Á")))		{	_tcscpy(strdir, TEXT("³²ÇÑ»ê¼º ÇÏºÎ"));	}
-			else if(_tcsstr(pmapname, TEXT("¸¶´Ã¼Ò±¼")))		{	_tcscpy(strdir, TEXT("¿õ³àµ¿±¼ ³»ºÎ"));	}
-			else if(_tcsstr(pmapname, TEXT("È­·æ¼º")))			{	_tcscpy(strdir, TEXT("³ª¹«¼Ò±¼ ³»ºÎ"));	}
-			else if(_tcsstr(pmapname, TEXT("±úºñÁı")))			{	_tcscpy(strdir, TEXT("±úºñ¸¶À» ³»ºÎ"));	}
-			else if(_tcsstr(pmapname, TEXT("ÃÊº¸ÀÚ»ç³¶ÅÍ")))	{	_tcscpy(strdir, TEXT("ÇÑ¾ç ³²¼­ÂÊ "));		}
+			if(_tcsstr(pmapname,      "ìˆ˜ì–´ì¥ëŒ€"))		{	_tcscpy(strdir, TEXT("ë‚¨í•œì‚°ì„± ìƒë¶€"));	}
+			else if(_tcsstr(pmapname, TEXT("ì§€í•˜ê°ì˜¥")))		{	_tcscpy(strdir, TEXT("ë‚¨í•œì‚°ì„± í•˜ë¶€"));	}
+			else if(_tcsstr(pmapname, TEXT("ë§ˆëŠ˜ì†Œêµ´")))		{	_tcscpy(strdir, TEXT("ì›…ë…€ë™êµ´ ë‚´ë¶€"));	}
+			else if(_tcsstr(pmapname, TEXT("í™”ë£¡ì„±")))			{	_tcscpy(strdir, TEXT("ë‚˜ë¬´ì†Œêµ´ ë‚´ë¶€"));	}
+			else if(_tcsstr(pmapname, TEXT("ê¹¨ë¹„ì§‘")))			{	_tcscpy(strdir, TEXT("ê¹¨ë¹„ë§ˆì„ ë‚´ë¶€"));	}
+			else if(_tcsstr(pmapname, TEXT("ì´ˆë³´ìì‚¬ë‚­í„°")))	{	_tcscpy(strdir, TEXT("í•œì–‘ ë‚¨ì„œìª½ "));		}
 
-			// Áöµµ ¹Ù²Ü¶§ ²À È®ÀÎÇÒ²¯ 
-			else if(_tcsstr(pmapname, TEXT("³²ÇÑ»ê¼º")))		{	_tcscpy(strdir, TEXT("¼ö¿ø µ¿ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("¿õ³àµ¿±¼")))		{	_tcscpy(strdir, TEXT("È«Ãµ ³²ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("³ª¹«¼Ò±¼")))		{	_tcscpy(strdir, TEXT("Æ÷Ãµ µ¿ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("ÀÛÀºÇ®½£")))		{	_tcscpy(strdir, TEXT("´ë±¸ ³²ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("±úºñ¸¶À»")))		{	_tcscpy(strdir, TEXT("ÇÔ¾ç ºÏ¼­ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("¹ÌÈ²»ç")))			{	_tcscpy(strdir, TEXT("¸ñÆ÷ ³²¼­ÂÊ"));		}
+			// ì§€ë„ ë°”ê¿€ë•Œ ê¼­ í™•ì¸í• ê» 
+			else if(_tcsstr(pmapname, TEXT("ë‚¨í•œì‚°ì„±")))		{	_tcscpy(strdir, TEXT("ìˆ˜ì› ë™ìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ì›…ë…€ë™êµ´")))		{	_tcscpy(strdir, TEXT("í™ì²œ ë‚¨ìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ë‚˜ë¬´ì†Œêµ´")))		{	_tcscpy(strdir, TEXT("í¬ì²œ ë™ìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ì‘ì€í’€ìˆ²")))		{	_tcscpy(strdir, TEXT("ëŒ€êµ¬ ë‚¨ìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ê¹¨ë¹„ë§ˆì„")))		{	_tcscpy(strdir, TEXT("í•¨ì–‘ ë¶ì„œìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ë¯¸í™©ì‚¬")))			{	_tcscpy(strdir, TEXT("ëª©í¬ ë‚¨ì„œìª½"));		}
 
-			else if(_tcsstr(pmapname, TEXT("°æ»ó¿ì¼ö¿µ")))		{	_tcscpy(strdir, TEXT("Åë¿µ µ¿ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("±Í°î»êÀå")))		{	_tcscpy(strdir, TEXT("Æò¾Èµµ¼øÃµ ºÏÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("±İÇÏ±¼")))			{	_tcscpy(strdir, TEXT("¹®°æ ³²¼­ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("¿ë±Ã")))			{	_tcscpy(strdir, TEXT("ÇØÁÖ ºÏ¼­ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("»êÅ¸ÀÛ¾÷Àå")))		{	_tcscpy(strdir, TEXT("Áß°­Áø ³²ÂÊ"));		}
+			else if(_tcsstr(pmapname, TEXT("ê²½ìƒìš°ìˆ˜ì˜")))		{	_tcscpy(strdir, TEXT("í†µì˜ ë™ìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ê·€ê³¡ì‚°ì¥")))		{	_tcscpy(strdir, TEXT("í‰ì•ˆë„ìˆœì²œ ë¶ìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ê¸ˆí•˜êµ´")))			{	_tcscpy(strdir, TEXT("ë¬¸ê²½ ë‚¨ì„œìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ìš©ê¶")))			{	_tcscpy(strdir, TEXT("í•´ì£¼ ë¶ì„œìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ì‚°íƒ€ì‘ì—…ì¥")))		{	_tcscpy(strdir, TEXT("ì¤‘ê°•ì§„ ë‚¨ìª½"));		}
 
-			else if(_tcsstr(pmapname, TEXT("ÇÑ°ú°øÀå")))		{	_tcscpy(strdir, TEXT("´öÃµ µ¿ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("ÇÏÈ¸¸¶À»")))		{	_tcscpy(strdir, TEXT("¾Èµ¿ ¼­ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("¾óÀ½¼º")))			{	_tcscpy(strdir, TEXT("Áß°­Áø ³²ÂÊ"));		}
-			else if(_tcsstr(pmapname, TEXT("¹éµÎ»ê")))			{	_tcscpy(strdir, TEXT("Çı»ê ºÏµ¿ÂÊ,´ëÈï´Ü ºÏ¼­ÂÊ"));		}
+			else if(_tcsstr(pmapname, TEXT("í•œê³¼ê³µì¥")))		{	_tcscpy(strdir, TEXT("ë•ì²œ ë™ìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("í•˜íšŒë§ˆì„")))		{	_tcscpy(strdir, TEXT("ì•ˆë™ ì„œìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ì–¼ìŒì„±")))			{	_tcscpy(strdir, TEXT("ì¤‘ê°•ì§„ ë‚¨ìª½"));		}
+			else if(_tcsstr(pmapname, TEXT("ë°±ë‘ì‚°")))			{	_tcscpy(strdir, TEXT("í˜œì‚° ë¶ë™ìª½,ëŒ€í¥ë‹¨ ë¶ì„œìª½"));		}
 
 			if(_tcslen(strdir))	sprintf(buffer, TEXT("%s"),		strdir);
 			else				sprintf(buffer, TEXT("%s"),		pmapname);
@@ -681,21 +683,21 @@ rdx = dx*2-dy*2;	rdy = dy*1+dx*1;
 
 switch(DecideDirection8(rsx, rsy, rdx, rdy))
 {
-case SOUTH|EAST:	_tcscpy(szText, TEXT("³²µ¿ÂÊ"));	break;
-case SOUTH:			_tcscpy(szText, TEXT("³²ÂÊ"));		break;
-case SOUTH|WEST:	_tcscpy(szText, TEXT("³²¼­ÂÊ"));	break;
-case WEST:			_tcscpy(szText, TEXT("¼­ÂÊ"));		break;
-case WEST|NORTH:	_tcscpy(szText, TEXT("ºÏ¼­ÂÊ"));	break;
-case NORTH:			_tcscpy(szText, TEXT("ºÏÂÊ"));		break;
-case NORTH|EAST:	_tcscpy(szText, TEXT("ºÏµ¿ÂÊ"));	break;
-case EAST:			_tcscpy(szText, TEXT("µ¿ÂÊ"));		break;
-default:			_tcscpy(szText, TEXT("±ÙÃ³"));		break;
+case SOUTH|EAST:	_tcscpy(szText, TEXT("ë‚¨ë™ìª½"));	break;
+case SOUTH:			_tcscpy(szText, TEXT("ë‚¨ìª½"));		break;
+case SOUTH|WEST:	_tcscpy(szText, TEXT("ë‚¨ì„œìª½"));	break;
+case WEST:			_tcscpy(szText, TEXT("ì„œìª½"));		break;
+case WEST|NORTH:	_tcscpy(szText, TEXT("ë¶ì„œìª½"));	break;
+case NORTH:			_tcscpy(szText, TEXT("ë¶ìª½"));		break;
+case NORTH|EAST:	_tcscpy(szText, TEXT("ë¶ë™ìª½"));	break;
+case EAST:			_tcscpy(szText, TEXT("ë™ìª½"));		break;
+default:			_tcscpy(szText, TEXT("ê·¼ì²˜"));		break;
 }
 
 return true;
 }*/
 
-// npc ±×·ì¿¡¼­ Æ¯Á¤ ¸Ê(index)¿¡ ÀÖ´Â ¸ó½ºÅÍµéÀÇ kind¸¦ °¡Á®¿Â´Ù.
+// npc ê·¸ë£¹ì—ì„œ íŠ¹ì • ë§µ(index)ì— ìˆëŠ” ëª¬ìŠ¤í„°ë“¤ì˜ kindë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 bool cltNPCManagerClient::GetKindMapInx(SI32 mapindex, SI32 siKind[], SI32 siKindLevel[], SI32 siMaxSize)
 {
 	SI32 kindnumber = 0 ;
@@ -797,7 +799,7 @@ bool cltNPCManagerServer::GetKindLevel(SI32 sLevel, SI32 eLevel, SI32 siKind[], 
 	return true;
 }
 
-// NPC ±×·ì Á¤º¸¿¡ µû¶ó Ä³¸¯ÅÍ¸¦ Ãß°¡ÇÑ´Ù.
+// NPC ê·¸ë£¹ ì •ë³´ì— ë”°ë¼ ìºë¦­í„°ë¥¼ ì¶”ê°€í•œë‹¤.
 BOOL cltNPCManagerServer::SetChar()
 {
 	SI32 i, j, k, z;
@@ -811,7 +813,7 @@ BOOL cltNPCManagerServer::SetChar()
 		if(pclNPCGroup[i] == NULL)
 			continue;
 
-		// ½Ã°£ °£°İÀ¸·Î ³ª¿À´Â ±×·ìÀÎ °æ¿ì, 
+		// ì‹œê°„ ê°„ê²©ìœ¼ë¡œ ë‚˜ì˜¤ëŠ” ê·¸ë£¹ì¸ ê²½ìš°, 
 		SI32 maxnumber		= pclNPCGroup[i]->MaxNPCNumber;
 		SI32 npckindnumber	= pclNPCGroup[i]->NPCKindNumber;
 		SI32 mapindex		= pclNPCGroup[i]->siMapIndex;
@@ -824,7 +826,7 @@ BOOL cltNPCManagerServer::SetChar()
 				{
 					DWORD leftsecond = pclNPCGroup[i]->dwSetIntervalClock - TABS(pclClient->CurrentClock - pclNPCGroup[i]->dwLastCheckClock);
 
-					// ÇØ´ç Áö¿ª¿¡ ÀÖ´Â »ç¿ëÀÚµé¿¡°Ô ÃâÇö±îÁö ³²Àº ½Ã°£À» ¾Ë·ÁÁØ´Ù. 
+					// í•´ë‹¹ ì§€ì—­ì— ìˆëŠ” ì‚¬ìš©ìë“¤ì—ê²Œ ì¶œí˜„ê¹Œì§€ ë‚¨ì€ ì‹œê°„ì„ ì•Œë ¤ì¤€ë‹¤. 
 					if(TABS(pclClient->CurrentClock - pclNPCGroup[i]->dwLastNoticeClock) >= 60000)
 					{
 						pclNPCGroup[i]->dwLastNoticeClock = pclClient->CurrentClock;
@@ -841,7 +843,7 @@ BOOL cltNPCManagerServer::SetChar()
 			pclNPCGroup[i]->dwLastCheckClock = pclClient->CurrentClock;
 
 			//---------------------------------
-			// NPC±×·ìÀÇ ÇöÀç °³¼ö¸¦ ÃÊ±âÈ­ÇÑ´Ù.
+			// NPCê·¸ë£¹ì˜ í˜„ì¬ ê°œìˆ˜ë¥¼ ì´ˆê¸°í™”í•œë‹¤.
 			//---------------------------------
 			for(j = 0;j < npckindnumber;j++)
 			{
@@ -849,14 +851,14 @@ BOOL cltNPCManagerServer::SetChar()
 			}
 
 			//--------------------------------
-			// NPC±×·ìÀÇ Á¤º¸¸¦ Àç ¼³Á¤ÇÑ´Ù. 
+			// NPCê·¸ë£¹ì˜ ì •ë³´ë¥¼ ì¬ ì„¤ì •í•œë‹¤. 
 			//--------------------------------
 
-			// NPCÁß ¹«È¿È­µÈ °ÍµéÀ» Á¦°ÅÇÑ´Ù. 
+			// NPCì¤‘ ë¬´íš¨í™”ëœ ê²ƒë“¤ì„ ì œê±°í•œë‹¤. 
 			for(j = 0;j < pclNPCGroup[i]->CurrentNPCNumber;j++)
 			{
 				id = pclNPCGroup[i]->NPCList[j];
-				// Ä³¸¯ÅÍ°¡ Á×¾ú°Å³ª °°Àº NPC±×·ìÀÌ ¾Æ´Ñ°æ¿ì¿¡. 
+				// ìºë¦­í„°ê°€ ì£½ì—ˆê±°ë‚˜ ê°™ì€ NPCê·¸ë£¹ì´ ì•„ë‹Œê²½ìš°ì—. 
 				cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
 				if(pclClient->pclCM->IsAlive(id) == FALSE || pclchar->GetNPCGroup() != i)
 				{
@@ -865,7 +867,7 @@ BOOL cltNPCManagerServer::SetChar()
 				else
 				{
 					//-------------------------------------
-					// NPC±×·ì¿¡ Ãß°¡ÇÑ´Ù.
+					// NPCê·¸ë£¹ì— ì¶”ê°€í•œë‹¤.
 					//-------------------------------------
 					for(k =0;k < npckindnumber;k++)
 					{
@@ -880,10 +882,10 @@ BOOL cltNPCManagerServer::SetChar()
 
 			SI32 currentnumber	= pclNPCGroup[i]->CurrentNPCNumber;
 
-			// ÇöÀçÀÇ NPC¼ö°¡ ÃÖ´ë ¼öº¸´Ù ¸¹°Å³ª °°À¸¸é NPC¸¦ Ãß°¡ÇÏÁö ¾Ê´Â´Ù.
+			// í˜„ì¬ì˜ NPCìˆ˜ê°€ ìµœëŒ€ ìˆ˜ë³´ë‹¤ ë§ê±°ë‚˜ ê°™ìœ¼ë©´ NPCë¥¼ ì¶”ê°€í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			if(currentnumber >= maxnumber)continue;
 
-			// ÇÑ¹ø¿¡ »ı¼ºµÉ ¸ó½ºÅÍµé
+			// í•œë²ˆì— ìƒì„±ë  ëª¬ìŠ¤í„°ë“¤
 			if( pclNPCGroup[i]->dwSetIntervalClock > 0 && false == pclNPCGroup[i]->bBossGroup )
 			{
 				for(j = 0; j < npckindnumber;j++)
@@ -893,11 +895,11 @@ BOOL cltNPCManagerServer::SetChar()
 					SI32 kindnumber	= pclNPCGroup[i]->clUnit[j].siKindNum;
 					SI32 level		= pclNPCGroup[i]->clUnit[j].siKindLevel;
 
-					// Ä³¸¯ÅÍ ¼ıÀÚ°¡ ºÎÁ·ÇÏÁö ¾ÊÀ¸¸é ¹®Á¦µÇÁö ¾Ê´Â´Ù. 
+					// ìºë¦­í„° ìˆ«ìê°€ ë¶€ì¡±í•˜ì§€ ì•Šìœ¼ë©´ ë¬¸ì œë˜ì§€ ì•ŠëŠ”ë‹¤. 
 					for( z = kindnumber; z < kindmaxnum; ++z )
 					{
 						//---------------------------
-						// Ä³¸¯ÅÍ¸¦ ¸¸µç´Ù. 
+						// ìºë¦­í„°ë¥¼ ë§Œë“ ë‹¤. 
 						//---------------------------
 						SI32 x = pclNPCGroup[i]->siX - pclNPCGroup[i]->siRadius/2 + (rand() % pclNPCGroup[i]->siRadius);
 						SI32 y = pclNPCGroup[i]->siY - pclNPCGroup[i]->siRadius/2 + (rand() % pclNPCGroup[i]->siRadius);
@@ -908,8 +910,8 @@ BOOL cltNPCManagerServer::SetChar()
 						if( NULL == pclClient->pclMapManager->pclMapArray[mapindex] )
 						{
 							TCHAR ErrorBuffer[128] = "";
-							StringCchPrintf( ErrorBuffer, sizeof(ErrorBuffer), "Npc Group [ %d ]¸Ê Á¤º¸°¡ ¾ø¾î!!", mapindex );
-							MessageBox( NULL, ErrorBuffer, "¾ø¾î!", 0 );
+							StringCchPrintf( ErrorBuffer, sizeof(ErrorBuffer), "Npc Group [ %d ]ë§µ ì •ë³´ê°€ ì—†ì–´!!", mapindex );
+							MessageBox( NULL, ErrorBuffer, "ì—†ì–´!", 0 );
 							continue;
 						}
 					#else
@@ -919,7 +921,7 @@ BOOL cltNPCManagerServer::SetChar()
 
 						if(pclClient->pclMapManager->pclMapArray[mapindex]->FindEmptyAreaForCharLocate(kind, x, y, 5, &dx, &dy, false) == false)continue;
 
-						// Ä³¸¯ÅÍ¸¦ »ı¼ºÇÑ´Ù. 
+						// ìºë¦­í„°ë¥¼ ìƒì„±í•œë‹¤. 
 						cltOrderDataInfo clOrder;
 						clOrder.Make(ORDER_STOP, BY_PLAYER, 0, 0, 0, 0);
 
@@ -928,7 +930,7 @@ BOOL cltNPCManagerServer::SetChar()
 
 						cltIdentity			clIdentity;
 						cltInnerStatusInfo	clInnerStatus;
-						clInnerStatus.clEnemyType.Set(ENEMYTYPE_ALLPC, 0);	// ¸ğµç »ç¿ëÀÚ¿¡°Ô Àû´ëÀûÀÌ´Ù. 
+						clInnerStatus.clEnemyType.Set(ENEMYTYPE_ALLPC, 0);	// ëª¨ë“  ì‚¬ìš©ìì—ê²Œ ì ëŒ€ì ì´ë‹¤. 
 
 						SI32 charunique;
 						SI32 mode = 0;
@@ -1015,14 +1017,14 @@ BOOL cltNPCManagerServer::SetChar()
 							}
 
 							//-------------------------------
-							// ÀÌ Ä³¸¯ÅÍ¿¡°Ô ¾ÆÀÌÅÛÀ» ÁØ´Ù. 
+							// ì´ ìºë¦­í„°ì—ê²Œ ì•„ì´í…œì„ ì¤€ë‹¤. 
 							//-------------------------------
-							// KindInfoÀÇ Á¤º¸¸¦ Åä´ë·Î ¾ÆÀÌÅÛÀ» ¸¸µç´Ù. 
+							// KindInfoì˜ ì •ë³´ë¥¼ í† ëŒ€ë¡œ ì•„ì´í…œì„ ë§Œë“ ë‹¤. 
 							cltItem clItem;
 
 							if(pclClient->pclItemManager->MakeRandItem(level, 0, &pclClient->pclKindInfoSet->pclKI[kind]->clItemPbtSet, &clItem) == true)
 							{
-								// ¸¸µé¾îÁø ¾ÆÀÌÅÛÀ» Ä³¸¯ÅÍ¿¡°Ô ÁØ´Ù.
+								// ë§Œë“¤ì–´ì§„ ì•„ì´í…œì„ ìºë¦­í„°ì—ê²Œ ì¤€ë‹¤.
 								pclCM->CR[id]->AddItemToInventory(&clItem);
 							}
 						}
@@ -1038,14 +1040,14 @@ BOOL cltNPCManagerServer::SetChar()
 					SI32 kindnumber	= pclNPCGroup[i]->clUnit[j].siKindNum;
 					SI32 level		= pclNPCGroup[i]->clUnit[j].siKindLevel;
 
-					// Ä³¸¯ÅÍ ¼ıÀÚ°¡ ºÎÁ·ÇÏÁö ¾ÊÀ¸¸é ¹®Á¦µÇÁö ¾Ê´Â´Ù. 
+					// ìºë¦­í„° ìˆ«ìê°€ ë¶€ì¡±í•˜ì§€ ì•Šìœ¼ë©´ ë¬¸ì œë˜ì§€ ì•ŠëŠ”ë‹¤. 
 					if(kindnumber >= kindmaxnum)continue;
 
 					//---------------------------
-					// Ä³¸¯ÅÍ¸¦ ¸¸µç´Ù. 
+					// ìºë¦­í„°ë¥¼ ë§Œë“ ë‹¤. 
 					//---------------------------
 
-					// Ä³¸¯ÅÍ¸¦ »ı¼ºÇÒ ÀûÀıÇÑ À§Ä¡¸¦ Ã£´Â´Ù. 
+					// ìºë¦­í„°ë¥¼ ìƒì„±í•  ì ì ˆí•œ ìœ„ì¹˜ë¥¼ ì°¾ëŠ”ë‹¤. 
 					SI32 x = pclNPCGroup[i]->siX - pclNPCGroup[i]->siRadius/2 + (rand() % pclNPCGroup[i]->siRadius);
 					SI32 y = pclNPCGroup[i]->siY - pclNPCGroup[i]->siRadius/2 + (rand() % pclNPCGroup[i]->siRadius);
 
@@ -1053,7 +1055,7 @@ BOOL cltNPCManagerServer::SetChar()
 					if(pclClient->pclMapManager->pclMapArray[mapindex]->FindEmptyAreaForCharLocate(kind, x, y, 5, &dx, &dy, false) == false)continue;
 
 
-					// Ä³¸¯ÅÍ¸¦ »ı¼ºÇÑ´Ù. 
+					// ìºë¦­í„°ë¥¼ ìƒì„±í•œë‹¤. 
 					cltOrderDataInfo clOrder;
 					clOrder.Make(ORDER_STOP, BY_PLAYER, 0, 0, 0, 0);
 
@@ -1062,7 +1064,7 @@ BOOL cltNPCManagerServer::SetChar()
 
 					cltIdentity			clIdentity;
 					cltInnerStatusInfo	clInnerStatus;
-					clInnerStatus.clEnemyType.Set(ENEMYTYPE_ALLPC, 0);	// ¸ğµç »ç¿ëÀÚ¿¡°Ô Àû´ëÀûÀÌ´Ù. 
+					clInnerStatus.clEnemyType.Set(ENEMYTYPE_ALLPC, 0);	// ëª¨ë“  ì‚¬ìš©ìì—ê²Œ ì ëŒ€ì ì´ë‹¤. 
 
 					SI32 charunique;
 					SI32 mode = 0;
@@ -1098,14 +1100,14 @@ BOOL cltNPCManagerServer::SetChar()
 						}
 
 						//-------------------------------
-						// ÀÌ Ä³¸¯ÅÍ¿¡°Ô ¾ÆÀÌÅÛÀ» ÁØ´Ù. 
+						// ì´ ìºë¦­í„°ì—ê²Œ ì•„ì´í…œì„ ì¤€ë‹¤. 
 						//-------------------------------
-						// KindInfoÀÇ Á¤º¸¸¦ Åä´ë·Î ¾ÆÀÌÅÛÀ» ¸¸µç´Ù. 
+						// KindInfoì˜ ì •ë³´ë¥¼ í† ëŒ€ë¡œ ì•„ì´í…œì„ ë§Œë“ ë‹¤. 
 						cltItem clItem;
 
 						if(pclClient->pclItemManager->MakeRandItem(level, 0, &pclClient->pclKindInfoSet->pclKI[kind]->clItemPbtSet, &clItem) == true)
 						{
-							// ¸¸µé¾îÁø ¾ÆÀÌÅÛÀ» Ä³¸¯ÅÍ¿¡°Ô ÁØ´Ù.
+							// ë§Œë“¤ì–´ì§„ ì•„ì´í…œì„ ìºë¦­í„°ì—ê²Œ ì¤€ë‹¤.
 							pclCM->CR[id]->AddItemToInventory(&clItem);
 						}
 					}
@@ -1121,8 +1123,8 @@ BOOL cltNPCManagerServer::SetChar()
 	return TRUE;
 }
 
-//[Ãß°¡ : È²Áø¼º 2007. 10. 31 µµ¸¶µ· »ı¼º½Ã ÀÌ¸§ »ı¼ºµÈ Áöµµ³» ¸ó½ºÅÍ ÀÌ¸§À» Ã£±âÀ§ÇØ Ãß°¡.]
-// npc ±×·ì¿¡¼­ Æ¯Á¤ ¸Ê(index)¿¡ ÀÖ´Â ¸ó½ºÅÍµéÀÇ kind¸¦ °¡Á®¿Â´Ù.
+//[ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 31 ë„ë§ˆëˆ ìƒì„±ì‹œ ì´ë¦„ ìƒì„±ëœ ì§€ë„ë‚´ ëª¬ìŠ¤í„° ì´ë¦„ì„ ì°¾ê¸°ìœ„í•´ ì¶”ê°€.]
+// npc ê·¸ë£¹ì—ì„œ íŠ¹ì • ë§µ(index)ì— ìˆëŠ” ëª¬ìŠ¤í„°ë“¤ì˜ kindë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 bool cltNPCManagerServer::GetKindMapInx(SI32 mapindex, SI32 siKind[], SI32 siKindLevel[], SI32 siMaxSize)
 {
 	SI32 kindnumber = 0 ;

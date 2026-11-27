@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/9/2 ±Ë≈¬∞Ô
+// 2003/9/2 ÍπÄÌÉúÍ≥§
 //---------------------------------
 
 #include "../Common/CommonHeader.h"
@@ -31,7 +31,7 @@
 #include "../../../DBManager/GameDBManager_World/DBMsg-System.h"
 
 
-// ∏∂¿ª ∞«π∞ ¡§∫∏ ø‰√ª. 
+// ÎßàÏùÑ Í±¥Î¨º Ï†ïÎ≥¥ ÏöîÏ≤≠. 
 void cltServer::DoMsg_DBMSG_RESPONSE_GETSTRUCTUREINFO(sPacketHeader* pPacket)
 {
 	sDBResponse_GetStructureInfo* pclMsg = (sDBResponse_GetStructureInfo*)pPacket;
@@ -41,9 +41,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GETSTRUCTUREINFO(sPacketHeader* pPacket)
 		return ;
 	}
 
-	// ∏∂¿ª ∞«π∞ ¡§∫∏∏¶ æ˜µ•¿Ã∆Æ «—¥Ÿ.
+	// ÎßàÏùÑ Í±¥Î¨º Ï†ïÎ≥¥Î•º ÏóÖÎç∞Ïù¥Ìä∏ ÌïúÎã§.
 	SI32 villageunique = pclMsg->siVillageUnique;
-	// πËø≠¿Œµ¶Ω∫ ∞À¡ı √ﬂ∞° - by LEEKH 2008.02.13
+	// Î∞∞Ïó¥Ïù∏Îç±Ïä§ Í≤ÄÏ¶ù Ï∂îÍ∞Ä - by LEEKH 2008.02.13
 	if( villageunique < 0 || villageunique >= MAX_VILLAGE_NUMBER )		return;
 
 	SI32 i;
@@ -56,7 +56,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GETSTRUCTUREINFO(sPacketHeader* pPacket)
 	}
 	
 	//---------------------------
-	// ∏∂¿ª¿« ¡ˆµµ∏¶ æ˜µ•¿Ã∆Æ «—¥Ÿ. 
+	// ÎßàÏùÑÏùò ÏßÄÎèÑÎ•º ÏóÖÎç∞Ïù¥Ìä∏ ÌïúÎã§. 
 	//---------------------------
 	SI32 mapindex = pclMapManager->GetMapIndexFromVillageUnique(villageunique);
 	if(mapindex >= 0)
@@ -67,14 +67,15 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GETSTRUCTUREINFO(sPacketHeader* pPacket)
 
 }
 
-// ∏∂¿ª ¡§∫∏ ¿¿¥‰
+// ÎßàÏùÑ Ï†ïÎ≥¥ ÏùëÎãµ
 void cltServer::DoMsg_DBMSG_RESPONSE_GETVILLAGEINFO(sPacketHeader* pPacket)
 {
 	sDBResponse_GetVillageInfo* pclMsg = (sDBResponse_GetVillageInfo *)pPacket;
 	
 	//if( pclMsg->siVillageUnique == 0 ) return;
-	// πËø≠¿Œµ¶Ω∫ ∞À¡ı √ﬂ∞° - by LEEKH 2008.02.13
-	if( pclMsg->siVillageUnique < 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
+	// Î∞∞Ïó¥Ïù∏Îç±Ïä§ Í≤ÄÏ¶ù Ï∂îÍ∞Ä - by LEEKH 2008.02.13
+	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
+	if( pclVillageManager->pclVillageInfo[ pclMsg->siVillageUnique ] == NULL )		return;
 
 	cltVillageVary *pVillVary = &(pclVillageManager->pclVillageInfo[ pclMsg->siVillageUnique ]->clVillageVary);
 
@@ -85,27 +86,31 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GETVILLAGEINFO(sPacketHeader* pPacket)
 	pVillVary->siTotalVillageScore = pclMsg->siTotalVillageScore;
 	pVillVary->siNewYearEventScore = pclMsg->siNewYearEventScore;
 	
-	//[√ﬂ∞° : »≤¡¯º∫ 2008. 2. 21 => ¡÷¡÷√—»∏ πﬂµø «√∑π±◊ √ ±‚»≠]
+	//[Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2008. 2. 21 => Ï£ºÏ£ºÏ¥ùÌöå Î∞úÎèô ÌîåÎ†àÍ∑∏ Ï¥àÍ∏∞Ìôî]
 	pVillVary->m_bGeneralMeetingSuggest = pclMsg->m_bGeneralMeetingSuggest;
 
 	cltStrInfo *pStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_CITYHALL );
 
-	pStrInfo->clCityhallStrInfo.siMasterVillage = pclMsg->siMasterVillage;
-	pStrInfo->clCityhallStrInfo.siParentVillage = pclMsg->siParentVillage;
-	pStrInfo->clCityhallStrInfo.siTotalVillageScore = pclMsg->siTotalVillageScore;
+	if( pStrInfo != NULL )
+	{
+		pStrInfo->clCityhallStrInfo.siMasterVillage = pclMsg->siMasterVillage;
+		pStrInfo->clCityhallStrInfo.siParentVillage = pclMsg->siParentVillage;
+		pStrInfo->clCityhallStrInfo.siTotalVillageScore = pclMsg->siTotalVillageScore;
+	}
 	pclClient->pclserverinfoDlg->OnServerInfoDialog(TEXT("sDBResponse_GetVillageInfo"));
 
 }
 
-// º±¿¸∆˜∞Ì 
+// ÏÑ†Ï†ÑÌè¨Í≥† 
 void cltServer::DoMsg_DBMSG_RESPONSE_DECLAREWAR( sPacketHeader* pPacket )
 {
 	SI32 returnval = 0;
 
 	sDBResponse_DeclareWar* pclMsg = (sDBResponse_DeclareWar *)pPacket;
-	// πËø≠¿Œµ¶Ω∫ ∞À¡ı √ﬂ∞° - by LEEKH 2008.02.13
-	if( pclMsg->siVillageUnique < 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
+	// Î∞∞Ïó¥Ïù∏Îç±Ïä§ Í≤ÄÏ¶ù Ï∂îÍ∞Ä - by LEEKH 2008.02.13
+	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
 	if( pclMsg->siTargetVillage < 0 || pclMsg->siTargetVillage >= MAX_VILLAGE_NUMBER )		return;
+	if( pclVillageManager->pclVillageInfo[ pclMsg->siVillageUnique ] == NULL )		return;
 	
 	if( pclMsg->siResult == 1 ) {
 
@@ -130,7 +135,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DECLAREWAR( sPacketHeader* pPacket )
 
 		returnval = SRVAL_CITYHALL_SUCCESS_DECLAREWAR;
 		
-		// ¡¢º”«— ∏µÁ ≈¨∂Û¿Ãæ∆Æø°∞‘ æÀ∏∞¥Ÿ
+		// Ï†ëÏÜçÌïú Î™®Îì† ÌÅ¥ÎùºÏù¥Ïñ∏Ìä∏ÏóêÍ≤å ÏïåÎ¶∞Îã§
 		cltGameMsgResponse_DeclareWar sendMsg;
 		
 		sendMsg.siVillageUnique = pclMsg->siVillageUnique;
@@ -150,9 +155,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DECLAREWAR( sPacketHeader* pPacket )
 			if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 			{
 				// TEMP LEEKH -------------------------------------------------------------------
-				// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 18] // ∏∂¿ª ¿¸¿Ô º±∆˜.
-				// param1		 == º±∆˜ ¥Á«œ¥¬ ∏∂¿ª, 
-				// pszCharParam1 == Ω√∞£. 
+				// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 18] // ÎßàÏùÑ Ï†ÑÏüÅ ÏÑ†Ìè¨.
+				// param1		 == ÏÑ†Ìè¨ ÎãπÌïòÎäî ÎßàÏùÑ, 
+				// pszCharParam1 == ÏãúÍ∞Ñ. 
 				TCHAR str[50];
 				ZeroMemory(str, sizeof(str));
 				StringCchPrintf(str, sizeof(str), TEXT("%d-%d-%d"),	
@@ -184,23 +189,24 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DECLAREWAR( sPacketHeader* pPacket )
 	
 	if(returnval)
 	{
-		// ≈¨∂Û¿Ãæ∆Æ∑Œ º≠πˆ¿« ¿¿¥‰∞™¿ª ∫∏≥Ω¥Ÿ. 
+		// ÌÅ¥ÎùºÏù¥Ïñ∏Ìä∏Î°ú ÏÑúÎ≤ÑÏùò ÏùëÎãµÍ∞íÏùÑ Î≥¥ÎÇ∏Îã§. 
 		SendServerResponseMsg(0, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 	}
 
 
 }
 
-// º±¿¸∆˜∞Ì √Îº“ 
+// ÏÑ†Ï†ÑÌè¨Í≥† Ï∑®ÏÜå 
 void cltServer::DoMsg_DBMSG_RESPONSE_CANCELDECLAREWAR( sPacketHeader* pPacket )
 {
 	SI32 returnval = 0;
 
 	sDBResponse_CancelDeclareWar *pclMsg = (sDBResponse_CancelDeclareWar *)pPacket;
 
-	// πËø≠¿Œµ¶Ω∫ ∞À¡ı √ﬂ∞° - by LEEKH 2008.02.13
-	if( pclMsg->siVillageUnique < 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
+	// Î∞∞Ïó¥Ïù∏Îç±Ïä§ Í≤ÄÏ¶ù Ï∂îÍ∞Ä - by LEEKH 2008.02.13
+	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
 	if( pclMsg->siTargetVillage < 0 || pclMsg->siTargetVillage >= MAX_VILLAGE_NUMBER )		return;
+	if( pclVillageManager->pclVillageInfo[ pclMsg->siVillageUnique ] == NULL )		return;
 
 	if( pclMsg->siResult == 1 ) {
 		
@@ -225,7 +231,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELDECLAREWAR( sPacketHeader* pPacket )
 
 		returnval = SRVAL_CITYHALL_SUCCESS_CANCELDECLAREWAR;
 
-		// ¡¢º”«— ∏µÁ ≈¨∂Û¿Ãæ∆Æø°∞‘ æÀ∏∞¥Ÿ
+		// Ï†ëÏÜçÌïú Î™®Îì† ÌÅ¥ÎùºÏù¥Ïñ∏Ìä∏ÏóêÍ≤å ÏïåÎ¶∞Îã§
 		cltGameMsgResponse_CancelDeclareWar sendMsg;
 		
 		sendMsg.siVillageUnique = pclMsg->siVillageUnique;
@@ -243,8 +249,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELDECLAREWAR( sPacketHeader* pPacket )
 		{
 			if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 			{
-				// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 16] // ∏∂¿ª ¿¸¿Ô º±∆˜ √Îº“.
-				// param1 == º±∆˜ √Îº“ ¥Á«œ¥¬ ∏∂¿ª, 
+				// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 16] // ÎßàÏùÑ Ï†ÑÏüÅ ÏÑ†Ìè¨ Ï∑®ÏÜå.
+				// param1 == ÏÑ†Ìè¨ Ï∑®ÏÜå ÎãπÌïòÎäî ÎßàÏùÑ, 
 				cltServer * pclServer = (cltServer*)pclClient;
 				pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_DECLARE_WAR_CANCEL, 
 												0, (cltCharServer*)pclCM->CR[id], NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
@@ -262,7 +268,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELDECLAREWAR( sPacketHeader* pPacket )
 	
 	if(returnval)
 	{
-		// ≈¨∂Û¿Ãæ∆Æ∑Œ º≠πˆ¿« ¿¿¥‰∞™¿ª ∫∏≥Ω¥Ÿ. 
+		// ÌÅ¥ÎùºÏù¥Ïñ∏Ìä∏Î°ú ÏÑúÎ≤ÑÏùò ÏùëÎãµÍ∞íÏùÑ Î≥¥ÎÇ∏Îã§. 
 		SendServerResponseMsg(RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 	}
 
@@ -279,12 +285,14 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETSYMBOLSTATUS( sPacketHeader* pPacket )
 		
 	sDBResponse_SetSymbolStatus *pclMsg = (sDBResponse_SetSymbolStatus *)pPacket;
 
-	// πËø≠¿Œµ¶Ω∫ ∞À¡ı √ﬂ∞° - by LEEKH 2008.02.13
-	if( pclMsg->siVillageUnique < 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
+	// Î∞∞Ïó¥Ïù∏Îç±Ïä§ Í≤ÄÏ¶ù Ï∂îÍ∞Ä - by LEEKH 2008.02.13
+	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
+	if( pclVillageManager->pclVillageInfo[ pclMsg->siVillageUnique ] == NULL )		return;
 
 	if( pclMsg->siResult == 1 ) 
 	{
 		cltStrInfo *pStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_CITYHALL );
+		if( pStrInfo == NULL ) return;
 
 		switch( pclMsg->siStatKind )
 		{
@@ -316,13 +324,13 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETSYMBOLSTATUS( sPacketHeader* pPacket )
 				pclCM->CR[ siVillageGodCharUnique ]->ParametaBoxAction();
 		}
 
-		// ªÛ¥‹ ¿⁄±› ∞ªΩ≈
+		// ÏÉÅÎã® ÏûêÍ∏à Í∞±Ïã†
 		pStrInfo->clCommonInfo.clMoney.Set( &pclMsg->clCityhallMoney );
 		
-		// ªÛ¥‹ √÷±Ÿ ∞ªΩ≈¿œ ºˆ¡§ 
+		// ÏÉÅÎã® ÏµúÍ∑º Í∞±Ïã†Ïùº ÏàòÏ†ï 
 		pStrInfo->clCityhallStrInfo.clLastSymbolUpdate.Set( &pclMsg->clDate );
 
-		// ªÛ¥‹ ¿‘√‚±› ≥ªø™ø° √ﬂ∞°«—¥Ÿ			
+		// ÏÉÅÎã® ÏûÖÏ∂úÍ∏à ÎÇ¥Ïó≠Ïóê Ï∂îÍ∞ÄÌïúÎã§			
 		{
 			cltMoney clMoney;
 			clMoney.Set( -pclMsg->siCost );
@@ -336,12 +344,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETSYMBOLSTATUS( sPacketHeader* pPacket )
 			pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
 
 		
-			// ∞‘¿”ø°º≠ ∫¸¡Æ ≥™∞£µ∑ ∞ªΩ≈ 
+			// Í≤åÏûÑÏóêÏÑú Îπ†Ï†∏ ÎÇòÍ∞ÑÎèà Í∞±Ïã† 
 			clMoney.Set( -clMoney.itMoney );
 			clCurrencyInfo.clOutputMoney_clVillageWar.Increase( &clMoney );
 		}		
 
-		// ¥Î«‡ºˆø°∞‘ ≈Î∫∏
+		// ÎåÄÌñâÏàòÏóêÍ≤å ÌÜµÎ≥¥
 		
 		cltGameMsgResponse_SetSymbolStatus sendMsg;
 
@@ -358,10 +366,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETSYMBOLSTATUS( sPacketHeader* pPacket )
 		
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 17] // º∫»≤Ω≈ º≥¡§.
-			// param1 == Ω∫≈» ¡æ∑˘, 
-			// param2 == Ω∫≈» ºˆƒ°,
-			// param3 == ¡ˆ∫“ ∫ÒøÎ.
+			// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 17] // ÏÑ±Ìô©Ïã† ÏÑ§Ï†ï.
+			// param1 == Ïä§ÌÉØ Ï¢ÖÎ•ò, 
+			// param2 == Ïä§ÌÉØ ÏàòÏπò,
+			// param3 == ÏßÄÎ∂à ÎπÑÏö©.
 			cltServer * pclServer = (cltServer*)pclClient;
 			pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_SYMBOL_STATUS_SET, 
 				0, NULL, NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
@@ -374,7 +382,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETSYMBOLSTATUS( sPacketHeader* pPacket )
 //		UpdateStrInfoToClient( id, RANKTYPE_CITYHALL );
 
 	} else if( pclMsg->siResult == 2) {
-		// ∫∏¿Ø¿⁄±› ∫Œ¡∑ 
+		// Î≥¥Ïú†ÏûêÍ∏à Î∂ÄÏ°± 
 		returnval = SRVAL_CITYHALL_FAIL_SYMBOLSTATUS_MONEY;
 	}
 
@@ -384,7 +392,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETSYMBOLSTATUS( sPacketHeader* pPacket )
 	
 	if(returnval)
 	{
-		// ≈¨∂Û¿Ãæ∆Æ∑Œ º≠πˆ¿« ¿¿¥‰∞™¿ª ∫∏≥Ω¥Ÿ. 
+		// ÌÅ¥ÎùºÏù¥Ïñ∏Ìä∏Î°ú ÏÑúÎ≤ÑÏùò ÏùëÎãµÍ∞íÏùÑ Î≥¥ÎÇ∏Îã§. 
 		SendServerResponseMsg(RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 	}
 
@@ -436,13 +444,13 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETCASTLESTATUS( sPacketHeader* pPacket )
 		
 		
 
-		// ªÛ¥‹ ¿⁄±› ∞ªΩ≈
+		// ÏÉÅÎã® ÏûêÍ∏à Í∞±Ïã†
 		pStrInfo->clCommonInfo.clMoney.Set( &pclMsg->clCityhallMoney );
 		
-		// ªÛ¥‹ √÷±Ÿ ∞ªΩ≈¿œ ºˆ¡§ 
+		// ÏÉÅÎã® ÏµúÍ∑º Í∞±Ïã†Ïùº ÏàòÏ†ï 
 		pStrInfo->clCityhallStrInfo.clLastCastleUpdate.Set( &pclMsg->clDate );
 
-		// ªÛ¥‹ ¿‘√‚±› ≥ªø™ø° √ﬂ∞°«—¥Ÿ			
+		// ÏÉÅÎã® ÏûÖÏ∂úÍ∏à ÎÇ¥Ïó≠Ïóê Ï∂îÍ∞ÄÌïúÎã§			
 		{
 			cltMoney clMoney;
 			clMoney.Set( -pclMsg->siCost );
@@ -458,8 +466,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETCASTLESTATUS( sPacketHeader* pPacket )
 			//if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 			//{
 			//	// TEMP LEEKH -------------------------------------------------------------------
-			//	// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 18] // ∞¸√ª ∫∏¿Ø¿⁄±› ¿‘√‚±› ≥ªø™.				
-			//	// param1 == ¿‘√‚±› ±›æ◊, param2 == ªÛ¥‹∫∏¿Ø¿⁄±›, pszParam1 == Ω√∞£.
+			//	// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 18] // Í¥ÄÏ≤≠ Î≥¥Ïú†ÏûêÍ∏à ÏûÖÏ∂úÍ∏à ÎÇ¥Ïó≠.				
+			//	// param1 == ÏûÖÏ∂úÍ∏à Í∏àÏï°, param2 == ÏÉÅÎã®Î≥¥Ïú†ÏûêÍ∏à, pszParam1 == ÏãúÍ∞Ñ.
 			//	TCHAR pszCharParam1[50] = {'\0', };
 			//	StringCchPrintf(pszCharParam1, sizeof(pszCharParam1), TEXT("%d-%d-%d, %d:%d"),	
 			//																pclTime->clDate.uiYear,
@@ -477,7 +485,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETCASTLESTATUS( sPacketHeader* pPacket )
 			//}
 			
 
-			// ∞‘¿”ø°º≠ ∫¸¡Æ ≥™∞£µ∑ ∞ªΩ≈ 
+			// Í≤åÏûÑÏóêÏÑú Îπ†Ï†∏ ÎÇòÍ∞ÑÎèà Í∞±Ïã† 
 			clMoney.Set( -clMoney.itMoney );
 			clCurrencyInfo.clOutputMoney_clVillageWar.Increase( &clMoney );
 		}		
@@ -486,7 +494,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETCASTLESTATUS( sPacketHeader* pPacket )
 
 		
 
-		// ¥Î«‡ºˆø°∞‘ ≈Î∫∏
+		// ÎåÄÌñâÏàòÏóêÍ≤å ÌÜµÎ≥¥
 
 		cltGameMsgResponse_SetCastleStatus sendMsg;
 
@@ -504,10 +512,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETCASTLESTATUS( sPacketHeader* pPacket )
 
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 16] // º∫∫Æ æ˜±◊∑π¿ÃµÂΩ√ ∞¸√ª ∞«π∞∞˙ ø¨∞·µ«æÓ ∫Ø∞Êµ«¥¬ ∞™¿Ã ¿˙¿Â.
-			// param1 == ¡ˆ∫“ ∫ÒøÎ, 
-			// param2 == Ω∫≈» ¡æ∑˘, 
-			// param3 == Ω∫≈» ºˆƒ°. 
+			// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 16] // ÏÑ±Î≤Ω ÏóÖÍ∑∏Î†àÏù¥ÎìúÏãú Í¥ÄÏ≤≠ Í±¥Î¨ºÍ≥º Ïó∞Í≤∞ÎêòÏñ¥ Î≥ÄÍ≤ΩÎêòÎäî Í∞íÏù¥ Ï†ÄÏû•.
+			// param1 == ÏßÄÎ∂à ÎπÑÏö©, 
+			// param2 == Ïä§ÌÉØ Ï¢ÖÎ•ò, 
+			// param3 == Ïä§ÌÉØ ÏàòÏπò. 
 			cltServer * pclServer = (cltServer*)pclClient;
 			pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_CASTLE_STATUS_SET, 
 											0, (cltCharServer*)pclCM->CR[id], NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
@@ -520,7 +528,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETCASTLESTATUS( sPacketHeader* pPacket )
 //		UpdateStrInfoToClient( id, RANKTYPE_CITYHALL );
 
 	} else if( pclMsg->siResult == 2) {
-		// ∫∏¿Ø¿⁄±› ∫Œ¡∑ 
+		// Î≥¥Ïú†ÏûêÍ∏à Î∂ÄÏ°± 
 		returnval = SRVAL_CITYHALL_FAIL_CASTLESTATUS_MONEY;
 	}
 
@@ -530,7 +538,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETCASTLESTATUS( sPacketHeader* pPacket )
 	
 	if(returnval)
 	{
-		// ≈¨∂Û¿Ãæ∆Æ∑Œ º≠πˆ¿« ¿¿¥‰∞™¿ª ∫∏≥Ω¥Ÿ. 
+		// ÌÅ¥ÎùºÏù¥Ïñ∏Ìä∏Î°ú ÏÑúÎ≤ÑÏùò ÏùëÎãµÍ∞íÏùÑ Î≥¥ÎÇ∏Îã§. 
 		SendServerResponseMsg(RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 	}
 
@@ -546,29 +554,29 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEWARLOSS( sPacketHeader* pPacket )
 
 		cltStrInfo *pStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_CITYHALL );
 
-		// ∏∂¿ª √— ¡÷Ωƒ ºˆ∑Æ ∞ªΩ≈
+		// ÎßàÏùÑ Ï¥ù Ï£ºÏãù ÏàòÎüâ Í∞±Ïã†
 		pStrInfo->clCityhallStrInfo.siTotalStockAmount = pclMsg->siTotalVillageStockAmount;
 
-		// πËø≠¿Œµ¶Ω∫ ∞À¡ı √ﬂ∞° - by LEEKH 2008.02.13
+		// Î∞∞Ïó¥Ïù∏Îç±Ïä§ Í≤ÄÏ¶ù Ï∂îÍ∞Ä - by LEEKH 2008.02.13
 		if( pclMsg->usCount > 30 )		pclMsg->usCount = 30;
 		for( i = 0; i < pclMsg->usCount; ++i ) {
 
-			// ¬ ¡ˆ∏¶ ∫∏≥Ω¥Ÿ
+			// Ï™ΩÏßÄÎ•º Î≥¥ÎÇ∏Îã§
 
 			// pclMsg->siStockHolderPersonID[ i ]				// PersonID
-			// pclMsg->siStockAmount[ i ]						// º“∞¢ »ƒ ≥≤¿∫ ¡÷Ωƒ ºˆ∑Æ
-			// pclMsg->siLossPersent							// º“∞¢ ∫Ò¿≤
-			// pclMsg->siWinVillage								// Ω¬∏Æ ∏∂¿ª 
+			// pclMsg->siStockAmount[ i ]						// ÏÜåÍ∞Å ÌõÑ ÎÇ®ÏùÄ Ï£ºÏãù ÏàòÎüâ
+			// pclMsg->siLossPersent							// ÏÜåÍ∞Å ÎπÑÏú®
+			// pclMsg->siWinVillage								// ÏäπÎ¶¨ ÎßàÏùÑ 
 			
 			cltLetterMsg_StockLoss clletter( pclMsg->siVillageUnique, pclMsg->siWinVillage, 
 				pclMsg->siLossPersent, pclMsg->siStockAmount[ i ] );
 			SendLetterMsg( pclMsg->siStockHolderPersonID[ i ], (cltLetterHeader*)&clletter );
 		
-			//¡÷Ωƒ¿Ã º“∞¢µ…∂ß ∏∂¿ª¿« ¿¸¿Ôø° º≠ ¡≥¿ª∂ß.º“∞¢µ»¥Ÿ.
-			//¡÷Ωƒ º“∞¢Ω√ ∑Œ±◊ ≥≤±Ë [2007.09.03 º’º∫øı]
-			SI32 tatallossstockamount = pclMsg->siTotalLossStockAmount;			//º“∞¢¡÷Ωƒ √—∑Æ
-			SI32 villageuniaue		  = pclMsg->siVillageUnique;				//º“∞¢µ«¥¬ ∏∂¿ª ¿Ø¥œ≈©
-			// param1 == º“∞¢¡÷Ωƒ √—∑Æ, param2 == º“∞¢»ƒ ∏∂¿ª ¡÷Ωƒ √—∑Æ, param3 == ¡÷Ωƒ º“∞¢ ∫Ò¿≤, param4 == º“∞¢ ¡÷Ωƒ ¡÷¡÷ º˝¿⁄
+			//Ï£ºÏãùÏù¥ ÏÜåÍ∞ÅÎê†Îïå ÎßàÏùÑÏùò Ï†ÑÏüÅÏóê ÏÑú Ï°åÏùÑÎïå.ÏÜåÍ∞ÅÎêúÎã§.
+			//Ï£ºÏãù ÏÜåÍ∞ÅÏãú Î°úÍ∑∏ ÎÇ®ÍπÄ [2007.09.03 ÏÜêÏÑ±ÏõÖ]
+			SI32 tatallossstockamount = pclMsg->siTotalLossStockAmount;			//ÏÜåÍ∞ÅÏ£ºÏãù Ï¥ùÎüâ
+			SI32 villageuniaue		  = pclMsg->siVillageUnique;				//ÏÜåÍ∞ÅÎêòÎäî ÎßàÏùÑ Ïú†ÎãàÌÅ¨
+			// param1 == ÏÜåÍ∞ÅÏ£ºÏãù Ï¥ùÎüâ, param2 == ÏÜåÍ∞ÅÌõÑ ÎßàÏùÑ Ï£ºÏãù Ï¥ùÎüâ, param3 == Ï£ºÏãù ÏÜåÍ∞Å ÎπÑÏú®, param4 == ÏÜåÍ∞Å Ï£ºÏãù Ï£ºÏ£º Ïà´Ïûê
 			SendLog_WriteLogToDB(LOGCOMMAND_TYPE_STOCK, LOGCOMMAND_INDEX_STOCKLOSS, 0, NULL,
 								 NULL, villageuniaue, 0, 0, NULL, 0, 0, 0, 0, 0, 0,
 								 tatallossstockamount, pclMsg->siTotalVillageStockAmount, pclMsg->siLossPersent, pclMsg->usCount, 0, 
@@ -576,7 +584,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEWARLOSS( sPacketHeader* pPacket )
 		}
 
 		if( pclMsg->usCount > 0 && pclMsg->siTotalLossStockAmount > 0 ) {
-			// ∞¯∏ ∞≥Ω√
+			// Í≥µÎ™® Í∞úÏãú
 			cltStrInfo *pStrInfo = GetStrInfo( pclMsg->siWinVillage, RANKTYPE_CITYHALL );
 
 			if ( pStrInfo == NULL )
@@ -618,8 +626,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGELEVEL( sPacketHeader *pPacket )
 
 	if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 	{
-		// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 9] // ∏∂¿ª ∑π∫ß.
-		// param1 ==  ∑π∫ß, param2 == siSlaveVillageNum, param3 == siResidentLevel, param4 == siVisitLevel.
+		// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 9] // ÎßàÏùÑ Î†àÎ≤®.
+		// param1 ==  Î†àÎ≤®, param2 == siSlaveVillageNum, param3 == siResidentLevel, param4 == siVisitLevel.
 		cltServer * pclServer = (cltServer*)pclClient;
 		pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_LEVEL_SET, 
 										0, NULL, NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
@@ -632,7 +640,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEMARK( sPacketHeader* pPacket )
 {
 	sDBResponse_SetVillageMark* pclMsg = (sDBResponse_SetVillageMark *)pPacket;
 
-	// πËø≠¿Œµ¶Ω∫ ∞À¡ı √ﬂ∞° - by LEEKH 2008.02.13
+	// Î∞∞Ïó¥Ïù∏Îç±Ïä§ Í≤ÄÏ¶ù Ï∂îÍ∞Ä - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique < 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
 
 	SI32 id	= pclMsg->usCharID;
@@ -658,8 +666,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEMARK( sPacketHeader* pPacket )
 
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 9] // ∏∂¿ª ∏∂≈© º≥¡§.
-			// param1 == ∏∂≈©, 
+			// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 9] // ÎßàÏùÑ ÎßàÌÅ¨ ÏÑ§Ï†ï.
+			// param1 == ÎßàÌÅ¨, 
 			cltServer * pclServer = (cltServer*)pclClient;
 			pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_MARK_SET, 
 											0, (cltCharServer*)pclCM->CR[id], NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
@@ -669,7 +677,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEMARK( sPacketHeader* pPacket )
 
 		SendServerResponseMsg( RANKTYPE_CITYHALL, SRVAL_CITYHALL_SUCCESS_VILLAGEMARK,  0, 0, pclCM->CR[id]->GetCharUnique());
 
-		// ∫∏¿Ø¿⁄±› ∫Ø∞Ê 
+		// Î≥¥Ïú†ÏûêÍ∏à Î≥ÄÍ≤Ω 
 		{
 			sDBRequest_ChangeStrMoney sendMsg( CHANGESTRMONEY_VILLAGEMARK, 0, pclMsg->siVillageUnique, RANKTYPE_CITYHALL, -1000000 );
 
@@ -695,7 +703,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEMAP( sPacketHeader* pPacket )
 
 	if( pclCM->IsValidID(id) == FALSE )return ;
 
-	// Person¿Ã ¿ßƒ°«— ∏∂¿ª¿« Unique∏¶ ±∏«—¥Ÿ. 
+	// PersonÏù¥ ÏúÑÏπòÌïú ÎßàÏùÑÏùò UniqueÎ•º Íµ¨ÌïúÎã§. 
 	SI32 villageunique = pclCM->CR[id]->GetCurrentVillageUnique();
 	if( villageunique <= 0 ) return ;
 
@@ -708,7 +716,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEMAP( sPacketHeader* pPacket )
 			{
 				SendServerResponseMsg( RANKTYPE_CITYHALL, SRVAL_CITYHALL_SUCCESS_VILLAGEMAP,  0, 0, pclCM->CR[id]->GetCharUnique());
 
-				// ∫∏¿Ø¿⁄±› ∫Ø∞Ê 
+				// Î≥¥Ïú†ÏûêÍ∏à Î≥ÄÍ≤Ω 
 				sDBRequest_ChangeStrMoney sendMsg( CHANGESTRMONEY_VILLAGEMAP, 0, pclMsg->siVillageUnique, RANKTYPE_CITYHALL, -pclMsg->siNeedMoney );
 				pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
 			}
@@ -717,9 +725,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEMAP( sPacketHeader* pPacket )
 			{
 				SendServerResponseMsg( RANKTYPE_HUNT, SRVAL_HUNT_SUCCESS_HUNTMAP,  0, 0, pclCM->CR[id]->GetCharUnique());
 
-				// ∫∏¿Ø¿⁄±› ∫Ø∞Ê => ºˆ∑∆¿Â ¡ˆµµ ∫Ø∞Ê ¿⁄±›¿∫ ∏∂¿ª ∞¸√ª ¿⁄±›ø°º≠ √‚±›µ»¥Ÿ.
-				// pclMsg->siVillageUnique¥¬ ∏ ¿Œµ¶Ω∫ π¯»£¿Ãπ«∑Œ øπ∏¶µÈ∏È, ¿Œ√µ(5π¯)¿Ã 205π¯¿Ãπ«∑Œ
-				// ƒ≥∏Ø≈Õ∞° «ˆ¿Á ¿÷¥¬ ∏∂¿ª ¿Ø¥œ≈©∏¶ ±∏«‘
+				// Î≥¥Ïú†ÏûêÍ∏à Î≥ÄÍ≤Ω => ÏàòÎ†µÏû• ÏßÄÎèÑ Î≥ÄÍ≤Ω ÏûêÍ∏àÏùÄ ÎßàÏùÑ Í¥ÄÏ≤≠ ÏûêÍ∏àÏóêÏÑú Ï∂úÍ∏àÎêúÎã§.
+				// pclMsg->siVillageUniqueÎäî ÎßµÏù∏Îç±Ïä§ Î≤àÌò∏Ïù¥ÎØÄÎ°ú ÏòàÎ•ºÎì§Î©¥, Ïù∏Ï≤ú(5Î≤à)Ïù¥ 205Î≤àÏù¥ÎØÄÎ°ú
+				// Ï∫êÎ¶≠ÌÑ∞Í∞Ä ÌòÑÏû¨ ÏûàÎäî ÎßàÏùÑ Ïú†ÎãàÌÅ¨Î•º Íµ¨Ìï®
 				sDBRequest_ChangeStrMoney sendMsg( CHANGESTRMONEY_VILLAGEMAP, 0, villageunique, RANKTYPE_CITYHALL, -pclMsg->siNeedMoney );
 				//sDBRequest_ChangeStrMoney sendMsg( CHANGESTRMONEY_VILLAGEMAP, 0, pclMsg->siVillageUnique, RANKTYPE_HUNT, -pclMsg->siNeedMoney );
 				pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
@@ -730,10 +738,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEMAP( sPacketHeader* pPacket )
 			
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 17] // ∏∂¿ª ¡ˆµµ ∫Ø∞Ê.
-			// param1 == ∏∂¿ª ¡ˆµµ π¯»£, 
-			// param2 == µ∑, 
-			// param3 == ¡ˆµµ ≈∏¿‘.
+			// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 17] // ÎßàÏùÑ ÏßÄÎèÑ Î≥ÄÍ≤Ω.
+			// param1 == ÎßàÏùÑ ÏßÄÎèÑ Î≤àÌò∏, 
+			// param2 == Îèà, 
+			// param3 == ÏßÄÎèÑ ÌÉÄÏûÖ.
 			cltServer * pclServer = (cltServer*)pclClient;
 			pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_MAP_CHANGE, 
 											0, (cltCharServer*)pclCM->CR[id], NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
@@ -808,7 +816,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_VILLAGERESIDENTSVISITORSINFO( sPacketHeader
 	{
 		if(pclVillageManager->pclVillageInfo[i])
 		{
-			// ∏µÁ ∏∂¿ª¿« ∫Œ∏∏∂¿ª, º±¿¸∆˜∞Ì ∏∂¿ª ¡§∫∏ π◊ ∏∂¿ª∏∂≈©¡§∫∏∏¶ ø‰√ª«—¥Ÿ 
+			// Î™®Îì† ÎßàÏùÑÏùò Î∂ÄÎ™®ÎßàÏùÑ, ÏÑ†Ï†ÑÌè¨Í≥† ÎßàÏùÑ Ï†ïÎ≥¥ Î∞è ÎßàÏùÑÎßàÌÅ¨Ï†ïÎ≥¥Î•º ÏöîÏ≤≠ÌïúÎã§ 
 			{
 				sDBRequest_GetVillageInfo clMsg2( i );
 				pclGameDBProcess->SendMsg( i % DBCONNECTION_NUMBER, (sPacketHeader *)&clMsg2);
@@ -831,13 +839,13 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEWAR_RESULT(sPacketHeader *pPacket
 	if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 	{
 		// TEMP LEEKH -------------------------------------------------------------------
-		// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 18] // ∏∂¿ª ¿¸¿Ô¿Ã ≥°≥≠ ∞·∞˙.
-		// param1	 == Ω¬∏Æ«— ∏∂¿ª, 
-		// param2	 == ∆–«— ∏∂¿ª, 
-		// param3	 == ¿Ã±‰ ∏∂¿ª ¿⁄±›, 
-		// param4	 == ∆–«— ∏∂¿ª ¿⁄±›, 
-		// param5	 == +,- ±›æ◊, 
-		// pszParam1 == Ω√∞£.
+		// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 18] // ÎßàÏùÑ Ï†ÑÏüÅÏù¥ ÎÅùÎÇú Í≤∞Í≥º.
+		// param1	 == ÏäπÎ¶¨Ìïú ÎßàÏùÑ, 
+		// param2	 == Ìå®Ìïú ÎßàÏùÑ, 
+		// param3	 == Ïù¥Í∏¥ ÎßàÏùÑ ÏûêÍ∏à, 
+		// param4	 == Ìå®Ìïú ÎßàÏùÑ ÏûêÍ∏à, 
+		// param5	 == +,- Í∏àÏï°, 
+		// pszParam1 == ÏãúÍ∞Ñ.
 		TCHAR str[50] = {'\0', };
 		StringCchPrintf(str, sizeof(str), TEXT("%d-%d-%d, %d : %d"),	
 												pclTime->clDate.uiYear,
@@ -854,7 +862,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEWAR_RESULT(sPacketHeader *pPacket
 										str, NULL);
 	}
 
-	// Ω¬, ∆–¿⁄¿« ∞¸√ª ¿⁄±› ºº∆√
+	// Ïäπ, Ìå®ÏûêÏùò Í¥ÄÏ≤≠ ÏûêÍ∏à ÏÑ∏ÌåÖ
 
 	cltStrInfo *pclStrInfo = GetStrInfo( pclMsg->m_siwinVillageUnique, RANKTYPE_CITYHALL );
 
@@ -880,8 +888,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEWAR_RESULT(sPacketHeader *pPacket
 		//if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		//{
 		//	// TEMP LEEKH -------------------------------------------------------------------
-		//	// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 18] // ∞¸√ª ∫∏¿Ø¿⁄±› ¿‘√‚±› ≥ªø™.				
-		//	// param1 == ¿‘√‚±› ±›æ◊, param2 == ªÛ¥‹∫∏¿Ø¿⁄±›, pszParam1 == Ω√∞£.
+		//	// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 18] // Í¥ÄÏ≤≠ Î≥¥Ïú†ÏûêÍ∏à ÏûÖÏ∂úÍ∏à ÎÇ¥Ïó≠.				
+		//	// param1 == ÏûÖÏ∂úÍ∏à Í∏àÏï°, param2 == ÏÉÅÎã®Î≥¥Ïú†ÏûêÍ∏à, pszParam1 == ÏãúÍ∞Ñ.
 		//	TCHAR pszCharParam1[50] = {'\0', };
 		//	StringCchPrintf(pszCharParam1, sizeof(pszCharParam1), TEXT("%d-%d-%d, %d:%d"),	
 		//																pclTime->clDate.uiYear,
@@ -924,22 +932,22 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEWAR_RESULT(sPacketHeader *pPacket
 
 		pclStrInfo->clCityhallStrInfo.siVillaeWarRecordLose++;
 
-		// ∆–πË ±π∞°¿« ∆–πË ≥Ø¬• ºº∆√
+		// Ìå®Î∞∞ Íµ≠Í∞ÄÏùò Ìå®Î∞∞ ÎÇ†Ïßú ÏÑ∏ÌåÖ
         pclStrInfo->clCityhallStrInfo.uiLastWarLoseDateYear = pclMsg->m_clDateLoser.m_uiYear;
 		pclStrInfo->clCityhallStrInfo.uiLastWarLoseDateMonth = pclMsg->m_clDateLoser.m_uiMonth;
 		pclStrInfo->clCityhallStrInfo.uiLastWarLoseDateDay = pclMsg->m_clDateLoser.m_uiDay;
 		//((cltCityhallStrInfo*)(pclStrInfo))->clLastWarLoseDate.Set( &pclMsg->m_clDateLoser );
 		
 	}
-	//// ¡æ∑· µ∆¿∏¥œ ¡æ∑·µ» ∏∂¿ª¿∫ ∏ÆΩ∫∆Æ ø°º≠ ª´¥Ÿ.
-	//// 2009-03-11 [ º∫øı ]
-	//SI32 siWinner = pclMsg->m_siloseVillageUnique	;	// Ω¬∏Æ ∏∂¿ª
-	//SI32 siLosser = pclMsg->m_siwinVillageUnique	;	// ∆–πË ∏∂¿ª 
+	//// Ï¢ÖÎ£å ÎêêÏúºÎãà Ï¢ÖÎ£åÎêú ÎßàÏùÑÏùÄ Î¶¨Ïä§Ìä∏ ÏóêÏÑú Î∫ÄÎã§.
+	//// 2009-03-11 [ ÏÑ±ÏõÖ ]
+	//SI32 siWinner = pclMsg->m_siloseVillageUnique	;	// ÏäπÎ¶¨ ÎßàÏùÑ
+	//SI32 siLosser = pclMsg->m_siwinVillageUnique	;	// Ìå®Î∞∞ ÎßàÏùÑ 
 	//
 	//pclVillageManager->siDeclareWarVillage[siWinner]	=	0	;
 	//pclVillageManager->siDeclareWarVillage[siLosser]	=	0	;
 	/*
-	// ªÛ¥‹ ¿‘√‚±› ≥ªø™ø° √ﬂ∞°«—¥Ÿ			
+	// ÏÉÅÎã® ÏûÖÏ∂úÍ∏à ÎÇ¥Ïó≠Ïóê Ï∂îÍ∞ÄÌïúÎã§			
 	{
 		cltMoney clMoney;
 		clMoney.Set( -pclMsg->siCost );
@@ -953,7 +961,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEWAR_RESULT(sPacketHeader *pPacket
 		pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
 
 
-		// ∞‘¿”ø°º≠ ∫¸¡Æ ≥™∞£µ∑ ∞ªΩ≈ 
+		// Í≤åÏûÑÏóêÏÑú Îπ†Ï†∏ ÎÇòÍ∞ÑÎèà Í∞±Ïã† 
 		clMoney.Set( -clMoney.itMoney );
 		clCurrencyInfo.clOutputMoney_clVillageWar.Increase( &clMoney );
 	}
@@ -972,10 +980,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ADD_VILLAGE_SCORE(sPacketHeader* pPacket)
 
 void cltServer::DoMsg_DBMSG_RESPONSE_VILLAGEJOINPLAYTIME(sPacketHeader* pPacket)
 {
-	// PCK : ∑Œ±◊∏¶ ≥≤±‚±‚ ¿ß«— ∆–≈∂√ﬂ∞°
+	// PCK : Î°úÍ∑∏Î•º ÎÇ®Í∏∞Í∏∞ ÏúÑÌïú Ìå®ÌÇ∑Ï∂îÍ∞Ä
 	sDBReponse_VillageJoinPlayTime* pclMsg = (sDBReponse_VillageJoinPlayTime*)pPacket;
 
-	// PCK : PersonID∏¶ ±Ÿ∞≈∑Œ CharID∏¶ √£¿Ω.(PersonID≥÷¡ˆ∏ª¿⁄!!)
+	// PCK : PersonIDÎ•º Í∑ºÍ±∞Î°ú CharIDÎ•º Ï∞æÏùå.(PersonIDÎÑ£ÏßÄÎßêÏûê!!)
 	SI32 CharID = pclCM->GetIDFromPersonID(pclMsg->siPersonID);
 
 	if(FALSE == pclCM->IsValidID(CharID)) {		return;		}
@@ -983,8 +991,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_VILLAGEJOINPLAYTIME(sPacketHeader* pPacket)
 	cltCharServer* pclchar = pclCM->GetCharServer(CharID);
 
 	// LEEKH MODIFY 2007.10.24
-	// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 9] // ¿Ø¿˙¿« ∏∂¿ª ∞°¿‘ »ƒ «√∑π¿Ã Ω√∞£.
-	// param1 == «√∑π¿Ã Ω√∞£.
+	// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 9] // Ïú†Ï†ÄÏùò ÎßàÏùÑ Í∞ÄÏûÖ ÌõÑ ÌîåÎ†àÏù¥ ÏãúÍ∞Ñ.
+	// param1 == ÌîåÎ†àÏù¥ ÏãúÍ∞Ñ.
 	cltServer * pclServer = (cltServer*)pclClient;
 	pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_JOIN_PLAY_TIME, 
 									0, pclchar, NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
@@ -993,18 +1001,18 @@ void cltServer::DoMsg_DBMSG_RESPONSE_VILLAGEJOINPLAYTIME(sPacketHeader* pPacket)
 
 void cltServer::DoMsg_DBMSG_RESPONSE_VILLAGEJOINLEVELUP(sPacketHeader* pPacket)
 {
-	// PCK : ∑Œ±◊∏¶ ≥≤±‚±‚ ¿ß«— ∆–≈∂ √ﬂ∞°
+	// PCK : Î°úÍ∑∏Î•º ÎÇ®Í∏∞Í∏∞ ÏúÑÌïú Ìå®ÌÇ∑ Ï∂îÍ∞Ä
 	sDBResponse_VillageJoinLevelUp*	pclMsg = (sDBResponse_VillageJoinLevelUp*)pPacket;
 
-	// PCK : PersonID∏¶ ±Ÿ∞≈∑Œ CharID∏¶ √£¿Ω.(PersonID≥÷¡ˆ∏ª¿⁄!!)
+	// PCK : PersonIDÎ•º Í∑ºÍ±∞Î°ú CharIDÎ•º Ï∞æÏùå.(PersonIDÎÑ£ÏßÄÎßêÏûê!!)
 	SI32 CharID = pclCM->GetIDFromPersonID(pclMsg->siPersonID);
 
 	if(FALSE == pclCM->IsValidID(CharID)) {		return;		}
 
 	cltCharServer* pclchar = pclCM->GetCharServer(CharID);
 
-	// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 9] // ∏∂¿ª¿Ã ¿÷¥¬∞ÊøÏ ∑π∫ßæ˜ ¡§∫∏.
-	// Param1 == ∑π∫ßæ˜ »Ωºˆ
+	// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 9] // ÎßàÏùÑÏù¥ ÏûàÎäîÍ≤ΩÏö∞ Î†àÎ≤®ÏóÖ Ï†ïÎ≥¥.
+	// Param1 == Î†àÎ≤®ÏóÖ ÌöüÏàò
 	cltServer * pclServer = (cltServer*)pclClient;
 	pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_JOIN_LEVEL_UP, 
 									0, pclchar, NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
@@ -1013,18 +1021,18 @@ void cltServer::DoMsg_DBMSG_RESPONSE_VILLAGEJOINLEVELUP(sPacketHeader* pPacket)
 
 void cltServer::DoMsg_DBMSG_RESPONSE_VILLAGEJOINMAKEITEM(sPacketHeader* pPacket)
 {
-	// PCK : ∑Œ±◊∏¶ ≥≤±‚±‚ ¿ß«— ∆–≈∂ √ﬂ∞°
+	// PCK : Î°úÍ∑∏Î•º ÎÇ®Í∏∞Í∏∞ ÏúÑÌïú Ìå®ÌÇ∑ Ï∂îÍ∞Ä
 	sDBResponse_VillageJoinMakeItem* pclMsg = (sDBResponse_VillageJoinMakeItem*)pPacket;
 
-	// PCK : PersonID∏¶ ±Ÿ∞≈∑Œ CharID∏¶ √£¿Ω.(PersonID≥÷¡ˆ∏ª¿⁄!!)
+	// PCK : PersonIDÎ•º Í∑ºÍ±∞Î°ú CharIDÎ•º Ï∞æÏùå.(PersonIDÎÑ£ÏßÄÎßêÏûê!!)
 	SI32 CharID = pclCM->GetIDFromPersonID(pclMsg->siPersonID);
 
 	if(FALSE == pclCM->IsValidID(CharID)) {		return;		}
 
 	cltCharServer* pclchar = pclCM->GetCharServer(CharID);
 
-	// [∑Œ±◊√ﬂ∞° : »≤¡¯º∫ 2007. 10. 16] // ∏∂¿ª¿Ã ¿÷¥¬∞ÊøÏ æ∆¿Ã≈€ ∏∏µÁ Ω∫≈≥ ¡§∫∏.
-	// param1 == Ω∫≈≥ ∞Ê«Ëƒ°.
+	// [Î°úÍ∑∏Ï∂îÍ∞Ä : Ìô©ÏßÑÏÑ± 2007. 10. 16] // ÎßàÏùÑÏù¥ ÏûàÎäîÍ≤ΩÏö∞ ÏïÑÏù¥ÌÖú ÎßåÎì† Ïä§ÌÇ¨ Ï†ïÎ≥¥.
+	// param1 == Ïä§ÌÇ¨ Í≤ΩÌóòÏπò.
 	cltServer * pclServer = (cltServer*)pclClient;
 	pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_JOIN_MAKE_ITEM_SKILL_EXP, 
 									0, pclchar, NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 

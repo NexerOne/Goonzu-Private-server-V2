@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/5/17 ±èÅÂ°ï
+// 2003/5/17 ê¹€íƒœê³¤
 //---------------------------------
 
 #include "../Common/CommonHeader.h"
@@ -22,7 +22,7 @@
 //-----------------------------
 #include "MsgRVal-Define.h"
 
-// °Ç¹°
+// ê±´ë¬¼
 #include "../CommonLogic/Cityhall/Cityhall.h"
 #include "../CommonLogic/Bank/Bank-Manager.h"
 #include "../CommonLogic/Stock/Stock.h"
@@ -74,7 +74,7 @@
 
 #include "IDNumTable.h"
 
-// ÆÄÆ¼ ½Ã½ºÅÛ
+// íŒŒí‹° ì‹œìŠ¤í…œ
 #include "../Common/PartyMgr/PartyMgr.h"
 
 
@@ -87,12 +87,12 @@
 // DailyQuest2
 #include "../Common/DailyQuest3/DailyQuest3Mgr.h"
 
-// [¿µÈÆ] ¼±°Å °³Ç¥ ¸Ş´ÏÁ®
+// [ì˜í›ˆ] ì„ ê±° ê°œí‘œ ë©”ë‹ˆì ¸
 #include "../common/VoteMgr/VoteStatusMgr.h"
 
 #include "../common/AutoHunting/AutoHunting.h"
 
-// ¾î·Î È°µ¿
+// ì–´ë¡œ í™œë™
 #include "../Common/Fishing/FishingMgr.h"
 
 #include "../Common/StockOfferingManager/StockOfferingManager.h"
@@ -129,7 +129,7 @@
 #include "MsgType-System.h"
 #include "Msg/MsgType-NPC.h"
 
-// °øÁö
+// ê³µì§€
 #include "Notice/Notice.h"
 
 #include "../../../AdminSystem/MasterServer/MasterMsg.h"
@@ -142,7 +142,7 @@
 #include "Minister/Minister-Byungzo.h"
 
 #include "Event/KingGuri/KingGuri.h"
-#include "Event/GoonzuKingGuri/GoonzuKingGuri.h"// [¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ 2009-10
+#include "Event/GoonzuKingGuri/GoonzuKingGuri.h"// [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½ 2009-10
 #include "Empire/EmpireManager.h"
 
 #include "ServerReward/ServerReward.h"
@@ -158,12 +158,12 @@ NMsgShareBuffer g_msgsharebuffer;
 cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, SI32 servicearea, SI32 runmode) : cltCommonLogic(appname, hwnd, hinst, gamemode, servicearea, runmode)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// ÇÑ°ÔÀÓ ¼­ºñ½º¿ë Á¤º¸¸¦ È¹µæÇÑ´Ù.
+	// í•œê²Œì„ ì„œë¹„ìŠ¤ìš© ì •ë³´ë¥¼ íšë“í•œë‹¤.
 	GetHanGameInfo();
 
 	// -HanAuth_Lib
@@ -183,7 +183,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 	g_msgsharebuffer.CreateMsgShareBuffer( 2048, TEXT("GOONZU") );
 
-	// ¸Ş½ÃÁö¸ÊÀ» µî·ÏÇÑ´Ù.
+	// ë©”ì‹œì§€ë§µì„ ë“±ë¡í•œë‹¤.
 	RegisterServerMsgMap();
 	RegisterDBMsgMap();
 
@@ -210,11 +210,11 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	bGameTimeRequestSwitch		= false;
 	bGetTimeSwitch				= false;
 
-	bMapTypeInfoRequestSwitch	= false;	// ¸ÊÅ¸ ÀÔÀ» ¿äÃ»ÇßÀ½À» È®ÀÎÇÑ´Ù. 
-	bGetMapTypeInfoSwitch		= false;		// ¸Ê Å¸ÀÔÁ¤º¸¸¦ ¹Ş¾ÒÀ½À» È®ÀÎÇÑ´Ù. 
+	bMapTypeInfoRequestSwitch	= false;	// ë§µíƒ€ ì…ì„ ìš”ì²­í–ˆìŒì„ í™•ì¸í•œë‹¤. 
+	bGetMapTypeInfoSwitch		= false;		// ë§µ íƒ€ì…ì •ë³´ë¥¼ ë°›ì•˜ìŒì„ í™•ì¸í•œë‹¤. 
 
 
-	bForcePersonalShopSwitch	= true;		// ½ÃÀÛÇÏÀÚ¸¶°¡ °³ÀÎ»óÁ¡ °¡´É 
+	bForcePersonalShopSwitch	= true;		// ì‹œì‘í•˜ìë§ˆê°€ ê°œì¸ìƒì  ê°€ëŠ¥ 
 	bForceVillageWarSwitch		= false;
 	bForceTimeSwitch			= false;
 	bAutoWarSwitch				= true;
@@ -238,13 +238,13 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	bBankruptcy = false;
 	siStartBankruptDateVary = 0;
 	siItemmallRPRate = 0;
-	siAttendCheckMinute = 60; // [¿µÈÆ] Ãâ¼®Ã¼Å© : Ãâ¼®Ã¼Å© ½Ã°£
+	siAttendCheckMinute = 60; // [ì˜í›ˆ] ì¶œì„ì²´í¬ : ì¶œì„ì²´í¬ ì‹œê°„
 
 	bNoChargeGetItemFromNPC = false;
 
 	pclKingGuriEventManager			= NULL;
-	pclGoonzuKingGuriEventManager	= NULL; // [¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ 2009-10
-	pclSantaRaccoon					= NULL;	// [Ãß°¡ : È²Áø¼º 2007. 11. 29 »êÅ¸¶óÄï ÀÌº¥Æ® Æ÷ÀÎÅÍ NULL·Î]
+	pclGoonzuKingGuriEventManager	= NULL; // [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½ 2009-10
+	pclSantaRaccoon					= NULL;	// [ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 29 ì‚°íƒ€ë¼ì¿¤ ì´ë²¤íŠ¸ í¬ì¸í„° NULLë¡œ]
 
 	//pclKingGuriEventManager = new CKingGuriEvent;
 	pclEmpireManager = new CEmpireManager;
@@ -256,10 +256,10 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 	if( siServiceArea == ConstServiceArea_English) 
 	{
-		dwVillageWarStartHour		= 18;		// ±Û·Î¹úÀÌ¸é °ø¼ºÀÌ	¿ÀÀü 1½Ã
-		dwVillageWarFinishHour		= 19;		// ±Û·Î¹úÀÌ¸é °ø¼ºÀÌ	¿ÀÀü 1½Ã
+		dwVillageWarStartHour		= 18;		// ê¸€ë¡œë²Œì´ë©´ ê³µì„±ì´	ì˜¤ì „ 1ì‹œ
+		dwVillageWarFinishHour		= 19;		// ê¸€ë¡œë²Œì´ë©´ ê³µì„±ì´	ì˜¤ì „ 1ì‹œ
 	}
-	//[Áø¼º] USA °ø¼º ½Ã°£ º¯°æ. => 2008-7-3 => ÄÚµå À§Ä¡ º¯°æ ¼Õ¼º¿õ
+	//[ì§„ì„±] USA ê³µì„± ì‹œê°„ ë³€ê²½. => 2008-7-3 => ì½”ë“œ ìœ„ì¹˜ ë³€ê²½ ì†ì„±ì›…
 	else if ( siServiceArea == ConstServiceArea_USA )
 	{
 		dwVillageWarStartHour		= 18;
@@ -267,12 +267,12 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	}
 	else if( siServiceArea == ConstServiceArea_EUROPE) 
 	{
-		dwVillageWarStartHour		= 1;		// À¯·´ÀÌ¸é °ø¼ºÀÌ	¿ÀÀü 1½Ã
-		dwVillageWarFinishHour		= 1;		// À¯·´ÀÌ¸é °ø¼ºÀÌ	¿ÀÀü 1½Ã
+		dwVillageWarStartHour		= 1;		// ìœ ëŸ½ì´ë©´ ê³µì„±ì´	ì˜¤ì „ 1ì‹œ
+		dwVillageWarFinishHour		= 1;		// ìœ ëŸ½ì´ë©´ ê³µì„±ì´	ì˜¤ì „ 1ì‹œ
 	}
 	else 
 	{
-		dwVillageWarStartHour		= 21;		// ±Û·Î¹úÀÌ ¾Æ´Ï¸é °ø¼ºÀÌ	¿ÀÈÄ 9½Ã.
+		dwVillageWarStartHour		= 21;		// ê¸€ë¡œë²Œì´ ì•„ë‹ˆë©´ ê³µì„±ì´	ì˜¤í›„ 9ì‹œ.
 		dwVillageWarFinishHour		= 21;
 	}
 
@@ -281,12 +281,12 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 
 	//------------------------------
-	// Å¸ÀÌ¸Ó
+	// íƒ€ì´ë¨¸
 	//------------------------------
-	m_clUpdateTimer_Minute.Init(60 * 1000);			// 1ºĞ Å¸ÀÌ¸Ó
+	m_clUpdateTimer_Minute.Init(60 * 1000);			// 1ë¶„ íƒ€ì´ë¨¸
 
 	//------------------------------
-	//cyj ´º½º °ü·Ã º¯¼ö ¼±¾ğ
+	//cyj ë‰´ìŠ¤ ê´€ë ¨ ë³€ìˆ˜ ì„ ì–¸
 	//------------------------------
 	dwSpecialNews				= 0;
 	dwGeneralMeetingNewsMin		= 0;
@@ -324,12 +324,12 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 	//m_pclElixirManager			= NULL;
 
-	// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤. - serverinfo¸¦ ÀĞ±âÀü¿¡ ÃÊ±âÈ­ ½ÃÄÑÁØ´Ù.
-	siMarketMoneyItemAutoBuyDelayTime = 	0; // 1ºĞÀ» ±âº»À¸·Î.
+	// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •. - serverinfoë¥¼ ì½ê¸°ì „ì— ì´ˆê¸°í™” ì‹œì¼œì¤€ë‹¤.
+	siMarketMoneyItemAutoBuyDelayTime = 	0; // 1ë¶„ì„ ê¸°ë³¸ìœ¼ë¡œ.
 	siMarketMoneyItemMaxpriceNow		=	0;
 
 
-	// ÇöÀç ¼­¹öÀÇ Á¤º¸¸¦ È¹µæÇÑ´Ù. 
+	// í˜„ì¬ ì„œë²„ì˜ ì •ë³´ë¥¼ íšë“í•œë‹¤. 
 	GetServerInfo();
 
 	// -HanAuth_Lib
@@ -353,38 +353,38 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	siServerID			= 0;
 
 	//------------------------------
-	// °øÁö °ü¸®ÀÚ. 
+	// ê³µì§€ ê´€ë¦¬ì. 
 	//------------------------------
 	pclNoticeManager	= NULL;
 
 	//------------------------------
-	// CHAR NAMEÀ¸·Î °Ë»öÀ» À§ÇÑ HASH TABLE
+	// CHAR NAMEìœ¼ë¡œ ê²€ìƒ‰ì„ ìœ„í•œ HASH TABLE
 	//------------------------------
 	pclHashTable		= NULL;
 
 	//------------------------------
-	// PERSON IDÀ¸·Î °Ë»öÀ» À§ÇÑ HASH TABLE
+	// PERSON IDìœ¼ë¡œ ê²€ìƒ‰ì„ ìœ„í•œ HASH TABLE
 	//------------------------------
 	pclPersonHashTable	= NULL;
 
 	//------------------------------------
-	// PersonName °ü¸®ÀÚ. 
+	// PersonName ê´€ë¦¬ì. 
 	//------------------------------------
 	pclPersonNameManager = NULL;
 	pclNewPersonNameManager = NULL;
 
 	//------------------------------------
-	// IPToCountry °ü¸®ÀÚ.
+	// IPToCountry ê´€ë¦¬ì.
 	//------------------------------------
 	pclIPToCountryMgr = NULL;
 
 	//------------------------------------
-	// AccessDeny °ü¸®ÀÚ.
+	// AccessDeny ê´€ë¦¬ì.
 	//------------------------------------
 	pclAccessDenyMgr = NULL;
 
 	//--------------------------------
-	// À°Á¶ÆÇ¼­ 
+	// ìœ¡ì¡°íŒì„œ 
 	//-----------------------------------
 	pclMinisterMgr		= NULL;
 
@@ -392,7 +392,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	siChatCount_General = 0;
 
 	//--------------------------------
-	// ±æµåÀü ¿¹¾à °ü¸®ÀÚ
+	// ê¸¸ë“œì „ ì˜ˆì•½ ê´€ë¦¬ì
 	//--------------------------------
 	pclGuildWarReserveManager = NULL;
 
@@ -406,10 +406,10 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 
 	//-------------------------------
-	// µ¿Á¢ÀÚ ¼ö. 
+	// ë™ì ‘ì ìˆ˜. 
 	//-------------------------------
-	siTodayMaxUserNum	= 0;		// ¿À´ÃÀÇ ÃÖ°í µ¿Á¢. 
-	siCurUserNum		= 0;			// ÇöÀç µ¿Á¢. 
+	siTodayMaxUserNum	= 0;		// ì˜¤ëŠ˜ì˜ ìµœê³  ë™ì ‘. 
+	siCurUserNum		= 0;			// í˜„ì¬ ë™ì ‘. 
 	si1To19UserNum		= 0;
 	si20To39UserNum		= 0;
 	si40To59UserNum		= 0;
@@ -424,49 +424,49 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	siServerNewCharNum	= 0;
 	siServerDelCharNum	= 0;
 
-	siNewCharNum		= 0;		// »õ·Î¿î Ä³¸¯ÅÍ »ı¼º ¼ıÀÚ
-	siDelCharNum		= 0;		// Ä³¸¯ÅÍ »èÁ¦ ¼ıÀÚ
+	siNewCharNum		= 0;		// ìƒˆë¡œìš´ ìºë¦­í„° ìƒì„± ìˆ«ì
+	siDelCharNum		= 0;		// ìºë¦­í„° ì‚­ì œ ìˆ«ì
 	siPCRoomCharNum		= 0;
 
-	//KHY - 0708 - ÀÏº» ¸ğ´ÏÅÍ¸µ Å¬¶óÀÌ¾ğÆ® ¼öÁ¤.
+	//KHY - 0708 - ì¼ë³¸ ëª¨ë‹ˆí„°ë§ í´ë¼ì´ì–¸íŠ¸ ìˆ˜ì •.
 	siHangameCharNum	= 0;
 	siGamaniaCharNum	= 0;
 	siGamePotCharNum	= 0;	
 	siNDECharNum		= 0;	
 	siNEXONCharNum		= 0;	
 
-	siGlobalNum			= 0;	// ±Û·Î¹ú Á¢¼ÓÀÚ ¼ö.
-	siNHNNum			= 0;	// NHN Á¢¼ÓÀÚ ¼ö.
+	siGlobalNum			= 0;	// ê¸€ë¡œë²Œ ì ‘ì†ì ìˆ˜.
+	siNHNNum			= 0;	// NHN ì ‘ì†ì ìˆ˜.
 
 	//	siNetmarbleCharNum  = 0;
 
 	//-------------------------------
-	// °ÔÀÓ ¸ğµå ´©Àû¼ö
+	// ê²Œì„ ëª¨ë“œ ëˆ„ì ìˆ˜
 	//-------------------------------
-	siWndInterfaceNum= 0;				// ÇöÀç ¼­¹öÀÇ Àç½ÃÀÛ ÈÄ À©µµ¿ìÃ¢ + À©µµ¿ì ÀÎÅÍÆäÀÌ½º »ç¿ëÀÚ ´©Àû¼ö
-	siWnd_NewInterfaceNum= 0;			// ÇöÀç ¼­¹öÀÇ Àç½ÃÀÛ ÈÄ À©µµ¿ìÃ¢ + »õÀÎÅÍÆäÀÌ½º »ç¿ëÀÚ ´©Àû¼ö
-	siFullWnd_NewInterfaceNum= 0;		// ÇöÀç ¼­¹öÀÇ Àç½ÃÀÛ ÈÄ ÀüÃ¼È­¸é + »õÀÎÅÍÆäÀÌ½º »ç¿ëÀÚ ´©Àû¼ö
+	siWndInterfaceNum= 0;				// í˜„ì¬ ì„œë²„ì˜ ì¬ì‹œì‘ í›„ ìœˆë„ìš°ì°½ + ìœˆë„ìš° ì¸í„°í˜ì´ìŠ¤ ì‚¬ìš©ì ëˆ„ì ìˆ˜
+	siWnd_NewInterfaceNum= 0;			// í˜„ì¬ ì„œë²„ì˜ ì¬ì‹œì‘ í›„ ìœˆë„ìš°ì°½ + ìƒˆì¸í„°í˜ì´ìŠ¤ ì‚¬ìš©ì ëˆ„ì ìˆ˜
+	siFullWnd_NewInterfaceNum= 0;		// í˜„ì¬ ì„œë²„ì˜ ì¬ì‹œì‘ í›„ ì „ì²´í™”ë©´ + ìƒˆì¸í„°í˜ì´ìŠ¤ ì‚¬ìš©ì ëˆ„ì ìˆ˜
 
 	//-------------------------------
-	// ÇÁ¸®¹Ì¾ö ½Ã°£´ë 
+	// í”„ë¦¬ë¯¸ì—„ ì‹œê°„ëŒ€ 
 	//-------------------------------
 	ZeroMemory(&sTime, sizeof(_SYSTEMTIME));
 	ZeroMemory(&sLastNewsTime, sizeof(_SYSTEMTIME));
 
 
 	//---------------------------------
-	// DB ¸Å´ÏÀú¿ÍÀÇ ¸¶Áö¸· ±³½Å ½Ã°¢. 
+	// DB ë§¤ë‹ˆì €ì™€ì˜ ë§ˆì§€ë§‰ êµì‹  ì‹œê°. 
 	//---------------------------------
 	dwLastDBClock		= 0;
 
 	//--------------------------------
-	// ¿©°¢ ÁÖ½Ä ÁÖ¹® ¿äÃ». 
+	// ì—¬ê° ì£¼ì‹ ì£¼ë¬¸ ìš”ì²­. 
 	//--------------------------------
 	dwLastStockOrderClock	= 0;
 	siLastStockOrderIndex	= 0;
 
 	//--------------------------------
-	// DBÁö¿¬½Ã°£. 
+	// DBì§€ì—°ì‹œê°„. 
 	//--------------------------------
 	dwDBLatency				= 0;
 
@@ -475,7 +475,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 
 	//--------------------------------
-	// °ÔÀÓ ¼­¹ö Åë°è. 
+	// ê²Œì„ ì„œë²„ í†µê³„. 
 	//--------------------------------
 	pclStatisticsManager	= NULL;
 
@@ -486,7 +486,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	pRefreshInfo = new sGameServerRefreshInfo;
 
 	//--------------------------------
-	// ÆÄ¶ó¸ŞÅ¸·Î »ç¿ëµÉ Ä³¸¯ÅÍ ¸®½ºÆ®µé. 
+	// íŒŒë¼ë©”íƒ€ë¡œ ì‚¬ìš©ë  ìºë¦­í„° ë¦¬ìŠ¤íŠ¸ë“¤. 
 	//-----------------------------------
 	siParaCharListIndex			= 0;
 	for(i = 0;i < MAX_CHAR_NUMBER;i++)
@@ -510,49 +510,49 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	bSetTopLevelVillage = FALSE;
 
 	//-----------------------------------
-	// Æ¯º°ÇÑ ³¯ ¿©ºÎ. 
+	// íŠ¹ë³„í•œ ë‚  ì—¬ë¶€. 
 	//-----------------------------------
-	bDoubleBonusDaySwitch	= false;		// Á¦Á¶, ÀüÅõ °æÇèÄ¡ º¸³Ê½º Å¸ÀÓÀÌ µÎ¹è°¡ µÇ´Â ³¯. 
+	bDoubleBonusDaySwitch	= false;		// ì œì¡°, ì „íˆ¬ ê²½í—˜ì¹˜ ë³´ë„ˆìŠ¤ íƒ€ì„ì´ ë‘ë°°ê°€ ë˜ëŠ” ë‚ . 
 
-	bSpecailDay1Switch	= false;			// ÇöÃæÀÏ. 
-	bSpecailDay2Switch	= false;			// ±¤º¹Àı. 
-	bSpecailDay3Switch	= false;			// ±¹±ºÀÇ³¯ . 
-	bSpecailDay4Switch	= false;			// ±ºÁÖ¿ÀÇÂ±â³äÀÏ
-	bSpecailDay5Switch	= false;			// Å©¸®½º¸¶½º.
-	bSpecailDay6Switch	= false;			// 3.1Àı
-	bSpecailDay7switch	= false;			// Ãæ¹«°ø Åº½ÅÀÏ
-	bSpecailDay8switch	= false;			// ¾î¸°ÀÌ³¯
-	bSpecailDay9switch  = false;			// ¹Ù´ÙÀÇ ³¯
+	bSpecailDay1Switch	= false;			// í˜„ì¶©ì¼. 
+	bSpecailDay2Switch	= false;			// ê´‘ë³µì ˆ. 
+	bSpecailDay3Switch	= false;			// êµ­êµ°ì˜ë‚  . 
+	bSpecailDay4Switch	= false;			// êµ°ì£¼ì˜¤í”ˆê¸°ë…ì¼
+	bSpecailDay5Switch	= false;			// í¬ë¦¬ìŠ¤ë§ˆìŠ¤.
+	bSpecailDay6Switch	= false;			// 3.1ì ˆ
+	bSpecailDay7switch	= false;			// ì¶©ë¬´ê³µ íƒ„ì‹ ì¼
+	bSpecailDay8switch	= false;			// ì–´ë¦°ì´ë‚ 
+	bSpecailDay9switch  = false;			// ë°”ë‹¤ì˜ ë‚ 
 
 	bInstanceGate		= true;
 
 	bRouletteGame		= false;
 
 	//----------------------------------
-	// ÈïºÎ¹Ú Äù½ºÆ® ¿Ï·áÀÚ ¹öÆÛ. 
+	// í¥ë¶€ë°• í€˜ìŠ¤íŠ¸ ì™„ë£Œì ë²„í¼. 
 	//----------------------------------
 	siSpecialQuestBonusBufferIndex	= 0;
 
 	//----------------------------------
-	// Ä³½Ã Áö±Ş °ü·Ã ¹öÆÛ.
+	// ìºì‹œ ì§€ê¸‰ ê´€ë ¨ ë²„í¼.
 	//----------------------------------
 	PushCashListIndex				= 0;
 
 
 	//----------------------------------
-	// ÀÚµ¿¹è´ç ½ºÀ§Ä¡
+	// ìë™ë°°ë‹¹ ìŠ¤ìœ„ì¹˜
 	//----------------------------------
 	bAutoPayDividend = true;
 
-	// ¹«¿ª °¡´ÉÇÑ°¡?
+	// ë¬´ì—­ ê°€ëŠ¥í•œê°€?
 	bTradeServer = true ;
 	bForceStopTradeProcess = false;
 
-	// °ø¼ºÀü °¡´ÉÇÑ°¡?
+	// ê³µì„±ì „ ê°€ëŠ¥í•œê°€?
 	bForceStopVillageWarProcess = false;
 
-	// ¹«¿ª °¡´É ½Ã°£ ¼³Á¤ÇÏ±â - ±âº» ½Ã°£Àº ¿ÀÀü 10½ÃºÎÅÍ ¿ÀÈÄ 12½Ã±îÁöÀÌ´Ù
-	// ±Û·Î¹ú ¹öÀüÀº GMT±âÁØÀÓ!!..
+	// ë¬´ì—­ ê°€ëŠ¥ ì‹œê°„ ì„¤ì •í•˜ê¸° - ê¸°ë³¸ ì‹œê°„ì€ ì˜¤ì „ 10ì‹œë¶€í„° ì˜¤í›„ 12ì‹œê¹Œì§€ì´ë‹¤
+	// ê¸€ë¡œë²Œ ë²„ì „ì€ GMTê¸°ì¤€ì„!!..
 	if ( siServiceArea == ConstServiceArea_English )
 	{
 		siTradeServerStartTime = 1 ;
@@ -567,7 +567,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	siLimitMaxUserNumber = MAX_PERSON_NUMBER;
 
 	//-------------------------------------
-	// ´º½º Ãâ·Â ¹öÆÛ
+	// ë‰´ìŠ¤ ì¶œë ¥ ë²„í¼
 	//-------------------------------------
 	siSpecialNewsBufferIndex			= 0 ;
 	siSpecialNewsSendIndex				= 0 ;
@@ -579,7 +579,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	}
 
 	//-------------------------------------
-	// GM º¸³Ê½º Å¸ÀÓ
+	// GM ë³´ë„ˆìŠ¤ íƒ€ì„
 	//-------------------------------------
 	bIsGMBonusTime				= false;
 	bIsGMBonusTime2				= false;
@@ -600,33 +600,33 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 	siLastVillageWarKillNumClearDay = -1;
 
-	//[Ãß°¡ : È²Áø¼º 2007. 11. 19 ¸í³ª¶ó »óÀÎ ¾ÆÀÌÅÛ °Å·¡ ´©Àû Á¤º¸.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 19 ëª…ë‚˜ë¼ ìƒì¸ ì•„ì´í…œ ê±°ë˜ ëˆ„ì  ì •ë³´.]
 #ifdef _SAFE_MEMORY
 	clItemInfo.ZeroMem();
 #else
 	ZeroMemory(clItemInfo, sizeof(clItemInfo));
 #endif
 
-	//[Ãß°¡ : È²Áø¼º 2007. 11. 26 ½Ã½ºÅÛ¿¡¼­ À¯Àú°¡ ½ÃÀå¿¡ ¿Ã¸° ¾ÆÀÌÅÛ ±¸¸Å°ü·Ã ´©Àû Á¤º¸.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 26 ì‹œìŠ¤í…œì—ì„œ ìœ ì €ê°€ ì‹œì¥ì— ì˜¬ë¦° ì•„ì´í…œ êµ¬ë§¤ê´€ë ¨ ëˆ„ì  ì •ë³´.]
 	ZeroMemory(&clSystemBuyItem, sizeof(clSystemBuyItem));
 
-	// [¿µÈÆ] Auto Unblock Å¸ÀÌ¸Ó ¼³Á¤ - 2008.02.21
-	m_kUpdateTimer_AutoUnblock.Init( 5 * 60 * 1000 ); // ¼­¹ö ±âµ¿ ÈÄ 5ºĞÀÌ Áö³ª¸é ½ÇÇà(ÇÑ¹ø¸¸)
+	// [ì˜í›ˆ] Auto Unblock íƒ€ì´ë¨¸ ì„¤ì • - 2008.02.21
+	m_kUpdateTimer_AutoUnblock.Init( 5 * 60 * 1000 ); // ì„œë²„ ê¸°ë™ í›„ 5ë¶„ì´ ì§€ë‚˜ë©´ ì‹¤í–‰(í•œë²ˆë§Œ)
 
 	bAlldayBonus = false;
 
-	gForeignMerchantBuyLimit = 0;	// ¸í³ª¶ó »óÀÎ 1ÀÏ ±¸¸Å Á¦ÇÑ ±İ¾×
-	gForeignMerchantNowMoney = 0;	// ¸í³ª¶ó »óÀÎ 1ÀÏ ±¸¸Å ±İ¾×ÀÇ ÃÑÇÕ.
+	gForeignMerchantBuyLimit = 0;	// ëª…ë‚˜ë¼ ìƒì¸ 1ì¼ êµ¬ë§¤ ì œí•œ ê¸ˆì•¡
+	gForeignMerchantNowMoney = 0;	// ëª…ë‚˜ë¼ ìƒì¸ 1ì¼ êµ¬ë§¤ ê¸ˆì•¡ì˜ ì´í•©.
 	siYesterday = 0;
 
 	siNDEScrollRate = 1;
 
 	siFourLeafUnique		= 0;
 
-	fForeignMerchantPercentUP	=	0	;	// ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ±İ¾× Áõ°¡À² 
-	fForeignMerchantPercentDOWN	=	0	;	// ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ±İ¾× °¨¼ÒÀ² 
+	fForeignMerchantPercentUP	=	0	;	// ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œê¸ˆì•¡ ì¦ê°€ìœ¨ 
+	fForeignMerchantPercentDOWN	=	0	;	// ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œê¸ˆì•¡ ê°ì†Œìœ¨ 
 
-	// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
+	// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
 	for(SI32 i=0; i<MAX_SYSTEMBUYTEM_NUM; i++)
 	{
 		stSystemBuyItem[i].m_siUnique = 0;
@@ -634,27 +634,27 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	}
 
 
-	// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
+	// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
 	GetServerSystemBuy();	
 
-	// 200ms¸¶´Ù È£Ãâ·Î º¯°æ - by LEEKH
-	m_kUpdateTimer_PVP_League.Init( 1000 )	; //[¼º¿õ] ¼­¹ö °¡µ¿ÈÄ10ÃÊ¸¶´Ù È£ÃâÇÑ´Ù.. 1ºĞÀ¸·Î ÇÏ´Ï±î 10ÃÊ ´ÜÀ§·Î ²÷´Â°Ô ¾ÈµÇ³×''; 
+	// 200msë§ˆë‹¤ í˜¸ì¶œë¡œ ë³€ê²½ - by LEEKH
+	m_kUpdateTimer_PVP_League.Init( 1000 )	; //[ì„±ì›…] ì„œë²„ ê°€ë™í›„10ì´ˆë§ˆë‹¤ í˜¸ì¶œí•œë‹¤.. 1ë¶„ìœ¼ë¡œ í•˜ë‹ˆê¹Œ 10ì´ˆ ë‹¨ìœ„ë¡œ ëŠëŠ”ê²Œ ì•ˆë˜ë„¤''; 
 
-	m_kUpdateTimer_TreasureEvent_Respon_Npc.Init( 60000 * 10)	;// º¸¹°Ã£±â ÀÌº¥Æ®
+	m_kUpdateTimer_TreasureEvent_Respon_Npc.Init( 60000 * 10)	;// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸
 
-	// [¼º¿õ] ±æµå »ç³ÉÅÍ ±æµåÀüÀ» ½ÃÀÛ ÇÑ´Ù.
+	// [ì„±ì›…] ê¸¸ë“œ ì‚¬ëƒ¥í„° ê¸¸ë“œì „ì„ ì‹œì‘ í•œë‹¤.
 	m_kUpdateTimer_GuildHuntMapWar.Init(1000)	;
 	
-	// [ ¼º¿õ ]	1ºĞ¸¶´Ù È£Ãâ ÇÑ´Ù. ³¯Â¥¸¦ Ã¼Å©ÇØ¼­ °¡Ã­ ·¹¾î ¾ÆÀÌÅÛ À¯´ÏÅ©¸¦ ¼³Á¤ ÇÑ´Ù.
-	m_kUpdateTimer_GachaRareItmeUnique_Timer.Init( 1 * 60 * 1000)	; // 1ºĞ
+	// [ ì„±ì›… ]	1ë¶„ë§ˆë‹¤ í˜¸ì¶œ í•œë‹¤. ë‚ ì§œë¥¼ ì²´í¬í•´ì„œ ê°€ì±  ë ˆì–´ ì•„ì´í…œ ìœ ë‹ˆí¬ë¥¼ ì„¤ì • í•œë‹¤.
+	m_kUpdateTimer_GachaRareItmeUnique_Timer.Init( 1 * 60 * 1000)	; // 1ë¶„
 
-	m_kUpdateTimer_RacoonDodgeEvent.Init(100)	; // ¶óÄï ÇÇÇÏ±â ÀÌº¥Æ® ½Ã°£ ÃÊ±âÈ­ -> Æ¯¼º»ó 0.5ÃÊ¸¶´Ù ÇÑ¹ø¾¿ »óÅÂ È®ÀÎ ÇØ¾ß ÇÑ´Ù. //Switch_10MonthEvent_RacoonDodge
+	m_kUpdateTimer_RacoonDodgeEvent.Init(100)	; // ë¼ì¿¤ í”¼í•˜ê¸° ì´ë²¤íŠ¸ ì‹œê°„ ì´ˆê¸°í™” -> íŠ¹ì„±ìƒ 0.5ì´ˆë§ˆë‹¤ í•œë²ˆì”© ìƒíƒœ í™•ì¸ í•´ì•¼ í•œë‹¤. //Switch_10MonthEvent_RacoonDodge
 
 	siTotalMoney			=	0;
 
 	m_uiCompressMinSize = 0;
 
-	bMakeTreasureEventNPC	=	false	;// º¸¹°Ã£±â ÀÌº¥Æ® ³°Àº ¼è¹¶Ä¡ µéÀ» ¼¼¿ü´ÂÁö ¾Æ´ÑÁö ¼­¹ö¿¡¼­ µü ÇÑ¹ø¸¸ ¼¼¿î´Ù.
+	bMakeTreasureEventNPC	=	false	;// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸ ë‚¡ì€ ì‡ ë­‰ì¹˜ ë“¤ì„ ì„¸ì› ëŠ”ì§€ ì•„ë‹Œì§€ ì„œë²„ì—ì„œ ë”± í•œë²ˆë§Œ ì„¸ìš´ë‹¤.
 	bReadTreasureEvent_Resource	=	false	;
 
 	bGachaLock	=	false	;
@@ -667,7 +667,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	m_pPartyQuestMgr	= NULL;
 	
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -676,7 +676,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 void cltServer::Create()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -695,10 +695,10 @@ void cltServer::Create()
 
 	cltCommonLogic::Create();
 
-	// Á÷±Ş °ü¸®ÀÚ.
+	// ì§ê¸‰ ê´€ë¦¬ì.
 	pclRankManager = new cltRankManager();
 
-	// ¸ÅÅ©·Î
+	// ë§¤í¬ë¡œ
 	m_pclMacroReportedMgr	=	new cltMacroReportedMgr;
 	m_pclMacroReportedMgr->Initialize();
 
@@ -708,10 +708,10 @@ void cltServer::Create()
 
 	pclTime = new cltTime();
 
-	// ³¯¾¾ °ü¸®ÀÚ. 
+	// ë‚ ì”¨ ê´€ë¦¬ì. 
 	pclWeather = new CWeather();
 
-	// ¹ö·ÁÁø ¾ÆÀÌÅÛ °ü¸®ÀÚ. 
+	// ë²„ë ¤ì§„ ì•„ì´í…œ ê´€ë¦¬ì. 
 	pclItemList	= new ItemList();
 	if(pclItemList)
 	{
@@ -719,62 +719,62 @@ void cltServer::Create()
 	}
 
 	//------------------------------
-	// °øÁö °ü¸®ÀÚ. 
+	// ê³µì§€ ê´€ë¦¬ì. 
 	//------------------------------
 	pclNoticeManager = new cltNoticeManager;
 
 	//------------------------------
-	// CHAR NAME À¸·Î °Ë»öÀ» À§ÇÑ HASH TABLE
+	// CHAR NAME ìœ¼ë¡œ ê²€ìƒ‰ì„ ìœ„í•œ HASH TABLE
 	//------------------------------
 	pclHashTable	= new HashStringInt(1000, MAX_PERSON_NUMBER);
 
 	//------------------------------
-	// PERSON ID À¸·Î °Ë»öÀ» À§ÇÑ HASH TABLE
+	// PERSON ID ìœ¼ë¡œ ê²€ìƒ‰ì„ ìœ„í•œ HASH TABLE
 	//------------------------------
 	pclPersonHashTable = new HashIntInt(1000, MAX_PERSON_NUMBER);
 
 
 	//------------------------------
-	// IDNum À¸·Î °Ë»öÀ» À§ÇÑ HASH TABLE
+	// IDNum ìœ¼ë¡œ ê²€ìƒ‰ì„ ìœ„í•œ HASH TABLE
 	//------------------------------
 	pclIDNumTable = new cltIDNumTable;
 
 	//------------------------------------
-	// PersonName °ü¸®ÀÚ. 
+	// PersonName ê´€ë¦¬ì. 
 	//------------------------------------
 	pclPersonNameManager	= new cltPersonNameManager(2000, 10000);
 	pclNewPersonNameManager = new cltNewPersonNameManager(2000, 10000);
 
 	//------------------------------------
-	// IPToCountry °ü¸®ÀÚ.
+	// IPToCountry ê´€ë¦¬ì.
 	//------------------------------------
 	pclIPToCountryMgr = new cltIPToCountryMgr();
 
 	//------------------------------------
-	// AccessDeny °ü¸®ÀÚ.
+	// AccessDeny ê´€ë¦¬ì.
 	//------------------------------------
 	pclAccessDenyMgr = new cltAccessDenyMgr();
 
 	pclStockOfferingManager = new cltStockOfferingManager;
 
-	// °ø¼ºÀü °¡´É ±¹°¡½ºÀ§Ä¡ Ãß°¡
+	// ê³µì„±ì „ ê°€ëŠ¥ êµ­ê°€ìŠ¤ìœ„ì¹˜ ì¶”ê°€
 	if(IsCountrySwitch(Switch_EnableVillageWar))
 		bForceStopVillageWarProcess = false;
 	else
 		bForceStopVillageWarProcess = true;
 
 	//--------------------------------
-	// À°Á¶ÆÇ¼­ 
+	// ìœ¡ì¡°íŒì„œ 
 	//-----------------------------------
 	pclMinisterMgr = new CMinisterMgr();
 
 	//--------------------------------
-	// ±æµåÀü ¿¹¾à °ü¸®ÀÚ
+	// ê¸¸ë“œì „ ì˜ˆì•½ ê´€ë¦¬ì
 	//--------------------------------
 	pclGuildWarReserveManager = new cltGuildWarReserveManager();
 
 	//---------------------------
-	// ±æµåÀü 
+	// ê¸¸ë“œì „ 
 	//--------------------------
 	for ( i=0; i<GUILDWAR_FIELDNUM; i++ )
 	{
@@ -784,22 +784,22 @@ void cltServer::Create()
 	pclGuildDungeonMgr = new cltGuildDungeonMgr;
 
 	//-----------------------------
-	// Ã¥»óÀÚ
+	// ì±…ìƒì
 	//-----------------------------
 	pclBookBox = new cltBookBox;
 	pclBookBox->SetFromFile();
 
 	//-----------------------------
-	// °«ÇÚµå
+	// ê°“í•¸ë“œ
 	//-----------------------------
 	//	pclGodHandManager = new CItemGodHandManager;
 
 	
-	if(IsCountrySwitch(Switch_RaccoonEvent_Change_Goonzu))// [¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ 2009-10
+	if(IsCountrySwitch(Switch_RaccoonEvent_Change_Goonzu))// [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½ 2009-10
 	{
 		pclGoonzuKingGuriEventManager = new CGoonzuKingGuriEvent;
 
-		if (pclGoonzuKingGuriEventManager)	// ¼­¹ö Ã³À½ ¿­¸é¼­ »ı¼º ÇÏ°í Å×ÀÌÅÍ¸¦ ·Îµå ÇÑ´Ù .
+		if (pclGoonzuKingGuriEventManager)	// ì„œë²„ ì²˜ìŒ ì—´ë©´ì„œ ìƒì„± í•˜ê³  í…Œì´í„°ë¥¼ ë¡œë“œ í•œë‹¤ .
 		{
 			pclGoonzuKingGuriEventManager->LoadData()	;
 		}
@@ -820,23 +820,23 @@ void cltServer::Create()
 		pclSantaRaccoon	= new CSantaRaccoon;			
 	}
 	//---------------------------------
-	// DB ¸Å´ÏÀú¿ÍÀÇ ¸¶Áö¸· ±³½Å ½Ã°¢. 
+	// DB ë§¤ë‹ˆì €ì™€ì˜ ë§ˆì§€ë§‰ êµì‹  ì‹œê°. 
 	//---------------------------------
 	dwLastDBClock		= 0;
 
 	//--------------------------------
-	// ¿©°¢ ÁÖ½Ä ÁÖ¹® ¿äÃ». 
+	// ì—¬ê° ì£¼ì‹ ì£¼ë¬¸ ìš”ì²­. 
 	//--------------------------------
 	dwLastStockOrderClock	= 0;
 	siLastStockOrderIndex	= 0;
 
 	//--------------------------------
-	// DBÁö¿¬½Ã°£. 
+	// DBì§€ì—°ì‹œê°„. 
 	//--------------------------------
 	dwDBLatency				= 0;
 
 	//--------------------------------
-	// ÆÄ¶ó¸ŞÅ¸·Î »ç¿ëµÉ Ä³¸¯ÅÍ ¸®½ºÆ®µé. 
+	// íŒŒë¼ë©”íƒ€ë¡œ ì‚¬ìš©ë  ìºë¦­í„° ë¦¬ìŠ¤íŠ¸ë“¤. 
 	//-----------------------------------
 	siParaCharListIndex			= 0;
 	for(i = 0;i < MAX_CHAR_NUMBER;i++)
@@ -845,7 +845,7 @@ void cltServer::Create()
 	}
 	
 	//--------------------------------
-	// ¹èÆ²·Î¾â 
+	// ë°°í‹€ë¡œì–„ 
 	//-----------------------------------
 	if ( pclClient->IsCountrySwitch(Switch_BattleRoyal) == true )
 	{
@@ -857,7 +857,7 @@ void cltServer::Create()
 	}
 
 	//--------------------------------
-	// ¹ß·»Å¸ÀÎ µ¥ÀÌ ÀÌº¥Æ®
+	// ë°œë Œíƒ€ì¸ ë°ì´ ì´ë²¤íŠ¸
 	//-----------------------------------
 	if ( pclClient->IsCountrySwitch(Switch_ValentineDayEvent) == true )
 	{
@@ -868,12 +868,12 @@ void cltServer::Create()
 		}
 	}
 
-	// ±âºÎ¿¡ °ü·ÃµÈ ÀÌº¥Æ®´Â ±âºÎ °ü·Ã Á¤º¸°¡ ÃÊ±âÈ­°¡ ¿Ï·áµÈ ÈÄ¿¡ »ı¼º ¹× ÃÊ±âÈ­.
-	// ±âºÎ °ü·ÃµÈ ÀÌº¥Æ®´Â ¿©±â¼­ ÃÊ±âÈ­ ÇÏÀÚ.
+	// ê¸°ë¶€ì— ê´€ë ¨ëœ ì´ë²¤íŠ¸ëŠ” ê¸°ë¶€ ê´€ë ¨ ì •ë³´ê°€ ì´ˆê¸°í™”ê°€ ì™„ë£Œëœ í›„ì— ìƒì„± ë° ì´ˆê¸°í™”.
+	// ê¸°ë¶€ ê´€ë ¨ëœ ì´ë²¤íŠ¸ëŠ” ì—¬ê¸°ì„œ ì´ˆê¸°í™” í•˜ì.
 	if( m_clContributionEvent_Common.FileLoad() )
 	{
 		//-----------------------------------
-		// ÀÚÀÌ¾ğÆ® ¶óÄï ºÎÈ° ÃàÁ¦. 
+		// ìì´ì–¸íŠ¸ ë¼ì¿¤ ë¶€í™œ ì¶•ì œ. 
 		//-----------------------------------
 		m_pclGiantRaccoonResurrectEvent = new cltGiantRaccoonResurrectEvent;
 		if( NULL == m_pclGiantRaccoonResurrectEvent )
@@ -884,7 +884,7 @@ void cltServer::Create()
 	
 		
 	//--------------------------------
-	// °ÔÀÓ ¼­¹ö Åë°è. 
+	// ê²Œì„ ì„œë²„ í†µê³„. 
 	//--------------------------------
 	pclStatisticsManager	= new cltStatisticsManager;
 	pclStatisticsManager->Init();
@@ -894,10 +894,10 @@ void cltServer::Create()
 	pclDelMoneyStatistics		= new cltDelMoneyStatistics;
 
 	//--------------------------------
-	// Å¸ÀÌ¸Ó
+	// íƒ€ì´ë¨¸
 	//--------------------------------
 	m_clUpdateTimer_Minute.SetActive(true, ::GetTickCount());
-	// [¿µÈÆ] Auto Unblock 
+	// [ì˜í›ˆ] Auto Unblock 
 	m_kUpdateTimer_AutoUnblock.SetActive( true, ::GetTickCount() );
 
 	pclCheckProcessManager		= new cltCheckProcessManager;
@@ -918,7 +918,7 @@ void cltServer::Create()
 		pclNewSelectBoxMgr->LoadNewSelectBoxItemList();
 	}
 
-	//  [8/11/2009 Á¾È£_GAWIBAWIBO]
+	//  [8/11/2009 ì¢…í˜¸_GAWIBAWIBO]
 	if(pclClient->IsCountrySwitch(Switch_GawiBawiBo) == true)
 		m_pGawiBawiBoMgr = new CGawiBawiBoMgr_Server;
 
@@ -954,7 +954,7 @@ void cltServer::Create()
 	}
 
 
-	// ¹Ú½º ¾ÆÀÌÅÛ °¢°¢ÀÇ °³º° ¾ÆÀÌÅÛÀº ¼­¹ö¿¡¼­¸¸ ÀĞ¾î¿Àµµ·Ï ÇÑ´Ù
+	// ë°•ìŠ¤ ì•„ì´í…œ ê°ê°ì˜ ê°œë³„ ì•„ì´í…œì€ ì„œë²„ì—ì„œë§Œ ì½ì–´ì˜¤ë„ë¡ í•œë‹¤
 	if ( m_pclBoxItemMgr )
 	{
 		m_pclBoxItemMgr->LoadAllBoxItemSet();
@@ -963,17 +963,17 @@ void cltServer::Create()
 	// APEX-
 	// -APEX
 
-	// ¹èÆ²ÇÊµå ÈæÀÇ±º´Ü µ¥ÀÌÅÍ ÆÄÀÏ ÀĞ±â
+	// ë°°í‹€í•„ë“œ í‘ì˜êµ°ë‹¨ ë°ì´í„° íŒŒì¼ ì½ê¸°
 	pclBlackArmyManager->Init();
 
-	m_kUpdateTimer_PVP_League.SetActive(true, ::GetTickCount() );	//[¼º¿õ] ¼­¹ö¿¡¼­ 1ºĞ¸¶´Ù Ã¼Å© ÇØ¼­ È£ÃâÇÑ´Ù.
-	m_kUpdateTimer_GuildHuntMapWar.SetActive( true, ::GetTickCount() ); //// [¼º¿õ] ±æµå »ç³ÉÅÍ ±æµåÀüÀ» ½ÃÀÛ ÇÑ´Ù.
-	m_kUpdateTimer_TreasureEvent_Respon_Npc.SetActive(true,::GetTickCount())	;// º¸¹°Ã£±â ÀÌº¥Æ®
-	m_kUpdateTimer_GachaRareItmeUnique_Timer.SetActive(true,::GetTickCount())	;// °¡Ã­ ·¹¾î ¾ÆÀÌÅÛ º¯°æ 
-	m_kUpdateTimer_RacoonDodgeEvent.SetActive(true,::GetTickCount())	;// ¶óÄï ÇÇÇÏ±â ÀÌº¥Æ®  //Switch_10MonthEvent_RacoonDodge
+	m_kUpdateTimer_PVP_League.SetActive(true, ::GetTickCount() );	//[ì„±ì›…] ì„œë²„ì—ì„œ 1ë¶„ë§ˆë‹¤ ì²´í¬ í•´ì„œ í˜¸ì¶œí•œë‹¤.
+	m_kUpdateTimer_GuildHuntMapWar.SetActive( true, ::GetTickCount() ); //// [ì„±ì›…] ê¸¸ë“œ ì‚¬ëƒ¥í„° ê¸¸ë“œì „ì„ ì‹œì‘ í•œë‹¤.
+	m_kUpdateTimer_TreasureEvent_Respon_Npc.SetActive(true,::GetTickCount())	;// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸
+	m_kUpdateTimer_GachaRareItmeUnique_Timer.SetActive(true,::GetTickCount())	;// ê°€ì±  ë ˆì–´ ì•„ì´í…œ ë³€ê²½ 
+	m_kUpdateTimer_RacoonDodgeEvent.SetActive(true,::GetTickCount())	;// ë¼ì¿¤ í”¼í•˜ê¸° ì´ë²¤íŠ¸  //Switch_10MonthEvent_RacoonDodge
 
-	// Å©¸®½º¸¶½º Æ®¸® ÀÌº¥Æ® °ü·Ã ÆÄÀÏ ÀĞ±â
-	// 1. 2´Ü°è Æ®¸® ÀúÀå½Ã°£
+	// í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬ ì´ë²¤íŠ¸ ê´€ë ¨ íŒŒì¼ ì½ê¸°
+	// 1. 2ë‹¨ê³„ íŠ¸ë¦¬ ì €ì¥ì‹œê°„
 	DWORD	dwWorldCreateClock = 0;
 	SI32 siWorldTreeMode = 0;
 
@@ -987,7 +987,7 @@ void cltServer::Create()
 		fclose( fpWorldTreeClock );
 	}
 	
-	// 2. Æ®¸® ¸ğµå (!´Ü°è³Ä 2´Ü°è³Ä)
+	// 2. íŠ¸ë¦¬ ëª¨ë“œ (!ë‹¨ê³„ëƒ 2ë‹¨ê³„ëƒ)
 	FILE	*fpWorldTreeMode		= _tfopen( TEXT("Config/WorldTree.dat"), TEXT("rt") );
 	if( fpWorldTreeMode != NULL)
 	{
@@ -1005,13 +1005,13 @@ void cltServer::Create()
 		fclose( fpWorldTreeMode );
 	}
 
-	// Åë°èÆú´õ »ı¼º
+	// í†µê³„í´ë” ìƒì„±
 	CreateDirectory("Statistics", NULL);
 
-	// Åë°è ¸ğµâ ÃÊ±âÈ­
+	// í†µê³„ ëª¨ë“ˆ ì´ˆê¸°í™”
 	NStatistics_Init( &m_clLua );
 
-	// ¿À´Ã³¯Â¥ Åë°èÆÄÀÏ ÀĞ±â
+	// ì˜¤ëŠ˜ë‚ ì§œ í†µê³„íŒŒì¼ ì½ê¸°
 	SYSTEMTIME stTime;		GetLocalTime(&stTime);
 	TCHAR	szFilename[MAX_PATH];
 
@@ -1020,7 +1020,7 @@ void cltServer::Create()
 	if( fp != NULL )	{			fclose( fp );			NStatistics_Read( szFilename );		}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -1031,7 +1031,7 @@ void cltServer::Create()
 cltServer::~cltServer()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -1055,7 +1055,7 @@ cltServer::~cltServer()
 
 	NDelete( pclEmpireManager );
 	NDelete( pclKingGuriEventManager );
-	NDelete( pclGoonzuKingGuriEventManager );	// [¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ 2009-10
+	NDelete( pclGoonzuKingGuriEventManager );	// [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½ 2009-10
 	NDelete( pclGuildWarReserveManager );
 	NDelete( pclMinisterMgr );
 	NDelete( pclHashTable );
@@ -1080,7 +1080,7 @@ cltServer::~cltServer()
 	NDelete( pRefreshInfo );
 	NDelete( pclStockOfferingManager );
 	NDelete( pclGMProtocol );
-	NDelete( pclSantaRaccoon );					//[Ãß°¡ : È²Áø¼º 2007. 11. 29 »êÅ¸¶óÄï Æ÷ÀÎÅÍ Á¦°Å.]
+	NDelete( pclSantaRaccoon );					//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 29 ì‚°íƒ€ë¼ì¿¤ í¬ì¸í„° ì œê±°.]
 	NDelete( pclCheckProcessManager );
 	NDelete( pclRewardMgr );
 	NDelete( pclNewSelectBoxMgr );
@@ -1091,14 +1091,14 @@ cltServer::~cltServer()
 	NDelete(m_pclGiantRaccoonResurrectEvent);
 	NDelete(m_pPartyQuestMgr);
 	
-	//cyj m_pServerMsgPtr, m_pDBMsgPtr ¸Ş¸ğ¸® ÇØÁ¦ Ãß°¡
+	//cyj m_pServerMsgPtr, m_pDBMsgPtr ë©”ëª¨ë¦¬ í•´ì œ ì¶”ê°€
 	NDelete_Array(m_pDBMsgPtr);
 	NDelete_Array(m_pServerMsgPtr);
 	NDelete_Array(m_pbUseMsg);
 
 	DeleteCriticalSection( &cs_refresh );
 
-	// ¼­¹ö Á¾·áÀü¿¡ ÇÑ¹ø ÀúÀåÇÑ´Ù.
+	// ì„œë²„ ì¢…ë£Œì „ì— í•œë²ˆ ì €ì¥í•œë‹¤.
 	/*	TCHAR	szFilename[MAX_PATH];
 	StringCchPrintf(szFilename, sizeof(szFilename), "./Statistics/Statistics_%04d%02d%02d.log", sTime.wYear, sTime.wMonth, sTime.wDay );
 	NStatistics_Write( szFilename, &sTime );*/
@@ -1108,12 +1108,12 @@ cltServer::~cltServer()
 
 	Sleep( 2000 );
 
-	// Åë°è ¸ğµâ Shutdown
+	// í†µê³„ ëª¨ë“ˆ Shutdown
 	NStatistics_Shutdown();
 
 	DeleteCriticalSection( &m_cs_SendNetMsg );
 	
-	// ¸ÅÅ©·Î
+	// ë§¤í¬ë¡œ
 	if( m_pclMacroReportedMgr )
 	{
 		delete m_pclMacroReportedMgr;
@@ -1127,7 +1127,7 @@ cltServer::~cltServer()
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -1138,7 +1138,7 @@ cltServer::~cltServer()
 void cltServer::KillUser( int id )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -1154,7 +1154,7 @@ void cltServer::KillUser( int id )
 	pclchar->GetSession()->CloseSocket();
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -1163,7 +1163,7 @@ void cltServer::KillUser( int id )
 void cltServer::SendNetMsg( int id, sPacketHeader* pPacket )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -1174,7 +1174,7 @@ void cltServer::SendNetMsg( int id, sPacketHeader* pPacket )
 	pclCM->CR[ id ]->SendNetMsg( pPacket );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -1183,7 +1183,7 @@ void cltServer::SendNetMsg( int id, sPacketHeader* pPacket )
 void cltServer::DoMsg_GAMEMSG_REQUEST_APEXDATA(cltMsg* pclMsg, SI32 id)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -1198,7 +1198,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_APEXDATA(cltMsg* pclMsg, SI32 id)
 
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -1209,13 +1209,13 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_APEXDATA(cltMsg* pclMsg, SI32 id)
 
 
 //------------------------------------------
-// NPC °ü·Ã 
+// NPC ê´€ë ¨ 
 //-----------------------------------------
-// NPC¸¦ ¸¸µé°í ¾ÆÀÌÅÛµµ ÁØ´Ù. 
+// NPCë¥¼ ë§Œë“¤ê³  ì•„ì´í…œë„ ì¤€ë‹¤. 
 SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidentity, SI32 level, SI32 life, SI32 x, SI32 y, SI32 mapindex, SI32 itemmode, cltInnerStatusInfo *pInnerStatusInfo, cltOrderDataInfo*pOrder, cltGMCommandKindInfo* pGMCommandKindinfo )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -1251,11 +1251,11 @@ SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidenti
 		clInnerStatus.Set( pInnerStatusInfo );
 	}
 
-	// Client¿¡°Ô ÀÌ NPCÀÇ »ı¼ºÀ» ¾Ë·ÁÁØ´Ù.
+	// Clientì—ê²Œ ì´ NPCì˜ ìƒì„±ì„ ì•Œë ¤ì¤€ë‹¤.
 	SI32 charunique;
 	SI32 mode = 0;
 
-	// CMT·Î ¸¸µç¸ó½ºÅÍ¶ó¸é 
+	// CMTë¡œ ë§Œë“ ëª¬ìŠ¤í„°ë¼ë©´ 
 	if(pGMCommandKindinfo)
 	{
 		clIdentity.MakeGMCreateMonster(IDENTITY_GMCREATE_MONSTER);
@@ -1302,9 +1302,9 @@ SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidenti
 	if(id)
 	{
 		//-------------------------------
-		// ÀÌ Ä³¸¯ÅÍ¿¡°Ô ¾ÆÀÌÅÛÀ» ÁØ´Ù. 
+		// ì´ ìºë¦­í„°ì—ê²Œ ì•„ì´í…œì„ ì¤€ë‹¤. 
 		//-------------------------------
-		// KindInfoÀÇ Á¤º¸¸¦ Åä´ë·Î ¾ÆÀÌÅÛÀ» ¸¸µç´Ù. 
+		// KindInfoì˜ ì •ë³´ë¥¼ í† ëŒ€ë¡œ ì•„ì´í…œì„ ë§Œë“ ë‹¤. 
 
 		SI32 addrate = 0;
 		if(itemmode == NPCITEMMODE_HUNT)
@@ -1327,7 +1327,7 @@ SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidenti
 		{
 			/*if ( siEventItemDropRate && rand() % siEventItemDropRate == 0 )
 			{
-				SI32 itemunique = 8150 ; // ¹İ°İÀÇ ±ê¹ß
+				SI32 itemunique = 8150 ; // ë°˜ê²©ì˜ ê¹ƒë°œ
 				SI32 ref = pclItemManager->FindItemRefFromUnique(itemunique);
 				if(ref > 0)
 				{
@@ -1335,7 +1335,7 @@ SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidenti
 					bitemreadyswitch = true;
 				}
 			}*/
-				// ´ë¹Ú ¾ÆÀÌÅÛÀ» ÁØ´Ù. -±Û·Î¹ú ¹öÀü¸¸;
+				// ëŒ€ë°• ì•„ì´í…œì„ ì¤€ë‹¤. -ê¸€ë¡œë²Œ ë²„ì „ë§Œ;
 				if( itemmode != NPCITEMMODE_GM && !bitemreadyswitch && rand() % 10000 == 0
 					&& IsWhereServiceArea( ConstServiceArea_English | ConstServiceArea_NHNChina | ConstServiceArea_EUROPE )
 					)
@@ -1361,10 +1361,10 @@ SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidenti
 				}
 		}
 
-		// ¾ÆÀÌÅÛÀÌ ÁØºñµÇ¸é ¸ó½ºÅÍ¿¡°Ô Áö±ŞÇÑ´Ù. 
+		// ì•„ì´í…œì´ ì¤€ë¹„ë˜ë©´ ëª¬ìŠ¤í„°ì—ê²Œ ì§€ê¸‰í•œë‹¤. 
 		if(bitemreadyswitch)
 		{
-			// ¸¸µé¾îÁø ¾ÆÀÌÅÛÀ» Ä³¸¯ÅÍ¿¡°Ô ÁØ´Ù.
+			// ë§Œë“¤ì–´ì§„ ì•„ì´í…œì„ ìºë¦­í„°ì—ê²Œ ì¤€ë‹¤.
 			pclCM->CR[id]->AddItemToInventory(&clItem);
 		}
 
@@ -1374,7 +1374,7 @@ SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidenti
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -1382,11 +1382,11 @@ SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidenti
 }
 
 
-// NPCGroup¹üÀ§ ¾È¿¡ ÀÖ´Â°¡ ?
+// NPCGroupë²”ìœ„ ì•ˆì— ìˆëŠ”ê°€ ?
 bool cltServer::IsInNPCGroup(SI32 npcgroup, SI32 mapindex, SI32 x, SI32 y)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -1401,7 +1401,7 @@ bool cltServer::IsInNPCGroup(SI32 npcgroup, SI32 mapindex, SI32 x, SI32 y)
 	//----------------------------------------------------------------
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -1413,11 +1413,11 @@ bool cltServer::IsInNPCGroup(SI32 npcgroup, SI32 mapindex, SI32 x, SI32 y)
 //---------------------------------------------------------------
 
 
-// ¼­¹ö·Î Ä³¸¯ÅÍÀÇ Á¤º¸¸¦ º¸³»¼­ ¾÷µ¥ÀÌÆ® ½ÃÅ²´Ù.
+// ì„œë²„ë¡œ ìºë¦­í„°ì˜ ì •ë³´ë¥¼ ë³´ë‚´ì„œ ì—…ë°ì´íŠ¸ ì‹œí‚¨ë‹¤.
 BOOL cltServer::SendCharUpdate(SI32 charunique, bool burgentmode)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -1430,7 +1430,7 @@ BOOL cltServer::SendCharUpdate(SI32 charunique, bool burgentmode)
 
 
 	//-----------------------------------
-	// ¾÷µ¥ÀÌÆ® ÇØ¾ß ÇÒ Á¤º¸¸¦ Á¤¸®ÇÑ´Ù.
+	// ì—…ë°ì´íŠ¸ í•´ì•¼ í•  ì •ë³´ë¥¼ ì •ë¦¬í•œë‹¤.
 	//-----------------------------------
 	SI32 life = pclchar->GetLife();
 
@@ -1446,13 +1446,13 @@ BOOL cltServer::SendCharUpdate(SI32 charunique, bool burgentmode)
 	cltBasicCharUpdateInfo update(charunique, life, reservedlife, mana, x, y, movspeed, burgentmode, gmmode , pcroom, makeanitype );
 
 	//------------------------------------------------------
-	// ¾÷µ¥ÀÌÆ® ÇÏ´Â Ä³¸¯ÅÍÀÇ ÀÌ¿ôµé¿¡°Ô Á¤º¸¸¦ ¸ğµÎ º¸³½´Ù.
+	// ì—…ë°ì´íŠ¸ í•˜ëŠ” ìºë¦­í„°ì˜ ì´ì›ƒë“¤ì—ê²Œ ì •ë³´ë¥¼ ëª¨ë‘ ë³´ë‚¸ë‹¤.
 	//------------------------------------------------------
 	cltMsg clMsg(GAMEMSG_RESPONSE_CHARUPDATE, sizeof(cltBasicCharUpdateInfo), (BYTE*)&update);
 	pclchar->SendNeighbourMsg(&clMsg, true);
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -1460,20 +1460,20 @@ BOOL cltServer::SendCharUpdate(SI32 charunique, bool burgentmode)
 	return TRUE;
 }
 
-//[Ãß°¡: È²Áø¼º 2007. 11. 26 ÇÏ·ç¿¡ ÇÑ¹ø ¾²´Â ·Î±×.]
+//[ì¶”ê°€: í™©ì§„ì„± 2007. 11. 26 í•˜ë£¨ì— í•œë²ˆ ì“°ëŠ” ë¡œê·¸.]
 void  cltServer::DayLogFileWrite(void)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 	if(pclTime == NULL)			return;
 
-	//[Áø¼º] ±ºÁÖ·ÂÀ¸·Î 1ÀÏÀÌ¸é Àª¸®½º ±¸¸Å³»¿ª ±â·Ï => 2008-8-22
+	//[ì§„ì„±] êµ°ì£¼ë ¥ìœ¼ë¡œ 1ì¼ì´ë©´ ìœŒë¦¬ìŠ¤ êµ¬ë§¤ë‚´ì—­ ê¸°ë¡ => 2008-8-22
 	bool bDayChangedSwitch = pclTime->IsDayChanged();
 
-	// ÇÑ´Ş¿¡ ÇÑ¹ø 1ÀÏ¿¡...
+	// í•œë‹¬ì— í•œë²ˆ 1ì¼ì—...
 	if( bDayChangedSwitch && 1 == pclTime->clDate.uiDay )
 	{
 		for(SI32 i = 0; i < 6; ++i)
@@ -1481,7 +1481,7 @@ void  cltServer::DayLogFileWrite(void)
 			if(0 == clItemInfo[i].m_siCnt)
 				continue;
 
-			// config Æú´õ¿¡ ÆÄÀÏ ¾²±â.
+			// config í´ë”ì— íŒŒì¼ ì“°ê¸°.
 			pclLog->FilePrint(TEXT("Config\\SystemBuyItem.log"), TEXT("%d/%d/%d, COUNT: %d, TOTALPRIZE: %I64d, RARELEVEL: %d"),	
 				clItemInfo[i].m_sTime.wYear,
 				clItemInfo[i].m_sTime.wMonth,
@@ -1492,7 +1492,7 @@ void  cltServer::DayLogFileWrite(void)
 
 			clItemInfo[i].Clear();
 		}
-		// ³¯Â¥
+		// ë‚ ì§œ
 		pclLog->FilePrint(TEXT("Config\\SystemBuyItem.log"), TEXT("\r GoonzuDay : %d/%d/%d"),
 			pclTime->clDate.uiYear,
 			pclTime->clDate.uiMonth,
@@ -1500,15 +1500,15 @@ void  cltServer::DayLogFileWrite(void)
 
 	}
 	
-	//[Ãß°¡ : È²Áø¼º 2007. 11. 19 ÀÏ´ÜÀº ¾ø´Â 0ÀÏ·Î  ¼¼ÆÃÇÏ¸é Ã³À½ ÃÖÃÊÀÇ ÃÊ±âÈ­°¡ µÈ´Ù.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 19 ì¼ë‹¨ì€ ì—†ëŠ” 0ì¼ë¡œ  ì„¸íŒ…í•˜ë©´ ì²˜ìŒ ìµœì´ˆì˜ ì´ˆê¸°í™”ê°€ ëœë‹¤.]
 	static SI32 Day = 0;
 
-	//[Ãß°¡ : È²Áø¼º 2007. 11. 19  ÇÏ·ç¿¡ ÇÑ¹ø ´Ù½Ã ÃÊ±âÈ­.(ÇÏ·ç°£°İÀÇ Åë°è·Î »ç¿ëÇÏ±âÀ§ÇØ.)
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 19  í•˜ë£¨ì— í•œë²ˆ ë‹¤ì‹œ ì´ˆê¸°í™”.(í•˜ë£¨ê°„ê²©ì˜ í†µê³„ë¡œ ì‚¬ìš©í•˜ê¸°ìœ„í•´.)
 	if(Day != sTime.wDay)	
 	{		
 		if(0 != Day)
 		{
-			// ½Ã½ºÅÛÀÌ À¯Àú°¡ ½ÃÀå¿¡ ¿Ã¸° ¾ÆÀÌÅÛÀ» ±¸ÀÔÇÑ Á¤º¸.
+			// ì‹œìŠ¤í…œì´ ìœ ì €ê°€ ì‹œì¥ì— ì˜¬ë¦° ì•„ì´í…œì„ êµ¬ì…í•œ ì •ë³´.
 			pclLog->FilePrint(TEXT("Config\\MarketSystemBuyItem.log"), TEXT("%d/%d/%d, COUNT: %d, TOTALPRIZE: %I64d"),	
 				clSystemBuyItem.m_sTime.wYear,
 				clSystemBuyItem.m_sTime.wMonth,
@@ -1523,71 +1523,71 @@ void  cltServer::DayLogFileWrite(void)
 	}
 
 	//------------------------------
-	// ½Å°íµÈ ¸ÅÅ©·Î »ç¿ëÀÚ Á¤º¸ ÃÊ±âÈ­- ³¯Â¥°¡ ¹Ù²î¸é ÃÊ±âÈ­
+	// ì‹ ê³ ëœ ë§¤í¬ë¡œ ì‚¬ìš©ì ì •ë³´ ì´ˆê¸°í™”- ë‚ ì§œê°€ ë°”ë€Œë©´ ì´ˆê¸°í™”
 	m_pclMacroReportedMgr->OnDayChanged();
 	//------------------------------
 
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
 //--------------------------------
-// ¼­¹öÀÇ ¾×¼Ç. 
+// ì„œë²„ì˜ ì•¡ì…˜. 
 //--------------------------------
 SHORT cltServer::GameAction()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// ¼­¹ö°¡ ÇØ¾ß ÇÒ ºÎºĞÀ» ÇàÇÑ´Ù. 
+	// ì„œë²„ê°€ í•´ì•¼ í•  ë¶€ë¶„ì„ í–‰í•œë‹¤. 
 	if(ServerAction() == FALSE)return 0;
 
 	IncreaseFrame();
 
-	// Ä³¸¯ÅÍÀÇ Çàµ¿ 
+	// ìºë¦­í„°ì˜ í–‰ë™ 
 	pclCM->Action();
 
 
 
-	pclBulletManager->Action();						// ÃÑ¾ËµéÀÇ Çàµ¿ 
+	pclBulletManager->Action();						// ì´ì•Œë“¤ì˜ í–‰ë™ 
 
-	pclSmokeManager->Action();						// ¿¬±âµéÀÇ Çàµ¿ 
+	pclSmokeManager->Action();						// ì—°ê¸°ë“¤ì˜ í–‰ë™ 
 
-	pclMagicManager->Action();						// ¸¶¹ıµéÀÇ  Çàµ¿ 
+	pclMagicManager->Action();						// ë§ˆë²•ë“¤ì˜  í–‰ë™ 
 
 
 
 	MagicPopAction();
 
-	// ¸¶À» Çàµ¿ 
+	// ë§ˆì„ í–‰ë™ 
 	if(pclVillageManager)
 	{
 		pclVillageManager->Action();
 	}
 
-	//[Ãß°¡: È²Áø¼º 2007. 11. 26 ÇÏ·ç¿¡ ÇÑ¹ø ¾²´Â ·Î±×.]
+	//[ì¶”ê°€: í™©ì§„ì„± 2007. 11. 26 í•˜ë£¨ì— í•œë²ˆ ì“°ëŠ” ë¡œê·¸.]
 	DayLogFileWrite();
 
-	//[Ãß°¡ : Áö¿¬ 2009. 10. 30 2010½Å³âÀÌº¥Æ® : ÀÌº¥Æ® ±â°£ µ¿¾È ¸Å ½Ã Á¤°¢¸¶´Ù ÆøÁ× ³ª´²ÁÖ±â]
+	//[ì¶”ê°€ : ì§€ì—° 2009. 10. 30 2010ì‹ ë…„ì´ë²¤íŠ¸ : ì´ë²¤íŠ¸ ê¸°ê°„ ë™ì•ˆ ë§¤ ì‹œ ì •ê°ë§ˆë‹¤ í­ì£½ ë‚˜ëˆ ì£¼ê¸°]
 	//if(pclClient->pclEventTimeManager->InEventTime("Fortune_Event", &sTime) )
 	//{
 	//	NewYearEffect();
 	//}
 
-	//[Ãß°¡ : È²Áø¼º 2007. 12. 11 ½Å³â ÀÌº¥Æ® ¹öÆ° ¶ç¿ì¶ó´Â ¸Ş½ÃÁö º¸³»±â¿Í Á¤°¢¿¡ ÆøÁ× ³ª´²ÁÖ±â]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 12. 11 ì‹ ë…„ ì´ë²¤íŠ¸ ë²„íŠ¼ ë„ìš°ë¼ëŠ” ë©”ì‹œì§€ ë³´ë‚´ê¸°ì™€ ì •ê°ì— í­ì£½ ë‚˜ëˆ ì£¼ê¸°]
 	if(pclClient->pclEventTimeManager->InEventTime("NewYearEvent", &sTime) )
 	{
 		NewYearButton();
 		NewYearEffect();
 	}
-	//[¼º¿õ] 24½Ã¿¡ Á¢¼ÓÇÑ ¸ğµç »ç¶÷µé¿¡°Ô ¼Ö·Î´Ï? ¹°¾îº¸´Â ¼ø°£!
+	//[ì„±ì›…] 24ì‹œì— ì ‘ì†í•œ ëª¨ë“  ì‚¬ëŒë“¤ì—ê²Œ ì†”ë¡œë‹ˆ? ë¬¼ì–´ë³´ëŠ” ìˆœê°„!
 	if(pclClient->pclEventTimeManager->InEventTime("ValentineEvent", &sTime) )
 	{
 		if( pclClient->IsCountrySwitch( Switch_ValenTineWar ) )
@@ -1595,7 +1595,7 @@ SHORT cltServer::GameAction()
 			SetValentineDayOnTime();
 		}		
 	}
-	if( pclClient->IsCountrySwitch( Switch_PVP_League ) )	// pvp¸®±× µé¾î°¬À»‹š¸¸ ½ğ´Ù ¾È±×·¯¸é ¾È½ğ´Ù
+	if( pclClient->IsCountrySwitch( Switch_PVP_League ) )	// pvpë¦¬ê·¸ ë“¤ì–´ê°”ì„ë–„ë§Œ ìœë‹¤ ì•ˆê·¸ëŸ¬ë©´ ì•ˆìœë‹¤
 	{
 		if(sTime.wHour == 11 && sTime.wMinute == 59 )
 		{
@@ -1603,7 +1603,7 @@ SHORT cltServer::GameAction()
 		}
 
 	}
-	if (  pclClient->IsCountrySwitch( Switch_NewGuildHuntMapWar ) )// »õ·Î¿î ±æµå »ç³ÉÅÍ È¹µæ¹æ½Ä º¯°æÀÌ µé¾î°¡¸é ÃÊ±âÈ­ ÇÑ´Ù.
+	if (  pclClient->IsCountrySwitch( Switch_NewGuildHuntMapWar ) )// ìƒˆë¡œìš´ ê¸¸ë“œ ì‚¬ëƒ¥í„° íšë“ë°©ì‹ ë³€ê²½ì´ ë“¤ì–´ê°€ë©´ ì´ˆê¸°í™” í•œë‹¤.
 	{
 		if(pclClient->pclEventTimeManager->InEventTime("GuildHuntMapInit", &sTime) )
 		{
@@ -1614,32 +1614,32 @@ SHORT cltServer::GameAction()
 		}
 	}
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 
 	return 0;
 }
-void cltServer::SetValentineDayOnTime(void)//24½Ã¿¡ Á¢¼ÓÇÑ ¸ğµç »ç¶÷µé¿¡°Ô ¼Ö·Î´Ï? ¹°¾îº¸´Â ¼ø°£!
+void cltServer::SetValentineDayOnTime(void)//24ì‹œì— ì ‘ì†í•œ ëª¨ë“  ì‚¬ëŒë“¤ì—ê²Œ ì†”ë¡œë‹ˆ? ë¬¼ì–´ë³´ëŠ” ìˆœê°„!
 {
 	static bool OneDay = true;
-	static SI32 Minute = 0;			// ¸Ş½ÃÁö¸¦ º¸³»´Â ºĞ´ÜÀ§.
+	static SI32 Minute = 0;			// ë©”ì‹œì§€ë¥¼ ë³´ë‚´ëŠ” ë¶„ë‹¨ìœ„.
 
 	if(pclClient->pclEventTimeManager->InEventTime("ValentineEvent", &sTime) )
 	{
 		if(sTime.wHour == 0 && sTime.wMinute == 0 && sTime.wSecond == 0 )
 		{
-			// ÀüÃ¼ °øÁö
+			// ì „ì²´ ê³µì§€
 			SI32 index = 0;
 			SI32 id	   = 0;
 			while(id = pclClient->pclCM->GetCharOrder(index))
 			{
 				index++;
-				// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+				// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 				if(true == pclClient->pclCM->CR[id]->IsValidConnection())
 				{
-					pclClient->pclCM->CR[id]->pclValentineWar->Init()	;// ÃÊ±âÈ­ ÇÏ°í ½ğ´Ù
+					pclClient->pclCM->CR[id]->pclValentineWar->Init()	;// ì´ˆê¸°í™” í•˜ê³  ìœë‹¤
 					cltMsg clMsg( GAMEMSG_RESPONSE_VALENTINE_RUSOLO_RUCOUPLE_ONTIME, 0 );
 					SendNetMsg(id, (sPacketHeader*)&clMsg );
 				}
@@ -1647,12 +1647,12 @@ void cltServer::SetValentineDayOnTime(void)//24½Ã¿¡ Á¢¼ÓÇÑ ¸ğµç »ç¶÷µé¿¡°Ô ¼Ö·Î´
 		}	
 	}
 }
-void cltServer::ChangePvPWarGradeInfo(void) // ¸ÅÀÏ ¹ã 12½Ã°¡ µÇ¸é µî±ŞÀ» Ã¼Å© ÇØ¼­ ºê·Îµå ÄÉ½ºÆÃ ÇÑ´Ù.
+void cltServer::ChangePvPWarGradeInfo(void) // ë§¤ì¼ ë°¤ 12ì‹œê°€ ë˜ë©´ ë“±ê¸‰ì„ ì²´í¬ í•´ì„œ ë¸Œë¡œë“œ ì¼€ìŠ¤íŒ… í•œë‹¤.
 {
 	sDBRequest_DBSystemInfo clMsg( 0, 0, DBSYSTEMINFO_CHANGEGRADE,sTime);
 	pclGameDBProcess->SendMsg( DBSELECT_SYSTEM, (sPacketHeader *)&clMsg);
 }
-void cltServer::InitHuntMapWarEnemy()	// ÇÏ·çµ¿¾È ½Î¿î Á¤º¸ ÃÊ±âÈ­
+void cltServer::InitHuntMapWarEnemy()	// í•˜ë£¨ë™ì•ˆ ì‹¸ìš´ ì •ë³´ ì´ˆê¸°í™”
 {
 	for (SI32 siGuildSlot = 0; siGuildSlot < MAX_GUILD_NUM; siGuildSlot++)
 	{
@@ -1662,11 +1662,11 @@ void cltServer::InitHuntMapWarEnemy()	// ÇÏ·çµ¿¾È ½Î¿î Á¤º¸ ÃÊ±âÈ­
 		}
 	}
 }
-//[Ãß°¡ : È²Áø¼º 2007. 12. 11 ½Å³â ÀÌº¥Æ® ¹öÆ° ¶ç¿ì¶ó´Â ¸Ş½ÃÁö º¸³»±â.]
+//[ì¶”ê°€ : í™©ì§„ì„± 2007. 12. 11 ì‹ ë…„ ì´ë²¤íŠ¸ ë²„íŠ¼ ë„ìš°ë¼ëŠ” ë©”ì‹œì§€ ë³´ë‚´ê¸°.]
 void cltServer::NewYearButton(void)
 {
 	static bool OneDay = true;
-	static SI32 Minute = 9;			// ¸Ş½ÃÁö¸¦ º¸³»´Â ºĞ´ÜÀ§.
+	static SI32 Minute = 9;			// ë©”ì‹œì§€ë¥¼ ë³´ë‚´ëŠ” ë¶„ë‹¨ìœ„.
 
 	if(pclClient->pclEventTimeManager->InEventTime("NewYearEvent", &sTime) )
 	{
@@ -1674,13 +1674,13 @@ void cltServer::NewYearButton(void)
 		{
 			OneDay = false;
 
-			// ÀüÃ¼ °øÁö
+			// ì „ì²´ ê³µì§€
 			SI32 index = 0;
 			SI32 id	   = 0;
 			while(id = pclClient->pclCM->GetCharOrder(index))
 			{
 				index++;
-				// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+				// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 				if(true == pclClient->pclCM->CR[id]->IsValidConnection())
 				{
 					cltMsg clMsg( GAMEMSG_RESPONSE_NEWYEAR_BTN, 0 );
@@ -1704,14 +1704,14 @@ void cltServer::NewYearEffect(void)
 
 	if ( true == pclClient->IsCountrySwitch(Switch_NewYearEvent_2010) )
 	{
-		if ( true == pclClient->pclEventTimeManager->InEventTime("Fortune_Event", &sTime) ) //2010½Å³âÀÌº¥Æ®
+		if ( true == pclClient->pclEventTimeManager->InEventTime("Fortune_Event", &sTime) ) //2010ì‹ ë…„ì´ë²¤íŠ¸
 		{
-			// Á¤°¢¿¡ ÆøÁ×À» ³ª´²ÁØ´Ù.
+			// ì •ê°ì— í­ì£½ì„ ë‚˜ëˆ ì¤€ë‹¤.
 			if( 0 == sTime.wMinute && true == OneDay )
 			{
 				OneDay = false;
 
-				// ÀüÃ¼ °øÁö
+				// ì „ì²´ ê³µì§€
 				SI32			index	= 0;
 				SI32			id		= 0;
 				cltItem			clitem;
@@ -1721,7 +1721,7 @@ void cltServer::NewYearEffect(void)
 				{
 					index++;
 
-					// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+					// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 					if( true == pclClient->pclCM->CR[id]->IsValidConnection() )
 					{
 						pclchar = (cltCharServer*)pclCM->CR[id];
@@ -1743,25 +1743,25 @@ void cltServer::NewYearEffect(void)
 
 	if(pclClient->pclEventTimeManager->InEventTime("NewYearEvent", &sTime) )
 	{	
-		// Á¤°¢¿¡ ÆøÁ×À» ³ª´²ÁØ´Ù.
+		// ì •ê°ì— í­ì£½ì„ ë‚˜ëˆ ì¤€ë‹¤.
 		if(0 == sTime.wMinute && true == OneDay)
 		{
 			OneDay = false;
 
-			// ÀüÃ¼ °øÁö
+			// ì „ì²´ ê³µì§€
 			SI32			index	= 0;
 			SI32			id		= 0;
 			cltItem			clitem;
 			cltCharServer*	pclchar = NULL;
 
-			//// [Ãá±â] Á¢¼ÓÁßÀÎ À¯Àú¿¡°Ô ÆøÁ×À» Áö±ŞÇÑ´Ù.
+			//// [ì¶˜ê¸°] ì ‘ì†ì¤‘ì¸ ìœ ì €ì—ê²Œ í­ì£½ì„ ì§€ê¸‰í•œë‹¤.
 			//pclCM->GiveItem(0, ITEMUNIQUE(13042), 1, GIVEITEM_MODE_ALL, INPUTITEMPERSON_OPTION_EVENT, 0);
 
 			while(id = pclClient->pclCM->GetCharOrder(index))
 			{
 				index++;
 
-				// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+				// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 				if( true == pclClient->pclCM->CR[id]->IsValidConnection() )
 				{
 					pclchar = (cltCharServer*)pclCM->CR[id];
@@ -1784,7 +1784,7 @@ void cltServer::NewYearEffect(void)
 BOOL cltServer::ServerAction()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -1813,13 +1813,17 @@ BOOL cltServer::ServerAction()
 		bListenOK == FALSE )
 	{
 		bListenOK = TRUE;
-		pclGameProtocol->Start();	
+		pclGameProtocol->Start();
+		if( pclFrontAuthProcess )
+		{
+			pclFrontAuthProcess->m_refreshInfo.state = 0;
+		}
 	}
 
 	WRITE_MEMLOG( 120, 1, 0, 0 );
 
 	//-----------------------------
-	// ½Ã°£ º¯µ¿À» Ã¼Å©ÇÑ´Ù.
+	// ì‹œê°„ ë³€ë™ì„ ì²´í¬í•œë‹¤.
 	//-----------------------------
 	_SYSTEMTIME	sLocalTime;
 	GetLocalTime(&sLocalTime);
@@ -1835,27 +1839,27 @@ BOOL cltServer::ServerAction()
 	//-----------------------------
 
 	//-----------------------------
-	//  ÇöÀç ½Ã°£À» ¾Ë¾Æ³½´Ù. 
+	//  í˜„ì¬ ì‹œê°„ì„ ì•Œì•„ë‚¸ë‹¤. 
 	//-----------------------------
 	memcpy(&sTime, &sLocalTime, sizeof(sTime));
 	//GetLocalTime(&sTime);
 
-	// °ÔÀÓ ½Ã°£À» ¾ò¾î¿Â´Ù. 
-	// °ÔÀÓ ½Ã°£À» ¾ò¾î¿À±â Àü±îÁö´Â ¼­¹ö´Â µ¿ÀÛÇÏÁö ¾Ê´Â´Ù. 
+	// ê²Œì„ ì‹œê°„ì„ ì–»ì–´ì˜¨ë‹¤. 
+	// ê²Œì„ ì‹œê°„ì„ ì–»ì–´ì˜¤ê¸° ì „ê¹Œì§€ëŠ” ì„œë²„ëŠ” ë™ì‘í•˜ì§€ ì•ŠëŠ”ë‹¤. 
 	if(RequestGameTimeFromDB() == false)
 	{
 		return false;
 	}
 
-	// ÁöµµÀÇ Å¸ÀÔÀ» ºÒ·¯¿Â´Ù.
+	// ì§€ë„ì˜ íƒ€ì…ì„ ë¶ˆëŸ¬ì˜¨ë‹¤.
 	if(RequestMapTypeFromDB() == false)
 	{
 		return false;
 	}
 
-	// ¸ğµç ÁØºñ°¡ ¿Ï·áµÇ¸é 
-	// Å¬¶óÀÌ¾ğÆ®ÀÇ Á¢¼ÓÀ» Çã¿ëÇÏ±â ½ÃÀÛÇÑ´Ù. 
-	// ÁØºñ°¡ ´ú µÇ¾î ÀÖÀ¸¸é Á¢¼ÓÀ» Çã¿ëÇÏÁö ¾Ê´Â´Ù.
+	// ëª¨ë“  ì¤€ë¹„ê°€ ì™„ë£Œë˜ë©´ 
+	// í´ë¼ì´ì–¸íŠ¸ì˜ ì ‘ì†ì„ í—ˆìš©í•˜ê¸° ì‹œì‘í•œë‹¤. 
+	// ì¤€ë¹„ê°€ ëœ ë˜ì–´ ìˆìœ¼ë©´ ì ‘ì†ì„ í—ˆìš©í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	if(StartNetwork() == false)
 	{
 		return false;
@@ -1864,7 +1868,7 @@ BOOL cltServer::ServerAction()
 	WRITE_MEMLOG( 120, 2, 0, 0 );
 
 	//----------------------------
-	// ½Ã°£Ã³¸®. 
+	// ì‹œê°„ì²˜ë¦¬. 
 	//----------------------------
 	bool bDayChangedSwitch  =  false;
 	if(pclTime)
@@ -1875,7 +1879,7 @@ BOOL cltServer::ServerAction()
 
 
 	//----------------------------
-	// Åë°è µ¥ÀÌÅÍ ÀúÀå
+	// í†µê³„ ë°ì´í„° ì €ì¥
 	//----------------------------
 	/*	if( bChangeSecond )
 	{
@@ -1892,11 +1896,11 @@ BOOL cltServer::ServerAction()
 	}
 
 	//----------------------------
-	// Åë°è µ¥ÀÌÅÍ Ã³¸® - ³¯Â¥°¡ ³Ñ¾î°£ °æ¿ì
+	// í†µê³„ ë°ì´í„° ì²˜ë¦¬ - ë‚ ì§œê°€ ë„˜ì–´ê°„ ê²½ìš°
 	//----------------------------
 	/*	if( bChangeDay )
 	{
-	// ÀÌÀü ³¯Â¥ 23:59:00.000 ~ 23:59.99.999 »çÀÌÀÇ µ¥ÀÌÅÍ¸¦ Ã³¸®ÇÏ±â À§ÇØ ÇÑ¹ø´õ ÀúÀåÇÑ´Ù.
+	// ì´ì „ ë‚ ì§œ 23:59:00.000 ~ 23:59.99.999 ì‚¬ì´ì˜ ë°ì´í„°ë¥¼ ì²˜ë¦¬í•˜ê¸° ìœ„í•´ í•œë²ˆë” ì €ì¥í•œë‹¤.
 	TCHAR	szFilename[MAX_PATH];
 	SYSTEMTIME stSaveTime;
 	TimeSubDate(&sTime, 1, &stSaveTime);
@@ -1905,14 +1909,14 @@ BOOL cltServer::ServerAction()
 	}
 	*/
 	//------------------------------------
-	// ¼­¹ö ÃÊ±â¿¡ ÇÊ¿äÇÑ ÀÛ¾÷ 
+	// ì„œë²„ ì´ˆê¸°ì— í•„ìš”í•œ ì‘ì—… 
 	//------------------------------------
-	if( bSetTopLevelVillage == FALSE &&		// ÃÖ°í ·¹º§ ¸¶À»ÀÌ ¼³Á¤µÇÁö ¾Ê¾Ò°í,
-		bCompleteDBInitAll == TRUE &&		// DB ÃÊ±âÈ­°¡ ¿Ï·áµÇ¾ú°í,
-		bSetVillageLevel == TRUE )			// ¸¶À» ·¹º§µéÀÌ ¼³Á¤µÇ¾ú´Ù¸é, 
+	if( bSetTopLevelVillage == FALSE &&		// ìµœê³  ë ˆë²¨ ë§ˆì„ì´ ì„¤ì •ë˜ì§€ ì•Šì•˜ê³ ,
+		bCompleteDBInitAll == TRUE &&		// DB ì´ˆê¸°í™”ê°€ ì™„ë£Œë˜ì—ˆê³ ,
+		bSetVillageLevel == TRUE )			// ë§ˆì„ ë ˆë²¨ë“¤ì´ ì„¤ì •ë˜ì—ˆë‹¤ë©´, 
 	{
 		//----------------------------
-		// AutoUnblock Á¤º¸ ÀĞ±â
+		// AutoUnblock ì •ë³´ ì½ê¸°
 		//----------------------------
 		bool bGetAUMode		= false;
 		SI32 siGetVersion	= 0;
@@ -1929,7 +1933,7 @@ BOOL cltServer::ServerAction()
 
 		bSetTopLevelVillage = TRUE;
 
-		// ÃÖ°í ·¹º§ ¸¶À»ÀÇ ·¹º§À» ±¸ÇÑ´Ù. 
+		// ìµœê³  ë ˆë²¨ ë§ˆì„ì˜ ë ˆë²¨ì„ êµ¬í•œë‹¤. 
 		SI32 villageunique, villagelevel	= 100;
 		GetTopLevelVillage(&villageunique, &villagelevel);
 		siBestVillageLevel	= villagelevel;
@@ -1951,7 +1955,7 @@ BOOL cltServer::ServerAction()
 
 	//WriteFileLog("HanRTA.txt", __FILE__, __LINE__, TEXT("gameid=K_GOONZU&servername=%d&conncount=%d"), siServerID, siCurUserNum);
 
-	// [¿µÈÆ] Auto Unblock
+	// [ì˜í›ˆ] Auto Unblock
 	if ( m_kUpdateTimer_AutoUnblock.IsTimed( GetTickCount(), false ) == true )
 	{
 		bool	bGetAutoUnblockMode = false;
@@ -1961,15 +1965,15 @@ BOOL cltServer::ServerAction()
 
 		LoadAutoUnblockFromFile( &bGetAutoUnblockMode, &siGetGameVersion );
 
-		if ( (bGetAutoUnblockMode == false)				// AutoUnblock ¸ğµå°¡ ²¨Á®ÀÖÀ¸¸é
-			|| (siGetGameVersion != siNowGameVersion)	// ÇöÀç °ÔÀÓ¹öÀü°ú ¹Ì¸® ÀúÀåµÇ¾î ÀÖ´ø °ÔÀÓ¹öÀüÀÌ ´Ù¸£¸é AutoUnblock Off
-			|| (siGetGameVersion <= 0)					// ÀúÀåµÈ °ÔÀÓ¹öÀüÀÌ 0ÀÌÇÏÀÌ¸é AutoUnblock Off
+		if ( (bGetAutoUnblockMode == false)				// AutoUnblock ëª¨ë“œê°€ êº¼ì ¸ìˆìœ¼ë©´
+			|| (siGetGameVersion != siNowGameVersion)	// í˜„ì¬ ê²Œì„ë²„ì „ê³¼ ë¯¸ë¦¬ ì €ì¥ë˜ì–´ ìˆë˜ ê²Œì„ë²„ì „ì´ ë‹¤ë¥´ë©´ AutoUnblock Off
+			|| (siGetGameVersion <= 0)					// ì €ì¥ëœ ê²Œì„ë²„ì „ì´ 0ì´í•˜ì´ë©´ AutoUnblock Off
 			)
 		{
 			SaveAutoUnblockToFile( false, siNowGameVersion );
 			bAutoUnblock = false;
 		}
-		// AutoUnblockÀÌ OnÀÌ°í, ÇöÀç °ÔÀÓ¹öÀü°ú ÀúÀåµÈ °ÔÀÓ¹öÀüÀÌ °°´Ù¸é
+		// AutoUnblockì´ Onì´ê³ , í˜„ì¬ ê²Œì„ë²„ì „ê³¼ ì €ì¥ëœ ê²Œì„ë²„ì „ì´ ê°™ë‹¤ë©´
 		else if ( (bGetAutoUnblockMode == true) && (siGetGameVersion == siNowGameVersion) )
 		{
 			SaveAutoUnblockToFile( true, siNowGameVersion );
@@ -1981,11 +1985,11 @@ BOOL cltServer::ServerAction()
 		SendServerInfo(0);
 	}
 	//------------------------------------
-	// ¹«¿ª »óÀÎ
+	// ë¬´ì—­ ìƒì¸
 	//------------------------------------
 	if ( GetFrame() > 1000 )
 	{	
-		// 1 ºĞ´ç ÇÑ¹ø¾¿ È£Ãâ
+		// 1 ë¶„ë‹¹ í•œë²ˆì”© í˜¸ì¶œ
 		if ( GetFrame() % 1200 == 0 )
 		{
 			if( pclTradeMerchantNPCMgr )
@@ -1999,9 +2003,9 @@ BOOL cltServer::ServerAction()
 
 	if ( pclTime != NULL && pclTime->clDate.uiYear > 2 && GetFrame() == 1000 )
 	{
-		if ( ! bHorseCurrentPriceSet )						// ¸» ½Ã¼¼°¡ °áÁ¤µÇ¾î ÀÖÁö ¾Ê´Ù¸é, ¸» ½Ã¼¼¸¦ ¾ò¾î¿Í¾ßÁö...
+		if ( ! bHorseCurrentPriceSet )						// ë§ ì‹œì„¸ê°€ ê²°ì •ë˜ì–´ ìˆì§€ ì•Šë‹¤ë©´, ë§ ì‹œì„¸ë¥¼ ì–»ì–´ì™€ì•¼ì§€...
 		{
-			// ¸»(Ç°Á¾)ÀÌ Á¸ÀçÇÑ´Ù¸é ±× ¸»¿¡ ´ëÇØ¼­ ½Ã¼¼¸¦ ¿äÃ»ÇÔ.
+			// ë§(í’ˆì¢…)ì´ ì¡´ì¬í•œë‹¤ë©´ ê·¸ ë§ì— ëŒ€í•´ì„œ ì‹œì„¸ë¥¼ ìš”ì²­í•¨.
 			if ( pclHorseManager->pclHorseTypeInfo[ 1 ] != NULL )
 			{
 				sDBRequest_GetCurrentHorsePrice clGetCurrentHorsePrice( 1 );
@@ -2013,28 +2017,28 @@ BOOL cltServer::ServerAction()
 	WRITE_MEMLOG( 120, 5, 0, 0 );
 
 	//------------------------------------
-	// ¹«¿ª »óÀÎ
+	// ë¬´ì—­ ìƒì¸
 	//------------------------------------
-	if ( pclTime != NULL && pclTime->clDate.uiYear > 4 && GetFrame() > 1500 )		// °ÔÀÓ ½Ã°£À¸·Î, 5³â ÀÌ»óÀÌ µÇ´Â °æ¿ì.
+	if ( pclTime != NULL && pclTime->clDate.uiYear > 4 && GetFrame() > 1500 )		// ê²Œì„ ì‹œê°„ìœ¼ë¡œ, 5ë…„ ì´ìƒì´ ë˜ëŠ” ê²½ìš°.
 		{
-			if ( ! bHorseCurrentPriceSet )		// ¸» ½Ã¼¼°¡ °áÁ¤µÇÁö ¾ÊÀº ¼­¹ö.
+			if ( ! bHorseCurrentPriceSet )		// ë§ ì‹œì„¸ê°€ ê²°ì •ë˜ì§€ ì•Šì€ ì„œë²„.
 			{
 			if ( pclHorseManager->pclHorseTypeInfo[ 1 ] != NULL )
 			{	
-				// 200 ¸¸³É
+				// 200 ë§Œëƒ¥
 				sDBRequest_SetCurrentHorsePrice clSetCurrentHorsePrice( 1, 2000000 );
 				SendDBMsg( DBSELECT_BASE, (sPacketHeader *)&clSetCurrentHorsePrice );
 				}
 		}
-		// 3ºĞ´ç  ÇÑ¹ø¾¿ È£Ãâ.
+		// 3ë¶„ë‹¹  í•œë²ˆì”© í˜¸ì¶œ.
 		else if ( GetFrame() % 3600 == 0 )
 		{			
 
-			// ÇÏ·ç¿¡ ÇÑ¹ø¸¸ ½Ã¼¼ Á¶Á¤µé¾î°¨.( 06 ½Ã¿¡ )
-			// 5³â ÀÌ»óÀÌ°í 14³âÀÌÇÏÀÎ°æ¿ì 
+			// í•˜ë£¨ì— í•œë²ˆë§Œ ì‹œì„¸ ì¡°ì •ë“¤ì–´ê°.( 06 ì‹œì— )
+			// 5ë…„ ì´ìƒì´ê³  14ë…„ì´í•˜ì¸ê²½ìš° 
 			if ( pclTime->clDate.uiYear < 15 && sTime.wHour == 6 && sTime.wMinute >=0 && sTime.wMinute < 4 ) 
 				{
-				if ( siHorseTradeCount >= 15 )		// 15°Ç ÀÌ»ó 
+				if ( siHorseTradeCount >= 15 )		// 15ê±´ ì´ìƒ 
 					{
 					if ( pclItemManager->clItemStatistic.siNPCPriceRate * 10000 < siHorseCurrentPrice * 70 / 100 )
 					{
@@ -2074,10 +2078,10 @@ BOOL cltServer::ServerAction()
 						}
 					}
 				}
-				// 15³â ÀÌ»óÀÎ °æ¿ì
+				// 15ë…„ ì´ìƒì¸ ê²½ìš°
 				else if ( pclTime->clDate.uiYear > 14 && sTime.wHour == 6 && sTime.wMinute >=0 && sTime.wMinute < 4 )
 				{
-					if ( siHorseTradeCount >= 25 )			// 25 °Ç ÀÌ»ó
+					if ( siHorseTradeCount >= 25 )			// 25 ê±´ ì´ìƒ
 					{
 						if ( pclItemManager->clItemStatistic.siNPCPriceRate * 10000 < siHorseCurrentPrice * 95 / 100 )
 						{
@@ -2090,7 +2094,7 @@ BOOL cltServer::ServerAction()
 							SendDBMsg( DBSELECT_BASE, (sPacketHeader *)&clSetCurrentHorsePrice );
 						}
 					}
-					else if ( siHorseTradeCount <= 15 )		// 15 °Ç ÀÌÇÏ
+					else if ( siHorseTradeCount <= 15 )		// 15 ê±´ ì´í•˜
 					{
 						if ( pclItemManager->clItemStatistic.siNPCPriceRate * 10000 < siHorseCurrentPrice * 110 / 100 )
 						{
@@ -2109,7 +2113,7 @@ BOOL cltServer::ServerAction()
 
 		WRITE_MEMLOG( 120, 5, 0, 0 );
 
-		if( sTime.wMinute % 5 == 0 &&				// 5ºĞ°£°İÀ¸·Î 5ÃÊ¶§ ¸í·ÉÀ» ½ÇÇàÇÑ´Ù.
+		if( sTime.wMinute % 5 == 0 &&				// 5ë¶„ê°„ê²©ìœ¼ë¡œ 5ì´ˆë•Œ ëª…ë ¹ì„ ì‹¤í–‰í•œë‹¤.
 			bChangeSecond && sTime.wSecond == 5 )
 		{
 			if(pclAccessDenyMgr)
@@ -2118,14 +2122,14 @@ BOOL cltServer::ServerAction()
 			}
 		}
 
-		// ¹«¿ª¼­¹ö 
+		// ë¬´ì—­ì„œë²„ 
 		//if( siServiceArea == ConstServiceArea_English )
 		//{
 		static clock_t ctTradeList = CurrentClock;
 		if ( pclNTradeServerProcess && pclNTradeServerProcess->GetTradeServerServersSession() &&
 			pclNTradeServerProcess->GetTradeServerServersSession()->GetState() == SESSION_STATE_ESTABLISHED )
 		{
-			// 1ºĞ¿¡ ÇÑ¹ø¾¿ ¸®½ºÆ® ¿äÃ»ÇÑ´Ù.
+			// 1ë¶„ì— í•œë²ˆì”© ë¦¬ìŠ¤íŠ¸ ìš”ì²­í•œë‹¤.
 			if(TABS(CurrentClock - ctTradeList) > 1000*60)
 			{
 				if ( szServerName[0] != NULL )
@@ -2156,7 +2160,7 @@ BOOL cltServer::ServerAction()
 		//}
 
 		//----------------------------
-		// ÆÄÆ¼ Çàµ¿ 
+		// íŒŒí‹° í–‰ë™ 
 		//----------------------------
 		if ( pclPartyMgr )
 		{
@@ -2166,7 +2170,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 6, 0, 0 );
 
 		//----------------------------
-		// »ó´Ü Çàµ¿ 
+		// ìƒë‹¨ í–‰ë™ 
 		//----------------------------
 		if(pclCityHallManager)
 		{
@@ -2178,7 +2182,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 7, 0, 0 );
 
 		//----------------------------
-		// ÀüÀå Çàµ¿ 
+		// ì „ì¥ í–‰ë™ 
 		//----------------------------
 		if(pclBankManager)
 		{
@@ -2186,7 +2190,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//----------------------------
-		// ¿©°¢ Çàµ¿ 
+		// ì—¬ê° í–‰ë™ 
 		//----------------------------
 		if(pclStockManager)
 		{
@@ -2195,7 +2199,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//----------------------------
-		// °´ÁÖ Çàµ¿ 
+		// ê°ì£¼ í–‰ë™ 
 		//----------------------------
 		if(pclMarketManager)
 		{
@@ -2205,7 +2209,7 @@ BOOL cltServer::ServerAction()
 
 		if( pclClient->IsCountrySwitch( Switch_NewMarket ) )
 		{
-			//[Áø¼º] ÅëÇÕ¸¶ÄÏ.
+			//[ì§„ì„±] í†µí•©ë§ˆì¼“.
 			if( pclNewMarketManager )
 			{
 				pclNewMarketManager->Action( pclTime, CurrentClock );
@@ -2215,7 +2219,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 8, 0, 0 );
 
 		//----------------------------
-		// ½ÃÀü Çàµ¿ 
+		// ì‹œì „ í–‰ë™ 
 		//----------------------------	
 		if(pclHouseManager)
 		{
@@ -2225,16 +2229,16 @@ BOOL cltServer::ServerAction()
 
 
 		//----------------------------
-		// ¼ö·ÆÀå Çàµ¿ 
+		// ìˆ˜ë µì¥ í–‰ë™ 
 		//----------------------------
 		if( pclHuntManager )
 		{
 			pclHuntManager->CommonAction( pclTime );
-			if( bChangeSecond )		pclHuntManager->Action();		// ÃÊ´çÇÑ¹ø¾¿ Ã³¸®ÇÑ´Ù.
+			if( bChangeSecond )		pclHuntManager->Action();		// ì´ˆë‹¹í•œë²ˆì”© ì²˜ë¦¬í•œë‹¤.
 		}
 
 		//----------------------------
-		// ¿ªÂü Çàµ¿ 
+		// ì—­ì°¸ í–‰ë™ 
 		//----------------------------
 		if(pclPostOfficeManager)
 		{
@@ -2244,7 +2248,7 @@ BOOL cltServer::ServerAction()
 
 
 		//----------------------------
-		// »çº¹½Ã Çàµ¿ 
+		// ì‚¬ë³µì‹œ í–‰ë™ 
 		//----------------------------
 		if(pclHorseMarketManager)
 		{
@@ -2254,7 +2258,7 @@ BOOL cltServer::ServerAction()
 
 
 		//----------------------------
-		// °Å°£ Çàµ¿ 
+		// ê±°ê°„ í–‰ë™ 
 		//----------------------------
 		if(pclRealEstateMarketManager)
 		{
@@ -2263,7 +2267,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//----------------------------
-		// Àå¿¹¿ø Çàµ¿ 
+		// ì¥ì˜ˆì› í–‰ë™ 
 		//----------------------------
 		if(pclSummonMarketManager)
 		{
@@ -2272,7 +2276,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//----------------------------
-		// ºñº¯»ç Çàµ¿ 
+		// ë¹„ë³€ì‚¬ í–‰ë™ 
 		//----------------------------
 		if(pclSummonHeroMarketManager)
 		{
@@ -2283,7 +2287,7 @@ BOOL cltServer::ServerAction()
 
 
 		//----------------------------
-		// ³óÀå Çàµ¿ 
+		// ë†ì¥ í–‰ë™ 
 		//----------------------------
 		if(pclLandManager)
 		{
@@ -2292,7 +2296,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//----------------------------
-		// ±¤»ê Çàµ¿ 
+		// ê´‘ì‚° í–‰ë™ 
 		//----------------------------
 		if(pclMineManager)
 		{
@@ -2303,7 +2307,7 @@ BOOL cltServer::ServerAction()
 
 
 		//----------------------------
-		// ³»ÀÚ½Ã Çàµ¿ 
+		// ë‚´ìì‹œ í–‰ë™ 
 		//----------------------------
 		if(pclFeastManager)
 		{
@@ -2312,7 +2316,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//-------------------------------
-		// ±æµå Çàµ¿
+		// ê¸¸ë“œ í–‰ë™
 		//----------------------------------
 
 		if (pclGuildManager)
@@ -2343,7 +2347,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 9, 0, 0 );
 
 		//----------------------------
-		// ±³¿ª »óÀÎ NPC Çàµ¿
+		// êµì—­ ìƒì¸ NPC í–‰ë™
 		//----------------------------
 		if(pclForeignMerchantNPCMgr)
 		{
@@ -2351,14 +2355,14 @@ BOOL cltServer::ServerAction()
 		}
 
 		//------------------------------
-		// ¾ÆÅ¥ °Å·¡¼Ò Çàµ¿
+		// ì•„í ê±°ë˜ì†Œ í–‰ë™
 		//------------------------------
 		if(pclDistributionWorldMoney)
 		{
 			pclDistributionWorldMoney->Action(bDayChangedSwitch);		
 		}
 
-		//KHY -0702- Á¢¼ÓÁßÀÎ ¸ğµç À¯Àúµé¿¡°Ô, ¿¹¾àÇÑ ½Ã°£¿¡ ¾ÆÀÌÅÛÀ» Á¦°øÇÑ´Ù. GM¸í·É¾î ½Ã°£ Ã¼Å©.
+		//KHY -0702- ì ‘ì†ì¤‘ì¸ ëª¨ë“  ìœ ì €ë“¤ì—ê²Œ, ì˜ˆì•½í•œ ì‹œê°„ì— ì•„ì´í…œì„ ì œê³µí•œë‹¤. GMëª…ë ¹ì–´ ì‹œê°„ ì²´í¬.
 		if(pclGMManager)
 		{
 			pclGMManager->Action( );		
@@ -2367,7 +2371,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 10, 0, 0 );
 
 		//-------------------------------
-		// ¸Ê ¸Å´ÏÁ® Çàµ¿ - ÁÖ·ÎÀÎ´ø Ã³¸® - by LEEKH 2008.01.07
+		// ë§µ ë§¤ë‹ˆì ¸ í–‰ë™ - ì£¼ë¡œì¸ë˜ ì²˜ë¦¬ - by LEEKH 2008.01.07
 		//----------------------------------
 		if(pclMapManager)
 		{
@@ -2375,7 +2379,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//----------------------------
-		// ³¯¾¾ Ã³¸®. 
+		// ë‚ ì”¨ ì²˜ë¦¬. 
 		//----------------------------
 		if(pclWeather)
 		{
@@ -2386,7 +2390,7 @@ BOOL cltServer::ServerAction()
 				stWeatherData weatherdata;
 				if(pclWeather->GetWeatherData(&weatherdata) == true)
 				{
-					// ÇöÀç ³¯¾¾¸¦ Å¬¶óÀÌ¾ğÆ®¿¡°Ô Àü¼ÛÇÑ´Ù. 
+					// í˜„ì¬ ë‚ ì”¨ë¥¼ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ì „ì†¡í•œë‹¤. 
 					cltMsg clMsg(GAMEMSG_RESPONSE_WEATHER, sizeof(weatherdata), (BYTE*)&weatherdata);
 
 					for (SI32 id = 0; id < MAX_PERSON_NUMBER; id++)
@@ -2400,10 +2404,10 @@ BOOL cltServer::ServerAction()
 			}
 		}
 
-		//cyj ¼­¹ö½Ã°£À» 1ºĞ¸¶´Ù Å¬¶óÀÌ¾ğÆ®¿¡°Ô Àü´Ş
+		//cyj ì„œë²„ì‹œê°„ì„ 1ë¶„ë§ˆë‹¤ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ì „ë‹¬
 		if (GetFrame() % 1200 == 0)
 		{
-			// ÇöÀç ½Ã°£À» Å¬¶óÀÌ¾ğÆ®¿¡°Ô Àü¼ÛÇÑ´Ù. 
+			// í˜„ì¬ ì‹œê°„ì„ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ì „ì†¡í•œë‹¤. 
 			cltGameMsgResponse_ServerTime clTime(sTime);
 			cltMsg clMsg(GAMEMSG_RESPONSE_SERVERTIME, sizeof(clTime), (BYTE*)&clTime);
 
@@ -2417,10 +2421,10 @@ BOOL cltServer::ServerAction()
 			}
 		}
 
-		// [¿µÈÆ] GM°èÁ¤Àº 10ÃÊ¸¶´Ù ÇÑ¹ø¾¿ ½Ã°£À» º¸³½´Ù
+		// [ì˜í›ˆ] GMê³„ì •ì€ 10ì´ˆë§ˆë‹¤ í•œë²ˆì”© ì‹œê°„ì„ ë³´ë‚¸ë‹¤
 		if (GetFrame() % 200 == 0)
 		{
-			// ÇöÀç ½Ã°£À» Å¬¶óÀÌ¾ğÆ®¿¡°Ô Àü¼ÛÇÑ´Ù. 
+			// í˜„ì¬ ì‹œê°„ì„ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ì „ì†¡í•œë‹¤. 
 			cltGameMsgResponse_ServerTime clTime(sTime);
 			cltMsg clMsg(GAMEMSG_RESPONSE_SERVERTIME, sizeof(clTime), (BYTE*)&clTime);
 
@@ -2442,7 +2446,7 @@ BOOL cltServer::ServerAction()
 		if(GetFrame() % 6000 == 0)
 		{	
 			//--------------------------------------
-			// Ä³¸¯ÅÍ °ü·Ã Åë°è 
+			// ìºë¦­í„° ê´€ë ¨ í†µê³„ 
 			//--------------------------------------
 			pclCM->GetStatistic(&pclStatisticsManager->clDailyStatistics);
 		}
@@ -2450,7 +2454,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 12, 0, 0 );
 
 		//--------------------------------------
-		// ¸¶À» ·¹º§ ¼³Á¤ 
+		// ë§ˆì„ ë ˆë²¨ ì„¤ì • 
 		//--------------------------------------
 		if( bCompleteDBInitAll == TRUE && 
 			bSetVillageLevel == FALSE )
@@ -2468,7 +2472,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 13, 0, 0 );
 
 		//--------------------------------------
-		// »ç¿ëÀÚ ¼ıÀÚ¸¦ Å¬¶óÀÌ¾ğÆ®/ DB¿¡°Ô º¸³½´Ù. 
+		// ì‚¬ìš©ì ìˆ«ìë¥¼ í´ë¼ì´ì–¸íŠ¸/ DBì—ê²Œ ë³´ë‚¸ë‹¤. 
 		//--------------------------------------
 		if(GetFrame() % 300 == 0)
 		{
@@ -2476,7 +2480,7 @@ BOOL cltServer::ServerAction()
 			SI32 usernum = pclGameProtocol->GetSessionManager()->GetActiveSessionCount();
 
 			//--------------------------------------
-			// DB¿¡ ÀúÀåÇÑ´Ù. 
+			// DBì— ì €ì¥í•œë‹¤. 
 			//--------------------------------------
 			if(pclStatisticsManager)
 			{
@@ -2487,10 +2491,10 @@ BOOL cltServer::ServerAction()
 			}
 
 			//--------------------------------------
-			// Å¬¶óÀÌ¾ğÆ®¿¡°Ô º¸³½´Ù. 
+			// í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ë³´ë‚¸ë‹¤. 
 			//--------------------------------------
 
-			// 30ÃÊ ÀÌ»ó DB·Î ºÎÅÍ ¾Æ¹« ¸Ş½ÃÁöµµ ¹ŞÁö ¸øÇß´Ù¸é ÀÌ»óÀÌ ÀÖ´Ù. 
+			// 30ì´ˆ ì´ìƒ DBë¡œ ë¶€í„° ì•„ë¬´ ë©”ì‹œì§€ë„ ë°›ì§€ ëª»í–ˆë‹¤ë©´ ì´ìƒì´ ìˆë‹¤. 
 			bool bdbfailswitch = false;
 			if(dwLastDBClock && TABS(CurrentClock - dwLastDBClock) > 30000)
 			{
@@ -2500,7 +2504,7 @@ BOOL cltServer::ServerAction()
 			cltGameMsgResponse_UserNum clInfo(siCurUserNum, siTodayMaxUserNum, bdbfailswitch);
 			cltMsg clMsg(GAMEMSG_RESPONSE_USERNUM, sizeof(clInfo), (BYTE*)&clInfo);
 
-			// ¿î¿µÀÚ Ä³¸¯ÅÍ¿¡°Ô Àü¼ÛÇÑ´Ù.
+			// ìš´ì˜ì ìºë¦­í„°ì—ê²Œ ì „ì†¡í•œë‹¤.
 			for (SI32 id = 0; id < MAX_PERSON_NUMBER; id++)
 			{
 				if( pclCM->IsValidID(id) )
@@ -2517,7 +2521,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 14, 0, 0 );
 
 		//-------------------------------
-		// ¼­¹öÀÎ °æ¿ì ÀÏÁ¤ °£°İÀ¸·Î NPC¸¦ Àç»ıÇØ¾ß ÇÑ´Ù. 
+		// ì„œë²„ì¸ ê²½ìš° ì¼ì • ê°„ê²©ìœ¼ë¡œ NPCë¥¼ ì¬ìƒí•´ì•¼ í•œë‹¤. 
 		//-------------------------------
 		if(pclNPCManager)
 		{
@@ -2525,7 +2529,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//-------------------------------
-		// ¸ğµç ÀÌº¥Æ®¸¦ °ü¸®ÇÏ´Â ¸Ş´ÏÁ®¸¦ ½ÇÇà ½ÃÅ²´Ù
+		// ëª¨ë“  ì´ë²¤íŠ¸ë¥¼ ê´€ë¦¬í•˜ëŠ” ë©”ë‹ˆì ¸ë¥¼ ì‹¤í–‰ ì‹œí‚¨ë‹¤
 		//-------------------------------
 		if ( pclEventTimeManager )
 		{
@@ -2533,7 +2537,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//-------------------------------
-		// [¿µÈÆ] ¼±°Å °³Ç¥ÇöÈ² ¸Ş´ÏÁ®
+		// [ì˜í›ˆ] ì„ ê±° ê°œí‘œí˜„í™© ë©”ë‹ˆì ¸
 		//-------------------------------
 		if ( pclVoteStatusMgr )
 		{
@@ -2564,7 +2568,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//------------------------------
-		// ÀÚµ¿ °ø¸ğ
+		// ìë™ ê³µëª¨
 		//------------------------------
 		if ( bAutoStockDistriubtionSwitch )
 		{
@@ -2576,22 +2580,22 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 16, 0, 0 );
 
 		//////////////////////////////////////////////////////////////////////////
-		// [Ãß°¡ : º¸½º ¿ÍÀÏµå º¸¾î. È²Áø¼º 2007. 9. 18]
-		// ÇÑ±¹ Ãß¼® ÀÌº¥Æ®.
+		// [ì¶”ê°€ : ë³´ìŠ¤ ì™€ì¼ë“œ ë³´ì–´. í™©ì§„ì„± 2007. 9. 18]
+		// í•œêµ­ ì¶”ì„ ì´ë²¤íŠ¸.
 		if(pclClient->IsCountrySwitch(Switch_BossWildBoar))
 		{
 			static bool WildBoarEvent = true;					
 
-			// ÇØ´ç ½Ã°£¿¡ ÀÌº¥Æ® ÇÑ¹ø.
+			// í•´ë‹¹ ì‹œê°„ì— ì´ë²¤íŠ¸ í•œë²ˆ.
 			if(true == WildBoarEvent)
 			{
-				// 15½Ã¿Í 22½Ã.
+				// 15ì‹œì™€ 22ì‹œ.
 				if((15 == sTime.wHour || 22 == sTime.wHour))	
 				{
-					// 22ÀÏ ºÎÅÍ 26ÀÏ±îÁö.
+					// 22ì¼ ë¶€í„° 26ì¼ê¹Œì§€.
 					if(sTime.wDay >= 13 && sTime.wDay <= 15)
 					{
-						// 9¿ù.
+						// 9ì›”.
 						if(9 == sTime.wMonth)
 						{
 							WildBoarEvent = false;
@@ -2599,7 +2603,7 @@ BOOL cltServer::ServerAction()
 							cltServer *pclserver = (cltServer*)pclClient;
 
 							cltInnerStatusInfo clinnerstatus;
-							clinnerstatus.clEnemyType.Set(ENEMYTYPE_ALLPC, 0);		// ¸ğµç PC¿Í ¿ìÈ£Àû, »ç¶÷°ú´Â Àû´ëÀû. 
+							clinnerstatus.clEnemyType.Set(ENEMYTYPE_ALLPC, 0);		// ëª¨ë“  PCì™€ ìš°í˜¸ì , ì‚¬ëŒê³¼ëŠ” ì ëŒ€ì . 
 
 							SI32 x, y;
 							SI32 siSummonID;
@@ -2611,7 +2615,7 @@ BOOL cltServer::ServerAction()
 								siSummonID = pclserver->SetNPCChar(pclClient->GetUniqueFromHash(TEXT("KIND_WILDBOARBOSS")), 0, NULL, 50, 0, 
 									x, y, 0, NPCITEMMODE_NORMAL, &clinnerstatus);
 
-								// º¸½º ¿ÍÀÏµå º¸¾î ¸ó½ºÅÍÀÇ »ı¸í½Ã°£À» À§ÇØ ÇöÀçÀÇ ½Ã°£À» ¼³Á¤ÇÑ´Ù.
+								// ë³´ìŠ¤ ì™€ì¼ë“œ ë³´ì–´ ëª¬ìŠ¤í„°ì˜ ìƒëª…ì‹œê°„ì„ ìœ„í•´ í˜„ì¬ì˜ ì‹œê°„ì„ ì„¤ì •í•œë‹¤.
 								if(pclCM->IsValidID(siSummonID))
 								{
 									((cltCharServer*)pclCM->CR[siSummonID])->dwTimerClock = pclserver->CurrentClock;
@@ -2621,7 +2625,7 @@ BOOL cltServer::ServerAction()
 					}
 				}
 			}
-			// ÀÌº¥Æ® ¼öÇà ÈÄ ÀÌº¥Æ® ½Ã°£ÀÌ ¾Æ´Ò °æ¿ì ´ÙÀ½ ÀÌº¥Æ® ¼öÇà ÁØºñ.
+			// ì´ë²¤íŠ¸ ìˆ˜í–‰ í›„ ì´ë²¤íŠ¸ ì‹œê°„ì´ ì•„ë‹ ê²½ìš° ë‹¤ìŒ ì´ë²¤íŠ¸ ìˆ˜í–‰ ì¤€ë¹„.
 			else 
 			{
 				if((15 != sTime.wHour && 22 != sTime.wHour))	
@@ -2631,29 +2635,29 @@ BOOL cltServer::ServerAction()
 			}
 		}
 		//////////////////////////////////////////////////////////////////////////
-		// [Ãß°¡ : È²Áø¼º 2007. 11. 12.  Ãß¼ö °¨»çÀı ÀÌº¥Æ®.  Ä¥¸éÁ¶]
+		// [ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 12.  ì¶”ìˆ˜ ê°ì‚¬ì ˆ ì´ë²¤íŠ¸.  ì¹ ë©´ì¡°]
 		if(pclClient->IsCountrySwitch(Switch_Thanksgiving_day))
 		{
 			static bool Thanksgiving = true;					
 
-			// ÇØ´ç ½Ã°£¿¡ ÀÌº¥Æ® ÇÑ¹ø.
+			// í•´ë‹¹ ì‹œê°„ì— ì´ë²¤íŠ¸ í•œë²ˆ.
 			if(true == Thanksgiving)
 
 			{
-				// ¸ó½ºÅÍ ¼¼ÆÃ¿©ºÎ.
+				// ëª¬ìŠ¤í„° ì„¸íŒ…ì—¬ë¶€.
 				bool MonsterSet = false;
 
 				switch(pclClient->siServiceArea)
 				{
 				case ConstServiceArea_English:
 					{			
-						// 2½Ã, 8½Ã, 14½Ã, 20½Ã
+						// 2ì‹œ, 8ì‹œ, 14ì‹œ, 20ì‹œ
 						if((2 == sTime.wHour || 8 == sTime.wHour || 14 == sTime.wHour || 20 == sTime.wHour))	
 						{
-							// 20ÀÏ ºÎÅÍ 30ÀÏ±îÁö. ¶Ç´Â 1ÀÏ ºÎÅÍ 4ÀÏ±îÁö
+							// 20ì¼ ë¶€í„° 30ì¼ê¹Œì§€. ë˜ëŠ” 1ì¼ ë¶€í„° 4ì¼ê¹Œì§€
 							if( sTime.wDay >= 20 && sTime.wDay <= 30 )
 							{
-								// 11¿ù, 12¿ù
+								// 11ì›”, 12ì›”
 								if( 11 == sTime.wMonth )
 								{
 									Thanksgiving = false;
@@ -2664,7 +2668,7 @@ BOOL cltServer::ServerAction()
 							{
 								if( 12 == sTime.wMonth )
 								{
-									// ¸¶Áö¸·³¯ 20½Ã´Â ¼­¹öÁ¡°Ë ÈÄ ÀÌº¥Æ®°¡ ³¡³ª±â ¶§¹®¿¡ »ı·«.
+									// ë§ˆì§€ë§‰ë‚  20ì‹œëŠ” ì„œë²„ì ê²€ í›„ ì´ë²¤íŠ¸ê°€ ëë‚˜ê¸° ë•Œë¬¸ì— ìƒëµ.
 									if(12 == sTime.wMonth && 4 == sTime.wDay && 20 == sTime.wHour)
 										break;
 
@@ -2678,13 +2682,13 @@ BOOL cltServer::ServerAction()
 
 				case ConstServiceArea_USA:
 					{	
-						// 2½Ã, 8½Ã, 14½Ã, 20½Ã
+						// 2ì‹œ, 8ì‹œ, 14ì‹œ, 20ì‹œ
 						if( 2 == sTime.wHour || 8 == sTime.wHour || 14 == sTime.wHour || 20 == sTime.wHour )
 						{
-							// 21ÀÏ ºÎÅÍ 30ÀÏ±îÁö. ¶Ç´Â 1ÀÏ ºÎÅÍ 5ÀÏ±îÁö
+							// 21ì¼ ë¶€í„° 30ì¼ê¹Œì§€. ë˜ëŠ” 1ì¼ ë¶€í„° 5ì¼ê¹Œì§€
 							if( sTime.wDay >= 21 && sTime.wDay <= 30 )
 							{
-								// 11¿ù, 12¿ù
+								// 11ì›”, 12ì›”
 								if( 11 == sTime.wMonth )
 								{
 									Thanksgiving = false;
@@ -2705,13 +2709,13 @@ BOOL cltServer::ServerAction()
 					break;
 				case ConstServiceArea_NHNChina:
 					{			
-						// 2½Ã, 8½Ã, 14½Ã, 20½Ã
+						// 2ì‹œ, 8ì‹œ, 14ì‹œ, 20ì‹œ
 						if((2 == sTime.wHour || 8 == sTime.wHour || 14 == sTime.wHour || 20 == sTime.wHour))	
 						{
-							// 20ÀÏ ºÎÅÍ 30ÀÏ±îÁö. ¶Ç´Â 1ÀÏ ºÎÅÍ 4ÀÏ±îÁö
+							// 20ì¼ ë¶€í„° 30ì¼ê¹Œì§€. ë˜ëŠ” 1ì¼ ë¶€í„° 4ì¼ê¹Œì§€
 							if( sTime.wDay >= 20 && sTime.wDay <= 30 )
 							{
-								// 11¿ù, 12¿ù
+								// 11ì›”, 12ì›”
 								if( 11 == sTime.wMonth )
 								{
 									Thanksgiving = false;
@@ -2722,7 +2726,7 @@ BOOL cltServer::ServerAction()
 							{
 								if( 12 == sTime.wMonth )
 								{
-									// ¸¶Áö¸·³¯ 20½Ã´Â ¼­¹öÁ¡°Ë ÈÄ ÀÌº¥Æ®°¡ ³¡³ª±â ¶§¹®¿¡ »ı·«.
+									// ë§ˆì§€ë§‰ë‚  20ì‹œëŠ” ì„œë²„ì ê²€ í›„ ì´ë²¤íŠ¸ê°€ ëë‚˜ê¸° ë•Œë¬¸ì— ìƒëµ.
 									if(12 == sTime.wMonth && 4 == sTime.wDay && 20 == sTime.wHour)
 										break;
 
@@ -2735,13 +2739,13 @@ BOOL cltServer::ServerAction()
 					break;
 				case ConstServiceArea_EUROPE:
 					{			
-						// 2½Ã, 8½Ã, 14½Ã, 20½Ã
+						// 2ì‹œ, 8ì‹œ, 14ì‹œ, 20ì‹œ
 						if((2 == sTime.wHour || 8 == sTime.wHour || 14 == sTime.wHour || 20 == sTime.wHour))	
 						{
-							// 20ÀÏ ºÎÅÍ 30ÀÏ±îÁö. ¶Ç´Â 1ÀÏ ºÎÅÍ 4ÀÏ±îÁö
+							// 20ì¼ ë¶€í„° 30ì¼ê¹Œì§€. ë˜ëŠ” 1ì¼ ë¶€í„° 4ì¼ê¹Œì§€
 							if( sTime.wDay >= 20 && sTime.wDay <= 30 )
 							{
-								// 11¿ù, 12¿ù
+								// 11ì›”, 12ì›”
 								if( 11 == sTime.wMonth )
 								{
 									Thanksgiving = false;
@@ -2752,7 +2756,7 @@ BOOL cltServer::ServerAction()
 							{
 								if( 12 == sTime.wMonth )
 								{
-									// ¸¶Áö¸·³¯ 20½Ã´Â ¼­¹öÁ¡°Ë ÈÄ ÀÌº¥Æ®°¡ ³¡³ª±â ¶§¹®¿¡ »ı·«.
+									// ë§ˆì§€ë§‰ë‚  20ì‹œëŠ” ì„œë²„ì ê²€ í›„ ì´ë²¤íŠ¸ê°€ ëë‚˜ê¸° ë•Œë¬¸ì— ìƒëµ.
 									if(12 == sTime.wMonth && 4 == sTime.wDay && 20 == sTime.wHour)
 										break;
 
@@ -2766,13 +2770,13 @@ BOOL cltServer::ServerAction()
 
 				}
 
-				// trueÀÌ¸é ¸¶À» ÁÖº¯¿¡ ¸ó½ºÅÍ ¹èÄ¡(Ä¥¸éÁ¶).
+				// trueì´ë©´ ë§ˆì„ ì£¼ë³€ì— ëª¬ìŠ¤í„° ë°°ì¹˜(ì¹ ë©´ì¡°).
 				if(true == MonsterSet)
 				{
 					cltServer *pclserver = (cltServer*)pclClient;
 
 					cltInnerStatusInfo clinnerstatus;
-					clinnerstatus.clEnemyType.Set(ENEMYTYPE_ALLPC, 0);		// ¸ğµç PC¿Í ¿ìÈ£Àû, »ç¶÷°ú´Â Àû´ëÀû. 
+					clinnerstatus.clEnemyType.Set(ENEMYTYPE_ALLPC, 0);		// ëª¨ë“  PCì™€ ìš°í˜¸ì , ì‚¬ëŒê³¼ëŠ” ì ëŒ€ì . 
 
 					SI32 x, y;
 					SI32 siSummonID;
@@ -2784,7 +2788,7 @@ BOOL cltServer::ServerAction()
 						siSummonID = pclserver->SetNPCChar(pclClient->GetUniqueFromHash(TEXT("KIND_TURKEY")), 0, NULL, 50, 0, 
 							x, y, 0, NPCITEMMODE_NORMAL, &clinnerstatus);
 
-						// Ä¥¸éÁ¶ ¸ó½ºÅÍÀÇ »ı¸í½Ã°£À» À§ÇØ ÇöÀçÀÇ ½Ã°£À» ¼³Á¤ÇÑ´Ù.
+						// ì¹ ë©´ì¡° ëª¬ìŠ¤í„°ì˜ ìƒëª…ì‹œê°„ì„ ìœ„í•´ í˜„ì¬ì˜ ì‹œê°„ì„ ì„¤ì •í•œë‹¤.
 						if(pclCM->IsValidID(siSummonID))
 						{
 							((cltCharServer*)pclCM->CR[siSummonID])->dwTimerClock = pclserver->CurrentClock;
@@ -2792,10 +2796,10 @@ BOOL cltServer::ServerAction()
 					}
 				}
 			}
-			// ÀÌº¥Æ® ¼öÇà ÈÄ ÀÌº¥Æ® ½Ã°£ÀÌ ¾Æ´Ò °æ¿ì ´ÙÀ½ ÀÌº¥Æ® ¼öÇà ÁØºñ.
+			// ì´ë²¤íŠ¸ ìˆ˜í–‰ í›„ ì´ë²¤íŠ¸ ì‹œê°„ì´ ì•„ë‹ ê²½ìš° ë‹¤ìŒ ì´ë²¤íŠ¸ ìˆ˜í–‰ ì¤€ë¹„.
 			else 
 			{
-				// 2½Ã, 8½Ã, 14½Ã, 20½Ã
+				// 2ì‹œ, 8ì‹œ, 14ì‹œ, 20ì‹œ
 				if((2 != sTime.wHour && 8 != sTime.wHour && 14 != sTime.wHour && 20 != sTime.wHour))
 				{
 					Thanksgiving = true;	
@@ -2806,21 +2810,21 @@ BOOL cltServer::ServerAction()
 
 
 		//------------------------------
-		// ¿ä¼ú·¥ÇÁ(ÈïºÎ¹Ú) ÀÌº¥Æ® 
+		// ìš”ìˆ ë¨í”„(í¥ë¶€ë°•) ì´ë²¤íŠ¸ 
 		//------------------------------
-		//KHY - 0816 - NHN ¿ä¼ú·¥ÇÁ ÀÚµ¿¹ßµ¿ ¸·À½.
-		//if ( IsWhereServiceArea( ConstServiceArea_Korea ) == false ) //080105 ½ºÆĞ¼È ¿ÀÇÂ 
+		//KHY - 0816 - NHN ìš”ìˆ ë¨í”„ ìë™ë°œë™ ë§‰ìŒ.
+		//if ( IsWhereServiceArea( ConstServiceArea_Korea ) == false ) //080105 ìŠ¤íŒ¨ì…œ ì˜¤í”ˆ 
 		SpecialQuestAction();
 
-		//KHY - 0115 ¹ß·»Å¸ÀÎµ¥ÀÌ ÀÌº¥Æ®.
+		//KHY - 0115 ë°œë Œíƒ€ì¸ë°ì´ ì´ë²¤íŠ¸.
 		ValentineEventGiveItemAction();
 
-		//KHY - 0218 È­ÀÌÆ®µ¥ÀÌ ÀÌº¥Æ®.
+		//KHY - 0218 í™”ì´íŠ¸ë°ì´ ì´ë²¤íŠ¸.
 		WhiteEventGiveItemAction();
 
 		//------------------------------
-		// ÇÒ·ÎÀ© ÀÌº¥Æ® - ¿ä¼ú·¥ÇÁ Áö±Ş - by LEEKH 2007.10.24
-		// 1ºĞ ÁÖ±â·Î Ã¼Å©
+		// í• ë¡œìœˆ ì´ë²¤íŠ¸ - ìš”ìˆ ë¨í”„ ì§€ê¸‰ - by LEEKH 2007.10.24
+		// 1ë¶„ ì£¼ê¸°ë¡œ ì²´í¬
 		//------------------------------
 		if( m_clUpdateTimer_Minute.IsTimed(::GetTickCount()) )
 		{
@@ -2855,16 +2859,16 @@ BOOL cltServer::ServerAction()
 					siItemNum = 2;
 				}
 
-				// ÀÌº¥Æ® ±â°£ Ã¼Å©
+				// ì´ë²¤íŠ¸ ê¸°ê°„ ì²´í¬
 				GetLocalTime(&CurrentTime);
 				if(TimeInBounds(&CurrentTime, &EventStart, &EventEnd))
 				{
-					// Á¤°¢¿¡ ¾ÆÀÌÅÛ Áö±Ş - 1ºĞ ¸¶´Ù ¾÷µ¥ÀÌÆ® ÇÏ±â¶§¹®¿¡ 0ºĞ¿¡ Áö±ŞÇÏ¸é µÈ´Ù.
+					// ì •ê°ì— ì•„ì´í…œ ì§€ê¸‰ - 1ë¶„ ë§ˆë‹¤ ì—…ë°ì´íŠ¸ í•˜ê¸°ë•Œë¬¸ì— 0ë¶„ì— ì§€ê¸‰í•˜ë©´ ëœë‹¤.
 					if(CurrentTime.wMinute == 0)
 					{
 						SI16 itemunique = ITEMUNIQUE(13025);
 
-						//¼öÁ¤ : ÀÏº»Àº 30·¹º§ºÎÅÍ Áö±ŞÇÏ°Ô ÇÏ°í, ´ë¸¸Àº 1·¹º§ºÎÅÍ Áö±ŞÇÏ°Ô ÇÔ (PCK : 07.10.29)
+						//ìˆ˜ì • : ì¼ë³¸ì€ 30ë ˆë²¨ë¶€í„° ì§€ê¸‰í•˜ê²Œ í•˜ê³ , ëŒ€ë§Œì€ 1ë ˆë²¨ë¶€í„° ì§€ê¸‰í•˜ê²Œ í•¨ (PCK : 07.10.29)
 						if(pclClient->IsWhereServiceArea(ConstServiceArea_Japan))
 						{
 							pclCM->GiveItem(0, itemunique, siItemNum, GIVEITEM_MODE_MINLEVEL, INPUTITEMPERSON_OPTION_MASTER, 0, 0, 30);
@@ -2882,7 +2886,7 @@ BOOL cltServer::ServerAction()
 						}
 						else if(pclClient->IsWhereServiceArea(ConstServiceArea_Korea))
 						{
-							if(CurrentTime.wHour == 19)// ½ºÆĞ¼ÈÀº 19½Ã°¡ µÇ¸é ¿ä¼ú·¥ÇÁ Áö±İ 30·¾ºÎÅÍ Áö±İ [07.01.07 ¼Õ¼º¿õ]
+							if(CurrentTime.wHour == 19)// ìŠ¤íŒ¨ì…œì€ 19ì‹œê°€ ë˜ë©´ ìš”ìˆ ë¨í”„ ì§€ê¸ˆ 30ë ™ë¶€í„° ì§€ê¸ˆ [07.01.07 ì†ì„±ì›…]
 							{
 								pclCM->GiveItem(0, itemunique, siItemNum, GIVEITEM_MODE_MINLEVEL, INPUTITEMPERSON_OPTION_MASTER, 0, 0,30);
 							}
@@ -2893,15 +2897,15 @@ BOOL cltServer::ServerAction()
 		}
 
 		//------------------------------
-		// ÈæÀÇ ±º´Ü
+		// í‘ì˜ êµ°ë‹¨
 		//------------------------------
-		// by LEEKH 2008-04-18 - Á¦ÇÑ Á¶°Ç »èÁ¦
-		//if ( pclTime && pclTime->clDate.uiYear > 1 ) // °ÔÀÓ ½Ã°£À¸·Î ÃÖ¼Ò 2³âºÎÅÍ
+		// by LEEKH 2008-04-18 - ì œí•œ ì¡°ê±´ ì‚­ì œ
+		//if ( pclTime && pclTime->clDate.uiYear > 1 ) // ê²Œì„ ì‹œê°„ìœ¼ë¡œ ìµœì†Œ 2ë…„ë¶€í„°
 		{
-			if(siServiceArea == ConstServiceArea_China) // Áß±¹ ¼­ºñ½º
+			if(siServiceArea == ConstServiceArea_China) // ì¤‘êµ­ ì„œë¹„ìŠ¤
 			{
 				bool bwarswitch = false;
-				// ÈæÀÇ±º´Ü ÀüÀïÀº ±İÅä Àú³á 8½Ã¿¡ ÇÑ´Ù.
+				// í‘ì˜êµ°ë‹¨ ì „ìŸì€ ê¸ˆí†  ì €ë… 8ì‹œì— í•œë‹¤.
 				if( ( sTime.wDayOfWeek == 5 || sTime.wDayOfWeek ==6 ) && 
 					( sTime.wHour == 20 && sTime.wMinute < 5 ) )
 				{
@@ -2916,13 +2920,13 @@ BOOL cltServer::ServerAction()
 					}
 				}
 			}
-			else if(siServiceArea == ConstServiceArea_Korea) // ÇÑ±¹ ¼­ºñ½º
+			else if(siServiceArea == ConstServiceArea_Korea) // í•œêµ­ ì„œë¹„ìŠ¤
 			{
 				bool bwarswitch = false;
 
 				if(pclClient->IsCountrySwitch(Switch_BlackWarReform))
 				{
-					//[¼öÁ¤ : È²Áø¼º 2008. 5. 19 => ÈæÀÇ ±º´Ü °³ÆíÇÏ¸é¼­ ÇÑ±¹ ¹ßµ¿½Ã°£ º¯°æ. ¸ÅÀÏ 20½ÃÀÌ¸é¼­ 5ºĞ ÀÌ³»¿¡.]
+					//[ìˆ˜ì • : í™©ì§„ì„± 2008. 5. 19 => í‘ì˜ êµ°ë‹¨ ê°œí¸í•˜ë©´ì„œ í•œêµ­ ë°œë™ì‹œê°„ ë³€ê²½. ë§¤ì¼ 20ì‹œì´ë©´ì„œ 5ë¶„ ì´ë‚´ì—.]
 					if( sTime.wHour == 20 && sTime.wMinute < 5)
 					{
 						bwarswitch = true;
@@ -2930,7 +2934,7 @@ BOOL cltServer::ServerAction()
 				}
 				else
 				{
-					// ÈæÀÇ±º´Ü ÀüÀïÀº ¸ÅÀÏ 17½Ã, 21½Ã
+					// í‘ì˜êµ°ë‹¨ ì „ìŸì€ ë§¤ì¼ 17ì‹œ, 21ì‹œ
 					if(  sTime.wHour == 17 && sTime.wMinute < 5 || sTime.wHour == 21 && sTime.wMinute < 5 )
 					{
 						bwarswitch = true;	
@@ -2945,10 +2949,10 @@ BOOL cltServer::ServerAction()
 					}
 				}
 			}
-			else if(siServiceArea == ConstServiceArea_USA) // ¹Ì±¹ ¼­ºñ½º
+			else if(siServiceArea == ConstServiceArea_USA) // ë¯¸êµ­ ì„œë¹„ìŠ¤
 			{
 				bool bwarswitch = false;
-				// ÈæÀÇ±º´Ü ÀüÀïÀº ¸ÅÁÖ ¼ö, Åä, ÀÏ¿äÀÏ 12½Ã, 18½Ã
+				// í‘ì˜êµ°ë‹¨ ì „ìŸì€ ë§¤ì£¼ ìˆ˜, í† , ì¼ìš”ì¼ 12ì‹œ, 18ì‹œ
 				if( ((sTime.wDayOfWeek == 6 ) || (sTime.wDayOfWeek == 0 ) || (sTime.wDayOfWeek == 3 ))	&&
 					( sTime.wHour == 12 && sTime.wMinute < 5 || sTime.wHour == 18 && sTime.wMinute < 5 ) )
 				{
@@ -2963,7 +2967,7 @@ BOOL cltServer::ServerAction()
 					}
 				}
 			}
-			else if(siServiceArea == ConstServiceArea_Taiwan) // ´ë¸¸ ¼­ºñ½º
+			else if(siServiceArea == ConstServiceArea_Taiwan) // ëŒ€ë§Œ ì„œë¹„ìŠ¤
 			{
 				bool bwarswitch = false;
 
@@ -2975,7 +2979,7 @@ BOOL cltServer::ServerAction()
 				if( sTime.wDayOfWeek == 0 && sTime.wHour == 20 && sTime.wMinute >= 30 && sTime.wMinute < 35 )
 					bTime = true;
 
-				// ÈæÀÇ±º´Ü ÀüÀïÀº ¸ÅÁÖ Åä¿äÀÏ, ÀÏ¿äÀÏ ¿ÀÈÄ 8½Ã 30ºĞ
+				// í‘ì˜êµ°ë‹¨ ì „ìŸì€ ë§¤ì£¼ í† ìš”ì¼, ì¼ìš”ì¼ ì˜¤í›„ 8ì‹œ 30ë¶„
 				if( bTime )
 				{
 					bwarswitch = true;
@@ -2989,7 +2993,7 @@ BOOL cltServer::ServerAction()
 					}
 				}
 			}
-			else if ( ConstServiceArea_Japan == siServiceArea ) // ÀÏº»
+			else if ( ConstServiceArea_Japan == siServiceArea ) // ì¼ë³¸
 			{
 				if ( IsCountrySwitch(Switch_Server_Event) && pclEventTimeManager->InEventTime(TEXT("GoonzuDay_Week"), &sTime) )
 				{
@@ -3010,27 +3014,27 @@ BOOL cltServer::ServerAction()
 						}
 					}
 
-				}	// if ( IsCountrySwitch(Switch_Server_Event) ) Á¾·á
-			}	// else if ( ConstServiceArea_Japan == siServiceArea )	Á¾·á
+				}	// if ( IsCountrySwitch(Switch_Server_Event) ) ì¢…ë£Œ
+			}	// else if ( ConstServiceArea_Japan == siServiceArea )	ì¢…ë£Œ
 		}
 
 
 		WRITE_MEMLOG( 120, 17, 0, 0 );
 
 		//-------------------------------
-		// ÀüÅõ º¸³Ê½º Å¸ÀÓ. 
+		// ì „íˆ¬ ë³´ë„ˆìŠ¤ íƒ€ì„. 
 		//-------------------------------
 		BattleBonusTimeAction();
 
 		//------------------------------
-		// Á¦Á¶ º¸³Ê½º Å¸ÀÓ 
+		// ì œì¡° ë³´ë„ˆìŠ¤ íƒ€ì„ 
 		//------------------------------
 		MakeBonusTimeAction();
 
 		WRITE_MEMLOG( 120, 18, 0, 0 );
 
 		//-------------------------------
-		//cyj ÁÖÁÖÃÑÈ¸ Á¤º¸ ´º½ºÀÚ¸·À¸·Î ¾Ë¸²
+		//cyj ì£¼ì£¼ì´íšŒ ì •ë³´ ë‰´ìŠ¤ìë§‰ìœ¼ë¡œ ì•Œë¦¼
 		//-------------------------------
 		TCHAR *pText, *pTitle;
 		TCHAR buf[256];
@@ -3054,7 +3058,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//-------------------------------
-		//cyj ÈæÀÇ±º´Ü Á¤º¸ ´º½ºÀÚ¸·À¸·Î ¾Ë¸²
+		//cyj í‘ì˜êµ°ë‹¨ ì •ë³´ ë‰´ìŠ¤ìë§‰ìœ¼ë¡œ ì•Œë¦¼
 		//-------------------------------
 		if (TABS(sTime.wHour - dwBlackArmyNewsHour ) >= BLACKARMY_NEWS_INTERVAL) 
 		{
@@ -3092,14 +3096,14 @@ BOOL cltServer::ServerAction()
 
 
 		//-------------------------------
-		// °ø¼ºÀü Å¸ÀÓ 
+		// ê³µì„±ì „ íƒ€ì„ 
 		//-------------------------------
 
-		// °ø¼ºÀü ºÀÀÎ ÁßÀÌ ¾Æ´Ï¶ó¸é
+		// ê³µì„±ì „ ë´‰ì¸ ì¤‘ì´ ì•„ë‹ˆë¼ë©´
 
 		if(bForceStopVillageWarProcess == false)
 		{
-			bool	bInvalidTime = false;		// ¼³Á¤ ½Ã°£ Ã¼Å©
+			bool	bInvalidTime = false;		// ì„¤ì • ì‹œê°„ ì²´í¬
 			if( dwVillageWarStartHour  <= 0 && dwVillageWarStartMin  <= 0 &&
 				dwVillageWarFinishHour <= 0 && dwVillageWarFinishMin <= 0 )
 			{
@@ -3127,16 +3131,16 @@ BOOL cltServer::ServerAction()
 			{				
 				bVillageWarSwitch = true;
 
-				// ÀüÃ¼ À¯Àú¿¡°Ô ¾Ë¸² ¸Ş½ÃÁö¸¦ º¸³½´Ù. 
+				// ì „ì²´ ìœ ì €ì—ê²Œ ì•Œë¦¼ ë©”ì‹œì§€ë¥¼ ë³´ë‚¸ë‹¤. 
 				pText = GetTxtFromMgr(5737);
 				SendNoticeMsg(-1, 0, 0, pText);
 
 
 				dwVillageWarNewsMin = sTime.wMinute + VILLAGEWAR_NEWS_INTERVAL;
-				//cyj °ø¼ºÀü ½ÃÀÛ ÀÚ¸· ¹Ù·Î ³ª¿Àµµ·Ï ¼³Á¤
+				//cyj ê³µì„±ì „ ì‹œì‘ ìë§‰ ë°”ë¡œ ë‚˜ì˜¤ë„ë¡ ì„¤ì •
 				dwSpecialNews = CurrentClock + 60001; 
 
-				// ´çÀÏ °ø¼ºÀü Àû´ë ¸¶À» Á¤º¸°¡ ¾÷µ¥ÀÌÆ® µÇ¾îÀÖÁö ¾Ê´Ù¸é ¾÷µ¥ÀÌÆ®.
+				// ë‹¹ì¼ ê³µì„±ì „ ì ëŒ€ ë§ˆì„ ì •ë³´ê°€ ì—…ë°ì´íŠ¸ ë˜ì–´ìˆì§€ ì•Šë‹¤ë©´ ì—…ë°ì´íŠ¸.
 
 				cltDate clToday;
 				clToday.uiYear = sTime.wYear - 2000;
@@ -3171,10 +3175,10 @@ BOOL cltServer::ServerAction()
 			{
 				bVillageWarSwitch = false;
 
-				// ¸ğµç ¸¶À»ÀÇ ¼ºÈ²½ÅÀÇ »óÅÂ¸¦ ÀúÀåÇÑ´Ù.
+				// ëª¨ë“  ë§ˆì„ì˜ ì„±í™©ì‹ ì˜ ìƒíƒœë¥¼ ì €ì¥í•œë‹¤.
 				pclVillageManager->SetAllVillageGodtoDB();
 
-				// ÀüÃ¼ À¯Àú¿¡°Ô ¾Ë¸² ¸Ş½ÃÁö¸¦ º¸³½´Ù. 
+				// ì „ì²´ ìœ ì €ì—ê²Œ ì•Œë¦¼ ë©”ì‹œì§€ë¥¼ ë³´ë‚¸ë‹¤. 
 				pText = GetTxtFromMgr(5738);
 				SendNoticeMsg(-1, 0, 0, pText);
 
@@ -3182,7 +3186,7 @@ BOOL cltServer::ServerAction()
 				cltMsg clMsg(GAMEMSG_RESPONSE_WARVILLAGE, 	sizeof(clWarVillage), (BYTE*)&clWarVillage);
 				pclCM->SendAllPersonMsg((sPacketHeader*)&clMsg);
 
-				//ÀüÀïÀ» ÇÑ ¸¶À»µéÀº ¼±ÀüÆ÷°í Ãë¼Ò Çü½ÄÀ¸·Î °ø¼ºÁ¤º¸¸¦ ¾ø¾Ú.
+				//ì „ìŸì„ í•œ ë§ˆì„ë“¤ì€ ì„ ì „í¬ê³  ì·¨ì†Œ í˜•ì‹ìœ¼ë¡œ ê³µì„±ì •ë³´ë¥¼ ì—†ì•°.
 
 				NDate clCurDate;
 				clCurDate.SetDate(sTime.wYear,sTime.wMonth,sTime.wDay);
@@ -3200,7 +3204,7 @@ BOOL cltServer::ServerAction()
 			bVillageWarSwitch = false;
 		}
 
-		if ( IsCountrySwitch(Switch_RaccoonEvent_Change_Goonzu) )// [¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ 2009-10
+		if ( IsCountrySwitch(Switch_RaccoonEvent_Change_Goonzu) )// [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½ 2009-10
 		{
 			if( pclGoonzuKingGuriEventManager )
 			{
@@ -3215,7 +3219,7 @@ BOOL cltServer::ServerAction()
 			}
 		}
 
-		//KHY - 1113 - Å©¸®½º¸¶½º ÀÌº¥Æ® - ÁöÅ©ÀÇ »êÅ¸ ¶óÄï.
+		//KHY - 1113 - í¬ë¦¬ìŠ¤ë§ˆìŠ¤ ì´ë²¤íŠ¸ - ì§€í¬ì˜ ì‚°íƒ€ ë¼ì¿¤.
 		if( pclEventTimeManager->InEventTime("ChristmasEvent", &sTime) )
 		{
 			if( pclSantaRaccoon )
@@ -3224,7 +3228,7 @@ BOOL cltServer::ServerAction()
 			}
 		}
 
-		// [¿µÈÆ] °áÈ¥ ½Ã½ºÅÛ
+		// [ì˜í›ˆ] ê²°í˜¼ ì‹œìŠ¤í…œ
 		if ( IsCountrySwitch(Switch_WeddingSystem) )
 		{
 			if ( m_pclMarriageMgr )
@@ -3235,7 +3239,7 @@ BOOL cltServer::ServerAction()
 
 		/////////////////////////////////////////////////////////////////////////////////////////////////////
 		//
-		// ÀÚµ¿ ¹è´ç ½Ç½Ã
+		// ìë™ ë°°ë‹¹ ì‹¤ì‹œ
 		////////////////////////////////////////////////////////////////////////////////////////////////////
 		if( bAutoPayDividend == true )
 		{
@@ -3246,7 +3250,7 @@ BOOL cltServer::ServerAction()
 					SI32 i;
 					for(i = 1;i < MAX_VILLAGE_NUMBER;i++)
 					{
-						// [¿µÈÆ] ÃÊº¸ÀÚ ¸¶À» : ÃÊº¸ÀÚ ¸¶À»Àº ÀÚµ¿À¸·Î ÁÖÁÖ´çÀ» ÇÏÁö ¾Ê´Â´Ù
+						// [ì˜í›ˆ] ì´ˆë³´ì ë§ˆì„ : ì´ˆë³´ì ë§ˆì„ì€ ìë™ìœ¼ë¡œ ì£¼ì£¼ë‹¹ì„ í•˜ì§€ ì•ŠëŠ”ë‹¤
 						if ( pclClient->IsCountrySwitch(Switch_TutorialVillage) )
 						{
 							if ( Const_Beginner_Village == i )
@@ -3261,13 +3265,13 @@ BOOL cltServer::ServerAction()
 							if(pStrInfo == NULL)
 								continue;
 
-							// ¹è´çµÉ ÃÑ ±İ¾×- ¸¶À» ÀÌÀÍ±İ Â÷°¨ ·çÆ¾ 1 
+							// ë°°ë‹¹ë  ì´ ê¸ˆì•¡- ë§ˆì„ ì´ìµê¸ˆ ì°¨ê° ë£¨í‹´ 1 
 							SI64 tempDividendMoney = pStrInfo->clCityhallStrInfo.clProfitMoney.itMoney * 9/ 10;
 
 							if( tempDividendMoney < MIN_AUTODIVIEND_MONEY )
 								continue;
 
-							// 1. ÁÖÁÖ°¡ ¸ÔÀ» ºĞ·®
+							// 1. ì£¼ì£¼ê°€ ë¨¹ì„ ë¶„ëŸ‰
 							if( pStrInfo->clCityhallStrInfo.siTotalStockAmount <= 0 )
 								continue;
 							cltMoney tempStockDividendMoney;
@@ -3276,7 +3280,7 @@ BOOL cltServer::ServerAction()
 							if( tempStockDividendMoney.itMoney / pStrInfo->clCityhallStrInfo.siTotalStockAmount <=0 )
 								continue;
 
-							// 2. ÁÖ¹ÎÀÌ ¸ÔÀ» ºĞ·®
+							// 2. ì£¼ë¯¼ì´ ë¨¹ì„ ë¶„ëŸ‰
 							if( pStrInfo->clCityhallStrInfo.siResidentNum <= 0 )
 								continue;
 
@@ -3286,16 +3290,16 @@ BOOL cltServer::ServerAction()
 							if( tempResidentDividendMoney.itMoney / pStrInfo->clCityhallStrInfo.siResidentNum <=0 )
 								continue;
 
-							// 3. ¿Õ½Ç ¼¼±İ ³³ºÎ
+							// 3. ì™•ì‹¤ ì„¸ê¸ˆ ë‚©ë¶€
 							cltMoney tempTaxDividendMoney;
 							tempTaxDividendMoney.Set( tempDividendMoney * 9 / 100 );
 
 							if( tempTaxDividendMoney.itMoney <= 0 )
 								continue;
 
-							// 4. ´ëÇà¼ö ¿ù±Ş
+							// 4. ëŒ€í–‰ìˆ˜ ì›”ê¸‰
 							SI64 tempChiefDividendMoney = tempDividendMoney * 5 / 100;
-							// 5. ±ºÁÖ ¿ù±Ş
+							// 5. êµ°ì£¼ ì›”ê¸‰
 							SI64 tempKingDividendMoney = tempDividendMoney * 1 / 100;
 
 							SI64 tempAllMoney = tempStockDividendMoney.itMoney + 
@@ -3324,7 +3328,7 @@ BOOL cltServer::ServerAction()
 			}
 		}
 
-		// ³¯Â¥°¡ º¯°æµÇ¸é ¸ğµç À¯ÀúÀÇ ¸¶À» °ø¼ºÀü ÀüÀûÀ» ÃÊ±âÈ­ ÇÑ´Ù.
+		// ë‚ ì§œê°€ ë³€ê²½ë˜ë©´ ëª¨ë“  ìœ ì €ì˜ ë§ˆì„ ê³µì„±ì „ ì „ì ì„ ì´ˆê¸°í™” í•œë‹¤.
 		if(sTime.wDay != siLastVillageWarKillNumClearDay )
 		{
 			SI32 CharID = 0;
@@ -3355,7 +3359,7 @@ BOOL cltServer::ServerAction()
 			bProcessDB_WealthRank_NEED = false;
 		}
 
-		// DB¿¡¼­ ÀÚ»ê¼øÀ§¸¦ °è»êÇÏµµ·Ï ÇÑ´Ù. ¿ÀÀü 6½Ã 30ºĞ
+		// DBì—ì„œ ìì‚°ìˆœìœ„ë¥¼ ê³„ì‚°í•˜ë„ë¡ í•œë‹¤. ì˜¤ì „ 6ì‹œ 30ë¶„
 		if(sTime.wHour == 6 && sTime.wMinute == 30 )
 		{
 			if(bProcessDB_WealthRank_NEED == true)
@@ -3370,11 +3374,11 @@ BOOL cltServer::ServerAction()
 		{
 			bProcessDB_WealthRank_NEED = true;
 		}
-		// DB¿¡¼­ ÃÑÅëÈ­·®À» °è»êÇÏµµ·Ï ÇÑ´Ù. ¿ÀÀü 7½Ã 15ºĞ
+		// DBì—ì„œ ì´í†µí™”ëŸ‰ì„ ê³„ì‚°í•˜ë„ë¡ í•œë‹¤. ì˜¤ì „ 7ì‹œ 15ë¶„
 		SI32 siHour		= 7;
 		SI32 siMinute	= 15;
 
-		// ¹Ì±¹Àº 0½Ã
+		// ë¯¸êµ­ì€ 0ì‹œ
 		if( siServiceArea == ConstServiceArea_USA )
 		{
 			siHour		= 0;
@@ -3387,7 +3391,7 @@ BOOL cltServer::ServerAction()
 				sDBRequest_DBSystemInfo clMsg( 0, 0, DBSYSTEMINFO_CALCULATE_TOTALMONEY,sTime);
 				pclGameDBProcess->SendMsg( DBSELECT_SYSTEM, (sPacketHeader *)&clMsg);		
 
-				// °è»êµÈ ÅëÈ­·®À» ¿äÃ»ÇÑ´Ù.
+				// ê³„ì‚°ëœ í†µí™”ëŸ‰ì„ ìš”ì²­í•œë‹¤.
 				sDBRequest_DBSystemInfo clMsgReq( 0, 0, DBSYSTEMINFO_GET_TOTALMONEY,sTime);
 				pclGameDBProcess->SendMsg( DBSELECT_SYSTEM, (sPacketHeader *)&clMsgReq);		
 
@@ -3401,7 +3405,7 @@ BOOL cltServer::ServerAction()
 		{
 			bProcessDB_TotalMoney_NEED = true ;
 		}
-		// DB¿¡¼­ ÃÑ¹é¼º¼ö(ÃÑÄ³¸¯ÅÍ¼ö)¸¦ °è»êÇÏµµ·Ï ÇÑ´Ù. ¿ÀÀü 7½Ã 20ºĞ
+		// DBì—ì„œ ì´ë°±ì„±ìˆ˜(ì´ìºë¦­í„°ìˆ˜)ë¥¼ ê³„ì‚°í•˜ë„ë¡ í•œë‹¤. ì˜¤ì „ 7ì‹œ 20ë¶„
 		if ( sTime.wHour == 7 && sTime.wMinute == 20 )
 		{
 			if ( bProcessDB_TotalChar_NEED == true )
@@ -3419,11 +3423,11 @@ BOOL cltServer::ServerAction()
 
 		/////////////////////////////////////////////////////////////////////////////////////////////////////
 		//
-		// ´çÀÏ °ø¼º Á¤º¸¸¦ ¼³Á¤ÇÑÈÄ Á¢¼ÓÇÑ ¸ğµç Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ¾Ë·Á ¾÷µ¥ÀÌÆ® ½ÃÅ²´Ù.
-		// ÀÌÈÄ Á¢¼ÓÇÏ´Â Å¬¶óÀÌ¾ğÆ®´Â ¾÷µ¥ÀÌÆ® µÈ Á¤º¸¸¦ ¹Ş´Â´Ù.
+		// ë‹¹ì¼ ê³µì„± ì •ë³´ë¥¼ ì„¤ì •í•œí›„ ì ‘ì†í•œ ëª¨ë“  í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ì•Œë ¤ ì—…ë°ì´íŠ¸ ì‹œí‚¨ë‹¤.
+		// ì´í›„ ì ‘ì†í•˜ëŠ” í´ë¼ì´ì–¸íŠ¸ëŠ” ì—…ë°ì´íŠ¸ ëœ ì •ë³´ë¥¼ ë°›ëŠ”ë‹¤.
 		////////////////////////////////////////////////////////////////////////////////////////////////////
 
-		// °ø¼ºÀü ºÀÀÎ
+		// ê³µì„±ì „ ë´‰ì¸
 
 
 		if ( sTime.wHour == 6 && sTime.wMinute == 30 )
@@ -3441,8 +3445,8 @@ BOOL cltServer::ServerAction()
 		}
 
 		////////////////////////////////////////////////////////////////////////////////////
-		// ±ºÁÖ¿¡°Ô ¿ªÂüÀ¸·Î ³×ÀÙÅ¬·Î¹ö¸¦ Á¦°øÇÑ´Ù
-		// ÇöÀç »ç¿ëÇÏ°í ÀÖ´Â ³×ÀÙÅ¬·Î¹ö¸¦ Á¦°øÇÑ´Ù. - by LEEKH 2008-08-18
+		// êµ°ì£¼ì—ê²Œ ì—­ì°¸ìœ¼ë¡œ ë„¤ìí´ë¡œë²„ë¥¼ ì œê³µí•œë‹¤
+		// í˜„ì¬ ì‚¬ìš©í•˜ê³  ìˆëŠ” ë„¤ìí´ë¡œë²„ë¥¼ ì œê³µí•œë‹¤. - by LEEKH 2008-08-18
 		////////////////////////////////////////////////////////////////////////////////////
 		static SI32 lastGoonzuItemGiveDay = -1;
 		if( sTime.wDay != lastGoonzuItemGiveDay && sTime.wHour == 0 && sTime.wMinute == 0 )
@@ -3464,7 +3468,7 @@ BOOL cltServer::ServerAction()
 
 		/////////////////////////////////////////////////////////////////////////////////////////////////////
 		//
-		// ¸¶À» Á¡¼ö¸¦ °è»êÇÑ´Ù
+		// ë§ˆì„ ì ìˆ˜ë¥¼ ê³„ì‚°í•œë‹¤
 		////////////////////////////////////////////////////////////////////////////////////////////////////
 		if(sTime.wHour == 7 && sTime.wMinute == 30 )
 		{
@@ -3477,7 +3481,7 @@ BOOL cltServer::ServerAction()
 				{
 					userindex++;
 
-					// ¸ó½ºÅÍ´Â »«´Ù!!
+					// ëª¬ìŠ¤í„°ëŠ” ëº€ë‹¤!!
 					if ( IsPC(userid) == false )
 						continue;
 
@@ -3487,12 +3491,12 @@ BOOL cltServer::ServerAction()
 					cltCharServer* pclchar = (cltCharServer*)pclCM->CR[userid];
 
 					//-------------------------------------
-					// °ÔÀÓ ½Ã°£À» ±¸ÇÑ´Ù. 
+					// ê²Œì„ ì‹œê°„ì„ êµ¬í•œë‹¤. 
 					//-------------------------------------
 					pclchar->CalcPlayTime();
 
 					//-------------------------------------
-					// °¡ÀÔµÈ ¸¶qÀ»ÀÌ ÀÖ´Ù¸é ½Ã°£À» DB·Î º¸³½´Ù
+					// ê°€ì…ëœ ë§ˆqì„ì´ ìˆë‹¤ë©´ ì‹œê°„ì„ DBë¡œ ë³´ë‚¸ë‹¤
 					//-------------------------------------
 					if(pclchar->pclCI->clBI.siHomeVillage > 0 && pclchar->pclCI->clBI.siHomeVillage <= CUR_VILLAGE_LIMIT)
 					{
@@ -3541,7 +3545,7 @@ BOOL cltServer::ServerAction()
 			bProcessDB_TotalVillageScore_NEED = true;
 		}
 
-		// DB¿¡¼­ ÆÇ¼­µéÀÇ Á¤º¸¸¦ ¼­¹ö·Î ¾÷µ¥ÀÌÆ®½ÃÄÑÁØ´Ù. ¿ÀÀü 7½Ã 35ºĞ
+		// DBì—ì„œ íŒì„œë“¤ì˜ ì •ë³´ë¥¼ ì„œë²„ë¡œ ì—…ë°ì´íŠ¸ì‹œì¼œì¤€ë‹¤. ì˜¤ì „ 7ì‹œ 35ë¶„
 		if ( sTime.wHour == 7 && sTime.wMinute == 35 )
 		{
 			if ( bProcessDB_GetMinister_NEED == true && pclMinisterMgr )
@@ -3553,7 +3557,7 @@ BOOL cltServer::ServerAction()
 		{
 			bProcessDB_GetMinister_NEED = true ;
 		}
-		// ÀÚÁ¤¿¡ Ä³¸¯ÅÍ »ı¼º ¹× »èÁ¦ ¼ıÀÚ ÃÊ±âÈ­ÇØÁØ´Ù.
+		// ìì •ì— ìºë¦­í„° ìƒì„± ë° ì‚­ì œ ìˆ«ì ì´ˆê¸°í™”í•´ì¤€ë‹¤.
 		if ( sTime.wHour == 0 && sTime.wMinute == 0 )
 		{
 			if ( bProcess_InitCalcCharNum == true )
@@ -3569,7 +3573,7 @@ BOOL cltServer::ServerAction()
 			bProcess_InitCalcCharNum = true ;
 		}
 
-		// ÀÚÁ¤¿¡ ÀÌº¥Æ® °ü·ÃÀ» ÃÊ±âÈ­ÇØÁØ´Ù.
+		// ìì •ì— ì´ë²¤íŠ¸ ê´€ë ¨ì„ ì´ˆê¸°í™”í•´ì¤€ë‹¤.
 		if ( sTime.wHour == 0 && sTime.wMinute == 1 )
 		{
 			if ( bProcess_InitGameEvent == true )
@@ -3587,7 +3591,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 20, 0, 0 );
 
 		//----------------------------
-		// °øÁö 
+		// ê³µì§€ 
 		//----------------------------
 		if(pclNoticeManager)
 		{
@@ -3604,7 +3608,7 @@ BOOL cltServer::ServerAction()
 			pclBlackArmyManager->Action();
 		}
 
-		//	[Á¾È£] 20090527 ÅëÈ­·® Á¶Àı ¸Å´ÏÀú Action
+		//	[ì¢…í˜¸] 20090527 í†µí™”ëŸ‰ ì¡°ì ˆ ë§¤ë‹ˆì € Action
 		if(IsCountrySwitch(Switch_BalanceCurrency) == true)
 		{
 			if(m_pclBalanceCurrencyMgr != NULL)
@@ -3612,7 +3616,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//-----------------------------------
-		// [Áö¿¬] º¹ºÒº¹ °ÔÀÓ ¸Ş´ÏÁ® Action
+		// [ì§€ì—°] ë³µë¶ˆë³µ ê²Œì„ ë©”ë‹ˆì ¸ Action
 		//-----------------------------------
 		if(IsCountrySwitch(Switch_BokBulBok)  == true )
 		{
@@ -3620,7 +3624,7 @@ BOOL cltServer::ServerAction()
 				m_pServer_BBBMgr->Action(); //CServer_BBBMgr
 		}
 
-		// [Áö¿¬] ÆÄÆ¼¸ÅÄª ¸Å´ÏÀú (¼­¹ö)
+		// [ì§€ì—°] íŒŒí‹°ë§¤ì¹­ ë§¤ë‹ˆì € (ì„œë²„)
 		if ( true == IsCountrySwitch(Switch_PartyQuest_PartyMatching) )
 		{
 			if ( NULL != m_pServer_PartyMatchingMgr )
@@ -3699,12 +3703,12 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 21, 0, 0 );
 
 		//--------------------------
-		// ÁÖ½Ä 
+		// ì£¼ì‹ 
 		//--------------------------
 		pclStockDistributionMgr->Action();
 
 		//--------------------------
-		// ¸ó½ºÅÍ ¼±È£µµ Á¶»ç. 
+		// ëª¬ìŠ¤í„° ì„ í˜¸ë„ ì¡°ì‚¬. 
 		//--------------------------
 		if(GetFrame() % 5000  == 0)
 		{
@@ -3714,12 +3718,12 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 22, 0, 0 );
 
 		//------------------------------
-		// »õ·Î¿î ½Å¹® ±â»ç¸¦ ¿äÃ»ÇÑ´Ù. 
+		// ìƒˆë¡œìš´ ì‹ ë¬¸ ê¸°ì‚¬ë¥¼ ìš”ì²­í•œë‹¤. 
 		//------------------------------
 		if(GetFrame() % 2000 == 0)
 		{
 #ifdef _DEBUG
-			// ÃÖÃÊ·Î ½Ã°£À» ¾ò¾î¿À´Â °ÍÀÌ¶ó¸é, 
+			// ìµœì´ˆë¡œ ì‹œê°„ì„ ì–»ì–´ì˜¤ëŠ” ê²ƒì´ë¼ë©´, 
 			if(sLastNewsTime.wYear == 0)
 			{
 				sLastNewsTime = sTime;
@@ -3732,7 +3736,7 @@ BOOL cltServer::ServerAction()
 #endif
 			if( siServiceArea == ConstServiceArea_Japan )
 			{
-				// ÃÖÃÊ·Î ½Ã°£À» ¾ò¾î¿À´Â °ÍÀÌ¶ó¸é, 
+				// ìµœì´ˆë¡œ ì‹œê°„ì„ ì–»ì–´ì˜¤ëŠ” ê²ƒì´ë¼ë©´, 
 				if(sLastNewsTime.wYear == 0)
 				{
 					sLastNewsTime = sTime;
@@ -3746,7 +3750,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//-------------------------------------------
-		// ¿©°¢ÀÇ ÁÖ½Ä »óÈ²À» Å¬¶óÀÌ¾ğÆ®·Î Åëº¸ÇÑ´Ù.
+		// ì—¬ê°ì˜ ì£¼ì‹ ìƒí™©ì„ í´ë¼ì´ì–¸íŠ¸ë¡œ í†µë³´í•œë‹¤.
 		//-------------------------------------------
 		static SI32 stockvillageunique = 1;
 		if(GetFrame() % 100 == 0)
@@ -3758,12 +3762,12 @@ BOOL cltServer::ServerAction()
 			if(pclStrInfo && pclStrInfo->clCityhallStrInfo.siTotalStockAmount > 0)
 			{
 
-				// ÆÈÀÚ ÁÖ¹®Áß¿¡¼­ °¡Àå ³·Àº °¡°İÀÇ ÁÖ¹®À» Ã£´Â´Ù. 
+				// íŒ”ì ì£¼ë¬¸ì¤‘ì—ì„œ ê°€ì¥ ë‚®ì€ ê°€ê²©ì˜ ì£¼ë¬¸ì„ ì°¾ëŠ”ë‹¤. 
 				if(pclStockManager->pclOrderManager->FindLowPriceStockOrderInfo(stockvillageunique, &sellprice, &sellamount) == true)
 				{
 
 				}
-				// »çÀÚ ÁÖ¹®Áß¿¡¼­ °¡Àå ³ôÀº °¡°İÀÇ ÁÖ¹®À» Ã£´Â´Ù. 
+				// ì‚¬ì ì£¼ë¬¸ì¤‘ì—ì„œ ê°€ì¥ ë†’ì€ ê°€ê²©ì˜ ì£¼ë¬¸ì„ ì°¾ëŠ”ë‹¤. 
 				if(pclStockManager->pclOrderManager->FindHighPriceStockOrderInfo(stockvillageunique, &buyprice, &buyamount) == true)
 				{
 				}
@@ -3786,7 +3790,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 23, 0, 0 );
 
 		//-----------------------------
-		// ¿©°¢ ÁÖ¹®À» ¿äÃ»ÇÑ´Ù. 
+		// ì—¬ê° ì£¼ë¬¸ì„ ìš”ì²­í•œë‹¤. 
 		//-----------------------------
 		if(TABS(CurrentClock - dwLastStockOrderClock) > 60000)
 		{
@@ -3803,7 +3807,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//-------------------------------------
-		// °¢ ¸¶À»ÀÇ ÇöÀç »ç¿ëÀÚ ¼ö¸¦ Áı°èÇÑ´Ù. 
+		// ê° ë§ˆì„ì˜ í˜„ì¬ ì‚¬ìš©ì ìˆ˜ë¥¼ ì§‘ê³„í•œë‹¤. 
 		//-------------------------------------
 		static DWORD dwLastVillageUserNumClock = 0;
 		if(TABS(CurrentClock - dwLastVillageUserNumClock) > 10000)
@@ -3813,7 +3817,7 @@ BOOL cltServer::ServerAction()
 			pclVillageManager->GetCurrentVillageUserNum();
 
 			//-------------------------------------
-			// ·¹º§º° »ç¿ëÀÚ ¼ö¸¦ Áı°èÇÑ´Ù. 
+			// ë ˆë²¨ë³„ ì‚¬ìš©ì ìˆ˜ë¥¼ ì§‘ê³„í•œë‹¤. 
 			//-------------------------------------
 			si1To19UserNum		= 0;
 			si20To39UserNum		= 0;
@@ -3848,7 +3852,7 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 24, 0, 0 );
 
 		//-----------------------------------
-		// ¾ÆÀÌÅÛ¸¶´Ù ÃÖ¼Ò ½Ã¼¼¸¦ °è»êÇÑ´Ù. : ¸ÅºĞ 20ÃÊ¿¡ °è»ê
+		// ì•„ì´í…œë§ˆë‹¤ ìµœì†Œ ì‹œì„¸ë¥¼ ê³„ì‚°í•œë‹¤. : ë§¤ë¶„ 20ì´ˆì— ê³„ì‚°
 		//-----------------------------------
 		if( bChangeSecond && sTime.wSecond == 20 )
 		{
@@ -3856,7 +3860,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//-----------------------------------
-		// ¹°Ç° ½Ã¼¼¸¦ Á¶»çÇÑ´Ù. : ¸ÅºĞ 25ÃÊ¿¡ °è»ê
+		// ë¬¼í’ˆ ì‹œì„¸ë¥¼ ì¡°ì‚¬í•œë‹¤. : ë§¤ë¶„ 25ì´ˆì— ê³„ì‚°
 		//-----------------------------------
 		//static dwLastCalcPriceClock = 0;
 		//if(TABS(CurrentClock - dwLastCalcPriceClock) > 5000)
@@ -3866,7 +3870,7 @@ BOOL cltServer::ServerAction()
 			pclItemManager->CalcItemPrice(sTime);
 		}
 
-		// 10ºĞ¿¡ ÇÑ¹ø¾¿ ÇöÀç½Ã¼¼¸¦ Åë°è µ¥ÀÌÅÍ¿¡ ÀúÀåÇÑ´Ù.
+		// 10ë¶„ì— í•œë²ˆì”© í˜„ì¬ì‹œì„¸ë¥¼ í†µê³„ ë°ì´í„°ì— ì €ì¥í•œë‹¤.
 		if( bChangeMinute && sTime.wMinute % 10 )
 		{
 			for( SI32 i = 1; i < MAX_ITEMINFO_NUMBER; i++ )
@@ -3885,7 +3889,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		//-----------------------------------
-		// DailyQuest - Äù½ºÆ®°¡ ³¡³­ ¸®½ºÆ®´Â ³Ö¾îÁÖ°í, Àû´ç½Ã ½Ã°£ Áö³ªµµ ÇÏÁö ¾Ê´Â Äù½ºÆ®´Â ÁßÁö ½ÃÅ²ÈÄ¿¡ »õ Äù½ºÆ® ½ÃÀÛ.
+		// DailyQuest - í€˜ìŠ¤íŠ¸ê°€ ëë‚œ ë¦¬ìŠ¤íŠ¸ëŠ” ë„£ì–´ì£¼ê³ , ì ë‹¹ì‹œ ì‹œê°„ ì§€ë‚˜ë„ í•˜ì§€ ì•ŠëŠ” í€˜ìŠ¤íŠ¸ëŠ” ì¤‘ì§€ ì‹œí‚¨í›„ì— ìƒˆ í€˜ìŠ¤íŠ¸ ì‹œì‘.
 		//-----------------------------------
 		static DWORD dwDailyQuestListClock = 0;
 		if(TABS( CurrentClock - dwDailyQuestListClock ) > 1000 )
@@ -3894,19 +3898,19 @@ BOOL cltServer::ServerAction()
 			pclDailyQuestMgr->Action( CurrentClock );
 		}
 		//-----------------------------------
-		// DailyQuest2 - Äù½ºÆ®°¡ ³¡³­ ¸®½ºÆ®´Â ³Ö¾îÁÖ°í, Àû´ç½Ã ½Ã°£ Áö³ªµµ ÇÏÁö ¾Ê´Â Äù½ºÆ®´Â ÁßÁö ½ÃÅ²ÈÄ¿¡ »õ Äù½ºÆ® ½ÃÀÛ.
+		// DailyQuest2 - í€˜ìŠ¤íŠ¸ê°€ ëë‚œ ë¦¬ìŠ¤íŠ¸ëŠ” ë„£ì–´ì£¼ê³ , ì ë‹¹ì‹œ ì‹œê°„ ì§€ë‚˜ë„ í•˜ì§€ ì•ŠëŠ” í€˜ìŠ¤íŠ¸ëŠ” ì¤‘ì§€ ì‹œí‚¨í›„ì— ìƒˆ í€˜ìŠ¤íŠ¸ ì‹œì‘.
 		//-----------------------------------
 		static DWORD dwDailyQuest2ListClock = 0;
-		if(TABS( CurrentClock - dwDailyQuest2ListClock ) > 1000 )//µ¥ÀÏ¸® Äù½ºÆ® 2
+		if(TABS( CurrentClock - dwDailyQuest2ListClock ) > 1000 )//ë°ì¼ë¦¬ í€˜ìŠ¤íŠ¸ 2
 		{
 			dwDailyQuest2ListClock  = CurrentClock;
 			pclDailyQuest2Mgr->Action( CurrentClock );
 		}
 		//-----------------------------------
-		// DailyQuest3 - Äù½ºÆ®°¡ ³¡³­ ¸®½ºÆ®´Â ³Ö¾îÁÖ°í, Àû´ç½Ã ½Ã°£ Áö³ªµµ ÇÏÁö ¾Ê´Â Äù½ºÆ®´Â ÁßÁö ½ÃÅ²ÈÄ¿¡ »õ Äù½ºÆ® ½ÃÀÛ.
+		// DailyQuest3 - í€˜ìŠ¤íŠ¸ê°€ ëë‚œ ë¦¬ìŠ¤íŠ¸ëŠ” ë„£ì–´ì£¼ê³ , ì ë‹¹ì‹œ ì‹œê°„ ì§€ë‚˜ë„ í•˜ì§€ ì•ŠëŠ” í€˜ìŠ¤íŠ¸ëŠ” ì¤‘ì§€ ì‹œí‚¨í›„ì— ìƒˆ í€˜ìŠ¤íŠ¸ ì‹œì‘.
 		//-----------------------------------
 		static DWORD dwDailyQuest3ListClock = 0;
-		if(TABS( CurrentClock - dwDailyQuest3ListClock ) > 1000 )//µ¥ÀÏ¸® Äù½ºÆ® 3
+		if(TABS( CurrentClock - dwDailyQuest3ListClock ) > 1000 )//ë°ì¼ë¦¬ í€˜ìŠ¤íŠ¸ 3
 		{
 			dwDailyQuest3ListClock  = CurrentClock;
 			pclDailyQuest3Mgr->Action( CurrentClock );
@@ -3915,17 +3919,17 @@ BOOL cltServer::ServerAction()
 		WRITE_MEMLOG( 120, 25, 0, 0 );
 
 		//------------------------------------
-		// ºÒ°¡»ç¸® »ç³É ÀÌº¥Æ® 
+		// ë¶ˆê°€ì‚¬ë¦¬ ì‚¬ëƒ¥ ì´ë²¤íŠ¸ 
 		//------------------------------------
 		pclEventHunting->Action();
 
 		//------------------------------------
-		// ¸ğÈÄ¸ğÈÄ ´øÁ¯ ÀÌº¥Æ® 
+		// ëª¨í›„ëª¨í›„ ë˜ì ¼ ì´ë²¤íŠ¸ 
 		//------------------------------------
 		pclMofuMofuEvent->Action();
 
 		//------------------------------------
-		//[Áø¼º] ¸¶À» ÀÌº¥Æ® - ¸ó½ºÅÍ ½À°İ. 2008-3-26
+		//[ì§„ì„±] ë§ˆì„ ì´ë²¤íŠ¸ - ëª¬ìŠ¤í„° ìŠµê²©. 2008-3-26
 		//------------------------------------
 		pclMonsterAttackEvent->Action();
 
@@ -3947,7 +3951,7 @@ BOOL cltServer::ServerAction()
 		{
 			static bool bServerEventEndMsg = true;
 
-			//¼­¹ö ÀÌº¥Æ® ÁøÇà ±â°£ÀÌ¸é...
+			//ì„œë²„ ì´ë²¤íŠ¸ ì§„í–‰ ê¸°ê°„ì´ë©´...
 			if( pclEventTimeManager->InEventTime("GoonzuDay_Week", &sTime) )
 			{
 				pclServerEventManager->ActionGoonzuDay();
@@ -3975,7 +3979,7 @@ BOOL cltServer::ServerAction()
 			}
 			else
 			{
-				// ÃÖÃÊ ¼­¹ö°¡ ¿Ã¶ó°¬À» ¶§ ÀÌº¥Æ® ±ºÁÖ µ¥ÀÌ ÀÌº¥Æ®°¡ ¾Æ´Ï¸é ÃÊ±âÈ­¸¦ ¿äÃ»ÇÏÀÚ.
+				// ìµœì´ˆ ì„œë²„ê°€ ì˜¬ë¼ê°”ì„ ë•Œ ì´ë²¤íŠ¸ êµ°ì£¼ ë°ì´ ì´ë²¤íŠ¸ê°€ ì•„ë‹ˆë©´ ì´ˆê¸°í™”ë¥¼ ìš”ì²­í•˜ì.
 				static bool bInitServerEventMsg = true;
 
 				if( false == bServerEventEndMsg || true == bInitServerEventMsg)
@@ -3988,7 +3992,7 @@ BOOL cltServer::ServerAction()
 					sDBRequest_Server_Event_Clear clMsg(pclClient->siServerUnique );
 					((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
 
-					// Ä³¸¯ÅÍÀÇ ÀÎ´ø¿¡¼­ ½ÀµæÇÑ Á¡¼ö¸¦ »èÁ¦ÇÑ´Ù.
+					// ìºë¦­í„°ì˜ ì¸ë˜ì—ì„œ ìŠµë“í•œ ì ìˆ˜ë¥¼ ì‚­ì œí•œë‹¤.
 					SI32			siID	= 0;
 					SI32			siIndex	= 0;
 					cltCharServer*	pclchar	= NULL;
@@ -4027,8 +4031,8 @@ BOOL cltServer::ServerAction()
 			}
 		}
 
-		//KHY - 1113 - Å©¸®½º¸¶½º ÀÌº¥Æ® - ÀÌº¥Æ® ±¸Á¶¹° npc¼¼¿ì´Â ºÎºĞ.
-		// [Ãá±â] ¿£Æç¸®½º ¾Õ¿¡ ¿ùµåÆ®¸® ¼¼¿ì´Â°Å Ãß°¡ (09.10.22)
+		//KHY - 1113 - í¬ë¦¬ìŠ¤ë§ˆìŠ¤ ì´ë²¤íŠ¸ - ì´ë²¤íŠ¸ êµ¬ì¡°ë¬¼ npcì„¸ìš°ëŠ” ë¶€ë¶„.
+		// [ì¶˜ê¸°] ì—”í ë¦¬ìŠ¤ ì•ì— ì›”ë“œíŠ¸ë¦¬ ì„¸ìš°ëŠ”ê±° ì¶”ê°€ (09.10.22)
 		if( pclEventTimeManager->InEventTime("ChristmasEvent", &sTime) )
 		{
 			SI32	siChiefCount = 0;
@@ -4044,10 +4048,10 @@ BOOL cltServer::ServerAction()
 					while(id = pclClient->pclCM->GetCharOrder(index))
 					{
 						index++;
-						// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+						// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 						if(true == pclClient->pclCM->CR[id]->IsValidConnection())
 						{
-							// ÀÌ¹Ì ¸¸µé¾îÁ® ÀÖ´Ù.
+							// ì´ë¯¸ ë§Œë“¤ì–´ì ¸ ìˆë‹¤.
 							if(siEventNPCId[3] > 0 )
 							{
 								siWorldTreeID[0] = siEventNPCId[3];
@@ -4072,11 +4076,11 @@ BOOL cltServer::ServerAction()
 				}
 				else
 				{
-					//¸¸µé¾î¾ß ÇÑ´Ù.
-					SI32 ChristmastreeKind	= pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASTREE"));//Å©¸®½º¸¶½º Æ®¸®(²®µ¥±â) Ä«ÀÎµå Ã£±â.
-					SI32 RudolphKind	= pclClient->GetUniqueFromHash(TEXT("KIND_RUDOLPH")); // ·çµ¹ÇÁ Ä«ÀÎµå
-					SI32 siWorldChristmasTreeKind01 = pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASWORLDTREE01")); //¿ùµåÆ®¸® Ä«ÀÎµå1
-					SI32 siWorldChristmasTreeKind02 = pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASWORLDTREE02")); //¿ùµåÆ®¸® Ä«ÀÎµå2
+					//ë§Œë“¤ì–´ì•¼ í•œë‹¤.
+					SI32 ChristmastreeKind	= pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASTREE"));//í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬(ê»ë°ê¸°) ì¹´ì¸ë“œ ì°¾ê¸°.
+					SI32 RudolphKind	= pclClient->GetUniqueFromHash(TEXT("KIND_RUDOLPH")); // ë£¨ëŒí”„ ì¹´ì¸ë“œ
+					SI32 siWorldChristmasTreeKind01 = pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASWORLDTREE01")); //ì›”ë“œíŠ¸ë¦¬ ì¹´ì¸ë“œ1
+					SI32 siWorldChristmasTreeKind02 = pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASWORLDTREE02")); //ì›”ë“œíŠ¸ë¦¬ ì¹´ì¸ë“œ2
 
 					SI32 NPCcharKind = 0;
 					SI32 x = 0, y = 0, tempx = 0, tempy = 0;
@@ -4086,36 +4090,36 @@ BOOL cltServer::ServerAction()
 					{
 					case 0: 
 						{
-							NPCcharKind = ChristmastreeKind; // Å©¸®½º¸¶½º Æ®¸®
+							NPCcharKind = ChristmastreeKind; // í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬
 
 							tempx = 19;
 							tempy = 98;
-							mapIndex = 158;// ¿£Æç¸®½º ¾È
+							mapIndex = 158;// ì—”í ë¦¬ìŠ¤ ì•ˆ
 						}
 						break;
 					case 1: 
 						{
-							NPCcharKind = ChristmastreeKind; // Å©¸®½º¸¶½º Æ®¸®
+							NPCcharKind = ChristmastreeKind; // í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬
 
 							tempx = 26;
 							tempy = 42;
-							mapIndex = 179;// ¹«¿ªÇ× ±ÙÃ³.
+							mapIndex = 179;// ë¬´ì—­í•­ ê·¼ì²˜.
 						}
 						break;
-					case 2: // ¿£Æç¸®½º ÀÎ±Ù
+					case 2: // ì—”í ë¦¬ìŠ¤ ì¸ê·¼
 						{
-							NPCcharKind = RudolphKind; // ·çµ¹ÇÁ Äù½ºÆ®¿ë NPC
+							NPCcharKind = RudolphKind; // ë£¨ëŒí”„ í€˜ìŠ¤íŠ¸ìš© NPC
 
 							tempx = 296;
 							tempy = 328;
-							mapIndex = 0;// ¿£Æç¸®½º ±ÙÃ³- ¾ß¿Ü
+							mapIndex = 0;// ì—”í ë¦¬ìŠ¤ ê·¼ì²˜- ì•¼ì™¸
 						}
 						break;
-					case 3: // ¿£Æç¸®½º ÀÎ±Ù
+					case 3: // ì—”í ë¦¬ìŠ¤ ì¸ê·¼
 						{
 							for( SI32 j = 0; j < MAX_VILLAGE_NUMBER; j++)
 							{
-								// ¾ÓÄ«¶õ ¸¶À»ÀÇ °æ¿ì´Â °Ë»ö¿¡¼­ Á¦¿ÜÇÑ´Ù.
+								// ì•™ì¹´ë€ ë§ˆì„ì˜ ê²½ìš°ëŠ” ê²€ìƒ‰ì—ì„œ ì œì™¸í•œë‹¤.
 								if ( pclClient->IsCountrySwitch(Switch_TutorialVillage) )
 								{
 									if(pclClient->pclVillageManager->pclVillageInfo[j])
@@ -4137,13 +4141,13 @@ BOOL cltServer::ServerAction()
 									siChiefID = pclRank->clPerson.GetPersonID();																
 								}
 	
-								// 1. ¸¶À»¿¡ ¿µÁÖ°¡ ÀÖ´ÂÁö °Ë»öÇÑ´Ù.
+								// 1. ë§ˆì„ì— ì˜ì£¼ê°€ ìˆëŠ”ì§€ ê²€ìƒ‰í•œë‹¤.
 								if(siChiefID > 0)
 								{
 									siChiefCount++;
 								}
 
-								// 2. °¢ ¸¶À»¿¡ 2´Ü°è Å©¸®½º¸¶½º Æ®¸®°¡ ÀÖ´ÂÁö °Ë»öÇÑ´Ù.
+								// 2. ê° ë§ˆì„ì— 2ë‹¨ê³„ í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬ê°€ ìˆëŠ”ì§€ ê²€ìƒ‰í•œë‹¤.
 								if(pclStrInfo)
 								{
 									for(SI32 k = 0; k<MAX_HIRED_EVENTNPC_NUM; k++)
@@ -4158,7 +4162,7 @@ BOOL cltServer::ServerAction()
 								}
 							}
 
-							// 3. ¿£Æç¸®½º ¾Õ¿¡ »õ·Î¿î Å©¸®½º¸¶½º Æ®¸®¸¦ °Ç¼³ÇÑ´Ù.
+							// 3. ì—”í ë¦¬ìŠ¤ ì•ì— ìƒˆë¡œìš´ í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬ë¥¼ ê±´ì„¤í•œë‹¤.
 							if( siChiefCount > 0 && siChristmasTreeCount > 0 /*&& (siChiefCount == siChristmasTreeCount)*/
 								 && bWorldTreeConstruct == false)
 							{
@@ -4174,7 +4178,7 @@ BOOL cltServer::ServerAction()
 								siWorldTreeID[1] = 0;
 								siEventNPCId[4] = 0;
 
-								// ÇöÀç Æ®¸® »óÅÂ¸¦ ¼­¹ö¿¡ ÀúÀåÇÑ´Ù.
+								// í˜„ì¬ íŠ¸ë¦¬ ìƒíƒœë¥¼ ì„œë²„ì— ì €ì¥í•œë‹¤.
 								TCHAR szFileName[256] = "";
 								StringCchPrintf(szFileName, sizeof(szFileName), TEXT("Config\\WorldTree.dat"));
 
@@ -4191,12 +4195,12 @@ BOOL cltServer::ServerAction()
 							}
 						}
 						break;
-					case 4 : // ¿£Æç¸®½º ÀÎ±Ù
+					case 4 : // ì—”í ë¦¬ìŠ¤ ì¸ê·¼
 						{
 							if(siChiefCount > 0 && siChristmasTreeCount > 0 /*&& (siChiefCount == siChristmasTreeCount)*/
 								&& bWorldTreeConstruct == true)
 							{
-								// ÀÖ´Ù¸é Áö¿ö¾ß ÇÑ´Ù.
+								// ìˆë‹¤ë©´ ì§€ì›Œì•¼ í•œë‹¤.
 								if (siEventNPCId[3] > 0 && pclCM->IsValidID(siEventNPCId[3]))
 								{
 									pclCM->CR[siEventNPCId[3]]->DeleteInCell();
@@ -4213,7 +4217,7 @@ BOOL cltServer::ServerAction()
 								tempy = 372;
 								mapIndex = MAPINDEX_MAINFIELD;
 
-								// Æ®¸®°¡ ¼¼¿öÁø ½Ã°£À» ±â·ÏÇÑ´Ù.
+								// íŠ¸ë¦¬ê°€ ì„¸ì›Œì§„ ì‹œê°„ì„ ê¸°ë¡í•œë‹¤.
 								dwWorldTreeCreateClock = CurrentClock;
 
 								TCHAR szFileName[256] = "";
@@ -4226,7 +4230,7 @@ BOOL cltServer::ServerAction()
 									fclose( fp );
 								}
 
-								// ÇöÀç Æ®¸® »óÅÂ¸¦ ¼­¹ö¿¡ ÀúÀåÇÑ´Ù.
+								// í˜„ì¬ íŠ¸ë¦¬ ìƒíƒœë¥¼ ì„œë²„ì— ì €ì¥í•œë‹¤.
 								TCHAR szFileName1[256] = "";
 								StringCchPrintf(szFileName1, sizeof(szFileName), TEXT("Config\\WorldTree.dat"));
 
@@ -4249,13 +4253,13 @@ BOOL cltServer::ServerAction()
 
 					siEventNPCId[i] = SetNPCChar(NPCcharKind, VILLAGE_NONE, NULL, 1, 0, x, y, mapIndex, NPCITEMMODE_NONE,NULL );
 
-					// ¿ùµåÆ®¸®°¡ ¼¼¿öÁö¸é ÀüÃ¼°øÁö¿Í ÀÚ¸·À¸·Î ¾Ë¸°´Ù.
+					// ì›”ë“œíŠ¸ë¦¬ê°€ ì„¸ì›Œì§€ë©´ ì „ì²´ê³µì§€ì™€ ìë§‰ìœ¼ë¡œ ì•Œë¦°ë‹¤.
 					SI32 index = 0;
 					SI32 id	   = 0;
 					while(id = pclClient->pclCM->GetCharOrder(index))
 					{
 						index++;
-						// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+						// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 						if(true == pclClient->pclCM->CR[id]->IsValidConnection())
 						{
 							if(siEventNPCId[3] > 0)
@@ -4286,7 +4290,7 @@ BOOL cltServer::ServerAction()
 		{
 			for(SI16 i = 0; i < EVENT_NPC_COUNT ; i++)
 			{
-				// ÀÖ´Ù¸é Áö¿ö¾ß ÇÑ´Ù.
+				// ìˆë‹¤ë©´ ì§€ì›Œì•¼ í•œë‹¤.
 				if (siEventNPCId[i] > 0 && pclCM->IsValidID(siEventNPCId[i]))
 				{
 					pclCM->CR[siEventNPCId[i]]->DeleteInCell();
@@ -4299,7 +4303,7 @@ BOOL cltServer::ServerAction()
 						while(id = pclClient->pclCM->GetCharOrder(index))
 						{
 							index++;
-							// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+							// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 							if(true == pclClient->pclCM->CR[id]->IsValidConnection())
 							{
 								SendServerResponseMsg(0, SRVAL_RETURN_WORLDCHRISTMASTREE_DEL, 0, 0, pclCM->CR[id]->GetCharUnique());
@@ -4321,7 +4325,7 @@ BOOL cltServer::ServerAction()
 		*/
 
 		//------------------------------------
-		// Åë°è¸¦ ³½´Ù. 
+		// í†µê³„ë¥¼ ë‚¸ë‹¤. 
 		//------------------------------------
 		static DWORD dwLastItemStatisticClock = 0;
 		if(GetFrame() > 100 && TABS(CurrentClock - dwLastItemStatisticClock) > 1000000)
@@ -4341,8 +4345,8 @@ BOOL cltServer::ServerAction()
 
 		WRITE_MEMLOG( 120, 26, 0, 0 );
 
-		// ºÀÀÌ ±è¼±´Ş(ÅõÀÚ»ó´ã°¡) °è»êÇÏ±â
-		// ½ÃÀÛÇÏ¸é ÇÑ¹ø °è»êÇØÁØ´Ù.
+		// ë´‰ì´ ê¹€ì„ ë‹¬(íˆ¬ììƒë‹´ê°€) ê³„ì‚°í•˜ê¸°
+		// ì‹œì‘í•˜ë©´ í•œë²ˆ ê³„ì‚°í•´ì¤€ë‹¤.
 		static bool bstart = true ;
 		if ( bstart && GetFrame() > 200 )
 		{
@@ -4362,7 +4366,7 @@ BOOL cltServer::ServerAction()
 		}
 
 
-		// ½º½Â 
+		// ìŠ¤ìŠ¹ 
 		if((GetFrame() % 1200) == 0)
 		{
 			pclFatherManager->Action(pclCM);
@@ -4404,7 +4408,7 @@ BOOL cltServer::ServerAction()
 		}
 
 		static DWORD dwMonsterGroup = 0;
-		if(TABS( CurrentClock - dwMonsterGroup ) > 10000 ) // 10ÃÊ¸¶´Ù ÇÑ¹ø¾¿
+		if(TABS( CurrentClock - dwMonsterGroup ) > 10000 ) // 10ì´ˆë§ˆë‹¤ í•œë²ˆì”©
 		{
 			if ( bCompleteDBInitAll )
 			{
@@ -4423,18 +4427,18 @@ BOOL cltServer::ServerAction()
 
 		WRITE_MEMLOG( 120, 29, 0, 0 );
 
-		// ÀÓ½Ã·Î »ç¿ëÇÑ´Ù. 
+		// ì„ì‹œë¡œ ì‚¬ìš©í•œë‹¤. 
 		PopCash();
 
-		// ´º½º¸¦ º¸³½´Ù.
-		//static DWORD dwSpecialNews = 0;	À§¿¡ ¼±¾ğ
-		if(TABS( CurrentClock - dwSpecialNews ) > 60 * 1000 ) // 1ºĞ¸¶´Ù ÇÑ¹ø¾¿
+		// ë‰´ìŠ¤ë¥¼ ë³´ë‚¸ë‹¤.
+		//static DWORD dwSpecialNews = 0;	ìœ„ì— ì„ ì–¸
+		if(TABS( CurrentClock - dwSpecialNews ) > 60 * 1000 ) // 1ë¶„ë§ˆë‹¤ í•œë²ˆì”©
 		{
 			PopSpecialNews();
 			dwSpecialNews = CurrentClock;
 		}
 
-		// ½ÃÀü Á¤º¸ °»½Å
+		// ì‹œì „ ì •ë³´ ê°±ì‹ 
 		if( GetFrame() % (20 * 60 * 5) == 0 && bCompleteDBInitAll ) {
 			RefreshHouseUnit();
 		}
@@ -4474,12 +4478,12 @@ BOOL cltServer::ServerAction()
 
 		WRITE_MEMLOG( 120, 30, 0, 0 );
 
-		// ¸¶À» ÀÚµ¿ ÆÄ»ê ¼³Á¤ÁßÀÌ¶ó¸é
+		// ë§ˆì„ ìë™ íŒŒì‚° ì„¤ì •ì¤‘ì´ë¼ë©´
 		if( bCompleteDBInitAll )
 		{
 			if( bBankruptcy )
 			{
-				// ¸¶À» ÀÚµ¿ ÆÄ»ê ½Ã°£ÀÌ ¼³Á¤µÈ »óÅÂ¶ó¸é
+				// ë§ˆì„ ìë™ íŒŒì‚° ì‹œê°„ì´ ì„¤ì •ëœ ìƒíƒœë¼ë©´
 				if( siStartBankruptDateVary > 1 )
 				{
 					cltDate tempDate;
@@ -4529,18 +4533,18 @@ BOOL cltServer::ServerAction()
 
 		WRITE_MEMLOG( 120, 31, 0, 0 );
 
-		//KHY - 0530 ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ. - 1ºĞ¿¡ ÇÑ¹ø °Ë»ç. - ±¸¸Å±İ¾×À» ±â·ÏÇÏ°í, ´Ù½Ã ¸®¼Â ½ÃÄÑÁØ´Ù.
+		//KHY - 0530 ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œ. - 1ë¶„ì— í•œë²ˆ ê²€ì‚¬. - êµ¬ë§¤ê¸ˆì•¡ì„ ê¸°ë¡í•˜ê³ , ë‹¤ì‹œ ë¦¬ì…‹ ì‹œì¼œì¤€ë‹¤.
 		//if ( (pclTime->IsDayChanged()) || (GetFrame() % 1200 == 0) )
 		{
 			if(CanChargingBuyLimit() == true)
 			{
-				// ±¸¸Å±İ¾× ·Î±× ÀúÀå. - [±ºÁÖ·Â][±¸¸Å±İ¾×][±¸¸ÅÁ¦ÇÑ±İ¾×]
+				// êµ¬ë§¤ê¸ˆì•¡ ë¡œê·¸ ì €ì¥. - [êµ°ì£¼ë ¥][êµ¬ë§¤ê¸ˆì•¡][êµ¬ë§¤ì œí•œê¸ˆì•¡]
 				pclLog->FilePrint(TEXT("Config\\DailyNPCBuyItemSum.log"), TEXT("[Daily:%d/%d/%d][TotalMoney:%I64d][Limit:%I64d] ")
 					,pclTime->clDate.uiYear ,pclTime->clDate.uiMonth ,pclTime->clDate.uiDay
 					,gForeignMerchantNowMoney
 					,gForeignMerchantBuyLimit);
 
-				// Áõ°¨À²À» Åä´ë·Î ±¸¸Å Á¦ÇÑ ±İ¾×À» Áõ°¡ or °¨¼Ò ½ÃÅ²´Ù.
+				// ì¦ê°ìœ¨ì„ í† ëŒ€ë¡œ êµ¬ë§¤ ì œí•œ ê¸ˆì•¡ì„ ì¦ê°€ or ê°ì†Œ ì‹œí‚¨ë‹¤.
 				if (  gForeignMerchantBuyLimit <= gForeignMerchantNowMoney ) 
 				{
 					if (fForeignMerchantPercentUP > 0 ) 
@@ -4557,23 +4561,23 @@ BOOL cltServer::ServerAction()
 					}
 				}
 
-				//±¸¸Å±İ¾×ÃÑÇÕ ¸®¼Â.
+				//êµ¬ë§¤ê¸ˆì•¡ì´í•© ë¦¬ì…‹.
 				gForeignMerchantNowMoney = 0;
 
-				// ÃÊ±âÈ­µÈ ÇöÀç ±¸¸Å±İ¾×À» DB·Î~
+				// ì´ˆê¸°í™”ëœ í˜„ì¬ êµ¬ë§¤ê¸ˆì•¡ì„ DBë¡œ~
 				sDBRequest_SetForeignMerchantNowMoney clMsgForeignMerchantNowMoney(gForeignMerchantNowMoney);
 				pclGameDBProcess->SendMsg((sPacketHeader *)&clMsgForeignMerchantNowMoney);
 
-				// Áõ°¨À²ÀÇ º¯È­·Î º¯È­µÈ ¸í³ª¶ó »óÀÎ°¡°İ Á¦ÇÑ °ªÀ» µğºñ¿¡ ÀúÀåÇÑ´Ù
+				// ì¦ê°ìœ¨ì˜ ë³€í™”ë¡œ ë³€í™”ëœ ëª…ë‚˜ë¼ ìƒì¸ê°€ê²© ì œí•œ ê°’ì„ ë””ë¹„ì— ì €ì¥í•œë‹¤
 				sDBRequest_SetForeignMerchantBuyLimit clMsgForeignMerchantBuyLimit( gForeignMerchantBuyLimit, fForeignMerchantPercentUP,fForeignMerchantPercentDOWN );
 				pclGameDBProcess->SendMsg((sPacketHeader *)&clMsgForeignMerchantBuyLimit);
 
 			}
 			if(CanChargingSystemBuyItemLimit() == true)
 			{
-				// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
-				// ±¸¸Å±İ¾× ·Î±× ÀúÀå. - [±ºÁÖ·Â][±¸¸Å±İ¾×][±¸¸ÅÁ¦ÇÑ±İ¾×]
-				// °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ±İ¾×ÀÇ ÃÑ¾×ÀÌ ÇöÃ¤ ÃÑÅëÈ­·®ÀÇ 0.1%¸¦ ³ÑÁö ¸øÇÑ´Ù.
+				// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
+				// êµ¬ë§¤ê¸ˆì•¡ ë¡œê·¸ ì €ì¥. - [êµ°ì£¼ë ¥][êµ¬ë§¤ê¸ˆì•¡][êµ¬ë§¤ì œí•œê¸ˆì•¡]
+				// ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ê¸ˆì•¡ì˜ ì´ì•¡ì´ í˜„ì±„ ì´í†µí™”ëŸ‰ì˜ 0.1%ë¥¼ ë„˜ì§€ ëª»í•œë‹¤.
 				SI64 siLimitMoney = (SI64)((REAL32)siTotalMoney * 0.001f);
 				pclLog->FilePrint(TEXT("Config\\DailySystemBuyItemSum.log"), TEXT("[Daily:%d/%d/%d][TotalMoney:%I64d][Limit:%I64d] ")
 					,pclTime->clDate.uiYear ,pclTime->clDate.uiMonth ,pclTime->clDate.uiDay
@@ -4597,7 +4601,7 @@ BOOL cltServer::ServerAction()
 		{
 			if ( pclPVP_LeagueMgr )
 			{
-				pclPVP_LeagueMgr->Action()	;// ÀÏ´ÜÀº ¾×¼Ç È£Ãâ 
+				pclPVP_LeagueMgr->Action()	;// ì¼ë‹¨ì€ ì•¡ì…˜ í˜¸ì¶œ 
 			}
 		}	
 		if ( m_kUpdateTimer_GuildHuntMapWar.IsTimed(GetTickCount(), true))
@@ -4607,7 +4611,7 @@ BOOL cltServer::ServerAction()
 				pclGuildHuntMapManager->Action()	;
 			}
 		}
-		// ¶óÄïÇÇÇÏ±â ÀÌº¥Æ® ¾×¼Ç È£Ãâ //Switch_10MonthEvent_RacoonDodge
+		// ë¼ì¿¤í”¼í•˜ê¸° ì´ë²¤íŠ¸ ì•¡ì…˜ í˜¸ì¶œ //Switch_10MonthEvent_RacoonDodge
 		if(pclClient->IsCountrySwitch(Switch_10MonthEvent_RacoonDodge))
 		{
 			if(pclClient->pclEventTimeManager->InEventTime("RaccoonDodge", &sTime) )
@@ -4622,8 +4626,8 @@ BOOL cltServer::ServerAction()
 			}
 		}
 		//--------------------------------------------------------------------------------------
-		//		º¸¹°Ã£±â ÀÌº¥Æ®
-		//		¼­¹ö Ã³À½ ½ÃÀÛ ÇßÀ»¶§ ÇÑ¹ø¸¸ »ı¼ºÇÑ´Ù
+		//		ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸
+		//		ì„œë²„ ì²˜ìŒ ì‹œì‘ í–ˆì„ë•Œ í•œë²ˆë§Œ ìƒì„±í•œë‹¤
 		//--------------------------------------------------------------------------------------
 		if( pclClient->IsCountrySwitch(Switch_TreasureEvent) )
 		{
@@ -4631,27 +4635,27 @@ BOOL cltServer::ServerAction()
 			{
 				if ( bReadTreasureEvent_Resource == false)
 				{
-					// µ¥ÀÌÅÍ¸¦ ÀĞ¾î ¿Â´Ù.
+					// ë°ì´í„°ë¥¼ ì½ì–´ ì˜¨ë‹¤.
 					Read_TreasureEvent_MapInfo_TheQ();
 					bReadTreasureEvent_Resource	= true	;
 				}
 
 				if ( bMakeTreasureEventNPC == false)
 				{
-					SI32 siMonsterKind	=	pclClient->GetUniqueFromHash(TEXT("KIND_ANTIQUITY"))	;// ¼ÒÈ¯ÇÒ ³à¼®.
+					SI32 siMonsterKind	=	pclClient->GetUniqueFromHash(TEXT("KIND_ANTIQUITY"))	;// ì†Œí™˜í•  ë…€ì„.
 					for ( SI32 Slot_Mapindex = 0 ; Slot_Mapindex < MAX_TREASUREEVENT_USEMAP_NUM; Slot_Mapindex++)
 					{
 						if( Slot_Mapindex < 0  || Slot_Mapindex > MAX_TREASUREEVENT_USEMAP_NUM )	break;
 
-						SI32 siMapIndex = pclTreasureMapInfo[Slot_Mapindex].GetMapIndex()	; //¸ÕÀú ¸ÊÀÎµ¦½º¸¦ »Ì¾Æ ¿Â´Ù.
+						SI32 siMapIndex = pclTreasureMapInfo[Slot_Mapindex].GetMapIndex()	; //ë¨¼ì € ë§µì¸ë±ìŠ¤ë¥¼ ë½‘ì•„ ì˜¨ë‹¤.
 						if( siMapIndex <= 0)			continue	;
 
-						SI32 siMax_MakeNpcNum	=	pclTreasureMapInfo[Slot_Mapindex].Get_MaxUse_RocNum(); // ÇØ´ç¸Ê¿¡ ¸¸µé¼ö ÀÖ´Â ÃÖ´ëÀÇ npc °¹¼ö
+						SI32 siMax_MakeNpcNum	=	pclTreasureMapInfo[Slot_Mapindex].Get_MaxUse_RocNum(); // í•´ë‹¹ë§µì— ë§Œë“¤ìˆ˜ ìˆëŠ” ìµœëŒ€ì˜ npc ê°¯ìˆ˜
 						if( siMax_MakeNpcNum <= 0)		continue	;
 
-						SI32 siHave_Roc_This_Map	=	pclTreasureMapInfo[Slot_Mapindex ].GetRocNum( )	;	//ÇØ´ç ¸ÊÀÌ °¡Áø ÁÂÇ¥ÀÇ ¼ö
-						if( siHave_Roc_This_Map <= 0 )	continue	;	// ÁÂÇ¥°¡ ¾øÀ¸¸é ÁßÁö
-						if( siHave_Roc_This_Map < siMax_MakeNpcNum )		break	;	// ¸¸µé ÁÂÇ¥°¡ °¡Áø ÁÂÇ¥º¸´Ù Å©¸é ÁßÁö
+						SI32 siHave_Roc_This_Map	=	pclTreasureMapInfo[Slot_Mapindex ].GetRocNum( )	;	//í•´ë‹¹ ë§µì´ ê°€ì§„ ì¢Œí‘œì˜ ìˆ˜
+						if( siHave_Roc_This_Map <= 0 )	continue	;	// ì¢Œí‘œê°€ ì—†ìœ¼ë©´ ì¤‘ì§€
+						if( siHave_Roc_This_Map < siMax_MakeNpcNum )		break	;	// ë§Œë“¤ ì¢Œí‘œê°€ ê°€ì§„ ì¢Œí‘œë³´ë‹¤ í¬ë©´ ì¤‘ì§€
 
 						SI32 siUse_MakeNpcSlotNumber = MakeMapRocSlot( Slot_Mapindex , siMax_MakeNpcNum )	;
 						if (siUse_MakeNpcSlotNumber <= 0 )	continue	;
@@ -4669,9 +4673,9 @@ BOOL cltServer::ServerAction()
 							SI32 siRocX = pclTreasureMapInfo[Slot_Mapindex].GetRoc_X( pclTreasureMapUseRoc[ Slot_roc] )	;
 							SI32 siRocY = pclTreasureMapInfo[Slot_Mapindex].GetRoc_Y( pclTreasureMapUseRoc[ Slot_roc ] )	;
 							cltMapCommon* pclmap	= pclMapManager->GetMapPointer( siMapIndex );
-							// ÇØ´ç ÁÂÇ¥¿¡¼­ ºóÀ§Ä¡¸¦ Àâ´Â´Ù.
+							// í•´ë‹¹ ì¢Œí‘œì—ì„œ ë¹ˆìœ„ì¹˜ë¥¼ ì¡ëŠ”ë‹¤.
 
-							SI32 siX, siY	;	//½ÇÁ¦»ç¿ëÀÚ¸®
+							SI32 siX, siY	;	//ì‹¤ì œì‚¬ìš©ìë¦¬
 
 							pclmap->FindEmptyAreaForCharLocate( siMonsterKind , siRocX, siRocY, 10, &siX, &siY, false )	;
 
@@ -4687,9 +4691,9 @@ BOOL cltServer::ServerAction()
 		{
 			if(pclClient->pclEventTimeManager->InEventTime("TreasureEvent", &sTime) )
 			{
-				if(m_kUpdateTimer_TreasureEvent_Respon_Npc.IsTimed(GetTickCount(),true))	// º¸¹°Ã£±â ÀÌº¥Æ®
+				if(m_kUpdateTimer_TreasureEvent_Respon_Npc.IsTimed(GetTickCount(),true))	// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸
 				{
-					// ¸®½ºÆù 
+					// ë¦¬ìŠ¤í° 
 					Respon_TreasureEvent_Npc()	;
 				}
 
@@ -4699,27 +4703,27 @@ BOOL cltServer::ServerAction()
 		{
 			if(bGachaRareitemStartSet == false)
 			{
-				SetGachaRareItem_Time()	; // ±â°£¿¡ µû¶ó °¡Ã­ ÃÖ°í »óÇ°À» º¯°æ ÇÑ´Ù .
+				SetGachaRareItem_Time()	; // ê¸°ê°„ì— ë”°ë¼ ê°€ì±  ìµœê³  ìƒí’ˆì„ ë³€ê²½ í•œë‹¤ .
 				bGachaRareitemStartSet	=	true	;
 			}
-			if(m_kUpdateTimer_GachaRareItmeUnique_Timer.IsTimed(GetTickCount(),true))// °¡Ã­ ·¹¾î ¾ÆÀÌÅÛ º¯°æ 
+			if(m_kUpdateTimer_GachaRareItmeUnique_Timer.IsTimed(GetTickCount(),true))// ê°€ì±  ë ˆì–´ ì•„ì´í…œ ë³€ê²½ 
 			{
-				SetGachaRareItem_Time()	; // ±â°£¿¡ µû¶ó °¡Ã­ ÃÖ°í »óÇ°À» º¯°æ ÇÑ´Ù .
+				SetGachaRareItem_Time()	; // ê¸°ê°„ì— ë”°ë¼ ê°€ì±  ìµœê³  ìƒí’ˆì„ ë³€ê²½ í•œë‹¤ .
 			}
 
 		}
 
 		//--------------------------------------------------------------------------------------
-		//	ÈŞ¸é °èÁ¤ ½Ã½ºÅÛ - ÀÏÁ¤ ½Ã°£ ¸¶´Ù ±ÔÄ¢ÀûÀ¸·Î ½ÇÇà
+		//	íœ´ë©´ ê³„ì • ì‹œìŠ¤í…œ - ì¼ì • ì‹œê°„ ë§ˆë‹¤ ê·œì¹™ì ìœ¼ë¡œ ì‹¤í–‰
 		//--------------------------------------------------------------------------------------
-		// ÈŞ¸é °èÁ¤ ½Ã½ºÅÛÀ» ½ÇÇàÇÒÁö °áÁ¤ÇÑ´Ù.
+		// íœ´ë©´ ê³„ì • ì‹œìŠ¤í…œì„ ì‹¤í–‰í• ì§€ ê²°ì •í•œë‹¤.
 		if( NULL != pclDormancySystem)
 		{
 			CDormancyPointRewardServer *pclDormancyPointReward = (CDormancyPointRewardServer *)pclDormancySystem->GetDormancyPointReward();
 			cltCharServer *pclCharServer = NULL;
 			if( NULL != pclDormancyPointReward)
 			{
-				// ÇöÀç ½Ã°£À» ÀÎÀÚ·Î ³Ö°í Ã³¸® ÇÒÁö °áÁ¤ÇÑ´Ù.
+				// í˜„ì¬ ì‹œê°„ì„ ì¸ìë¡œ ë„£ê³  ì²˜ë¦¬ í• ì§€ ê²°ì •í•œë‹¤.
 				if(pclDormancyPointReward->DeterminProcessing(CurrentClock))
 				{
 					_SYSTEMTIME st;
@@ -4732,7 +4736,7 @@ BOOL cltServer::ServerAction()
 							pclCharServer = pclCM->GetCharServer(id);
 							if( NULL == pclCharServer)
 								continue;
-							// Á¢¼ÓµÈ Ä³¸¯ÅÍ¸¸ °è»êÇÑ´Ù.
+							// ì ‘ì†ëœ ìºë¦­í„°ë§Œ ê³„ì‚°í•œë‹¤.
 							if( pclCharServer->IsValidConnection())
 							{
 								pclDormancyPointReward->CalcPoint(pclCharServer);
@@ -4745,14 +4749,14 @@ BOOL cltServer::ServerAction()
 			}
 		}
 		//--------------------------------------------------------------------------------------
-		//	¹èÆ²·Î¾â
+		//	ë°°í‹€ë¡œì–„
 		//--------------------------------------------------------------------------------------
 		if( NULL != m_pclBattleRoyalMgr)
 		{
 			m_pclBattleRoyalMgr->Action();
 		}
 		//--------------------------------------------------------------------------------------
-		//	¹ß·»Å¸ÀÎ µ¥ÀÌ ÀÌº¥Æ®
+		//	ë°œë Œíƒ€ì¸ ë°ì´ ì´ë²¤íŠ¸
 		//--------------------------------------------------------------------------------------
 		if( NULL != m_pclValentineEventMgr)
 		{
@@ -4765,16 +4769,16 @@ BOOL cltServer::ServerAction()
 		}
 
 
-		// [Áø¼º] ¹ß·»Å¸ÀÎ µ¥ÀÌ NPC °ü·Ã »ı¼º¹× »èÁ¦.
+		// [ì§„ì„±] ë°œë Œíƒ€ì¸ ë°ì´ NPC ê´€ë ¨ ìƒì„±ë° ì‚­ì œ.
 		ValentineDayNpc();
 
 
-		// ¸ÅÅ©·Î
+		// ë§¤í¬ë¡œ
 		m_pclGZFtpMgr->Poll();
 
 
 		//----------------------------------------------------------------
-		// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+		// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 		//----------------------------------------------------------------
 #endif //_SERVER	`
 		//----------------------------------------------------------------
@@ -4785,21 +4789,21 @@ BOOL cltServer::ServerAction()
 
 
 
-// Å¬¶óÀÌ¾ğÆ®·Î ¼­¹öÀÇ ÀÀ´ä°ªÀ» º¸³½´Ù. 
+// í´ë¼ì´ì–¸íŠ¸ë¡œ ì„œë²„ì˜ ì‘ë‹µê°’ì„ ë³´ë‚¸ë‹¤. 
 void cltServer::SendServerResponseMsg(SI16 receiver, UI16 returnval, SI16 para1, SI16 para2, SI16 charunique)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// »ç¿ëÀÚ°¡ ¾Æ´Ï¸é ¸Ş½ÃÁö¸¦ º¸³¾ ¼ö ¾ø´Ù. 
+	// ì‚¬ìš©ìê°€ ì•„ë‹ˆë©´ ë©”ì‹œì§€ë¥¼ ë³´ë‚¼ ìˆ˜ ì—†ë‹¤. 
 	if(IsPC(charunique) == false)return ;
 
 	cltServerResponseValue clreturn(receiver, returnval, para1, para2);
 
-	// Å¬¶óÀÌ¾ğÆ®·Î Á¤º¸¸¦ º¸³½´Ù. 
+	// í´ë¼ì´ì–¸íŠ¸ë¡œ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤. 
 	cltMsg clMsg(GAMEMSG_RESPONSE_SERVERRTN, sizeof(cltServerResponseValue), (BYTE*)&clreturn);
 
 	SI32 id = cltCharServer::CharUniqueInfo[charunique];
@@ -4809,27 +4813,27 @@ void cltServer::SendServerResponseMsg(SI16 receiver, UI16 returnval, SI16 para1,
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
-//KHY - 0910 - Å¬¶óÀÌ¾ğÆ®·Î Ä³¸¯ÅÍÇüÅÂÀÇ ¸®ÅÏ°ªÀ» º¸³½´Ù.
+//KHY - 0910 - í´ë¼ì´ì–¸íŠ¸ë¡œ ìºë¦­í„°í˜•íƒœì˜ ë¦¬í„´ê°’ì„ ë³´ë‚¸ë‹¤.
 void cltServer::SendServerResponseCharMsg(SI16 receiver, UI16 returnval, TCHAR *para1, TCHAR *para2, SI16 charunique)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// »ç¿ëÀÚ°¡ ¾Æ´Ï¸é ¸Ş½ÃÁö¸¦ º¸³¾ ¼ö ¾ø´Ù. 
+	// ì‚¬ìš©ìê°€ ì•„ë‹ˆë©´ ë©”ì‹œì§€ë¥¼ ë³´ë‚¼ ìˆ˜ ì—†ë‹¤. 
 	if(IsPC(charunique) == false)return ;
 
 	cltServerResponseCharValue clreturn(receiver, returnval, para1, para2);
 
-	// Å¬¶óÀÌ¾ğÆ®·Î Á¤º¸¸¦ º¸³½´Ù. 
+	// í´ë¼ì´ì–¸íŠ¸ë¡œ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤. 
 	cltMsg clMsg(GAMEMSG_RESPONSE_CHARSERVERRTN, sizeof(cltServerResponseCharValue), (BYTE*)&clreturn);
 
 	SI32 id = cltCharServer::CharUniqueInfo[charunique];
@@ -4839,27 +4843,27 @@ void cltServer::SendServerResponseCharMsg(SI16 receiver, UI16 returnval, TCHAR *
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
-//¼º¿õ Å¬¶óÀÌ¾ğÆ®·Î Ä³¸¯ÅÍÇüÅÂÀÇ ¸®ÅÏ°ªÀ» º¸³½´Ù.2->3°³
+//ì„±ì›… í´ë¼ì´ì–¸íŠ¸ë¡œ ìºë¦­í„°í˜•íƒœì˜ ë¦¬í„´ê°’ì„ ë³´ë‚¸ë‹¤.2->3ê°œ
 void cltServer::SendServerResponseCharMsg2(SI16 receiver, UI16 returnval, TCHAR *para1, TCHAR *para2, TCHAR *para3 , SI16 charunique)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// »ç¿ëÀÚ°¡ ¾Æ´Ï¸é ¸Ş½ÃÁö¸¦ º¸³¾ ¼ö ¾ø´Ù. 
+	// ì‚¬ìš©ìê°€ ì•„ë‹ˆë©´ ë©”ì‹œì§€ë¥¼ ë³´ë‚¼ ìˆ˜ ì—†ë‹¤. 
 	if(IsPC(charunique) == false)return ;
 
 	cltServerResponseCharValue2 clreturn(receiver, returnval, para1, para2, para3);
 
-	// Å¬¶óÀÌ¾ğÆ®·Î Á¤º¸¸¦ º¸³½´Ù. 
+	// í´ë¼ì´ì–¸íŠ¸ë¡œ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤. 
 	cltMsg clMsg(GAMEMSG_RESPONSE_CHARSERVERRTN, sizeof(cltServerResponseCharValue2), (BYTE*)&clreturn);
 
 	SI32 id = cltCharServer::CharUniqueInfo[charunique];
@@ -4869,7 +4873,7 @@ void cltServer::SendServerResponseCharMsg2(SI16 receiver, UI16 returnval, TCHAR 
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -4878,7 +4882,7 @@ void cltServer::SendServerResponseCharMsg2(SI16 receiver, UI16 returnval, TCHAR 
 void  cltServer::DrawServerInfo(HDC hdc)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -4904,7 +4908,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	{
 
 		for( int i = 0; i < DBCONNECTION_NUMBER; ++i ) {
-			StringCchCopy( buffer, 256, TEXT("¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡") );
+			StringCchCopy( buffer, 256, TEXT("ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€") );
 			TextOut( hdc, 600, 25 + yindent * i, buffer, lstrlen(buffer));
 			StringCchPrintf( buffer, 256, TEXT("DBLatency[%2d]:%d(ms)"), i, pclGameDBProcess->m_dwDBLatency[ i ] );
 			TextOut( hdc, 600, 25 + yindent * i, buffer, lstrlen(buffer));
@@ -4913,18 +4917,18 @@ void  cltServer::DrawServerInfo(HDC hdc)
 
 
 
-	// ¹öÀü 
+	// ë²„ì „ 
 
 	StringCchPrintf( buffer, 256, TEXT("Area:%d ServerUnique:%d Version: %d"), siServiceArea, siServerUnique, siVersion);
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// ¼­¹ö ±âº» ¼³Á¤ 
+	// ì„œë²„ ê¸°ë³¸ ì„¤ì • 
 	StringCchPrintf(buffer, 256, TEXT("Mall:%d MarketAutoBuyDelay:%d"), bItemMallUseSwitch, siMarketAutoBuyDelayFrame);
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// ¼­¹ö ±¸µ¿½Ã°£. 
+	// ì„œë²„ êµ¬ë™ì‹œê°„. 
 	DWORD second = TABS(CurrentClock - StartClock) / 1000;
 	SI32  day = second / (60*60*24);
 	second -= (day * 60*60*24);
@@ -4945,12 +4949,12 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	// FPS	
 	refreshinfo.uiFrame = m_currentFrame;
 
-	// Frame, FPS ¿Í  DBÁö¿¬ ½Ã°£
+	// Frame, FPS ì™€  DBì§€ì—° ì‹œê°„
 	refreshinfo.usFPS = m_currentFrame - m_lastFrame;
 
 	StringCchPrintf( small1, 125, TEXT("Frame : %d(FPS : %4d) "), m_currentFrame, m_currentFrame - m_lastFrame );
 
-	// DBÁö¿¬ ½Ã°£. 
+	// DBì§€ì—° ì‹œê°„. 
 	if( pclGameDBProcess ) {
 		refreshinfo.usDBLatency = (UI16)( pclGameDBProcess->m_dwCurrentDBLatency / 1000 );
 	} else {
@@ -4968,14 +4972,14 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	//sprintf( buffer, TEXT("Game Mode : Window %d  Mixing %d  FullScreen %d "), 
 	//	siWndInterfaceNum, siWnd_NewInterfaceNum, siFullWnd_NewInterfaceNum );
 
-	// 2005.5.12 ÇöÀç ¸ğµå°¡ 2°³ ÀÌ¹Ç·Î È¥ÇÕ ¸ğµå¸¦ FullScreen ¸ğµå·Î Ç¥ÇöÇÔ
+	// 2005.5.12 í˜„ì¬ ëª¨ë“œê°€ 2ê°œ ì´ë¯€ë¡œ í˜¼í•© ëª¨ë“œë¥¼ FullScreen ëª¨ë“œë¡œ í‘œí˜„í•¨
 	StringCchPrintf( buffer, 256, TEXT("Game Mode : Window %d  FullScreen %d "), 
 		siWndInterfaceNum, siWnd_NewInterfaceNum );
 
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	//// DBÁö¿¬ ½Ã°£. 
+	//// DBì§€ì—° ì‹œê°„. 
 	//if( pclGameDBProcess ) {
 	//	refreshinfo.usDBLatency = (UI16)( pclGameDBProcess->m_dwCurrentDBLatency / 1000 );
 	//} else {
@@ -4986,7 +4990,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	//TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	//y += yindent;
 
-	// µ¿Á¢ ¼ö. 
+	// ë™ì ‘ ìˆ˜. 
 	siCurUserNum = pclGameProtocol->GetSessionManager()->GetActiveSessionCount();
 	if(siTodayMaxUserNum < siCurUserNum)
 	{
@@ -4994,7 +4998,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	}
 
 	refreshinfo.usCurrentUserNum = siCurUserNum;
-	//KHY - 0708 - ÀÏº» ¸ğ´ÏÅÍ¸µ Å¬¶óÀÌ¾ğÆ® ¼öÁ¤.
+	//KHY - 0708 - ì¼ë³¸ ëª¨ë‹ˆí„°ë§ í´ë¼ì´ì–¸íŠ¸ ìˆ˜ì •.
 	//refreshinfo.usCurrentNetMarbleJP = siNetmarbleCharNum;
 	refreshinfo.usCurrentHanGameJP	= siHangameCharNum;
 	refreshinfo.usCurrentGamaniaJP = siGamaniaCharNum;
@@ -5002,7 +5006,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	refreshinfo.usCurrentNDEJP = siNDECharNum;
 	refreshinfo.usCurrentNEXONJP = siNEXONCharNum;
 
-	//[Áø¼º] USA ÀÌ°ü
+	//[ì§„ì„±] USA ì´ê´€
 	refreshinfo.usCurrentGLOBAL		= siGlobalNum;
 	refreshinfo.usCurrentNHN		= siNHNNum; 
 
@@ -5052,7 +5056,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// NPC¼ö. 
+	// NPCìˆ˜. 
 	refreshinfo.usCurrentNPCNum = pclCM->pclIDManager->GetNPCCharNumber();
 
 	StringCchPrintf( buffer, 256, TEXT("NPC/MaxNPC: %4d/%4d ActiveNPC:%4d Summon:%4d InstanceNPC:%4d/%4d"),
@@ -5063,7 +5067,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// ¹°°¡Áö¼ö 
+	// ë¬¼ê°€ì§€ìˆ˜ 
 	pText = GetTxtFromMgr(3865);
 	StringCchPrintf( buffer, 256, pText, 
 		pclItemManager->clItemStatistic.siItemPriceIndex,
@@ -5071,7 +5075,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// ÅëÈ­·® 
+	// í†µí™”ëŸ‰ 
 	TCHAR szMoney[ 5 ][ 32 ];
 
 	// NPC, Quest, War
@@ -5084,7 +5088,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// Father, ÃßÃµÀÎ
+	// Father, ì¶”ì²œì¸
 	g_JYLibFunction.SetNumUnit( clCurrencyInfo.clInputMoney_Father.itMoney, szMoney[ 0 ], 32, TEXT("") );
 	g_JYLibFunction.SetNumUnit( clCurrencyInfo.clInputMoney_Recommender.itMoney, szMoney[ 1 ], 32, TEXT("") );
 
@@ -5106,7 +5110,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// ÁÖ½Ä °ø¸ğ, °´ÁÖ¼¼, ÁõÀÚ¼¼, ¹«¿ª¼¼
+	// ì£¼ì‹ ê³µëª¨, ê°ì£¼ì„¸, ì¦ìì„¸, ë¬´ì—­ì„¸
 
 	g_JYLibFunction.SetNumUnit( clCurrencyInfo.clOutputMoney_Stock.itMoney, szMoney[ 0 ], 32, TEXT("") );
 	g_JYLibFunction.SetNumUnit( clCurrencyInfo.clOutputMoney_clMarketTax.itMoney, szMoney[ 1 ], 32, TEXT("") );
@@ -5121,7 +5125,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	y += yindent;
 
 
-	// ¸¶À» ÁÖ¹Î, °ø¼ºÀü, Quest Fee
+	// ë§ˆì„ ì£¼ë¯¼, ê³µì„±ì „, Quest Fee
 
 	g_JYLibFunction.SetNumUnit( clCurrencyInfo.clOutputMoney_NPCPayment.itMoney, szMoney[ 0 ], 32, TEXT("") );
 	g_JYLibFunction.SetNumUnit( clCurrencyInfo.clOutputMoney_clVillageWar.itMoney, szMoney[ 1 ], 32, TEXT("") );
@@ -5153,13 +5157,13 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// °´ÁÖ ÁÖ¹® °³¼ö. 
+	// ê°ì£¼ ì£¼ë¬¸ ê°œìˆ˜. 
 	pText = GetTxtFromMgr(3858);
 	StringCchPrintf(buffer, 256, pText, pclMarketManager->pclOrderManager->GetOrderNum(ORDERMODE_SELL), MAX_MARKET_ORDER_NUMBER);
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// ¿©°¢ÁÖ¹®¼ö
+	// ì—¬ê°ì£¼ë¬¸ìˆ˜
 	pText = GetTxtFromMgr(3859);
 	StringCchPrintf(buffer, 256, pText, 
 		pclStockManager->pclOrderManager->GetOrderNum(ORDERMODE_SELL), 
@@ -5168,7 +5172,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// ÆÄÆ¼ °³¼ö. 
+	// íŒŒí‹° ê°œìˆ˜. 
 	pText = GetTxtFromMgr(3860);
 	StringCchPrintf(buffer,  256, pText, 
 		pclPartyMgr->GetPartyNum(), MAX_PARTY_OBJ_NUM, pclPartyMgr->GetPartyTotalUserNum(), 
@@ -5177,7 +5181,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// ¹«¿ª»ó
+	// ë¬´ì—­ìƒ
 	CTradeMerchantNPC *TradeMerchantNPC[3];
 	TradeMerchantNPC[0] = pclTradeMerchantNPCMgr->GetTradeMerchantNPCPtr(pclClient->GetUniqueFromHash( TEXT("KIND_CHINATRATER")));
 	TradeMerchantNPC[1] = pclTradeMerchantNPCMgr->GetTradeMerchantNPCPtr(pclClient->GetUniqueFromHash( TEXT("KIND_RUSSIATRATER")));
@@ -5213,7 +5217,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 
 
 
-	// ¹«Àå. 
+	// ë¬´ì¥. 
 	StringCchPrintf(buffer, 256, TEXT("Weapon: Hnd:%d Swd:%d Spr:%d Stf:%d Axe:%d Bow:%d Gun:%d           "), 
 		pclCM->siUserWeaponStatistic[0],
 		pclCM->siUserWeaponStatistic[1],
@@ -5226,7 +5230,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
 	y += yindent;
 
-	// Á¤»ó Á¾·áÀÚ/ ºñÁ¤»ó Á¾·áÀÚ / ºñÀ².
+	// ì •ìƒ ì¢…ë£Œì/ ë¹„ì •ìƒ ì¢…ë£Œì / ë¹„ìœ¨.
 	float quitrate = 0.0; 
 	SI32 quitsum = pclStatisticsManager->clDailyStatistics.siNormalQuitUserNumber + pclStatisticsManager->clDailyStatistics.siAbnormalQuitUserNumber;
 	if(quitsum)
@@ -5343,7 +5347,7 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	y += yindent;
 
 
-	// DBÃÊ±âÈ­ ¿Ï·á ¿©ºÎ
+	// DBì´ˆê¸°í™” ì™„ë£Œ ì—¬ë¶€
 
 	if( bCompleteDBInitAll ) {
 		TCHAR* pText = GetTxtFromMgr(3852);
@@ -5366,18 +5370,18 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	unblockRefresh();
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 
 }
 
-// ¼¼¼ÇÄ³¸¯ÅÍ¸¦ pclCM°ú ¿¬°áÇÑ´Ù. 
+// ì„¸ì…˜ìºë¦­í„°ë¥¼ pclCMê³¼ ì—°ê²°í•œë‹¤. 
 void  cltServer::SetSessionChar()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -5393,18 +5397,18 @@ void  cltServer::SetSessionChar()
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 
 }
 
-// DB¿¡ ½Ã°£À» ÀúÀåÇÑ´Ù. 
+// DBì— ì‹œê°„ì„ ì €ì¥í•œë‹¤. 
 void cltServer::UpdateDBTime(cltDate* pcldate)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -5413,7 +5417,7 @@ void cltServer::UpdateDBTime(cltDate* pcldate)
 	pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -5422,16 +5426,16 @@ void cltServer::UpdateDBTime(cltDate* pcldate)
 
 
 //----------------------------
-// NPC°í¿ëÇÏ±â. 
+// NPCê³ ìš©í•˜ê¸°. 
 //----------------------------
 bool cltServer::Hire(SI32 kind, SI32 slot, SI32 villageunique, bool mode)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
-	// µ¥ÀÌÅÍ °ËÁõ
+	// ë°ì´í„° ê²€ì¦
 	if( kind < 0 || kind > MAX_KIND_NUMBER )		return false;
 	if( slot < 0 || slot >= MAX_HIRED_NPC_NUM )		return false;
 	if( villageunique <= 0 || villageunique >= MAX_VILLAGE_NUMBER )	return false;
@@ -5454,13 +5458,13 @@ bool cltServer::Hire(SI32 kind, SI32 slot, SI32 villageunique, bool mode)
 	{
 		if(slot >= 4)return false;
 
-		//cyj °í¿ëNPC À§Ä¡ ÁÂÇ¥ ¼öÁ¤
+		//cyj ê³ ìš©NPC ìœ„ì¹˜ ì¢Œí‘œ ìˆ˜ì •
 		//SI32 id = SetNPCChar(kind, villageunique, NULL, 1, 0, pos[slot*2], pos[slot*2 + 1], villageunique,/* NULL,*/ NPCITEMMODE_NONE, NULL );
 		SI32 id = SetNPCChar(kind, villageunique, NULL, 1, 0, pos[slot*2] + 1 , pos[slot*2 + 1] + 1, villageunique,/* NULL,*/ NPCITEMMODE_NONE, NULL );
 		if(id)
 		{
 			cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
-			pclchar->bStaySwitch = true; // ÇÑÀÚ¸®¿¡ ¸ØÃç¼­ ÀÖ¾î¾ß ÇÑ´Ù. 
+			pclchar->bStaySwitch = true; // í•œìë¦¬ì— ë©ˆì¶°ì„œ ìˆì–´ì•¼ í•œë‹¤. 
 		}
 
 	}
@@ -5470,7 +5474,7 @@ bool cltServer::Hire(SI32 kind, SI32 slot, SI32 villageunique, bool mode)
 		if(pclinfo == NULL)return false;
 
 		SI32 kind = pclinfo->clCityhallStrInfo.clHiredNPC[slot].siNPCKind;
-		// ÀÌ ¸¶À»ÀÇ NPCÁß kind¸¦ Á¦°ÅÇÑ´Ù. 
+		// ì´ ë§ˆì„ì˜ NPCì¤‘ kindë¥¼ ì œê±°í•œë‹¤. 
 		if(kind)
 		{
 			SI32 index = 0;
@@ -5479,12 +5483,12 @@ bool cltServer::Hire(SI32 kind, SI32 slot, SI32 villageunique, bool mode)
 			{
 				index++;
 
-				// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+				// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 				if(pclCM->CR[id]->GetKind() == kind)
 				{
 					if(pclCM->CR[id]->GetCurrentVillageUnique() == villageunique)
 					{
-						// ¼¿ ³»¿¡¼­ÀÇ Á¤º¸¸¦ »èÁ¦ÇÑ´Ù. 
+						// ì…€ ë‚´ì—ì„œì˜ ì •ë³´ë¥¼ ì‚­ì œí•œë‹¤. 
 						pclCM->CR[id]->DeleteInCell();
 						if(pclCM->DeleteChar(id) == TRUE)
 						{
@@ -5497,7 +5501,7 @@ bool cltServer::Hire(SI32 kind, SI32 slot, SI32 villageunique, bool mode)
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -5508,12 +5512,12 @@ bool cltServer::Hire(SI32 kind, SI32 slot, SI32 villageunique, bool mode)
 void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	//¿µÁø [°ø¼ºÀü] ºÎ¸ğ-ÀÚ½Ä ¸¶À» ½Ã½ºÅÛ ÆóÁö
+	//ì˜ì§„ [ê³µì„±ì „] ë¶€ëª¨-ìì‹ ë§ˆì„ ì‹œìŠ¤í…œ íì§€
 
 	/*	pclVillageManager->SetWarResult( winVillage, loseVillage );
 
@@ -5541,7 +5545,7 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 	}
 
 
-	// DB°»½Å 
+	// DBê°±ì‹  
 	{
 
 		sDBRequest_SetParentVillage clMsg( loseVillage, winVillage, 
@@ -5559,7 +5563,7 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 	}
 	*/
 
-		// ¸¶À» °ø¼ºÀü ÀüÀû¿¡ µû¸¥ Æ÷»ó
+		// ë§ˆì„ ê³µì„±ì „ ì „ì ì— ë”°ë¥¸ í¬ìƒ
 	{
 
 		SI32 index	= 0;
@@ -5583,7 +5587,7 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 		{
 			index++;
 
-			if(pclCM->IsValidID(id) && IsPC(pclCM->CR[id]->GetCharUnique()) )// Á×¾îµµ °ø¼ºÀü Æ÷»ó¹ŞÀ»¼ö ÀÖ°Ô ¼öÁ¤
+			if(pclCM->IsValidID(id) && IsPC(pclCM->CR[id]->GetCharUnique()) )// ì£½ì–´ë„ ê³µì„±ì „ í¬ìƒë°›ì„ìˆ˜ ìˆê²Œ ìˆ˜ì •
 			{	
 				cltCharServer * pclChar = (cltCharServer *)pclCM->CR[id];
 
@@ -5601,7 +5605,7 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 					continue;
 				}
 
-				// ÃÖ¼Ò 1000, ÃÖ´ë ÀÚ½ÅÀÇ ·¹º§ * 1000 ÀÇ °æÇèÄ¡¸¦ ¾ò´Â´Ù.
+				// ìµœì†Œ 1000, ìµœëŒ€ ìì‹ ì˜ ë ˆë²¨ * 1000 ì˜ ê²½í—˜ì¹˜ë¥¼ ì–»ëŠ”ë‹¤.
 				warExpPerScore =max( 1000 , min( warExpPerScore, pclChar->pclCI->clIP.GetLevel() * 1000 ) );
 
 				pclChar->IncreaseExp(warExpPerScore, GETEXP_REASON_VILLAGEWARKILLSCORE);
@@ -5627,7 +5631,7 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 	NDate clCurDate;
 	clCurDate.SetDate(sTime.wYear,sTime.wMonth,sTime.wDay);
 
-	// ¼±ÀüÆ÷°í °ü°è ÇØÁö ( ÆĞ¹è¸¶À» -> ´Ù¸¥¸¶À» )
+	// ì„ ì „í¬ê³  ê´€ê³„ í•´ì§€ ( íŒ¨ë°°ë§ˆì„ -> ë‹¤ë¥¸ë§ˆì„ )
 	{
 		SI32 targetvill = pclVillageManager->siDeclareWarVillage[ loseVillage ];
 
@@ -5637,7 +5641,7 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 		}
 	} 
 
-	// ¼±ÀüÆ÷°í °ü°è ÇØÁö ( ´Ù¸¥¸¶À»µé -> ÆĞ¹è¸¶À» )
+	// ì„ ì „í¬ê³  ê´€ê³„ í•´ì§€ ( ë‹¤ë¥¸ë§ˆì„ë“¤ -> íŒ¨ë°°ë§ˆì„ )
 	{
 		for( int i = 1; i < MAX_VILLAGE_NUMBER; ++i ) {
 
@@ -5650,7 +5654,7 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 
 	}
 
-	// ¸ğµç Å¬¶óÀÌ¾ğÆ®¿¡°Ô Åëº¸ 
+	// ëª¨ë“  í´ë¼ì´ì–¸íŠ¸ì—ê²Œ í†µë³´ 
 	{
 		cltGameMsgResponse_VillageWarResult sendMsg;
 		sendMsg.siLoseVillage = loseVillage;
@@ -5669,8 +5673,8 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 
 	if( TABS(RankGap) >= MAX_VILLAGE_NUMBER ) return;
 
-	SI32	WinnerGetVillageWarScore = 0;  //½Â¸®±¹°¡°¡ ¾ò°Ô µÇ´Â Á¡¼ö
-	GMONEY	WinnerGetVillageMoney	 = 0;  //½Â¸®±¹°¡°¡ ¾ò°Ô µÇ´Â µ·
+	SI32	WinnerGetVillageWarScore = 0;  //ìŠ¹ë¦¬êµ­ê°€ê°€ ì–»ê²Œ ë˜ëŠ” ì ìˆ˜
+	GMONEY	WinnerGetVillageMoney	 = 0;  //ìŠ¹ë¦¬êµ­ê°€ê°€ ì–»ê²Œ ë˜ëŠ” ëˆ
 
 	if( RankGap == 0 )
 	{
@@ -5699,24 +5703,24 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 	}
 
 	/*
-	// ½Â¸® ±¹°¡ Ã³¸®
+	// ìŠ¹ë¦¬ êµ­ê°€ ì²˜ë¦¬
 
-	//°üÃ» ÀÚº»±İ Áõ°¡
+	//ê´€ì²­ ìë³¸ê¸ˆ ì¦ê°€
 	{
 		sDBRequest_ChangeStrMoney sendMsg( CHANGESTRMONEY_VILLAGEWAR, 0, winVillage, RANKTYPE_CITYHALL, WinnerGetVillageWarScore );
 		pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
 
 	}
 
-	// ÆĞ¹è ±¹°¡ Ã³¸®
-	//°üÃ» ÀÚº»±İ Â÷°¨
+	// íŒ¨ë°° êµ­ê°€ ì²˜ë¦¬
+	//ê´€ì²­ ìë³¸ê¸ˆ ì°¨ê°
 	{
 		sDBRequest_ChangeStrMoney sendMsg( CHANGESTRMONEY_VILLAGEWAR, 0, loseVillage, RANKTYPE_CITYHALL, -WinnerGetVillageWarScore );
 		pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
 	}*/
 
 
-		//°ø¼ºÀü ³¡. °á°ú ¸Ş½ÃÁö DB·Î. Æ÷ÀÎÆ® °¡°¨, ÀÚº»±İ °¡°¨ ÀÌ ÀÌ·ç¾îÁü.
+		//ê³µì„±ì „ ë. ê²°ê³¼ ë©”ì‹œì§€ DBë¡œ. í¬ì¸íŠ¸ ê°€ê°, ìë³¸ê¸ˆ ê°€ê° ì´ ì´ë£¨ì–´ì§.
 
 		NDate WarEndDate;
 	WarEndDate.SetDate(sTime.wYear,sTime.wMonth,sTime.wDay);
@@ -5729,7 +5733,7 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 
 	SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&sendMsg);	
 
-	// Å¬¶óÀÌ¾ğÆ®·Î, ½ÂÀÚ°¡ ¾ò°ÔµÈ Á¡¼ö¿Í, ÀÚº»±İÀ» °øÁö  
+	// í´ë¼ì´ì–¸íŠ¸ë¡œ, ìŠ¹ìê°€ ì–»ê²Œëœ ì ìˆ˜ì™€, ìë³¸ê¸ˆì„ ê³µì§€  
 	/*    
 	TCHAR szDest[256] = {'\0',};
 	TCHAR * pText = GetTxtFromMgr(6479);
@@ -5750,23 +5754,23 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 
 	}
 
-	// ÆĞ¹è ±¹°¡ÀÇ ÆĞ³ÎÆ¼ Àû¿ë
+	// íŒ¨ë°° êµ­ê°€ì˜ íŒ¨ë„í‹° ì ìš©
 
-	// ¼ºÈ²½Å ·¹º§ -5
-	// ¼ºº®ÀÇ ·¹º§ -5	
+	// ì„±í™©ì‹  ë ˆë²¨ -5
+	// ì„±ë²½ì˜ ë ˆë²¨ -5	
 	pclVillageManager->AdjustCapaOfGodInVillage(loseVillage,-5);	
 	//pclVillageManager->AdjustCapaOfCastleInVillage(loseVillage,-5);
 
 
-	// ¸¶À»³» ¸ğµç °Ç¹°ÀÇ ³»±¸µµ¸¦ 2000 Â÷°¨. ÃÖ¼Ò 100Àº ³²°ÜÁÜ
+	// ë§ˆì„ë‚´ ëª¨ë“  ê±´ë¬¼ì˜ ë‚´êµ¬ë„ë¥¼ 2000 ì°¨ê°. ìµœì†Œ 100ì€ ë‚¨ê²¨ì¤Œ
 	pclVillageManager->AdjustAllStrDurInVillage(loseVillage,-2000,100);
-	// °á°ú¿¡ µû¶ó ¸®½ºÆ® Á¤º¸¸¦ »èÁ¦ ÇÑ´Ù.
-	//ÀüÀïÀ» ÇÑ ¸¶À»µéÀº ¼±ÀüÆ÷°í Ãë¼Ò Çü½ÄÀ¸·Î °ø¼ºÁ¤º¸¸¦ ¾ø¾Ú.
+	// ê²°ê³¼ì— ë”°ë¼ ë¦¬ìŠ¤íŠ¸ ì •ë³´ë¥¼ ì‚­ì œ í•œë‹¤.
+	//ì „ìŸì„ í•œ ë§ˆì„ë“¤ì€ ì„ ì „í¬ê³  ì·¨ì†Œ í˜•ì‹ìœ¼ë¡œ ê³µì„±ì •ë³´ë¥¼ ì—†ì•°.
 	sDBRequest_CancelDeclareWar clMsg( 0, winVillage, loseVillage, &WarEndDate );
 	SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);	
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -5776,20 +5780,20 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 void cltServer::SetVillageWarLoss( SI32 winVillage, SI32 loseVillage )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	//¿µÁø[°ø¼ºÀü]
-	//ÆĞ¹è½Ã ÁÖ½Ä ¼Ò°¢ ¾øÀ½
+	//ì˜ì§„[ê³µì„±ì „]
+	//íŒ¨ë°°ì‹œ ì£¼ì‹ ì†Œê° ì—†ìŒ
 
 	//	sDBRequest_SetVillageWarLoss sendMsg( loseVillage, winVillage, WARLOSS_STOCK, 10 );
 
 	//	SendDBMsg(DBSELECT_BASE,  (sPacketHeader *)&sendMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -5798,7 +5802,7 @@ void cltServer::SetVillageWarLoss( SI32 winVillage, SI32 loseVillage )
 void cltServer::SetVillageLevel()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -5823,7 +5827,7 @@ void cltServer::SetVillageLevel()
 		if( pStrInfo == NULL ) continue;
 
 
-		// ¸¶À»·¹º§ ÇÏÀ§¸¶À» °³¼ö + ÁÖ¹Î¼öÁ¡¼ö  + ¹æ¹®ÀÚ¼ö Á¡¼ö
+		// ë§ˆì„ë ˆë²¨ í•˜ìœ„ë§ˆì„ ê°œìˆ˜ + ì£¼ë¯¼ìˆ˜ì ìˆ˜  + ë°©ë¬¸ììˆ˜ ì ìˆ˜
 		pCityHall = (cltCityHall *)pclCityHallManager->pclStruct[ i ];
 
 		pCityHall->clLevelInfo.siSlaveVillage = siSlaveVillageNum[ i ];
@@ -5872,7 +5876,7 @@ void cltServer::SetVillageLevel()
 	pclCM->SendAllPersonMsg( (sPacketHeader*)&clMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -5882,7 +5886,7 @@ void cltServer::SetVillageLevel()
 void cltServer::GetSlaveVillageNum()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -5913,7 +5917,7 @@ void cltServer::GetSlaveVillageNum()
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -5925,16 +5929,16 @@ void cltServer::GetSlaveVillageNum()
 void cltServer::UpdateStrInfoToClient( SI32 id, SI32 strType )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// PersonÀÌ À§Ä¡ÇÑ ¸¶À»ÀÇ Unique¸¦ ±¸ÇÑ´Ù. 
+	// Personì´ ìœ„ì¹˜í•œ ë§ˆì„ì˜ Uniqueë¥¼ êµ¬í•œë‹¤. 
 	SI32 villageunique = pclCM->CR[id]->GetCurrentVillageUnique();
 	if(villageunique <= 0)return ;
 
-	// ¸¶À»ÀÇ villageunique ±Ù°Å·Î °Ç¹°ÀÇ Á¤º¸¸¦ ±¸ÇÑ´Ù. 
+	// ë§ˆì„ì˜ villageunique ê·¼ê±°ë¡œ ê±´ë¬¼ì˜ ì •ë³´ë¥¼ êµ¬í•œë‹¤. 
 	cltStrInfo* pclinfo = GetStrInfo( villageunique, strType );
 	if(pclinfo == NULL)return ;
 
@@ -5953,7 +5957,7 @@ void cltServer::UpdateStrInfoToClient( SI32 id, SI32 strType )
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -5965,7 +5969,7 @@ cltStrInfo* cltServer::GetStrInfo( SI32 villageUnique, SI32 strType )
 	cltStrInfo* pclinfo = NULL;
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6032,7 +6036,7 @@ cltStrInfo* cltServer::GetStrInfo( SI32 villageUnique, SI32 strType )
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6040,30 +6044,30 @@ cltStrInfo* cltServer::GetStrInfo( SI32 villageUnique, SI32 strType )
 	return pclinfo;
 }
 
-// ÀÌº¥Æ® ¼³Á¤/ÇØÁ¦ 
+// ì´ë²¤íŠ¸ ì„¤ì •/í•´ì œ 
 void cltServer::SetEvent(SI32 index, bool bmode)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// ÀÌ¹Ì °°Àº ¸ğµå·Î ¼³Á¤µÇ¾î ÀÖ´Ù¸é Áßº¹¼³Á¤ÇÏÁö ¾Ê´Â´Ù. 
+	// ì´ë¯¸ ê°™ì€ ëª¨ë“œë¡œ ì„¤ì •ë˜ì–´ ìˆë‹¤ë©´ ì¤‘ë³µì„¤ì •í•˜ì§€ ì•ŠëŠ”ë‹¤. 
 	if(bEventSwitch[index] == bmode)return ;
 
 	bEventSwitch[index] = bmode;
 
-	// ¸ğµç Ä³¸¯ÅÍÀÇ ºí·°À» Àç¼³Á¤ÇÑ´Ù. 
+	// ëª¨ë“  ìºë¦­í„°ì˜ ë¸”ëŸ­ì„ ì¬ì„¤ì •í•œë‹¤. 
 	pclCM->InitBlock();
 
-	// º¯°æµÈ ÀÌº¥Æ® Á¤º¸¸¦ ¸ğµç »ç¿ëÀÚ¿¡°Ô º¸³½´Ù. 
+	// ë³€ê²½ëœ ì´ë²¤íŠ¸ ì •ë³´ë¥¼ ëª¨ë“  ì‚¬ìš©ìì—ê²Œ ë³´ë‚¸ë‹¤. 
 	cltGameMsgResponse_ServerEventInfo clinfo( &bEventSwitch[0] );
 	cltMsg clMsg(GAMEMSG_RESPONSE_SERVEREVENTINFO, sizeof(clinfo), (BYTE*)&clinfo);
 	pclCM->SendAllPersonMsg((sPacketHeader*)&clMsg);
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6071,8 +6075,8 @@ void cltServer::SetEvent(SI32 index, bool bmode)
 }
 
 
-// ¸íÇ°ÀÌ Á¦ÀÛµÇ¾úÀ½À» ÀüÃ¼ »ç¿ëÀÚ¿¡°Ô ¾Ë¸°´Ù. 
-// rareSwitch : ¾î¶² °æ·Î¸¦ ÅëÇØ ¾òÀº °ÍÀÎÁö . ¾Æ·¡¿Í °°ÀÌ ¸¸µé¾îÁ®ÀÖÀ½.
+// ëª…í’ˆì´ ì œì‘ë˜ì—ˆìŒì„ ì „ì²´ ì‚¬ìš©ìì—ê²Œ ì•Œë¦°ë‹¤. 
+// rareSwitch : ì–´ë–¤ ê²½ë¡œë¥¼ í†µí•´ ì–»ì€ ê²ƒì¸ì§€ . ì•„ë˜ì™€ ê°™ì´ ë§Œë“¤ì–´ì ¸ìˆìŒ.
 // const SI32 RAREITEM_NOTICE_SWITCH_MADE = 1;
 //const SI32 RAREITEM_NOTICE_SWITCH_WENNYOLDMAN = 2;
 //const SI32 RAREITEM_NOTICE_SWITCH_GACHA = 3;
@@ -6080,7 +6084,7 @@ void cltServer::SetEvent(SI32 index, bool bmode)
 void cltServer::SendRareItemMade(SI32 id, cltItem* pclitem, SI32 rareSwitch)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6110,28 +6114,28 @@ void cltServer::SendRareItemMade(SI32 id, cltItem* pclitem, SI32 rareSwitch)
 		rareSwitch,
 		fameexp);	
 
-	//KHY - 0725 - GM±ÇÇÑÀÌ ÀÖ´Â Ä³¸¯ÅÍ´Â ¸íÇ°°øÁö¿¡ ³ª¿Í¼­´Â ¾ÈµÈ´Ù.
-	// ¸í·ÉÀÚÀÇ ¿î¿µÀÚ ±ÇÇÑ µî±ŞÀ» ±¸ÇÑ´Ù. 
+	//KHY - 0725 - GMê¶Œí•œì´ ìˆëŠ” ìºë¦­í„°ëŠ” ëª…í’ˆê³µì§€ì— ë‚˜ì™€ì„œëŠ” ì•ˆëœë‹¤.
+	// ëª…ë ¹ìì˜ ìš´ì˜ì ê¶Œí•œ ë“±ê¸‰ì„ êµ¬í•œë‹¤. 
 	SI32 gamemasterlevel = pclchar->GetGameMasterLevel();
 
 	if(gamemasterlevel < BASIC_GAMEMASTER_LEVEL)
 	{
 		cltMsg clMsg(GAMEMSG_RESPONSE_RAREITEMMADE, sizeof(clinfo), (BYTE*)&clinfo);
 
-		// ÇÑ±¹Àº 18¼¼ ÀÌ»ó¸¸ °¡Ã­Ã¢ ¶ç¿öÁØ´Ù
+		// í•œêµ­ì€ 18ì„¸ ì´ìƒë§Œ ê°€ì± ì°½ ë„ì›Œì¤€ë‹¤
 		if(IsWhereServiceArea(ConstServiceArea_Korea) == true)
 			pclCM->SendAllAdultUserMsg((sPacketHeader*)&clMsg);
 		else
 			pclCM->SendAllPersonMsg((sPacketHeader*)&clMsg);
 	}
-	// ¸í¼º °æÇèÄ¡¸¦ ºÎ¿©ÇÑ´Ù. 
+	// ëª…ì„± ê²½í—˜ì¹˜ë¥¼ ë¶€ì—¬í•œë‹¤. 
 	if( fameexp )
 	{
 		pclchar->IncreaseFameExp(fameexp); 
 	}
 
 
-	// °¡ÀÔµÈ ¸¶À»ÀÌ ÀÖ´Ù¸é DB·Î Á¤º¸¸¦ º¸³½´Ù
+	// ê°€ì…ëœ ë§ˆì„ì´ ìˆë‹¤ë©´ DBë¡œ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤
 	if( rareSwitch == RAREITEM_NOTICE_SWITCH_MADE && pclchar->pclCI->clBI.siHomeVillage > 0)
 	{
 		sDBRequest_VillageJoinMakeRareItem clMsg2(pclchar->pclCI->GetPersonID());
@@ -6140,8 +6144,8 @@ void cltServer::SendRareItemMade(SI32 id, cltItem* pclitem, SI32 rareSwitch)
 		// LEEKH MODIFY 2007.10.25
 		/*if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 9] // ¸íÇ° Á¦Á¶.
-			// param1 == ¸íÇ°À» È¹µæÇÑ °æ·Î. param2 == ¸í¼º °æÇèÄ¡Áõ°¡·®.
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 9] // ëª…í’ˆ ì œì¡°.
+			// param1 == ëª…í’ˆì„ íšë“í•œ ê²½ë¡œ. param2 == ëª…ì„± ê²½í—˜ì¹˜ì¦ê°€ëŸ‰.
 			cltServer * pclServer = (cltServer*)pclClient;
 			pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_VILLAGE, LOGCOMMAND_INDEX_VILLAGE_JOIN_MAKE_RARE_ITEM, 
 				0, pclchar, NULL, 0, 0, 0, pclitem, 0, 0, 0, 0, 0, 0, 
@@ -6151,7 +6155,7 @@ void cltServer::SendRareItemMade(SI32 id, cltItem* pclitem, SI32 rareSwitch)
 
 
 	/*
-	// ±â·ÏÀ» ³²±ä´Ù. 
+	// ê¸°ë¡ì„ ë‚¨ê¸´ë‹¤. 
 	TCHAR itemname[128]=TEXT("");
 	if(pclitem->GetFullName(pclItemManager, itemname, 128) == true)
 	{
@@ -6160,17 +6164,17 @@ void cltServer::SendRareItemMade(SI32 id, cltItem* pclitem, SI32 rareSwitch)
 	*/
 
 		//----------------------------------------------------------------
-		// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+		// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 		//----------------------------------------------------------------
 #endif //_SERVER
 		//----------------------------------------------------------------
 }
 
-// ¼­¹öÀÇ Á¾ÇÕ Á¤º¸¸¦ Å¬¶óÀÌ¾ğÆ®¿¡°Ô º¸³½´Ù. 
+// ì„œë²„ì˜ ì¢…í•© ì •ë³´ë¥¼ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ë³´ë‚¸ë‹¤. 
 void cltServer::SendServerInfo(SI32 id)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6192,18 +6196,18 @@ void cltServer::SendServerInfo(SI32 id)
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
 
-// ÇöÀç ¼­¹öÀÇ Á¤º¸¸¦ È¹µæÇÑ´Ù. 
+// í˜„ì¬ ì„œë²„ì˜ ì •ë³´ë¥¼ íšë“í•œë‹¤. 
 void cltServer::GetServerInfo()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6222,12 +6226,12 @@ void cltServer::GetServerInfo()
 	if(fp == NULL)
 		return ;
 
-	// Ã¹¹øÂ° 4ÁÙÀº ¹«½ÃÇÑ´Ù. 
+	// ì²«ë²ˆì§¸ 4ì¤„ì€ ë¬´ì‹œí•œë‹¤. 
 	for(i = 0;i < 4;i++)
 		_fgetts(buffer, 1024, fp);
 
 	//================================================================================
-	// ServerInfo.txt ÀĞ´Â ¹æ½Ä º¯°æ - by LEEKH
+	// ServerInfo.txt ì½ëŠ” ë°©ì‹ ë³€ê²½ - by LEEKH
 	//================================================================================
 	TCHAR text[128];
 
@@ -6236,7 +6240,7 @@ void cltServer::GetServerInfo()
 		_stscanf(buffer, TEXT("%s %s %s"), text, temp, temp2);
 
 		if		(_tcscmp(text, "ServiceArea") == 0)					{	siServiceArea = GetServiceAreaFromCode(temp);						}
-		// MasterServer·Î Á¤º¸ ÀÌµ¿ - by LEEKH 2007.10.10
+		// MasterServerë¡œ ì •ë³´ ì´ë™ - by LEEKH 2007.10.10
 		//else if	(_tcscmp(text, "ServerUnique") == 0)			{	siServerUnique = atoi(temp);										}
 		else if	(_tcscmp(text, "ServerID") == 0)					{	MStrCpy(szServerID, temp, sizeof(szServerID));						}	
 		else if	(_tcscmp(text, "ItemMall") == 0)					{	bItemMallUseSwitch	= DATA_TO_BOOL(atoi(temp));						}
@@ -6280,7 +6284,7 @@ void cltServer::GetServerInfo()
 		}
 		else if(_tcscmp(text, "EnablePVP") == 0 )		{		siEnablePVP = atoi(temp);							}
 
-		//KHY - 0115 ¹ß·»Å¸ÀÎµ¥ÀÌ ÀÌº¥Æ®.
+		//KHY - 0115 ë°œë Œíƒ€ì¸ë°ì´ ì´ë²¤íŠ¸.
 		else if (_tcscmp(text, "ValentineEventDay") == 0 )
 		{
 			SI32 startYear, startMonth, startDay;
@@ -6300,11 +6304,11 @@ void cltServer::GetServerInfo()
 			clValentineEventEnd.m_uiMonth = (UI08)endMonth;
 			clValentineEventEnd.m_uiDay = (UI08)endDay;
 		}
-		else if (_tcscmp(text, "ValentineEventProbability") == 0 )  // ½Àµæ ¹æ¹ı¿¡ µû¸¥ È®·ü
+		else if (_tcscmp(text, "ValentineEventProbability") == 0 )  // ìŠµë“ ë°©ë²•ì— ë”°ë¥¸ í™•ë¥ 
 		{ 
 			_stscanf(temp, TEXT("%d-%d-%d-%d-%d"), &siValentineFarm, &siValentineMine, &siValentineFish,&siValentineAttack,&siValentineItem ); 
 		}
-		//KHY - 0218 È­ÀÌÆ®µ¥ÀÌ ÀÌº¥Æ®.
+		//KHY - 0218 í™”ì´íŠ¸ë°ì´ ì´ë²¤íŠ¸.
 		else if (_tcscmp(text, "WhiteEventDay") == 0 )
 		{
 			SI32 startYear, startMonth, startDay;
@@ -6324,29 +6328,29 @@ void cltServer::GetServerInfo()
 			clWhiteEventEnd.m_uiMonth = (UI08)endMonth;
 			clWhiteEventEnd.m_uiDay = (UI08)endDay;
 		}
-		else if (_tcscmp(text, "WhiteEventProbability") == 0 )  // ½Àµæ ¹æ¹ı¿¡ µû¸¥ È®·ü
+		else if (_tcscmp(text, "WhiteEventProbability") == 0 )  // ìŠµë“ ë°©ë²•ì— ë”°ë¥¸ í™•ë¥ 
 		{ 
 			_stscanf(temp, TEXT("%d-%d-%d-%d-%d"), &siWhiteFarm, &siWhiteMine, &siWhiteFish,&siWhiteAttack,&siWhiteItem ); 
 		}
 		else if(_tcscmp(text, "NoChargeGetItemFromNPC") == 0 )	{	bNoChargeGetItemFromNPC = DATA_TO_BOOL(atoi(temp));		}
 		else if(_tcscmp(text, "NDEScrollRate") == 0 )			{	siNDEScrollRate = atoi(temp);							}				
-		//KHY - 0530 ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ.
+		//KHY - 0530 ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œ.
 		//else if(_tcscmp(text, "BuyLimitMoney") == 0 )	{	gForeignMerchantBuyLimit = atoi(temp);		}
-		// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
+		// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
 		else if(_tcscmp(text, "MoneyItemAutoBuyDelayTime(seceound)") == 0 )			
 		{	
 			SI32 tempTime = atoi(temp);
 
 			if(tempTime > 0)
 			{
-				tempTime = tempTime * 20; // ÇÁ·¹ÀÓÀ¸·Î º¯È¯.	
+				tempTime = tempTime * 20; // í”„ë ˆì„ìœ¼ë¡œ ë³€í™˜.	
 
-				siMarketMoneyItemAutoBuyDelayTime = min(72000, max(1200, tempTime)); // ÃÖ¼Ò 1ºĞ~1½Ã°£	
+				siMarketMoneyItemAutoBuyDelayTime = min(72000, max(1200, tempTime)); // ìµœì†Œ 1ë¶„~1ì‹œê°„	
 			}
 			else if(tempTime ==0)
 				siMarketMoneyItemAutoBuyDelayTime = 0;
 		}
-		// ÆĞÅ¶ ¾ĞÃà ÃÖ¼ÒÅ©±â ¼³Á¤
+		// íŒ¨í‚· ì••ì¶• ìµœì†Œí¬ê¸° ì„¤ì •
 		else if(_tcscmp(text, "PacketCompMinSize") == 0 )			{	m_uiCompressMinSize = atoi(temp);						}				
 	}
 
@@ -6357,17 +6361,17 @@ void cltServer::GetServerInfo()
 	//================================================================================
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
-// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
+// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
 void cltServer::GetServerSystemBuy()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6381,7 +6385,7 @@ void cltServer::GetServerSystemBuy()
 
 	if(fp == NULL)		return;
 
-	// Ã¹¹øÂ° 4ÁÙÀº ¹«½ÃÇÑ´Ù. 
+	// ì²«ë²ˆì§¸ 4ì¤„ì€ ë¬´ì‹œí•œë‹¤. 
 	for(i = 0;i < 4;i++)
 		_fgetts(buffer, 1024, fp);
 
@@ -6401,7 +6405,7 @@ void cltServer::GetServerSystemBuy()
 	if (fp)		fclose(fp);
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6410,7 +6414,7 @@ void cltServer::GetServerSystemBuy()
 void cltServer::GetHanGameInfo()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6440,7 +6444,7 @@ void cltServer::GetHanGameInfo()
 	fclose(fp);
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6449,7 +6453,7 @@ void cltServer::GetHanGameInfo()
 void cltServer::GetTopLevelVillage( SI32 *villageunique, SI32 *villagelevel )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6477,7 +6481,7 @@ void cltServer::GetTopLevelVillage( SI32 *villageunique, SI32 *villagelevel )
 	*villagelevel = toplevel;
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6488,7 +6492,7 @@ void cltServer::GetTopLevelVillage( SI32 *villageunique, SI32 *villagelevel )
 void cltServer::SendServerInfoToFront()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6517,7 +6521,7 @@ void cltServer::SendServerInfoToFront()
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6525,11 +6529,11 @@ void cltServer::SendServerInfoToFront()
 }
 
 
-// Æ¯Á¤ Ä³¸¯ÅÍ¿¡°Ô ¹°Ç°À» ÁÖ´Â Ã³¸®¸¦ ÇÑ´Ù. 
+// íŠ¹ì • ìºë¦­í„°ì—ê²Œ ë¬¼í’ˆì„ ì£¼ëŠ” ì²˜ë¦¬ë¥¼ í•œë‹¤. 
 void cltServer::InputItem(cltCharServer* pclchar, cltItem* pclitem, SI32 inputitemreason)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6538,7 +6542,7 @@ void cltServer::InputItem(cltCharServer* pclchar, cltItem* pclitem, SI32 inputit
 
 	if(pclchar->InputItem(pclItemManager, pclitem, inputitemreason, &rtnvalue) == false)
 	{
-		// ÀÎº¥¿¡ ºóÀÚ¸®°¡ ¾ø¾î¼­ Ãß°¡ÇÒ ¼ö ¾ø´Ù. 
+		// ì¸ë²¤ì— ë¹ˆìë¦¬ê°€ ì—†ì–´ì„œ ì¶”ê°€í•  ìˆ˜ ì—†ë‹¤. 
 		if(rtnvalue == CANADDINV_FAIL_FULL)
 		{
 			SendServerResponseMsg( 0, SRVAL_ADDINV_FAIL_FULL,  pclitem->siUnique, 0, pclchar->GetCharUnique());
@@ -6546,7 +6550,7 @@ void cltServer::InputItem(cltCharServer* pclchar, cltItem* pclitem, SI32 inputit
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6555,7 +6559,7 @@ void cltServer::InputItem(cltCharServer* pclchar, cltItem* pclitem, SI32 inputit
 SI32 cltServer::GetRandomID()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6596,7 +6600,7 @@ SI32 cltServer::GetRandomID()
 	//----------------------------------------------------------------
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6604,11 +6608,11 @@ SI32 cltServer::GetRandomID()
 }
 
 
-// ÈïºÎ¹ÚÄù½ºÆ® º¸³Ê½º Å¸ÀÓ ´ë»óÀÚ¸¦ ±¸ÇÑ´Ù. 
+// í¥ë¶€ë°•í€˜ìŠ¤íŠ¸ ë³´ë„ˆìŠ¤ íƒ€ì„ ëŒ€ìƒìë¥¼ êµ¬í•œë‹¤. 
 SI32 cltServer::PopSpecialQuestBonus()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6649,17 +6653,17 @@ SI32 cltServer::PopSpecialQuestBonus()
 	//----------------------------------------------------------------
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
-// ÈïºÎ¹ÚÄù½ºÆ® º¸³Ê½º Å¸ÀÓ ´ë»óÀÚ¸¦ ¹öÆÛ¿¡ ³Ö´Â´Ù. 
+// í¥ë¶€ë°•í€˜ìŠ¤íŠ¸ ë³´ë„ˆìŠ¤ íƒ€ì„ ëŒ€ìƒìë¥¼ ë²„í¼ì— ë„£ëŠ”ë‹¤. 
 bool cltServer::PushSpecialQuestBonus(SI32 personid)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6671,7 +6675,7 @@ bool cltServer::PushSpecialQuestBonus(SI32 personid)
 
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6682,7 +6686,7 @@ bool cltServer::PushSpecialQuestBonus(SI32 personid)
 bool cltServer::PushCash(SI16 charunique, SI32 personid, TCHAR* szaccountid, GMONEY money, SI32 reason, SI32 day )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6738,7 +6742,7 @@ bool cltServer::PushCash(SI16 charunique, SI32 personid, TCHAR* szaccountid, GMO
 		*/
 
 			//----------------------------------------------------------------
-			// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+			// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 			//----------------------------------------------------------------
 #endif //_SERVER
 			//----------------------------------------------------------------
@@ -6749,7 +6753,7 @@ bool cltServer::PushCash(SI16 charunique, SI32 personid, TCHAR* szaccountid, GMO
 bool cltServer::PopCash()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6807,7 +6811,7 @@ bool cltServer::PopCash()
 
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif _SERVER
 	//----------------------------------------------------------------
@@ -6819,7 +6823,7 @@ bool cltServer::PopCash()
 void cltServer::RefreshInvestList()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6828,14 +6832,14 @@ void cltServer::RefreshInvestList()
 
 		if(pclVillageManager->pclVillageInfo[i])
 		{
-			// ¸ğµç ¸¶À»ÀÇ ÅõÀÚÀÚ Á¤º¸¸¦ ¿äÃ»ÇÑ´Ù. 
+			// ëª¨ë“  ë§ˆì„ì˜ íˆ¬ìì ì •ë³´ë¥¼ ìš”ì²­í•œë‹¤. 
 			sDBRequest_InvestList clMsgInvest(i);
 			pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsgInvest);
 		}
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6845,12 +6849,12 @@ void cltServer::RefreshInvestList()
 void cltServer::RefreshStock()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// ÁÖ½ÄÀÇ ÁÖ¹® Á¤º¸¸¦ ¿äÃ»ÇÑ´Ù. 
+	// ì£¼ì‹ì˜ ì£¼ë¬¸ ì •ë³´ë¥¼ ìš”ì²­í•œë‹¤. 
 	for( int i = 0;i < MAX_STOCK_ORDER_NUMBER;i+= GET_MANY_STOCK_ORDER_NUM)
 	{
 		sDBRequest_GetManyStockOrder clMsgSell(0, ORDERMODE_SELL, i);
@@ -6861,7 +6865,7 @@ void cltServer::RefreshStock()
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6870,7 +6874,7 @@ void cltServer::RefreshStock()
 void cltServer::SendLog_InventoryFull( SI32 personid, SI32 itemunique, SI32 itemnum, SI32 reason )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6883,7 +6887,7 @@ void cltServer::SendLog_InventoryFull( SI32 personid, SI32 itemunique, SI32 item
 	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&sendMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6892,7 +6896,7 @@ void cltServer::SendLog_InventoryFull( SI32 personid, SI32 itemunique, SI32 item
 void cltServer::SendLog_GiveQuestItem(SI32 personid,SI32 questtype , SI32 questunique,SI32 itemunique,SI32 itemnum,SI32 ncoin,SI32 usedate,bool success )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6908,7 +6912,7 @@ void cltServer::SendLog_GiveQuestItem(SI32 personid,SI32 questtype , SI32 questu
 	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&sendMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6917,7 +6921,7 @@ void cltServer::SendLog_GiveQuestItem(SI32 personid,SI32 questtype , SI32 questu
 void cltServer::SendLog_GetQuest(SI32 personid,SI32 questtype , SI32 questunique,bool start)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6933,17 +6937,17 @@ void cltServer::SendLog_GetQuest(SI32 personid,SI32 questtype , SI32 questunique
 	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&sendMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
-// ¿öÇÁ´Â ÀÚÁÖÀÏ¾î³ª´Â »ç°ÇÀÌ¹Ç·Î ²À ÇÊ¿äÇÑ ºÎºĞ¸¸ »ç¿ëÇÏµµ·Ï ÇÏÀÚ.
+// ì›Œí”„ëŠ” ìì£¼ì¼ì–´ë‚˜ëŠ” ì‚¬ê±´ì´ë¯€ë¡œ ê¼­ í•„ìš”í•œ ë¶€ë¶„ë§Œ ì‚¬ìš©í•˜ë„ë¡ í•˜ì.
 void cltServer::SendLog_Warp(SI32 personid, SI32 mapunique)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6956,7 +6960,7 @@ void cltServer::SendLog_Warp(SI32 personid, SI32 mapunique)
 	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&sendMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6966,7 +6970,7 @@ void cltServer::SendLog_Warp(SI32 personid, SI32 mapunique)
 void cltServer::SendLog_MofuMofuEvent_Start(SI32 villageunique)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -6979,7 +6983,7 @@ void cltServer::SendLog_MofuMofuEvent_Start(SI32 villageunique)
 	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&sendMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -6988,7 +6992,7 @@ void cltServer::SendLog_MofuMofuEvent_Start(SI32 villageunique)
 void cltServer::SendLog_SetHappyBeanClearInfo(cltCharServer* pclchar, SI32 siQuestType, SI32 siQuestState)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -7003,17 +7007,17 @@ void cltServer::SendLog_SetHappyBeanClearInfo(cltCharServer* pclchar, SI32 siQue
 	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&sendMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
-//LEEKH - 2007.10.29 - ÇÔ¼ö Ãß°¡
+//LEEKH - 2007.10.29 - í•¨ìˆ˜ ì¶”ê°€
 void cltServer::SendLog_SetEventCouponInfo(TCHAR* pszAccountID, TCHAR* pszCharName, SI32 siPersonID, SI32 siEventType, SI32 siPara)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -7031,17 +7035,17 @@ void cltServer::SendLog_SetEventCouponInfo(TCHAR* pszAccountID, TCHAR* pszCharNa
 	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&sendMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
-//KHY - 0906 - °ÔÀÓ¹æ ÀÌº¥Æ® ÄíÆù.
+//KHY - 0906 - ê²Œì„ë°© ì´ë²¤íŠ¸ ì¿ í°.
 void cltServer::SendLog_SetEventCouponInfo(cltCharServer* pclchar, SI32 siEventType , SI32 siPara)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -7057,17 +7061,17 @@ void cltServer::SendLog_SetEventCouponInfo(cltCharServer* pclchar, SI32 siEventT
 	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&sendMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
 }
 
-////¿Á¼ÇÀÌº¥Æ® [2007.09.10 ¼Õ¼º¿õ]
+////ì˜¥ì…˜ì´ë²¤íŠ¸ [2007.09.10 ì†ì„±ì›…]
 //void cltServer::SendLog_SetAUCTIONEventCouponInfo(cltCharServer* pclchar, SI32 siEventType)
 //{
 //	//----------------------------------------------------------------
-//	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+//	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 //	//----------------------------------------------------------------
 //#ifdef _SERVER
 //	//----------------------------------------------------------------
@@ -7083,25 +7087,25 @@ void cltServer::SendLog_SetEventCouponInfo(cltCharServer* pclchar, SI32 siEventT
 //	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&sendMsg );
 //
 //	//----------------------------------------------------------------
-//	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+//	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 //	//----------------------------------------------------------------
 //#endif //_SERVER
 //	//----------------------------------------------------------------
 //}
 
 
-// by LEEKH - 2007.08.21 - »õ·Î¿î ·Î±× ½Ã½ºÅÛ
+// by LEEKH - 2007.08.21 - ìƒˆë¡œìš´ ë¡œê·¸ ì‹œìŠ¤í…œ
 void cltServer::SendLog_WriteLogToDB(SI16 siCommandType, SI16 siCommandIndex, UI08 uiReason, cltCharServer* pclchar, cltSummon* pclSummon, SI32 siTargetPersonID, GMONEY money, GMONEY moneysum, 
 									 cltItem* pclItem, SI32 siHaveItemCount, SI32 siMonKind, SI16 siNpcKind, SI32 siVillageUnique, SI32 siRPPoint, SI32 siFameExp,
 									 SI64 siParam1, SI64 siParam2, SI64 siParam3, SI64 siParam4, SI64 siParam5, TCHAR* pszCharParam1, TCHAR* pszCharParam2)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// »õ·Î¿î ·Î±×¸¦ »ç¿ëÇÏÁö ¾Ê´Â ±¹°¡´Â ¾Æ¹«ÀÏµµ ÇÏÁö ¾Ê´Â´Ù.
+	// ìƒˆë¡œìš´ ë¡œê·¸ë¥¼ ì‚¬ìš©í•˜ì§€ ì•ŠëŠ” êµ­ê°€ëŠ” ì•„ë¬´ì¼ë„ í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	if(!pclClient->IsWhereServiceArea(ConstSwitch_NewLog))
 	{
 		return;
@@ -7112,9 +7116,9 @@ void cltServer::SendLog_WriteLogToDB(SI16 siCommandType, SI16 siCommandIndex, UI
 	//StringCchPrintf(clMsg.m_szDate, sizeof(clMsg.m_szDate), TEXT("%04d-%02d-%02d %02d:%02d:%02d"), sTime.wYear, sTime.wMonth, sTime.wDay, sTime.wHour, sTime.wMinute, sTime.wSecond);
 	::GetLocalTime(&clMsg.m_stTime);
 
-	// ³ª¶ó¿Í ¼­¹öID¸¦ ÀÌ¿ëÇÏ¿© LOG Å×ÀÌºí »ı¼ºÀ» À§ÇÑ ¼­¹ö ÀÌ¸§ »ı¼º
-	// ¼­¹öID¸¦ 100À¸·Î ³ª´©¸é ¿ùµå ¹øÈ£¿Í °°¾ÆÁø´Ù.
-	// MasterServerÀÇ ServerInfo.txt¿¡ ±×·¸°Ô ¼³Á¤ÀÌ µÇ¾îÀÖ´Ù.
+	// ë‚˜ë¼ì™€ ì„œë²„IDë¥¼ ì´ìš©í•˜ì—¬ LOG í…Œì´ë¸” ìƒì„±ì„ ìœ„í•œ ì„œë²„ ì´ë¦„ ìƒì„±
+	// ì„œë²„IDë¥¼ 100ìœ¼ë¡œ ë‚˜ëˆ„ë©´ ì›”ë“œ ë²ˆí˜¸ì™€ ê°™ì•„ì§„ë‹¤.
+	// MasterServerì˜ ServerInfo.txtì— ê·¸ë ‡ê²Œ ì„¤ì •ì´ ë˜ì–´ìˆë‹¤.
 	switch(siServiceArea)
 	{
 	case ConstServiceArea_Korea:
@@ -7177,7 +7181,7 @@ void cltServer::SendLog_WriteLogToDB(SI16 siCommandType, SI16 siCommandIndex, UI
 			clMsg.m_siPersonID		= pclchar->pclCI->GetPersonID();
 			clMsg.m_siIDNum			= pclchar->pclCI->clBI.siIDNum;
 			clMsg.m_siLevel			= pclchar->pclCI->clIP.GetLevel();
-			clMsg.m_siExp			= pclchar->pclCI->clIP.GetCurExp();// SI32->SI64 °æÇèÄ¡ ¿À¹öÇÃ·Î¿ì¶§¹®¿¡ ¼öÁ¤
+			clMsg.m_siExp			= pclchar->pclCI->clIP.GetCurExp();// SI32->SI64 ê²½í—˜ì¹˜ ì˜¤ë²„í”Œë¡œìš°ë•Œë¬¸ì— ìˆ˜ì •
 
 			clMsg.m_siUseLog += NEWLOG_USE_HEALTHINFO; 
 			clMsg.m_clHealthInfo.Set(&pclchar->pclCI->clHealthInfo);
@@ -7262,7 +7266,7 @@ void cltServer::SendLog_WriteLogToDB(SI16 siCommandType, SI16 siCommandIndex, UI
 	pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&clMsg );
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -7271,7 +7275,7 @@ void cltServer::SendLog_WriteLogToDB(SI16 siCommandType, SI16 siCommandIndex, UI
 BOOL cltServer::GMOrder( TCHAR *pOrder )
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -7285,7 +7289,7 @@ BOOL cltServer::GMOrder( TCHAR *pOrder )
 	memcpy( szOrder, pOrder, 256 );
 	szOrder[ 255 ] = NULL;
 
-	// ¿î¿µÀÚ ¸í·ÉÀ» ¸ğµÎ ±â·Ï¿¡ ³²±ä´Ù. 
+	// ìš´ì˜ì ëª…ë ¹ì„ ëª¨ë‘ ê¸°ë¡ì— ë‚¨ê¸´ë‹¤. 
 	pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("Monitering Client: [%s]"), &szOrder[1] );
 
 	_stscanf( szOrder, TEXT("%s"), cmd );
@@ -7296,8 +7300,8 @@ BOOL cltServer::GMOrder( TCHAR *pOrder )
 		StringCchCopy(szMsgtext, 1024, &szOrder[ 4 ] );
 		TCHAR* pszText = GetTxtFromMgr(5482); 
 
-		// ¿î¿µÀÚ°¡ ÇÏ´Â°ÍÀÌ¶ó¸é Ã¤ÆÃÃ¢¿¡µµ ³ªÅ¸³ª°ÔÇÑ´Ù.
-		//KHY - 0129 - ÇÏ´Ü Ã¤ÆÃÃ¢¿¡ °øÁö Ãâ·Â¿©ºÎ¸¦ °áÁ¤ÇÑ´Ù.
+		// ìš´ì˜ìê°€ í•˜ëŠ”ê²ƒì´ë¼ë©´ ì±„íŒ…ì°½ì—ë„ ë‚˜íƒ€ë‚˜ê²Œí•œë‹¤.
+		//KHY - 0129 - í•˜ë‹¨ ì±„íŒ…ì°½ì— ê³µì§€ ì¶œë ¥ì—¬ë¶€ë¥¼ ê²°ì •í•œë‹¤.
 		cltGameMsgResponse_Notice clNotice(pszText, szMsgtext,true);
 		cltMsg clMsg(	GAMEMSG_RESPONSE_NOTICE, clNotice.siDataSize, (BYTE*)&clNotice);
 
@@ -7320,7 +7324,7 @@ BOOL cltServer::GMOrder( TCHAR *pOrder )
 		//	StringCchCopy(szMsgtext, 1024, &szMsg[size] );
 		//}
 
-		////cyj nc¸í·É¿¡¼­ ºĞÀ¸·Î ³Öµµ·Ï ¼öÁ¤
+		////cyj ncëª…ë ¹ì—ì„œ ë¶„ìœ¼ë¡œ ë„£ë„ë¡ ìˆ˜ì •
 		//DWORD dwinterval = _tstoi(szInterval) * 1200;
 
 		//if((dwinterval == 0) || (!_tcscmp(szMsgtext,TEXT(""))))
@@ -7337,7 +7341,7 @@ BOOL cltServer::GMOrder( TCHAR *pOrder )
 
 		_stscanf(&szOrder[1], TEXT("%s %d %d %s "), order, &siInterval, &siCount,Text);
 
-		//cyj nc¸í·É¿¡¼­ ºĞÀ¸·Î ³Öµµ·Ï ¼öÁ¤
+		//cyj ncëª…ë ¹ì—ì„œ ë¶„ìœ¼ë¡œ ë„£ë„ë¡ ìˆ˜ì •
 		DWORD dwinterval = siInterval * 1200;
 
 		if( (dwinterval <= 0) || (!_tcscmp(Text,TEXT(""))) || (siCount <= 0) )
@@ -7406,27 +7410,27 @@ pclNoticeManager->OnOffLogInNotice();
 
 		pclCM->SendAllPersonMsg((sPacketHeader*)&clMsg);
 	}
-	//// ÈæÀÇ±º´Ü ÀÌº¥Æ® ¹ß»ı (Áß±¹ÂÊ)
+	//// í‘ì˜êµ°ë‹¨ ì´ë²¤íŠ¸ ë°œìƒ (ì¤‘êµ­ìª½)
 	//else if(_tcscmp( cmd, TEXT("/blackwar")) == 0)
 	//{
 	//	pclBlackWarManager->MakeWar( CurrentClock, sTime.wHour );
 	//}
-	//// ÈæÀÇ±º´Ü ÀÌº¥Æ® ¹ß»ı (±âÁ¸)
+	//// í‘ì˜êµ°ë‹¨ ì´ë²¤íŠ¸ ë°œìƒ (ê¸°ì¡´)
 	//else if(_tcscmp( cmd, TEXT("/blackarmy")) == 0)
 	//{
 	//	pclBlackArmyManager->MakeWar(CurrentClock);
 	//}
-	//// ÈæÀÇ±º´Ü ÀÌº¥Æ® Á¾·á (Áß±¹ÂÊ - ¸ğµç¸Ê) 
+	//// í‘ì˜êµ°ë‹¨ ì´ë²¤íŠ¸ ì¢…ë£Œ (ì¤‘êµ­ìª½ - ëª¨ë“ ë§µ) 
 	//else if(_tcscmp( cmd, TEXT("/blackwarend")) == 0)
 	//{		
 	//	pclBlackWarManager->SetLeftTime( 5000 );
 	//}
-	//// ÈæÀÇ±º´Ü ÀÌº¥Æ® Á¾·á (±âÁ¸ - Æ¯Á¤¸Ê)
+	//// í‘ì˜êµ°ë‹¨ ì´ë²¤íŠ¸ ì¢…ë£Œ (ê¸°ì¡´ - íŠ¹ì •ë§µ)
 	//else if(_tcscmp( cmd, TEXT("/blackarmyend")) == 0)
 	//{		
 	//	pclBlackArmyManager->AllWarEnd();
 	//}
-	//// ÀüÀï ½ÅÃ» ¿©ºÎ ½ºÀ§Ä¡
+	//// ì „ìŸ ì‹ ì²­ ì—¬ë¶€ ìŠ¤ìœ„ì¹˜
 	//else if(_tcscmp( cmd, TEXT("/warapply")) == 0)
 	//{
 	//	SI32 ApplySwitch = 0;
@@ -7444,7 +7448,7 @@ pclNoticeManager->OnOffLogInNotice();
 
 	//	//SendServerResponseMsg(0, SRVAL_BLACKARMY_WARAPPLY,	ApplySwitch, 0, pclchar->GetCharUnique());
 	//}
-	//cyj º¸³Ê½º Å¸ÀÓ ½ÃÀÛ ¸Ş´º Ãß°¡
+	//cyj ë³´ë„ˆìŠ¤ íƒ€ì„ ì‹œì‘ ë©”ë‰´ ì¶”ê°€
 	else if(_tcscmp(cmd, TEXT("/sbonus")) == 0)
 	{
 		if (bBonusTimeSwitch == FALSE)
@@ -7454,7 +7458,7 @@ pclNoticeManager->OnOffLogInNotice();
 			bBonusTimeGoonzu = true;
 		}
 	}
-	//cyj º¸³Ê½º Å¸ÀÓ Á¾·á ¸Ş´º Ãß°¡
+	//cyj ë³´ë„ˆìŠ¤ íƒ€ì„ ì¢…ë£Œ ë©”ë‰´ ì¶”ê°€
 	else if(_tcscmp(cmd, TEXT("/ebonus")) == 0)
 	{
 		if (bBonusTimeSwitch == TRUE)
@@ -7464,7 +7468,7 @@ pclNoticeManager->OnOffLogInNotice();
 			bBonusTimeGoonzu = false;
 		}
 	}
-	//cyj Á¦Á¶º¸³Ê½º Å¸ÀÓ ½ÃÀÛ ¸Ş´º Ãß°¡
+	//cyj ì œì¡°ë³´ë„ˆìŠ¤ íƒ€ì„ ì‹œì‘ ë©”ë‰´ ì¶”ê°€
 	else if(_tcscmp(cmd, TEXT("/smakebonus")) == 0)
 	{
 		if (bBonus2TimeSwitch == FALSE)
@@ -7473,7 +7477,7 @@ pclNoticeManager->OnOffLogInNotice();
 			bGMBonusTimeSwitch = 2;
 		}
 	}
-	//cyj Á¦Á¶º¸³Ê½º Å¸ÀÓ Á¾·á ¸Ş´º Ãß°¡
+	//cyj ì œì¡°ë³´ë„ˆìŠ¤ íƒ€ì„ ì¢…ë£Œ ë©”ë‰´ ì¶”ê°€
 	else if(_tcscmp(cmd, TEXT("/emakebonus")) == 0)
 	{
 		if (bBonus2TimeSwitch == TRUE)
@@ -7601,7 +7605,7 @@ pclNoticeManager->OnOffLogInNotice();
 	}*/
 
 		//----------------------------------------------------------------
-		// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+		// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 		//----------------------------------------------------------------
 #endif //_SERVER
 		//----------------------------------------------------------------
@@ -7712,7 +7716,7 @@ void cltServer::ExportLiveTelemetry()
 void cltServer::RestartTradeServer()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -7725,7 +7729,7 @@ void cltServer::RestartTradeServer()
 	pclNTradeServerProcess->Init();
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -7734,7 +7738,7 @@ void cltServer::RestartTradeServer()
 void cltServer::SendSet_InstanceProfitVillage(SI32 charid,bool start)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -7778,7 +7782,7 @@ void cltServer::SendSet_InstanceProfitVillage(SI32 charid,bool start)
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -7787,12 +7791,12 @@ void cltServer::SendSet_InstanceProfitVillage(SI32 charid,bool start)
 void cltServer::SetTodayVillageWarInfo()
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	NDate StandardDate;	// ±âÁØ ½Ã°¢. ´çÀÏ °ø¼ºÀü ½ÃÀÛ ½Ã°¢À¸·Î ¼³Á¤
+	NDate StandardDate;	// ê¸°ì¤€ ì‹œê°. ë‹¹ì¼ ê³µì„±ì „ ì‹œì‘ ì‹œê°ìœ¼ë¡œ ì„¤ì •
 	StandardDate.SetDate(sTime.wYear,sTime.wMonth,sTime.wDay);
 
 	for(SI32 i = 0; i < MAX_VILLAGE_NUMBER; ++i )
@@ -7800,10 +7804,10 @@ void cltServer::SetTodayVillageWarInfo()
 		if( pclVillageManager->siDeclareWarVillage[i] > 0  ) {
 
 
-			// ´çÀÏ Àú³á¿¡ ½ÃÀÛµÇ´Â °ø¼ºÀüÀÌ¶ó¸é siNowWarVillage Á¤º¸¿¡ Ãß°¡
+			// ë‹¹ì¼ ì €ë…ì— ì‹œì‘ë˜ëŠ” ê³µì„±ì „ì´ë¼ë©´ siNowWarVillage ì •ë³´ì— ì¶”ê°€
 			NDate * DeclareWarDate = 	&pclVillageManager->clDeclareWarDate[i];
 
-			// °ø¼ºÀü ¼±Æ÷ ³¯Â¥°¡ ´çÀÏ 8½Ã¸¦ ±âÁØÀ¸·Î 3ÀÏ ÀüÀÌ¾ú´Ù¸é °ø¼º±¹°¡·Î ¼³Á¤.
+			// ê³µì„±ì „ ì„ í¬ ë‚ ì§œê°€ ë‹¹ì¼ 8ì‹œë¥¼ ê¸°ì¤€ìœ¼ë¡œ 3ì¼ ì „ì´ì—ˆë‹¤ë©´ ê³µì„±êµ­ê°€ë¡œ ì„¤ì •.
 			if(DeclareWarDate->GetDateVary() + 2 == StandardDate.GetDateVary() )			
 			{
 				pclVillageManager->siNowWarVillage[i] = pclVillageManager->siDeclareWarVillage[i];
@@ -7811,7 +7815,7 @@ void cltServer::SetTodayVillageWarInfo()
 		}
 	}
 
-	// Á¢¼ÓÇÑ ¸ğµç Å¬¶óÀÌ¾ğÆ®¿¡°Ô(¸ğµç Å¬¶óÀÌ¾ğÆ®´Â °ø¼ºÁ¤º¸¸¦ ¹Ì¸® °¡Áö°í ÀÖ´Ù) °»½ÅµÈ ´çÀÏ °ø¼º Á¤º¸¸¦ ¾÷µ¥ÀÌÆ®
+	// ì ‘ì†í•œ ëª¨ë“  í´ë¼ì´ì–¸íŠ¸ì—ê²Œ(ëª¨ë“  í´ë¼ì´ì–¸íŠ¸ëŠ” ê³µì„±ì •ë³´ë¥¼ ë¯¸ë¦¬ ê°€ì§€ê³  ìˆë‹¤) ê°±ì‹ ëœ ë‹¹ì¼ ê³µì„± ì •ë³´ë¥¼ ì—…ë°ì´íŠ¸
 
 	cltGameMsgResponse_GetNowVillageWarInfo clinfo;
 #ifdef _SAFE_MEMORY
@@ -7828,7 +7832,7 @@ void cltServer::SetTodayVillageWarInfo()
 	clLastSettedNowVillageWarIinfo.uiDay = sTime.wDay;
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -7836,17 +7840,17 @@ void cltServer::SetTodayVillageWarInfo()
 
 
 //----------------------------
-//  ÀÌº¥Æ® ±¸Á¶¹° °Ç¼³ÇÏ±â
+//  ì´ë²¤íŠ¸ êµ¬ì¡°ë¬¼ ê±´ì„¤í•˜ê¸°
 //----------------------------
 bool cltServer::HireEventNPC(SI32 kind, SI32 villageunique, UI16 siSlot, bool mode)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-	// µ¥ÀÌÅÍ °ËÁõ
+	// ë°ì´í„° ê²€ì¦
 	if( kind   < 0			|| kind			 >	MAX_KIND_NUMBER )			return false;
 	if( siSlot < 0			|| siSlot		 >=	MAX_HIRED_EVENTNPC_NUM )	return false;
 	if( villageunique <= 0	|| villageunique >= MAX_VILLAGE_NUMBER )		return false;
@@ -7854,10 +7858,10 @@ bool cltServer::HireEventNPC(SI32 kind, SI32 villageunique, UI16 siSlot, bool mo
 	if( mode == true )
 	{
 		SI32 siNpcID;
-		// °í¿ë		
+		// ê³ ìš©		
 		if (kind == pclClient->GetUniqueFromHash( TEXT("KIND_RETURNTOWER")))
 		{ 
-			//±ÍÈ¯Å¾ À§Ä¡
+			//ê·€í™˜íƒ‘ ìœ„ì¹˜
 			POINT posWarpTower = { 36, 30 };
 			siNpcID = SetNPCChar(kind, villageunique, NULL, 1, 0, posWarpTower.x, posWarpTower.y , villageunique, NPCITEMMODE_NONE, NULL );
 		}
@@ -7870,16 +7874,16 @@ bool cltServer::HireEventNPC(SI32 kind, SI32 villageunique, UI16 siSlot, bool mo
 		cltCharServer* pclNpcChar = pclCM->GetCharServer(siNpcID);
 		if( NULL == pclNpcChar ) return false;
 			
-		pclNpcChar->bStaySwitch = true; // ÇÑÀÚ¸®¿¡ ¸ØÃç¼­ ÀÖ¾î¾ß ÇÑ´Ù. 
+		pclNpcChar->bStaySwitch = true; // í•œìë¦¬ì— ë©ˆì¶°ì„œ ìˆì–´ì•¼ í•œë‹¤. 
 	}
 	else
 	{
-		// Æ®¸® Ã¶°Å
+		// íŠ¸ë¦¬ ì² ê±°
 		cltStrInfo* pclStrInfo = pclCityHallManager->GetStrInfo( villageunique );
 		if(pclStrInfo == NULL)	return false;
 
 		SI32 siEventNpckind = pclStrInfo->clCityhallStrInfo.clHiredEventNPC[ siSlot ].siNPCKind;
-		// ÀÌ ¸¶À»ÀÇ NPCÁß siEventNpckind¸¦ Á¦°ÅÇÑ´Ù. 
+		// ì´ ë§ˆì„ì˜ NPCì¤‘ siEventNpckindë¥¼ ì œê±°í•œë‹¤. 
 		if( siEventNpckind )
 		{
 			SI32 index = 0;
@@ -7888,12 +7892,12 @@ bool cltServer::HireEventNPC(SI32 kind, SI32 villageunique, UI16 siSlot, bool mo
 			{
 				index++;
 
-				// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+				// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 				if(pclCM->CR[id]->GetKind() == siEventNpckind)
 				{
 					if(pclCM->CR[id]->GetCurrentVillageUnique() == villageunique)
 					{
-						// ¼¿ ³»¿¡¼­ÀÇ Á¤º¸¸¦ »èÁ¦ÇÑ´Ù. 
+						// ì…€ ë‚´ì—ì„œì˜ ì •ë³´ë¥¼ ì‚­ì œí•œë‹¤. 
 						pclCM->CR[id]->DeleteInCell();
 						if( pclCM->DeleteChar(id) == TRUE )
 						{
@@ -7906,7 +7910,7 @@ bool cltServer::HireEventNPC(SI32 kind, SI32 villageunique, UI16 siSlot, bool mo
 	}
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -7916,7 +7920,7 @@ bool cltServer::HireEventNPC(SI32 kind, SI32 villageunique, UI16 siSlot, bool mo
 void cltServer::HanAuth_Lib_HanReportSendPosLog_Server(TCHAR* pszID, TCHAR* pszValue)
 {
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #ifdef _SERVER
 	//----------------------------------------------------------------
@@ -7932,7 +7936,7 @@ void cltServer::HanAuth_Lib_HanReportSendPosLog_Server(TCHAR* pszID, TCHAR* pszV
 	//WriteFileLog("HanReport.txt", __FILE__, __LINE__, "id=%s&value=%s", pszID, pszValue);
 
 	//----------------------------------------------------------------
-	// ¼­¹ö¸¸ ÄÄÆÄÀÏ µÊ
+	// ì„œë²„ë§Œ ì»´íŒŒì¼ ë¨
 	//----------------------------------------------------------------
 #endif //_SERVER
 	//----------------------------------------------------------------
@@ -7943,7 +7947,7 @@ void cltServer::HanAuth_Lib_HanReportSendPosLog_Server(TCHAR* pszID, TCHAR* pszV
 
 SI32 cltServer::GetGuildWarBattleIndex( SI32 siGuildUnitIndex )
 {
-	if ( IsCountrySwitch(Switch_NewGuildHuntMapWar) )	// º¯°æÈÄ
+	if ( IsCountrySwitch(Switch_NewGuildHuntMapWar) )	// ë³€ê²½í›„
 	{
 		for(SI32 i=0; i<GUILDWAR_FIELDNUM_OLD; i++)
 		{
@@ -7956,7 +7960,7 @@ SI32 cltServer::GetGuildWarBattleIndex( SI32 siGuildUnitIndex )
 		}
 
 	}
-	else	// º¯°æÀü
+	else	// ë³€ê²½ì „
 	{
 		for(SI32 i=0; i<GUILDWAR_FIELDNUM; i++)
 		{
@@ -7971,7 +7975,7 @@ SI32 cltServer::GetGuildWarBattleIndex( SI32 siGuildUnitIndex )
 	return -1;
 }
 
-// [¿µÈÆ] Auto Unblock : ÆÄÀÏ·ÎºÎÅÍ AutoUnblock ¸ğµå ÀĞ¾î¿À±â - 2008.02.21
+// [ì˜í›ˆ] Auto Unblock : íŒŒì¼ë¡œë¶€í„° AutoUnblock ëª¨ë“œ ì½ì–´ì˜¤ê¸° - 2008.02.21
 void cltServer::LoadAutoUnblockFromFile(OUT bool *bAutoUnblockMode, OUT SI32 *siGameVersion)
 {
 	FILE	*fp			= _tfopen( TEXT("Config/AutoUnblock.dat"), TEXT("rt") );
@@ -8000,7 +8004,7 @@ void cltServer::LoadAutoUnblockFromFile(OUT bool *bAutoUnblockMode, OUT SI32 *si
 	}
 }
 
-// [¿µÈÆ] Auto Unblock : ÆÄÀÏ¿¡ AutoUnblock ¸ğµå ¾²±â - 2008.02.21
+// [ì˜í›ˆ] Auto Unblock : íŒŒì¼ì— AutoUnblock ëª¨ë“œ ì“°ê¸° - 2008.02.21
 void cltServer::SaveAutoUnblockToFile(IN bool bAutoUnblockMode, IN SI32 siGameVersion )
 {
 	FILE	*fp				= _tfopen( TEXT("Config/AutoUnblock.dat"), TEXT("wt") );	
@@ -8015,7 +8019,7 @@ void cltServer::SaveAutoUnblockToFile(IN bool bAutoUnblockMode, IN SI32 siGameVe
 	}
 }
 
-// [¿µÈÆ] ÃÊº¸ÀÚ ¸¶À» - ¾ÓÄ«¶õ : °øÀÛÀ» ¸¶À»ÀÇ ¿µÁÖ·Î ¸¸µé¾îÁÖ´Â ÇÔ¼ö
+// [ì˜í›ˆ] ì´ˆë³´ì ë§ˆì„ - ì•™ì¹´ë€ : ê³µì‘ì„ ë§ˆì„ì˜ ì˜ì£¼ë¡œ ë§Œë“¤ì–´ì£¼ëŠ” í•¨ìˆ˜
 void cltServer::BegnnerVillage_SetVillageChief( SI32 siPersonID )
 {
 	if ( siPersonID <= 0 )
@@ -8037,7 +8041,7 @@ void cltServer::BegnnerVillage_SetVillageChief( SI32 siPersonID )
 	sDBRequest_Candidate clMsg( 0, siPersonID, &clSimpleRank );
 	pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
 	/*
-	//-- ÀÌ¹Ì °øÀÛÀÌ ¿µÁÖÀÏ °æ¿ì ÃÊº¸ÀÚ ¸¶À»ÀÇ ¿µÁÖ·Î ÀÓ¸íÇÏÁö ¾Ê´Â´Ù
+	//-- ì´ë¯¸ ê³µì‘ì´ ì˜ì£¼ì¼ ê²½ìš° ì´ˆë³´ì ë§ˆì„ì˜ ì˜ì£¼ë¡œ ì„ëª…í•˜ì§€ ì•ŠëŠ”ë‹¤
 	cltRank* pclRank = pclRankManager->GetRankInfo( siPersonID );
 	if ( pclRank != NULL )
 	{
@@ -8048,7 +8052,7 @@ void cltServer::BegnnerVillage_SetVillageChief( SI32 siPersonID )
 	}
 
 	//-------------------------------------------------------------------------------------------
-	//	ÃÊº¸ÀÚ ¸¶À»¿¡ ±âÁ¸ ¿µÁÖ°¡ ÀÖÀ»°æ¿ì ÇØ°í ½ÃÅ²´Ù
+	//	ì´ˆë³´ì ë§ˆì„ì— ê¸°ì¡´ ì˜ì£¼ê°€ ìˆì„ê²½ìš° í•´ê³  ì‹œí‚¨ë‹¤
 	//-------------------------------------------------------------------------------------------
 
 	cltRank* pclOldRank = pclRankManager->GetRank( RANKTYPE_CITYHALL, Const_Beginner_Village );
@@ -8077,24 +8081,24 @@ void cltServer::BegnnerVillage_SetVillageChief( SI32 siPersonID )
 
 
 	//-------------------------------------------------------------------------------------------
-	//	°øÀÛÀ» ¿µÁÖ·Î ÀÓ¸íÇÑ´Ù
+	//	ê³µì‘ì„ ì˜ì£¼ë¡œ ì„ëª…í•œë‹¤
 	//-------------------------------------------------------------------------------------------
 
-	//-- ÃëÀÓ ÀÏÀÚ
+	//-- ì·¨ì„ ì¼ì
 	cltStrInfo	*pclStrInfo = GetStrInfo( Const_Beginner_Village, RANKTYPE_CITYHALL );
 	pclStrInfo->clCityhallStrInfo.clChiefDate.Set( &pclTime->clDate );
 
-	//-- ½ÅºĞÁ¤º¸
+	//-- ì‹ ë¶„ì •ë³´
 	cltSimpleRank	clChiefRank;
 	clChiefRank.Set( RANKTYPE_CITYHALL, Const_Beginner_Village );
 
 	cltSimplePerson	clChiefPerson;
 	clChiefPerson.Set( siPersonID, pclCM->CR[siCharID]->GetName() );
 
-	//-- »õ·Î¿î ½ÅºĞÀ¸·Î ¾÷µ¥ÀÌÆ®
+	//-- ìƒˆë¡œìš´ ì‹ ë¶„ìœ¼ë¡œ ì—…ë°ì´íŠ¸
 	pclRankManager->SetRank( &clChiefRank, &clChiefPerson );
 
-	//-- ÀÓ¸íµÈ °øÀÛ¿¡°Ô ÂÊÁö¸¦ º¸³½´Ù
+	//-- ì„ëª…ëœ ê³µì‘ì—ê²Œ ìª½ì§€ë¥¼ ë³´ë‚¸ë‹¤
 	cltLetterMsg_BeRank clBeRank( &clChiefRank, &pclTime->clDate );
 
 	SI32 siLetterID = SendLetterMsg( siPersonID, (cltLetterHeader*)&clBeRank );
@@ -8133,7 +8137,7 @@ void cltServer::ValentineDayNpc( void )
 	}
 	else
 	{
-		// »ı¼ºµÈ NPC »èÁ¦
+		// ìƒì„±ëœ NPC ì‚­ì œ
 		if( 0 < siValentineDayNpcID )
 		{
 			cltCharServer* pclChar = pclCM->GetCharServer( siValentineDayNpcID );
@@ -8148,19 +8152,19 @@ void cltServer::ValentineDayNpc( void )
 	}
 }
 
-//KHY - 0530 ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ. - ¿À´Ã ³¯Â¥¿Í µî·ÏµÈ ³¯Â¥¸¦ ºñ±³ÇÏ¿© ¸ÂÀ» °æ¿ì ¸®ÅÏ. - ÇÑ¹ø¸¸ ¼º°øÇÑ´Ù.  
+//KHY - 0530 ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œ. - ì˜¤ëŠ˜ ë‚ ì§œì™€ ë“±ë¡ëœ ë‚ ì§œë¥¼ ë¹„êµí•˜ì—¬ ë§ì„ ê²½ìš° ë¦¬í„´. - í•œë²ˆë§Œ ì„±ê³µí•œë‹¤.  
 bool cltServer::CanChargingBuyLimit( )
 {
 	if(pclTime == NULL)			return false;
 
-	// ÇÑ´ŞÁß¿¡ ÁÖ°í ½ÍÀº ³¯Â¥¸¦ ÀÌ°÷¿¡ µî·ÏÇÏ¸é µÈ´Ù. 
+	// í•œë‹¬ì¤‘ì— ì£¼ê³  ì‹¶ì€ ë‚ ì§œë¥¼ ì´ê³³ì— ë“±ë¡í•˜ë©´ ëœë‹¤. 
 	SI32 SelectDay[] = {1};  
 	SI32 numday = sizeof(SelectDay) / sizeof(SI32);
 
 	bool bdaychangedswitch = pclTime->IsDayChanged();
 	SI16 today = pclTime->clDate.GetDay();
 
-	// ÇÏ·ç¿¡ ÇÑ¹ø¸¸ -°ÔÀÓ½Ã°£.
+	// í•˜ë£¨ì— í•œë²ˆë§Œ -ê²Œì„ì‹œê°„.
 	if( bdaychangedswitch )
 	{
 		if(gForeignMerchantBuyLimit > 0)
@@ -8178,19 +8182,19 @@ bool cltServer::CanChargingBuyLimit( )
 	return false;
 }
 
-// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
+// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
 bool cltServer::CanChargingSystemBuyItemLimit( )
 {
 	if(pclTime == NULL)			return false;
 
-	// ÇÑ´ŞÁß¿¡ ÁÖ°í ½ÍÀº ³¯Â¥¸¦ ÀÌ°÷¿¡ µî·ÏÇÏ¸é µÈ´Ù. 
+	// í•œë‹¬ì¤‘ì— ì£¼ê³  ì‹¶ì€ ë‚ ì§œë¥¼ ì´ê³³ì— ë“±ë¡í•˜ë©´ ëœë‹¤. 
 	SI32 SelectDay[] = {1};  
 	SI32 numday = sizeof(SelectDay) / sizeof(SI32);
 
 	bool bdaychangedswitch = pclTime->IsDayChanged();
 	SI16 today = pclTime->clDate.GetDay();
 
-	// ÇÏ·ç¿¡ ÇÑ¹ø¸¸ -°ÔÀÓ½Ã°£.
+	// í•˜ë£¨ì— í•œë²ˆë§Œ -ê²Œì„ì‹œê°„.
 	if( bdaychangedswitch )
 	{
 		if(siMarketMoneyItemMaxpriceNow > 0)
@@ -8213,7 +8217,7 @@ void cltServer::SystemMarketSell( void )
 	if( pclTime == NULL	)					return;
 
 	if( false == pclTime->IsDayChanged() )	return;
-	if( 1 != pclTime->clDate.uiDay     )	return;	// ±ºÁÖ·Â 1´Ş ¸¶´Ù Ã¼Å©.
+	if( 1 != pclTime->clDate.uiDay     )	return;	// êµ°ì£¼ë ¥ 1ë‹¬ ë§ˆë‹¤ ì²´í¬.
 
 	cltTradeOrder*		pclOrder	 = NULL;
 	cltItemPriceUnit*	pclprice	 = NULL;
@@ -8238,7 +8242,7 @@ void cltServer::SystemMarketSell( void )
 		siEquipLevel = pclItemManager->pclItemInfo[siRef]->clCondition.siLevel;
 		if( 1 < siEquipLevel && 26 > siEquipLevel ) 
 		{
-			// Àåºñ ¾ÆÀÌÅÛÀÎÁö È®ÀÎ.
+			// ì¥ë¹„ ì•„ì´í…œì¸ì§€ í™•ì¸.
 			bAddItem = false;
 			switch(pclItemManager->GetItemType( siItemUnique ))
 			{
@@ -8260,14 +8264,14 @@ void cltServer::SystemMarketSell( void )
 		}
 		if( false == bAddItem ) continue;
 
-		// ¼­¹ö°¡ ¿Ã¸° ¹°Ç°ÀÌ¸é.
+		// ì„œë²„ê°€ ì˜¬ë¦° ë¬¼í’ˆì´ë©´.
 		if( 0 >= pclOrder->siPersonID )
 		{
-			// ¼­¹ö°¡ ÆÄ´Â ¹°°ÇÀ» ½Ã¼¼¿Í ºñ±³ ÈÄ ½Ã¼¼º¸´Ù ÀÛÀ¸¸é ±¸ÀÔÇÏ¿© »èÁ¦.
+			// ì„œë²„ê°€ íŒŒëŠ” ë¬¼ê±´ì„ ì‹œì„¸ì™€ ë¹„êµ í›„ ì‹œì„¸ë³´ë‹¤ ì‘ìœ¼ë©´ êµ¬ì…í•˜ì—¬ ì‚­ì œ.
 			pclprice = pclItemManager->pclItemPrice->GetPrice( pclItemManager, siItemUnique);
 			if( NULL == pclprice ) continue;
 
-			// °¡°İÀÌ ½Ã¼¼º¸´Ù ÀÛ¾ÆÁö¸é ½Ã½ºÅÛÀÌ ±¸ÀÔÇÏ¿© »èÁ¦ÇÑ´Ù.
+			// ê°€ê²©ì´ ì‹œì„¸ë³´ë‹¤ ì‘ì•„ì§€ë©´ ì‹œìŠ¤í…œì´ êµ¬ì…í•˜ì—¬ ì‚­ì œí•œë‹¤.
 			if( pclOrder->siPrice < pclprice->siPrice )
 			{
 				sDBRequest_TradeMarket clMsg( 0, 0, false, pclOrder, pclOrder->siIndex, 0, 0, MARKETTRADE_REASON_NORMAL );
@@ -8275,15 +8279,15 @@ void cltServer::SystemMarketSell( void )
 			}
 			else
 			{
-				// »èÁ¦°¡ ¾ÈµÈ°Ç °³¼ö¿¡ Ãß°¡.
-				++siItemCount[siRef];	// ÆÈÀÚ ÁÖ¹®ÀÌ µÈ 2 ~ 25 Lv ÀÇ Àåºñ ¾ÆÀÌÅÛ °³¼ö È®ÀÎ.
+				// ì‚­ì œê°€ ì•ˆëœê±´ ê°œìˆ˜ì— ì¶”ê°€.
+				++siItemCount[siRef];	// íŒ”ì ì£¼ë¬¸ì´ ëœ 2 ~ 25 Lv ì˜ ì¥ë¹„ ì•„ì´í…œ ê°œìˆ˜ í™•ì¸.
 			}
 		}
-		// À¯Àú°¡ ¿Ã¸° ¹°Ç°ÀÌ¸é.
+		// ìœ ì €ê°€ ì˜¬ë¦° ë¬¼í’ˆì´ë©´.
 		else
 		{
-			// °³¼ö¿¡ Ãß°¡.
-			++siItemCount[siRef];	// ÆÈÀÚ ÁÖ¹®ÀÌ µÈ 2 ~ 25 Lv ÀÇ Àåºñ ¾ÆÀÌÅÛ °³¼ö È®ÀÎ.
+			// ê°œìˆ˜ì— ì¶”ê°€.
+			++siItemCount[siRef];	// íŒ”ì ì£¼ë¬¸ì´ ëœ 2 ~ 25 Lv ì˜ ì¥ë¹„ ì•„ì´í…œ ê°œìˆ˜ í™•ì¸.
 		}
 	}
 
@@ -8322,7 +8326,7 @@ void cltServer::SystemMarketSell( void )
 			pclprice = pclItemManager->pclItemPrice->GetPrice( pclItemManager, siItemUnique );
 			if( NULL == pclprice )	continue;
 
-			// ½Ã½ºÅÛÀÌ ¸¶ÄÏ¿¡ µî·Ï ½ÃÅ³ ¾ÆÀÌÅÛÀÇ ¼ö¸¦ ·»´ıÇÏ°Ô.. 3~8°³.
+			// ì‹œìŠ¤í…œì´ ë§ˆì¼“ì— ë“±ë¡ ì‹œí‚¬ ì•„ì´í…œì˜ ìˆ˜ë¥¼ ë Œë¤í•˜ê²Œ.. 3~8ê°œ.
 			usedate			   = pclItemManager->pclItemInfo[Count]->clItem.uiDateUseDay;
 			siOrderItemRandNum = 3 + ( rand() % 6 );
 			for(SI32 Count = 0; Count < siOrderItemRandNum; ++Count)
@@ -8336,7 +8340,7 @@ void cltServer::SystemMarketSell( void )
 				clOrder.siType   = TRADEORDER_TYPE_OBJECT;
 				clOrder.clItemData.Set( &clGetItem );	
 
-				// °¡°İÀº ¿©±â¼­ °áÁ¤ÇÏÀÚ.
+				// ê°€ê²©ì€ ì—¬ê¸°ì„œ ê²°ì •í•˜ì.
 				clOrder.siPrice	= pclprice->siPrice + ( pclprice->siPrice * ( 0.1 * ( 1 + rand()%5 ) ) );
 
 				sDBRequest_OrderMarket	clMsg( 0, ORDERMODE_SELL, 0, &clOrder, 0, 0, 0 );
@@ -8346,12 +8350,12 @@ void cltServer::SystemMarketSell( void )
 	}
 }
 
-// ÇöÀç »ç¿ë°¡´ÉÇÑ ³×ÀÙÅ©·Î¹Ù ÀÎ°¡?
+// í˜„ì¬ ì‚¬ìš©ê°€ëŠ¥í•œ ë„¤ìí¬ë¡œë°” ì¸ê°€?
 bool cltServer::IsUseFourLeaf( SI32 siItemUnique, cltCharServer* pclchar )	
 {
 	if(pclClient->IsCountrySwitch(Switch_FourLeaf))
 	{
-		//[Áø¼º] ³×ÀÙÅ©·Î¹ö°¡ ÇöÀç »ç¿ëÇÒ¼ö ¾ø´Â °Å¸é ²¨³»Áö ¸óÇÑ´Ù. => 2008-8-14
+		//[ì§„ì„±] ë„¤ìí¬ë¡œë²„ê°€ í˜„ì¬ ì‚¬ìš©í• ìˆ˜ ì—†ëŠ” ê±°ë©´ êº¼ë‚´ì§€ ëª¬í•œë‹¤. => 2008-8-14
 		if( ITEMUNIQUE(2755) == siItemUnique || ITEMUNIQUE(2754) == siItemUnique )	
 		{	
 			if( siItemUnique != siFourLeafUnique )	
@@ -8373,11 +8377,11 @@ NTCHARString<4> cltServer::GetTradeServer_ServerNation( SI32 ServiceArea )
 	{
 	case ConstServiceArea_Japan:		{		kRet = "jpn";		}		break;
 	case ConstServiceArea_English:		{		kRet = "eng";		}		break;
-		//case ConstServiceArea_China:		{		kRet = "chi";		}		break;	// È¯¶ô½Ã°ø ±ºÁÖ Áß±¹
-		//case ConstServiceArea_NHNChina:		{		kRet = "nch";		}		break;	// HANGAME ±ºÁÖ Áß±¹
+		//case ConstServiceArea_China:		{		kRet = "chi";		}		break;	// í™˜ë½ì‹œê³µ êµ°ì£¼ ì¤‘êµ­
+		//case ConstServiceArea_NHNChina:		{		kRet = "nch";		}		break;	// HANGAME êµ°ì£¼ ì¤‘êµ­
 		//case ConstServiceArea_Taiwan:		{		kRet = "tai";		}		break;
-		//case ConstServiceArea_Korea:		{		kRet = "nkr";		}		break;	// HANGAME ±ºÁÖ Special
-		//case ConstServiceArea_USA:			{		kRet = "usa";		}		break;	// HANGAME ±ºÁÖ Special
+		//case ConstServiceArea_Korea:		{		kRet = "nkr";		}		break;	// HANGAME êµ°ì£¼ Special
+		//case ConstServiceArea_USA:			{		kRet = "usa";		}		break;	// HANGAME êµ°ì£¼ Special
 	}
 
 #ifdef _DEBUG
@@ -8402,7 +8406,7 @@ SI16 cltServer::GetTradeServer_CharNation( cltCharServer* pclchar )
 	case ConstServiceArea_English:
 		{
 			siRet = pclchar->pclCI->clBI.siCountryID;
-			if( siRet == -1)	siRet = 2;		// 2 ~ 9 ±îÁö´Â ºó ¿µ¿ªÀÌ´Ù.
+			if( siRet == -1)	siRet = 2;		// 2 ~ 9 ê¹Œì§€ëŠ” ë¹ˆ ì˜ì—­ì´ë‹¤.
 		}
 		break;
 	}
@@ -8413,8 +8417,8 @@ SI16 cltServer::GetTradeServer_CharNation( cltCharServer* pclchar )
 
 	return siRet;
 }
-// º¸¹°Ã£±â ÀÌº¥Æ®
-void cltServer::Write_Kill_NPC_Num( SI32 mapindex )		// Á×À»‹š ¸¶´Ù »ç¶óÁø npc Ä«¿îÆ® ÇÑ´Ù 
+// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸
+void cltServer::Write_Kill_NPC_Num( SI32 mapindex )		// ì£½ì„ë–„ ë§ˆë‹¤ ì‚¬ë¼ì§„ npc ì¹´ìš´íŠ¸ í•œë‹¤ 
 {
 	for ( SI32 slot = 0 ; slot<MAX_TREASUREEVENT_USEMAP_NUM; slot++)
 	{
@@ -8429,23 +8433,23 @@ void cltServer::Write_Kill_NPC_Num( SI32 mapindex )		// Á×À»‹š ¸¶´Ù »ç¶óÁø npc Ä
 }
 void cltServer::Respon_TreasureEvent_Npc(  )
 {
-	// Á×Àº npc ¸¸Å­ ´Ù½Ã ¸®½ºÆù ÇÑ´Ù.
-	SI32 siMonsterKind	=	pclClient->GetUniqueFromHash(TEXT("KIND_ANTIQUITY"))	;// ¼ÒÈ¯ÇÒ ³à¼®
+	// ì£½ì€ npc ë§Œí¼ ë‹¤ì‹œ ë¦¬ìŠ¤í° í•œë‹¤.
+	SI32 siMonsterKind	=	pclClient->GetUniqueFromHash(TEXT("KIND_ANTIQUITY"))	;// ì†Œí™˜í•  ë…€ì„
 
 	for ( SI32 Slot_Mapindex = 0 ; Slot_Mapindex < MAX_TREASUREEVENT_USEMAP_NUM; Slot_Mapindex++)
 	{
 		if( Slot_Mapindex < 0  || Slot_Mapindex > MAX_TREASUREEVENT_USEMAP_NUM )	break;
 
-		SI32 siMapIndex = pclTreasureMapInfo[Slot_Mapindex].GetMapIndex( )	; //¸ÕÀú ¸ÊÀÎµ¦½º¸¦ »Ì¾Æ ¿Â´Ù.
+		SI32 siMapIndex = pclTreasureMapInfo[Slot_Mapindex].GetMapIndex( )	; //ë¨¼ì € ë§µì¸ë±ìŠ¤ë¥¼ ë½‘ì•„ ì˜¨ë‹¤.
 		if( siMapIndex <= 0)			continue	;
 
-		SI32 siMax_MakeNpcNum	=	pclTreasureMapInfo[Slot_Mapindex].Get_MaxUse_RocNum(); // ÇØ´ç¸Ê¿¡ ¸¸µé¼ö ÀÖ´Â ÃÖ´ëÀÇ npc °¹¼ö
+		SI32 siMax_MakeNpcNum	=	pclTreasureMapInfo[Slot_Mapindex].Get_MaxUse_RocNum(); // í•´ë‹¹ë§µì— ë§Œë“¤ìˆ˜ ìˆëŠ” ìµœëŒ€ì˜ npc ê°¯ìˆ˜
 		if( siMax_MakeNpcNum <= 0)		continue	;
 
-		SI32 siHave_Roc_This_Map	=	pclTreasureMapInfo[Slot_Mapindex ].GetRocNum( )	;	//ÇØ´ç ¸ÊÀÌ °¡Áø ÁÂÇ¥ÀÇ ¼ö
-		if( siHave_Roc_This_Map <= 0 )	continue	;	// ÁÂÇ¥°¡ ¾øÀ¸¸é ÁßÁö
+		SI32 siHave_Roc_This_Map	=	pclTreasureMapInfo[Slot_Mapindex ].GetRocNum( )	;	//í•´ë‹¹ ë§µì´ ê°€ì§„ ì¢Œí‘œì˜ ìˆ˜
+		if( siHave_Roc_This_Map <= 0 )	continue	;	// ì¢Œí‘œê°€ ì—†ìœ¼ë©´ ì¤‘ì§€
 
-		SI32 siResponwnNum = pclTreasureEvent_Npc_KillCounnt[Slot_Mapindex].Get_KillCount()	;	// »õ·Î ¸¸µé¾î¾ßÇÒ npc ¼ıÀÚ
+		SI32 siResponwnNum = pclTreasureEvent_Npc_KillCounnt[Slot_Mapindex].Get_KillCount()	;	// ìƒˆë¡œ ë§Œë“¤ì–´ì•¼í•  npc ìˆ«ì
 		if( siResponwnNum <= 0 )	continue	;
 
 		SI32 siUse_MakeNpcSlotNumber = MakeMapRocSlot( Slot_Mapindex , siResponwnNum )	;
@@ -8467,16 +8471,16 @@ void cltServer::Respon_TreasureEvent_Npc(  )
 			SI32 siRocX = pclTreasureMapInfo[Slot_Mapindex].GetRoc_X( pclTreasureMapUseRoc[ Slot_roc] )	;
 			SI32 siRocY = pclTreasureMapInfo[Slot_Mapindex].GetRoc_Y( pclTreasureMapUseRoc[ Slot_roc ] )	;
 			cltMapCommon* pclmap	= pclMapManager->GetMapPointer( siMapIndex );
-			// ÇØ´ç ÁÂÇ¥¿¡¼­ ºóÀ§Ä¡¸¦ Àâ´Â´Ù.
+			// í•´ë‹¹ ì¢Œí‘œì—ì„œ ë¹ˆìœ„ì¹˜ë¥¼ ì¡ëŠ”ë‹¤.
 
-			SI32 siX, siY	;	//½ÇÁ¦»ç¿ëÀÚ¸®
+			SI32 siX, siY	;	//ì‹¤ì œì‚¬ìš©ìë¦¬
 
 			pclmap->FindEmptyAreaForCharLocate( siMonsterKind , siRocX, siRocY, 10, &siX, &siY, false )	;
 
 			SI32 id = SetNPCChar( siMonsterKind, VILLAGE_NONE, NULL, 1, 1000, siX, siY, siMapIndex, NPCITEMMODE_NORMAL, NULL );
 		}
 
-		pclTreasureEvent_Npc_KillCounnt[Slot_Mapindex].Set_KillCount(0);	// ´Ù ³Ö¾úÀ¸¸é Á×Àº ¼ıÀÚ ÃÊ±âÈ­
+		pclTreasureEvent_Npc_KillCounnt[Slot_Mapindex].Set_KillCount(0);	// ë‹¤ ë„£ì—ˆìœ¼ë©´ ì£½ì€ ìˆ«ì ì´ˆê¸°í™”
 	}			
 }
 void cltServer::Read_TreasureEvent_MapInfo_TheQ()
@@ -8521,7 +8525,7 @@ void cltServer::Read_TreasureEvent_MapInfo_TheQ()
 		{
 			SI32  Mapindex = pclTreasureMapInfo[index].GetMapIndex()	;
 
-			if ( Mapindex == 0 && Mapindex != siMapIndex )	// ¾Æ¹«°Íµµ ¾øÀ»‹š ¸Ç Ã³À½
+			if ( Mapindex == 0 && Mapindex != siMapIndex )	// ì•„ë¬´ê²ƒë„ ì—†ì„ë–„ ë§¨ ì²˜ìŒ
 			{
 				if ( index > MAX_TREASUREEVENT_USEMAP_NUM || index < 0)	return	;
 				if ( siMapIndex < 0)	return	;
@@ -8537,51 +8541,51 @@ void cltServer::Read_TreasureEvent_MapInfo_TheQ()
 			{
 				if ( index > MAX_TREASUREEVENT_USEMAP_NUM || index < 0)	return	;
 				if( RocCount >= MAX_TREASUREEVENT_POSITION_NUM)	continue	;
-				siSlot++; // ´ÙÀ½ ½½·Ô¿¡ ÁÂÇ¥¸¦ ³Ö´Â´Ù 
+				siSlot++; // ë‹¤ìŒ ìŠ¬ë¡¯ì— ì¢Œí‘œë¥¼ ë„£ëŠ”ë‹¤ 
 				pclTreasureMapInfo[index].SetRoc( siMapRoc_X,  siMapRoc_Y , siSlot )	;
 				pclTreasureMapInfo[index].SetRocNum( RocCount++)	;
 
 
 			}
-			else	// Ã³À½µµ ¾Æ´Ï°í °°Àº ÀÎµ¦½ºµµ ¾Æ´Ï¸é ´ÙÀ½ ÀÎµ¦½º´Ù.
+			else	// ì²˜ìŒë„ ì•„ë‹ˆê³  ê°™ì€ ì¸ë±ìŠ¤ë„ ì•„ë‹ˆë©´ ë‹¤ìŒ ì¸ë±ìŠ¤ë‹¤.
 			{
 				if ( index > MAX_TREASUREEVENT_USEMAP_NUM || index < 0)	return	;
 				if ( siMapIndex < 0)	return	;
-				// Áö±İ±îÁöÀÇ Ä«¿îÆ® ÇÑ ÁÂÇ¥¸¦ ±â·Ï ÇÑ´Ù.
+				// ì§€ê¸ˆê¹Œì§€ì˜ ì¹´ìš´íŠ¸ í•œ ì¢Œí‘œë¥¼ ê¸°ë¡ í•œë‹¤.
 
-				//Rocµî·Ï °¹¼ö¸¦ ÃÊ±âÈ­ 
+				//Rocë“±ë¡ ê°¯ìˆ˜ë¥¼ ì´ˆê¸°í™” 
 				RocCount = 0	;
 				siSlot	=	0	;
 				index++;
-				// µî·Ï ÇÑ´Ù.
+				// ë“±ë¡ í•œë‹¤.
 				pclTreasureMapInfo[index].SetMapIndex(siMapIndex)	;
 				pclTreasureEvent_Npc_KillCounnt[index].SetMapIndex(siMapIndex)	;
 				pclTreasureMapInfo[index].Set_MaxUse_RocNum(pMax_Create_Num)	;
-				pclTreasureMapInfo[index].MakeRocSlot()	;// ¸Ş¸ğ¸®¸¦ ¸¸µé¾î¾ßÁö
+				pclTreasureMapInfo[index].MakeRocSlot()	;// ë©”ëª¨ë¦¬ë¥¼ ë§Œë“¤ì–´ì•¼ì§€
 				pclTreasureMapInfo[index].SetRoc( siMapRoc_X,  siMapRoc_Y , siSlot )	;
 				pclTreasureMapInfo[index].SetRocNum( RocCount++)	;
-				// ´Ù½Ã °è¼Ó µ·´Ù.
+				// ë‹¤ì‹œ ê³„ì† ëˆë‹¤.
 			}
 
 		}
 	}
 
 }
-SI32 cltServer::MakeMapRocSlot( SI32 siMapindexSlot , SI32 MakeNpcNum )	// ¸¸µé¾î¾ßÇÒ ¸ÊÀÎµ¦½º ½½·Ô°ú npcÀÇ °¹¼ö´Â ¹Ş¾Æ ¿Â´Ù.//¸®ÅÏ°ªÀº ³ÖÀº °¹¼ö
+SI32 cltServer::MakeMapRocSlot( SI32 siMapindexSlot , SI32 MakeNpcNum )	// ë§Œë“¤ì–´ì•¼í•  ë§µì¸ë±ìŠ¤ ìŠ¬ë¡¯ê³¼ npcì˜ ê°¯ìˆ˜ëŠ” ë°›ì•„ ì˜¨ë‹¤.//ë¦¬í„´ê°’ì€ ë„£ì€ ê°¯ìˆ˜
 {
 	SI32 siSlot			=	0	;
 	SI32 siUse_RocSlot	=	0	;
-	SI32 siIndex		=	0	;	 // ³ÖÀ» ÀÎµ¦½º 
-	SI32 MakeNpcSlotNum	=	0	;	// ½½·ÔÀ» ¸¸µé¾î³½ °¹¼ö.
+	SI32 siIndex		=	0	;	 // ë„£ì„ ì¸ë±ìŠ¤ 
+	SI32 MakeNpcSlotNum	=	0	;	// ìŠ¬ë¡¯ì„ ë§Œë“¤ì–´ë‚¸ ê°¯ìˆ˜.
 
-	// »ç¿ëÀü ÃÊ±âÈ­ 
-	ZeroMemory( pclTreasureMapUseRoc , sizeof( pclTreasureMapUseRoc) )	;									//0À¸·Î ´Ù Ã¤¿ö ³Ö´Â´Ù.
+	// ì‚¬ìš©ì „ ì´ˆê¸°í™” 
+	ZeroMemory( pclTreasureMapUseRoc , sizeof( pclTreasureMapUseRoc) )	;									//0ìœ¼ë¡œ ë‹¤ ì±„ì›Œ ë„£ëŠ”ë‹¤.
 	if( siMapindexSlot < 0 || siMapindexSlot > MAX_TREASUREEVENT_USEMAP_NUM )
 	{
 		return	MakeNpcSlotNum	;
 	}
 
-	SI32 siHave_Roc_This_Map	=	pclTreasureMapInfo[siMapindexSlot ].GetRocNum( )	;					//ÇØ´ç ¸ÊÀÌ °¡Áø ÁÂÇ¥ÀÇ ¼ö
+	SI32 siHave_Roc_This_Map	=	pclTreasureMapInfo[siMapindexSlot ].GetRocNum( )	;					//í•´ë‹¹ ë§µì´ ê°€ì§„ ì¢Œí‘œì˜ ìˆ˜
 	if( siHave_Roc_This_Map <= 0 ) 
 	{
 		return	MakeNpcSlotNum	;
@@ -8592,24 +8596,24 @@ SI32 cltServer::MakeMapRocSlot( SI32 siMapindexSlot , SI32 MakeNpcNum )	// ¸¸µé¾
 		return	MakeNpcSlotNum	;
 	}
 
-	// ÁÂÇ¥°¡ ¾øÀ¸¸é ÁßÁö
-	// while ¹®À» ¾îÂ¥ÇÇ È½¼ö Á¦ÇÑÀ» µĞ°Å´Ï for¹®À¸·Î º¯°æ 
+	// ì¢Œí‘œê°€ ì—†ìœ¼ë©´ ì¤‘ì§€
+	// while ë¬¸ì„ ì–´ì§œí”¼ íšŸìˆ˜ ì œí•œì„ ë‘”ê±°ë‹ˆ forë¬¸ìœ¼ë¡œ ë³€ê²½ 
 	for( SI32 siRndMakeNum = 0;	siRndMakeNum < MAX_RANDOM_ROC_COUNT;	siRndMakeNum++ )
 	{
-		SI32 rnd_Slot	=	rand()%siHave_Roc_This_Map	;	// ·£´ı ÇÏ°Ô »©¿Ã ½½·ÔÀ» ¼±ÅÃ
+		SI32 rnd_Slot	=	rand()%siHave_Roc_This_Map	;	// ëœë¤ í•˜ê²Œ ë¹¼ì˜¬ ìŠ¬ë¡¯ì„ ì„ íƒ
 		if ( siMaxSlotNum < rnd_Slot )	continue	;
 		bool bIsSame	=	false ;
 		SI32 CheckCount	=	0	;
 
 		for (SI32 i = 0; i < MAX_TREASUREEVENT_POSITION_NUM; i++  ) 
 		{
-			// ¹è¿­¿¡ °°Àº°Ô ÀÖ³ª È®ÀÎ 
+			// ë°°ì—´ì— ê°™ì€ê²Œ ìˆë‚˜ í™•ì¸ 
 			if ( pclTreasureMapUseRoc[ i ] ==  rnd_Slot) 
 			{
 				bIsSame	=	true	;	
 			}
 		}
-		if ( bIsSame == false )		// °°Àº°Ô ¾øÀ¸¸é¹è¿­¼ÓÀ¸·Î ¤¡¤¡
+		if ( bIsSame == false )		// ê°™ì€ê²Œ ì—†ìœ¼ë©´ë°°ì—´ì†ìœ¼ë¡œ ã„±ã„±
 		{
 			if ( siIndex < MAX_TREASUREEVENT_POSITION_NUM )
 				if( pclTreasureMapInfo[siMapindexSlot ].GetRoc_Y(rnd_Slot) <= 0 ) continue	;
@@ -8620,23 +8624,23 @@ SI32 cltServer::MakeMapRocSlot( SI32 siMapindexSlot , SI32 MakeNpcNum )	// ¸¸µé¾
 				MakeNpcSlotNum++;
 			}
 		}
-		if (MakeNpcSlotNum == MakeNpcNum )	break ;// ¸¸µé¾î¾ß ÇÒ °¹¼ö¸¸Å­ ¸¸µé¾úÀ¸¸é µµ´Â°Å ÁßÁö
+		if (MakeNpcSlotNum == MakeNpcNum )	break ;// ë§Œë“¤ì–´ì•¼ í•  ê°¯ìˆ˜ë§Œí¼ ë§Œë“¤ì—ˆìœ¼ë©´ ë„ëŠ”ê±° ì¤‘ì§€
 	}
 	return MakeNpcSlotNum	;
 }
-// °¡Á·
-//°¡Á· ±¸¼º¿øÀ» Ãß°¡ ÇÑ´Ù
+// ê°€ì¡±
+//ê°€ì¡± êµ¬ì„±ì›ì„ ì¶”ê°€ í•œë‹¤
 void cltServer::AddFamily( SI32 siParent_PersonID, SI32 siChildren_PersonID, SYSTEMTIME stFamilyEffectTime )
 {
 	if(IsCountrySwitch( (Switch_We_Are_Family)  )	== false	)	return	;
-	// PersonID¸¦ °¡Á®¿À±â À§ÇØ¼­ µî·Ï parent¸¦ ±âÁØÀ¸·Î id¸¦ »Ì´À´Ù.
+	// PersonIDë¥¼ ê°€ì ¸ì˜¤ê¸° ìœ„í•´ì„œ ë“±ë¡ parentë¥¼ ê¸°ì¤€ìœ¼ë¡œ idë¥¼ ë½‘ëŠë‹¤.
 	SI32 siParent_ID = pclCM->GetIDFromPersonID( siParent_PersonID )	;
-	cltCharServer* pBaseParentchar = pclCM->GetCharServer( siParent_ID)	;	// °¡Á·Á¤º¸¸¦ °¡Áö°í ¿Ã ºÎ¸ğ ÄÉ¸¯ÅÍ
+	cltCharServer* pBaseParentchar = pclCM->GetCharServer( siParent_ID)	;	// ê°€ì¡±ì •ë³´ë¥¼ ê°€ì§€ê³  ì˜¬ ë¶€ëª¨ ì¼€ë¦­í„°
 
 	SI32 siChildren_ID = pclCM->GetIDFromPersonID( siChildren_PersonID )	;	if ( pclCM->IsValidID(siChildren_ID) == false)	return	;
 	cltCharServer* pChildrenChar = pclCM->GetCharServer( siChildren_ID)		;	if( pChildrenChar == NULL )	return;
 
-	//  ¹è¿ìÀÚ Á¤º¸
+	//  ë°°ìš°ì ì •ë³´
 	SI32 siMatePersonID = pBaseParentchar->pclMarriage->GetMatePersonID() ;		if ( siMatePersonID <= 0 )	return	;
 	SI32 siMate_ID = pclCM->GetIDFromPersonID( siMatePersonID )	;				if ( pclCM->IsValidID( siMate_ID) == false )	return	;
 	cltCharServer* pMateChar = pclCM->GetCharServer( siMate_ID)	;				if(pMateChar == NULL )	return	;
@@ -8647,15 +8651,15 @@ void cltServer::AddFamily( SI32 siParent_PersonID, SI32 siChildren_PersonID, SYS
 
 	cltLetterMsg_ADDFamilyLetter_ToFamily clletter1( ParentName_1,ParentName_2,AddName);
 	SendLetterMsg(siParent_PersonID, (cltLetterHeader*)&clletter1);
-	SendServerResponseMsg( 0, SRVAL_FAMILY_ADD_FAMILY, 0, 0, pBaseParentchar->GetCharUnique() );	// °¡Á·À¸·Î µî·ÏÇß´Ù
+	SendServerResponseMsg( 0, SRVAL_FAMILY_ADD_FAMILY, 0, 0, pBaseParentchar->GetCharUnique() );	// ê°€ì¡±ìœ¼ë¡œ ë“±ë¡í–ˆë‹¤
 
 	cltLetterMsg_ADDFamilyLetter_ToFamily clletter2( ParentName_1,ParentName_2,AddName );
 	SendLetterMsg(siMatePersonID, (cltLetterHeader*)&clletter2);
-	SendServerResponseMsg( 0, SRVAL_FAMILY_ADD_FAMILY, 0, 0, pMateChar->GetCharUnique() );			// °¡Á·À¸·Î µî·ÏÇß´Ù
+	SendServerResponseMsg( 0, SRVAL_FAMILY_ADD_FAMILY, 0, 0, pMateChar->GetCharUnique() );			// ê°€ì¡±ìœ¼ë¡œ ë“±ë¡í–ˆë‹¤
 
 	cltLetterMsg_ADDFamilyLetter_ToFamily_To_Me clletter3( ParentName_1,ParentName_2,AddName);
 	SendLetterMsg(siChildren_PersonID, (cltLetterHeader*)&clletter3);
-	SendServerResponseMsg( 0, SRVAL_FAMILY_ADD_FAMILY, 0, 0, pChildrenChar->GetCharUnique());		// °¡Á·À¸·Î µî·ÏÇß´Ù
+	SendServerResponseMsg( 0, SRVAL_FAMILY_ADD_FAMILY, 0, 0, pChildrenChar->GetCharUnique());		// ê°€ì¡±ìœ¼ë¡œ ë“±ë¡í–ˆë‹¤
 
 	for (SI32 childrenSlot = 0 ; childrenSlot< MAX_CHILDREN_NUM; childrenSlot++ )
 	{
@@ -8664,41 +8668,41 @@ void cltServer::AddFamily( SI32 siParent_PersonID, SI32 siChildren_PersonID, SYS
 
 		SI32 childrenID = pclCM->GetIDFromPersonID(siChildrenPersonID_inFamily )	;
 		cltCharServer* pOtherChildrenChar = pclCM->GetCharServer( childrenID )	;
-		if ( pOtherChildrenChar == NULL ) // ¹ÌÁ¢¼ÓÀÚ¿¡°Ô´Â ±×³É ÂÊÁö¸¸ ³¯·ÁÁØ´Ù
+		if ( pOtherChildrenChar == NULL ) // ë¯¸ì ‘ì†ìì—ê²ŒëŠ” ê·¸ëƒ¥ ìª½ì§€ë§Œ ë‚ ë ¤ì¤€ë‹¤
 		{
 			cltLetterMsg_ADDFamilyLetter_ToFamily clletter( ParentName_1,ParentName_2,AddName);
 			SendLetterMsg(siChildrenPersonID_inFamily, (cltLetterHeader*)&clletter);
 		}
-		else	// Á¢¼ÓÀÚ
+		else	// ì ‘ì†ì
 		{
 			cltLetterMsg_ADDFamilyLetter_ToFamily clletter( ParentName_1,ParentName_2,AddName);
 			SendLetterMsg(siChildrenPersonID_inFamily, (cltLetterHeader*)&clletter);
-			SendServerResponseMsg( 0, SRVAL_FAMILY_ADD_FAMILY, 0, 0, pOtherChildrenChar->GetCharUnique() );			// °¡Á·À¸·Î µî·ÏÇß´Ù
+			SendServerResponseMsg( 0, SRVAL_FAMILY_ADD_FAMILY, 0, 0, pOtherChildrenChar->GetCharUnique() );			// ê°€ì¡±ìœ¼ë¡œ ë“±ë¡í–ˆë‹¤
 		}
 	}
 	//-----------------------------------------------------------------------------------------------------------------------
 }
-//°¡Á· ±¸¼º¿øÀ» »èÁ¦ ÇÑ´Ù
+//ê°€ì¡± êµ¬ì„±ì›ì„ ì‚­ì œ í•œë‹¤
 void cltServer::DelFamily( SI32 siDelTargetPersonID )
 {
 	if(IsCountrySwitch( (Switch_We_Are_Family)  )	== false	)	return	;
-	// »èÁ¦µÉ ÄÉ¸¯ÅÍÀÇ °¡Á· Á¤º¸¸¦ ¾ò´Â´Ù.
+	// ì‚­ì œë  ì¼€ë¦­í„°ì˜ ê°€ì¡± ì •ë³´ë¥¼ ì–»ëŠ”ë‹¤.
 	SI32 siParent_ID = pclCM->GetIDFromPersonID( siDelTargetPersonID )	;
-	cltCharServer* pDelTargetchar = pclCM->GetCharServer( siParent_ID)	; // »èÁ¦µÉ ÄÉ¸¯ÅÍ 
+	cltCharServer* pDelTargetchar = pclCM->GetCharServer( siParent_ID)	; // ì‚­ì œë  ì¼€ë¦­í„° 
 
 	CFamily FamilyData ;
-	FamilyData.Set( pDelTargetchar->pclFamily)	; // ´Ù¸¥ °¡Á·µé¿¡°Ô ¼ÂÆÃ ÇØÁÖ±â À§ÇØ Çö °¡Á· Á¤º¸¸¦ ¹Ş´Â´Ù.
-	FamilyData.DelFamilyMember(siDelTargetPersonID)	;// ÇØ´ç ¸ñÇ¥ÀÇ ÀÎ¿øÀ» Áö¿î´Ù
-	pDelTargetchar->pclFamily->Init()	; // ÇØ´ç ÄÉ¸¯ÅÍÀÇ °¡Á·Á¤º¸¸¦ »èÁ¦ ÇÑ´Ù.
+	FamilyData.Set( pDelTargetchar->pclFamily)	; // ë‹¤ë¥¸ ê°€ì¡±ë“¤ì—ê²Œ ì…‹íŒ… í•´ì£¼ê¸° ìœ„í•´ í˜„ ê°€ì¡± ì •ë³´ë¥¼ ë°›ëŠ”ë‹¤.
+	FamilyData.DelFamilyMember(siDelTargetPersonID)	;// í•´ë‹¹ ëª©í‘œì˜ ì¸ì›ì„ ì§€ìš´ë‹¤
+	pDelTargetchar->pclFamily->Init()	; // í•´ë‹¹ ì¼€ë¦­í„°ì˜ ê°€ì¡±ì •ë³´ë¥¼ ì‚­ì œ í•œë‹¤.
 
-	//Áö¿î´ÙÀ½¿¡ Å¬¶óÀÌ¾ğÆ®¿¡ ÃÊ±âÈ­¸¦ ÇÑ´Ù.
+	//ì§€ìš´ë‹¤ìŒì— í´ë¼ì´ì–¸íŠ¸ì— ì´ˆê¸°í™”ë¥¼ í•œë‹¤.
 	cltGameResponse_UpdateFamily clinfo( pDelTargetchar->pclFamily,pDelTargetchar->pclMarriage );
 	cltMsg clMsgtoClient( GAMEMSG_RESPONSE_FAMILY_UPDATE, sizeof(clinfo), (BYTE*)&clinfo );
 	pDelTargetchar->SendNetMsg( (sPacketHeader*)&clMsgtoClient );
 
 	for ( SI32 siSlot = 0 ; siSlot<MAX_PARENT_NUM; siSlot++) 
 	{
-		// ºÎ¸ğÄÉ¸¯ÅÍ¿¡ °¡Áö°í ÀÖ´Â °¡Á·Á¤º¸¿¡¼­ »èÁ¦ ÇÑ´Ù.
+		// ë¶€ëª¨ì¼€ë¦­í„°ì— ê°€ì§€ê³  ìˆëŠ” ê°€ì¡±ì •ë³´ì—ì„œ ì‚­ì œ í•œë‹¤.
 		SI32 siParent_PersonID = FamilyData.GetParent_PersonId( siSlot )	;
 		SI32 siParentID = pclCM->GetIDFromPersonID( siParent_PersonID)	;		if(pclCM->IsValidID( siParentID) == false )	continue	;
 
@@ -8706,7 +8710,7 @@ void cltServer::DelFamily( SI32 siDelTargetPersonID )
 		pclParentchar->pclFamily->DelFamilyMember( siDelTargetPersonID )	;
 		pclParentchar->pclFamily->LoseOnParentNum();
 
-		//Áö¿î´ÙÀ½¿¡ Å¬¶óÀÌ¾ğÆ®¿¡ ÃÊ±âÈ­¸¦ ÇÑ´Ù.
+		//ì§€ìš´ë‹¤ìŒì— í´ë¼ì´ì–¸íŠ¸ì— ì´ˆê¸°í™”ë¥¼ í•œë‹¤.
 		cltGameResponse_UpdateFamily clinfo( pclParentchar->pclFamily ,pclParentchar->pclMarriage);
 		cltMsg clMsgtoClient( GAMEMSG_RESPONSE_FAMILY_UPDATE, sizeof(clinfo), (BYTE*)&clinfo );
 		pclParentchar->SendNetMsg( (sPacketHeader*)&clMsgtoClient );
@@ -8714,7 +8718,7 @@ void cltServer::DelFamily( SI32 siDelTargetPersonID )
 	}
 	for (SI32 childrenSlot = 0 ; childrenSlot< MAX_CHILDREN_NUM; childrenSlot++ )
 	{
-		// ÀÚ½ÄÄÉ¸¯ÅÍ µéÀÌ °¡Áø Á¤º¸¿¡¼­ ÇØ´ç ÄÉ¸¯ÅÍ¸¦ »èÁ¦ ÇÑ´Ù.
+		// ìì‹ì¼€ë¦­í„° ë“¤ì´ ê°€ì§„ ì •ë³´ì—ì„œ í•´ë‹¹ ì¼€ë¦­í„°ë¥¼ ì‚­ì œ í•œë‹¤.
 		SI32 sichildren_PersonID = FamilyData.GetChildPersonID( siSlot )	;
 		SI32 sichildrenID = pclCM->GetIDFromPersonID( sichildren_PersonID)	;		if(pclCM->IsValidID( sichildrenID) == false )	continue	;
 
@@ -8722,25 +8726,25 @@ void cltServer::DelFamily( SI32 siDelTargetPersonID )
 		pclchildrenchar->pclFamily->DelFamilyMember( siDelTargetPersonID )	;
 		pclchildrenchar->pclFamily->LoseOnChildrenNum();
 
-		//Áö¿î´ÙÀ½¿¡ Å¬¶óÀÌ¾ğÆ®¿¡ ÃÊ±âÈ­¸¦ ÇÑ´Ù.
+		//ì§€ìš´ë‹¤ìŒì— í´ë¼ì´ì–¸íŠ¸ì— ì´ˆê¸°í™”ë¥¼ í•œë‹¤.
 		cltGameResponse_UpdateFamily clinfo( pclchildrenchar->pclFamily,pclchildrenchar->pclMarriage );
 		cltMsg clMsgtoClient( GAMEMSG_RESPONSE_FAMILY_UPDATE, sizeof(clinfo), (BYTE*)&clinfo );
 		pclchildrenchar->SendNetMsg( (sPacketHeader*)&clMsgtoClient );
 	}
 }
-// °¡Á·µéÀÇ Á¤º¸¸¦ ¾÷µ¥ÀÌÆ® ÇÑ´Ù.
+// ê°€ì¡±ë“¤ì˜ ì •ë³´ë¥¼ ì—…ë°ì´íŠ¸ í•œë‹¤.
 void cltServer:: UpdateFamily( CFamily* pclPamily,SI32 siPersonID  )
 {
-	// ¿©±â¼­ personID´Â ¸Ş¼¼Áö¸¦ ¹ŞÀ» »ç¶÷ÀÌ´Ù. ÀÌ°Ç °¡Á·ÀÌ ¾øÀ»¶§ ºóÁ¤º¸¸¦ ³¯·ÁÁÖ±â À§ÇØ¼­ ¾´´Ù.
+	// ì—¬ê¸°ì„œ personIDëŠ” ë©”ì„¸ì§€ë¥¼ ë°›ì„ ì‚¬ëŒì´ë‹¤. ì´ê±´ ê°€ì¡±ì´ ì—†ì„ë•Œ ë¹ˆì •ë³´ë¥¼ ë‚ ë ¤ì£¼ê¸° ìœ„í•´ì„œ ì“´ë‹¤.
 	if(IsCountrySwitch( (Switch_We_Are_Family)  )	== false	)	return	;
 	if ( NULL == pclPamily )	return;
 
-	// µğºñ¿¡¼­ ¹ŞÀº Á¤º¸¸¦ ÀÌ¿ëÇØ¼­ ³ªÀÇ °¡Á· Á¤º¸¸¦ ¾÷µ¥ÀÌÆ® ÇÑ´Ù.
+	// ë””ë¹„ì—ì„œ ë°›ì€ ì •ë³´ë¥¼ ì´ìš©í•´ì„œ ë‚˜ì˜ ê°€ì¡± ì •ë³´ë¥¼ ì—…ë°ì´íŠ¸ í•œë‹¤.
 	CFamily FamilyData ;
 	FamilyData.Init()	;
 	FamilyData.Set( pclPamily );
 
-	// ¹ŞÀº °¡Á· Á¤º¸¿¡ Á¢¼Ó Á¤º¸¸¦ Ãß°¡ ÇÑ´Ù.
+	// ë°›ì€ ê°€ì¡± ì •ë³´ì— ì ‘ì† ì •ë³´ë¥¼ ì¶”ê°€ í•œë‹¤.
 	if( FamilyData.GetParent_1() > 0 || FamilyData.GetParent_2() > 0)
 	{
 		for ( SI32 siSlot = 0 ; siSlot < MAX_PARENT_NUM ; siSlot++ ) 
@@ -8749,8 +8753,8 @@ void cltServer:: UpdateFamily( CFamily* pclPamily,SI32 siPersonID  )
 			SI32 siFamilyId = pclCM->GetIDFromPersonID( siFamilyPersonID )	;
 			if ( pclCM->IsValidID( siFamilyId ) == true )
 			{
-				// ¾ÆÀÌµğ°¡ À¯È¿ÇÏ´Ù¸é Á¢¼Ó ÇØÀÖ´Â °ÍÀÌ´Ù.
-				FamilyData.ConnectIn( siFamilyPersonID , MYCLASS_IN_FAMILY_PARANTS )	;	// Á¢¼ÓÇØÀÖÀ½À» ±â·Ï ÇÑ´Ù.
+				// ì•„ì´ë””ê°€ ìœ íš¨í•˜ë‹¤ë©´ ì ‘ì† í•´ìˆëŠ” ê²ƒì´ë‹¤.
+				FamilyData.ConnectIn( siFamilyPersonID , MYCLASS_IN_FAMILY_PARANTS )	;	// ì ‘ì†í•´ìˆìŒì„ ê¸°ë¡ í•œë‹¤.
 			}
 		}
 		for ( SI32 siSlot = 0 ; siSlot < MAX_CHILDREN_NUM ; siSlot++ ) 
@@ -8759,21 +8763,21 @@ void cltServer:: UpdateFamily( CFamily* pclPamily,SI32 siPersonID  )
 			SI32 siFamilyId = pclCM->GetIDFromPersonID( siFamilyPersonID )	;
 			if ( pclCM->IsValidID( siFamilyId ) == true  )
 			{
-				// ¾ÆÀÌµğ°¡ À¯È¿ÇÏ´Ù¸é Á¢¼Ó ÇØÀÖ´Â °ÍÀÌ´Ù.
-				FamilyData.ConnectIn( siFamilyPersonID , MYCLASS_IN_FAMILY_CHILDREN )	;	// Á¢¼ÓÇØÀÖÀ½À» ±â·Ï ÇÑ´Ù.
+				// ì•„ì´ë””ê°€ ìœ íš¨í•˜ë‹¤ë©´ ì ‘ì† í•´ìˆëŠ” ê²ƒì´ë‹¤.
+				FamilyData.ConnectIn( siFamilyPersonID , MYCLASS_IN_FAMILY_CHILDREN )	;	// ì ‘ì†í•´ìˆìŒì„ ê¸°ë¡ í•œë‹¤.
 			}
 		}
-		// °»½ÅÇÑ Á¢¼Ó Á¤º¸¸¦ ¸ğµç Á¢¼Ó ÇØÀÖ´Â »ç¶÷µé¿¡°Ô ³¯·ÁÁØ´Ù.
+		// ê°±ì‹ í•œ ì ‘ì† ì •ë³´ë¥¼ ëª¨ë“  ì ‘ì† í•´ìˆëŠ” ì‚¬ëŒë“¤ì—ê²Œ ë‚ ë ¤ì¤€ë‹¤.
 
 		for ( SI32 siSlot = 0 ; siSlot < MAX_PARENT_NUM ; siSlot++ ) 
 		{
 			SI32 siFamilyPersonID = FamilyData.GetParent_PersonId( siSlot )	;
 			SI32 siFamilyId = pclCM->GetIDFromPersonID( siFamilyPersonID )	;
-			if ( pclCM->IsValidID( siFamilyId ) == false )	continue ;	//¾ÆÀÌµğÀÇ À¯È¿¼º °Ë»ç.
+			if ( pclCM->IsValidID( siFamilyId ) == false )	continue ;	//ì•„ì´ë””ì˜ ìœ íš¨ì„± ê²€ì‚¬.
 			cltCharServer* pclChar = pclCM->GetCharServer( siFamilyId )	;
 			FamilyData.SetMyClass_InFamily( MYCLASS_IN_FAMILY_PARANTS )	;
 			pclChar->pclFamily->Set(&FamilyData)	;
-			// Å¬¶óÀÌ¾ğÆ®·Î ÇØ´ç ÄÉ¸¯ÅÍÀÇ Á¤º¸ ¾÷µ¥ÀÎÆ®
+			// í´ë¼ì´ì–¸íŠ¸ë¡œ í•´ë‹¹ ì¼€ë¦­í„°ì˜ ì •ë³´ ì—…ë°ì¸íŠ¸
 			cltGameResponse_UpdateFamily clInfo( &FamilyData ,pclChar->pclMarriage);
 			cltMsg clStatusInfoMsg( GAMEMSG_RESPONSE_FAMILY_UPDATE, sizeof(clInfo), (BYTE*)&clInfo );
 			pclChar->SendNetMsg( (sPacketHeader*)&clStatusInfoMsg);
@@ -8782,29 +8786,29 @@ void cltServer:: UpdateFamily( CFamily* pclPamily,SI32 siPersonID  )
 		{
 			SI32 siFamilyPersonID = FamilyData.GetChildPersonID( siSlot)	;
 			SI32 siFamilyId = pclCM->GetIDFromPersonID( siFamilyPersonID )	;
-			if ( pclCM->IsValidID( siFamilyId ) == false )	continue ;	//¾ÆÀÌµğÀÇ À¯È¿¼º °Ë»ç.
+			if ( pclCM->IsValidID( siFamilyId ) == false )	continue ;	//ì•„ì´ë””ì˜ ìœ íš¨ì„± ê²€ì‚¬.
 			cltCharServer* pclChar = pclCM->GetCharServer( siFamilyId )	;
 			FamilyData.SetMyClass_InFamily( MYCLASS_IN_FAMILY_CHILDREN )	;
 			pclChar->pclFamily->Set(&FamilyData)	;
 
-			// Å¬¶óÀÌ¾ğÆ®·Î ÇØ´ç ÄÉ¸¯ÅÍÀÇ Á¤º¸ ¾÷µ¥ÀÎÆ®
+			// í´ë¼ì´ì–¸íŠ¸ë¡œ í•´ë‹¹ ì¼€ë¦­í„°ì˜ ì •ë³´ ì—…ë°ì¸íŠ¸
 			cltGameResponse_UpdateFamily clInfo( &FamilyData ,pclChar->pclMarriage);
 			cltMsg clStatusInfoMsg( GAMEMSG_RESPONSE_FAMILY_UPDATE, sizeof(clInfo), (BYTE*)&clInfo );
 			pclChar->SendNetMsg( (sPacketHeader*)&clStatusInfoMsg);
 		}
 	}	
-	else	// °¡Á·ÀÌ ¾ø´Â »ç¶÷ÀÌ´Ù.
+	else	// ê°€ì¡±ì´ ì—†ëŠ” ì‚¬ëŒì´ë‹¤.
 	{
-		// del ÀÏ¶§´Â personID¸¦ µğºñ¿¡¼­ ¾È¹Ş¾Æ ¿Â´Ù. ±×¸®°í ¼­¹ö¿¡¼­ ¹Ù·Î ÃÊ±âÈ­ ÇØÁÖ±â ¶§¹®¿¡ ÀÌ°÷¿¡¼­ ÇÏÁö ¾Ê´Â´Ù.
+		// del ì¼ë•ŒëŠ” personIDë¥¼ ë””ë¹„ì—ì„œ ì•ˆë°›ì•„ ì˜¨ë‹¤. ê·¸ë¦¬ê³  ì„œë²„ì—ì„œ ë°”ë¡œ ì´ˆê¸°í™” í•´ì£¼ê¸° ë•Œë¬¸ì— ì´ê³³ì—ì„œ í•˜ì§€ ì•ŠëŠ”ë‹¤.
 		if ( siPersonID <= 0 )	return	;
 		SI32 siNoFamilyPersonId = pclCM->GetIDFromPersonID( siPersonID )	;
-		if ( pclCM->IsValidID( siNoFamilyPersonId ) == false )	return ;	//¾ÆÀÌµğÀÇ À¯È¿¼º °Ë»ç.
+		if ( pclCM->IsValidID( siNoFamilyPersonId ) == false )	return ;	//ì•„ì´ë””ì˜ ìœ íš¨ì„± ê²€ì‚¬.
 		cltCharServer* pclChar = pclCM->GetCharServer( siNoFamilyPersonId )	;
 		if ( pclChar != NULL )
 		{
 			pclChar->pclFamily->Set(&FamilyData)	;
 
-			// Å¬¶óÀÌ¾ğÆ®·Î ÇØ´ç ÄÉ¸¯ÅÍÀÇ Á¤º¸ ¾÷µ¥ÀÎÆ®
+			// í´ë¼ì´ì–¸íŠ¸ë¡œ í•´ë‹¹ ì¼€ë¦­í„°ì˜ ì •ë³´ ì—…ë°ì¸íŠ¸
 			cltGameResponse_UpdateFamily clInfo( &FamilyData ,pclChar->pclMarriage);
 			cltMsg clStatusInfoMsg( GAMEMSG_RESPONSE_FAMILY_UPDATE, sizeof(clInfo), (BYTE*)&clInfo );
 			pclChar->SendNetMsg( (sPacketHeader*)&clStatusInfoMsg);
@@ -8816,23 +8820,23 @@ void cltServer:: UpdateFamily( CFamily* pclPamily,SI32 siPersonID  )
 }
 void cltServer::SetGachaRareItem_Time()
 {
-	// ÀÏ´Ü ¿¹¿Ü Ã³¸®°¡ ¾ø´Â ±âº» ·çÆ¾ .
+	// ì¼ë‹¨ ì˜ˆì™¸ ì²˜ë¦¬ê°€ ì—†ëŠ” ê¸°ë³¸ ë£¨í‹´ .
 	SI32 siChane_ItemUnique	=	0	;
-	// ÇØ´ç Å¸ÀÓ»çÀÌ¸é ÇØ´ç ¾ÆÀÌÅÛÀ¸·Î ·¹¾î ¾ÆÀÌÅÛÀ» º¯°æ ÇÑ´Ù. 
+	// í•´ë‹¹ íƒ€ì„ì‚¬ì´ë©´ í•´ë‹¹ ì•„ì´í…œìœ¼ë¡œ ë ˆì–´ ì•„ì´í…œì„ ë³€ê²½ í•œë‹¤. 
 
 	if(pclClient->pclGachaManager == NULL )										return	;
 	if(pclClient->pclGachaManager->m_GacharareTimePeriod[0].ItemUnique <= 0 )	return	;
 	if(pclClient->pclGachaManager->m_GachaProduct[0][0].ItemUnique <= 0 )		return	;
 
-	if(siGMChangeGachaRareUnique> 0 )	// GM ÀÌ ¼³Á¤ Çßµû. ¹«Á¶°Ç ÇØ´ç À¯´ÏÅ©·Î ¸ÔÀÎ´Ù .
+	if(siGMChangeGachaRareUnique> 0 )	// GM ì´ ì„¤ì • í–ˆë”°. ë¬´ì¡°ê±´ í•´ë‹¹ ìœ ë‹ˆí¬ë¡œ ë¨¹ì¸ë‹¤ .
 	{
 		if( siGMChangeGachaRareUnique != 0 && siGMChangeGachaRareUnique > 0 )
 		{
-			// ÀÏ¹İ °¡Ã­ ·¹¾î ¾ÆÀÌÅÛ À¯´ÏÅ©¸¦ º¯°æ ÇÑ´Ù. 
-			// °¢ ¿­¼è ÃÖ°í »óÇ°À» ¼³Á¤ .[Å°][¾ÆÀÌÅÛ]
-			pclClient->pclGachaManager->m_GachaProduct[0][0].ItemUnique = siGMChangeGachaRareUnique	;	// °ñµå
-			pclClient->pclGachaManager->m_GachaProduct[1][0].ItemUnique = siGMChangeGachaRareUnique	;	// ½Ç¹ö
-			pclClient->pclGachaManager->m_GachaProduct[2][0].ItemUnique = siGMChangeGachaRareUnique	;	// ºê·ĞÁî
+			// ì¼ë°˜ ê°€ì±  ë ˆì–´ ì•„ì´í…œ ìœ ë‹ˆí¬ë¥¼ ë³€ê²½ í•œë‹¤. 
+			// ê° ì—´ì‡  ìµœê³  ìƒí’ˆì„ ì„¤ì • .[í‚¤][ì•„ì´í…œ]
+			pclClient->pclGachaManager->m_GachaProduct[0][0].ItemUnique = siGMChangeGachaRareUnique	;	// ê³¨ë“œ
+			pclClient->pclGachaManager->m_GachaProduct[1][0].ItemUnique = siGMChangeGachaRareUnique	;	// ì‹¤ë²„
+			pclClient->pclGachaManager->m_GachaProduct[2][0].ItemUnique = siGMChangeGachaRareUnique	;	// ë¸Œë¡ ì¦ˆ
 		}
 
 	}
@@ -8842,8 +8846,8 @@ void cltServer::SetGachaRareItem_Time()
 		{
 			if(	siSlot >= MAX_CHANGERARE_PRODUCT  )	break	;
 			SYSTEMTIME CurrentTime	;
-			SYSTEMTIME stStartTime = pclClient->pclGachaManager->m_GacharareTimePeriod[siSlot].stStartTime	;	// ÇØ´ç ¾ÆÀÌÅÛÀ¸·Î ¼³Á¤µÉ ½ÃÀÛ ½Ã°£
-			SYSTEMTIME stEndTime = pclClient->pclGachaManager->m_GacharareTimePeriod[siSlot].stEndTime	;	// ÇØ´ç ¾ÆÀÌÅÛÀ¸·Î ¼³Á¤µÉ Á¾·á ½Ã°£
+			SYSTEMTIME stStartTime = pclClient->pclGachaManager->m_GacharareTimePeriod[siSlot].stStartTime	;	// í•´ë‹¹ ì•„ì´í…œìœ¼ë¡œ ì„¤ì •ë  ì‹œì‘ ì‹œê°„
+			SYSTEMTIME stEndTime = pclClient->pclGachaManager->m_GacharareTimePeriod[siSlot].stEndTime	;	// í•´ë‹¹ ì•„ì´í…œìœ¼ë¡œ ì„¤ì •ë  ì¢…ë£Œ ì‹œê°„
 
 			GetLocalTime(&CurrentTime);
 			bool bInTime = TimeInBounds( &CurrentTime,&stStartTime,&stEndTime )	;
@@ -8852,11 +8856,11 @@ void cltServer::SetGachaRareItem_Time()
 				siChane_ItemUnique = pclClient->pclGachaManager->m_GacharareTimePeriod[siSlot].ItemUnique	;
 				if( siChane_ItemUnique != 0 && siChane_ItemUnique > 0 )
 				{
-					// ÀÏ¹İ °¡Ã­ ·¹¾î ¾ÆÀÌÅÛ À¯´ÏÅ©¸¦ º¯°æ ÇÑ´Ù. 
-					// °¢ ¿­¼è ÃÖ°í »óÇ°À» ¼³Á¤ .[Å°][¾ÆÀÌÅÛ]
-					pclClient->pclGachaManager->m_GachaProduct[0][0].ItemUnique = siChane_ItemUnique	;	// °ñµå
-					pclClient->pclGachaManager->m_GachaProduct[1][0].ItemUnique = siChane_ItemUnique	;	// ½Ç¹ö
-					pclClient->pclGachaManager->m_GachaProduct[2][0].ItemUnique = siChane_ItemUnique	;	// ºê·ĞÁî
+					// ì¼ë°˜ ê°€ì±  ë ˆì–´ ì•„ì´í…œ ìœ ë‹ˆí¬ë¥¼ ë³€ê²½ í•œë‹¤. 
+					// ê° ì—´ì‡  ìµœê³  ìƒí’ˆì„ ì„¤ì • .[í‚¤][ì•„ì´í…œ]
+					pclClient->pclGachaManager->m_GachaProduct[0][0].ItemUnique = siChane_ItemUnique	;	// ê³¨ë“œ
+					pclClient->pclGachaManager->m_GachaProduct[1][0].ItemUnique = siChane_ItemUnique	;	// ì‹¤ë²„
+					pclClient->pclGachaManager->m_GachaProduct[2][0].ItemUnique = siChane_ItemUnique	;	// ë¸Œë¡ ì¦ˆ
 				}	break	;			
 			}
 		}
@@ -8865,7 +8869,7 @@ void cltServer::SetGachaRareItem_Time()
 
 void cltServer::AddMagicAction( SI32 _siID, SI32 _siTargetID, SI32 _siMagicKind, SI32 siDamage )
 {
-	// ½ºÅ³ºÏ ¸¶¹ı
+	// ìŠ¤í‚¬ë¶ ë§ˆë²•
 	cltCharServer* pclChar = pclClient->pclCM->GetCharServer( _siID );
 	if( NULL == pclChar ) return;
 
@@ -8935,7 +8939,7 @@ void cltServer::AddMagicAction( SI32 _siID, SI32 _siTargetID, SI32 _siMagicKind,
 
 void cltServer::SubMagicAction( SI32 _siID, SI32 _siTargetID, SI32 _siParentMagicKind, SI32 siDamage )
 {
-	// ½ºÅ³ºÏ ¸¶¹ı
+	// ìŠ¤í‚¬ë¶ ë§ˆë²•
 	cltCharServer* pclChar = pclClient->pclCM->GetCharServer( _siID );
 	if( NULL == pclChar ) return;
 

@@ -58,7 +58,7 @@ void CSetItemManager::LoadSetItemInfo()
 	StringCchPrintf(datfilename,  MAX_PATH, TEXT("Item/Data/SetItemInfo.txt") );
 
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -83,7 +83,7 @@ void CSetItemManager::LoadSetItemInfo()
 	}
 
 	SI32  setItemType = 0;
-	TCHAR setItemName[128] = { TEXT('\0') };	// ¿ä°Ç ±×³É ÀĞ±â¸¸ ÇÑ´Ù.
+	TCHAR setItemName[128] = { TEXT('\0') };	// ìš”ê±´ ê·¸ëƒ¥ ì½ê¸°ë§Œ í•œë‹¤.
 	SI32  setItemUnique[MAX_SETITEM_UNIQUE_NUMBER] = {0,};
 	SI16 index = 0;
 
@@ -108,7 +108,7 @@ void CSetItemManager::LoadSetItemInfo()
 		0,0,0
 	};
 
-	SI32 siSetItemNum = 0;	// ¼¼Æ® ¾ÆÀÌÅÛÀÇ °³¼ö.
+	SI32 siSetItemNum = 0;	// ì„¸íŠ¸ ì•„ì´í…œì˜ ê°œìˆ˜.
 	dataloader.RegDataType( pDataTypeInfo );
 	
 	bool bFirst = true;
@@ -119,7 +119,7 @@ void CSetItemManager::LoadSetItemInfo()
 		{
 			if ( bFirst )
 			{
-				// Ã³À½ ¶óÀÎ¿¡´Â ¼¼Æ® ¾ÆÀÌÅÛÀÇ °³¼ö°¡ ÀÖ´Ù.
+				// ì²˜ìŒ ë¼ì¸ì—ëŠ” ì„¸íŠ¸ ì•„ì´í…œì˜ ê°œìˆ˜ê°€ ìˆë‹¤.
 				m_pclSetItemInfo = new CSetItemInfo[setItemType];
 				siSetItemNum = setItemType;
 				bFirst = false;
@@ -127,7 +127,7 @@ void CSetItemManager::LoadSetItemInfo()
 			else
 			{
 				if( siSetItemNum <= index )
-					MessageBox( NULL, "SetItem Num Difference", "SetItemInfo.txt", 0 );
+					break;
 
 				CSetItemInfo setItemInfo;
 				setItemInfo.SetSetItemInfo( setItemType, setItemUnique );
@@ -143,7 +143,7 @@ bool CSetItemManager::CompareSetItemUnique( SI16 Index, cltItem* pclItemList )
 {
 	cltServer* pclserver = GetServerClass();
 
-	// ±×³É ¹İÁöºÎÅÍ Ã¼Å©ÇØ¼­ ¸®ÅÏ½ÃÅ°ÀÚ
+	// ê·¸ëƒ¥ ë°˜ì§€ë¶€í„° ì²´í¬í•´ì„œ ë¦¬í„´ì‹œí‚¤ì
 	if( m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_RING1) == pclItemList[PERSONITEM_RING1].siUnique ||
 		m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_RING2) == pclItemList[PERSONITEM_RING2].siUnique ||
 		m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_RING1) == 0 ||
@@ -151,7 +151,7 @@ bool CSetItemManager::CompareSetItemUnique( SI16 Index, cltItem* pclItemList )
 	{
 		for( SI16 i = 0; i < MAX_SETITEM_UNIQUE_NUMBER; ++i )
 		{
-			// ¼¼Æ® ¾ÆÀÌÅÛ Á¤º¸¿¡¼­ ÇØ´ç ÀÎµ¦½º°¡ 0ÀÌ¸é ÇÊ¿ä¾ø´Â Á¤º¸ÀÌ±â ¶§¹®¿¡ ¹İÁö´Â ÀÌ¹Ì Ã¼Å©ÇÏ´Ï±î
+			// ì„¸íŠ¸ ì•„ì´í…œ ì •ë³´ì—ì„œ í•´ë‹¹ ì¸ë±ìŠ¤ê°€ 0ì´ë©´ í•„ìš”ì—†ëŠ” ì •ë³´ì´ê¸° ë•Œë¬¸ì— ë°˜ì§€ëŠ” ì´ë¯¸ ì²´í¬í•˜ë‹ˆê¹Œ
 			if( 0 == m_pclSetItemInfo[Index].GetSetItemUnique(i) || i == PERSONITEM_RING1 || i == PERSONITEM_RING2 )
 				continue;
 
@@ -160,7 +160,7 @@ bool CSetItemManager::CompareSetItemUnique( SI16 Index, cltItem* pclItemList )
 				return false;
 			}
 
-			//KHY - 0723 - ±â°£¾ÆÀÌÅÛ ÆÄ±« ¹æÁö.
+			//KHY - 0723 - ê¸°ê°„ì•„ì´í…œ íŒŒê´´ ë°©ì§€.
 			//if(pclClient->IsWhereServiceArea( ConstSwitch_DateOverItemNoDestroy) )
 			if(pclClient->IsCountrySwitch( Switch_DateOverItemNoDestroy) )
 			{
@@ -206,7 +206,7 @@ bool CSetItemManager::IsSetItemStep( SI16 _siType )
 {
 	switch(_siType)
 	{
-		case VAMPIRE_SETITEM:			// ÈíÇ÷ ¼¼Æ®´Â ±âÁ¸¿¡ ÀÖ´Â°Çµ¥ »ç¾çÀÌ ¹Ù²ï´Ù.
+		case VAMPIRE_SETITEM:			// í¡í˜ˆ ì„¸íŠ¸ëŠ” ê¸°ì¡´ì— ìˆëŠ”ê±´ë° ì‚¬ì–‘ì´ ë°”ë€ë‹¤.
 		case XMAS_SETITEM:
 		case GIRL_SULBIM_SETITEM:
 		case BOY_SULBIM_SETITEM:
@@ -243,20 +243,20 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 	SI32 returnval = 0;
 	bool bIsSameRing = false;
 
-	//  [7/20/2009 Á¾È£] ÇÒ·ÎÀ©¼Â Ã³·³ ÀÇº¹¼¼Æ®´Â ¸ğµç¾ÆÀÌÅÛÀÌ ´Ù ¸ğ¿©¾ß ÇÏ¹Ç·Î µû·Î ¹ØÀÇ °Ë»ö·çÆ¾À» Å¸Áö ¾Ê°í ¹Ù·Î 1:1¸ÅÄª Ã¼Å©ÇÕ´Ï´Ù.
-	//	ÀÇº¹ - ÇÒ·ÎÀ©¼Â
+	//  [7/20/2009 ì¢…í˜¸] í• ë¡œìœˆì…‹ ì²˜ëŸ¼ ì˜ë³µì„¸íŠ¸ëŠ” ëª¨ë“ ì•„ì´í…œì´ ë‹¤ ëª¨ì—¬ì•¼ í•˜ë¯€ë¡œ ë”°ë¡œ ë°‘ì˜ ê²€ìƒ‰ë£¨í‹´ì„ íƒ€ì§€ ì•Šê³  ë°”ë¡œ 1:1ë§¤ì¹­ ì²´í¬í•©ë‹ˆë‹¤.
+	//	ì˜ë³µ - í• ë¡œìœˆì…‹
 	if(	Index + 1 == HALLOWEEN1_SETITEM || Index + 1 == HALLOWEEN2_SETITEM || Index + 1 == HALLOWEEN3_SETITEM || Index + 1 == HALLOWEEN4_SETITEM)
 	{
 		if(	m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_MANTLE) == pclItemList[PERSONITEM_MANTLE].siUnique &&
 			m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_HAT)	== pclItemList[PERSONITEM_HAT].siUnique &&
 			m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_DRESS)	== pclItemList[PERSONITEM_DRESS].siUnique)
 		{
-			// À§ÀÇ 3½½·ÔÀÌ ¸ğµÎ ÀÏÄ¡ÇØ¾ß ÀÇº¹ ¼¼Æ®¾ÆÀÌÅÛ Àû¿ë °¡´ÉÇÕ´Ï´Ù.
+			// ìœ„ì˜ 3ìŠ¬ë¡¯ì´ ëª¨ë‘ ì¼ì¹˜í•´ì•¼ ì˜ë³µ ì„¸íŠ¸ì•„ì´í…œ ì ìš© ê°€ëŠ¥í•©ë‹ˆë‹¤.
 			StepCount = 3;
 		}
 	}
 
-	// ÀÇº¹-¼³ºö
+	// ì˜ë³µ-ì„¤ë¹”
 	else if(Index + 1 == GIRL_SULBIM_SETITEM || Index + 1 == BOY_SULBIM_SETITEM)
 	{
 		if(	m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_DRESS) == pclItemList[PERSONITEM_DRESS].siUnique &&
@@ -266,14 +266,14 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 		}
 	}
 
-	// ÀÇº¹ - »êÅ¸
+	// ì˜ë³µ - ì‚°íƒ€
 	else if(Index + 1 == XMAS_SETITEM)
 	{
 		if(	m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_MANTLE) == pclItemList[PERSONITEM_MANTLE].siUnique &&
 			m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_HAT)	== pclItemList[PERSONITEM_HAT].siUnique &&
 			m_pclSetItemInfo[Index].GetSetItemUnique(PERSONITEM_DRESS)	== pclItemList[PERSONITEM_DRESS].siUnique)
 		{
-			// À§ÀÇ 3½½·ÔÀÌ ¸ğµÎ ÀÏÄ¡ÇØ¾ß ÀÇº¹ ¼¼Æ®¾ÆÀÌÅÛ Àû¿ë °¡´ÉÇÕ´Ï´Ù.
+			// ìœ„ì˜ 3ìŠ¬ë¡¯ì´ ëª¨ë‘ ì¼ì¹˜í•´ì•¼ ì˜ë³µ ì„¸íŠ¸ì•„ì´í…œ ì ìš© ê°€ëŠ¥í•©ë‹ˆë‹¤.
 			StepCount = 3;
 		}	
 	}
@@ -282,9 +282,9 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 	{
 		for( SI16 i = 0; i < MAX_SETITEM_UNIQUE_NUMBER; ++i )
 		{
-			// Á¦¾à Á¶°Ç °Ë»ç.
+			// ì œì•½ ì¡°ê±´ ê²€ì‚¬.
 			//----------------------------------------------------------------------------------------
-			//KHY - 0723 - ±â°£¾ÆÀÌÅÛ ÆÄ±« ¹æÁö.
+			//KHY - 0723 - ê¸°ê°„ì•„ì´í…œ íŒŒê´´ ë°©ì§€.
 			//if(pclClient->IsWhereServiceArea( ConstSwitch_DateOverItemNoDestroy) )
 			if(pclClient->IsCountrySwitch( Switch_DateOverItemNoDestroy) )
 			{
@@ -307,23 +307,23 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 				}
 			}
 
-			// ¼¼Æ® ¾ÆÀÌÅÛµµ ÀåÂøÇÑ ÀÌÈÄ¿¡ ÀåÂø ºÒ°¡´É »óÅÂ ÀÏ ¼ö ÀÖ´Ù.
-			if(pclClient->pclItemManager->CheckCondition(pclItemList[i].siUnique, _pclchar, &returnval) == false ) // - ÀåÂø Á¶°ÇÀ» ¸¸Á·ÇØ¾ß¸¸ ÇÑ´Ù.
+			// ì„¸íŠ¸ ì•„ì´í…œë„ ì¥ì°©í•œ ì´í›„ì— ì¥ì°© ë¶ˆê°€ëŠ¥ ìƒíƒœ ì¼ ìˆ˜ ìˆë‹¤.
+			if(pclClient->pclItemManager->CheckCondition(pclItemList[i].siUnique, _pclchar, &returnval) == false ) // - ì¥ì°© ì¡°ê±´ì„ ë§Œì¡±í•´ì•¼ë§Œ í•œë‹¤.
 				continue;
 
-			// ¼¼Æ® ¾ÆÀÌÅÛ Á¤º¸¿¡¼­ ÇØ´ç ÀÎµ¦½º°¡ 0ÀÌ¸é ÇÊ¿ä¾ø´Â Á¤º¸ÀÌ±â ¶§¹®¿¡ ¹İÁö´Â ÀÌ¹Ì Ã¼Å©ÇÏ´Ï±î
+			// ì„¸íŠ¸ ì•„ì´í…œ ì •ë³´ì—ì„œ í•´ë‹¹ ì¸ë±ìŠ¤ê°€ 0ì´ë©´ í•„ìš”ì—†ëŠ” ì •ë³´ì´ê¸° ë•Œë¬¸ì— ë°˜ì§€ëŠ” ì´ë¯¸ ì²´í¬í•˜ë‹ˆê¹Œ
 			if( 0 == m_pclSetItemInfo[Index].GetSetItemUnique(i) )
 				continue;
 			//----------------------------------------------------------------------------------------
 
-			//  [7/21/2009 Á¾È£] ¼¼Æ®¾ÆÀÌÅÛÁß ¹ìÆÄÀÌ¾î ¼¼Æ®¾ÆÀÌÅÛÀº ¸ñ°ÉÀÌ, ¸ÁÅä, ¹İÁö´Â À¯´ÏÅ© 2°³¸¦ ºñ±³ÇÑ´Ù.(±âÁ¸¿¡ º¸À¯ÇÏ°íÀÖ´Â À¯ÀúµéÀÇ ¹ìÆÄÀÌ¾î¾ÆÀÌÅÛ ¶§¹®)
+			//  [7/21/2009 ì¢…í˜¸] ì„¸íŠ¸ì•„ì´í…œì¤‘ ë±€íŒŒì´ì–´ ì„¸íŠ¸ì•„ì´í…œì€ ëª©ê±¸ì´, ë§í† , ë°˜ì§€ëŠ” ìœ ë‹ˆí¬ 2ê°œë¥¼ ë¹„êµí•œë‹¤.(ê¸°ì¡´ì— ë³´ìœ í•˜ê³ ìˆëŠ” ìœ ì €ë“¤ì˜ ë±€íŒŒì´ì–´ì•„ì´í…œ ë•Œë¬¸)
 			if(Index + 1 == VAMPIRE_SETITEM)
 			{
 				if(i == PERSONITEM_NECK)
 				{
 					if(	m_pclSetItemInfo[Index].GetSetItemUnique(i) == pclItemList[i].siUnique || ITEMUNIQUE(1190) == pclItemList[i].siUnique)
 					{
-						//  [7/21/2009 Á¾È£] ±â°£ÀÌ Áö³­ ¾ÆÀÌÅÛÀº ¼¼Æ®È¿°ú Àû¿ë¿¡¼­ Á¦¿Ü.
+						//  [7/21/2009 ì¢…í˜¸] ê¸°ê°„ì´ ì§€ë‚œ ì•„ì´í…œì€ ì„¸íŠ¸íš¨ê³¼ ì ìš©ì—ì„œ ì œì™¸.
 						SI32 useableDay = 0;
 						BOOL rVal = FALSE;
 
@@ -332,7 +332,7 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 						else if(pclClient->GameMode == GAMEMODE_SERVER)
 							rVal = pclserver->GetItemUseAbleDay(&pclItemList[i], &useableDay);
 
-						//  [7/21/2009 Á¾È£] ¾ÆÀÌÅÛ»ç¿ë±â°£ÀÌ ³²Àº °æ¿ì¿¡¸¸ step Áõ°¡
+						//  [7/21/2009 ì¢…í˜¸] ì•„ì´í…œì‚¬ìš©ê¸°ê°„ì´ ë‚¨ì€ ê²½ìš°ì—ë§Œ step ì¦ê°€
 						if(useableDay >= 0)
 							++StepCount;
 					}
@@ -342,7 +342,7 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 				{
 					if(	m_pclSetItemInfo[Index].GetSetItemUnique(i) == pclItemList[i].siUnique || ITEMUNIQUE(18520) == pclItemList[i].siUnique)
 					{
-						//  [7/21/2009 Á¾È£] ±â°£ÀÌ Áö³­ ¾ÆÀÌÅÛÀº ¼¼Æ®È¿°ú Àû¿ë¿¡¼­ Á¦¿Ü.
+						//  [7/21/2009 ì¢…í˜¸] ê¸°ê°„ì´ ì§€ë‚œ ì•„ì´í…œì€ ì„¸íŠ¸íš¨ê³¼ ì ìš©ì—ì„œ ì œì™¸.
 						SI32 useableDay = 0;
 						BOOL rVal = FALSE;
 
@@ -351,7 +351,7 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 						else if(pclClient->GameMode == GAMEMODE_SERVER)
 							rVal = pclserver->GetItemUseAbleDay(&pclItemList[i], &useableDay);
 
-						//  [7/21/2009 Á¾È£] ¾ÆÀÌÅÛ»ç¿ë±â°£ÀÌ ³²Àº °æ¿ì¿¡¸¸ step Áõ°¡
+						//  [7/21/2009 ì¢…í˜¸] ì•„ì´í…œì‚¬ìš©ê¸°ê°„ì´ ë‚¨ì€ ê²½ìš°ì—ë§Œ step ì¦ê°€
 						if(useableDay >= 0)
 							++StepCount;
 					}
@@ -361,7 +361,7 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 				{
 					if(	m_pclSetItemInfo[Index].GetSetItemUnique(i) == pclItemList[i].siUnique || ITEMUNIQUE(7600) == pclItemList[i].siUnique)
 					{
-						//  [7/21/2009 Á¾È£] ±â°£ÀÌ Áö³­ ¾ÆÀÌÅÛÀº ¼¼Æ®È¿°ú Àû¿ë¿¡¼­ Á¦¿Ü.
+						//  [7/21/2009 ì¢…í˜¸] ê¸°ê°„ì´ ì§€ë‚œ ì•„ì´í…œì€ ì„¸íŠ¸íš¨ê³¼ ì ìš©ì—ì„œ ì œì™¸.
 						SI32 useableDay = 0;
 						BOOL rVal = FALSE;
 
@@ -370,7 +370,7 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 						else if(pclClient->GameMode == GAMEMODE_SERVER)
 							rVal = pclserver->GetItemUseAbleDay(&pclItemList[i], &useableDay);
 
-						//  [7/21/2009 Á¾È£] ¾ÆÀÌÅÛ»ç¿ë±â°£ÀÌ ³²Àº °æ¿ì¿¡¸¸ step Áõ°¡
+						//  [7/21/2009 ì¢…í˜¸] ì•„ì´í…œì‚¬ìš©ê¸°ê°„ì´ ë‚¨ì€ ê²½ìš°ì—ë§Œ step ì¦ê°€
 						if(useableDay >= 0)
 							++StepCount;
 					}
@@ -380,7 +380,7 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 				{
 					if( m_pclSetItemInfo[Index].GetSetItemUnique(i) == pclItemList[i].siUnique )
 					{
-						//  [7/21/2009 Á¾È£] ±â°£ÀÌ Áö³­ ¾ÆÀÌÅÛÀº ¼¼Æ®È¿°ú Àû¿ë¿¡¼­ Á¦¿Ü.
+						//  [7/21/2009 ì¢…í˜¸] ê¸°ê°„ì´ ì§€ë‚œ ì•„ì´í…œì€ ì„¸íŠ¸íš¨ê³¼ ì ìš©ì—ì„œ ì œì™¸.
 						SI32 useableDay = 0;
 						BOOL rVal = FALSE;
 
@@ -389,7 +389,7 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 						else if(pclClient->GameMode == GAMEMODE_SERVER)
 							rVal = pclserver->GetItemUseAbleDay(&pclItemList[i], &useableDay);
 
-						//  [7/21/2009 Á¾È£] ¾ÆÀÌÅÛ»ç¿ë±â°£ÀÌ ³²Àº °æ¿ì¿¡¸¸ step Áõ°¡
+						//  [7/21/2009 ì¢…í˜¸] ì•„ì´í…œì‚¬ìš©ê¸°ê°„ì´ ë‚¨ì€ ê²½ìš°ì—ë§Œ step ì¦ê°€
 						if(useableDay >= 0)
 							++StepCount;
 					}
@@ -398,10 +398,10 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 			
 			else
 			{
-				// ¼ÂÆ® ¾ÆÀÌÅÛ °Ë»ç ++
+				// ì…‹íŠ¸ ì•„ì´í…œ ê²€ì‚¬ ++
 				if( m_pclSetItemInfo[Index].GetSetItemUnique(i) == pclItemList[i].siUnique )
 				{
-					//  [7/21/2009 Á¾È£] ±â°£ÀÌ Áö³­ ¾ÆÀÌÅÛÀº ¼¼Æ®È¿°ú Àû¿ë¿¡¼­ Á¦¿Ü.
+					//  [7/21/2009 ì¢…í˜¸] ê¸°ê°„ì´ ì§€ë‚œ ì•„ì´í…œì€ ì„¸íŠ¸íš¨ê³¼ ì ìš©ì—ì„œ ì œì™¸.
 					SI32 useableDay = 0;
 					BOOL rVal = FALSE;
 
@@ -410,17 +410,17 @@ bool CSetItemManager::CompareSetItemUniqueStep( SI16 Index, cltCharCommon* _pclc
 					else if(pclClient->GameMode == GAMEMODE_SERVER)
 						rVal = pclserver->GetItemUseAbleDay(&pclItemList[i], &useableDay);
 
-					//  [7/21/2009 Á¾È£] ¾ÆÀÌÅÛ»ç¿ë±â°£ÀÌ ³²Àº °æ¿ì¿¡¸¸ step Áõ°¡
+					//  [7/21/2009 ì¢…í˜¸] ì•„ì´í…œì‚¬ìš©ê¸°ê°„ì´ ë‚¨ì€ ê²½ìš°ì—ë§Œ step ì¦ê°€
 					if(useableDay >= 0)
 						++StepCount;
 				}
 			}
 
-			//	[Á¾È£]setitem ¹İÁöÀÇ °æ¿ì °°Àº uniqueÀÇ ¹İÁö µÎ°³¸¦ Áßº¹ Àû¿ë½ÃÅ°Áö ¾Ê´Â´Ù. À§¿¡¼­ ÀÌ Á¶°ÇÀ» ¹«½ÃÇÏ°í
-			//	stepÀ» Áõ°¡½ÃÅ°¹Ç·Î ÀÌºÎºĞ¿¡¼­ Ã¼Å©ÈÄ Â÷°¨½ÃÄÑÁØ´Ù.
+			//	[ì¢…í˜¸]setitem ë°˜ì§€ì˜ ê²½ìš° ê°™ì€ uniqueì˜ ë°˜ì§€ ë‘ê°œë¥¼ ì¤‘ë³µ ì ìš©ì‹œí‚¤ì§€ ì•ŠëŠ”ë‹¤. ìœ„ì—ì„œ ì´ ì¡°ê±´ì„ ë¬´ì‹œí•˜ê³ 
+			//	stepì„ ì¦ê°€ì‹œí‚¤ë¯€ë¡œ ì´ë¶€ë¶„ì—ì„œ ì²´í¬í›„ ì°¨ê°ì‹œì¼œì¤€ë‹¤.
 
 			
-			//  [7/21/2009 Á¾È£] ¹ìÇÇ¼Â ¹İÁöÀÇ °æ¿ì ±âÁ¸¿¡ º¸À¯ÇÏ°íÀÖ´Â ¹İÁöµµ ¹ìÇÇ¼Â ¹İÁöÀÌ³ª À¯´ÏÅ©°¡ ´Ù¸£¹Ç·Î Áßº¹Ã¼Å©ÇØÁØ´Ù.
+			//  [7/21/2009 ì¢…í˜¸] ë±€í”¼ì…‹ ë°˜ì§€ì˜ ê²½ìš° ê¸°ì¡´ì— ë³´ìœ í•˜ê³ ìˆëŠ” ë°˜ì§€ë„ ë±€í”¼ì…‹ ë°˜ì§€ì´ë‚˜ ìœ ë‹ˆí¬ê°€ ë‹¤ë¥´ë¯€ë¡œ ì¤‘ë³µì²´í¬í•´ì¤€ë‹¤.
 			if(Index + 1 == VAMPIRE_SETITEM)
 			{
 				if(((m_pclSetItemInfo[Index].GetSetItemUnique(i) == pclItemList[PERSONITEM_RING1].siUnique) || (pclItemList[PERSONITEM_RING1].siUnique == ITEMUNIQUE(7600))) &&		
@@ -464,7 +464,7 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 			return 0;
 	}	
 
-	// ¼¼¹øÂ° ¼¼Æ® ¾ÆÀÌÅÛÀ» Ã£´Âµ¥ µÎ¹øÂ°·Î Ã£Àº ¼¼Æ® ¾ÆÀÌÅÛÀÌ ¾ø´Ù¸é Ã£Áö ¾Ê´Â´Ù.
+	// ì„¸ë²ˆì§¸ ì„¸íŠ¸ ì•„ì´í…œì„ ì°¾ëŠ”ë° ë‘ë²ˆì§¸ë¡œ ì°¾ì€ ì„¸íŠ¸ ì•„ì´í…œì´ ì—†ë‹¤ë©´ ì°¾ì§€ ì•ŠëŠ”ë‹¤.
 	if( USE_SETITEM_3 == _UseSetItem )
 	{
 		if( 0 >= _pclChar->m_siSetItemType2 ) 
@@ -472,7 +472,7 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 	}	
 
 
-	// µÎ¹øÂ° ¼¼Æ® ¾ÆÀÌÅÛÀ» Ã£´Âµ¥ Ã¹¹øÂ°·Î Ã£Àº ¼¼Æ® ¾ÆÀÌÅÛÀÌ ¾ø´Ù¸é Ã£Áö ¾Ê´Â´Ù.
+	// ë‘ë²ˆì§¸ ì„¸íŠ¸ ì•„ì´í…œì„ ì°¾ëŠ”ë° ì²«ë²ˆì§¸ë¡œ ì°¾ì€ ì„¸íŠ¸ ì•„ì´í…œì´ ì—†ë‹¤ë©´ ì°¾ì§€ ì•ŠëŠ”ë‹¤.
 	if( USE_SETITEM_2 == _UseSetItem )
 	{
 		if( 0 >= _pclChar->m_siSetItemType ) 
@@ -496,7 +496,7 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 			if( i == _pclChar->m_siSetItemType - 1 ) 
 				continue;
 
-			//	[Á¾È£] ¸¸ÀÏ ¹ØÀÇ Á¶°ÇÀ» ÃæÁ·ÇÑ´Ù¸é °°ÀºÁ¾·ùÀÇ ¼¼Æ®¾ÆÀÌÅÛÀº Ã¼Å©ÇÏÁö ¾Ê¾Æµµ µÈ´Ù.
+			//	[ì¢…í˜¸] ë§Œì¼ ë°‘ì˜ ì¡°ê±´ì„ ì¶©ì¡±í•œë‹¤ë©´ ê°™ì€ì¢…ë¥˜ì˜ ì„¸íŠ¸ì•„ì´í…œì€ ì²´í¬í•˜ì§€ ì•Šì•„ë„ ëœë‹¤.
 			if(	_pclChar->m_siSetItemType == HALLOWEEN1_SETITEM || 
 				_pclChar->m_siSetItemType == HALLOWEEN2_SETITEM ||
 				_pclChar->m_siSetItemType == HALLOWEEN3_SETITEM ||
@@ -518,7 +518,7 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 					continue;
 			}	
 
-			//	[Á¾È£] ¸¸ÀÏ ¹ØÀÇ Á¶°ÇÀ» ÃæÁ·ÇÑ´Ù¸é °°ÀºÁ¾·ùÀÇ ¼¼Æ®¾ÆÀÌÅÛÀº Ã¼Å©ÇÏÁö ¾Ê¾Æµµ µÈ´Ù.
+			//	[ì¢…í˜¸] ë§Œì¼ ë°‘ì˜ ì¡°ê±´ì„ ì¶©ì¡±í•œë‹¤ë©´ ê°™ì€ì¢…ë¥˜ì˜ ì„¸íŠ¸ì•„ì´í…œì€ ì²´í¬í•˜ì§€ ì•Šì•„ë„ ëœë‹¤.
 			if(	_pclChar->m_siSetItemType == GIRL_SULBIM_SETITEM || 
 				_pclChar->m_siSetItemType == BOY_SULBIM_SETITEM  || 
 				_pclChar->m_siSetItemType2 == GIRL_SULBIM_SETITEM || 
@@ -544,7 +544,7 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 			if( i == _pclChar->m_siSetItemType - 1 ) 
 				continue;
 
-			//	[Á¾È£] ¸¸ÀÏ ¹ØÀÇ Á¶°ÇÀ» ÃæÁ·ÇÑ´Ù¸é °°ÀºÁ¾·ùÀÇ ¼¼Æ®¾ÆÀÌÅÛÀº Ã¼Å©ÇÏÁö ¾Ê¾Æµµ µÈ´Ù.
+			//	[ì¢…í˜¸] ë§Œì¼ ë°‘ì˜ ì¡°ê±´ì„ ì¶©ì¡±í•œë‹¤ë©´ ê°™ì€ì¢…ë¥˜ì˜ ì„¸íŠ¸ì•„ì´í…œì€ ì²´í¬í•˜ì§€ ì•Šì•„ë„ ëœë‹¤.
 			if(	_pclChar->m_siSetItemType == HALLOWEEN1_SETITEM || 
 				_pclChar->m_siSetItemType == HALLOWEEN2_SETITEM ||
 				_pclChar->m_siSetItemType == HALLOWEEN3_SETITEM ||
@@ -562,7 +562,7 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 					continue;
 			}	
 
-			//	[Á¾È£] ¸¸ÀÏ ¹ØÀÇ Á¶°ÇÀ» ÃæÁ·ÇÑ´Ù¸é °°ÀºÁ¾·ùÀÇ ¼¼Æ®¾ÆÀÌÅÛÀº Ã¼Å©ÇÏÁö ¾Ê¾Æµµ µÈ´Ù.
+			//	[ì¢…í˜¸] ë§Œì¼ ë°‘ì˜ ì¡°ê±´ì„ ì¶©ì¡±í•œë‹¤ë©´ ê°™ì€ì¢…ë¥˜ì˜ ì„¸íŠ¸ì•„ì´í…œì€ ì²´í¬í•˜ì§€ ì•Šì•„ë„ ëœë‹¤.
 			if(	_pclChar->m_siSetItemType == GIRL_SULBIM_SETITEM || 
 				_pclChar->m_siSetItemType == BOY_SULBIM_SETITEM  || 
 				_pclChar->m_siSetItemType2 == GIRL_SULBIM_SETITEM || 
@@ -583,7 +583,7 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 			if( i == _pclChar->m_siSetItemType - 1 ) 
 				continue;
 
-			//	[Á¾È£] ¸¸ÀÏ ¹ØÀÇ Á¶°ÇÀ» ÃæÁ·ÇÑ´Ù¸é °°ÀºÁ¾·ùÀÇ ¼¼Æ®¾ÆÀÌÅÛÀº Ã¼Å©ÇÏÁö ¾Ê¾Æµµ µÈ´Ù.
+			//	[ì¢…í˜¸] ë§Œì¼ ë°‘ì˜ ì¡°ê±´ì„ ì¶©ì¡±í•œë‹¤ë©´ ê°™ì€ì¢…ë¥˜ì˜ ì„¸íŠ¸ì•„ì´í…œì€ ì²´í¬í•˜ì§€ ì•Šì•„ë„ ëœë‹¤.
 			if(	_pclChar->m_siSetItemType == HALLOWEEN1_SETITEM || 
 				_pclChar->m_siSetItemType == HALLOWEEN2_SETITEM ||
 				_pclChar->m_siSetItemType == HALLOWEEN3_SETITEM ||
@@ -597,7 +597,7 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 					continue;
 			}	
 
-			//	[Á¾È£] ¸¸ÀÏ ¹ØÀÇ Á¶°ÇÀ» ÃæÁ·ÇÑ´Ù¸é °°ÀºÁ¾·ùÀÇ ¼¼Æ®¾ÆÀÌÅÛÀº Ã¼Å©ÇÏÁö ¾Ê¾Æµµ µÈ´Ù.
+			//	[ì¢…í˜¸] ë§Œì¼ ë°‘ì˜ ì¡°ê±´ì„ ì¶©ì¡±í•œë‹¤ë©´ ê°™ì€ì¢…ë¥˜ì˜ ì„¸íŠ¸ì•„ì´í…œì€ ì²´í¬í•˜ì§€ ì•Šì•„ë„ ëœë‹¤.
 			if(	_pclChar->m_siSetItemType == GIRL_SULBIM_SETITEM || 
 				_pclChar->m_siSetItemType == BOY_SULBIM_SETITEM  || 
 				_pclChar->m_siSetItemType2 == GIRL_SULBIM_SETITEM || 
@@ -608,13 +608,13 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 			}	
 		}
 
-		// µÎ¹øÂ° ¼¼Æ® ¾ÆÀÌÅÛÀ» È®ÀÎÇÒ¶§´Â Ã»¹øÂ° ¼¼Æ® ¾ÆÀÌÅÛÀº »ı·«ÇÑ´Ù.
+		// ë‘ë²ˆì§¸ ì„¸íŠ¸ ì•„ì´í…œì„ í™•ì¸í• ë•ŒëŠ” ì²­ë²ˆì§¸ ì„¸íŠ¸ ì•„ì´í…œì€ ìƒëµí•œë‹¤.
 		if( USE_SETITEM_2 == _UseSetItem )
 		{
 			if( i == _pclChar->m_siSetItemType - 1 ) 
 				continue;
 
-			//	[Á¾È£] ¸¸ÀÏ ¹ØÀÇ Á¶°ÇÀ» ÃæÁ·ÇÑ´Ù¸é °°ÀºÁ¾·ùÀÇ ¼¼Æ®¾ÆÀÌÅÛÀº Ã¼Å©ÇÏÁö ¾Ê¾Æµµ µÈ´Ù.
+			//	[ì¢…í˜¸] ë§Œì¼ ë°‘ì˜ ì¡°ê±´ì„ ì¶©ì¡±í•œë‹¤ë©´ ê°™ì€ì¢…ë¥˜ì˜ ì„¸íŠ¸ì•„ì´í…œì€ ì²´í¬í•˜ì§€ ì•Šì•„ë„ ëœë‹¤.
 			if(	_pclChar->m_siSetItemType == HALLOWEEN1_SETITEM || 
 				_pclChar->m_siSetItemType == HALLOWEEN2_SETITEM ||
 				_pclChar->m_siSetItemType == HALLOWEEN3_SETITEM ||
@@ -624,7 +624,7 @@ SI16 CSetItemManager::FindSetItemType( cltCharCommon* _pclChar, SI16* _psiStep, 
 					continue;
 			}	
 
-			//	[Á¾È£] ¸¸ÀÏ ¹ØÀÇ Á¶°ÇÀ» ÃæÁ·ÇÑ´Ù¸é °°ÀºÁ¾·ùÀÇ ¼¼Æ®¾ÆÀÌÅÛÀº Ã¼Å©ÇÏÁö ¾Ê¾Æµµ µÈ´Ù.
+			//	[ì¢…í˜¸] ë§Œì¼ ë°‘ì˜ ì¡°ê±´ì„ ì¶©ì¡±í•œë‹¤ë©´ ê°™ì€ì¢…ë¥˜ì˜ ì„¸íŠ¸ì•„ì´í…œì€ ì²´í¬í•˜ì§€ ì•Šì•„ë„ ëœë‹¤.
 			if(	_pclChar->m_siSetItemType == GIRL_SULBIM_SETITEM || 
 				_pclChar->m_siSetItemType == BOY_SULBIM_SETITEM )
 			{

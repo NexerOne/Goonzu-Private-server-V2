@@ -12,7 +12,7 @@
 // Definition
 //-----------------
 #define MAX_KIND_NAME_LENGTH					50
-#define MAX_KINDINFO_NUMBER						500			// 엔피씨 오버로 맥스 수치 변경. 400->420->500
+#define MAX_KINDINFO_NUMBER						1200			// 엔피씨 오버로 맥스 수치 변경. 400->420->500
 #define MAX_ITEM_PROBABILITY_PER_KIND			5			// 한종류의 Kind가 보유할 수 있는 초기 아이템의 수.
 #define MAX_SUMMON_CHATCOMMANDNUMBER			100			// 채팅커맨드의 최대 갯수
 //---------------------------------------------------------------------

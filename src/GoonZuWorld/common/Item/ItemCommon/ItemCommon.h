@@ -1,48 +1,48 @@
 //---------------------------------
-// 2003/6/24 ±èÅÂ°ï
+// 2003/6/24 ê¹€íƒœê³¤
 //---------------------------------
 #ifndef _ITEMCOMMON_H
 #define _ITEMCOMMON_H
 
 #include "..\..\..\Lib\EtcTool\EtcTool.h"
 
-#define MAX_ITEMINFO_NUMBER		1500
-#define MIN_DUR_FOR_REPAIR		60		// ¼ö¸®¸¦ ÇÏ±â À§ÇÑ ÃÖ¼Ò ³»±¸µµ. ÀÌ ÀÌÇÏ¿¡¼­´Â ¼ö¸® ºÒ°¡.
+#define MAX_ITEMINFO_NUMBER		4000
+#define MIN_DUR_FOR_REPAIR		60		// ìˆ˜ë¦¬ë¥¼ í•˜ê¸° ìœ„í•œ ìµœì†Œ ë‚´êµ¬ë„. ì´ ì´í•˜ì—ì„œëŠ” ìˆ˜ë¦¬ ë¶ˆê°€.
 
-#define LOW_DURABILITY_NOTIFY	30		// ³»±¸°¡ ºÎÁ·ÇÔÀ» ¾Ë¸®´Â ±âÁØ ( ³»±¸ 30 ºÎÅÍ )
+#define LOW_DURABILITY_NOTIFY	30		// ë‚´êµ¬ê°€ ë¶€ì¡±í•¨ì„ ì•Œë¦¬ëŠ” ê¸°ì¤€ ( ë‚´êµ¬ 30 ë¶€í„° )
 
-#define RARELEVEL_1				2		// È£Ç° µî±Þ. 	
-#define RARELEVEL_2				1		// ¸íÇ° µî±Þ. 
-#define RARELEVEL_3				3		// ½Å±â µî±Þ. 
-#define RARELEVEL_4				4		// ¸íÇ° µî±Þ. 
-#define RARELEVEL_5				5		// °í±ÞÇ° µî±Þ. 
-#define RARELEVEL_6				6		// °í¹°Ç° µî±Þ. 
+#define RARELEVEL_1				2		// í˜¸í’ˆ ë“±ê¸‰. 	
+#define RARELEVEL_2				1		// ëª…í’ˆ ë“±ê¸‰. 
+#define RARELEVEL_3				3		// ì‹ ê¸° ë“±ê¸‰. 
+#define RARELEVEL_4				4		// ëª…í’ˆ ë“±ê¸‰. 
+#define RARELEVEL_5				5		// ê³ ê¸‰í’ˆ ë“±ê¸‰. 
+#define RARELEVEL_6				6		// ê³ ë¬¼í’ˆ ë“±ê¸‰. 
 
-#define NEWYEAR_EFFECT			7		// [Ãß°¡ : È²Áø¼º 2007. 12. 12 ½Å³â ÀÌº¥Æ® ±â°£µ¿¾È °ú±Ý ¾ÆÀÌÅÛ ºþÂ¦!]
+#define NEWYEAR_EFFECT			7		// [ì¶”ê°€ : í™©ì§„ì„± 2007. 12. 12 ì‹ ë…„ ì´ë²¤íŠ¸ ê¸°ê°„ë™ì•ˆ ê³¼ê¸ˆ ì•„ì´í…œ ë¹¤ì§!]
 
-#define MARRIED_FULLDRESS_EFFECT	8	// Ãß°¡ : °áÈ¥¿¹º¹ ÀÌÆåÆ®
+#define MARRIED_FULLDRESS_EFFECT	8	// ì¶”ê°€ : ê²°í˜¼ì˜ˆë³µ ì´íŽ™íŠ¸
 
-#define MAX_ATTENDANCE_COUNT	100		// 100ÀÏ±îÁö Á¤º¸¸¦ ÀúÀåÇÒ ¼ö ÀÖ´Ù.
+#define MAX_ATTENDANCE_COUNT	100		// 100ì¼ê¹Œì§€ ì •ë³´ë¥¼ ì €ìž¥í•  ìˆ˜ ìžˆë‹¤.
 
-// [¿µÈÆ] ±âÀÚ´Ü ¸ðÀÚ (2008.06.05)
+// [ì˜í›ˆ] ê¸°ìžë‹¨ ëª¨ìž (2008.06.05)
 const SI32 CONST_JOURNALIST_HAT_ITEMUNIQUE = /*ITEMUNIQUE*/(23470);
 
 enum ITEMREPAIR_MODE
 {
 	ITEMREPAIR_MODE_NONE = 0,
 
-	ITEMREPAIR_MODE_SELF,				// Á÷Á¢¼ö¸®
-	ITEMREPAIR_MODE_REQUEST,			// ¼ö¸® ÀÇ·Ú
-	ITEMREPAIR_MODE_REQUEST_PRECESS,	// ¼ö¸® ÀÇ·ÚÇ° ¼ö¸®
-	ITEMREPAIR_MODE_CANCEL,				// ¼ö¸® ÀÇ·ÚÁß Ãë¼Ò
-	ITEMREPAIR_MODE_GROWUP_MAX,			// ÃÖ´ë ³»±¸µµ Áõ°¡
-	ITEMREPAIR_MODE_NPC,				// NPC¿¡ ÀÇÇÑ ¼ö¸®
+	ITEMREPAIR_MODE_SELF,				// ì§ì ‘ìˆ˜ë¦¬
+	ITEMREPAIR_MODE_REQUEST,			// ìˆ˜ë¦¬ ì˜ë¢°
+	ITEMREPAIR_MODE_REQUEST_PRECESS,	// ìˆ˜ë¦¬ ì˜ë¢°í’ˆ ìˆ˜ë¦¬
+	ITEMREPAIR_MODE_CANCEL,				// ìˆ˜ë¦¬ ì˜ë¢°ì¤‘ ì·¨ì†Œ
+	ITEMREPAIR_MODE_GROWUP_MAX,			// ìµœëŒ€ ë‚´êµ¬ë„ ì¦ê°€
+	ITEMREPAIR_MODE_NPC,				// NPCì— ì˜í•œ ìˆ˜ë¦¬
 
 	ITEMREPAIR_MODE_MAX
 	
 };
 
-// ³»±¸µµ ¼ö¸® ¿äÃ» ÀÌ¿ë±Ç
+// ë‚´êµ¬ë„ ìˆ˜ë¦¬ ìš”ì²­ ì´ìš©ê¶Œ
 const SI32 Const_RepairRequestTicket_ItemUnique = /*ITEMUNIQUE*/(24124);
 
 

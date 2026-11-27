@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/8/8 ±èÅÂ°ï
+// 2003/8/8 ê¹€íƒœê³¤
 //---------------------------------
 //
 
@@ -17,173 +17,173 @@
 
 extern cltCommonLogic* pclClient;
 
-// ¾ÆÀÌÅÛ Å¸ÀÔÀÇ ¼Ó¼º.
+// ì•„ì´í…œ íƒ€ì…ì˜ ì†ì„±.
 void cltItemManagerCommon::SetItemType()
 {
-	//°Ë
+	//ê²€
 	TCHAR* pText = GetTxtFromMgr(2366);
 	SetItemType(ITEMTYPE_SWORD,		ITEMATB_OBJECT|ITEMATB_WEAPON|ITEMATB_SWORD|ITEMATB_NEARWEAPON,	ITEMATTACH_WEAPON|ITEMATTACH_NEARWEAPON|ITEMATTACH_DURABLE,					TEXT("SWORD"),	pText);
-	//Ã¢
+	//ì°½
 	pText = GetTxtFromMgr(2368);
 	SetItemType(ITEMTYPE_SPEAR,		ITEMATB_OBJECT|ITEMATB_WEAPON|ITEMATB_SPEAR|ITEMATB_NEARWEAPON,	ITEMATTACH_WEAPON|ITEMATTACH_NEARWEAPON|ITEMATTACH_DURABLE,					TEXT("SPEAR"),	pText);
-	//µµ³¢
+	//ë„ë¼
 	pText = GetTxtFromMgr(2370);
 	SetItemType(ITEMTYPE_AXE,		ITEMATB_OBJECT|ITEMATB_WEAPON|ITEMATB_AXE|ITEMATB_NEARWEAPON,	ITEMATTACH_WEAPON|ITEMATTACH_NEARWEAPON|ITEMATTACH_DURABLE,					TEXT("AXE"),		pText);
-	//È°
+	//í™œ
 	pText = GetTxtFromMgr(2372);
 	SetItemType(ITEMTYPE_BOW,		ITEMATB_OBJECT|ITEMATB_WEAPON|ITEMATB_BOW|ITEMATB_FARWEAPON,	ITEMATTACH_WEAPON|ITEMATTACH_FARWEAPON|ITEMATTACH_DURABLE,					TEXT("BOW"),		pText);
-	//ÃÑ
+	//ì´
 	pText = GetTxtFromMgr(2374);
 	SetItemType(ITEMTYPE_GUN,		ITEMATB_OBJECT|ITEMATB_WEAPON|ITEMATB_GUN|ITEMATB_FARWEAPON,	ITEMATTACH_WEAPON|ITEMATTACH_FARWEAPON|ITEMATTACH_DURABLE,					TEXT("GUN"),		pText);
-	//ÁöÆÎÀÌ
+	//ì§€íŒ¡ì´
 	pText = GetTxtFromMgr(2376);
 	SetItemType(ITEMTYPE_STAFF,		ITEMATB_OBJECT|ITEMATB_WEAPON|ITEMATB_STAFF|ITEMATB_NEARWEAPON|ITEMATB_FARWEAPON,	ITEMATTACH_WEAPON|ITEMATTACH_FARWEAPON|ITEMATTACH_DURABLE, TEXT("STAFF"),	pText);
-	//Åõ±¸
+	//íˆ¬êµ¬
 	pText = GetTxtFromMgr(1024);
 	SetItemType(ITEMTYPE_HELMET,	ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_UPARMOUR|ITEMATB_HELMET|ITEMATB_TRADESERVER,	ITEMATTACH_ARMOUR|ITEMATTACH_UPARMOUR|ITEMATTACH_HELMET|ITEMATTACH_DURABLE,	TEXT("HELMET"),	pText);
-	//°©¿Ê
+	//ê°‘ì˜·
 	pText = GetTxtFromMgr(1026);
 	SetItemType(ITEMTYPE_ARMOUR,	ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_UPARMOUR|ITEMATB_TRADESERVER,		ITEMATTACH_ARMOUR|ITEMATTACH_UPARMOUR|ITEMATTACH_DURABLE,					TEXT("ARMOUR"),	pText);
-	//Çã¸®¶ì
+	//í—ˆë¦¬ë 
 	pText = GetTxtFromMgr(1029);
 	SetItemType(ITEMTYPE_BELT,		ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_BELT|ITEMATB_TRADESERVER,		ITEMATTACH_ARMOUR|ITEMATTACH_BELT|ITEMATTACH_DURABLE,						TEXT("BELT"),		pText);
-	//½Å¹ß
+	//ì‹ ë°œ
 	pText = GetTxtFromMgr(1030);
 	SetItemType(ITEMTYPE_SHOES,		ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_SHOES,	ITEMATTACH_ARMOUR|ITEMATTACH_SHOES|ITEMATTACH_DURABLE,	TEXT("SHOES"),	pText);
-	//¸ñ°ÉÀÌ
+	//ëª©ê±¸ì´
 	pText = GetTxtFromMgr(1031);
 	SetItemType(ITEMTYPE_NECK,		ITEMATB_OBJECT|ITEMATB_NECK,	ITEMATTACH_NECK|ITEMATTACH_DURABLE,		TEXT("NECK"),		pText);
-	//¹İÁö
+	//ë°˜ì§€
 	pText = GetTxtFromMgr(1028);
 	SetItemType(ITEMTYPE_RING,		ITEMATB_OBJECT|ITEMATB_RING,	ITEMATTACH_RING|ITEMATTACH_DURABLE,		TEXT("RING"),		pText);
-	//°¡¹æ
+	//ê°€ë°©
 	pText = GetTxtFromMgr(1033);
 	SetItemType(ITEMTYPE_BAG,		ITEMATB_OBJECT|ITEMATB_ARMOUR,	ITEMATTACH_BAG|ITEMATTACH_DURABLE,		TEXT("BAG"),			pText);
-	//¸ğÀÚ
+	//ëª¨ì
 	pText = GetTxtFromMgr(1025);
 	SetItemType(ITEMTYPE_HAT,		ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_UPARMOUR|ITEMATB_HAT,		ITEMATTACH_ARMOUR|ITEMATTACH_UPARMOUR|ITEMATTACH_HAT|ITEMATTACH_DURABLE,	TEXT("HAT"),		pText);	
-	//ÀÇº¹
+	//ì˜ë³µ
 	pText = GetTxtFromMgr(1027);
 	SetItemType(ITEMTYPE_DRESS,		ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_UPARMOUR,		ITEMATTACH_ARMOUR|ITEMATTACH_UPARMOUR|ITEMATTACH_DRESS|ITEMATTACH_DURABLE,	TEXT("DRESS"),	pText);
-	//¸ÁÅä
+	//ë§í† 
 	pText = GetTxtFromMgr(1032);
 	SetItemType(ITEMTYPE_MANTLE,	ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_REPAIR, 	ITEMATTACH_MANTLE|ITEMATTACH_DURABLE,	TEXT("MANTLE"),		pText);
-	//À½½Ä
+	//ìŒì‹
 	pText = GetTxtFromMgr(2885);
 	SetItemType(ITEMTYPE_FOOD,		ITEMATB_FIRSTACTION|ITEMATB_FIRSTWARITEM,	ITEMATTACH_NULL,		TEXT("FOOD"),			pText);
-	//¾à
+	//ì•½
 	pText = GetTxtFromMgr(2887);
 	SetItemType(ITEMTYPE_HEAL,		ITEMATB_HEAL|ITEMATB_FIRSTACTION|ITEMATB_FIRSTWARITEM|ITEMATB_TRADESERVER,	ITEMATTACH_NULL,		TEXT("HEAL"),			pText);
-	//Ã¥
+	//ì±…
 	pText = GetTxtFromMgr(2888);
 	SetItemType(ITEMTYPE_BOOK,		ITEMATB_BOOK|ITEMATB_FIRSTWARITEM,	ITEMATTACH_NULL,		TEXT("BOOK"),			pText);
-	//»óÀÚ
-	pText = GetTxtFromMgr(5720);//ÅØ½ºÆ®¸Å´ÏÀú´Â ¾Ï°Å³ª µî±Ø
-	SetItemType(ITEMTYPE_BOX,		ITEMATB_BOX,					ITEMATTACH_NULL,	TEXT("Box"),			pText);//¹Ú½º¾ÆÀÌÅÛ
-	//±¤¹°
+	//ìƒì
+	pText = GetTxtFromMgr(5720);//í…ìŠ¤íŠ¸ë§¤ë‹ˆì €ëŠ” ì•”ê±°ë‚˜ ë“±ê·¹
+	SetItemType(ITEMTYPE_BOX,		ITEMATB_BOX,					ITEMATTACH_NULL,	TEXT("Box"),			pText);//ë°•ìŠ¤ì•„ì´í…œ
+	//ê´‘ë¬¼
 	pText = GetTxtFromMgr(2889);
 	SetItemType(ITEMTYPE_MINERAL,	ITEMATB_MINERAL|ITEMATB_FIRSTWARITEM|ITEMATB_TRADESERVER,		ITEMATTACH_NULL,		TEXT("MINERAL"),		pText);
-	//¸ñÀç
+	//ëª©ì¬
 	pText = GetTxtFromMgr(2891);
 	SetItemType(ITEMTYPE_TREE,		ITEMATB_FIRSTWARITEM |ITEMATB_TRADESERVER,		ITEMATTACH_NULL,		TEXT("TREE"),			pText);
-	//¼¶À¯
+	//ì„¬ìœ 
 	pText = GetTxtFromMgr(2892);
 	SetItemType(ITEMTYPE_CLOTH,		ITEMATB_CLOTH|ITEMATB_FIRSTWARITEM|ITEMATB_TRADESERVER,		ITEMATTACH_NULL,	TEXT("CLOTH"),		pText);
-	//¼ö»ê¹°
+	//ìˆ˜ì‚°ë¬¼
 	pText = GetTxtFromMgr(2886);
 	SetItemType(ITEMTYPE_SEAFOOD,	ITEMATB_FIRSTACTION|ITEMATB_FIRSTWARITEM,	ITEMATTACH_NULL,	TEXT("SEAFOOD"),		pText);
 
-	//KHY -¾ÆÆ®ÆåÆ® ¼³Á¤½Ã¿¡¸¸ º¸ÀÎ´Ù. - ITEMATB_HIDECOMBOLIST
+	//KHY -ì•„íŠ¸í™íŠ¸ ì„¤ì •ì‹œì—ë§Œ ë³´ì¸ë‹¤. - ITEMATB_HIDECOMBOLIST
 	if(pclClient->IsCountrySwitch(Switch_Artifact))
 	{
-		//°áÁ¤Ã¼
-		pText = GetTxtFromMgr(8062);//ÅØ½ºÆ®¸Å´ÏÀú´Â ¾Ï°Å³ª µî±Ø
-		//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ. -ÀÌ»ó?
-		//SetItemType(ITEMTYPE_CRYSTAL,		ITEMATB_OBJECT|ITEMATB_CRYSTAL,				ITEMATTACH_NULL,	TEXT("ATIFACTCRYSTAL"),			pText);//°áÁ¤Ã¼.
-		SetItemType(ITEMTYPE_CRYSTAL,		ITEMATB_CRYSTAL,		ITEMATTACH_NULL,	TEXT("ATIFACTCRYSTAL"),			pText);//°áÁ¤Ã¼.
+		//ê²°ì •ì²´
+		pText = GetTxtFromMgr(8062);//í…ìŠ¤íŠ¸ë§¤ë‹ˆì €ëŠ” ì•”ê±°ë‚˜ ë“±ê·¹
+		//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì…. -ì´ìƒ?
+		//SetItemType(ITEMTYPE_CRYSTAL,		ITEMATB_OBJECT|ITEMATB_CRYSTAL,				ITEMATTACH_NULL,	TEXT("ATIFACTCRYSTAL"),			pText);//ê²°ì •ì²´.
+		SetItemType(ITEMTYPE_CRYSTAL,		ITEMATB_CRYSTAL,		ITEMATTACH_NULL,	TEXT("ATIFACTCRYSTAL"),			pText);//ê²°ì •ì²´.
 
-		//È¥ÇÔ¹°
-		pText = GetTxtFromMgr(8063);//ÅØ½ºÆ®¸Å´ÏÀú´Â ¾Ï°Å³ª µî±Ø
-		SetItemType(ITEMTYPE_COMPOSITIONMATERIAL,	ITEMATB_COMPOSITIONMATERIAL,	ITEMATTACH_NULL,	TEXT("CompositionManterial"),			pText);//ÇÕ¼ºÁ¦·á
+		//í˜¼í•¨ë¬¼
+		pText = GetTxtFromMgr(8063);//í…ìŠ¤íŠ¸ë§¤ë‹ˆì €ëŠ” ì•”ê±°ë‚˜ ë“±ê·¹
+		SetItemType(ITEMTYPE_COMPOSITIONMATERIAL,	ITEMATB_COMPOSITIONMATERIAL,	ITEMATTACH_NULL,	TEXT("CompositionManterial"),			pText);//í•©ì„±ì œë£Œ
 	}
 	else
 	{
-		//°áÁ¤Ã¼
-		pText = GetTxtFromMgr(8062);//ÅØ½ºÆ®¸Å´ÏÀú´Â ¾Ï°Å³ª µî±Ø
-		//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ. -ÀÌ»ó?
-		SetItemType(ITEMTYPE_CRYSTAL,		ITEMATB_OBJECT|ITEMATB_CRYSTAL|ITEMATB_HIDECOMBOLIST,	ITEMATTACH_NULL,	TEXT("ATIFACTCRYSTAL"),		pText);//°áÁ¤Ã¼.
-		//È¥ÇÔ¹°
-		pText = GetTxtFromMgr(8063);//ÅØ½ºÆ®¸Å´ÏÀú´Â ¾Ï°Å³ª µî±Ø
-		SetItemType(ITEMTYPE_COMPOSITIONMATERIAL,	ITEMATB_COMPOSITIONMATERIAL|ITEMATB_HIDECOMBOLIST,	ITEMATTACH_NULL,	TEXT("CompositionManterial"),			pText);//ÇÕ¼ºÁ¦·á
+		//ê²°ì •ì²´
+		pText = GetTxtFromMgr(8062);//í…ìŠ¤íŠ¸ë§¤ë‹ˆì €ëŠ” ì•”ê±°ë‚˜ ë“±ê·¹
+		//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì…. -ì´ìƒ?
+		SetItemType(ITEMTYPE_CRYSTAL,		ITEMATB_OBJECT|ITEMATB_CRYSTAL|ITEMATB_HIDECOMBOLIST,	ITEMATTACH_NULL,	TEXT("ATIFACTCRYSTAL"),		pText);//ê²°ì •ì²´.
+		//í˜¼í•¨ë¬¼
+		pText = GetTxtFromMgr(8063);//í…ìŠ¤íŠ¸ë§¤ë‹ˆì €ëŠ” ì•”ê±°ë‚˜ ë“±ê·¹
+		SetItemType(ITEMTYPE_COMPOSITIONMATERIAL,	ITEMATB_COMPOSITIONMATERIAL|ITEMATB_HIDECOMBOLIST,	ITEMATTACH_NULL,	TEXT("CompositionManterial"),			pText);//í•©ì„±ì œë£Œ
 	}
 
-	//¹®±¸
+	//ë¬¸êµ¬
 	pText = GetTxtFromMgr(2470);
 	SetItemType(ITEMTYPE_PAPER,		ITEMATB_OBJECT,		ITEMATTACH_NULL|ITEMATTACH_DURABLE,		TEXT("PAPER"),		pText);
-	//Ã¶¹°
+	//ì² ë¬¼
 	pText = GetTxtFromMgr(2399);
 	SetItemType(ITEMTYPE_IRON,		ITEMATB_OBJECT,		ITEMATTACH_NULL|ITEMATTACH_DURABLE,		TEXT("IRON"),		pText);
-	//µµ±â
+	//ë„ê¸°
 	pText = GetTxtFromMgr(2398);
 	SetItemType(ITEMTYPE_DISH,		ITEMATB_OBJECT,		ITEMATTACH_NULL|ITEMATTACH_DURABLE,		TEXT("DISH"),		pText);
-	//¾î±¸
+	//ì–´êµ¬
 	pText = GetTxtFromMgr(2471);
 	SetItemType(ITEMTYPE_FISHINGROD,ITEMATB_OBJECT,		ITEMATTACH_NULL|ITEMATTACH_DURABLE,		TEXT("FISHINGROD"),	pText);
-	//¼ÒÈ¯ÀÎÇü
+	//ì†Œí™˜ì¸í˜•
 	pText = GetTxtFromMgr(2895);
 	SetItemType(ITEMTYPE_DOLL,		ITEMATB_DOLL|ITEMATB_FIRSTWARITEM,						ITEMATTACH_NULL,						TEXT("DOLL"),			pText);
-	//Å»°Í¸Ş´Ş
+	//íƒˆê²ƒë©”ë‹¬
 	pText = GetTxtFromMgr(2890);
 	SetItemType(ITEMTYPE_ANIMAL,	ITEMATB_ANIMAL|ITEMATB_FIRSTWARITEM,					ITEMATTACH_NULL,						TEXT("ANIMAL"),		pText);
-	//ÀÌ¿ë±Ç
+	//ì´ìš©ê¶Œ
 	pText = GetTxtFromMgr(2896);
 	SetItemType(ITEMTYPE_TICKET,	ITEMATB_TICKET,														ITEMATTACH_NULL,						TEXT("TICKET"),		pText);
-	//ÇÁ¸®¹Ì¾ö
-	pText = GetTxtFromMgr(6615);//ÅØ½ºÆ®¸Å´ÏÀú´Â ¾Ï°Å³ª µî±Ø
-	SetItemType(ITEMTYPE_PREMIUM,		ITEMATB_PREMIUM,				ITEMATTACH_NULL,	TEXT("Premium"),			pText);//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ.
-	//ÀÌº¥Æ®
-	pText = GetTxtFromMgr(3469);//ÅØ½ºÆ®¸Å´ÏÀú´Â ¾Ï°Å³ª µî±Ø
-	SetItemType(ITEMTYPE_EVENTITEM,		ITEMATB_EVENTITEM,				ITEMATTACH_NULL,	TEXT("Eventitem"),			pText);//ÀÌº¥Æ® ¾ÆÀÌÅÛ
-	//±âÅ¸
+	//í”„ë¦¬ë¯¸ì—„
+	pText = GetTxtFromMgr(6615);//í…ìŠ¤íŠ¸ë§¤ë‹ˆì €ëŠ” ì•”ê±°ë‚˜ ë“±ê·¹
+	SetItemType(ITEMTYPE_PREMIUM,		ITEMATB_PREMIUM,				ITEMATTACH_NULL,	TEXT("Premium"),			pText);//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œ.
+	//ì´ë²¤íŠ¸
+	pText = GetTxtFromMgr(3469);//í…ìŠ¤íŠ¸ë§¤ë‹ˆì €ëŠ” ì•”ê±°ë‚˜ ë“±ê·¹
+	SetItemType(ITEMTYPE_EVENTITEM,		ITEMATB_EVENTITEM,				ITEMATTACH_NULL,	TEXT("Eventitem"),			pText);//ì´ë²¤íŠ¸ ì•„ì´í…œ
+	//ê¸°íƒ€
 	pText = GetTxtFromMgr(2894);
 	SetItemType(ITEMTYPE_ETC,		ITEMATB_ETC|ITEMATB_FIRSTWARITEM |ITEMATB_TRADESERVER,		ITEMATTACH_NULL,	TEXT("ETC"),	pText);
 
-	//KHY - ¾ÆÀÌÅÛ ¸®½ºÆ®¿¡¼­ »èÁ¦.
-	//ºÎÀû
+	//KHY - ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì‚­ì œ.
+	//ë¶€ì 
 	pText = GetTxtFromMgr(2893);
 	SetItemType(ITEMTYPE_SCROLL,	ITEMATB_SCROLL|ITEMATB_HIDECOMBOLIST,			ITEMATTACH_NULL,		TEXT("SCROLL"),		pText);
 
-	//Äõ½ºÆ® ¾ÆÀÌÅÛ
+	//ì¿¼ìŠ¤íŠ¸ ì•„ì´í…œ
 	pText = GetTxtFromMgr(6139);	
 	SetItemType(ITEMTYPE_QUEST,		ITEMATB_NOTRADE|ITEMATB_HIDECOMBOLIST, 		ITEMATTACH_NULL,	TEXT("QUEST"),		pText);
-	//cyj ´ëÆ÷ »èÁ¦
+	//cyj ëŒ€í¬ ì‚­ì œ
 	//pText = GetTxtFromMgr(2378);
 	//SetItemType(ITEMTYPE_CANNON,	ITEMATB_OBJECT|ITEMATB_WEAPON|ITEMATB_FARWEAPON,					ITEMATTACH_WEAPON|ITEMATTACH_FARWEAPON|ITEMATTACH_DURABLE,					TEXT("CANNON"),	pText);
-	// ¾î·Ú »èÁ¦
+	// ì–´ë¢° ì‚­ì œ
 	//pText = GetTxtFromMgr(2768);
 	//SetItemType(ITEMTYPE_TORPEDO,	ITEMATB_ETC|ITEMATB_WEAPON|ITEMATB_FARWEAPON,								ITEMATTACH_WEAPON|ITEMATTACH_FARWEAPON|ITEMATTACH_DURABLE,					TEXT("TORPEDO"),	pText);
 
 
    //if ( TRUE == pclClient->IsCountrySwitch(Switch_Avatar_artisan) )
    //{
-    // ±âÁ¸ ÀÇº¹µé°ú °°Àº ¼Ó¼º Àû¿ë. È®ÀÎ ÈÄ º¯°æ µÉ ¼ö ÀÖÀ½.
-	//	[Áö¿¬] ¾Æ¹ÙÅ¸ ¸ÁÅä
+    // ê¸°ì¡´ ì˜ë³µë“¤ê³¼ ê°™ì€ ì†ì„± ì ìš©. í™•ì¸ í›„ ë³€ê²½ ë  ìˆ˜ ìˆìŒ.
+	//	[ì§€ì—°] ì•„ë°”íƒ€ ë§í† 
 	pText = GetTxtFromMgr(30045); 
 	SetItemType(ITEMTYPE_AVATAR_MANTLE,	ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_REPAIR, 		ITEMATTACH_MANTLE|ITEMATTACH_DURABLE,	TEXT("MANTLE"),		pText);
 
-	//	[Áö¿¬] ¾Æ¹ÙÅ¸ ÀÇº¹
+	//	[ì§€ì—°] ì•„ë°”íƒ€ ì˜ë³µ
 	pText = GetTxtFromMgr(30043);
 	SetItemType(ITEMTYPE_AVATAR_DRESS,	ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_UPARMOUR,		ITEMATTACH_ARMOUR|ITEMATTACH_UPARMOUR|ITEMATTACH_DRESS|ITEMATTACH_DURABLE,	TEXT("DRESS"),	pText);
 
-	//	[Áö¿¬] ¾Æ¹ÙÅ¸ ¸ğÀÚ
+	//	[ì§€ì—°] ì•„ë°”íƒ€ ëª¨ì
 	pText = GetTxtFromMgr(30044); 
 	SetItemType(ITEMTYPE_AVATAR_HAT,	ITEMATB_OBJECT|ITEMATB_ARMOUR|ITEMATB_UPARMOUR,		ITEMATTACH_ARMOUR|ITEMATTACH_UPARMOUR|ITEMATTACH_HAT|ITEMATTACH_DURABLE,	TEXT("HAT"),		pText);
 
-	//	[Áö¿¬] ¾Æ¹ÙÅ¸ ¸ñ°ÉÀÌ 
+	//	[ì§€ì—°] ì•„ë°”íƒ€ ëª©ê±¸ì´ 
 	pText = GetTxtFromMgr(30047);
 	SetItemType(ITEMTYPE_AVATAR_NECK,	ITEMATB_OBJECT|ITEMATB_NECK,	ITEMATTACH_NECK|ITEMATTACH_DURABLE,		TEXT("NECK"),		pText);
 
-	//	[Áö¿¬] ¾Æ¹ÙÅ¸ ¹İÁö
+	//	[ì§€ì—°] ì•„ë°”íƒ€ ë°˜ì§€
 	pText = GetTxtFromMgr(30046);
 	SetItemType(ITEMTYPE_AVATAR_RING,	ITEMATB_OBJECT|ITEMATB_RING,	ITEMATTACH_RING|ITEMATTACH_DURABLE,		TEXT("RING"),		pText);
    
@@ -193,290 +193,290 @@ void cltItemManagerCommon::SetItemType()
 
 void cltItemManagerCommon::SetItemData()
 {
-	if( pclClient->siServiceArea == ConstServiceArea_Korea )	// ÇÑ±¹
+	if( pclClient->siServiceArea == ConstServiceArea_Korea )	// í•œêµ­
 	{
-		// °Ë·ù. (1~99)
+		// ê²€ë¥˜. (1~99)
 		AddSwordItem(TEXT("Item\\Data\\ItemTypeSwordK.txt"));
 
-		// Ã¢·ù. (100~199)
+		// ì°½ë¥˜. (100~199)
 		AddSpearItem(TEXT("Item\\Data\\ItemTypeSpearK.txt"));
 
-		// ÁöÆÎÀÌ·ù. (200~299)
+		// ì§€íŒ¡ì´ë¥˜. (200~299)
 		AddStaffItem(TEXT("Item\\Data\\ItemTypeStaffK.txt"));
 
-		// µµ³¢·ù. (300~399)
+		// ë„ë¼ë¥˜. (300~399)
 		AddAxeItem(TEXT("Item\\Data\\ItemTypeAxeK.txt"));
 
-		// È°·ù (400~499)
+		// í™œë¥˜ (400~499)
 		AddBowItem(TEXT("Item\\Data\\ItemTypeBowK.txt"));
 
-		// ÃÑ·ù (500~599)
+		// ì´ë¥˜ (500~599)
 		AddGunItem(TEXT("Item\\Data\\ItemTypeGunK.txt"));
 
-		// °©¿Ê·ù. (600~699)
+		// ê°‘ì˜·ë¥˜. (600~699)
 		AddArmourItem(TEXT("Item\\Data\\ItemTypeArmourK.txt"));
 
-		// Åõ±¸·ù. (700~799)
+		// íˆ¬êµ¬ë¥˜. (700~799)
 		AddHelmetItem(TEXT("Item\\Data\\ItemTypeHelmetK.txt"));
 
-		// ¿ä´ë·ù. (800~999)
+		// ìš”ëŒ€ë¥˜. (800~999)
 		AddBeltItem(TEXT("Item\\Data\\ItemTypeBeltK.txt"));
 
-		// ¸ñ°ÉÀÌ ·ù. (1000~)
+		// ëª©ê±¸ì´ ë¥˜. (1000~)
 		AddNeckItem(TEXT("Item\\Data\\ItemTypeNeckK.txt"));
 
-		// ½Å¹ß·ù. (1500~)
+		// ì‹ ë°œë¥˜. (1500~)
 		AddShoesItem(TEXT("Item\\Data\\ItemTypeShoesK.txt"));
 
-		// ¾à·ù.(2000~)
+		// ì•½ë¥˜.(2000~)
 		AddHealItem(TEXT("Item\\Data\\ItemTypeHealK.txt"));
 
-		// À½½Ä·ù.(3000~)
+		// ìŒì‹ë¥˜.(3000~)
 		AddFoodItem(TEXT("Item\\Data\\ItemTypeFoodK.txt"));
 
-		// Ã¥·ù(4000~)
+		// ì±…ë¥˜(4000~)
 		AddBookItem(TEXT("Item\\Data\\ItemTypeBookK.txt"));
 
-		// ±¤¼®·ù(5000~)
+		// ê´‘ì„ë¥˜(5000~)
 		//AddItem(TEXT("Item\\Data\\ItemTypeMineralK.txt"), TEXT("Mineral"), ITEMTYPE_MINERAL);
 		AddMineralItem(TEXT("Item\\Data\\ItemTypeMineralK.txt"));
 
-		// µ¿¹°·ù (5500~)
+		// ë™ë¬¼ë¥˜ (5500~)
 		AddAnimalItem(TEXT("Item\\Data\\ItemTypeAnimalK.txt"));
 
-		// ¸ñÀç·ù(6000~)
+		// ëª©ì¬ë¥˜(6000~)
 		AddItem(TEXT("Item\\Data\\ItemTypeTreeK.txt"), TEXT("Tree"), ITEMTYPE_TREE);
 
-		// ¹®±¸·ù(6500~)
+		// ë¬¸êµ¬ë¥˜(6500~)
 		AddPaperItem(TEXT("Item\\Data\\ItemTypePaperK.txt"));
 
-		// Ãµ·ù(7000~)
+		// ì²œë¥˜(7000~)
 		AddItem(TEXT("Item\\Data\\ItemTypeClothK.txt"), TEXT("Cloth"), ITEMTYPE_CLOTH);
 
-		// ¹İÁö·ù(7500~)
+		// ë°˜ì§€ë¥˜(7500~)
 		AddRingItem(TEXT("Item\\Data\\ItemTypeRingK.txt") );
 
-		// ±âÅ¸·ù(8000~)
+		// ê¸°íƒ€ë¥˜(8000~)
 		AddEtcItem(TEXT("Item\\Data\\ItemTypeEtcK.txt"), TEXT("Etc"), ITEMTYPE_ETC);
 
-		// ºÎÀû(8500~)
+		// ë¶€ì (8500~)
 		AddScrollItem(TEXT("Item\\Data\\ItemTypeScrollK.txt") );
 
-		// ÀÇº¹·ù. (9000~9999)
+		// ì˜ë³µë¥˜. (9000~9999)
 		AddDressItem(TEXT("Item\\Data\\ItemTypeDressK.txt"));
 
-		// Ã¶¹°·ù. (10000~10499)
+		// ì² ë¬¼ë¥˜. (10000~10499)
 		AddIronItem(TEXT("Item\\Data\\ItemTypeIronK.txt"));
 
-		// µµ±â·ù. (10500~10999)
+		// ë„ê¸°ë¥˜. (10500~10999)
 		AddDishItem(TEXT("Item\\Data\\ItemTypeDishK.txt"));
 
-		// ¼ÒÈ¯ÀÎÇü.(11000 ~ 12999)
+		// ì†Œí™˜ì¸í˜•.(11000 ~ 12999)
 		AddDollItem(TEXT("Item\\Data\\ItemTypeDollK.txt"));
 
-		// ¸ğÀÚ·ù. (13000~13999)
+		// ëª¨ìë¥˜. (13000~13999)
 		AddHatItem(TEXT("Item\\Data\\ItemTypeHatK.txt"));
 
-		// Ç¥.(14000 ~ 14999)
+		// í‘œ.(14000 ~ 14999)
 		AddTicketItem(TEXT("Item\\Data\\ItemTypeTicketK.txt"));
 
-		// °¡¹æ (15000 ~ 15999)
+		// ê°€ë°© (15000 ~ 15999)
 		AddBagItem(TEXT("Item\\Data\\ItemTypeBagK.txt"));
 
-		// ¼ö»ê¹°·ù.(16000~16999)
+		// ìˆ˜ì‚°ë¬¼ë¥˜.(16000~16999)
 		AddSeaFoodItem(TEXT("Item\\Data\\ItemTypeSeaFoodK.txt"));
 
-		// ¾î±¸·ù. (17000 ~ 17999)
+		// ì–´êµ¬ë¥˜. (17000 ~ 17999)
 		AddFishingRodItem(TEXT("Item\\Data\\ItemTypeFishingRodK.txt"));
 
-		// ¸ÁÅä (18000 ~ 18599)
+		// ë§í†  (18000 ~ 18599)
 		AddMantleItem(TEXT("Item\\Data\\ItemTypeMantleK.txt"));
 
 
 		//if ( TRUE == pclClient->IsCountrySwitch(Switch_Avatar_artisan) )
 		//{	
-		// ¾Æ¹ÙÅ¸ ¸ÁÅä (18600 ~ 18999 ) - ¾ÆÀÌÅÛ¸ô¿¡¼­ ÆÇ¸ÅµÈ ¸î °¡Áö ¾ÆÀÌÅÛ ¿Ü¿¡ ³ª¸ÓÁö´Â °ıÈ£¾ÈÀÇ ¹øÈ£ »ç¿ë. (ÀÓÀÇ·Î ¼³Á¤ÇÑ °Í. ³ªÁß¿¡ º¯°æµÉ ¼ö ÀÖÀ½)
+		// ì•„ë°”íƒ€ ë§í†  (18600 ~ 18999 ) - ì•„ì´í…œëª°ì—ì„œ íŒë§¤ëœ ëª‡ ê°€ì§€ ì•„ì´í…œ ì™¸ì— ë‚˜ë¨¸ì§€ëŠ” ê´„í˜¸ì•ˆì˜ ë²ˆí˜¸ ì‚¬ìš©. (ì„ì˜ë¡œ ì„¤ì •í•œ ê²ƒ. ë‚˜ì¤‘ì— ë³€ê²½ë  ìˆ˜ ìˆìŒ)
 		AddAvatarMantleItem(TEXT("Item\\Data\\ItemTypeAvatarMantleK.txt"));
 
-		// ¾Æ¹ÙÅ¸ ¸ñ°ÉÀÌ
+		// ì•„ë°”íƒ€ ëª©ê±¸ì´
 		AddAvatarNeckItem(TEXT("Item\\Data\\ItemTypeAvatarNeckK.txt"));
 
-		// ¾Æ¹ÙÅ¸ ÀÇº¹
+		// ì•„ë°”íƒ€ ì˜ë³µ
 		AddAvatarDressItem(TEXT("Item\\Data\\ItemTypeAvatarDressK.txt"));
 
-		// ¾Æ¹ÙÅ¸ ¸ğÀÚ
+		// ì•„ë°”íƒ€ ëª¨ì
 		AddAvatarHatItem(TEXT("Item\\Data\\ItemTypeAvatarHatK.txt"));
 
-		// ¾Æ¹ÙÅ¸ ¹İÁö
+		// ì•„ë°”íƒ€ ë°˜ì§€
 		AddAvatarRingItem(TEXT("Item\\Data\\ItemTypeAvatarRingK.txt"));
 		//}
 
-		// Äù½ºÆ® ¾ÆÀÌÅÛ
+		// í€˜ìŠ¤íŠ¸ ì•„ì´í…œ
 		AddQuestItem(TEXT("Item\\Data\\ItemTypeQuestK.txt"));
 
-		// ÀÌº¥Æ® ¾ÆÀÌÅÛ (26000~ 27999)	
+		// ì´ë²¤íŠ¸ ì•„ì´í…œ (26000~ 27999)	
 		//	AddItem(TEXT("Item\\Data\\ItemTypeEvent.txt"), TEXT("Event"), ITEMTYPE_CLOTH);
 		// TradeServer
 		AddTradeServerRank("item\\data\\TradeRankK.txt");
 
-		//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ.
+		//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì….
 		AddCrystalItem("item\\data\\ItemTypeCrystalK.txt");
 
-		/*cyj ¹è »èÁ¦·Î ÀÎÇØ ´ëÆ÷, ¾î·Ú Á¦¿Ü
-		// ´ëÆ÷·ù (19000~19999)
+		/*cyj ë°° ì‚­ì œë¡œ ì¸í•´ ëŒ€í¬, ì–´ë¢° ì œì™¸
+		// ëŒ€í¬ë¥˜ (19000~19999)
 		AddCannonItem(TEXT("Item\\Data\\ItemTypeCannon.txt"));
 
-		// ¾î·Ú·ù (20000~20999)
+		// ì–´ë¢°ë¥˜ (20000~20999)
 		AddTorpedoItem(TEXT("Item\\Data\\ItemTypeTorpedo.txt"));
 		*/
 
-		//ÇÕ¼ºÀç·á·ù(1701~1800)
-		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialK.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//¾ÆÆ¼ÆÑÆ® ÇÕ¼ºÀç·á
-		//ÀÌº¥Æ®¾ÆÀÌÅÛ·ù(13000~13299)
-		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemK.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ÀÌº¥Æ® ¾ÆÀÌÅÛ
-		//¹Ú½º·ù(13300~13599)
-		AddBox(TEXT("Item\\Data\\ItemTypeBoxK.txt"), TEXT("Box"), ITEMTYPE_BOX);//¹Ú½º ¾ÆÀÌÅÛ
-		//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ·ù(13600~13899)
-		AddPremium(TEXT("Item\\Data\\ItemTypePremiumK.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ
+		//í•©ì„±ì¬ë£Œë¥˜(1701~1800)
+		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialK.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//ì•„í‹°íŒ©íŠ¸ í•©ì„±ì¬ë£Œ
+		//ì´ë²¤íŠ¸ì•„ì´í…œë¥˜(13000~13299)
+		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemK.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ì´ë²¤íŠ¸ ì•„ì´í…œ
+		//ë°•ìŠ¤ë¥˜(13300~13599)
+		AddBox(TEXT("Item\\Data\\ItemTypeBoxK.txt"), TEXT("Box"), ITEMTYPE_BOX);//ë°•ìŠ¤ ì•„ì´í…œ
+		//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œë¥˜(13600~13899)
+		AddPremium(TEXT("Item\\Data\\ItemTypePremiumK.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œ
 	}
 	else if( pclClient->siServiceArea == ConstServiceArea_Japan )
 	{
 		AddSwordItem(TEXT("Item\\Data\\ItemTypeSwordJ.txt"));
 
-		// Ã¢·ù. (100~199)
+		// ì°½ë¥˜. (100~199)
 		AddSpearItem(TEXT("Item\\Data\\ItemTypeSpearJ.txt"));
 
-		// ÁöÆÎÀÌ·ù. (200~299)
+		// ì§€íŒ¡ì´ë¥˜. (200~299)
 		AddStaffItem(TEXT("Item\\Data\\ItemTypeStaffJ.txt"));
 
-		// µµ³¢·ù. (300~399)
+		// ë„ë¼ë¥˜. (300~399)
 		AddAxeItem(TEXT("Item\\Data\\ItemTypeAxeJ.txt"));
 
-		// È°·ù (400~499)
+		// í™œë¥˜ (400~499)
 		AddBowItem(TEXT("Item\\Data\\ItemTypeBowJ.txt"));
 
-		// ÃÑ·ù (500~599)
+		// ì´ë¥˜ (500~599)
 		AddGunItem(TEXT("Item\\Data\\ItemTypeGunJ.txt"));
 
-		// °©¿Ê·ù. (600~699)
+		// ê°‘ì˜·ë¥˜. (600~699)
 		AddArmourItem(TEXT("Item\\Data\\ItemTypeArmourJ.txt"));
 
-		// Åõ±¸·ù. (700~799)
+		// íˆ¬êµ¬ë¥˜. (700~799)
 		AddHelmetItem(TEXT("Item\\Data\\ItemTypeHelmetJ.txt"));
 
-		// ¿ä´ë·ù. (800~999)
+		// ìš”ëŒ€ë¥˜. (800~999)
 		AddBeltItem(TEXT("Item\\Data\\ItemTypeBeltJ.txt"));
 
-		// ¸ñ°ÉÀÌ ·ù. (1000~)
+		// ëª©ê±¸ì´ ë¥˜. (1000~)
 		AddNeckItem(TEXT("Item\\Data\\ItemTypeNeckJ.txt"));
 
-		// ½Å¹ß·ù. (1500~)
+		// ì‹ ë°œë¥˜. (1500~)
 		AddShoesItem(TEXT("Item\\Data\\ItemTypeShoesJ.txt"));
 
-		// ¾à·ù.(2000~)
+		// ì•½ë¥˜.(2000~)
 		AddHealItem(TEXT("Item\\Data\\ItemTypeHealJ.txt"));
 
-		// À½½Ä·ù.(3000~)
+		// ìŒì‹ë¥˜.(3000~)
 		AddFoodItem(TEXT("Item\\Data\\ItemTypeFoodJ.txt"));
 
-		// Ã¥·ù(4000~)
+		// ì±…ë¥˜(4000~)
 		AddBookItem(TEXT("Item\\Data\\ItemTypeBookJ.txt"));
 
-		// ±¤¼®·ù(5000~)
+		// ê´‘ì„ë¥˜(5000~)
 		//AddItem(TEXT("Item\\Data\\ItemTypeMineralJ.txt"), TEXT("Mineral"), ITEMTYPE_MINERAL);
 		AddMineralItem(TEXT("Item\\Data\\ItemTypeMineralJ.txt"));
 
-		// µ¿¹°·ù (5500~)
+		// ë™ë¬¼ë¥˜ (5500~)
 		AddAnimalItem(TEXT("Item\\Data\\ItemTypeAnimalJ.txt"));	
 
-		// ¸ñÀç·ù(6000~)
+		// ëª©ì¬ë¥˜(6000~)
 		AddItem(TEXT("Item\\Data\\ItemTypeTreeJ.txt"), TEXT("Tree"), ITEMTYPE_TREE);
 
-		// ¹®±¸·ù(6500~)
+		// ë¬¸êµ¬ë¥˜(6500~)
 		AddPaperItem(TEXT("Item\\Data\\ItemTypePaperJ.txt"));
 
-		// Ãµ·ù(7000~)
+		// ì²œë¥˜(7000~)
 		AddItem(TEXT("Item\\Data\\ItemTypeClothJ.txt"), TEXT("Cloth"), ITEMTYPE_CLOTH);
 
-		// ¹İÁö·ù(7500~)
+		// ë°˜ì§€ë¥˜(7500~)
 		AddRingItem(TEXT("Item\\Data\\ItemTypeRingJ.txt") );
 
-		// ±âÅ¸·ù(8000~)
+		// ê¸°íƒ€ë¥˜(8000~)
 		AddEtcItem(TEXT("Item\\Data\\ItemTypeEtcJ.txt"), TEXT("Etc"), ITEMTYPE_ETC);
 
-		// ºÎÀû(8500~)
+		// ë¶€ì (8500~)
 		AddScrollItem(TEXT("Item\\Data\\ItemTypeScrollJ.txt") );
 
-		// ÀÇº¹·ù. (9000~9999)
+		// ì˜ë³µë¥˜. (9000~9999)
 		AddDressItem(TEXT("Item\\Data\\ItemTypeDressJ.txt"));
 
-		// Ã¶¹°·ù. (10000~10499)
+		// ì² ë¬¼ë¥˜. (10000~10499)
 		AddIronItem(TEXT("Item\\Data\\ItemTypeIronJ.txt"));
 
-		// µµ±â·ù. (10500~10999)
+		// ë„ê¸°ë¥˜. (10500~10999)
 		AddDishItem(TEXT("Item\\Data\\ItemTypeDishJ.txt"));
 
-		// ¼ÒÈ¯ÀÎÇü.(11000 ~ 12999)
+		// ì†Œí™˜ì¸í˜•.(11000 ~ 12999)
 		AddDollItem(TEXT("Item\\Data\\ItemTypeDollJ.txt"));
 
-		// ¸ğÀÚ·ù. (13000~13999)
+		// ëª¨ìë¥˜. (13000~13999)
 		AddHatItem(TEXT("Item\\Data\\ItemTypeHatJ.txt"));
 
-		// Ç¥.(14000 ~ 14999)
+		// í‘œ.(14000 ~ 14999)
 		AddTicketItem(TEXT("Item\\Data\\ItemTypeTicketJ.txt"));
 
-		// °¡¹æ (15000 ~ 15999)
+		// ê°€ë°© (15000 ~ 15999)
 		AddBagItem(TEXT("Item\\Data\\ItemTypeBagJ.txt"));
 
-		// ¼ö»ê¹°·ù.(16000~16999)
+		// ìˆ˜ì‚°ë¬¼ë¥˜.(16000~16999)
 		AddSeaFoodItem(TEXT("Item\\Data\\ItemTypeSeaFoodJ.txt"));
 
-		// ¾î±¸·ù. (17000 ~ 17999)
+		// ì–´êµ¬ë¥˜. (17000 ~ 17999)
 		AddFishingRodItem(TEXT("Item\\Data\\ItemTypeFishingRodJ.txt"));
 
-		// ¸ÁÅä (18000 ~ 18599)
+		// ë§í†  (18000 ~ 18599)
 		AddMantleItem(TEXT("Item\\Data\\ItemTypeMantleJ.txt"));
 
 		//if ( TRUE == pclClient->IsCountrySwitch(Switch_Avatar_artisan) )
 		//{
-		// ¾Æ¹ÙÅ¸ ¸ÁÅä (18600 ~ 18999)
+		// ì•„ë°”íƒ€ ë§í†  (18600 ~ 18999)
 		AddAvatarMantleItem(TEXT("Item\\Data\\ItemTypeAvatarMantleJ.txt"));
 
-		// ¾Æ¹ÙÅ¸ ¸ñ°ÉÀÌ
+		// ì•„ë°”íƒ€ ëª©ê±¸ì´
 		AddAvatarNeckItem(TEXT("Item\\Data\\ItemTypeAvatarNeckJ.txt"));
 
-		// ¾Æ¹ÙÅ¸ ÀÇº¹
+		// ì•„ë°”íƒ€ ì˜ë³µ
 		AddAvatarDressItem(TEXT("Item\\Data\\ItemTypeAvatarDressJ.txt"));
 
-		// ¾Æ¹ÙÅ¸ ¸ğÀÚ
+		// ì•„ë°”íƒ€ ëª¨ì
 		AddAvatarHatItem(TEXT("Item\\Data\\ItemTypeAvatarHatJ.txt"));
 
-		// ¾Æ¹ÙÅ¸ ¹İÁö
+		// ì•„ë°”íƒ€ ë°˜ì§€
 		AddAvatarRingItem(TEXT("Item\\Data\\ItemTypeAvatarRingJ.txt"));
 		//}
 
-		// Äù½ºÆ® (24000~
+		// í€˜ìŠ¤íŠ¸ (24000~
 		AddQuestItem(TEXT("Item\\Data\\ItemTypeQuestJ.txt"));
 
 		// TradeServer
 		AddTradeServerRank("item\\data\\TradeRank.txt");
 
-		//ÇÕ¼ºÀç·á·ù(1701~1800)
-		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialJ.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//¾ÆÆ¼ÆÑÆ® ÇÕ¼ºÀç·á
-		//ÀÌº¥Æ®¾ÆÀÌÅÛ·ù(13000~13299)
-		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemJ.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ÀÌº¥Æ® ¾ÆÀÌÅÛ
-		//¹Ú½º·ù(13300~13599)
-		AddBox(TEXT("Item\\Data\\ItemTypeBoxJ.txt"), TEXT("Box"), ITEMTYPE_BOX);//¹Ú½º ¾ÆÀÌÅÛ
-		//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ·ù(13600~13899)
-		AddPremium(TEXT("Item\\Data\\ItemTypePremiumJ.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ
+		//í•©ì„±ì¬ë£Œë¥˜(1701~1800)
+		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialJ.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//ì•„í‹°íŒ©íŠ¸ í•©ì„±ì¬ë£Œ
+		//ì´ë²¤íŠ¸ì•„ì´í…œë¥˜(13000~13299)
+		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemJ.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ì´ë²¤íŠ¸ ì•„ì´í…œ
+		//ë°•ìŠ¤ë¥˜(13300~13599)
+		AddBox(TEXT("Item\\Data\\ItemTypeBoxJ.txt"), TEXT("Box"), ITEMTYPE_BOX);//ë°•ìŠ¤ ì•„ì´í…œ
+		//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œë¥˜(13600~13899)
+		AddPremium(TEXT("Item\\Data\\ItemTypePremiumJ.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œ
 
-		//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ.
+		//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì….
 		AddCrystalItem("item\\data\\ItemTypeCrystalJ.txt");
-		/*cyj ¹è »èÁ¦·Î ÀÎÇØ ´ëÆ÷, ¾î·Ú Á¦¿Ü
-		// ´ëÆ÷·ù (19000~19999)
+		/*cyj ë°° ì‚­ì œë¡œ ì¸í•´ ëŒ€í¬, ì–´ë¢° ì œì™¸
+		// ëŒ€í¬ë¥˜ (19000~19999)
 		AddCannonItem(TEXT("Item\\Data\\ItemTypeCannonJ.txt"));
 
-		// ¾î·Ú·ù (20000~20999)
+		// ì–´ë¢°ë¥˜ (20000~20999)
 		AddTorpedoItem(TEXT("Item\\Data\\ItemTypeTorpedoJ.txt"));
 		*/
 	}
@@ -485,133 +485,133 @@ void cltItemManagerCommon::SetItemData()
 	{
 		AddSwordItem(TEXT("Item\\Data\\ItemTypeSwordC.txt"));
 
-		// Ã¢·ù. (100~199)
+		// ì°½ë¥˜. (100~199)
 		AddSpearItem(TEXT("Item\\Data\\ItemTypeSpearC.txt"));
 
-		// ÁöÆÎÀÌ·ù. (200~299)
+		// ì§€íŒ¡ì´ë¥˜. (200~299)
 		AddStaffItem(TEXT("Item\\Data\\ItemTypeStaffC.txt"));
 
-		// µµ³¢·ù. (300~399)
+		// ë„ë¼ë¥˜. (300~399)
 		AddAxeItem(TEXT("Item\\Data\\ItemTypeAxeC.txt"));
 
-		// È°·ù (400~499)
+		// í™œë¥˜ (400~499)
 		AddBowItem(TEXT("Item\\Data\\ItemTypeBowC.txt"));
 
-		// ÃÑ·ù (500~599)
+		// ì´ë¥˜ (500~599)
 		AddGunItem(TEXT("Item\\Data\\ItemTypeGunC.txt"));
 
-		// °©¿Ê·ù. (600~699)
+		// ê°‘ì˜·ë¥˜. (600~699)
 		AddArmourItem(TEXT("Item\\Data\\ItemTypeArmourC.txt"));
 
-		// Åõ±¸·ù. (700~799)
+		// íˆ¬êµ¬ë¥˜. (700~799)
 		AddHelmetItem(TEXT("Item\\Data\\ItemTypeHelmetC.txt"));
 
-		// ¿ä´ë·ù. (800~999)
+		// ìš”ëŒ€ë¥˜. (800~999)
 		AddBeltItem(TEXT("Item\\Data\\ItemTypeBeltC.txt"));
 
-		// ¸ñ°ÉÀÌ ·ù. (1000~)
+		// ëª©ê±¸ì´ ë¥˜. (1000~)
 		AddNeckItem(TEXT("Item\\Data\\ItemTypeNeckC.txt"));
 
-		// ½Å¹ß·ù. (1500~)
+		// ì‹ ë°œë¥˜. (1500~)
 		AddShoesItem(TEXT("Item\\Data\\ItemTypeShoesC.txt"));
 
-		// ¾à·ù.(2000~)
+		// ì•½ë¥˜.(2000~)
 		AddHealItem(TEXT("Item\\Data\\ItemTypeHealC.txt"));
 
-		// À½½Ä·ù.(3000~)
+		// ìŒì‹ë¥˜.(3000~)
 		AddFoodItem(TEXT("Item\\Data\\ItemTypeFoodC.txt"));
 
-		// Ã¥·ù(4000~)
+		// ì±…ë¥˜(4000~)
 		AddBookItem(TEXT("Item\\Data\\ItemTypeBookC.txt"));
 
-		// ±¤¼®·ù(5000~)
+		// ê´‘ì„ë¥˜(5000~)
 		//AddItem(TEXT("Item\\Data\\ItemTypeMineralC.txt"), TEXT("Mineral"), ITEMTYPE_MINERAL);
 		AddMineralItem(TEXT("Item\\Data\\ItemTypeMineralC.txt"));
 
-		// µ¿¹°·ù (5500~)
+		// ë™ë¬¼ë¥˜ (5500~)
 		AddAnimalItem(TEXT("Item\\Data\\ItemTypeAnimalC.txt"));
 
-		// ¸ñÀç·ù(6000~)
+		// ëª©ì¬ë¥˜(6000~)
 		AddItem(TEXT("Item\\Data\\ItemTypeTreeC.txt"), TEXT("Tree"), ITEMTYPE_TREE);
 
-		// ¹®±¸·ù(6500~)
+		// ë¬¸êµ¬ë¥˜(6500~)
 		AddPaperItem(TEXT("Item\\Data\\ItemTypePaperC.txt"));
 
-		// Ãµ·ù(7000~)
+		// ì²œë¥˜(7000~)
 		AddItem(TEXT("Item\\Data\\ItemTypeClothC.txt"), TEXT("Cloth"), ITEMTYPE_CLOTH);
 
-		// ¹İÁö·ù(7500~)
+		// ë°˜ì§€ë¥˜(7500~)
 		AddRingItem(TEXT("Item\\Data\\ItemTypeRingC.txt") );
 
-		// ±âÅ¸·ù(8000~)
+		// ê¸°íƒ€ë¥˜(8000~)
 		AddEtcItem(TEXT("Item\\Data\\ItemTypeEtcC.txt"), TEXT("Etc"), ITEMTYPE_ETC);
 
-		// ºÎÀû(8500~)
+		// ë¶€ì (8500~)
 		AddScrollItem(TEXT("Item\\Data\\ItemTypeScrollC.txt") );
 
-		// ÀÇº¹·ù. (9000~9999)
+		// ì˜ë³µë¥˜. (9000~9999)
 		AddDressItem(TEXT("Item\\Data\\ItemTypeDressC.txt"));
 
-		// Ã¶¹°·ù. (10000~10499)
+		// ì² ë¬¼ë¥˜. (10000~10499)
 		AddIronItem(TEXT("Item\\Data\\ItemTypeIronC.txt"));
 
-		// µµ±â·ù. (10500~10999)
+		// ë„ê¸°ë¥˜. (10500~10999)
 		AddDishItem(TEXT("Item\\Data\\ItemTypeDishC.txt"));
 
-		// ¼ÒÈ¯ÀÎÇü.(11000 ~ 12999)
+		// ì†Œí™˜ì¸í˜•.(11000 ~ 12999)
 		AddDollItem(TEXT("Item\\Data\\ItemTypeDollC.txt"));
 
-		// ¸ğÀÚ·ù. (13000~13999)
+		// ëª¨ìë¥˜. (13000~13999)
 		AddHatItem(TEXT("Item\\Data\\ItemTypeHatC.txt"));
 
-		// Ç¥.(14000 ~ 14999)
+		// í‘œ.(14000 ~ 14999)
 		AddTicketItem(TEXT("Item\\Data\\ItemTypeTicketC.txt"));
 
-		// °¡¹æ (15000 ~ 15999)
+		// ê°€ë°© (15000 ~ 15999)
 		AddBagItem(TEXT("Item\\Data\\ItemTypeBagC.txt"));
 
-		// ¼ö»ê¹°·ù.(16000~16999)
+		// ìˆ˜ì‚°ë¬¼ë¥˜.(16000~16999)
 		AddSeaFoodItem(TEXT("Item\\Data\\ItemTypeSeaFoodC.txt"));
 
-		// ¾î±¸·ù. (17000 ~ 17999)
+		// ì–´êµ¬ë¥˜. (17000 ~ 17999)
 		AddFishingRodItem(TEXT("Item\\Data\\ItemTypeFishingRodC.txt"));
 
-		// ¸ÁÅä (18000 ~ 18599)
+		// ë§í†  (18000 ~ 18599)
 		AddMantleItem(TEXT("Item\\Data\\ItemTypeMantleC.txt"));
 
 		//if( pclClient->IsCountrySwitch(Switch_Avatar_artisan) )
 		//{
-			// ¾Æ¹ÙÅ¸ ¸ÁÅä (18600 ~ 18999)
+			// ì•„ë°”íƒ€ ë§í†  (18600 ~ 18999)
 			AddAvatarMantleItem(TEXT("Item\\Data\\ItemTypeAvatarMantleC.txt"));
 
-			// ¾Æ¹ÙÅ¸ ¸ñ°ÉÀÌ
+			// ì•„ë°”íƒ€ ëª©ê±¸ì´
 			AddAvatarNeckItem(TEXT("Item\\Data\\ItemTypeAvatarNeckC.txt"));
 
-			// ¾Æ¹ÙÅ¸ ÀÇº¹
+			// ì•„ë°”íƒ€ ì˜ë³µ
 			AddAvatarDressItem(TEXT("Item\\Data\\ItemTypeAvatarDressC.txt"));
 
-			// ¾Æ¹ÙÅ¸ ¸ğÀÚ
+			// ì•„ë°”íƒ€ ëª¨ì
 			AddAvatarHatItem(TEXT("Item\\Data\\ItemTypeAvatarHatC.txt"));
 
-			// ¾Æ¹ÙÅ¸ ¹İÁö
+			// ì•„ë°”íƒ€ ë°˜ì§€
 			AddAvatarRingItem(TEXT("Item\\Data\\ItemTypeAvatarRingC.txt"));
 		//}
 
-		// Äù½ºÆ® (24000~
+		// í€˜ìŠ¤íŠ¸ (24000~
 		AddQuestItem(TEXT("Item\\Data\\ItemTypeQuestJ.txt"));
 
 		// TradeServer
 		AddTradeServerRank("item\\data\\TradeRank.txt");
 
-		/*cyj ¹è »èÁ¦·Î ÀÎÇØ ´ëÆ÷, ¾î·Ú Á¦¿Ü
-		// ´ëÆ÷·ù (19000~19999)
+		/*cyj ë°° ì‚­ì œë¡œ ì¸í•´ ëŒ€í¬, ì–´ë¢° ì œì™¸
+		// ëŒ€í¬ë¥˜ (19000~19999)
 		AddCannonItem(TEXT("Item\\Data\\ItemTypeCannonC.txt"));
 
-		// ¾î·Ú·ù (20000~20999)
+		// ì–´ë¢°ë¥˜ (20000~20999)
 		AddTorpedoItem(TEXT("Item\\Data\\ItemTypeTorpedoC.txt"));
 		*/
 	}
-	else if( pclClient->siServiceArea == ConstServiceArea_English )  // ¿µ¾î
+	else if( pclClient->siServiceArea == ConstServiceArea_English )  // ì˜ì–´
 	{
 		AddSwordItem(TEXT("Item\\Data\\ItemTypeSwordE.txt"));
 		AddSpearItem(TEXT("Item\\Data\\ItemTypeSpearE.txt"));
@@ -660,37 +660,37 @@ void cltItemManagerCommon::SetItemData()
 		AddTradeServerRank("item\\data\\TradeRank.txt");
 
 
-		/*cyj ¹è »èÁ¦·Î ÀÎÇØ ´ëÆ÷, ¾î·Ú Á¦¿Ü
-		// ´ëÆ÷·ù (19000~19999)
+		/*cyj ë°° ì‚­ì œë¡œ ì¸í•´ ëŒ€í¬, ì–´ë¢° ì œì™¸
+		// ëŒ€í¬ë¥˜ (19000~19999)
 		AddCannonItem(TEXT("Item\\Data\\ItemTypeCannonE.txt"));
 
-		// ¾î·Ú·ù (20000~20999)
+		// ì–´ë¢°ë¥˜ (20000~20999)
 		AddTorpedoItem(TEXT("Item\\Data\\ItemTypeTorpedoE.txt"));
 		*/
 
 		/*}*/
-		//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ.
-		// °áÁ¤Ã¼·ù(1801~1999)
+		//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì….
+		// ê²°ì •ì²´ë¥˜(1801~1999)
 		AddCrystalItem("item\\data\\ItemTypeCrystalE.txt");
-		////ÇÕ¼ºÀç·á·ù(1701~1800)
-		//AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialE.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//¾ÆÆ¼ÆÑÆ® ÇÕ¼ºÀç·á
-		////ÀÌº¥Æ®¾ÆÀÌÅÛ·ù(13000~13299)
-		//AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemE.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ÀÌº¥Æ® ¾ÆÀÌÅÛ
-		////¹Ú½º·ù(13300~13599)
-		//AddBox(TEXT("Item\\Data\\ItemTypeBoxE.txt"), TEXT("Box"), ITEMTYPE_BOX);//¹Ú½º ¾ÆÀÌÅÛ
-		////ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ·ù(13600~13899)
-		//AddPremium(TEXT("Item\\Data\\ItemTypePremiumE.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ
+		////í•©ì„±ì¬ë£Œë¥˜(1701~1800)
+		//AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialE.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//ì•„í‹°íŒ©íŠ¸ í•©ì„±ì¬ë£Œ
+		////ì´ë²¤íŠ¸ì•„ì´í…œë¥˜(13000~13299)
+		//AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemE.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ì´ë²¤íŠ¸ ì•„ì´í…œ
+		////ë°•ìŠ¤ë¥˜(13300~13599)
+		//AddBox(TEXT("Item\\Data\\ItemTypeBoxE.txt"), TEXT("Box"), ITEMTYPE_BOX);//ë°•ìŠ¤ ì•„ì´í…œ
+		////í”„ë¦¬ë¯¸ì—„ì•„ì´í…œë¥˜(13600~13899)
+		//AddPremium(TEXT("Item\\Data\\ItemTypePremiumE.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œ
 
-		//ÇÕ¼ºÀç·á·ù(1701~1800)
-		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialE.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//¾ÆÆ¼ÆÑÆ® ÇÕ¼ºÀç·á
-		//ÀÌº¥Æ®¾ÆÀÌÅÛ·ù(13000~13299)
-		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemE.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ÀÌº¥Æ® ¾ÆÀÌÅÛ
-		//¹Ú½º·ù(13300~13599)
-		AddBox(TEXT("Item\\Data\\ItemTypeBoxE.txt"), TEXT("Box"), ITEMTYPE_BOX);//¹Ú½º ¾ÆÀÌÅÛ
-		//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ·ù(13600~13899)
-		AddPremium(TEXT("Item\\Data\\ItemTypePremiumE.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ
+		//í•©ì„±ì¬ë£Œë¥˜(1701~1800)
+		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialE.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//ì•„í‹°íŒ©íŠ¸ í•©ì„±ì¬ë£Œ
+		//ì´ë²¤íŠ¸ì•„ì´í…œë¥˜(13000~13299)
+		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemE.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ì´ë²¤íŠ¸ ì•„ì´í…œ
+		//ë°•ìŠ¤ë¥˜(13300~13599)
+		AddBox(TEXT("Item\\Data\\ItemTypeBoxE.txt"), TEXT("Box"), ITEMTYPE_BOX);//ë°•ìŠ¤ ì•„ì´í…œ
+		//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œë¥˜(13600~13899)
+		AddPremium(TEXT("Item\\Data\\ItemTypePremiumE.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œ
 	}
-	else if( pclClient->siServiceArea == ConstServiceArea_Taiwan )  //´ë¸¸.
+	else if( pclClient->siServiceArea == ConstServiceArea_Taiwan )  //ëŒ€ë§Œ.
 	{
 		AddSwordItem(TEXT("Item\\Data\\ItemTypeSwordT.txt"));
 		AddSpearItem(TEXT("Item\\Data\\ItemTypeSpearT.txt"));
@@ -738,23 +738,23 @@ void cltItemManagerCommon::SetItemData()
 		AddQuestItem(TEXT("Item\\Data\\ItemTypeQuestT.txt"));
 		AddTradeServerRank("item\\data\\TradeRank.txt");
 
-		//ÇÕ¼ºÀç·á·ù(1701~1800)
-		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialT.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//¾ÆÆ¼ÆÑÆ® ÇÕ¼ºÀç·á
-		//ÀÌº¥Æ®¾ÆÀÌÅÛ·ù(13000~13299)
-		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemT.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ÀÌº¥Æ® ¾ÆÀÌÅÛ
-		//¹Ú½º·ù(13300~13599)
-		AddBox(TEXT("Item\\Data\\ItemTypeBoxT.txt"), TEXT("Box"), ITEMTYPE_BOX);//¹Ú½º ¾ÆÀÌÅÛ
-		//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ·ù(13600~13899)
-		AddPremium(TEXT("Item\\Data\\ItemTypePremiumT.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ
+		//í•©ì„±ì¬ë£Œë¥˜(1701~1800)
+		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialT.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//ì•„í‹°íŒ©íŠ¸ í•©ì„±ì¬ë£Œ
+		//ì´ë²¤íŠ¸ì•„ì´í…œë¥˜(13000~13299)
+		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemT.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ì´ë²¤íŠ¸ ì•„ì´í…œ
+		//ë°•ìŠ¤ë¥˜(13300~13599)
+		AddBox(TEXT("Item\\Data\\ItemTypeBoxT.txt"), TEXT("Box"), ITEMTYPE_BOX);//ë°•ìŠ¤ ì•„ì´í…œ
+		//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œë¥˜(13600~13899)
+		AddPremium(TEXT("Item\\Data\\ItemTypePremiumT.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œ
 
-		//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ.
+		//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì….
 		AddCrystalItem("item\\data\\ItemTypeCrystalT.txt");
 
-		/*cyj ¹è »èÁ¦·Î ÀÎÇØ ´ëÆ÷, ¾î·Ú Á¦¿Ü
-		// ´ëÆ÷·ù (19000~19999)
+		/*cyj ë°° ì‚­ì œë¡œ ì¸í•´ ëŒ€í¬, ì–´ë¢° ì œì™¸
+		// ëŒ€í¬ë¥˜ (19000~19999)
 		AddCannonItem(TEXT("Item\\Data\\ItemTypeCannonE.txt"));
 
-		// ¾î·Ú·ù (20000~20999)
+		// ì–´ë¢°ë¥˜ (20000~20999)
 		AddTorpedoItem(TEXT("Item\\Data\\ItemTypeTorpedoE.txt"));
 		*/
 
@@ -808,32 +808,32 @@ void cltItemManagerCommon::SetItemData()
 		AddQuestItem(TEXT("Item\\Data\\ItemTypeQuestU.txt"));
 		AddTradeServerRank("item\\data\\TradeRank.txt");
 
-		//ÇÕ¼ºÀç·á·ù(1701~1800)
-		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialU.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//¾ÆÆ¼ÆÑÆ® ÇÕ¼ºÀç·á
-		//ÀÌº¥Æ®¾ÆÀÌÅÛ·ù(13000~13299)
-		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemU.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ÀÌº¥Æ® ¾ÆÀÌÅÛ
-		//¹Ú½º·ù(13300~13599)
-		AddBox(TEXT("Item\\Data\\ItemTypeBoxU.txt"), TEXT("Box"), ITEMTYPE_BOX);//¹Ú½º ¾ÆÀÌÅÛ
-		//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ·ù(13600~13899)
-		AddPremium(TEXT("Item\\Data\\ItemTypePremiumU.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ
+		//í•©ì„±ì¬ë£Œë¥˜(1701~1800)
+		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialU.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//ì•„í‹°íŒ©íŠ¸ í•©ì„±ì¬ë£Œ
+		//ì´ë²¤íŠ¸ì•„ì´í…œë¥˜(13000~13299)
+		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemU.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ì´ë²¤íŠ¸ ì•„ì´í…œ
+		//ë°•ìŠ¤ë¥˜(13300~13599)
+		AddBox(TEXT("Item\\Data\\ItemTypeBoxU.txt"), TEXT("Box"), ITEMTYPE_BOX);//ë°•ìŠ¤ ì•„ì´í…œ
+		//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œë¥˜(13600~13899)
+		AddPremium(TEXT("Item\\Data\\ItemTypePremiumU.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œ
 
 		if( pclClient->IsCountrySwitch( Switch_Artifact ) )
 		{
-			//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ.
+			//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì….
 			AddCrystalItem("item\\data\\ItemTypeCrystalU.txt");
 		}
 
-		/*cyj ¹è »èÁ¦·Î ÀÎÇØ ´ëÆ÷, ¾î·Ú Á¦¿Ü
-		// ´ëÆ÷·ù (19000~19999)
+		/*cyj ë°° ì‚­ì œë¡œ ì¸í•´ ëŒ€í¬, ì–´ë¢° ì œì™¸
+		// ëŒ€í¬ë¥˜ (19000~19999)
 		AddCannonItem(TEXT("Item\\Data\\ItemTypeCannonE.txt"));
 
-		// ¾î·Ú·ù (20000~20999)
+		// ì–´ë¢°ë¥˜ (20000~20999)
 		AddTorpedoItem(TEXT("Item\\Data\\ItemTypeTorpedoE.txt"));
 		*/
 
 		/*}*/
 	}
-	else if( pclClient->siServiceArea == ConstServiceArea_NHNChina )  // ¿µ¾î
+	else if( pclClient->siServiceArea == ConstServiceArea_NHNChina )  // ì˜ì–´
 	{
 		AddSwordItem(TEXT("Item\\Data\\ItemTypeSwordC.txt"));
 		AddSpearItem(TEXT("Item\\Data\\ItemTypeSpearC.txt"));
@@ -881,17 +881,17 @@ void cltItemManagerCommon::SetItemData()
 		AddQuestItem(TEXT("Item\\Data\\ItemTypeQuestC.txt"));
 		AddTradeServerRank("item\\data\\TradeRank.txt");
 
-		//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ.
-		// °áÁ¤Ã¼·ù(1801~1999)
+		//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì….
+		// ê²°ì •ì²´ë¥˜(1801~1999)
 		AddCrystalItem("item\\data\\ItemTypeCrystalC.txt");
-		//ÇÕ¼ºÀç·á·ù(1701~1800)
-		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialC.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//¾ÆÆ¼ÆÑÆ® ÇÕ¼ºÀç·á
-		//ÀÌº¥Æ®¾ÆÀÌÅÛ·ù(13000~13299)
-		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemC.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ÀÌº¥Æ® ¾ÆÀÌÅÛ
-		//¹Ú½º·ù(13300~13599)
-		AddBox(TEXT("Item\\Data\\ItemTypeBoxC.txt"), TEXT("Box"), ITEMTYPE_BOX);//¹Ú½º ¾ÆÀÌÅÛ
-		//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ·ù(13600~13899)
-		AddPremium(TEXT("Item\\Data\\ItemTypePremiumC.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ
+		//í•©ì„±ì¬ë£Œë¥˜(1701~1800)
+		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialC.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//ì•„í‹°íŒ©íŠ¸ í•©ì„±ì¬ë£Œ
+		//ì´ë²¤íŠ¸ì•„ì´í…œë¥˜(13000~13299)
+		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemC.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ì´ë²¤íŠ¸ ì•„ì´í…œ
+		//ë°•ìŠ¤ë¥˜(13300~13599)
+		AddBox(TEXT("Item\\Data\\ItemTypeBoxC.txt"), TEXT("Box"), ITEMTYPE_BOX);//ë°•ìŠ¤ ì•„ì´í…œ
+		//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œë¥˜(13600~13899)
+		AddPremium(TEXT("Item\\Data\\ItemTypePremiumC.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œ
 	}
 	else if( pclClient->siServiceArea == ConstServiceArea_EUROPE )
 	{
@@ -941,26 +941,26 @@ void cltItemManagerCommon::SetItemData()
 		AddTradeServerRank("item\\data\\TradeRank.txt");
 
 
-		/*cyj ¹è »èÁ¦·Î ÀÎÇØ ´ëÆ÷, ¾î·Ú Á¦¿Ü
-		// ´ëÆ÷·ù (19000~19999)
+		/*cyj ë°° ì‚­ì œë¡œ ì¸í•´ ëŒ€í¬, ì–´ë¢° ì œì™¸
+		// ëŒ€í¬ë¥˜ (19000~19999)
 		AddCannonItem(TEXT("Item\\Data\\ItemTypeCannonG.txt"));
 
-		// ¾î·Ú·ù (20000~20999)
+		// ì–´ë¢°ë¥˜ (20000~20999)
 		AddTorpedoItem(TEXT("Item\\Data\\ItemTypeTorpedoG.txt"));
 		*/
 
-		//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ.
-		// °áÁ¤Ã¼·ù(1801~1999)
+		//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì….
+		// ê²°ì •ì²´ë¥˜(1801~1999)
 		AddCrystalItem("item\\data\\ItemTypeCrystalG.txt");
 
-		//ÇÕ¼ºÀç·á·ù(1701~1800)
-		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialG.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//¾ÆÆ¼ÆÑÆ® ÇÕ¼ºÀç·á
-		//ÀÌº¥Æ®¾ÆÀÌÅÛ·ù(13000~13299)
-		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemG.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ÀÌº¥Æ® ¾ÆÀÌÅÛ
-		//¹Ú½º·ù(13300~13599)
-		AddBox(TEXT("Item\\Data\\ItemTypeBoxG.txt"), TEXT("Box"), ITEMTYPE_BOX);//¹Ú½º ¾ÆÀÌÅÛ
-		//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ·ù(13600~13899)
-		AddPremium(TEXT("Item\\Data\\ItemTypePremiumG.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//ÇÁ¸®¹Ì¾ö¾ÆÀÌÅÛ
+		//í•©ì„±ì¬ë£Œë¥˜(1701~1800)
+		AddCompositionManterial(TEXT("Item\\Data\\ItemTypeCompositionMaterialG.txt"), TEXT("CompositionManterial"), ITEMTYPE_COMPOSITIONMATERIAL);//ì•„í‹°íŒ©íŠ¸ í•©ì„±ì¬ë£Œ
+		//ì´ë²¤íŠ¸ì•„ì´í…œë¥˜(13000~13299)
+		AddEventitem(TEXT("Item\\Data\\ItemTypeEventitemG.txt"), TEXT("Eventitem"), ITEMTYPE_EVENTITEM);//ì´ë²¤íŠ¸ ì•„ì´í…œ
+		//ë°•ìŠ¤ë¥˜(13300~13599)
+		AddBox(TEXT("Item\\Data\\ItemTypeBoxG.txt"), TEXT("Box"), ITEMTYPE_BOX);//ë°•ìŠ¤ ì•„ì´í…œ
+		//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œë¥˜(13600~13899)
+		AddPremium(TEXT("Item\\Data\\ItemTypePremiumG.txt"), TEXT("Premium"), ITEMTYPE_PREMIUM);//í”„ë¦¬ë¯¸ì—„ì•„ì´í…œ
 	}
 
 	
@@ -968,7 +968,7 @@ void cltItemManagerCommon::SetItemData()
 
 }
 
-// ¾ÆÀÌÅÛÀ» »ı»êÇÏ±â À§ÇÑ Àç·á¿Í µµ±¸µîÀ» ¼³Á¤ÇÑ´Ù. 
+// ì•„ì´í…œì„ ìƒì‚°í•˜ê¸° ìœ„í•œ ì¬ë£Œì™€ ë„êµ¬ë“±ì„ ì„¤ì •í•œë‹¤. 
 void cltItemManagerCommon::SetItemMaterial()
 {
 	SI32 i;
@@ -983,13 +983,13 @@ void cltItemManagerCommon::SetItemMaterial()
 	}
 }
 
-// À½½Ä ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ìŒì‹ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddFoodItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename );		
@@ -1013,18 +1013,18 @@ void cltItemManagerCommon::AddFoodItem(TCHAR* datfilename)
 	}
 
 	SI32 unique			= 0;
-	TCHAR szname[60]	= {'\0'};
-	TCHAR code[24]		= {'\0'};
-	TCHAR iconcode[24]	= {'\0'};
+	TCHAR szname[128]	= {'\0'};
+	TCHAR code[128]		= {'\0'};
+	TCHAR iconcode[128]	= {'\0'};
 	SI32 showlist		= 0;
 
 	SI32 fieldimg		= 0;
 	TCHAR itemmall[128] = {'\0'};
 	SI32 weight			= 0;
-	SI32 skilllevel		= 0;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt		= 0;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ)
+	SI32 skilllevel		= 0;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt		= 0;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€)
 
-	SI32 incpbt			= 0;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 incpbt			= 0;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 siHnd			= 0;
 	SI32 hungry			= 0;
 	SI32 horse			= 0;
@@ -1084,19 +1084,19 @@ void cltItemManagerCommon::AddFoodItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("FOOD"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				cltItem clitem(unique);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEFOOD, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( 0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref =AddItem(imageindex, fieldimg, szname,		ITEMTYPE_FOOD, weight, 
@@ -1113,7 +1113,7 @@ void cltItemManagerCommon::AddFoodItem(TCHAR* datfilename)
 					pclItemInfo[ref]->SetHungry(hungry);
 					if ( horse > 0 )
 					{
-						pclItemInfo[ref]->siHorseFoodSwitch = horse;	// ¸»¿ë À½½ÄÀÎ°¡..
+						pclItemInfo[ref]->siHorseFoodSwitch = horse;	// ë§ìš© ìŒì‹ì¸ê°€..
 					}
 					else
 					{
@@ -1122,7 +1122,7 @@ void cltItemManagerCommon::AddFoodItem(TCHAR* datfilename)
 
 					pclItemInfo[ref]->siExplainUnique = siExplain;
 
-					pclItemInfo[ref]->siOrg1Penalty		= org1;				// ¼ÒÈ­±â°ü Æä³ÎÆ¼ 1
+					pclItemInfo[ref]->siOrg1Penalty		= org1;				// ì†Œí™”ê¸°ê´€ í˜ë„í‹° 1
 					pclItemInfo[ref]->siOrg2Penalty		= org2;		
 					pclItemInfo[ref]->siOrg3Penalty		= org3;		
 					pclItemInfo[ref]->siOrg4Penalty		= org4;		
@@ -1141,13 +1141,13 @@ void cltItemManagerCommon::AddFoodItem(TCHAR* datfilename)
 	}
 }
 
-// ¼ö»ê¹° ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ìˆ˜ì‚°ë¬¼ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddSeaFoodItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename );		
@@ -1171,15 +1171,15 @@ void cltItemManagerCommon::AddSeaFoodItem(TCHAR* datfilename)
 	}
 
 	SI32 unique = 0;
-	TCHAR szname[60]	= {'\0'};
-	TCHAR code[24]		= {'\0'};
-	TCHAR iconcode[24]	= {'\0'};
+	TCHAR szname[128]	= {'\0'};
+	TCHAR code[128]		= {'\0'};
+	TCHAR iconcode[128]	= {'\0'};
 	SI32 showlist = 0;
 	SI32 fieldimg = 0;
 	SI32 weight = 0;
-	SI32 skilllevel = 0;	// »ç¿ëÁ¦ÇÑ  ½ºÅ³ ·¹º§ 
-	SI32 makepbt = 0;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt = 0;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel = 0;	// ì‚¬ìš©ì œí•œ  ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt = 0;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt = 0;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 siHnd = 0;
 	SI32 hungry = 0;
 	SI32 horse = 0;
@@ -1233,19 +1233,19 @@ void cltItemManagerCommon::AddSeaFoodItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("SEAFOOD"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				cltItem clitem(unique);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(0, 0, 0, 0, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( 0, 0, 0, 0, 0, 0, SKILL_FISH, skilllevel, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref =AddItem(imageindex, fieldimg, szname,		ITEMTYPE_SEAFOOD, weight, 
@@ -1262,7 +1262,7 @@ void cltItemManagerCommon::AddSeaFoodItem(TCHAR* datfilename)
 					
 					if ( horse > 0 )
 					{
-						pclItemInfo[ref]->siHorseFoodSwitch = horse;	// ¸»¿ë À½½ÄÀÎ°¡..
+						pclItemInfo[ref]->siHorseFoodSwitch = horse;	// ë§ìš© ìŒì‹ì¸ê°€..
 					}
 					else
 					{
@@ -1278,7 +1278,7 @@ void cltItemManagerCommon::AddSeaFoodItem(TCHAR* datfilename)
 						pclItemInfo[ref]->bFishingBaitSwitch = false;
 					}
 
-					pclItemInfo[ref]->siOrg1Penalty		= org1;				// ¼ÒÈ­±â°ü Æä³ÎÆ¼ 1
+					pclItemInfo[ref]->siOrg1Penalty		= org1;				// ì†Œí™”ê¸°ê´€ í˜ë„í‹° 1
 					pclItemInfo[ref]->siOrg2Penalty		= org2;		
 					pclItemInfo[ref]->siOrg3Penalty		= org3;		
 					pclItemInfo[ref]->siOrg4Penalty		= org4;		
@@ -1293,13 +1293,13 @@ void cltItemManagerCommon::AddSeaFoodItem(TCHAR* datfilename)
 }
 
 
-// ¼ÒÈ¯ÀÎÇü ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì†Œí™˜ì¸í˜• ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddDollItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename );
@@ -1322,9 +1322,9 @@ void cltItemManagerCommon::AddDollItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[128];
 	SI32 weight;
@@ -1364,19 +1364,19 @@ void cltItemManagerCommon::AddDollItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("DOLL"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				cltItem clitem(unique);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(0, 0, 1000, 0, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( 0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 				
 				SI32 ref =AddItem(imageindex, 0, szname,		ITEMTYPE_DOLL, weight, 
@@ -1405,14 +1405,14 @@ void cltItemManagerCommon::AddDollItem(TCHAR* datfilename)
 }
 
 
-// Ç¥¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// í‘œì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddTicketItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename );		
@@ -1438,9 +1438,9 @@ void cltItemManagerCommon::AddTicketItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[128];
 	SI32 weight;
@@ -1474,19 +1474,19 @@ void cltItemManagerCommon::AddTicketItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("TICKET"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				cltItem clitem(unique);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(0, 0, 0, 0, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( 0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref =AddItem(imageindex, 0, szname,		ITEMTYPE_TICKET,  weight, 
@@ -1518,13 +1518,13 @@ void cltItemManagerCommon::AddTicketItem(TCHAR* datfilename)
 }
 
 
-// ¾à ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì•½ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename );
@@ -1548,25 +1548,25 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[128];
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ)
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€)
 	SI32 siHnd;
-	TCHAR adapt[32];
+	TCHAR adapt[128];
 	SI32 life, mana;
 	//TCHAR szdisease[64];
-	TCHAR szdiseaseType[64]; // szdisease[64] ¸¦ szdiseaseType[64] À¸·Î º¯°æ.
+	TCHAR szdiseaseType[128]; // szdisease[64] ë¥¼ szdiseaseType[64] ìœ¼ë¡œ ë³€ê²½.
 	SI32 org1;
 	SI32 org2;
 	SI32 org3;
 	SI32 org4;
-	TCHAR szeft[64];
+	TCHAR szeft[128];
 	SI32 productunit;
 	TCHAR szmaterial[128];
 	TCHAR sztool[128];
@@ -1617,74 +1617,74 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 
 				cltItem clitem(unique);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("HEAL"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEMED, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
-				// ¾àÀÇ È¿°ú¸¦ ¾ò¾î³½´Ù. 
+				// ì•½ì˜ íš¨ê³¼ë¥¼ ì–»ì–´ë‚¸ë‹¤. 
 				SI32 sieft = 0;
 				SI32 ref = 0 ;
-				if(_tcscmp(szeft,		TEXT("HEALEFT_NOFIRSTATTACK")) == 0) // ¼±°ø ±İÁö.
+				if(_tcscmp(szeft,		TEXT("HEALEFT_NOFIRSTATTACK")) == 0) // ì„ ê³µ ê¸ˆì§€.
 				{
 					sieft = HEALEFT_NOFIRSTATTACK;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_SMELLHEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_UNFREEZE")) == 0) // µ¿ºùÇÑ¼³ ÇØµ¿. 
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_UNFREEZE")) == 0) // ë™ë¹™í•œì„¤ í•´ë™. 
 				{
 					sieft = HEALEFT_UNFREEZE;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_UNFREEZEHEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_PREMIUM")) == 0) // ÇÁ¸®¹Ì¾ö
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_PREMIUM")) == 0) // í”„ë¦¬ë¯¸ì—„
 				{
 					sieft = HEALEFT_PREMIUM;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade,MinNum, NULL, NewMarket ? 1 : 0 );
 				}
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_COMBAT")) == 0) // ÀüÅõ ÇÁ¸®¹Ì¾ö
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_COMBAT")) == 0) // ì „íˆ¬ í”„ë¦¬ë¯¸ì—„
 				{
 					sieft = HEALEFT_COMBAT;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade,MinNum, NULL, NewMarket ? 1 : 0);
 				} 
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_DIGESTIVE")) == 0) // ¹èºÎ¸§ - 20 ¼ÒÈ­Á¦
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_DIGESTIVE")) == 0) // ë°°ë¶€ë¦„ - 20 ì†Œí™”ì œ
 				{
 					sieft = HEALEFT_DIGESTIVE;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade,MinNum, NULL, NewMarket ? 1 : 0);
 				} 
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_ALLDESEASE")) == 0) // Áúº´ 1´Ü°è È¸º¹ ¸¸´É¾à
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_ALLDESEASE")) == 0) // ì§ˆë³‘ 1ë‹¨ê³„ íšŒë³µ ë§ŒëŠ¥ì•½
 				{
 					sieft = HEALEFT_ALLDESEASE;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade,MinNum, NULL, NewMarket ? 1 : 0);
 				} 
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_FAME")) == 0) // ¸í¼º  10 »ó½Â
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_FAME")) == 0) // ëª…ì„±  10 ìƒìŠ¹
 				{
 					sieft = HEALEFT_FAME;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_ADDEXP")) == 0) // °æÇèÄ¡ 1~10¸¸ ·£´ı »ó½Â ¹é³â»ï
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_ADDEXP")) == 0) // ê²½í—˜ì¹˜ 1~10ë§Œ ëœë¤ ìƒìŠ¹ ë°±ë…„ì‚¼
 				{
 					sieft = HEALEFT_ADDEXP;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
@@ -1692,21 +1692,21 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
 
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_BULLET")) == 0) // bullet ¼­ºñ½º 
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_BULLET")) == 0) // bullet ì„œë¹„ìŠ¤ 
 				{
 					sieft = HEALEFT_BULLET;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_HEROSTAMINA")) == 0) // ÁÖÀÎ°ø½ºÅÂ¹Ì³Ê Áõ°¡
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_HEROSTAMINA")) == 0) // ì£¼ì¸ê³µìŠ¤íƒœë¯¸ë„ˆ ì¦ê°€
 				{
 					sieft = HEALEFT_HEROSTAMINA;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				else if(_tcscmp(szeft,	TEXT("HEALEFT_SUMMONSTAMINA")) == 0) // ¼ÒÈ¯¼ö ½ºÅÂ¹Ì³Ê ¼­ºñ½º 
+				else if(_tcscmp(szeft,	TEXT("HEALEFT_SUMMONSTAMINA")) == 0) // ì†Œí™˜ìˆ˜ ìŠ¤íƒœë¯¸ë„ˆ ì„œë¹„ìŠ¤ 
 				{
 					sieft = HEALEFT_SUMMONSTAMINA;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
@@ -1741,7 +1741,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				else if( _tcscmp( szeft , TEXT("HEALEFT_HEROATTACKUP30") ) == 0 )//ÀüÅõ·Â Áõ°¡¾à 30ÀÏ°£[2007.08.30 ¼Õ¼º¿õ]
+				else if( _tcscmp( szeft , TEXT("HEALEFT_HEROATTACKUP30") ) == 0 )//ì „íˆ¬ë ¥ ì¦ê°€ì•½ 30ì¼ê°„[2007.08.30 ì†ì„±ì›…]
 				{
 					sieft = HEALEFT_HEROATTACKUP30;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
@@ -1762,7 +1762,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
-				}//¹æ¾î·Â Áõ°¡¾à 30ÀÏ°£[2007.08.30 ¼Õ¼º¿õ]
+				}//ë°©ì–´ë ¥ ì¦ê°€ì•½ 30ì¼ê°„[2007.08.30 ì†ì„±ì›…]
 
 				else if( _tcscmp( szeft , TEXT("HEALEFT_LOVEPOWER") ) == 0 )
 				{
@@ -1806,7 +1806,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				else if( _tcscmp( szeft, TEXT("HEALEFT_HAPPYBEAN") ) == 0 )//ÇØÇÇºó ÀÌº¥Æ® ÇØÇÇÅ¸ÀÓ [2007.07.22 ¼Õ¼º¿õ]
+				else if( _tcscmp( szeft, TEXT("HEALEFT_HAPPYBEAN") ) == 0 )//í•´í”¼ë¹ˆ ì´ë²¤íŠ¸ í•´í”¼íƒ€ì„ [2007.07.22 ì†ì„±ì›…]
 				{
 					sieft = HEALEFT_HAPPYBEAN;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
@@ -1820,7 +1820,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade,MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				//KHY - 0115 ¹ß·»Å¸ÀÎµ¥ÀÌ ÀÌº¥Æ®.
+				//KHY - 0115 ë°œë Œíƒ€ì¸ë°ì´ ì´ë²¤íŠ¸.
 				else if( _tcscmp( szeft, TEXT("HEALEFT_BLACKCACAORANDOM") ) == 0 )
 				{
 					sieft = HEALEFT_BLACKCACAORANDOM;
@@ -1828,7 +1828,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				//KHY - 0218 È­ÀÌÆ®µ¥ÀÌ ÀÌº¥Æ®.
+				//KHY - 0218 í™”ì´íŠ¸ë°ì´ ì´ë²¤íŠ¸.
 				else if( _tcscmp( szeft, TEXT("HEALEFT_CANDYRANDOM") ) == 0 )
 				{
 					sieft = HEALEFT_CANDYRANDOM;
@@ -1837,7 +1837,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}	
 				//----------------------------------------------------------
-				// ¿­Ç÷ EXP Ä¸½¶
+				// ì—´í˜ˆ EXP ìº¡ìŠ
 				//-----------------------------------------------------------
 				else if( _tcscmp( szeft, TEXT("HEALEFT_SUPEREXPUP") ) == 0 )
 				{
@@ -1853,7 +1853,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade,MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				// PCK : Á¦Á¶ ÇÁ¸®¹Ì¾ö ¾ÆÀÌÅÛ
+				// PCK : ì œì¡° í”„ë¦¬ë¯¸ì—„ ì•„ì´í…œ
 				else if( _tcscmp( szeft, TEXT("HEALEFT_PREMIUMMAKEEXPUP") ) == 0 )
 				{
 					sieft = HEALEFT_PREMIUMMAKEEXPUP;
@@ -1861,7 +1861,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade,MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				// Áö¿¬ - ½ºÆä¼È ¿¥ÇÃ
+				// ì§€ì—° - ìŠ¤í˜ì…œ ì— í”Œ
 				else if( _tcscmp( szeft, TEXT("HEALEFT_SPECIALAMPUL") ) == 0 )
 				{
 					sieft = HEALEFT_SPECIALAMPUL;
@@ -1869,7 +1869,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				// [Áö¿¬] ¸¶À» EXP Ä¸½¶
+				// [ì§€ì—°] ë§ˆì„ EXP ìº¡ìŠ
 				else if( _tcscmp( szeft, TEXT("HEALEFT_RESIDENTS_EXPUP_10") ) == 0 )
 				{
 					sieft = HEALEFT_RESIDENTS_EXPUP_10;
@@ -1877,7 +1877,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				// [Áö¿¬] ¸¶À» °­È­Á¦
+				// [ì§€ì—°] ë§ˆì„ ê°•í™”ì œ
 				else if( _tcscmp( szeft, TEXT("HEALEFT_RESIDENTS_STRONG") ) == 0 )
 				{
 					sieft = HEALEFT_RESIDENTS_STRONG;
@@ -1885,7 +1885,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				// ¿µÈÆ - Äù½ºÆ®¿ë ¾ÈÆ¼ Æ÷¼Ç
+				// ì˜í›ˆ - í€˜ìŠ¤íŠ¸ìš© ì•ˆí‹° í¬ì…˜
 				else if( _tcscmp( szeft, TEXT("HEALEFT_QUEST_ANTIPOTION") ) == 0 )
 				{
 					sieft = HEALEFT_QUEST_ANTIPOTION;
@@ -1893,7 +1893,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				// Áö¿¬ - ÇØµ¶Á¦
+				// ì§€ì—° - í•´ë…ì œ
 				else if(_tcscmp(szeft,	TEXT("HEALEFT_ANTIDOTES")) == 0)
 				{
 					sieft = HEALEFT_ANTIDOTES;
@@ -1901,7 +1901,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				// [Áø¼º] ½ÌÅ©·Î Áõ°¡Á¦.
+				// [ì§„ì„±] ì‹±í¬ë¡œ ì¦ê°€ì œ.
 				else if(_tcscmp(szeft,	TEXT("HEALEFT_TRANSFORM_SYNCRO_UP")) == 0)
 				{
 					sieft = HEALEFT_TRANSFORM_SYNCRO_UP;
@@ -1909,7 +1909,7 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
-				else if(_tcscmp(szeft,		TEXT("HEALEFT_SUMMONNOFIRSTATTACK")) == 0) // ¼ÒÈ¯¼ö ¼±°ø ±İÁö.
+				else if(_tcscmp(szeft,		TEXT("HEALEFT_SUMMONNOFIRSTATTACK")) == 0) // ì†Œí™˜ìˆ˜ ì„ ê³µ ê¸ˆì§€.
 				{
 					sieft = HEALEFT_SUMMONNOFIRSTATTACK;
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
@@ -1932,15 +1932,15 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 					
 					pclItemInfo[ref]->SetLife(life);
 					pclItemInfo[ref]->SetMana(mana);
-					//pclItemInfo[ref]->SetDiseaseName(szdisease);		// Ä¡À¯ÇÒ ¼ö ÀÖ´Â Áúº´ÀÇ ÀÌ¸§À» ¼³Á¤ÇÑ´Ù.
-					pclItemInfo[ref]->SetDiseaseType(szdiseaseType);	// Ä¡À¯ÇÒ ¼ö ÀÖ´Â Áúº´ÀÇ Å¸ÀÔÀ» ¼³Á¤ÇÑ´Ù.
-					pclItemInfo[ref]->siOrg1Penalty		= org1;			// ¼ÒÈ­±â°ü Æä³ÎÆ¼ 1
+					//pclItemInfo[ref]->SetDiseaseName(szdisease);		// ì¹˜ìœ í•  ìˆ˜ ìˆëŠ” ì§ˆë³‘ì˜ ì´ë¦„ì„ ì„¤ì •í•œë‹¤.
+					pclItemInfo[ref]->SetDiseaseType(szdiseaseType);	// ì¹˜ìœ í•  ìˆ˜ ìˆëŠ” ì§ˆë³‘ì˜ íƒ€ì…ì„ ì„¤ì •í•œë‹¤.
+					pclItemInfo[ref]->siOrg1Penalty		= org1;			// ì†Œí™”ê¸°ê´€ í˜ë„í‹° 1
 					
-					pclItemInfo[ref]->siOrg2Penalty		= org2;			// ¼ÒÈ­±â°ü Æä³ÎÆ¼ 2
-					pclItemInfo[ref]->siOrg3Penalty		= org3;			// ¼øÈ¯±â°ü Æä³ÎÆ¼ 3
-					pclItemInfo[ref]->siOrg4Penalty		= org4;			// ½Å°æ±â°ü Æä³ÎÆ¼ 4
+					pclItemInfo[ref]->siOrg2Penalty		= org2;			// ì†Œí™”ê¸°ê´€ í˜ë„í‹° 2
+					pclItemInfo[ref]->siOrg3Penalty		= org3;			// ìˆœí™˜ê¸°ê´€ í˜ë„í‹° 3
+					pclItemInfo[ref]->siOrg4Penalty		= org4;			// ì‹ ê²½ê¸°ê´€ í˜ë„í‹° 4
 					
-					pclItemInfo[ref]->siHealEft			= sieft;		// ¾àÀÇ È¿´É
+					pclItemInfo[ref]->siHealEft			= sieft;		// ì•½ì˜ íš¨ëŠ¥
 					pclItemInfo[ref]->siExplainUnique	= explain;
 
 					pclItemInfo[ref]->siItemInfoAtb		|=  ITEMINFOATB_CANUSEITEM;
@@ -1974,13 +1974,13 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 }
 
 
-// Ä® ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì¹¼ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddSwordItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -2004,18 +2004,18 @@ void cltItemManagerCommon::AddSwordItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
-	TCHAR armcode[12];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128];
 	SI32 showlist;
 	SI32 fieldimg;
-	SI32 AttackDelay;		// °ø°İ °£°İ ½Ã°£
+	SI32 AttackDelay;		// ê³µê²© ê°„ê²© ì‹œê°„
 	SI32 weight;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 level;
 	SI32 condition;
 	SI32 siHnd;
@@ -2077,7 +2077,7 @@ void cltItemManagerCommon::AddSwordItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("SWORD"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -2091,13 +2091,13 @@ void cltItemManagerCommon::AddSwordItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate, &element ,&clItemWeapon);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKESWORD1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(level, condition, 0, 0, 0, 0, SKILL_USESWORD1, MountSkillPoint, true, true, 0, 0);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, fieldimg, szname, ITEMTYPE_SWORD, weight, 
@@ -2128,13 +2128,13 @@ void cltItemManagerCommon::AddSwordItem(TCHAR* datfilename)
 
 }
 
-// Ã¢ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì°½ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddSpearItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -2158,17 +2158,17 @@ void cltItemManagerCommon::AddSpearItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[20];
-	TCHAR iconcode[20];
-	TCHAR armcode[12];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128];
 	SI32 showlist;
-	SI32 AttackDelay;		// °ø°İ °£°İ ½Ã°£
+	SI32 AttackDelay;		// ê³µê²© ê°„ê²© ì‹œê°„
 	SI32 weight;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 level;
 	SI32 condition;
 	SI32 siHnd;
@@ -2228,7 +2228,7 @@ void cltItemManagerCommon::AddSpearItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("SPEAR"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -2241,14 +2241,14 @@ void cltItemManagerCommon::AddSpearItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate, &element, &clItemWeapon);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKESPEAR1, skilllevel, makepbt, incpbt, siHnd, 0);
 
 				// 2003.10.23
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(level, condition, 0, 0, 0, 0, SKILL_USESPEAR1, MountSkillPoint, true, true, 0, 0);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 110, szname,		ITEMTYPE_SPEAR, weight, 
@@ -2282,13 +2282,13 @@ void cltItemManagerCommon::AddSpearItem(TCHAR* datfilename)
 }
 
 
-// ÁöÆÎÀÌ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì§€íŒ¡ì´ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddStaffItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -2313,17 +2313,17 @@ void cltItemManagerCommon::AddStaffItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
-	TCHAR armcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128];
 	SI32 showlist;
-	SI32 AttackDelay;		// °ø°İ °£°İ ½Ã°£
+	SI32 AttackDelay;		// ê³µê²© ê°„ê²© ì‹œê°„
 	SI32 weight;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 level;
 	SI32 condition;
 	SI32 siHnd;
@@ -2396,18 +2396,18 @@ void cltItemManagerCommon::AddStaffItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate, &element ,&clItemWeapon);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("STAFF"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKESTAFF1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(level, 0, 0, condition, 0, 0, SKILL_USESTAFF1, MountSkillPoint, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 40, szname,		ITEMTYPE_STAFF, weight,  
@@ -2442,13 +2442,13 @@ void cltItemManagerCommon::AddStaffItem(TCHAR* datfilename)
 
 }
 
-// µµ³¢ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ë„ë¼ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddAxeItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -2472,17 +2472,17 @@ void cltItemManagerCommon::AddAxeItem(TCHAR* datfilename)
 		return;
 	}
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[60];
-	TCHAR iconcode[20];
-	TCHAR armcode[60];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128];
 	SI32 showlist;
 	SI32 AttackDelay;
 	SI32 weight;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 level;
 	SI32 condition;
 	SI32 siHnd;
@@ -2545,7 +2545,7 @@ void cltItemManagerCommon::AddAxeItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("AXE"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -2563,13 +2563,13 @@ void cltItemManagerCommon::AddAxeItem(TCHAR* datfilename)
 					cltItem clitem(unique, usedate,&element ,&clItemWeapon);
 
 
-					// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+					// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 					cltItemSkillInfo clinfo(SKILL_MAKEAXE1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-					// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+					// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 					cltItemConition clCondition(level, condition, 0, 0, 0, 0, SKILL_USEAXE1, MountSkillPoint, true, true, 0, 0 );
 
-					// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+					// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 					StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 					SI32 ref = AddItem(imageindex, 50, szname,		ITEMTYPE_AXE, weight,  
@@ -2607,13 +2607,13 @@ void cltItemManagerCommon::AddAxeItem(TCHAR* datfilename)
 }
 
 
-// È° ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// í™œ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddBowItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -2638,17 +2638,17 @@ void cltItemManagerCommon::AddBowItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[20];
-	TCHAR armcode[12];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128];
 	SI32 ShowList;
 	SI32 AttackDelay;
 	SI32 weight;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 level;
 	SI32 condition;	
 	SI32 siHnd;
@@ -2713,7 +2713,7 @@ void cltItemManagerCommon::AddBowItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("BOW"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -2728,13 +2728,13 @@ void cltItemManagerCommon::AddBowItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate,&element, &clItemWeapon);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEBOW1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(level, 0, condition, 0, 0, 0, SKILL_USEBOW1, MountSkillPoint, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 120, szname,		ITEMTYPE_BOW, weight,  
@@ -2768,13 +2768,13 @@ void cltItemManagerCommon::AddBowItem(TCHAR* datfilename)
 	}
 }
 
-// ÃÑ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì´ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddGunItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -2799,17 +2799,17 @@ void cltItemManagerCommon::AddGunItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[20];
-	TCHAR armcode[12];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128];
 	SI32 showlist;
 	SI32 AttackDelay;
 	SI32 weight;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 level;
 	SI32 condition;	
 	SI32 siHnd;
@@ -2875,7 +2875,7 @@ void cltItemManagerCommon::AddGunItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("GUN"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -2893,13 +2893,13 @@ void cltItemManagerCommon::AddGunItem(TCHAR* datfilename)
 
 					cltItem clitem(unique, usedate,&element ,&clItemWeapon);
 
-					// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+					// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 					cltItemSkillInfo clinfo(SKILL_MAKEGUN1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-					// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+					// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 					cltItemConition clCondition(level, 0, condition, 0, 0, 0, SKILL_USEGUN1, MountSkillPoint, true, true, 0, 0 );
 
-					// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+					// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 					StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 					SI32 ref = AddItem(imageindex, 80, szname,		ITEMTYPE_GUN, weight,  
@@ -2941,7 +2941,7 @@ void cltItemManagerCommon::AddGunItem(TCHAR* datfilename)
 }
 
 /*cyj
-// ´ëÆ÷ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ëŒ€í¬ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddCannonItem(TCHAR* datfilename)
 {
 SI32 i;
@@ -2958,7 +2958,7 @@ MessageBox(NULL, TEXT("Error"), buffer, MB_OK|MB_TOPMOST);
 return ;
 }
 
-// Ã¹¹øÂ° 5ÁÙÀº ¹«½ÃÇÑ´Ù. 
+// ì²«ë²ˆì§¸ 5ì¤„ì€ ë¬´ì‹œí•œë‹¤. 
 for(i = 0;i < 5;i++)
 _fgetts(buffer, 1024, fp);
 
@@ -2973,10 +2973,10 @@ TCHAR iconcode[60];
 TCHAR armcode[12];
 SI32 AttackDelay;
 SI32 weight;
-SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 SI32 level;
 SI32 condition;
 SI32 siHnd;
@@ -3032,7 +3032,7 @@ _stscanf(buffer, TEXT("%d %s %s %s %s %d %d %d %d %d %d %d %d %d %d %d %d %d %d 
 //		&MountSkillPoint, &makepbt, &incpbt, &level, &condition, &siHnd, &durability,
 //		&mindamage, &maxdamage, &range, &hitrate, &decdur,&productunit, szmaterial, sztool, szexplain);
 
-// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 SI32 imageindex = FindBitmapIndex(TEXT("CANNON"), iconcode);
 if(imageindex < 0)imageindex = 0;
 
@@ -3044,10 +3044,10 @@ clItemWeapon.Init(durability, mindamage, maxdamage, 0);
 
 cltItem clitem(unique, &clItemWeapon);
 
-// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 cltItemSkillInfo clinfo(SKILL_MAKECANNON, skilllevel, makepbt, incpbt, siHnd, 0);
 
-// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 cltItemConition clCondition(level, condition, 0, 0, 0, 0, 0, 0, true, true, 0 );
 
 SI32 ref = AddItem(imageindex, 80, szname,		ITEMTYPE_CANNON, weight,  
@@ -3075,7 +3075,7 @@ fclose(fp);
 }
 
 
-// ¾î·Ú ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì–´ë¢° ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddTorpedoItem(TCHAR* datfilename)
 {
 SI32 i;
@@ -3092,7 +3092,7 @@ MessageBox(NULL, TEXT("Error"), buffer, MB_OK|MB_TOPMOST);
 return ;
 }
 
-// Ã¹¹øÂ° 5ÁÙÀº ¹«½ÃÇÑ´Ù. 
+// ì²«ë²ˆì§¸ 5ì¤„ì€ ë¬´ì‹œí•œë‹¤. 
 for(i = 0;i < 5;i++)
 _fgetts(buffer, 1024, fp);
 
@@ -3107,10 +3107,10 @@ TCHAR iconcode[60];
 TCHAR armcode[12];
 SI32 AttackDelay;
 SI32 weight;
-SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 SI32 level;
 SI32 condition;
 SI32 siHnd;
@@ -3164,7 +3164,7 @@ _stscanf(buffer, TEXT("%d %s %s %s %s %d %d %d %d %d %d %d %d %d %d %d %d %d %d 
 //		&MountSkillPoint, &makepbt, &incpbt, &level, &condition, &siHnd, &durability,
 //		&mindamage, &maxdamage, &range, &hitrate, &productunit, szmaterial, sztool, szexplain);
 
-// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 SI32 imageindex = FindBitmapIndex(TEXT("TORPEDO"), iconcode);
 if(imageindex < 0)imageindex = 0;
 
@@ -3176,10 +3176,10 @@ clItemWeapon.Init(durability, mindamage, maxdamage, 0);
 
 cltItem clitem(unique, &clItemWeapon);
 
-// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 cltItemSkillInfo clinfo(0, skilllevel, makepbt, incpbt, siHnd, 0);
 
-// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 cltItemConition clCondition(level, 0, condition, 0, 0, 0, 0, 0, true, true, 0 );
 
 SI32 ref = AddItem(imageindex, 80, szname,		ITEMTYPE_TORPEDO, weight,  
@@ -3207,13 +3207,13 @@ fclose(fp);
 */
 
 
-// °©¿Ê ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ê°‘ì˜· ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddArmourItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -3238,22 +3238,22 @@ void cltItemManagerCommon::AddArmourItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[12];
-	TCHAR iconcode[24];
-	TCHAR armcode[12];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128];
 	SI32 showlist;
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 siLevel;
 	SI32 siStr;
 	SI32 siHnd;
 	SI32 durability;
 	SI32 usedate;
 	SI32 ac;
-	TCHAR szincskilltype[64];
+	TCHAR szincskilltype[128];
 	SI32 incskillamount;
 	SI32 productunit;
 	SI32 SetItemIndex;
@@ -3320,19 +3320,19 @@ void cltItemManagerCommon::AddArmourItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate,&element, &clItemArmour);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("ARMOUR"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEARMOUR1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(siLevel, siStr, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 20, szname,		ITEMTYPE_ARMOUR, weight,  
@@ -3375,13 +3375,13 @@ void cltItemManagerCommon::AddArmourItem(TCHAR* datfilename)
 }
 
 
-// ÀÇº¹  ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì˜ë³µ  ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddDressItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -3405,16 +3405,16 @@ void cltItemManagerCommon::AddDressItem(TCHAR* datfilename)
 		return;
 	}
 	SI32	unique					= 0;
-	TCHAR	szname[60]				= TEXT("");
-	TCHAR	code[12]				= TEXT("");
-	TCHAR	iconcode[24]			= TEXT("");
-	TCHAR	armcode[12]				= TEXT("");
+	TCHAR	szname[128]				= TEXT("");
+	TCHAR	code[128]				= TEXT("");
+	TCHAR	iconcode[128]			= TEXT("");
+	TCHAR	armcode[128]				= TEXT("");
 	SI32	showlist				= 0;
 	TCHAR	itemmall[256]			= TEXT("");
 	SI32	weight					= 0;
-	SI32	skilllevel				= 0;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32	makepbt					= 0;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32	incpbt					= 0;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32	skilllevel				= 0;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32	makepbt					= 0;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32	incpbt					= 0;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32	condition				= 0;
 	SI32	siHnd					= 0;
 	SI32	child					= 0;
@@ -3513,24 +3513,24 @@ void cltItemManagerCommon::AddDressItem(TCHAR* datfilename)
 				//cltItem clitem(unique, usedate, &element, &clItemArmour);
 				cltItem clitem(unique, usedate, &element, &clItemStatusArmour);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("DRESS"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEDRESS1, skilllevel, makepbt, incpbt,  siHnd, 0);
 				//cltItemSkillInfo clinfo(SKILL_MAKEAVATAR_DRESS, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				if ( man > 0 ) bMan = true ;
 				else bMan = false ;
 				if ( woman > 0 ) bWoman = true ;
 				else bWoman = false ;
 				cltItemConition clCondition(condition, 0, 0, 0, 0, 0, 0, 0, bMan, bWoman, 0, child);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 20, szname,		ITEMTYPE_DRESS, weight,  
@@ -3586,13 +3586,13 @@ void cltItemManagerCommon::AddDressItem(TCHAR* datfilename)
 }
 
 /////////////////
-// ¾Æ¹ÙÅ¸ ÀÇº¹ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì•„ë°”íƒ€ ì˜ë³µ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddAvatarDressItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -3616,16 +3616,16 @@ void cltItemManagerCommon::AddAvatarDressItem(TCHAR* datfilename)
 		return;
 	}
 	SI32	unique					= 0;
-	TCHAR	szname[60]				= TEXT("");
-	TCHAR	code[12]				= TEXT("");
-	TCHAR	iconcode[24]			= TEXT("");
-	TCHAR	armcode[12]				= TEXT("");
+	TCHAR	szname[128]				= TEXT("");
+	TCHAR	code[128]				= TEXT("");
+	TCHAR	iconcode[128]			= TEXT("");
+	TCHAR	armcode[128]				= TEXT("");
 	SI32	showlist				= 0;
 	TCHAR	itemmall[256]			= TEXT("");
 	SI32	weight					= 0;
-	SI32	skilllevel				= 0;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32	makepbt					= 0;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32	incpbt					= 0;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32	skilllevel				= 0;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32	makepbt					= 0;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32	incpbt					= 0;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32	condition				= 0;
 	SI32	siHnd					= 0;
 	SI32	child					= 0;
@@ -3656,7 +3656,7 @@ void cltItemManagerCommon::AddAvatarDressItem(TCHAR* datfilename)
 	//SI32	Grade					= 0;
 	SI32	MinNum					= 0;
 	SI32	NewMarket				= 0;
-	SI32	IncSkillAmount			= 0; // ½ºÅ³ Áõ°¡Ä¡
+	SI32	IncSkillAmount			= 0; // ìŠ¤í‚¬ ì¦ê°€ì¹˜
 
 
 	NDataTypeInfo pDataTypeInfo[] =
@@ -3722,23 +3722,23 @@ void cltItemManagerCommon::AddAvatarDressItem(TCHAR* datfilename)
 				//cltItem clitem(unique, usedate, &element, &clItemArmour);
 				cltItem clitem(unique, usedate, &element, &clItemAvatarDress);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("DRESS"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. (½ºÅ³, ÇÊ¿ä½ºÅ³·¹º§, ±âº»¼º°ø·ü, Ãß°¡¼º°ø·ü, ¼ÕÀçÁÖ, µµ·Â)
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. (ìŠ¤í‚¬, í•„ìš”ìŠ¤í‚¬ë ˆë²¨, ê¸°ë³¸ì„±ê³µë¥ , ì¶”ê°€ì„±ê³µë¥ , ì†ì¬ì£¼, ë„ë ¥)
 				cltItemSkillInfo clinfo(SKILL_MAKEAVATAR_DRESS, skilllevel, makepbt, incpbt,  siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				if ( man > 0 ) bMan = true ;
 				else bMan = false ;
 				if ( woman > 0 ) bWoman = true ;
 				else bWoman = false ;
 				cltItemConition clCondition(condition, 0, 0, 0, 0, 0, 0, 0, bMan, bWoman, 0, child);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 20, szname,	ITEMTYPE_AVATAR_DRESS, weight, 
@@ -3746,7 +3746,7 @@ void cltItemManagerCommon::AddAvatarDressItem(TCHAR* datfilename)
 					ITEMSOUND_CLOTH, &clitem,0,MinNum, NULL, NewMarket ? 1 : 0);
 				if(ref >= 0)
 				{
-					pclItemInfo[ref]->siNeedRank			= needrank;		// Âø¿ë¿¡ ÇÊ¿äÇÑ Ä³¸¯ÅÍÀÇ µî±Ş(±ºÁÖ, ¿µÁÖ µî)
+					pclItemInfo[ref]->siNeedRank			= needrank;		// ì°©ìš©ì— í•„ìš”í•œ ìºë¦­í„°ì˜ ë“±ê¸‰(êµ°ì£¼, ì˜ì£¼ ë“±)
 					pclItemInfo[ref]->siUpgradeSkillUnique	= ConvertTextToSkillUnique( szIncSkillUnique );
 
 					pclItemInfo[ref]->siExplainUnique = siExplain;
@@ -3785,13 +3785,13 @@ void cltItemManagerCommon::AddAvatarDressItem(TCHAR* datfilename)
 }
 ////////////////
 
-// ¸ğÀÚ  ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ëª¨ì  ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddHatItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-		//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+		//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -3815,16 +3815,16 @@ void cltItemManagerCommon::AddHatItem(TCHAR* datfilename)
 	}
 
 	SI32	unique					= 0;
-	TCHAR	szname[60]				= TEXT("");
-	TCHAR	code[12]				= TEXT("");
-	TCHAR	iconcode[24]			= TEXT("");
-	TCHAR	armcode[12]				= TEXT("");
+	TCHAR	szname[128]				= TEXT("");
+	TCHAR	code[128]				= TEXT("");
+	TCHAR	iconcode[128]			= TEXT("");
+	TCHAR	armcode[128]				= TEXT("");
 	SI32	showlist				= 0;
 	TCHAR	itemmall[256]			= TEXT("");
 	SI32	weight					= 0;
-	SI32	skilllevel				= 0;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32	makepbt					= 0;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32	incpbt					= 0;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32	skilllevel				= 0;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32	makepbt					= 0;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32	incpbt					= 0;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32	condition				= 0;
 	SI32	siHnd					= 0;
 	SI32	child					= 0;
@@ -3921,24 +3921,24 @@ void cltItemManagerCommon::AddHatItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate,&element, &clItemStatusArmour);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("HAT"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEHAT1, skilllevel, makepbt, incpbt,  siHnd, 0);
 				//cltItemSkillInfo clinfo(SKILL_MAKEAVATAR_HAT, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù.
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤.
 				if ( man > 0 ) bMan = true ;
 				else bMan = false ;
 				if ( woman > 0 ) bWoman = true ;
 				else bWoman = false ;
 				cltItemConition clCondition(condition, 0, 0, 0, 0, 0, 0, 0, bMan, bWoman, 0, child);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(	imageindex, 
@@ -4013,13 +4013,13 @@ void cltItemManagerCommon::AddHatItem(TCHAR* datfilename)
 }
 
 ///////////
-// ¾Æ¹ÙÅ¸ ¸ğÀÚ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì•„ë°”íƒ€ ëª¨ì ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddAvatarHatItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -4043,16 +4043,16 @@ void cltItemManagerCommon::AddAvatarHatItem(TCHAR* datfilename)
 	}
 
 	SI32	unique					= 0;
-	TCHAR	szname[60]				= TEXT("");
-	TCHAR	code[12]				= TEXT("");
-	TCHAR	iconcode[24]			= TEXT("");
-	TCHAR	armcode[12]				= TEXT("");
+	TCHAR	szname[128]				= TEXT("");
+	TCHAR	code[128]				= TEXT("");
+	TCHAR	iconcode[128]			= TEXT("");
+	TCHAR	armcode[128]				= TEXT("");
 	SI32	showlist				= 0;
 	TCHAR	itemmall[256]			= TEXT("");
 	SI32	weight					= 0;
-	SI32	skilllevel				= 0;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32	makepbt					= 0;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32	incpbt					= 0;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32	skilllevel				= 0;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32	makepbt					= 0;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32	incpbt					= 0;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32	condition				= 0;
 	SI32	siHnd					= 0;
 	SI32	child					= 0;
@@ -4146,23 +4146,23 @@ void cltItemManagerCommon::AddAvatarHatItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate,&element, &clItemAvatarHat);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("HAT"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEAVATAR_HAT, skilllevel, makepbt, incpbt,  siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù.
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤.
 				if ( man > 0 ) bMan = true ;
 				else bMan = false ;
 				if ( woman > 0 ) bWoman = true ;
 				else bWoman = false ;
 				cltItemConition clCondition(condition, 0, 0, 0, 0, 0, 0, 0, bMan, bWoman, 0, child);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 20, szname, ITEMTYPE_AVATAR_HAT, weight,  
@@ -4208,13 +4208,13 @@ void cltItemManagerCommon::AddAvatarHatItem(TCHAR* datfilename)
 
 ///////////
 
-// Åõ±¸ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// íˆ¬êµ¬ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddHelmetItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -4239,22 +4239,22 @@ void cltItemManagerCommon::AddHelmetItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[12];
-	TCHAR iconcode[24];
-	TCHAR armcode[12];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128];
 	SI32 showlist;
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 condition;
 	SI32 siStr;
 	SI32 siHnd;
 	SI32 durability;
 	SI32 usedate;
 	SI32 ac;
-	TCHAR szincskilltype[64];
+	TCHAR szincskilltype[128];
 	SI32 incskillamount;
 	SI32 productunit;
 	SI32 SetItemIndex;
@@ -4316,7 +4316,7 @@ void cltItemManagerCommon::AddHelmetItem(TCHAR* datfilename)
 				cltItemArmour clItemArmour;
 				clItemArmour.Init(durability, ac, 0, incskillamount);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("HELMET"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -4326,13 +4326,13 @@ void cltItemManagerCommon::AddHelmetItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate, &element, &clItemArmour);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEHELMET1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(condition, siStr, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 10, szname,		ITEMTYPE_HELMET, weight,  
@@ -4377,13 +4377,13 @@ void cltItemManagerCommon::AddHelmetItem(TCHAR* datfilename)
 
 }
 
-// ¿ä´ë ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ìš”ëŒ€ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddBeltItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -4408,14 +4408,14 @@ void cltItemManagerCommon::AddBeltItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
+	TCHAR szname[128];
+	TCHAR code[128];
 	SI32 showlist;
-	TCHAR iconcode[24];
+	TCHAR iconcode[128];
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 condition;
 	SI32 siStr;
 	SI32 siHnd;
@@ -4484,18 +4484,18 @@ void cltItemManagerCommon::AddBeltItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate,&element, &clItemArmour);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("BELT"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEBELT1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(condition, siStr, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 30, szname,		ITEMTYPE_BELT, weight,  
@@ -4530,13 +4530,13 @@ void cltItemManagerCommon::AddBeltItem(TCHAR* datfilename)
 
 
 
-// ¸ñ°ÉÀÌ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ëª©ê±¸ì´ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddNeckItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -4561,15 +4561,15 @@ void cltItemManagerCommon::AddNeckItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	TCHAR itemmall[256];
 	SI32 showlist;
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 siFameLevelCondition;
 	SI32 siHnd;
 	SI32 durability;		
@@ -4636,20 +4636,20 @@ void cltItemManagerCommon::AddNeckItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate ,&clItemNeck);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("NECK"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				//cltItemSkillInfo clinfo(SKILL_MAKENECK1, skilllevel, makepbt, incpbt, siHnd, 0);
 				cltItemSkillInfo clinfo(0, 0, 0, 0, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( 0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, siFameLevelCondition);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				bool tempImmutableUseDate = immutableUseDate > 0 ? true : false;
@@ -4680,13 +4680,13 @@ void cltItemManagerCommon::AddNeckItem(TCHAR* datfilename)
 	}
 }
 
-// ¾Æ¹ÙÅ¸ ¸ñ°ÉÀÌ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì•„ë°”íƒ€ ëª©ê±¸ì´ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddAvatarNeckItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -4711,16 +4711,16 @@ void cltItemManagerCommon::AddAvatarNeckItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	TCHAR itemmall[256];
 	SI32 showlist;
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ)
-	SI32 condition;		// ÇÊ¿ä ·¹º§
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€)
+	SI32 condition;		// í•„ìš” ë ˆë²¨
 	//SI32 siFameLevelCondition;
 	SI32 siHnd;
 	SI32 durability;		
@@ -4753,7 +4753,7 @@ void cltItemManagerCommon::AddAvatarNeckItem(TCHAR* datfilename)
 		NDATA_INT32,	&skilllevel, 4,
 		NDATA_INT32,	&makepbt, 4,
 		NDATA_INT32,	&incpbt, 4,
-		NDATA_INT32,	&condition, 4,	   // [Áö¿¬] Âø¿ë ÇÊ¿ä ·¹º§
+		NDATA_INT32,	&condition, 4,	   // [ì§€ì—°] ì°©ìš© í•„ìš” ë ˆë²¨
 		//NDATA_INT32,	&siFameLevelCondition, 4,
 		NDATA_INT32,	&siHnd, 4,
 		NDATA_INT32,	&durability, 4,
@@ -4785,24 +4785,24 @@ void cltItemManagerCommon::AddAvatarNeckItem(TCHAR* datfilename)
 				cltItemAvatarNeck clItemAvatarNeck;
 				UI32 uiBaseSkillUnique = ConvertTextToSkillTypeUnique( szIncSkillUnique );
 				
-				// ±âº»½ºÅ³
-				clItemAvatarNeck.init(durability,  siSkillPoint,siMaxSkillPoint ,maxusedate);	// (³»±¸, ½ºÅ³ Áõ°¡Ä¡,¸Æ½º ½ºÅ³Ä¡, ¸Æ½º ³¯Â¥ )
+				// ê¸°ë³¸ìŠ¤í‚¬
+				clItemAvatarNeck.init(durability,  siSkillPoint,siMaxSkillPoint ,maxusedate);	// (ë‚´êµ¬, ìŠ¤í‚¬ ì¦ê°€ì¹˜,ë§¥ìŠ¤ ìŠ¤í‚¬ì¹˜, ë§¥ìŠ¤ ë‚ ì§œ )
 
 
-				cltItem clitem(unique, usedate, &clItemAvatarNeck); // cltItem ÇÔ¼ö »ı¼º ÈÄ º¯°æÇØ¾ßÇÔ.
+				cltItem clitem(unique, usedate, &clItemAvatarNeck); // cltItem í•¨ìˆ˜ ìƒì„± í›„ ë³€ê²½í•´ì•¼í•¨.
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("NECK"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEAVATAR_NECK, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( condition, 0, 0, 0, 0, 0, 0,siMaxSkillPoint, true, true, 0, 0, uiBaseSkillUnique );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				bool tempImmutableUseDate = immutableUseDate > 0 ? true : false;
@@ -4817,7 +4817,7 @@ void cltItemManagerCommon::AddAvatarNeckItem(TCHAR* datfilename)
 						pclItemInfo[ref]->AddItemInfoAtb(ITEMINFOATB_SHOWLIST);
 					}
 
-					pclItemInfo[ref]->siUpgradeSkillUnique	= uiBaseSkillUnique; // ÀÌ ¾È¿¡´Ù°¡ ±âº» ½ºÅ³À» ³Ö¾îµĞ´Ù.(º¯ÇÏÁö ¾Ê´Â ±âº»½ºÅ³ÀÌ±â¿¡, ÃßÈÄ Á¦Á¶½Ã ÃÖÁ¾½ºÅ³ ¼±ÅÃ)
+					pclItemInfo[ref]->siUpgradeSkillUnique	= uiBaseSkillUnique; // ì´ ì•ˆì—ë‹¤ê°€ ê¸°ë³¸ ìŠ¤í‚¬ì„ ë„£ì–´ë‘”ë‹¤.(ë³€í•˜ì§€ ì•ŠëŠ” ê¸°ë³¸ìŠ¤í‚¬ì´ê¸°ì—, ì¶”í›„ ì œì¡°ì‹œ ìµœì¢…ìŠ¤í‚¬ ì„ íƒ)
 					pclItemInfo[ref]->siDecDur				= decdur;
 					pclItemInfo[ref]->SetSetItemIndex( SetItemIndex );
 					pclItemInfo[ref]->siExplainUnique		= explain;
@@ -4833,13 +4833,13 @@ void cltItemManagerCommon::AddAvatarNeckItem(TCHAR* datfilename)
 	}
 }
 
-// ½Å¹ß¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì‹ ë°œì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddShoesItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -4864,14 +4864,14 @@ void cltItemManagerCommon::AddShoesItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 condition;
 	SI32 siHnd;
 	SI32 durability;
@@ -4940,19 +4940,19 @@ void cltItemManagerCommon::AddShoesItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate,&element, &clItemShoes);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("SHOES"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKESHOES1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
-				cltItemConition clCondition(condition, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );	// ·¹º§ ±Ù·Â ¼ø¹ß·Â µµ·Â »ç¿ë±â¼ú »ç¿ë±â¼úÆ÷ÀÎÆ®
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
+				cltItemConition clCondition(condition, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );	// ë ˆë²¨ ê·¼ë ¥ ìˆœë°œë ¥ ë„ë ¥ ì‚¬ìš©ê¸°ìˆ  ì‚¬ìš©ê¸°ìˆ í¬ì¸íŠ¸
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 70, szname,		ITEMTYPE_SHOES, weight,  
@@ -4985,13 +4985,13 @@ void cltItemManagerCommon::AddShoesItem(TCHAR* datfilename)
 
 }
 
-// Ã¥ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì±… ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddBookItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -5016,9 +5016,9 @@ void cltItemManagerCommon::AddBookItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
 	SI32 weight;
@@ -5026,15 +5026,15 @@ void cltItemManagerCommon::AddBookItem(TCHAR* datfilename)
 	SI32 skilllevellimit;
 	SI32 siHnd;
 
-	SI32 ConLevel = 0;			// ·¹º§	  Á¦¾à Á¶°Ç
-	SI32 ConStr = 0;			// ±Ù·Â	  Á¦¾à Á¶°Ç
-	SI32 ConDex = 0;			// ¼ø¹ß·Â Á¦¾à Á¶°Ç
-	SI32 ConHnd = 0;			// ¼ÕÀçÁÖ Á¦¾à Á¶°Ç
-	SI32 ConInt = 0;			// ¸¶¹ı·Â Á¦¾à Á¶°Ç
-	SI32 ConVit = 0;			// Ã¼·Â   Á¦¾à Á¶°Ç
+	SI32 ConLevel = 0;			// ë ˆë²¨	  ì œì•½ ì¡°ê±´
+	SI32 ConStr = 0;			// ê·¼ë ¥	  ì œì•½ ì¡°ê±´
+	SI32 ConDex = 0;			// ìˆœë°œë ¥ ì œì•½ ì¡°ê±´
+	SI32 ConHnd = 0;			// ì†ì¬ì£¼ ì œì•½ ì¡°ê±´
+	SI32 ConInt = 0;			// ë§ˆë²•ë ¥ ì œì•½ ì¡°ê±´
+	SI32 ConVit = 0;			// ì²´ë ¥   ì œì•½ ì¡°ê±´
 
-	SI32 makepbt = 0;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt = 0;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 makepbt = 0;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt = 0;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 level = 0;
 
 	SI32 productunit;
@@ -5076,7 +5076,7 @@ void cltItemManagerCommon::AddBookItem(TCHAR* datfilename)
 		0,0,0
 	};
 
-	// Á¦ÇÑ ·¹º§ Ãß°¡ - By LEEKH 2007.07.30
+	// ì œí•œ ë ˆë²¨ ì¶”ê°€ - By LEEKH 2007.07.30
 	NDataTypeInfo pDataTypeInfo_ManufactureRevitalize[] =
 	{
 		NDATA_INT32,	&unique, 4,		
@@ -5125,20 +5125,20 @@ void cltItemManagerCommon::AddBookItem(TCHAR* datfilename)
 			{
 				cltItem clitem(unique);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("BOOK"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(skill, level, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( ConLevel, ConStr, ConDex, ConInt, ConVit, ConHnd, siHnd, 0 , true, true, 0, 0);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 60, szname,		ITEMTYPE_BOOK, weight,  
@@ -5167,13 +5167,13 @@ void cltItemManagerCommon::AddBookItem(TCHAR* datfilename)
 	}
 }
 
-// µ¿¹° ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ë™ë¬¼ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddAnimalItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -5198,9 +5198,9 @@ void cltItemManagerCommon::AddAnimalItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32	showlist;
 	TCHAR itemmall[256];
 	SI32 weight;
@@ -5243,7 +5243,7 @@ void cltItemManagerCommon::AddAnimalItem(TCHAR* datfilename)
 			if ( szname[ 0 ] != NULL)
 			{
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("ANIMAL"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -5251,13 +5251,13 @@ void cltItemManagerCommon::AddAnimalItem(TCHAR* datfilename)
 
 				cltItem clitem(unique);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(0, 0, 0, 0, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(MIN_LEVEL_FOR_HORSE, 0, 0, 0, 0, 0, 0, 0, true, true, grownup, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		ITEMTYPE_ANIMAL, weight,  
@@ -5287,13 +5287,13 @@ void cltItemManagerCommon::AddAnimalItem(TCHAR* datfilename)
 }
 
 
-// ¹®±¸ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ë¬¸êµ¬ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddPaperItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -5318,15 +5318,15 @@ void cltItemManagerCommon::AddPaperItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	SI32 weight;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 siHnd;
 	SI32 durability;
 	SI32 usedate;
@@ -5372,7 +5372,7 @@ void cltItemManagerCommon::AddPaperItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("PAPER"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -5384,13 +5384,13 @@ void cltItemManagerCommon::AddPaperItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate, &clItemTool);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKETOOL1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		ITEMTYPE_PAPER, weight,  
@@ -5410,13 +5410,13 @@ void cltItemManagerCommon::AddPaperItem(TCHAR* datfilename)
 }
 
 
-// ÀÏ¹İ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì¼ë°˜ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddItem(TCHAR* datfilename, TCHAR* pname, SI32 itemtype)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -5441,9 +5441,9 @@ void cltItemManagerCommon::AddItem(TCHAR* datfilename, TCHAR* pname, SI32 itemty
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
 	SI32 weight;
@@ -5483,7 +5483,7 @@ void cltItemManagerCommon::AddItem(TCHAR* datfilename, TCHAR* pname, SI32 itemty
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(pname, iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -5491,13 +5491,13 @@ void cltItemManagerCommon::AddItem(TCHAR* datfilename, TCHAR* pname, SI32 itemty
 
 				cltItem clitem(unique);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(0, 0, 0, 0, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		itemtype, weight,  
@@ -5525,13 +5525,13 @@ void cltItemManagerCommon::AddItem(TCHAR* datfilename, TCHAR* pname, SI32 itemty
 
 }
 
-// ±âÅ¸ ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ê¸°íƒ€ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddEtcItem(TCHAR* datfilename, TCHAR* pname, SI32 itemtype)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-		//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+		//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -5557,18 +5557,18 @@ void cltItemManagerCommon::AddEtcItem(TCHAR* datfilename, TCHAR* pname, SI32 ite
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
-	SI32 makeskill;			// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú.
-	SI32 makeskilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú ·¹º§ 
+	SI32 makeskill;			// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ .
+	SI32 makeskilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ  ë ˆë²¨ 
 	SI32 makepbt;
 	SI32 incpbt;
 	SI32 siuse;
 	SI32 weight;
-	SI32 grownup = 0;			// ¼ºÀÎ Àü¿ë ¾ÆÀÌÅÛ - ±ºÁÖ ½ºÆä¼È¿¡¼­ »ç¿ë
+	SI32 grownup = 0;			// ì„±ì¸ ì „ìš© ì•„ì´í…œ - êµ°ì£¼ ìŠ¤í˜ì…œì—ì„œ ì‚¬ìš©
 	SI32 productunit;
 	TCHAR szmaterial[128];
 	TCHAR sztool[128];
@@ -5614,7 +5614,7 @@ void cltItemManagerCommon::AddEtcItem(TCHAR* datfilename, TCHAR* pname, SI32 ite
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(pname, iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -5622,13 +5622,13 @@ void cltItemManagerCommon::AddEtcItem(TCHAR* datfilename, TCHAR* pname, SI32 ite
 
 				cltItem clitem(unique, usedate);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(makeskill, makeskilllevel, makepbt, incpbt, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, (SI16)grownup, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		itemtype, weight,  
@@ -5664,13 +5664,13 @@ void cltItemManagerCommon::AddEtcItem(TCHAR* datfilename, TCHAR* pname, SI32 ite
 }
 
 
-// ¹İÁö ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ë°˜ì§€ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddRingItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -5695,16 +5695,16 @@ void cltItemManagerCommon::AddRingItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	TCHAR itemmall[256];
 	SI32 showlist;
 	SI32 fieldimg;
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 siLevelCondition;
 	SI32 siHnd;
 	SI32 durability;
@@ -5794,19 +5794,19 @@ void cltItemManagerCommon::AddRingItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate,&element, &clItemRing);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("RING"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
-				//cyj ¹İÁöÁ¦ÀÛ¼ú »èÁ¦
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
+				//cyj ë°˜ì§€ì œì‘ìˆ  ì‚­ì œ
 				//cltItemSkillInfo clinfo(SKILL_MAKERING1, skilllevel, makepbt, incpbt, siHnd, 0);
 				cltItemSkillInfo clinfo(0, 0, 0, 0, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( siLevelCondition, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, fieldimg, szname,		ITEMTYPE_RING, weight,  
@@ -5836,13 +5836,13 @@ void cltItemManagerCommon::AddRingItem(TCHAR* datfilename)
 
 }
 
-// ¾Æ¹ÙÅ¸ ¹İÁö ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì•„ë°”íƒ€ ë°˜ì§€ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddAvatarRingItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -5867,16 +5867,16 @@ void cltItemManagerCommon::AddAvatarRingItem(TCHAR* datfilename)
 	}
 
 	SI32  unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32  showlist;
 	TCHAR itemmall[256];
 	SI32 fieldimg;
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ)
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ)
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€)
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€)
 	SI32 siLevelCondition;
 	SI32 siHnd;
 	SI32 durability;
@@ -5885,10 +5885,10 @@ void cltItemManagerCommon::AddAvatarRingItem(TCHAR* datfilename)
 	SI32 str;
 	SI32 dex;
 	SI32 vit;
-	SI32 mag;	// Áö·Â (Int)
+	SI32 mag;	// ì§€ë ¥ (Int)
 	SI32 luk;
 	SI32 hnd;
-	SI32 wis;	// ÁöÇı
+	SI32 wis;	// ì§€í˜œ
 	SI32 decdur;
 	SI32 productunit;
 	SI32 SetItemIndex;
@@ -5969,17 +5969,17 @@ void cltItemManagerCommon::AddAvatarRingItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate,&element, &clItemAvatarRing);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("RING"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEAVATAR_RING, skilllevel, makepbt, incpbt, siHnd, 0);
 		
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( siLevelCondition, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, fieldimg, szname,		ITEMTYPE_AVATAR_RING, weight,  
@@ -6010,13 +6010,13 @@ void cltItemManagerCommon::AddAvatarRingItem(TCHAR* datfilename)
 }
 /////////
 
-// ºÎÀû ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ë¶€ì  ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddScrollItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -6040,22 +6040,22 @@ void cltItemManagerCommon::AddScrollItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[24];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
-	TCHAR adapt[128];	// ¾î´À Àåºñ¿¡ Àû¿ëµÇ´Â°¡ ?
-	TCHAR function[128];	// ¾î¶² ¼º´ÉÀ» ³ªÅ¸³»´Â°¡?
-	SI32 ability;		// ¾ó¸¶¸¸Å­ÀÇ ´É·ÂÀ» ¹ßÈÖÇÏ´Â°¡?
-	SI32 maxability;	// ÃÖ´ë ´É·Â 
-	SI32 durdec;		// ³»±¸µµ´Â ¾ó¸¶³ª ¼Ò¸ğÇÏ´Â°¡ ?
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
+	TCHAR adapt[128];	// ì–´ëŠ ì¥ë¹„ì— ì ìš©ë˜ëŠ”ê°€ ?
+	TCHAR function[128];	// ì–´ë–¤ ì„±ëŠ¥ì„ ë‚˜íƒ€ë‚´ëŠ”ê°€?
+	SI32 ability;		// ì–¼ë§ˆë§Œí¼ì˜ ëŠ¥ë ¥ì„ ë°œíœ˜í•˜ëŠ”ê°€?
+	SI32 maxability;	// ìµœëŒ€ ëŠ¥ë ¥ 
+	SI32 durdec;		// ë‚´êµ¬ë„ëŠ” ì–¼ë§ˆë‚˜ ì†Œëª¨í•˜ëŠ”ê°€ ?
 	SI32 siHnd;
-	SI32 mag;			// µµ·Â Á¦ÇÑ. 
+	SI32 mag;			// ë„ë ¥ ì œí•œ. 
 	SI32 productunit;
 	TCHAR szmaterial[256];
 	TCHAR sztool[128];
@@ -6104,20 +6104,20 @@ void cltItemManagerCommon::AddScrollItem(TCHAR* datfilename)
 			{
 				cltItem clitem(unique);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("SCROLL"), iconcode); // 
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				//cltItemSkillInfo clinfo(SKILL_MAKESCROLL, skilllevel, makepbt, incpbt, siHnd, mag);
 				cltItemSkillInfo clinfo(0, 0, 0, 0, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition( 0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		ITEMTYPE_SCROLL, weight,  
@@ -6125,12 +6125,12 @@ void cltItemManagerCommon::AddScrollItem(TCHAR* datfilename)
 					ITEMSOUND_BOOK, &clitem, Grade, MinNum,NULL, NewMarket ? 1 : 0);
 				if(ref >= 0)
 				{
-					// ¸ğµç ¹«±â¿¡ Àû¿ëµÇ´Â °æ¿ì¿¡.
+					// ëª¨ë“  ë¬´ê¸°ì— ì ìš©ë˜ëŠ” ê²½ìš°ì—.
 					if(_tcscmp(function, TEXT("SCROLL_FUNCTION_UPHITRATE")) == 0)
 					{
 						pclItemInfo[ref]->SetScrollFunction(SCROLL_UNIQUE_FUNCTION_UPHITRATE);
 					}
-					// ¸ğµç ¹æ¾î±¸¿¡ Àû¿ëµÇ´Â °æ¿ì¿¡.
+					// ëª¨ë“  ë°©ì–´êµ¬ì— ì ìš©ë˜ëŠ” ê²½ìš°ì—.
 					else if(_tcscmp(function, TEXT("SCROLL_FUNCTION_REDUCEDAMAGE")) == 0)
 					{
 						pclItemInfo[ref]->SetScrollFunction(SCROLL_UNIQUE_FUNCTION_REDUCEDAMAGE);
@@ -6203,7 +6203,7 @@ void cltItemManagerCommon::AddScrollItem(TCHAR* datfilename)
 					{
 						pclItemInfo[ref]->SetScrollFunction(SCROLL_UNIQUE_FUNCTION_MAKESKILLUPNECK);
 					}
-					/*cyj ¹İÁöÁ¦ÀÛ¼ú »èÁ¦
+					/*cyj ë°˜ì§€ì œì‘ìˆ  ì‚­ì œ
 					else if(_tcscmp(function, TEXT("SCROLL_FUNCTION_MAKESKILLUPRING"))== 0)
 					{
 					pclItemInfo[ref]->SetScrollFunction(SCROLL_UNIQUE_FUNCTION_MAKESKILLUPRING);
@@ -6214,7 +6214,7 @@ void cltItemManagerCommon::AddScrollItem(TCHAR* datfilename)
 						pclItemInfo[ref]->SetScrollFunction(SCROLL_UNIQUE_FUNCTION_UPMAXDURABILITY);
 					}
 
-					// ¹«±â »ç¿ë¼ú Çâ»ó 
+					// ë¬´ê¸° ì‚¬ìš©ìˆ  í–¥ìƒ 
 					else if(_tcscmp(function, TEXT("SCROLL_FUNCTION_USESKILLUP_SWORD"))== 0)
 					{
 						pclItemInfo[ref]->SetScrollFunction(SCROLL_UNIQUE_FUNCTION_USESKILLUP_SWORD);
@@ -6245,7 +6245,7 @@ void cltItemManagerCommon::AddScrollItem(TCHAR* datfilename)
 					}
 					//else if(_tcscmp(adapt, TEXT("SCROLL_UNIQUE_FUNCTION_MAKESKILLUPATIFACT")) == 0)
 					//{
-					//	pclItemInfo[ref]->SetScrollAdaptAttach(SCROLL_UNIQUE_FUNCTION_MAKESKILLUPATIFACT);//¾ÆÆ¼ÆÑÆ®
+					//	pclItemInfo[ref]->SetScrollAdaptAttach(SCROLL_UNIQUE_FUNCTION_MAKESKILLUPATIFACT);//ì•„í‹°íŒ©íŠ¸
 					//}
 					else
 					{
@@ -6319,13 +6319,13 @@ void cltItemManagerCommon::AddScrollItem(TCHAR* datfilename)
 }
 
 
-// Ã¶¹°  ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì² ë¬¼  ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddIronItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -6350,18 +6350,18 @@ void cltItemManagerCommon::AddIronItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
-	TCHAR armcode[12]	=	TEXT("");
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128]	=	TEXT("");
 	SI32 showlist;
 	SI32 weight;
 	SI32 farmtool;
 	SI32 minetool;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 siHnd;
 	SI32 durability;
 	SI32 usedate;
@@ -6411,7 +6411,7 @@ void cltItemManagerCommon::AddIronItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("IRON"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -6422,13 +6422,13 @@ void cltItemManagerCommon::AddIronItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate, &clItemTool);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(SKILL_MAKEIRON1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		ITEMTYPE_IRON, weight, &clinfo, &clCondition,
@@ -6446,16 +6446,16 @@ void cltItemManagerCommon::AddIronItem(TCHAR* datfilename)
 						pclItemInfo[ref]->AddItemInfoAtb(ITEMINFOATB_SHOWLIST);
 					}
 				
-					pclItemInfo[ref]->bCanEquipSwitch		= false;		// ÀåÂø °¡´ÉÇÑ ¹°Ç°ÀÎ°¡ ?
+					pclItemInfo[ref]->bCanEquipSwitch		= false;		// ì¥ì°© ê°€ëŠ¥í•œ ë¬¼í’ˆì¸ê°€ ?
 					if(farmtool)
 					{
-						pclItemInfo[ref]->bCanEquipSwitch		= true;		// ÀåÂø °¡´ÉÇÑ ¹°Ç°ÀÎ°¡ ?
+						pclItemInfo[ref]->bCanEquipSwitch		= true;		// ì¥ì°© ê°€ëŠ¥í•œ ë¬¼í’ˆì¸ê°€ ?
 						pclItemInfo[ref]->siItemInfoAtb			|= ITEMINFOATB_FARMTOOL;
 					}
 
 					if(minetool)
 					{
-						pclItemInfo[ref]->bCanEquipSwitch		= true;		// ÀåÂø °¡´ÉÇÑ ¹°Ç°ÀÎ°¡ ?
+						pclItemInfo[ref]->bCanEquipSwitch		= true;		// ì¥ì°© ê°€ëŠ¥í•œ ë¬¼í’ˆì¸ê°€ ?
 						pclItemInfo[ref]->siItemInfoAtb			|= ITEMINFOATB_MINETOOL;
 					}
 
@@ -6469,13 +6469,13 @@ void cltItemManagerCommon::AddIronItem(TCHAR* datfilename)
 }
 
 
-// µµ±â  ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ë„ê¸°  ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddDishItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -6500,15 +6500,15 @@ void cltItemManagerCommon::AddDishItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	SI32 weight;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 siHnd;
 	SI32 durability;
 	SI32 usedate;
@@ -6555,7 +6555,7 @@ void cltItemManagerCommon::AddDishItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("DISH"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -6566,15 +6566,15 @@ void cltItemManagerCommon::AddDishItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate, &clItemTool);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
-				//cyj µµ±â/¹®¹æ±¸/¾î±¸ Á¦ÀÛ¼ú ÅëÇÕ
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
+				//cyj ë„ê¸°/ë¬¸ë°©êµ¬/ì–´êµ¬ ì œì‘ìˆ  í†µí•©
 				//cltItemSkillInfo clinfo(SKILL_MAKEDISH1, skilllevel, makepbt, incpbt, siHnd, 0);
 				cltItemSkillInfo clinfo(SKILL_MAKETOOL1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		ITEMTYPE_DISH, weight, 
@@ -6598,13 +6598,13 @@ void cltItemManagerCommon::AddDishItem(TCHAR* datfilename)
 
 }
 
-// ¾î±¸  ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ì–´êµ¬  ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddFishingRodItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-		//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+		//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -6628,18 +6628,18 @@ void cltItemManagerCommon::AddFishingRodItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
-	TCHAR armcode[12]	=	TEXT("");
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
+	TCHAR armcode[128]	=	TEXT("");
 	SI32 showlist;
 	SI32 classification;
 	SI32 canequip;
 	SI32 weight;
-	SI32 skilllevel;		// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§
-	SI32 MountSkillPoint;	// ÀåÂø¿¡ ÇÊ¿äÇÑ ¹«±â »ç¿ë¼ú ½ºÅ³ Æ÷ÀÎÆ®
-	SI32 makepbt;			// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;			// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;		// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨
+	SI32 MountSkillPoint;	// ì¥ì°©ì— í•„ìš”í•œ ë¬´ê¸° ì‚¬ìš©ìˆ  ìŠ¤í‚¬ í¬ì¸íŠ¸
+	SI32 makepbt;			// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;			// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 siHnd;
 	SI32 durability;
 	SI32 usedate;
@@ -6689,7 +6689,7 @@ void cltItemManagerCommon::AddFishingRodItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("FISHINGROD"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -6700,15 +6700,15 @@ void cltItemManagerCommon::AddFishingRodItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate, &clItemTool);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
-				//cyj µµ±â/¾î±¸/¹®¹æ±¸ Á¦ÀÛ¼ú ÅëÇÕ
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
+				//cyj ë„ê¸°/ì–´êµ¬/ë¬¸ë°©êµ¬ ì œì‘ìˆ  í†µí•©
 				//cltItemSkillInfo clinfo(SKILL_MAKEFISHINGROD, skilllevel, makepbt, incpbt, siHnd, 0);
 				cltItemSkillInfo clinfo(SKILL_MAKETOOL1, skilllevel, makepbt, incpbt, siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		ITEMTYPE_FISHINGROD, weight, &clinfo, &clCondition, 
@@ -6722,7 +6722,7 @@ void cltItemManagerCommon::AddFishingRodItem(TCHAR* datfilename)
 					}
 				
 					pclItemInfo[ref]->siFishClassification	= classification;
-					pclItemInfo[ref]->bCanEquipSwitch		= DATA_TO_BOOL(canequip);	// ÀåÂø °¡´ÉÇÑ ¹°Ç°ÀÎ°¡ ?
+					pclItemInfo[ref]->bCanEquipSwitch		= DATA_TO_BOOL(canequip);	// ì¥ì°© ê°€ëŠ¥í•œ ë¬¼í’ˆì¸ê°€ ?
 
 					pclItemInfo[ref]->SetAttackType(ATTACKTYPE_HAND);
 					pclItemInfo[ref]->SetAttackRange(1);
@@ -6735,13 +6735,13 @@ void cltItemManagerCommon::AddFishingRodItem(TCHAR* datfilename)
 }
 
 
-// °¡¹æ  ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ê°€ë°©  ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddBagItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-		//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+		//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -6765,23 +6765,23 @@ void cltItemManagerCommon::AddBagItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60]		=	TEXT("");;
-	TCHAR code[12]		=	TEXT("");;
-	TCHAR iconcode[24]	=	TEXT("");;
-	TCHAR armcode[12]	=	TEXT("");;
+	TCHAR szname[128]		=	TEXT("");;
+	TCHAR code[128]		=	TEXT("");;
+	TCHAR iconcode[128]	=	TEXT("");;
+	TCHAR armcode[128]	=	TEXT("");;
 	SI32 showlist;
 	TCHAR itemmall[256];
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 condition;
 	SI32 siHnd;
 	SI32 child;
 	SI32 needrank;
 	SI32 durability;
 	SI32 usedate;
-	TCHAR use[64];
+	TCHAR use[128];
 	SI32 luck;
 	SI32 man;
 	SI32 woman;
@@ -6843,23 +6843,23 @@ void cltItemManagerCommon::AddBagItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, usedate, &clItemBag);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("BAG"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(0, skilllevel, makepbt, incpbt,  siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				if ( man > 0 ) bMan = true ;
 				else bMan = false ;
 				if ( woman > 0 ) bWoman = true ;
 				else bWoman = false ;
 				cltItemConition clCondition(condition, 0, 0, 0, 0, 0, 0, 0, bMan, bWoman, 0, child);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 20, szname,		ITEMTYPE_BAG, weight,  
@@ -6889,13 +6889,13 @@ void cltItemManagerCommon::AddBagItem(TCHAR* datfilename)
 }
 
 
-// ¸ÁÅä ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ë§í†  ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddMantleItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -6927,9 +6927,9 @@ void cltItemManagerCommon::AddMantleItem(TCHAR* datfilename)
 	SI32 showlist;
 	TCHAR itemmall[256];
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 condition;
 	SI32 siHnd;
 	SI32 child;
@@ -7013,23 +7013,23 @@ void cltItemManagerCommon::AddMantleItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, useDate, &element ,&clItemMantle);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("MANTLE"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù.
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤.
 				cltItemSkillInfo clinfo(0, skilllevel, makepbt, incpbt,  siHnd, 0);
 	
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				if ( man > 0 ) bMan = true ;
 				else bMan = false ;
 				if ( woman > 0 ) bWoman = true ;
 				else bWoman = false ;
 				cltItemConition clCondition(condition, 0, 0, 0, 0, 0, 0, 0, bMan, bWoman, 0, child);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 20, szname,		ITEMTYPE_MANTLE, weight,  
@@ -7062,13 +7062,13 @@ void cltItemManagerCommon::AddMantleItem(TCHAR* datfilename)
 	}
 }
 
-// ¾Æ¹ÙÅ¸ ¸ÁÅä
+// ì•„ë°”íƒ€ ë§í† 
 void cltItemManagerCommon::AddAvatarMantleItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -7100,9 +7100,9 @@ void cltItemManagerCommon::AddAvatarMantleItem(TCHAR* datfilename)
 	SI32 showlist;
 	TCHAR itemmall[256];
 	SI32 weight;
-	SI32 skilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ ·¹º§ 
-	SI32 makepbt;		// ±âº» »ı»ê È®·ü. (ÆÛ¹Ğ) 
-	SI32 incpbt;		// ±â¼ú Çâ»ó¿¡ µû¸¥ »ı»ê È®·üÁõ´ë(ÆÛ¹Ğ) 
+	SI32 skilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ ë ˆë²¨ 
+	SI32 makepbt;		// ê¸°ë³¸ ìƒì‚° í™•ë¥ . (í¼ë°€) 
+	SI32 incpbt;		// ê¸°ìˆ  í–¥ìƒì— ë”°ë¥¸ ìƒì‚° í™•ë¥ ì¦ëŒ€(í¼ë°€) 
 	SI32 condition;
 	SI32 siHnd;
 	SI32 child;
@@ -7129,7 +7129,7 @@ void cltItemManagerCommon::AddAvatarMantleItem(TCHAR* datfilename)
 	SI32 MinNum = 0;
 	SI32 NewMarket = 0;
 
-	//SI32 incskillamount; // ½ºÅ³ Áõ°¡Ä¡
+	//SI32 incskillamount; // ìŠ¤í‚¬ ì¦ê°€ì¹˜
 
 	NDataTypeInfo pDataTypeInfo[] =
 	{
@@ -7178,7 +7178,7 @@ void cltItemManagerCommon::AddAvatarMantleItem(TCHAR* datfilename)
 			if ( szname[ 0 ] != NULL)
 			{
 				cltItemAvatarMantle clItemAvatarMantle;
-				clItemAvatarMantle.init(durability, ac, str, dex, vit); //(Á¦ÀÌ)
+				clItemAvatarMantle.init(durability, ac, str, dex, vit); //(ì œì´)
 
 				stElement element;
 				element.siType = AttackE;
@@ -7186,23 +7186,23 @@ void cltItemManagerCommon::AddAvatarMantleItem(TCHAR* datfilename)
 
 				cltItem clitem(unique, useDate, &element, &clItemAvatarMantle);
 
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("MANTLE"), iconcode); // MTL02
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù.
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤.
 				cltItemSkillInfo clinfo(SKILL_MAKEAVATAR_MANTLE, skilllevel, makepbt, incpbt,  siHnd, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				if ( man > 0 ) bMan = true ;
 				else bMan = false ;
 				if ( woman > 0 ) bWoman = true ;
 				else bWoman = false ;
 				cltItemConition clCondition(condition, 0, 0, 0, 0, 0, 0, 0, bMan, bWoman, 0, child);
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 20, szname,		ITEMTYPE_AVATAR_MANTLE, weight,
@@ -7234,13 +7234,13 @@ void cltItemManagerCommon::AddAvatarMantleItem(TCHAR* datfilename)
 	}
 
 }
-//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡. - °áÁ¤Ã¼ Å¸ÀÔ.
+//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€. - ê²°ì •ì²´ íƒ€ì….
 void cltItemManagerCommon::AddCrystalItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -7266,13 +7266,13 @@ void cltItemManagerCommon::AddCrystalItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
-	SI32 makeskill;			// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú.
-	SI32 makeskilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú ·¹º§ 
+	SI32 makeskill;			// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ .
+	SI32 makeskilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ  ë ˆë²¨ 
 	SI32 makepbt;
 	SI32 incpbt;
 	SI32 weight;
@@ -7345,20 +7345,20 @@ void cltItemManagerCommon::AddCrystalItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(TEXT("CRYSTAL"), iconcode);
 				if(imageindex < 0)imageindex = 0;
 
 				if(imageindex < 0)imageindex = 0;
 
 				cltItem clitem(unique);
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(makeskill, makeskilllevel, makepbt, incpbt, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(siLevelCondition, 0, 0, 0, 0, 0, 0, 0, true, true, 0 , 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 
@@ -7405,7 +7405,7 @@ void cltItemManagerCommon::AddQuestItem(TCHAR* datfilename)
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -7430,13 +7430,13 @@ void cltItemManagerCommon::AddQuestItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR type[24];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR type[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
-	SI32 makeskill;			// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú.
-	SI32 makeskilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú ·¹º§ 
+	SI32 makeskill;			// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ .
+	SI32 makeskilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ  ë ˆë²¨ 
 	SI32 makepbt;
 	SI32 incpbt;
 	SI32 siuse;
@@ -7484,7 +7484,7 @@ void cltItemManagerCommon::AddQuestItem(TCHAR* datfilename)
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(type, iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -7492,13 +7492,13 @@ void cltItemManagerCommon::AddQuestItem(TCHAR* datfilename)
 
 				cltItem clitem(unique);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(makeskill, makeskilllevel, makepbt, incpbt, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, 0, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		ITEMTYPE_QUEST , weight,  
@@ -7525,7 +7525,7 @@ void cltItemManagerCommon::AddCompositionManterial(TCHAR* datfilename, TCHAR* pn
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -7551,18 +7551,18 @@ void cltItemManagerCommon::AddCompositionManterial(TCHAR* datfilename, TCHAR* pn
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
-	SI32 makeskill;			// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú.
-	SI32 makeskilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú ·¹º§ 
+	SI32 makeskill;			// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ .
+	SI32 makeskilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ  ë ˆë²¨ 
 	SI32 makepbt;
 	SI32 incpbt;
 	SI32 siuse;
 	SI32 weight;
-	SI32 grownup = 0;			// ¼ºÀÎ Àü¿ë ¾ÆÀÌÅÛ - ±ºÁÖ ½ºÆä¼È¿¡¼­ »ç¿ë
+	SI32 grownup = 0;			// ì„±ì¸ ì „ìš© ì•„ì´í…œ - êµ°ì£¼ ìŠ¤í˜ì…œì—ì„œ ì‚¬ìš©
 	SI32 productunit;
 	TCHAR szmaterial[128];
 	TCHAR sztool[128];
@@ -7608,7 +7608,7 @@ void cltItemManagerCommon::AddCompositionManterial(TCHAR* datfilename, TCHAR* pn
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(pname, iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -7616,13 +7616,13 @@ void cltItemManagerCommon::AddCompositionManterial(TCHAR* datfilename, TCHAR* pn
 
 				cltItem clitem(unique, usedate);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(makeskill, makeskilllevel, makepbt, incpbt, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, (SI16)(grownup), 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		itemtype, weight,  
@@ -7663,7 +7663,7 @@ void cltItemManagerCommon::AddEventitem(TCHAR* datfilename, TCHAR* pname, SI32 i
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -7689,18 +7689,18 @@ void cltItemManagerCommon::AddEventitem(TCHAR* datfilename, TCHAR* pname, SI32 i
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
-	SI32 makeskill;			// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú.
-	SI32 makeskilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú ·¹º§ 
+	SI32 makeskill;			// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ .
+	SI32 makeskilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ  ë ˆë²¨ 
 	SI32 makepbt;
 	SI32 incpbt;
 	SI32 siuse;
 	SI32 weight;
-	SI32 grownup = 0;			// ¼ºÀÎ Àü¿ë ¾ÆÀÌÅÛ - ±ºÁÖ ½ºÆä¼È¿¡¼­ »ç¿ë
+	SI32 grownup = 0;			// ì„±ì¸ ì „ìš© ì•„ì´í…œ - êµ°ì£¼ ìŠ¤í˜ì…œì—ì„œ ì‚¬ìš©
 	SI32 productunit;
 	TCHAR szmaterial[128];
 	TCHAR sztool[128];
@@ -7746,7 +7746,7 @@ void cltItemManagerCommon::AddEventitem(TCHAR* datfilename, TCHAR* pname, SI32 i
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(pname, iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -7754,13 +7754,13 @@ void cltItemManagerCommon::AddEventitem(TCHAR* datfilename, TCHAR* pname, SI32 i
 
 				cltItem clitem(unique, usedate);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(makeskill, makeskilllevel, makepbt, incpbt, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, (SI16)(grownup), 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		itemtype, weight,  
@@ -7801,7 +7801,7 @@ void cltItemManagerCommon::AddBox(TCHAR* datfilename, TCHAR* pname, SI32 itemtyp
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -7827,18 +7827,18 @@ void cltItemManagerCommon::AddBox(TCHAR* datfilename, TCHAR* pname, SI32 itemtyp
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
-	SI32 makeskill;			// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú.
-	SI32 makeskilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú ·¹º§ 
+	SI32 makeskill;			// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ .
+	SI32 makeskilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ  ë ˆë²¨ 
 	SI32 makepbt;
 	SI32 incpbt;
 	SI32 siuse;
 	SI32 weight;
-	SI32 grownup = 0;			// ¼ºÀÎ Àü¿ë ¾ÆÀÌÅÛ - ±ºÁÖ ½ºÆä¼È¿¡¼­ »ç¿ë
+	SI32 grownup = 0;			// ì„±ì¸ ì „ìš© ì•„ì´í…œ - êµ°ì£¼ ìŠ¤í˜ì…œì—ì„œ ì‚¬ìš©
 	SI32 productunit;
 	TCHAR szmaterial[128];
 	TCHAR sztool[128];
@@ -7884,7 +7884,7 @@ void cltItemManagerCommon::AddBox(TCHAR* datfilename, TCHAR* pname, SI32 itemtyp
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(pname, iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -7892,13 +7892,13 @@ void cltItemManagerCommon::AddBox(TCHAR* datfilename, TCHAR* pname, SI32 itemtyp
 
 				cltItem clitem(unique, usedate);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(makeskill, makeskilllevel, makepbt, incpbt, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, (SI16)(grownup), 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		itemtype, weight,  
@@ -7940,7 +7940,7 @@ void cltItemManagerCommon::AddPremium(TCHAR* datfilename, TCHAR* pname, SI32 ite
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -7966,18 +7966,18 @@ void cltItemManagerCommon::AddPremium(TCHAR* datfilename, TCHAR* pname, SI32 ite
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
-	SI32 makeskill;			// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú.
-	SI32 makeskilllevel;	// »ı»ê¿¡ ÇÊ¿äÇÑ ±â¼ú ·¹º§ 
+	SI32 makeskill;			// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ .
+	SI32 makeskilllevel;	// ìƒì‚°ì— í•„ìš”í•œ ê¸°ìˆ  ë ˆë²¨ 
 	SI32 makepbt;
 	SI32 incpbt;
 	SI32 siuse;
 	SI32 weight;
-	SI32 grownup = 0;			// ¼ºÀÎ Àü¿ë ¾ÆÀÌÅÛ - ±ºÁÖ ½ºÆä¼È¿¡¼­ »ç¿ë
+	SI32 grownup = 0;			// ì„±ì¸ ì „ìš© ì•„ì´í…œ - êµ°ì£¼ ìŠ¤í˜ì…œì—ì„œ ì‚¬ìš©
 	SI32 productunit;
 	TCHAR szmaterial[128];
 	TCHAR sztool[128];
@@ -8022,7 +8022,7 @@ void cltItemManagerCommon::AddPremium(TCHAR* datfilename, TCHAR* pname, SI32 ite
 		{
 			if ( szname[ 0 ] != NULL)
 			{
-				// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+				// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 				SI32 imageindex = FindBitmapIndex(pname, iconcode);
 				if(imageindex < 0)imageindex = 0;
 
@@ -8030,13 +8030,13 @@ void cltItemManagerCommon::AddPremium(TCHAR* datfilename, TCHAR* pname, SI32 ite
 
 				cltItem clitem(unique, usedate);
 
-				// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 				cltItemSkillInfo clinfo(makeskill, makeskilllevel, makepbt, incpbt, 0, 0);
 
-				// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+				// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 				cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, (SI16)grownup, 0 );
 
-				// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+				// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 				StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 				SI32 ref = AddItem(imageindex, 0, szname,		itemtype, weight,  
@@ -8071,13 +8071,13 @@ void cltItemManagerCommon::AddPremium(TCHAR* datfilename, TCHAR* pname, SI32 ite
 	}
 }
 
-// ±¤¼® ¾ÆÀÌÅÛÀ» Ãß°¡ÇÑ´Ù. 
+// ê´‘ì„ ì•„ì´í…œì„ ì¶”ê°€í•œë‹¤. 
 void cltItemManagerCommon::AddMineralItem(TCHAR* datfilename)
 {
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -8102,9 +8102,9 @@ void cltItemManagerCommon::AddMineralItem(TCHAR* datfilename)
 	}
 
 	SI32 unique;
-	TCHAR szname[60];
-	TCHAR code[10];
-	TCHAR iconcode[24];
+	TCHAR szname[128];
+	TCHAR code[128];
+	TCHAR iconcode[128];
 	SI32 showlist;
 	TCHAR itemmall[256];
 	SI32 weight;
@@ -8148,18 +8148,18 @@ void cltItemManagerCommon::AddMineralItem(TCHAR* datfilename)
 			{
 				if ( szname[ 0 ] != NULL)
 				{
-					// ÀÌ¹ÌÁö¸®½ºÆ®¿¡¼­ÀÇ ¼ø¼­¸¦ Ã£´Â´Ù. 
+					// ì´ë¯¸ì§€ë¦¬ìŠ¤íŠ¸ì—ì„œì˜ ìˆœì„œë¥¼ ì°¾ëŠ”ë‹¤. 
 					SI32 imageindex = FindBitmapIndex("MINERAL", iconcode);
 					if(imageindex < 0)imageindex = 0;
 
 					cltItem clitem(unique);
-					// ¾ÆÀÌÅÛ »ı»ê¿¡ ÇÊ¿äÇÑ ½ºÅ³ÀÇ Á¤º¸¸¦ ÆÄ¾ÇÇÑ´Ù. 
+					// ì•„ì´í…œ ìƒì‚°ì— í•„ìš”í•œ ìŠ¤í‚¬ì˜ ì •ë³´ë¥¼ íŒŒì•…í•œë‹¤. 
 					cltItemSkillInfo clinfo(0, 0, 0, 0, 0, 0);
 
-					// ¾ÆÀÌÅÛ ÀåÂø¿¡ ÇÊ¿äÇÑ Á¶°ÇÀ» ÆÄ¾ÇÇÑ´Ù. 
+					// ì•„ì´í…œ ì¥ì°©ì— í•„ìš”í•œ ì¡°ê±´ì„ íŒŒì•…í•œë‹¤. 
 					cltItemConition clCondition(0, 0, 0, 0, 0, 0, 0, 0, true, true, (SI16)grownup, 0 );
 
-					// ÀÌ¸§À» ¾ÆÀÌÅÛ ÅØ½ºÆ® ¸Ş´ÏÁ®¿¡¼­ °¡Á®¿À´Â °ÍÀ¸·Î º¯°æ - by LEEKH 2009-02-13
+					// ì´ë¦„ì„ ì•„ì´í…œ í…ìŠ¤íŠ¸ ë©”ë‹ˆì ¸ì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½ - by LEEKH 2009-02-13
 					StringCchCopy(szname, sizeof(szname), GetItemTxtFromMgr(unique) );
 
 					SI32 ref = AddItem(imageindex, 0, szname,		ITEMTYPE_MINERAL, weight,  
@@ -8371,7 +8371,7 @@ void cltItemManagerCommon::AddTradeServerRank(TCHAR *filename)
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //
-//	[Áø¼º] ¼¼Æ® ¾ÆÀÌÅÛ ´É·ÂÄ¡ Á¤º¸
+//	[ì§„ì„±] ì„¸íŠ¸ ì•„ì´í…œ ëŠ¥ë ¥ì¹˜ ì •ë³´
 //
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -8422,38 +8422,38 @@ void cltSetItemAbilityManager::FileLoad( void )
 	}
 
 	TCHAR	szName[60]				= "";
-	SI32	siEffect				= 0;	// ÀÌÆåÆ®
-	SI32	siAttack				= 0;	// °ø°İ·Â.
-	SI32	siDefensive				= 0;	// ¹æ¾î·Â.
-	SI32	siStr 					= 0;	// ±Ù·Â.	
-	SI32	siDex 					= 0;	// ¼ø¹ß·Â
-	SI32	siVit 					= 0;	// »ı¸í·Â 
-	SI32	siMag 					= 0;	// µµ·Â. 
-	SI32	siHnd 					= 0;	// ¼ÕÀçÁÖ. 
-	SI32	siLuk 					= 0;	// Çà¿î. 
-	SI32	siWis 					= 0;	// ÁöÇı. 
-	SI32	siFireEnchantDefensive	= 0;	// ºÒ   ¼Ó¼º ¹æ¾î·Â.
-	SI32	siWaterEnchantDefensive	= 0;	// ¹°   ¼Ó¼º ¹æ¾î·Â.
-	SI32	siWindEnchantDefensive	= 0;	// ¹Ù¶÷ ¼Ó¼º ¹æ¾î·Â.
-	SI32	siLandEnchantDefensive	= 0;	// ¶¥   ¼Ó¼º ¹æ¾î·Â.
-	SI32	siDrainSuccessPercent	= 0;	// µ¥¹ÌÁö·Î ¿¡³ÊÁö »Ì¾Æ³»±â È®·ü.
-	SI32	siDrain					= 0;	// µ¥¹ÌÁö·Î ¿¡³ÊÁö »Ì¾Æ³»±â.
-	SI32	siHitRate				= 0;	// ¸íÁß·ü
-	SI32	siWeaponUseSkill		= 0;	// ¹«±â »ç¿ë¼ú
-	SI32	siHP					= 0;	// hp º¯°æ
-	SI32	siMP					= 0;	// mp º¯°æ
-	SI32	siCritical				= 0;	// Å©¸®Æ¼ÄÃ
-	SI32	siIceMagicTargetAttack	= 0;	// °ø°İ½Ã »ó´ë¸¦ ¾ó·Á¹ö¸®´Â È®·ü
-	SI32	siPoisonMagicTargetAttack = 0;		// [Áö¿¬] °ø°İ½Ã »ó´ë¸¦ Áßµ¶½ÃÄÑ¹ö¸± È®·ü
-	SI32	siIceMagicGetAttack		= 0;	// ³»°¡ ¾óÀ½ °ø°İÀ» ´çÇÒ ¶§ ¾î´Â È®·ü
-	SI32	siMagicAttack			= 0;	// ¸¶¹ı °ø°İ·Â.
-	SI32	siMagicDefence			= 0;		// [Áö¿¬] ¸¶¹ı ¹æ¾î·Â
-	SI32	siNoFirstAttack			= 0;	// ¼±°ø¹æÁö
-	SI32	siNature				= 0;	// ¹°¸® ¼Ó¼º ¹æ¾î·Â.			
-	SI32	siFireEnchantAttack		= 0;	// ºÒ   ¼Ó¼º °ø°İ·Â.
-	SI32	siWaterEnchantAttack	= 0;	// ¹°   ¼Ó¼º °ø°İ·Â.
-	SI32	siWindEnchantAttack		= 0;	// ¹Ù¶÷ ¼Ó¼º °ø°İ·Â.
-	SI32	siLandEnchantAttack		= 0;	// ¶¥   ¼Ó¼º °ø°İ·Â.
+	SI32	siEffect				= 0;	// ì´í™íŠ¸
+	SI32	siAttack				= 0;	// ê³µê²©ë ¥.
+	SI32	siDefensive				= 0;	// ë°©ì–´ë ¥.
+	SI32	siStr 					= 0;	// ê·¼ë ¥.	
+	SI32	siDex 					= 0;	// ìˆœë°œë ¥
+	SI32	siVit 					= 0;	// ìƒëª…ë ¥ 
+	SI32	siMag 					= 0;	// ë„ë ¥. 
+	SI32	siHnd 					= 0;	// ì†ì¬ì£¼. 
+	SI32	siLuk 					= 0;	// í–‰ìš´. 
+	SI32	siWis 					= 0;	// ì§€í˜œ. 
+	SI32	siFireEnchantDefensive	= 0;	// ë¶ˆ   ì†ì„± ë°©ì–´ë ¥.
+	SI32	siWaterEnchantDefensive	= 0;	// ë¬¼   ì†ì„± ë°©ì–´ë ¥.
+	SI32	siWindEnchantDefensive	= 0;	// ë°”ëŒ ì†ì„± ë°©ì–´ë ¥.
+	SI32	siLandEnchantDefensive	= 0;	// ë•…   ì†ì„± ë°©ì–´ë ¥.
+	SI32	siDrainSuccessPercent	= 0;	// ë°ë¯¸ì§€ë¡œ ì—ë„ˆì§€ ë½‘ì•„ë‚´ê¸° í™•ë¥ .
+	SI32	siDrain					= 0;	// ë°ë¯¸ì§€ë¡œ ì—ë„ˆì§€ ë½‘ì•„ë‚´ê¸°.
+	SI32	siHitRate				= 0;	// ëª…ì¤‘ë¥ 
+	SI32	siWeaponUseSkill		= 0;	// ë¬´ê¸° ì‚¬ìš©ìˆ 
+	SI32	siHP					= 0;	// hp ë³€ê²½
+	SI32	siMP					= 0;	// mp ë³€ê²½
+	SI32	siCritical				= 0;	// í¬ë¦¬í‹°ì»¬
+	SI32	siIceMagicTargetAttack	= 0;	// ê³µê²©ì‹œ ìƒëŒ€ë¥¼ ì–¼ë ¤ë²„ë¦¬ëŠ” í™•ë¥ 
+	SI32	siPoisonMagicTargetAttack = 0;		// [ì§€ì—°] ê³µê²©ì‹œ ìƒëŒ€ë¥¼ ì¤‘ë…ì‹œì¼œë²„ë¦´ í™•ë¥ 
+	SI32	siIceMagicGetAttack		= 0;	// ë‚´ê°€ ì–¼ìŒ ê³µê²©ì„ ë‹¹í•  ë•Œ ì–´ëŠ” í™•ë¥ 
+	SI32	siMagicAttack			= 0;	// ë§ˆë²• ê³µê²©ë ¥.
+	SI32	siMagicDefence			= 0;		// [ì§€ì—°] ë§ˆë²• ë°©ì–´ë ¥
+	SI32	siNoFirstAttack			= 0;	// ì„ ê³µë°©ì§€
+	SI32	siNature				= 0;	// ë¬¼ë¦¬ ì†ì„± ë°©ì–´ë ¥.			
+	SI32	siFireEnchantAttack		= 0;	// ë¶ˆ   ì†ì„± ê³µê²©ë ¥.
+	SI32	siWaterEnchantAttack	= 0;	// ë¬¼   ì†ì„± ê³µê²©ë ¥.
+	SI32	siWindEnchantAttack		= 0;	// ë°”ëŒ ì†ì„± ê³µê²©ë ¥.
+	SI32	siLandEnchantAttack		= 0;	// ë•…   ì†ì„± ê³µê²©ë ¥.
 
 
 	NDataTypeInfo pDataTypeInfo[] =
@@ -8496,12 +8496,14 @@ void cltSetItemAbilityManager::FileLoad( void )
 
 	dataloader.RegDataType( pDataTypeInfo );
 
-	SI32 siArrayCount = MAX_STEP_NUM; // ¼¼Æ® ¾ÆÀÌÅÛÀÌ 1ºÎÅÍ ½ÃÀÛ µÇ¹Ç·Î ¼¼Æ® ¾ÆÀÌÅÛ ÇÑ°è´ç 6°³ÀÇ ´Ü°è¸¦ °¡Áö¹Ç·Î ¾ÕÀÇ 6°³´Â ºóÄ­À¸·Î µÎÀÚ. ¸®¼Ò½º¿¡ ÇÑ ¼¼Æ®´ç 6´Ü°è°¡ ¹İµå½Ã ÀÖ¾î¾ß ÇÑ´Ù.
+	SI32 siArrayCount = MAX_STEP_NUM; // ì„¸íŠ¸ ì•„ì´í…œì´ 1ë¶€í„° ì‹œì‘ ë˜ë¯€ë¡œ ì„¸íŠ¸ ì•„ì´í…œ í•œê³„ë‹¹ 6ê°œì˜ ë‹¨ê³„ë¥¼ ê°€ì§€ë¯€ë¡œ ì•ì˜ 6ê°œëŠ” ë¹ˆì¹¸ìœ¼ë¡œ ë‘ì. ë¦¬ì†ŒìŠ¤ì— í•œ ì„¸íŠ¸ë‹¹ 6ë‹¨ê³„ê°€ ë°˜ë“œì‹œ ìˆì–´ì•¼ í•œë‹¤.
 	cltSetItemAbility*	pclSetItemAbility = m_clSetItemAbility[0];
 	while( !dataloader.IsEndOfData() ) 
 	{
 		if( dataloader.ReadData())
 		{
+			if( siArrayCount >= SETITEM_NUM * MAX_STEP_NUM ) break;
+
 			pclSetItemAbility[ siArrayCount ].m_siEffect				= siEffect;
 			pclSetItemAbility[ siArrayCount ].m_siAttack				= siAttack;
 			pclSetItemAbility[ siArrayCount ].m_siDefensive				= siDefensive;
@@ -8540,10 +8542,7 @@ void cltSetItemAbilityManager::FileLoad( void )
 	}
 
 	SI16 SetItemNum = (siArrayCount - MAX_STEP_NUM) / MAX_STEP_NUM;
-	if( SETITEM_NUM <= SetItemNum ) 
-	{
-		MessageBox(NULL, TEXT("Item/Data/SetItemStepInfo.txt"), TEXT("Error"), 0 );
-	}
+	// Steam SetItemStepInfo.txt may exceed SETITEM_NUM; capped above without blocking.
 }
 
 cltSetItemAbility*	cltSetItemAbilityManager::GetSetItemAbility( SI16 _SetItemType )
@@ -8591,10 +8590,10 @@ cltSetItemAbility* cltSetItemAbilityManager::GetSetItemAbilityData( cltCharCommo
 	}
 
 	else
-		return &m_clSetItemAbility[0][0];	// µ¥ÀÌÅ¸°¡ ¸ğµÎ 0ÀÌ´Ù.
+		return &m_clSetItemAbility[0][0];	// ë°ì´íƒ€ê°€ ëª¨ë‘ 0ì´ë‹¤.
 
-	// [Á¾È£_SETITEM] ¼¼Æ®¾ÆÀÌÅÛÅ¸ÀÔÀÇ À¯È¿µ¥ÀÌÅÍ ¹üÀ§´Â 0 < siSetItemType < SETITEM_NUM ÀÌ´Ù.
-	// [Á¾È£_SETITEM] ¼¼Æ®¾ÆÀÌÅÛ½ºÅÜÀÇ À¯È¿µ¥ÀÌÅÍ ¹üÀ§´Â TWO_STEP <= siSetItemStep <= SEVEN_STEP ÀÌ´Ù.
+	// [ì¢…í˜¸_SETITEM] ì„¸íŠ¸ì•„ì´í…œíƒ€ì…ì˜ ìœ íš¨ë°ì´í„° ë²”ìœ„ëŠ” 0 < siSetItemType < SETITEM_NUM ì´ë‹¤.
+	// [ì¢…í˜¸_SETITEM] ì„¸íŠ¸ì•„ì´í…œìŠ¤í…ì˜ ìœ íš¨ë°ì´í„° ë²”ìœ„ëŠ” TWO_STEP <= siSetItemStep <= SEVEN_STEP ì´ë‹¤.
 	if((0 >= siSetItemType || SETITEM_NUM <= siSetItemType) || (TWO_STEP > siSetItemStep || SEVEN_STEP < siSetItemStep))
 	{
 		return &m_clSetItemAbility[0][0];	
@@ -8605,7 +8604,7 @@ cltSetItemAbility* cltSetItemAbilityManager::GetSetItemAbilityData( cltCharCommo
 
 		SI16 siIndex = (siSetItemType * MAX_STEP_NUM) + (siSetItemStep - TWO_STEP);
 
-		//	[Á¾È£_SETITEM] ¹è¿­ MAX¹üÀ§ Ã¼Å©
+		//	[ì¢…í˜¸_SETITEM] ë°°ì—´ MAXë²”ìœ„ ì²´í¬
 		if( SETITEM_NUM * (MAX_STEP_NUM) <= siIndex )	
 			return NULL;
 
@@ -8734,7 +8733,7 @@ SI32 cltSetItemAbilityManager::GetSetItemAbilityValue( cltCharCommon* _pclchar, 
 }
 
 
-// [Á¾È£_SETITEM] Ä³¸¯ÅÍÀÇ ¸öÀ» °¨½Î´Â ÀÛÀº È¸¿À¸®
+// [ì¢…í˜¸_SETITEM] ìºë¦­í„°ì˜ ëª¸ì„ ê°ì‹¸ëŠ” ì‘ì€ íšŒì˜¤ë¦¬
 SI32 cltSetItemAbilityManager::GetSetItemE( cltCharCommon* _pclchar, SI32 _UseSetItem )
 {
 	SI16 siSetItemType = 0;
@@ -8779,7 +8778,7 @@ SI32 cltSetItemAbilityManager::GetSetItemE( cltCharCommon* _pclchar, SI32 _UseSe
 		return -1;
 
 
-	//	[Á¾È£_SETITEM] ¸®¼Ò½º»óÀÇ ÀÌÆåÆ® ´Ü°è¸¦ ±âÁØÀ¸·Î Ã¼Å©
+	//	[ì¢…í˜¸_SETITEM] ë¦¬ì†ŒìŠ¤ìƒì˜ ì´í™íŠ¸ ë‹¨ê³„ë¥¼ ê¸°ì¤€ìœ¼ë¡œ ì²´í¬
 	if(siSetItemEffect <= SETITEM_EFFECT_NONE || siSetItemEffect >= SETITEM_EFFECT_END)
 		return -1;
 
@@ -8809,7 +8808,7 @@ SI32 cltSetItemAbilityManager::GetSetItemE( cltCharCommon* _pclchar, SI32 _UseSe
 }
 
 
-// [Á¾È£_SETITEM] Ä³¸¯ÅÍÀÇ ¸öÀ» °¨½Î´Â Å« È¸¿À¸®
+// [ì¢…í˜¸_SETITEM] ìºë¦­í„°ì˜ ëª¸ì„ ê°ì‹¸ëŠ” í° íšŒì˜¤ë¦¬
 SI32 cltSetItemAbilityManager::GetSetItemEffet( cltCharCommon* _pclchar, SI32 _UseSetItem )
 {
 	SI16 siSetItemType = 0;
@@ -8853,7 +8852,7 @@ SI32 cltSetItemAbilityManager::GetSetItemEffet( cltCharCommon* _pclchar, SI32 _U
 	else
 		return -1;
 
-	//	[Á¾È£_SETITEM] ¸®¼Ò½º»óÀÇ ÀÌÆåÆ® ´Ü°è¸¦ ±âÁØÀ¸·Î Ã¼Å©
+	//	[ì¢…í˜¸_SETITEM] ë¦¬ì†ŒìŠ¤ìƒì˜ ì´í™íŠ¸ ë‹¨ê³„ë¥¼ ê¸°ì¤€ìœ¼ë¡œ ì²´í¬
 	if(siSetItemEffect <= SETITEM_EFFECT_NONE || siSetItemEffect >= SETITEM_EFFECT_END)
 		return -1;
 
@@ -8883,7 +8882,7 @@ SI32 cltSetItemAbilityManager::GetSetItemEffet( cltCharCommon* _pclchar, SI32 _U
 }
 
 
-// [Á¾È£_SETITEM] Ä³¸¯ÅÍÀÇ ¹Ù´Ú¿¡ ±ò¸®´Â Å¸¿øÇü ÀÌÆåÆ®
+// [ì¢…í˜¸_SETITEM] ìºë¦­í„°ì˜ ë°”ë‹¥ì— ê¹”ë¦¬ëŠ” íƒ€ì›í˜• ì´í™íŠ¸
 SI32 cltSetItemAbilityManager::GetSetItemHumanEffect( cltCharCommon* _pclchar, SI32 _UseSetItem )
 {
 	SI16 siSetItemType = 0;
@@ -8928,14 +8927,14 @@ SI32 cltSetItemAbilityManager::GetSetItemHumanEffect( cltCharCommon* _pclchar, S
 		return -1;
 
 
-	//	[Á¾È£_SETITEM] ¸®¼Ò½º»óÀÇ ÀÌÆåÆ® ´Ü°è¸¦ ±âÁØÀ¸·Î Ã¼Å©
+	//	[ì¢…í˜¸_SETITEM] ë¦¬ì†ŒìŠ¤ìƒì˜ ì´í™íŠ¸ ë‹¨ê³„ë¥¼ ê¸°ì¤€ìœ¼ë¡œ ì²´í¬
 	if(siSetItemEffect <= SETITEM_EFFECT_NONE || siSetItemEffect >= SETITEM_EFFECT_END)
 		return -1;
 
 	if(siSetItemEffect < SETITEM_EFFECT_BASE_AURA)
 		return -1;
 
-	// ¹Ù´Ú¿¡ ±ò¸®´Â Å¸¿øÇü ÀÌÆåÆ®´Â »óÀ§´Ü°è ÀÌÆåÆ®ÀÎ ÀÛÀºÈ¸¿À¸®³ª Å«È¸¿À¸®°¡ Àû¿ëµÇ¾îÀÖ´Ù¸é º¸¿©ÁÖÁö ¾Ê½À´Ï´Ù.
+	// ë°”ë‹¥ì— ê¹”ë¦¬ëŠ” íƒ€ì›í˜• ì´í™íŠ¸ëŠ” ìƒìœ„ë‹¨ê³„ ì´í™íŠ¸ì¸ ì‘ì€íšŒì˜¤ë¦¬ë‚˜ í°íšŒì˜¤ë¦¬ê°€ ì ìš©ë˜ì–´ìˆë‹¤ë©´ ë³´ì—¬ì£¼ì§€ ì•ŠìŠµë‹ˆë‹¤.
 	if(GetSetItemE(_pclchar, _UseSetItem) >= 0 || GetSetItemEffet(_pclchar, _UseSetItem) >= 0)
 		return -1;
 

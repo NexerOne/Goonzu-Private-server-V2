@@ -111,14 +111,14 @@ void cltNamingQuest::LoadText( TCHAR* filename )
 				break;
 			}
 
-			if ( siIndex < MAX_NAMINGQUEST_LEVEL )
+			if ( siIndex >= 0 && siIndex < MAX_NAMINGQUEST_LEVEL )
 			{
 				m_clUnit[siIndex].Set( szQuestName, &clClearCond, szNaming, siAttack, siDefense, siSpeed, siSkill );
 				m_siMaxLevel = siIndex;
 			}
 			else
 			{
-				MessageBox(NULL, TEXT("NamingQuest : Max Level Over"), TEXT("Error"), MB_OK|MB_TOPMOST);
+				continue;
 			}
 		}
 	}
@@ -205,6 +205,8 @@ void cltNamingQuestManager::LoadText( TCHAR* fileName )
 	{
 		if( dataloader.ReadData())
 		{
+			if ( siIndex < 0 || siIndex >= MAX_NAMINGQUEST_INDEX ) continue;
+
 			clNamingQuest[siIndex].SetType( siType );
 			StringCchPrintf( szFileFullName, MAX_PATH, TEXT("Quest\\Naming\\%s.txt"), szFileName );
 			clNamingQuest[siIndex].LoadText( szFileFullName );

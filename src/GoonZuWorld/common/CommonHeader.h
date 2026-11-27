@@ -550,7 +550,7 @@ const SI16 ConstFrameRate_High		=	40;
 	#define MAX_NPC_NUMBER							11000	// 건물과 캐릭터 포함함.
 	#define MAX_INSTANCE_NPC_NUMBER					5500		// 인스턴스 던전 NPC
 	
-#define MAX_KIND_NUMBER								500		// 총 캐릭터의 종류 갯수 420->500 눈의 여왕 들어가면서 눈의 여왕이 420으로 꽉참
+#define MAX_KIND_NUMBER								1200		// 총 캐릭터의 종류 갯수 420->500->1200
 //#define MAX_KIND_PER_PLAYER						10		// 주인공 캐릭터의 종류 갯수(에서 +1임! 10부터 NPC)
 #define MAX_SORT_LEVEL								2000
 

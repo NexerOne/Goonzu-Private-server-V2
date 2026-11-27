@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/8/12 ±èÅÂ°ï
+// 2003/8/12 ê¹€íƒœê³¤
 //---------------------------------
 
 #include "..\Common\CommonHeader.h"
@@ -28,7 +28,7 @@
 
 #include "MsgRval-Define.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Stock.h"	// ¸¶À» ÆÄ»ê½Ã ÁõÀÚ ÀÔÂû ÃÊ±âÈ­
+#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Stock.h"	// ë§ˆì„ íŒŒì‚°ì‹œ ì¦ì ì…ì°° ì´ˆê¸°í™”
 #include "../../CommonLogic/StructureClass/StructureClass.h"
 #include "../../CommonLogic/Land/Land.h"
 #include "../../CommonLogic/Mine/Mine.h"
@@ -43,12 +43,12 @@
 
 extern cltCommonLogic* pclClient;
 
-// ¸¶À» ÅõÀÚÀÚ¸®½ºÆ®¸¦ ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+// ë§ˆì„ íˆ¬ììë¦¬ìŠ¤íŠ¸ë¥¼ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 void cltServer::DoMsg_DBMSG_RESPONSE_INVESTLIST(sPacketHeader* pPacket)
 {
 	sDBResponse_InvestList* pclMsg = (sDBResponse_InvestList*)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if(pclMsg->clInvestList.siVillageUnique <= 0 || pclMsg->clInvestList.siVillageUnique >= MAX_VILLAGE_NUMBER )
 		return;
 
@@ -57,28 +57,28 @@ void cltServer::DoMsg_DBMSG_RESPONSE_INVESTLIST(sPacketHeader* pPacket)
 		return ;
 	}
 
-	// ¸¶À» ÅõÀÚÀÚ Á¤º¸¸¦ ¾÷µ¥ÀÌÆ® ÇÑ´Ù.
+	// ë§ˆì„ íˆ¬ìì ì •ë³´ë¥¼ ì—…ë°ì´íŠ¸ í•œë‹¤.
 	SI32 villageunique = pclMsg->clInvestList.siVillageUnique;
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( villageunique <= 0 || villageunique >= MAX_VILLAGE_NUMBER )				return;
 
 	pclVillageManager->pclVillageInfo[villageunique]->clVillageVary.clInvestInfo.Set(&pclMsg->clInvestList);
-	//³Ê¹« ¸¹ÀÌ ÂïÇô¼­ ÀÏ´Ü ÀÌºÎºĞÀº º¸·ù
+	//ë„ˆë¬´ ë§ì´ ì°í˜€ì„œ ì¼ë‹¨ ì´ë¶€ë¶„ì€ ë³´ë¥˜
 	//pclClient->pclserverinfoDlg->OnServerInfoDialog(TEXT("sDBResponse_InvestList"));
 }
 
-// ÀÔÈÄº¸ ÇÒ °ÍÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+// ì…í›„ë³´ í•  ê²ƒì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 void cltServer::DoMsg_DBMSG_RESPONSE_CANDIDATE(sPacketHeader* pPacket)
 {
 	sDBResponse_Candidate* pclMsg = (sDBResponse_Candidate* )pPacket;
 
 	SI32 returnval = 0;
 
-	// [¿µÈÆ] ÃÊº¸ÀÚ ¸¶À» : ÃÊº¸ÀÚ ¸¶À»¿¡ ÀÔÈÄº¸°¡ µÇÀÚ¸¶ÀÚ ¿µÁÖ°¡ µÇµµ·Ï ÇÑ´Ù
+	// [ì˜í›ˆ] ì´ˆë³´ì ë§ˆì„ : ì´ˆë³´ì ë§ˆì„ì— ì…í›„ë³´ê°€ ë˜ìë§ˆì ì˜ì£¼ê°€ ë˜ë„ë¡ í•œë‹¤
 	if ( pclClient->IsCountrySwitch(Switch_TutorialVillage) )
 	{
 		if ( Const_Beginner_Village == pclMsg->clRank.siVillageUnique )
-		{	// ¿µÁÖ¸¦ ÀÔÈÄº¸ ÇÏ°í ¸®½ºÆ®¿¡ µî·Ï¿¡ ¼º°ø Çß´Ù¸é ¹Ù·Î ¿µÁÖ°¡ µÇµµ·Ï ÇÑ´Ù
+		{	// ì˜ì£¼ë¥¼ ì…í›„ë³´ í•˜ê³  ë¦¬ìŠ¤íŠ¸ì— ë“±ë¡ì— ì„±ê³µ í–ˆë‹¤ë©´ ë°”ë¡œ ì˜ì£¼ê°€ ë˜ë„ë¡ í•œë‹¤
 			if ( (RANKTYPE_CITYHALL == pclMsg->clRank.siType) && (1 == pclMsg->siResult) )
 			{
 				SI32 siPersonID			= pclMsg->clPerson.siPersonID;
@@ -94,19 +94,19 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANDIDATE(sPacketHeader* pPacket)
 		
 	switch(pclMsg->siResult)
 	{
-	case 0: // µî·Ï½ÇÆĞ. 
+	case 0: // ë“±ë¡ì‹¤íŒ¨. 
 		returnval	= SRVAL_CITYHALL_FAILCANDIDATE;
 		break;
-	case 1:		// ÀÔÈÄº¸ ¼º°ø. 
+	case 1:		// ì…í›„ë³´ ì„±ê³µ. 
 		{
 			pclCityHallManager->SetCandidate(pclMsg->siIndex, &pclMsg->clRank, &pclMsg->clPerson);
 			returnval	= SRVAL_CITYHALL_SUCCESSCANDIDATE;
 		}
 		break;
-	case -1:	// ÀÌ¹Ì °°Àº Á÷À§ÀÇ ÈÄº¸¿¡ µî·ÏµÇ¾î ÀÖ¾î ½ÇÆĞ. 
+	case -1:	// ì´ë¯¸ ê°™ì€ ì§ìœ„ì˜ í›„ë³´ì— ë“±ë¡ë˜ì–´ ìˆì–´ ì‹¤íŒ¨. 
 		returnval	= SRVAL_CITYHALL_FAILCANDIDATE_ALREADY;
 		break;
-	case -2:	// ÀÌ¹Ì ½ÅºĞÀ» °®°í ÀÖ´Ù¸é ½ÇÆĞ. 
+	case -2:	// ì´ë¯¸ ì‹ ë¶„ì„ ê°–ê³  ìˆë‹¤ë©´ ì‹¤íŒ¨. 
 		returnval	= SRVAL_CITYHALL_FAILCANDIDATE_ALREADYRANK;
 		break;
 
@@ -120,12 +120,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANDIDATE(sPacketHeader* pPacket)
 
 	if(returnval)
 	{
-		// Å¬¶óÀÌ¾ğÆ®·Î ¼­¹öÀÇ ÀÀ´ä°ªÀ» º¸³½´Ù. 
+		// í´ë¼ì´ì–¸íŠ¸ë¡œ ì„œë²„ì˜ ì‘ë‹µê°’ì„ ë³´ë‚¸ë‹¤. 
 		SendServerResponseMsg(RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 	}
 }
 
-// ÀÔÈÄº¸ Ãë¼ÒÇÒ °ÍÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+// ì…í›„ë³´ ì·¨ì†Œí•  ê²ƒì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 void cltServer::DoMsg_DBMSG_RESPONSE_CANCELCANDIDATE(sPacketHeader* pPacket)
 {
 	sDBResponse_CancelCandidate* pclMsg = (sDBResponse_CancelCandidate* )pPacket;
@@ -134,10 +134,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELCANDIDATE(sPacketHeader* pPacket)
 		
 	switch(pclMsg->siResult)
 	{
-	case 0: //  µî·Ï Ãë¼Ò½ÇÆĞ. 
+	case 0: //  ë“±ë¡ ì·¨ì†Œì‹¤íŒ¨. 
 		returnval	= SRVAL_CITYHALL_FAILCANCELCANDIDATE;
 		break;
-	case 1:		// µî·ÏÃë¼Ò  ¼º°ø. 
+	case 1:		// ë“±ë¡ì·¨ì†Œ  ì„±ê³µ. 
 		{
 			
 			pclCityHallManager->SetCandidate(pclMsg->siIndex, &pclMsg->clRank, &pclMsg->clPerson);
@@ -156,14 +156,14 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELCANDIDATE(sPacketHeader* pPacket)
 	
 	if(returnval)
 	{
-		// Å¬¶óÀÌ¾ğÆ®·Î ¼­¹öÀÇ ÀÀ´ä°ªÀ» º¸³½´Ù. 
+		// í´ë¼ì´ì–¸íŠ¸ë¡œ ì„œë²„ì˜ ì‘ë‹µê°’ì„ ë³´ë‚¸ë‹¤. 
 		SendServerResponseMsg(RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 	}
 
 }
 
 
-// Æ¯Á¤ PersonÀÇ ½ÅºĞ Á¤º¸¸¦ ¾ò¿À¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+// íŠ¹ì • Personì˜ ì‹ ë¶„ ì •ë³´ë¥¼ ì–»ì˜¤ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 void cltServer::DoMsg_DBMSG_RESPONSE_RANKINFO(sPacketHeader* pPacket)
 {
 	sDBResponse_RankInfo* pclMsg = (sDBResponse_RankInfo*)pPacket;
@@ -185,12 +185,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RANKINFO(sPacketHeader* pPacket)
 
 	pclCM->CR[id]->pclCI->clCharRank.Set(&pclMsg->clRank.clRank);
 
-	// Å¬¶óÀÌ¾ğÆ®¿¡ Åëº¸ÇÑ´Ù. 
+	// í´ë¼ì´ì–¸íŠ¸ì— í†µë³´í•œë‹¤. 
 	pclCM->CR[id]->SetUpdateSwitch(UPDATE_RANK, true, 0);
 
 }
 
-// ÀÔÈÄº¸ÀÚ°¡ Æ¯Á¤ ½ÅºĞÀÌ µÇµµ·Ï ÇÒ °ÍÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+// ì…í›„ë³´ìê°€ íŠ¹ì • ì‹ ë¶„ì´ ë˜ë„ë¡ í•  ê²ƒì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 void cltServer::DoMsg_DBMSG_RESPONSE_BERANK(sPacketHeader* pPacket)
 {
 	sDBResponse_BeRank* pclMsg = (sDBResponse_BeRank*)pPacket;
@@ -199,43 +199,43 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BERANK(sPacketHeader* pPacket)
 
 	switch(pclMsg->siResult)
 	{
-	case 0:		//  ½ÇÆĞ. 
+	case 0:		//  ì‹¤íŒ¨. 
 				//	returnval	= SRVAL_CITYHALL_FAILCANCELCANDIDATE;
 		return ;
-	case 1:		//	ÃëÀÓ ¼º°ø. 
+	case 1:		//	ì·¨ì„ ì„±ê³µ. 
 		{
-			// ½ÅºĞÀ» ¾÷µ¥ÀÌÆ® ÇÑ´Ù. 
+			// ì‹ ë¶„ì„ ì—…ë°ì´íŠ¸ í•œë‹¤. 
 			SI32 personid = pclMsg->clRank.GetPersonID();
 			if(personid)
 			{
 				//---------------------------------------------
-				// ±âÁ¸ ½ÅºĞÀÇ »ç¿ëÀÚ¸¦ È®º¸ÇÑ´Ù. 
+				// ê¸°ì¡´ ì‹ ë¶„ì˜ ì‚¬ìš©ìë¥¼ í™•ë³´í•œë‹¤. 
 				//---------------------------------------------
 				cltRank* pclrank = pclRankManager->GetRank(pclMsg->clRank.clRank.siType, pclMsg->clRank.clRank.siVillageUnique);
 				cltRank cloldrank;
 				cloldrank.Set(pclrank);
 
 				//---------------------------------------------------------------------------------
-				// ±âÁ¸ ½ÅºĞÀÚ¿Í »õ·Î¿î ½ÅºĞÀÚ°¡ ´Ù¸£´Ù¸é ÇØ°í´çÇÑ °ÍÀÌ¹Ç·Î ÂÊÁö¸¦ º¸³» Åëº¸ÇÑ´Ù. 
+				// ê¸°ì¡´ ì‹ ë¶„ìì™€ ìƒˆë¡œìš´ ì‹ ë¶„ìê°€ ë‹¤ë¥´ë‹¤ë©´ í•´ê³ ë‹¹í•œ ê²ƒì´ë¯€ë¡œ ìª½ì§€ë¥¼ ë³´ë‚´ í†µë³´í•œë‹¤. 
 				//---------------------------------------------------------------------------------
 				SI32 oldpersonid = cloldrank.clPerson.GetPersonID();
 				if(oldpersonid != personid)
 				{
 					cltLetterMsg_Fire clletter(&cloldrank.clRank,&pclTime->clDate);
 
-					// ÂÊÁö¸¦ DB³ª Å¬¶óÀÌ¾ğÆ®¿¡°Ô º¸³½´Ù. 
+					// ìª½ì§€ë¥¼ DBë‚˜ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ë³´ë‚¸ë‹¤. 
 					SendLetterMsg(oldpersonid, (cltLetterHeader*)&clletter);
 				}
 				
 
 				//-------------------------------------------
-				// ½ÅºĞÀ» ¾÷µ¥ÀÌÆ® ÇÑ´Ù. 
+				// ì‹ ë¶„ì„ ì—…ë°ì´íŠ¸ í•œë‹¤. 
 				//-------------------------------------------
 				pclRankManager->SetRank(&pclMsg->clRank.clRank, &pclMsg->clRank.clPerson);
 
 				
 				//------------------------------------------------------------------------------
-				// ÈÄº¸ÀÚ ¸í´ÜÀ» ¾÷µ¥ÀÌÆ® ÇÑ´Ù. ½ÅºĞ¿¡ µî·ÏµÇ¾úÀ¸¹Ç·Î ÈÄº¸ÀÚ¿¡¼­´Â Áö¿ö¾ß ÇÑ´Ù. 
+				// í›„ë³´ì ëª…ë‹¨ì„ ì—…ë°ì´íŠ¸ í•œë‹¤. ì‹ ë¶„ì— ë“±ë¡ë˜ì—ˆìœ¼ë¯€ë¡œ í›„ë³´ìì—ì„œëŠ” ì§€ì›Œì•¼ í•œë‹¤. 
 				//------------------------------------------------------------------------------
 				if(pclMsg->clRank.clRank.siType)
 				{
@@ -243,10 +243,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BERANK(sPacketHeader* pPacket)
 				}
 
 				//-------------------------------------------
-				// ÀÓ¸íµÈ »ç¶÷¿¡°Ô ÂÊÁö¸¦ º¸³½´Ù. 
+				// ì„ëª…ëœ ì‚¬ëŒì—ê²Œ ìª½ì§€ë¥¼ ë³´ë‚¸ë‹¤. 
 				//-------------------------------------------
 				cltLetterMsg_BeRank clletter(&pclMsg->clRank.clRank, &pclTime->clDate);
-				// ÂÊÁö¸¦ DB³ª Å¬¶óÀÌ¾ğÆ®¿¡°Ô º¸³½´Ù. 
+				// ìª½ì§€ë¥¼ DBë‚˜ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ë³´ë‚¸ë‹¤. 
 				SI32 letterid = SendLetterMsg(personid, (cltLetterHeader*)&clletter);
 				if(pclCM->IsValidID(letterid))
 				{
@@ -258,9 +258,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BERANK(sPacketHeader* pPacket)
 			// LEEKH MODIFY 2007.10.25
 			if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 			{
-				// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 11] // PersonÀ» Æ¯Á¤ Rank·Î ¸¸µé¾î.
-				// param1 == Á÷±ŞÀÇ Å¸ÀÔ
-				// charparam1 == Á÷±ŞÀÌ µÇ´Â Ä³¸¯ÅÍ ÀÌ¸§
+				// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 11] // Personì„ íŠ¹ì • Rankë¡œ ë§Œë“¤ì–´.
+				// param1 == ì§ê¸‰ì˜ íƒ€ì…
+				// charparam1 == ì§ê¸‰ì´ ë˜ëŠ” ìºë¦­í„° ì´ë¦„
 				SendLog_WriteLogToDB(LOGCOMMAND_TYPE_RANK, LOGCOMMAND_INDEX_RANK_SET, 
 					0, NULL, NULL, pclMsg->clCandidatePerson.siPersonID, 0, 0, NULL, 0, 0, 0, pclMsg->clRank.clRank.siVillageUnique, 0, 0, 
 					pclMsg->clRank.clRank.GetRankType(), 0, 0, 0, 0, (TCHAR*)pclMsg->clCandidatePerson.GetName(), NULL);
@@ -284,13 +284,13 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BERANK(sPacketHeader* pPacket)
 	
 	if(returnval)
 	{
-		// Å¬¶óÀÌ¾ğÆ®·Î ¼­¹öÀÇ ÀÀ´ä°ªÀ» º¸³½´Ù. 
+		// í´ë¼ì´ì–¸íŠ¸ë¡œ ì„œë²„ì˜ ì‘ë‹µê°’ì„ ë³´ë‚¸ë‹¤. 
 		SendServerResponseMsg(RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 	}
 
 }
 
-// ÀÔÈÄº¸ÀÚ ¸í´ÜÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+// ì…í›„ë³´ì ëª…ë‹¨ì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 void cltServer::DoMsg_DBMSG_RESPONSE_MANYCANDIDATEINFO(sPacketHeader* pPacket)
 {
 
@@ -312,7 +312,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_MANYCANDIDATEINFO(sPacketHeader* pPacket)
 }
 
 
-// ÈÄº¸ÀÚ ¸í´ÜÀ» »èÁ¦ÇÒ °ÍÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+// í›„ë³´ì ëª…ë‹¨ì„ ì‚­ì œí•  ê²ƒì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 void cltServer::DoMsg_DBMSG_RESPONSE_DELCANDIDATE(sPacketHeader* pPacket)
 {
 	sDBResponse_DelCandidate* pclMsg = (sDBResponse_DelCandidate* )pPacket;
@@ -321,12 +321,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DELCANDIDATE(sPacketHeader* pPacket)
 
 	switch(pclMsg->siResult)
 	{
-	case 0: //  ½ÇÆĞ. 
+	case 0: //  ì‹¤íŒ¨. 
 		break;
-	case 1:		// »èÁ¦ ¼º°ø 
+	case 1:		// ì‚­ì œ ì„±ê³µ 
 		{
 
-			// Æ¯Á¤ ½ÅºĞÀÇ ÈÄº¸µé¸¸ »èÁ¦ÇÑ´Ù. 
+			// íŠ¹ì • ì‹ ë¶„ì˜ í›„ë³´ë“¤ë§Œ ì‚­ì œí•œë‹¤. 
 			pclCityHallManager->DeleteCandidate(&pclMsg->clRank);
 
 			returnval	= SRVAL_CITYHALL_SUCCESSDELCANDIDATE;
@@ -344,13 +344,13 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DELCANDIDATE(sPacketHeader* pPacket)
 	
 	if(returnval)
 	{
-		// Å¬¶óÀÌ¾ğÆ®·Î ¼­¹öÀÇ ÀÀ´ä°ªÀ» º¸³½´Ù. 
+		// í´ë¼ì´ì–¸íŠ¸ë¡œ ì„œë²„ì˜ ì‘ë‹µê°’ì„ ë³´ë‚¸ë‹¤. 
 		SendServerResponseMsg(RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 	}
 
 }
 
-// ½ÅºĞÁ÷¿¡¼­ »çÀÓÇÑ´Ù´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+// ì‹ ë¶„ì§ì—ì„œ ì‚¬ì„í•œë‹¤ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 void cltServer::DoMsg_DBMSG_RESPONSE_RESIGN(sPacketHeader* pPacket)
 {
 	sDBResponse_Resign* pclMsg = (sDBResponse_Resign*)pPacket;
@@ -362,14 +362,14 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RESIGN(sPacketHeader* pPacket)
 
 	pclRankManager->SetRank(&pclMsg->clRank, &pclMsg->clPerson);
 	
-	// ÇØÀÓ ÀÏÀÚ¸¦ °»½Å ÇÑ´Ù 
+	// í•´ì„ ì¼ìë¥¼ ê°±ì‹  í•œë‹¤ 
 //#if defined(_CITYHALL_BANKRUPTCY)
 	cltStrInfo *pclStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_CITYHALL );
-	if( pclStrInfo != NULL && pclMsg->clRank.siType == 1 )	// ´ëÇà¼öÀÏ °æ¿ì¿¡¸¸ ´ëÇà¼ö »çÀÓÀÏ ¾÷µ«
+	if( pclStrInfo != NULL && pclMsg->clRank.siType == 1 )	// ëŒ€í–‰ìˆ˜ì¼ ê²½ìš°ì—ë§Œ ëŒ€í–‰ìˆ˜ ì‚¬ì„ì¼ ì—…ëƒ
 		pclStrInfo->clCityhallStrInfo.clResignDate.Set( &pclMsg->clDate );
 //#endif
 	
-	//PersonÁ¤º¸¸¦ ¾÷µ¥ÀÌÆ® ÇÑ´Ù. 
+	//Personì •ë³´ë¥¼ ì—…ë°ì´íŠ¸ í•œë‹¤. 
 	SI32 id = pclMsg->usCharID;
 	if(pclCM->IsValidID(id))
 	{
@@ -379,8 +379,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RESIGN(sPacketHeader* pPacket)
 		// LEEKH MODIFY 2007.10.25
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog))
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 11] // µî·ÏµÈ ½ÅºĞÁ÷À» »çÀÓ.
-			// param1 == Á÷±Ş Å¸ÀÔ
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 11] // ë“±ë¡ëœ ì‹ ë¶„ì§ì„ ì‚¬ì„.
+			// param1 == ì§ê¸‰ íƒ€ì…
 			SendLog_WriteLogToDB(LOGCOMMAND_TYPE_RANK, LOGCOMMAND_INDEX_RANK_ERSIGN, 
 								0, (cltCharServer*)pclCM->CR[id], NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
 								pclMsg->clRank.siType, 0, 0, 0, 0, NULL, NULL);
@@ -388,7 +388,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RESIGN(sPacketHeader* pPacket)
 	}
 }
 
-// ½ÅºĞÁ¤º¸ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+// ì‹ ë¶„ì •ë³´ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 void cltServer::DoMsg_DBMSG_RESPONSE_MANYRANK(sPacketHeader* pPacket)
 {
 	sDBResponse_ManyRank* pclMsg = (sDBResponse_ManyRank*)pPacket;
@@ -411,14 +411,14 @@ void cltServer::DoMsg_DBMSG_RESPONSE_MANYRANK(sPacketHeader* pPacket)
 }
 
 
-// ÁÖ¹Î µî·Ï ½ÅÃ»¿¡ ´ëÇÑ ÀÀ´ä 
+// ì£¼ë¯¼ ë“±ë¡ ì‹ ì²­ì— ëŒ€í•œ ì‘ë‹µ 
 void cltServer::DoMsg_DBMSG_RESPONSE_APPLYRESIDENT(sPacketHeader* pPacket)
 {
 	sDBResponse_ApplyResident* pclMsg = (sDBResponse_ApplyResident*)pPacket;
 
 	SI32 returnval = 0;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
 
 	if( pclMsg->siResult == 0 ) 
@@ -433,7 +433,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_APPLYRESIDENT(sPacketHeader* pPacket)
 		// LEEKH MODIFY 2007.10.25
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 9] // ÁÖ¹Îµî·Ï ½ÅÃ» ¾²±â. 
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 9] // ì£¼ë¯¼ë“±ë¡ ì‹ ì²­ ì“°ê¸°. 
 			cltCharServer* pclchar = NULL;
 			if(pclCM->IsValidID(id))		pclchar = (cltCharServer*)pclCM->CR[id];
 
@@ -452,7 +452,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_APPLYRESIDENT(sPacketHeader* pPacket)
 
 		((cltCityHall *)(pclCityHallManager->pclStruct[ pclMsg->siVillageUnique ]))->AddApplyer( &pclMsg->clApplyer );
 
-		//  ¸¶À» °¡ÀÔ Äù½ºÆ®°¡ ÁøÇàÁßÀÎÁö È®ÀÎÇÑ´Ù. 
+		//  ë§ˆì„ ê°€ì… í€˜ìŠ¤íŠ¸ê°€ ì§„í–‰ì¤‘ì¸ì§€ í™•ì¸í•œë‹¤. 
 		((cltCharServer*)pclCM->CR[id])->DoQuestCheckAndAction(QUEST_CLEAR_COND_APPLYVILLAGE);
 		break;
 
@@ -475,10 +475,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_APPLYRESIDENT(sPacketHeader* pPacket)
 
 	if(returnval)
 	{
-		// Å¬¶óÀÌ¾ğÆ®·Î ¼­¹öÀÇ ÀÀ´ä°ªÀ» º¸³½´Ù. 
+		// í´ë¼ì´ì–¸íŠ¸ë¡œ ì„œë²„ì˜ ì‘ë‹µê°’ì„ ë³´ë‚¸ë‹¤. 
 		SendServerResponseMsg( RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 
-		//[Áø¼º] ¸¶À»À» ÅëÇÑ ½ÅÃ»ÀÌ ¾Æ´Ñ ´Ù¸¥ Ä³¸¯ÀÇ ÃÊ´ë·Î ½ÅÃ»ÀÌ µÈ°Å¶ó º°µµÀÇ ¸Ş½ÃÁö ÁÖ±â. 
+		//[ì§„ì„±] ë§ˆì„ì„ í†µí•œ ì‹ ì²­ì´ ì•„ë‹Œ ë‹¤ë¥¸ ìºë¦­ì˜ ì´ˆëŒ€ë¡œ ì‹ ì²­ì´ ëœê±°ë¼ ë³„ë„ì˜ ë©”ì‹œì§€ ì£¼ê¸°. 
 		if( true == pclMsg->bSendMsg )
 		{
 			SendServerResponseMsg( 0, SRVAL_VILLAGE_RESIDENT_RESULT, returnval, 0, pclCM->CR[id]->GetCharUnique() );
@@ -486,13 +486,13 @@ void cltServer::DoMsg_DBMSG_RESPONSE_APPLYRESIDENT(sPacketHeader* pPacket)
 	}	
 }
 
-// ÁÖ¹Î µî·Ï ½ÅÃ» Ãë¼Ò ¹× ÁÖ¹Î µî·Ï ÇØÁö ÀÀ´ä 
+// ì£¼ë¯¼ ë“±ë¡ ì‹ ì²­ ì·¨ì†Œ ë° ì£¼ë¯¼ ë“±ë¡ í•´ì§€ ì‘ë‹µ 
 void cltServer::DoMsg_DBMSG_RESPONSE_CANCELRESIDENT(sPacketHeader* pPacket)
 {
 
 	sDBResponse_CancelResident* pclMsg = (sDBResponse_CancelResident*)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
 
 	SI32 returnval = 0;
@@ -508,7 +508,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELRESIDENT(sPacketHeader* pPacket)
 		// LEEKH MODIFY 2007.10.25
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 9. 20] // ÁÖ¹Îµî·Ï ½ÅÃ» Ãë¼Ò.
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 9. 20] // ì£¼ë¯¼ë“±ë¡ ì‹ ì²­ ì·¨ì†Œ.
 			cltCharServer* pclchar = NULL;
 			if(pclCM->IsValidID(id))		pclchar = (cltCharServer*)pclCM->CR[id];
 
@@ -529,7 +529,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELRESIDENT(sPacketHeader* pPacket)
 			if( pclCM->IsValidID( residentid ) ) {
 
 				if( pclCM->CR[residentid]->pclCI->clBI.siHomeVillage == pclMsg->siVillageUnique ) {
-					// ÁÖ¹Î µî·Ï µÈ »óÅÂ¿¡¼­ µî·Ï ÇØÁö 
+					// ì£¼ë¯¼ ë“±ë¡ ëœ ìƒíƒœì—ì„œ ë“±ë¡ í•´ì§€ 
 					
 					pclCM->CR[residentid]->pclCI->clBI.siHomeVillage = 0;
 					
@@ -537,7 +537,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELRESIDENT(sPacketHeader* pPacket)
 					cltMsg clMsg(GAMEMSG_RESPONSE_HOMEVILLAGE, sizeof(clinfo), (BYTE*)&clinfo);
 					((cltCharServer*)pclCM->CR[residentid])->SendNeighbourMsg(&clMsg, true);
 
-					// Á¦±¹ Á¤º¸ ÃÊ±âÈ­
+					// ì œêµ­ ì •ë³´ ì´ˆê¸°í™”
 					pclCM->CR[residentid]->pclCI->clBI.clEmpireInfo.SetEmpireInfo( CEmpireInfo::EMPIRE_NONE, 0 );
 					cltGameMsgResponse_UpdateEmpireInfo clUpdateEmpireInfo( pclCM->CR[residentid]->GetCharUnique(), cltGameMsgResponse_UpdateEmpireInfo::VILLAGE, CEmpireInfo::EMPIRE_NONE, 0 );
 					cltMsg clMsg2(GAMEMSG_RESPONSE_UPDATEEMPIREINFO, sizeof(clUpdateEmpireInfo), (BYTE*)&clUpdateEmpireInfo);
@@ -545,7 +545,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELRESIDENT(sPacketHeader* pPacket)
 				}
 			}
 
-			// ÁÖ¹Î ¼ıÀÚ º¯°æ
+			// ì£¼ë¯¼ ìˆ«ì ë³€ê²½
 			pclCityHallManager->GetStrInfo( pclMsg->siVillageUnique )->clCityhallStrInfo.siResidentNum = pclMsg->siResidentNum;
 
 			((cltCityHall *)(pclCityHallManager->pclStruct[ pclMsg->siVillageUnique ]))->DeleteApplyer( pclMsg->siPersonID );
@@ -568,7 +568,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CANCELRESIDENT(sPacketHeader* pPacket)
 	if(returnval)
 	{
 		
-		// Å¬¶óÀÌ¾ğÆ®·Î ¼­¹öÀÇ ÀÀ´ä°ªÀ» º¸³½´Ù. 
+		// í´ë¼ì´ì–¸íŠ¸ë¡œ ì„œë²„ì˜ ì‘ë‹µê°’ì„ ë³´ë‚¸ë‹¤. 
 		if(pclCM->IsValidID(id)) SendServerResponseMsg( RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
 	}	
 	
@@ -583,21 +583,21 @@ void cltServer::DoMsg_DBMSG_RESPONSE_MANYRESIDENTOUT( sPacketHeader *pPacket )
 		return;
 	}
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->usCount > 200)		pclMsg->usCount = 200;
 
 	for( int i = 0; i < pclMsg->usCount; ++i ) 
 	{
 		if( pclMsg->siPersonID[ i ] < 0 )			continue;
 
-		// ÀÚµ¿ ÇØÁöµÈ Ä³¸¯ÅÍ¿¡°Ô ÂÊÁö¸¦ º¸³½´Ù.
+		// ìë™ í•´ì§€ëœ ìºë¦­í„°ì—ê²Œ ìª½ì§€ë¥¼ ë³´ë‚¸ë‹¤.
 		cltLetterMsg_ResidentOutDate clletter( pclMsg->siVillageUnique );
 		sDBRequest_PushLetter clMsg( pclMsg->siPersonID[ i ], (cltLetterUnit *)&clletter );
 		pclGameDBProcess->SendMsg( DBSELECT_LETTER, (sPacketHeader *)&clMsg);
 		
-		// ÀÚµ¿Å»ÅğµÈ ·Î±×¸¦ Âï´Â´Ù.
-		// PersonID¸¸ ¾Ë°íÀÖÀ¸¹Ç·Î - TargetPersonID¿¡ ±â·ÏÇÑ´Ù.
-		// CharParam1 : ±ºÁÖ·Â
+		// ìë™íƒˆí‡´ëœ ë¡œê·¸ë¥¼ ì°ëŠ”ë‹¤.
+		// PersonIDë§Œ ì•Œê³ ìˆìœ¼ë¯€ë¡œ - TargetPersonIDì— ê¸°ë¡í•œë‹¤.
+		// CharParam1 : êµ°ì£¼ë ¥
 		NTCHARString<50>	kCharPaaram1;
 		kCharPaaram1 += UI32ToString(pclTime->clDate.uiYear);		kCharPaaram1 += "-";
 		kCharPaaram1 += UI32ToString(pclTime->clDate.uiMonth);		kCharPaaram1 += "-";
@@ -608,23 +608,23 @@ void cltServer::DoMsg_DBMSG_RESPONSE_MANYRESIDENTOUT( sPacketHeader *pPacket )
 			0, 0, 0, 0, 0, kCharPaaram1, NULL);
 	}
 
-	// ¸¶À»ÀÇ ÀÎ¿ø¼ö¸¦ °¨¼Ò½ÃÅ²´Ù.
+	// ë§ˆì„ì˜ ì¸ì›ìˆ˜ë¥¼ ê°ì†Œì‹œí‚¨ë‹¤.
 	cltStrInfo *pStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_CITYHALL );
 	if( pStrInfo )
 	{
 		pStrInfo->clCityhallStrInfo.siResidentNum -= pclMsg->usCount;
-		// º¸¾ÈÄÚµå - ÁÖ¹Î¼ö°¡ 0º¸´Ù ÀÛÀ»¼ö´Â ¾ø´Ù.
+		// ë³´ì•ˆì½”ë“œ - ì£¼ë¯¼ìˆ˜ê°€ 0ë³´ë‹¤ ì‘ì„ìˆ˜ëŠ” ì—†ë‹¤.
 		if( pStrInfo->clCityhallStrInfo.siResidentNum < 0 )		pStrInfo->clCityhallStrInfo.siResidentNum = 0;
 	}
 }
 
 
-// ÁÖ¹Î µî·Ï ½ÅÃ»ÀÚ ¸®½ºÆ® ÀÀ´ä 
+// ì£¼ë¯¼ ë“±ë¡ ì‹ ì²­ì ë¦¬ìŠ¤íŠ¸ ì‘ë‹µ 
 void cltServer::DoMsg_DBMSG_RESPONSE_GETRESIDENTAPPLYERLIST(sPacketHeader* pPacket)
 {
 	sDBResponse_GetResidentApplyerList* pclMsg = (sDBResponse_GetResidentApplyerList *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
 
 	if( pclMsg->siResult == 0 )
@@ -669,7 +669,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GETRESIDENTINFO(sPacketHeader* pPacket)
 
 }
 
-// ÁÖ¹Î ¸®½ºÆ® ÀÀ´ä 
+// ì£¼ë¯¼ ë¦¬ìŠ¤íŠ¸ ì‘ë‹µ 
 void cltServer::DoMsg_DBMSG_RESPONSE_GETRESIDENTLIST(sPacketHeader* pPacket)
 {
 	sDBResponse_GetResidentList* pclMsg = (sDBResponse_GetResidentList *)pPacket;
@@ -715,12 +715,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GETRESIDENTLIST(sPacketHeader* pPacket)
 	
 }
 
-// ÁÖ¹Î µî·Ï Çã°¡ ÀÀ´ä 
+// ì£¼ë¯¼ ë“±ë¡ í—ˆê°€ ì‘ë‹µ 
 void cltServer::DoMsg_DBMSG_RESPONSE_BERESIDENT(sPacketHeader* pPacket)
 {
 	sDBResponse_BeResident* pclMsg = (sDBResponse_BeResident *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
 
 	SI32 id	= pclMsg->usCharID;
@@ -738,7 +738,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BERESIDENT(sPacketHeader* pPacket)
 
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 9] // ÁÖ¹Îµî·Ï Çã¶ô ¾²±â. 
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 9] // ì£¼ë¯¼ë“±ë¡ í—ˆë½ ì“°ê¸°. 
 			SendLog_WriteLogToDB(LOGCOMMAND_TYPE_CITYHALL, LOGCOMMAND_INDEX_CITYHALL_BERESIDENT, 
 								0, NULL, NULL, pclMsg->clResident.clPerson.GetPersonID(), 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
 								0, 0, 0, 0, 0, NULL, NULL);
@@ -766,7 +766,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BERESIDENT(sPacketHeader* pPacket)
 		return;
 	}
 		
-	// ÃÊº¸ÀÚ ¸¶À» : ÃÊº¸ÀÚ ¸¶À» °¡ÀÔ ¿Ï·á
+	// ì´ˆë³´ì ë§ˆì„ : ì´ˆë³´ì ë§ˆì„ ê°€ì… ì™„ë£Œ
 	bool bCondition = false;
 
 	if ( pclClient->IsCountrySwitch( Switch_TutorialVillage ) == true )
@@ -777,10 +777,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BERESIDENT(sPacketHeader* pPacket)
 		}
 	}
 
-	// ÁÖ¹Î ½ÅÃ» ¸®½ºÆ®¿¡¼­ »èÁ¦ 
+	// ì£¼ë¯¼ ì‹ ì²­ ë¦¬ìŠ¤íŠ¸ì—ì„œ ì‚­ì œ 
 	if ( pclCityhall->DeleteApplyer(pclMsg->clResident.clPerson.GetPersonID( )) || (true == bCondition) )
 	{
-		// ÁÖ¹Î ¼ıÀÚ Áõ°¡ 
+		// ì£¼ë¯¼ ìˆ«ì ì¦ê°€ 
 		pclCityHallManager->GetStrInfo( pclMsg->siVillageUnique )->clCityhallStrInfo.siResidentNum++;
 
 		//
@@ -794,7 +794,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BERESIDENT(sPacketHeader* pPacket)
 				((cltCharServer*)pclCM->CR[residentid])->SendNeighbourMsg(&clMsg, true);
 			}
 
-			// Á¦±¹Á¤º¸ ¾÷µ¥ÀÌÆ®
+			// ì œêµ­ì •ë³´ ì—…ë°ì´íŠ¸
 			SI32 empireUnique = pclEmpireManager->FindEmpireUnique( pclMsg->siVillageUnique );
 
 			if( 0 < empireUnique )
@@ -811,7 +811,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BERESIDENT(sPacketHeader* pPacket)
 				if( pclinfo != NULL)
 				{
 					SI32 siEventNPCKind[MAX_HIRED_EVENTNPC_NUM];
-					// ÀÌº¥Æ®NPCÁ¤º¸ Àü¼Û
+					// ì´ë²¤íŠ¸NPCì •ë³´ ì „ì†¡
 					for (SI32 i = 0; i <MAX_HIRED_EVENTNPC_NUM; i++)
 					{
 						siEventNPCKind[i] = pclinfo->clCityhallStrInfo.clHiredEventNPC[i].siNPCKind;
@@ -843,10 +843,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 		// LEEKH MODIFY 2007.10.25
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 18]
-			// param1 == NPC °í¿ëÀÌ³Ä Æ®¸® °í¿ëÀÌ³Ä.
-			// param2 == ½½·Ô.
-			// param3 == ¿ù±Ş. 
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 18]
+			// param1 == NPC ê³ ìš©ì´ëƒ íŠ¸ë¦¬ ê³ ìš©ì´ëƒ.
+			// param2 == ìŠ¬ë¡¯.
+			// param3 == ì›”ê¸‰. 
 			SendLog_WriteLogToDB(LOGCOMMAND_TYPE_CITYHALL, LOGCOMMAND_INDEX_CITYHALL_NPCHIRE, 
 								0, NULL, NULL, 0, pclMsg->clHireNPCInfo.siHirePay, pclMsg->clCityhallMoney.itMoney, NULL, 0, 0, pclMsg->clHireNPCInfo.siNPCKind, pclMsg->siVillageUnique, 0, 0, 
 								pclMsg->uiMode, pclMsg->usSlot, pclMsg->clHireNPCInfo.siMonthlyPay, 0, 0, NULL, NULL);
@@ -859,16 +859,16 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 	{
 		cltStrInfo* pclinfo = pclCityHallManager->GetStrInfo( pclMsg->siVillageUnique );
 
-		// »ó´Ü º¸À¯ÀÚ±İ °»½Å (°í¿ëÀÏ°æ¿ì)
+		// ìƒë‹¨ ë³´ìœ ìê¸ˆ ê°±ì‹  (ê³ ìš©ì¼ê²½ìš°)
 		if( pclMsg->clHireNPCInfo.siNPCKind ) 
 		{
 			pclinfo->clCommonInfo.clMoney.Set( &pclMsg->clCityhallMoney );
 		}
 
 		//---------------------------------------------
-		// ¼­¹ö¿¡ NPC¸¦ ¹èÄ¡ÇÑ´Ù. 
+		// ì„œë²„ì— NPCë¥¼ ë°°ì¹˜í•œë‹¤. 
 		//---------------------------------------------
-		// °í¿ëÇÑ´Ù. 
+		// ê³ ìš©í•œë‹¤. 
 		if(pclMsg->clHireNPCInfo.siNPCKind)
 		{
 			Hire(pclMsg->clHireNPCInfo.siNPCKind, pclMsg->usSlot, pclMsg->siVillageUnique, true);
@@ -901,7 +901,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 					clCurrencyInfo.clOutputMoney_NPCPayment.Increase( &clMoney );
 
 		}
-		// ÇØ°íÇÑ´Ù. 
+		// í•´ê³ í•œë‹¤. 
 		else
 		{
 			Hire(pclMsg->clHireNPCInfo.siNPCKind, pclMsg->usSlot, pclMsg->siVillageUnique, false);
@@ -918,7 +918,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 		clHireNPC.siResult = 1;
 		clHireNPC.siVillageUnique = pclMsg->siVillageUnique;	
 
-		// Å¬¶óÀÌ¾ğÆ®·Î Á¤º¸¸¦ º¸³½´Ù. 
+		// í´ë¼ì´ì–¸íŠ¸ë¡œ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤. 
 		cltMsg clMsg(GAMEMSG_RESPONSE_HIRENPC, sizeof(cltGameMsgResponse_HireNPC), (BYTE*)&clHireNPC );
 	
 		if(pclCM->IsValidID(id))	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
@@ -928,26 +928,26 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 		cltStrInfo* pclinfo = pclCityHallManager->GetStrInfo( pclMsg->siVillageUnique );
 		if(pclinfo == NULL)			return;
 
-		// »ó´Ü º¸À¯ÀÚ±İ °»½Å (°í¿ëÀÏ°æ¿ì)
+		// ìƒë‹¨ ë³´ìœ ìê¸ˆ ê°±ì‹  (ê³ ìš©ì¼ê²½ìš°)
 		if( pclMsg->clHireNPCInfo.siNPCKind ) 
 		{
 			pclinfo->clCommonInfo.clMoney.Set( &pclMsg->clCityhallMoney );
 		}
 		//---------------------------------------------
-		// ¼­¹ö¿¡ NPC¸¦ ¹èÄ¡ÇÑ´Ù. 
+		// ì„œë²„ì— NPCë¥¼ ë°°ì¹˜í•œë‹¤. 
 		//---------------------------------------------
-		// °í¿ëÇÑ´Ù. 
+		// ê³ ìš©í•œë‹¤. 
 		if( pclMsg->clHireNPCInfo.siNPCKind )
 		{
 			//---------------------------------------------
-			// ¸¶À»¿¡ ÀÌº¥Æ®NPC Á¤º¸ ¼³Á¤
+			// ë§ˆì„ì— ì´ë²¤íŠ¸NPC ì •ë³´ ì„¤ì •
 			//---------------------------------------------
 			if( pclinfo && (pclMsg->usSlot >= 0 && pclMsg->usSlot < MAX_HIRED_EVENTNPC_NUM))
 			{
 				pclinfo->clCityhallStrInfo.clHiredEventNPC[pclMsg->usSlot].Set(&pclMsg->clHireNPCInfo);
 			}
 			
-			// ÀÌº¥Æ® NPC
+			// ì´ë²¤íŠ¸ NPC
 			HireEventNPC( pclMsg->clHireNPCInfo.siNPCKind, pclMsg->siVillageUnique, pclMsg->usSlot, true );
 
 			if(pclCM->IsValidID(id)) 
@@ -976,10 +976,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 			clMoney.Set( -clMoney.itMoney );
 			clCurrencyInfo.clOutputMoney_NPCPayment.Increase( &clMoney );
 
-			// PCK : È÷³ª´ÜÀÌ ÀÖÀ»¶§ ¼±°ø¹æÁöÀÓÀ» ¾Ë·ÁÁØ´Ù.
+			// PCK : íˆë‚˜ë‹¨ì´ ìˆì„ë•Œ ì„ ê³µë°©ì§€ì„ì„ ì•Œë ¤ì¤€ë‹¤.
 			if(pclMsg->clHireNPCInfo.siNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_HINADOLL")))
 			{
-				// ÀÌ¿ô¿¡°Ô Åëº¸ 
+				// ì´ì›ƒì—ê²Œ í†µë³´ 
 				cltCharChangeStatusInfo	StatusInfo(CHANGETYPE_NOFIRSTATTACK, true);
 				cltGameMsgResponse_StatusInfo clChangeInfo(pclCM->CR[id]->GetCharUnique(), &StatusInfo);
 				cltMsg clMsg(GAMEMSG_RESPONSE_CHANGESTATUSINFO, sizeof(clChangeInfo), (BYTE*)&clChangeInfo);
@@ -992,7 +992,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 		{
 			HireEventNPC( pclMsg->clHireNPCInfo.siNPCKind,  pclMsg->siVillageUnique, pclMsg->usSlot, false );
 			//---------------------------------------------
-			// ¸¶À»¿¡ ÀÌº¥Æ®NPC Á¤º¸ ¼³Á¤
+			// ë§ˆì„ì— ì´ë²¤íŠ¸NPC ì •ë³´ ì„¤ì •
 			//---------------------------------------------
 			if( pclinfo && (pclMsg->usSlot >= 0 && pclMsg->usSlot < MAX_HIRED_EVENTNPC_NUM) )
 			{
@@ -1000,7 +1000,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 			}
 		}
 	
-		//  ¸ğµç ¸¶À» »ç¶÷ÀÇ ÀÌº¥Æ®NPC Á¤º¸¸¦ °»½ÅÇÑ´Ù.
+		//  ëª¨ë“  ë§ˆì„ ì‚¬ëŒì˜ ì´ë²¤íŠ¸NPC ì •ë³´ë¥¼ ê°±ì‹ í•œë‹¤.
 		SI32 structurekind[MAX_HIRED_EVENTNPC_NUM];
 		for (SI32 i = 0; i <MAX_HIRED_EVENTNPC_NUM; i++) 
 		{
@@ -1013,7 +1013,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 	}
 	else if( pclMsg->siResult == -1  && pclMsg->uiMode == HIRENPC_HIREEVENTNPC ) 
 	{
-		// »ó´Ü º¸À¯ÀÚ±İ ºÎÁ·
+		// ìƒë‹¨ ë³´ìœ ìê¸ˆ ë¶€ì¡±
 		if(pclCM->IsValidID(id)) 
 		{
 			SendServerResponseMsg( RANKTYPE_CITYHALL, SRVAL_CITYHALL_FAIL_HIRENPC_NOTENOUGHMONEY, 0, 0, pclCM->CR[id]->GetCharUnique());
@@ -1021,7 +1021,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket )
 	} 
 	else if( pclMsg->siResult == -1  && pclMsg->uiMode == HIRENPC_HIREEVENTNPC )
 	{
-		// »ó´Ü º¸À¯ÀÚ±İ ºÎÁ·
+		// ìƒë‹¨ ë³´ìœ ìê¸ˆ ë¶€ì¡±
 		if(pclCM->IsValidID(id)) 
 		{
 			SendServerResponseMsg( RANKTYPE_CITYHALL, SRVAL_CITYHALL_FAIL_HIRECHRISTMAS_NOTENOUGHMONEY, 0, 0, pclCM->CR[id]->GetCharUnique());
@@ -1035,7 +1035,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RESIDENTSHARE(	sPacketHeader *pPacket )
 	
 	sDBResponse_ResidentShare *pclMsg = (sDBResponse_ResidentShare *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siCount > 100 )			pclMsg->siCount = 100;
 
 	SI32 charID, personID;
@@ -1050,7 +1050,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RESIDENTSHARE(	sPacketHeader *pPacket )
 			//pclStrInfo->clCommonInfo.clMoney.Set( &pclMsg->clCityhallMoney );			
 			pclStrInfo->clCityhallStrInfo.clProfitMoney.Set( &pclMsg->clCityhallMoney ); 
 
-			// »ó´Ü ÀÔÃâ±İ ³»¿ª¿¡ Ãß°¡ÇÑ´Ù
+			// ìƒë‹¨ ì…ì¶œê¸ˆ ë‚´ì—­ì— ì¶”ê°€í•œë‹¤
 			cltMoney clMoney;
 
 			clMoney.Set( -pclMsg->clTotalShareMoney.itMoney );
@@ -1066,9 +1066,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RESIDENTSHARE(	sPacketHeader *pPacket )
 			// LEEKH MODIFY 2007.10.25
 			//if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog))
 			//{
-			//	// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 18] // °üÃ» º¸À¯ÀÚ±İ ÀÔÃâ±İ ³»¿ª.				
-			//	// param1 == ÀÔÃâ±İ ±İ¾×, param2 == »ó´Üº¸À¯ÀÚ±İ, pszParam1 == ½Ã°£.
-			//	// charparam1 == °ÔÀÓ½Ã°£
+			//	// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 18] // ê´€ì²­ ë³´ìœ ìê¸ˆ ì…ì¶œê¸ˆ ë‚´ì—­.				
+			//	// param1 == ì…ì¶œê¸ˆ ê¸ˆì•¡, param2 == ìƒë‹¨ë³´ìœ ìê¸ˆ, pszParam1 == ì‹œê°„.
+			//	// charparam1 == ê²Œì„ì‹œê°„
 			//	TCHAR szCharParam1[50];
 			//	StringCchPrintf(szCharParam1, sizeof(szCharParam1), TEXT("%03d-%02d-%02d %02d:%02d"), 
 			//																pclTime->clDate.uiYear, 
@@ -1091,10 +1091,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RESIDENTSHARE(	sPacketHeader *pPacket )
 
 			if( pclCM->IsValidID(charID) && pclCM->CR[ charID ]->pclCI->GetPersonID() == personID ) {
 
-				// Çö±İ Á¤º¸¸¦ °»½ÅÇÑ´Ù.
+				// í˜„ê¸ˆ ì •ë³´ë¥¼ ê°±ì‹ í•œë‹¤.
 				pclCM->CR[ charID ]->pclCI->clIP.SetMoney( pclMsg->siMoney[ i ] );
 
-				// Å¬¶óÀÌ¾ğÆ®·Î Á¤º¸¸¦ º¸³½´Ù. 
+				// í´ë¼ì´ì–¸íŠ¸ë¡œ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤. 
 				pclCM->CR[ charID ]->SetUpdateSwitch( UPDATE_IP, true, 0 );
 				
 
@@ -1114,7 +1114,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BUILDSTRUCTURE( sPacketHeader *pPacket )
 {
 	sDBResponse_BuildStructure *pclMsg = (sDBResponse_BuildStructure *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
 
 	if( pclMsg->siResult == 1 ) 
@@ -1131,18 +1131,18 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BUILDSTRUCTURE( sPacketHeader *pPacket )
 		pclVillageManager->pclVillageInfo[ pclMsg->siVillageUnique ]->clVillageVary.clStructureInfo.Set( pclMsg->siStructure, pclMsg->siSlot );
 
 		//------------------------------------------
-		// »ç¿ëÀÚµéÀ» ¸ğµÎ ¸¶À» ¹ÛÀ¸·Î ¿öÇÁ ½ÃÅ²´Ù. 
+		// ì‚¬ìš©ìë“¤ì„ ëª¨ë‘ ë§ˆì„ ë°–ìœ¼ë¡œ ì›Œí”„ ì‹œí‚¨ë‹¤. 
 		//------------------------------------------
 		pclCM->WarpToVillageGate(pclMsg->siVillageUnique);
 		
 		//-------------------------------------------
-		// ÇØ´ç ¸¶À»¾ÈÀÇ ±¸Á¶¸¦ ´Ù½Ã ¼³Á¤ÇÑ´Ù. 
+		// í•´ë‹¹ ë§ˆì„ì•ˆì˜ êµ¬ì¡°ë¥¼ ë‹¤ì‹œ ì„¤ì •í•œë‹¤. 
 		//-------------------------------------------
 		pclMapManager->MakeLastMap(pclMsg->siVillageUnique);
 		//pclMapManager->pclMapArray[pclMsg->siVillageUnique]->NewFieldObjectSetInMap();
 
 		
-		// [Áø¼º] ¸¶À» Á¡¼ö¸¦ »ç¿ëÇÏ´Â°Å¸é 
+		// [ì§„ì„±] ë§ˆì„ ì ìˆ˜ë¥¼ ì‚¬ìš©í•˜ëŠ”ê±°ë©´ 
 		sDBRequest_Add_Village_Score clScoreMsg( pclMsg->siVillageUnique, -pclMsg->siNeedVillageScore );
 		pclClient->SendDBMsg(DBSELECT_SYSTEM, (sPacketHeader *)&clScoreMsg);
 		
@@ -1152,7 +1152,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BUILDSTRUCTURE( sPacketHeader *pPacket )
 
 		pclCM->SendAllPersonInVillageMsg( (sPacketHeader*)&clMsg, pclMsg->siVillageUnique );
 
-		// °Ç¹° ³»±¸µµ¸¦ ÃÖ´ë·Î ¼³Á¤ÇÑ´Ù
+		// ê±´ë¬¼ ë‚´êµ¬ë„ë¥¼ ìµœëŒ€ë¡œ ì„¤ì •í•œë‹¤
 		{
 			SI32 ranktype = pclVillageStructureSet->GetRankTypeFromStrUnique( pclMsg->siStructure );
 			if( ranktype ) 
@@ -1164,12 +1164,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BUILDSTRUCTURE( sPacketHeader *pPacket )
 
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 11] // °Ç¹°À» °Ç¼³.
-			// param1 == ½½·Ô.  
-			// param2 == °Ç¼³ °Ç¹° unique, 
-			// param3 == Å¸ÀÔ.
-			// param4 == °Ç¼³ ºñ¿ë.
-			// param5 == °üÃ»ÀÚ±İ.
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 11] // ê±´ë¬¼ì„ ê±´ì„¤.
+			// param1 == ìŠ¬ë¡¯.  
+			// param2 == ê±´ì„¤ ê±´ë¬¼ unique, 
+			// param3 == íƒ€ì….
+			// param4 == ê±´ì„¤ ë¹„ìš©.
+			// param5 == ê´€ì²­ìê¸ˆ.
 			cltCharServer* pclchar = NULL; 
 			if(pclCM->IsValidID(pclMsg->usCharID))	pclchar = (cltCharServer*)pclCM->CR[pclMsg->usCharID];
 			SendLog_WriteLogToDB(LOGCOMMAND_TYPE_STRUCTURE, LOGCOMMAND_INDEX_STRUCTURE_BUILD_STRUCTURE, 
@@ -1194,31 +1194,31 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DESTROYSTRUCTURE( sPacketHeader *pPacket )
 {
 	sDBResponse_DestroyStructure *pclMsg = (sDBResponse_DestroyStructure *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )		return;
 
 	if( pclMsg->siResult == 1 )
 	{
 
 		//------------------------------------------
-		// Çà¼ö¸¦ ÇØÀÓÇÑ´Ù 
+		// í–‰ìˆ˜ë¥¼ í•´ì„í•œë‹¤ 
 		//------------------------------------------
 		cltSimpleRank clrank( pclMsg->siRankType, pclMsg->siVillageUnique );
 		pclRankManager->DeleteRank( pclMsg->siChiefPersonID, &clrank );
 
 		//------------------------------------------
-		// ¸¶À» ¾ÈÀÇ ±¸Á¶¹°À» »èÁ¦ÇÑ´Ù. 
+		// ë§ˆì„ ì•ˆì˜ êµ¬ì¡°ë¬¼ì„ ì‚­ì œí•œë‹¤. 
 		//------------------------------------------
 		pclMapManager->pclMapArray[pclMsg->siVillageUnique]->DeleteVillageStructure(pclMsg->siSlot);
 
 		pclVillageManager->pclVillageInfo[ pclMsg->siVillageUnique ]->clVillageVary.clStructureInfo.Del( pclMsg->siSlot );
         
-		// °Ç¹°ÀÌ »ç¶óÁø°æ¿ì ÈÄÃ³¸® - ÀÓ´ëÁ¤º¸¸¦ »èÁ¦ÇÑ´Ù.
+		// ê±´ë¬¼ì´ ì‚¬ë¼ì§„ê²½ìš° í›„ì²˜ë¦¬ - ì„ëŒ€ì •ë³´ë¥¼ ì‚­ì œí•œë‹¤.
 		switch( pclMsg->siStructure )
 		{
-		case 50:		// ±¤»ê
+		case 50:		// ê´‘ì‚°
 			{
-				// ¸ğµç ³óÀå »ç¿ëÀÚ¸¦ »èÁ¦ÇÑ´Ù. - DB¿¡¼­µµ »èÁ¦µÇ¾úÀ½.
+				// ëª¨ë“  ë†ì¥ ì‚¬ìš©ìë¥¼ ì‚­ì œí•œë‹¤. - DBì—ì„œë„ ì‚­ì œë˜ì—ˆìŒ.
 				if(pclMsg->siVillageUnique)
 				{
 					cltMine *pclMine = (cltMine*)pclMineManager->pclStruct[pclMsg->siVillageUnique];
@@ -1227,9 +1227,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DESTROYSTRUCTURE( sPacketHeader *pPacket )
 				}
 			}
 			break;
-		case 130:		// ³óÀå
+		case 130:		// ë†ì¥
 			{
-				// ¸ğµç ±¤»ê »ç¿ëÀÚ¸¦ »èÁ¦ÇÑ´Ù. - DB¿¡¼­µµ »èÁ¦µÇ¾úÀ½.
+				// ëª¨ë“  ê´‘ì‚° ì‚¬ìš©ìë¥¼ ì‚­ì œí•œë‹¤. - DBì—ì„œë„ ì‚­ì œë˜ì—ˆìŒ.
 				if(pclMsg->siVillageUnique)
 				{
 					cltLand *pclLand = (cltLand *)pclLandManager->pclStruct[pclMsg->siVillageUnique];
@@ -1241,19 +1241,19 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DESTROYSTRUCTURE( sPacketHeader *pPacket )
 		}
 
 		//------------------------------------------
-		// »ç¿ëÀÚµéÀ» ¸ğµÎ ¸¶À» ¹ÛÀ¸·Î ¿öÇÁ ½ÃÅ²´Ù. 
+		// ì‚¬ìš©ìë“¤ì„ ëª¨ë‘ ë§ˆì„ ë°–ìœ¼ë¡œ ì›Œí”„ ì‹œí‚¨ë‹¤. 
 		//------------------------------------------
 		pclCM->WarpToVillageGate(pclMsg->siVillageUnique);
 
 		//-------------------------------------------
-		// ÇØ´ç ¸¶À»¾ÈÀÇ ±¸Á¶¸¦ ´Ù½Ã ¼³Á¤ÇÑ´Ù. 
+		// í•´ë‹¹ ë§ˆì„ì•ˆì˜ êµ¬ì¡°ë¥¼ ë‹¤ì‹œ ì„¤ì •í•œë‹¤. 
 		//-------------------------------------------
 		pclMapManager->MakeLastMap(pclMsg->siVillageUnique);
 		
 		//-------------------------------------------
-		// ¸¶Áö¸·À¸·Î °Ç¹°À» »èÁ¦ÇÑ ½Ã°£À» ¾÷µ¥ÀÌÆ® ÇÑ´Ù. 
+		// ë§ˆì§€ë§‰ìœ¼ë¡œ ê±´ë¬¼ì„ ì‚­ì œí•œ ì‹œê°„ì„ ì—…ë°ì´íŠ¸ í•œë‹¤. 
 		//--------------------------------------------
-		// ¸¶À»ÀÇ villageunique ±Ù°Å·Î °Ç¹°ÀÇ Á¤º¸¸¦ ±¸ÇÑ´Ù. 
+		// ë§ˆì„ì˜ villageunique ê·¼ê±°ë¡œ ê±´ë¬¼ì˜ ì •ë³´ë¥¼ êµ¬í•œë‹¤. 
 		cltStrInfo* pclinfo = GetStrInfo( pclMsg->siVillageUnique , RANKTYPE_CITYHALL );
 		if(pclinfo == NULL)return ;
 		pclinfo->clCityhallStrInfo.siLastDestroyStrDate = pclMsg->siLastDestroyDateVary;
@@ -1269,8 +1269,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DESTROYSTRUCTURE( sPacketHeader *pPacket )
 			cltCharServer* pclchar = NULL; 
 			if(pclCM->IsValidID(pclMsg->usCharID))	pclchar = (cltCharServer*)pclCM->CR[pclMsg->usCharID];
 
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 11] // °Ç¹° Á¦°Å.
-			// param1 == ½½·Ô.  param2 == °Ç¼³ °Ç¹°. unique, param3 == Çà¼ö Å¸ÀÔ. param4 == °Ç¹°À» ÇØÃ¼ÇÑ ¸¶Áö¸· ½Ã°£.
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 11] // ê±´ë¬¼ ì œê±°.
+			// param1 == ìŠ¬ë¡¯.  param2 == ê±´ì„¤ ê±´ë¬¼. unique, param3 == í–‰ìˆ˜ íƒ€ì…. param4 == ê±´ë¬¼ì„ í•´ì²´í•œ ë§ˆì§€ë§‰ ì‹œê°„.
 			SendLog_WriteLogToDB(LOGCOMMAND_TYPE_STRUCTURE, LOGCOMMAND_INDEX_STRUCTURE_DESTROY, 
 				0, pclchar, NULL, pclMsg->siChiefPersonID, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
 				pclMsg->siSlot, pclMsg->siStructure, pclMsg->siRankType, pclMsg->siLastDestroyDateVary, 0, NULL, NULL);
@@ -1310,14 +1310,14 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CHANGECITYHALLPROFITMONEY( sPacketHeader *p
 
 	cltStrInfo *pStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_CITYHALL );
 
-	// ¼º°øÀÌ¸é °Ç¹° º¸À¯ÀÚ±İ °»½Å 
+	// ì„±ê³µì´ë©´ ê±´ë¬¼ ë³´ìœ ìê¸ˆ ê°±ì‹  
 	if( pclMsg->siResult == 1 ) {
 
 		if( pStrInfo )
 		{
 			pStrInfo->clCityhallStrInfo.clProfitMoney.Set( &pclMsg->clMoney );
 
-			// ´ë¸¶µµ ÀÌÀÍ±İÀÌ¸é ±â·ÏÇØÁØ´Ù.
+			// ëŒ€ë§ˆë„ ì´ìµê¸ˆì´ë©´ ê¸°ë¡í•´ì¤€ë‹¤.
 			switch(pclMsg->siReason)
 			{
 			case CHANGESTRMONEY_INSTANCEPROFIT:
@@ -1346,7 +1346,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_INFO( sPacketHeader *pPacket
 {
 	sDBResponse_GeneralMeetingInfo *pclMsg = (sDBResponse_GeneralMeetingInfo *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )			return;
 
 	cltCityHall *pclCityHall = (cltCityHall *)pclCityHallManager->pclStruct[ pclMsg->siVillageUnique ];
@@ -1374,12 +1374,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_INFO( sPacketHeader *pPacket
 
 }
 
-//[Ãß°¡ : È²Áø¼º 2008. 2. 21 => ÁÖÁÖÃÑÈ¸ ¹ßµ¿ ¼³Á¤ ¸¶À» °ü·Ã Ã³¸®ÇÔ¼ö DB->S ]
+//[ì¶”ê°€ : í™©ì§„ì„± 2008. 2. 21 => ì£¼ì£¼ì´íšŒ ë°œë™ ì„¤ì • ë§ˆì„ ê´€ë ¨ ì²˜ë¦¬í•¨ìˆ˜ DB->S ]
 void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_ON_OFF( sPacketHeader* pPacket )
 {
 	sDBResponse_GeneralMeeting_Suggest_On_Off *pclMsg = (sDBResponse_GeneralMeeting_Suggest_On_Off*)pPacket;
 	
-	if( 0 < pclMsg->m_siVillageUnique && MAX_VILLAGE_NUMBER > pclMsg->m_siVillageUnique )
+	if( 0 < pclMsg->m_siVillageUnique && MAX_VILLAGE_NUMBER > pclMsg->m_siVillageUnique && NULL != pclClient->pclVillageManager->pclVillageInfo[pclMsg->m_siVillageUnique] )
 	{
 		pclClient->pclVillageManager->pclVillageInfo[pclMsg->m_siVillageUnique]->clVillageVary.m_bGeneralMeetingSuggest = pclMsg->m_bGeneralMeeting_Suggest_On_Off;
 	}
@@ -1391,6 +1391,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_ON_OFF_LIST( sPacket
 	
 	for(SI32 Count = 0; Count < MAX_VILLAGE_NUMBER; ++Count)
 	{
+		if ( NULL == pclClient->pclVillageManager->pclVillageInfo[Count] ) continue;
 		pclClient->pclVillageManager->pclVillageInfo[Count]->clVillageVary.m_bGeneralMeetingSuggest = pclMsg->m_bGeneralMeeting_Suggest_On_Off_List[Count];
 	}
 }
@@ -1399,7 +1400,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_CHIEF( sPacketHeader
 {
 	sDBResponse_GeneralMeeting_SuggestChief *pclMsg = (sDBResponse_GeneralMeeting_SuggestChief *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )			return;
 
 	cltCityHall *pclCityHall = (cltCityHall *)pclCityHallManager->pclStruct[ pclMsg->siVillageUnique ];
@@ -1412,7 +1413,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_CHIEF( sPacketHeader
 
 	switch( pclMsg->siResult ) 
 	{
-		case 1:	// ¹ßÀÇ ¼º°ø 
+		case 1:	// ë°œì˜ ì„±ê³µ 
 			{
 				pclCityHall->clGeneralMeetingInfo.siVillageUnique	= pclMsg->siVillageUnique;
 				pclCityHall->clGeneralMeetingInfo.siMatterType		= 1;
@@ -1439,9 +1440,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_CHIEF( sPacketHeader
 
 				sendMsg.clGeneralMeetingInfo = pclCityHall->clGeneralMeetingInfo;
 
-				// ÇØ´ç ¸¶À»ÀÌ Á¤»ó »óÅÂÀÌ°í ´ëÇà¼ö°¡ ¾øÀ» ¶§
-				// Áï, ÆÄ»êÀ¸·Î °¥ °¡´É¼ºÀÌ ÀÖ´Â ¸¶À»ÀÏ ¶§¸¸ ÁÖÃÑ ¹ßÀÇ ¼º°ø½Ã ÇØÀÓ ÀÏÀÚ¸¦ °»½Å ÇÑ´Ù.
-				// ÇØÀÓÀÏÀ» ±âÁØÀ¸·Î ÆÄ»ê ¼±°í¸¦ ÇÏ°Ô µÈ´Ù.
+				// í•´ë‹¹ ë§ˆì„ì´ ì •ìƒ ìƒíƒœì´ê³  ëŒ€í–‰ìˆ˜ê°€ ì—†ì„ ë•Œ
+				// ì¦‰, íŒŒì‚°ìœ¼ë¡œ ê°ˆ ê°€ëŠ¥ì„±ì´ ìˆëŠ” ë§ˆì„ì¼ ë•Œë§Œ ì£¼ì´ ë°œì˜ ì„±ê³µì‹œ í•´ì„ ì¼ìë¥¼ ê°±ì‹  í•œë‹¤.
+				// í•´ì„ì¼ì„ ê¸°ì¤€ìœ¼ë¡œ íŒŒì‚° ì„ ê³ ë¥¼ í•˜ê²Œ ëœë‹¤.
 				cltStrInfo *pclStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_CITYHALL );
 
 				if( pclStrInfo != NULL )
@@ -1450,19 +1451,19 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_CHIEF( sPacketHeader
 					cltSimpleRank tmpSimpleRank;
 					tmpSimpleRank.Init();
 
-					// ´ëÇà¼ö°¡ ¾ø°í
-					if(pclrank == NULL || pclrank->clPerson.siPersonID == 0/*pclrank->clRank.siVillageUnique == 0 || pclrank->IsSame( &tmpSimpleRank ) == TRUE*/ ) // ÃÊ±âÈ­ °ª°ú °°´Ù´Â°ÍÀº ´ëÇà¼ö°¡ ¾ø´Â °ÍÀÌ¹Ç·Î
+					// ëŒ€í–‰ìˆ˜ê°€ ì—†ê³ 
+					if(pclrank == NULL || pclrank->clPerson.siPersonID == 0/*pclrank->clRank.siVillageUnique == 0 || pclrank->IsSame( &tmpSimpleRank ) == TRUE*/ ) // ì´ˆê¸°í™” ê°’ê³¼ ê°™ë‹¤ëŠ”ê²ƒì€ ëŒ€í–‰ìˆ˜ê°€ ì—†ëŠ” ê²ƒì´ë¯€ë¡œ
 					{
-						// Á¤»ó±â ÀÏ¶§¸¸ ÆÄ»ê ¼±°í ±âÁØÀÏÀ» À§ÇØ ÇØÀÓ ÀÏÀÚ °»½Å
+						// ì •ìƒê¸° ì¼ë•Œë§Œ íŒŒì‚° ì„ ê³  ê¸°ì¤€ì¼ì„ ìœ„í•´ í•´ì„ ì¼ì ê°±ì‹ 
 						if( pclStrInfo->clCityhallStrInfo.usCurStatus == CITYHALL_BEING_NORMAL )
 							pclStrInfo->clCityhallStrInfo.clResignDate.Set( &(((cltServer *)pclClient)->pclTime->clDate) );
 					}
 				}
 
-				// Å¬¶óÀÌ¾ğÆ®·Î Á¤º¸¸¦ º¸³½´Ù. 
+				// í´ë¼ì´ì–¸íŠ¸ë¡œ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤. 
 				if( pclCM->IsValidID(id) ) 
 				{
-					// ÁÖ½ÄÀ» ¾÷µ¥ÀÌÆ® ÇØÁØ´Ù.
+					// ì£¼ì‹ì„ ì—…ë°ì´íŠ¸ í•´ì¤€ë‹¤.
 					pclCM->CR[id]->pclCI->clStock.clInfo.Set( pclMsg->siVillageUnique, pclMsg->siStockAmount );
 					pclCM->CR[id]->SetUpdateSwitch( UPDATE_STOCK, true, 0 );
 
@@ -1470,17 +1471,17 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_CHIEF( sPacketHeader
 					pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
 				}
 
-				//cyj ÁÖÁÖÃÑÈ¸ ¹ßÀÇµÇÀÚ¸¶ÀÚ ´º½º ÀÚ¸·À¸·Î ¶ßµµ·Ï º¯°æ
+				//cyj ì£¼ì£¼ì´íšŒ ë°œì˜ë˜ìë§ˆì ë‰´ìŠ¤ ìë§‰ìœ¼ë¡œ ëœ¨ë„ë¡ ë³€ê²½
 				dwSpecialNews = CurrentClock + 60001;
 				dwGeneralMeetingNewsMin = sTime.wMinute + GENERALMEETING_NEWS_INTERVAL;
 
 				// LEEKH MODIFY 2007.10.25
 				if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 				{
-					// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 18] // ÁÖÁÖÃÑÈ¸ ¹ßÀÇ. (È®ÀÎÇÊ¿ä : Á¤º¸°¡ ºÎÁ·ÇÑÁö.)
-					// param1 == ¸¶À»ÀÇ ÃÑ ÁÖ½Ä¼ö, param2 == ¹ßÀÇÀÚÀÇ ÇØ´ç ¸¶À» º¸À¯ÁÖ½Ä¼ö.
-					// pszCharParam1 == ½ÃÀÛ½Ã°£, 
-					// pszCharParam2 == Á¾·á½Ã°£. 
+					// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 18] // ì£¼ì£¼ì´íšŒ ë°œì˜. (í™•ì¸í•„ìš” : ì •ë³´ê°€ ë¶€ì¡±í•œì§€.)
+					// param1 == ë§ˆì„ì˜ ì´ ì£¼ì‹ìˆ˜, param2 == ë°œì˜ìì˜ í•´ë‹¹ ë§ˆì„ ë³´ìœ ì£¼ì‹ìˆ˜.
+					// pszCharParam1 == ì‹œì‘ì‹œê°„, 
+					// pszCharParam2 == ì¢…ë£Œì‹œê°„. 
 					TCHAR str[2][50];
 					ZeroMemory(str, sizeof(str));
 					
@@ -1509,19 +1510,19 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_CHIEF( sPacketHeader
 			}
 			break;
 
-		case 2: // ÀÌ¹Ì ÁÖÁÖÃÑÈ¸°¡ ÁøÇà ÁßÀÓ 
+		case 2: // ì´ë¯¸ ì£¼ì£¼ì´íšŒê°€ ì§„í–‰ ì¤‘ì„ 
 			{
 				returnval = SRVAL_GENERALMEETING_FAIL_SUGGEST_ALEADY;
 			}
 			break;
 
-		case 3: // ¹ßÀÇÀÚÀÇ ¸¶À» º¸À¯ ÁÖ½Ä¼Ò°¡ 3%¹Ì¸¸ÀÌ´Ù
+		case 3: // ë°œì˜ìì˜ ë§ˆì„ ë³´ìœ  ì£¼ì‹ì†Œê°€ 3%ë¯¸ë§Œì´ë‹¤
 			{
 				returnval = SRVAL_GENERALMEETING_FAIL_SUGGEST_NOTENOUGHSTOCK;
 			}
 			break;
 
-		case 4:	// ´ëÇà¼ö ÈÄº¸ÀÚ·Î ÁöÁ¤µÈ Ä³¸¯ÅÍ¸íÀÌ Àß¸øµÇ¾ú´Ù 
+		case 4:	// ëŒ€í–‰ìˆ˜ í›„ë³´ìë¡œ ì§€ì •ëœ ìºë¦­í„°ëª…ì´ ì˜ëª»ë˜ì—ˆë‹¤ 
 			{
 				returnval = SRVAL_GENERALMEETING_FAIL_SUGGEST_WRONGCANDIDATE;
 			}
@@ -1548,7 +1549,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_VOTE( sPacketHeader *pPacket
 {
 	sDBResponse_GeneralMeeting_Vote *pclMsg = (sDBResponse_GeneralMeeting_Vote *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )			return;
 
 	SI32 returnval = SRVAL_GENERALMEETING_FAIL_VOTE;
@@ -1571,19 +1572,19 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_VOTE( sPacketHeader *pPacket
 		sendMsg.clGeneralMeetingInfo = pclCityHall->clGeneralMeetingInfo;
 
 
-		// Å¬¶óÀÌ¾ğÆ®·Î Á¤º¸¸¦ º¸³½´Ù. 
+		// í´ë¼ì´ì–¸íŠ¸ë¡œ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤. 
 		if( pclCM->IsValidID(id) ) 
 		{	
 			cltMsg clMsg(GAMEMSG_RESPONSE_GENERALMEETING_INFO, sizeof( sendMsg ), (BYTE*)&sendMsg );
 			pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
 		}
 
-		// ÅõÇ¥¼ö°¡ 51%ÀÌ»óÀÌ¸é ÁÖÁÖÃÑÈ¸¸¦ Á¾·áÇÑ´Ù 
+		// íˆ¬í‘œìˆ˜ê°€ 51%ì´ìƒì´ë©´ ì£¼ì£¼ì´íšŒë¥¼ ì¢…ë£Œí•œë‹¤ 
 		SI32 agree, opposit, total, notparticipate;
 		
-		agree			= pclCityHall->clGeneralMeetingInfo.GetTotalAgree();			//Âù¼º
-		opposit			= pclCityHall->clGeneralMeetingInfo.GetTotalOpposition();		//¹İ´ë.
-		notparticipate	= pclCityHall->clGeneralMeetingInfo.GetTotalNotParticipate();	//ÅõÇ¥Âü ¼®¹İ´ëÀÎ¿ø.
+		agree			= pclCityHall->clGeneralMeetingInfo.GetTotalAgree();			//ì°¬ì„±
+		opposit			= pclCityHall->clGeneralMeetingInfo.GetTotalOpposition();		//ë°˜ëŒ€.
+		notparticipate	= pclCityHall->clGeneralMeetingInfo.GetTotalNotParticipate();	//íˆ¬í‘œì°¸ ì„ë°˜ëŒ€ì¸ì›.
 		total			= pclCityHall->clGeneralMeetingInfo.siTotalStock;
 
 		if (notparticipate >= total) 
@@ -1606,8 +1607,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_VOTE( sPacketHeader *pPacket
 		} 
 		else if( total >= opposit && opposit >= (total * 0.5) ) 
 		{
-			//ÅõÇ¥ÀÎ¿øÀÇ ÀüºÎ°¡ ¹İ´ë¸¦ ÇÏ°Å³ª Á¤È®ÇÏ°Ô 50%¼¾Æ®ÀÇ ÁÖÁÖ°¡ ¹İ´ë¸¦ ÇÒ°æ¿ì
-			//ÀÓ¿ëÀÌ ¾ÈµÇµµ·Ï ¼ö½ÄÀ» Á¶Á¤ÇÏ¿´½À´Ï´Ù. [2007.07.10 ¼º¿õ.]
+			//íˆ¬í‘œì¸ì›ì˜ ì „ë¶€ê°€ ë°˜ëŒ€ë¥¼ í•˜ê±°ë‚˜ ì •í™•í•˜ê²Œ 50%ì„¼íŠ¸ì˜ ì£¼ì£¼ê°€ ë°˜ëŒ€ë¥¼ í• ê²½ìš°
+			//ì„ìš©ì´ ì•ˆë˜ë„ë¡ ìˆ˜ì‹ì„ ì¡°ì •í•˜ì˜€ìŠµë‹ˆë‹¤. [2007.07.10 ì„±ì›….]
 			switch( pclCityHall->clGeneralMeetingInfo.siMatterType ) 
 			{
 				case 1:
@@ -1623,8 +1624,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_VOTE( sPacketHeader *pPacket
 		// LEEKH MODIFY 2007.10.25
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 10] // ÁÖÁÖÃÑÈ¸ ÅõÇ¥
-			// param1 == ÅõÇ¥Å¸ÀÔ.
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 10] // ì£¼ì£¼ì´íšŒ íˆ¬í‘œ
+			// param1 == íˆ¬í‘œíƒ€ì….
 			SendLog_WriteLogToDB(LOGCOMMAND_TYPE_GENERALMEETING, LOGCOMMAND_INDEX_GENERALMEETING_VOTE, 
 				0, (cltCharServer*)pclCM->CR[id], NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
 				pclMsg->siVoteType, 0, 0, 0, 0, NULL, NULL);
@@ -1641,7 +1642,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_ACCEPTCANDIDATE( sPacketHead
 {
 	sDBResponse_GeneralMeeting_AcceptCandidate *pclMsg = (sDBResponse_GeneralMeeting_AcceptCandidate *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )			return;
 
 	SI32 id = pclMsg->usCharID;
@@ -1654,10 +1655,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_ACCEPTCANDIDATE( sPacketHead
 
 		pclCityHall->clGeneralMeetingInfo.siAcceptCandidate = 1;
 
-		//KHY - 1115 - ÁÖÁÖÃÑÈ¸ ¹ßµ¿ ½ÃÁ¡ º¯°æ. -
-		//[Áø¼º] DB¿¡ ÀúÀåµÈ ½Ã°£À» ´Ù½Ã ¼¼ÆÃ. ÀÌ¹Ì µÇÀÖÁö¸¸ ¤»¤» => 2008-7-21
-		//pclCityHall->clGeneralMeetingInfo.clStartDate.MakeFullDateFromDateVary( pclMsg->siStartDate );	// DB¿¡¼­ ¾ÈÁà~ T.T
-		pclCityHall->clGeneralMeetingInfo.clCloseDate.Set( &pclMsg->clCloseDate ); // ÅõÇ¥Á¾·á ³²Àº ½Ã°£.
+		//KHY - 1115 - ì£¼ì£¼ì´íšŒ ë°œë™ ì‹œì  ë³€ê²½. -
+		//[ì§„ì„±] DBì— ì €ì¥ëœ ì‹œê°„ì„ ë‹¤ì‹œ ì„¸íŒ…. ì´ë¯¸ ë˜ìˆì§€ë§Œ ã…‹ã…‹ => 2008-7-21
+		//pclCityHall->clGeneralMeetingInfo.clStartDate.MakeFullDateFromDateVary( pclMsg->siStartDate );	// DBì—ì„œ ì•ˆì¤˜~ T.T
+		pclCityHall->clGeneralMeetingInfo.clCloseDate.Set( &pclMsg->clCloseDate ); // íˆ¬í‘œì¢…ë£Œ ë‚¨ì€ ì‹œê°„.
 
 		if( pclCM->IsValidID(id) ) 
 		{
@@ -1686,7 +1687,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_ACCEPTCANDIDATE( sPacketHead
 			{
 				if (pclCityHall)
 				{
-					// ÁÖÁÖÃÑÈ¸ °³ÃÖ ÁßÀÎ ¸¶À»ÀÇ ÁÖÁÖ ÀÌ¶ó¸é,
+					// ì£¼ì£¼ì´íšŒ ê°œìµœ ì¤‘ì¸ ë§ˆì„ì˜ ì£¼ì£¼ ì´ë¼ë©´,
 					cltGameMsgResponse_GeneralMeetingLetter sendMsg;
 
 					if(    pclCityHall->clGeneralMeetingInfo.clVoter[ j ].siPersonID    == pclCM->CR[charid]->pclCI->GetPersonID()
@@ -1702,7 +1703,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_ACCEPTCANDIDATE( sPacketHead
 
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 10] // ÁÖÁÖÃÑÈ¸ µ¿ÀÇ
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 10] // ì£¼ì£¼ì´íšŒ ë™ì˜
 			cltCharServer* pclchar = NULL;
 			if(pclCM->IsValidID(id))		pclchar = (cltCharServer*)pclCM->CR[id];
 
@@ -1717,7 +1718,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_CLOSE_CHIEF( sPacketHeader *
 {
 	sDBResponse_GeneralMeeting_CloseChief *pclMsg = (sDBResponse_GeneralMeeting_CloseChief *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )			
 		return;
 
@@ -1730,15 +1731,15 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_CLOSE_CHIEF( sPacketHeader *
 
 		pclCityHall->clGeneralMeetingInfo.siMatterType = 0;
 
-		//[Áø¼º] ÃëÀÓ Âù¼º. => 2008-7-21
+		//[ì§„ì„±] ì·¨ì„ ì°¬ì„±. => 2008-7-21
 		if( pclMsg->siVoteResult == 1 ) 
 		{
-			// ÃëÀÓ ÀÏÀÚ¸¦ °»½Å ÇÑ´Ù 
+			// ì·¨ì„ ì¼ìë¥¼ ê°±ì‹  í•œë‹¤ 
 			cltStrInfo *pclStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_CITYHALL );
 			pclStrInfo->clCityhallStrInfo.clChiefDate.Set( &pclMsg->clDate );
 
 
-			// ½ÅºĞÀ» ¾÷µ¥ÀÌÆ® ÇÑ´Ù. 
+			// ì‹ ë¶„ì„ ì—…ë°ì´íŠ¸ í•œë‹¤. 
 			SI32 personid = pclMsg->siChiefPersonID;
 
 			cltSimpleRank newrank;
@@ -1750,7 +1751,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_CLOSE_CHIEF( sPacketHeader *
 			if(personid)
 			{
 				//---------------------------------------------
-				// ÀÓ¸íµÉ »ç¶÷ÀÌ ±âÁ¸¿¡ ´Ù¸¥ ½ÅºĞÀ» °¡Áö°í ÀÖ¾ú´Ù¸é ÇØÁ¦ÇÑ´Ù 
+				// ì„ëª…ë  ì‚¬ëŒì´ ê¸°ì¡´ì— ë‹¤ë¥¸ ì‹ ë¶„ì„ ê°€ì§€ê³  ìˆì—ˆë‹¤ë©´ í•´ì œí•œë‹¤ 
 				//---------------------------------------------
 				cltRank *pclTempRank = pclRankManager->GetRankInfo( pclMsg->siChiefPersonID );
 
@@ -1760,21 +1761,21 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_CLOSE_CHIEF( sPacketHeader *
 				}
 
 				//---------------------------------------------
-				// ±âÁ¸ ½ÅºĞÀÇ »ç¿ëÀÚ¸¦ È®º¸ÇÑ´Ù. 
+				// ê¸°ì¡´ ì‹ ë¶„ì˜ ì‚¬ìš©ìë¥¼ í™•ë³´í•œë‹¤. 
 				//---------------------------------------------
 				cltRank* pclrank = pclRankManager->GetRank( RANKTYPE_CITYHALL, pclMsg->siVillageUnique );
 				cltRank cloldrank;
 				cloldrank.Set(pclrank);
 
 				//---------------------------------------------------------------------------------
-				// ±âÁ¸ ½ÅºĞÀÚ¿Í »õ·Î¿î ½ÅºĞÀÚ°¡ ´Ù¸£´Ù¸é ÇØ°í´çÇÑ °ÍÀÌ¹Ç·Î ÂÊÁö¸¦ º¸³» Åëº¸ÇÑ´Ù. 
+				// ê¸°ì¡´ ì‹ ë¶„ìì™€ ìƒˆë¡œìš´ ì‹ ë¶„ìê°€ ë‹¤ë¥´ë‹¤ë©´ í•´ê³ ë‹¹í•œ ê²ƒì´ë¯€ë¡œ ìª½ì§€ë¥¼ ë³´ë‚´ í†µë³´í•œë‹¤. 
 				//---------------------------------------------------------------------------------
 				SI32 oldpersonid = cloldrank.clPerson.GetPersonID();
 				if(oldpersonid != personid)
 				{
 					cltLetterMsg_Fire clletter( &cloldrank.clRank,&pclTime->clDate);
 
-					// ÂÊÁö¸¦ DB³ª Å¬¶óÀÌ¾ğÆ®¿¡°Ô º¸³½´Ù. 
+					// ìª½ì§€ë¥¼ DBë‚˜ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ë³´ë‚¸ë‹¤. 
 					SendLetterMsg(oldpersonid, (cltLetterHeader*)&clletter);
 					
 					SI32 oldmayorid = pclCM->GetIDFromPersonID(oldpersonid);
@@ -1787,15 +1788,15 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_CLOSE_CHIEF( sPacketHeader *
 				
 
 				//-------------------------------------------
-				// ½ÅºĞÀ» ¾÷µ¥ÀÌÆ® ÇÑ´Ù. 
+				// ì‹ ë¶„ì„ ì—…ë°ì´íŠ¸ í•œë‹¤. 
 				//-------------------------------------------
 				pclRankManager->SetRank(&newrank, &newperson);
 				
 				//-------------------------------------------
-				// ÀÓ¸íµÈ »ç¶÷¿¡°Ô ÂÊÁö¸¦ º¸³½´Ù. 
+				// ì„ëª…ëœ ì‚¬ëŒì—ê²Œ ìª½ì§€ë¥¼ ë³´ë‚¸ë‹¤. 
 				//-------------------------------------------
 				cltLetterMsg_BeRank clletter( &newrank,&pclTime->clDate);
-				// ÂÊÁö¸¦ DB³ª Å¬¶óÀÌ¾ğÆ®¿¡°Ô º¸³½´Ù. 
+				// ìª½ì§€ë¥¼ DBë‚˜ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ë³´ë‚¸ë‹¤. 
 				SI32 letterid = SendLetterMsg(personid, (cltLetterHeader*)&clletter);
 				if(pclCM->IsValidID(letterid))
 				{
@@ -1805,7 +1806,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_CLOSE_CHIEF( sPacketHeader *
 				
 			}
 		}
-		//[Áø¼º] ÃëÀÓ ¹İ´ë. => 2008-7-21
+		//[ì§„ì„±] ì·¨ì„ ë°˜ëŒ€. => 2008-7-21
 		else
 		{
 			cltCityHall *pclCityHall = (cltCityHall *)pclCityHallManager->pclStruct[ pclMsg->siVillageUnique ];
@@ -1819,8 +1820,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_CLOSE_CHIEF( sPacketHeader *
 		// LEEKH MODIFY 2007.10.25
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 18] // ÁÖÁÖÃÑÈ¸ Á¾·á.
-			// pszParam1 == °ÔÀÓ½Ã°£.
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 18] // ì£¼ì£¼ì´íšŒ ì¢…ë£Œ.
+			// pszParam1 == ê²Œì„ì‹œê°„.
 			TCHAR szCharParam1[50] = {'\0', };
 			StringCchPrintf(szCharParam1, sizeof(szCharParam1), TEXT("%03d-%02d-%02d %02d:%02d"), 
 				pclMsg->clDate.uiYear, 
@@ -1845,11 +1846,11 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_CLOSE_CHIEF( sPacketHeader *
 	}
 }
 
-void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SETVOTERSTATE( sPacketHeader *pPacket )//±â±Ç»óÈ²Ãß°¡ÇÊ¿ä.
+void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SETVOTERSTATE( sPacketHeader *pPacket )//ê¸°ê¶Œìƒí™©ì¶”ê°€í•„ìš”.
 {
 	sDBResponse_GeneralMeeting_SetVoterState *pclMsg = (sDBResponse_GeneralMeeting_SetVoterState *)pPacket;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siVillageUnique <= 0 || pclMsg->siVillageUnique >= MAX_VILLAGE_NUMBER )			return;
 
 	SI32 id = pclMsg->usCharID;
@@ -1873,7 +1874,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SETVOTERSTATE( sPacketHeader
 		if( pCityHall->clGeneralMeetingInfo.siMatterType == 1 &&
 			pCityHall->clGeneralMeetingInfo.siAcceptCandidate == 1 ) 
 		{
-			// ÁÖÁÖÃÑÈ¸ ÁßÀÌ¶ó¸é,
+			// ì£¼ì£¼ì´íšŒ ì¤‘ì´ë¼ë©´,
 			for( int j = 0; j < 100; ++j )
 			{
 				if( pCityHall->clGeneralMeetingInfo.clVoter[ j ].siPersonID == pclMsg->siPersonID && 
@@ -1893,12 +1894,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SETVOTERSTATE( sPacketHeader
 				sDBRequest_GeneralMeeting_CloseChief sendMsg( pclMsg->siVillageUnique, 2, &pclTime->clDate );
 				pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
 			}
-		}//ÁÖÁÖÃÑÈ¸°¡ ÁøÇàÁßÀÌ°í 50%ÀÌ»óÀÌ ÅõÇ¥±â±ÇÇÏ¸é ÅõÇ¥Á¾·á[2007.07.30 ¼Õ¼º¿õ]
+		}//ì£¼ì£¼ì´íšŒê°€ ì§„í–‰ì¤‘ì´ê³  50%ì´ìƒì´ íˆ¬í‘œê¸°ê¶Œí•˜ë©´ íˆ¬í‘œì¢…ë£Œ[2007.07.30 ì†ì„±ì›…]
 
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 10] // ÁÖÁÖÃÑÈ¸ Âü¿© ¿©ºÎ¸¦ ¼³Á¤ÇÑ´Ù
-			// param1 == Âü¿©¿©ºÎ
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 10] // ì£¼ì£¼ì´íšŒ ì°¸ì—¬ ì—¬ë¶€ë¥¼ ì„¤ì •í•œë‹¤
+			// param1 == ì°¸ì—¬ì—¬ë¶€
 			cltCharServer* pclchar = NULL;
 			if(pclCM->IsValidID(id))	pclchar = (cltCharServer*)pclCM->CR[id];
 			SendLog_WriteLogToDB(LOGCOMMAND_TYPE_GENERALMEETING, LOGCOMMAND_INDEX_GENERALMEETING_VOTERSTATESET, 
@@ -1913,7 +1914,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GENERALMEETING_SETVOTERSTATE( sPacketHeader
 	}
 }
 
-// ¸¶À» »ó´ÜÀÇ DB »óÅÂ Á¤º¸¸¦ °»½ÅÇÑÈÄ Ã³¸®ÇÑ´Ù.
+// ë§ˆì„ ìƒë‹¨ì˜ DB ìƒíƒœ ì •ë³´ë¥¼ ê°±ì‹ í•œí›„ ì²˜ë¦¬í•œë‹¤.
 //#if defined(_CITYHALL_BANKRUPTCY)
 void cltServer::DoMsg_DBMSG_RESPONSE_CITYHALL_STATE_CHANGED( sPacketHeader *pPacket )
 {
@@ -1926,9 +1927,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CITYHALL_STATE_CHANGED( sPacketHeader *pPac
 	{
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
-			// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 10] // ¸¶À» »óÅÂ º¯°æ.							
-			// param1 == ÀÌÀü»óÅÂ. 
-			// param2 == ÇöÀç»óÅÂ.
+			// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 10] // ë§ˆì„ ìƒíƒœ ë³€ê²½.							
+			// param1 == ì´ì „ìƒíƒœ. 
+			// param2 == í˜„ì¬ìƒíƒœ.
 			SendLog_WriteLogToDB(LOGCOMMAND_TYPE_CITYHALL, LOGCOMMAND_INDEX_CITYHALL_SATATECHANGE, 
 								0, NULL, NULL, 0, 0, 0, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
 								pclMsg->usPrevStatus, pclMsg->usCurStatus, 0, 0, 0, NULL, NULL);
@@ -1939,7 +1940,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CITYHALL_STATE_CHANGED( sPacketHeader *pPac
 	{
 		switch( pclMsg->usCurStatus )
 		{
-		case 	CITYHALL_BEING_BANKRUPT	:		// DB¿¡ ¸¶À» ÆÄ»ê »óÅÂ ÀúÀå ¿Ï·á
+		case 	CITYHALL_BEING_BANKRUPT	:		// DBì— ë§ˆì„ íŒŒì‚° ìƒíƒœ ì €ì¥ ì™„ë£Œ
 			{
 				if( pclMsg->usPrevStatus != CITYHALL_BEING_NORMAL )
 				{
@@ -1948,16 +1949,16 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CITYHALL_STATE_CHANGED( sPacketHeader *pPac
 				}
                 pclStrInfo->clCityhallStrInfo.usCurStatus = CITYHALL_BEING_BANKRUPT;
 
-				// Æ¯Á¤ ÁÖÁÖ µé¿¡°Ô ¾Ë¸²
-				// ÇØ´ç ÁÖÁÖµéÀÇ PersonID¸¦ DB¿¡ ¿äÃ»ÇÑ´Ù. => Letter Msg·Î ¾Ë¸²
+				// íŠ¹ì • ì£¼ì£¼ ë“¤ì—ê²Œ ì•Œë¦¼
+				// í•´ë‹¹ ì£¼ì£¼ë“¤ì˜ PersonIDë¥¼ DBì— ìš”ì²­í•œë‹¤. => Letter Msgë¡œ ì•Œë¦¼
 				sDBRequest_Notify_Cityhall_Bankruptcy clMsg( pclMsg->siVillageUnique, cltLetterMsg_VillageNameAndDate::LETTERTYPE_CITYHALLBANKRUPTED );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
 
 			}
 			break;
-		case 	CITYHALL_BEING_INITIALIZED	:		// DB¿¡ ¸¶À» ÃÊ±âÈ­ »óÅÂ ÀúÀå ¿Ï·á
+		case 	CITYHALL_BEING_INITIALIZED	:		// DBì— ë§ˆì„ ì´ˆê¸°í™” ìƒíƒœ ì €ì¥ ì™„ë£Œ
 			{
-				// ¸¶À» ÁÖ½ÄÀÌ ÀüºÎ ÃÊ±âÈ­ µÇ¾ß ºñ·Î¼Ò »ó´Ü »óÅÂ°¡ ÃÊ±âÈ­ µÈ´Ù.
+				// ë§ˆì„ ì£¼ì‹ì´ ì „ë¶€ ì´ˆê¸°í™” ë˜ì•¼ ë¹„ë¡œì†Œ ìƒë‹¨ ìƒíƒœê°€ ì´ˆê¸°í™” ëœë‹¤.
 				if ( pclStrInfo->clCityhallStrInfo.siTotalStockAmount != 0 )
 				{
 					pclStrInfo->clCityhallStrInfo.usCurStatus = CITYHALL_BEING_BANKRUPT;
@@ -1975,7 +1976,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CITYHALL_STATE_CHANGED( sPacketHeader *pPac
 				return;
 			}
 			break;
-		case 	CITYHALL_BEING_STABLE		:		// DB¿¡ ¸¶À» ¾ÈÁ¤±â »óÅÂ ÀúÀå ¿Ï·á , ¾ÈÁ¤±â¿¡¼­ºÎÅÍ´Â ÁÖ½Ä °ø¸ğ ¹× ÁÖ½Ä ¼ÒÀ¯°¡ °¡´ÉÇÏ´Ù.
+		case 	CITYHALL_BEING_STABLE		:		// DBì— ë§ˆì„ ì•ˆì •ê¸° ìƒíƒœ ì €ì¥ ì™„ë£Œ , ì•ˆì •ê¸°ì—ì„œë¶€í„°ëŠ” ì£¼ì‹ ê³µëª¨ ë° ì£¼ì‹ ì†Œìœ ê°€ ê°€ëŠ¥í•˜ë‹¤.
 			{
 				if( pclMsg->usPrevStatus != CITYHALL_BEING_INITIALIZED )
 				{
@@ -1986,9 +1987,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CITYHALL_STATE_CHANGED( sPacketHeader *pPac
 				pclStrInfo->clCityhallStrInfo.usCurStatus = CITYHALL_BEING_STABLE;
 			}
 			break;
-		case 	CITYHALL_BEING_NORMAL		:		// DB¿¡ ¸¶À» Á¤»ó »óÅÂ ÀúÀå ¿Ï·á
+		case 	CITYHALL_BEING_NORMAL		:		// DBì— ë§ˆì„ ì •ìƒ ìƒíƒœ ì €ì¥ ì™„ë£Œ
 			{
-				// Á¤»ó => Á¤»óÀ¸·Î ¹Ù²ğ °æ¿ì´Â ÀÌ¸®·Î ¾È¿Â´Ù..
+				// ì •ìƒ => ì •ìƒìœ¼ë¡œ ë°”ë€” ê²½ìš°ëŠ” ì´ë¦¬ë¡œ ì•ˆì˜¨ë‹¤..
 				if( pclMsg->usPrevStatus != CITYHALL_BEING_STABLE )
 				{
                     pclStrInfo->clCityhallStrInfo.usCurStatus = CITYHALL_BEING_STABLE;					
@@ -2000,18 +2001,18 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CITYHALL_STATE_CHANGED( sPacketHeader *pPac
 			break;
 		}
 	}
-	else	// error ¹ß»ı½Ã »ó´Ü »óÅÂ¸¦ ÀÌÀü »óÅÂ·Î µÇµ¹¸²
+	else	// error ë°œìƒì‹œ ìƒë‹¨ ìƒíƒœë¥¼ ì´ì „ ìƒíƒœë¡œ ë˜ëŒë¦¼
 	{
-		// DB¿¡ ÀúÀåµÈ »óÅÂ¿Í ÀÌÀü »óÅÂ°¡ ´Ù¸£´Ù¸é
-		// pclMsg->usCurStatus : DB¿¡ ½ÇÁ¦ ÀúÀåµÈ ÀÌÀü °ªÀÌ ¸®ÅÏ
-		// pclMsg->usPrevStatus : ¼­¹ö¿¡¼­ º¸³½ usPrevStatus°¡ ±×´ë·Î ¸®ÅÏµÊ
+		// DBì— ì €ì¥ëœ ìƒíƒœì™€ ì´ì „ ìƒíƒœê°€ ë‹¤ë¥´ë‹¤ë©´
+		// pclMsg->usCurStatus : DBì— ì‹¤ì œ ì €ì¥ëœ ì´ì „ ê°’ì´ ë¦¬í„´
+		// pclMsg->usPrevStatus : ì„œë²„ì—ì„œ ë³´ë‚¸ usPrevStatusê°€ ê·¸ëŒ€ë¡œ ë¦¬í„´ë¨
 		pclStrInfo->clCityhallStrInfo.usCurStatus = pclMsg->usCurStatus;
 	}
 }
 //#endif
 
 //#if defined(_CITYHALL_BANKRUPTCY)
-// 1¹ø¸¸ °øÁö
+// 1ë²ˆë§Œ ê³µì§€
 void cltServer::DoMsg_DBMSG_RESPONSE_NOTIFY_CITYHALL_BANKRUPTCY( sPacketHeader *pPacket )
 {
 	sDBReponse_Notify_Cityhall_Bankruptcy *pclMsg = (sDBReponse_Notify_Cityhall_Bankruptcy *)pPacket;
@@ -2026,19 +2027,19 @@ void cltServer::DoMsg_DBMSG_RESPONSE_NOTIFY_CITYHALL_BANKRUPTCY( sPacketHeader *
 			{
 			case cltLetterMsg_VillageNameAndDate::LETTERTYPE_CITYHALLBANKRUPTCY_ALERT:
 				{
-					// 6°³¿ù ÈÄ ÆÄ»ê ÇÔÀ» Åëº¸
+					// 6ê°œì›” í›„ íŒŒì‚° í•¨ì„ í†µë³´
 					cltDate cldate;
 					cldate.Set( &(pclTime->clDate) );
 					cldate.AddMonth( CITYHALL_BANKRUPTCY_NOTIFY_AFTER_MONTHS );
 
-					// ÇØ´ç ½Ã°¢¿¡ ÆÄ»ê ¿¹Á¤ÀÓÀ» °øÁöÇÔ
+					// í•´ë‹¹ ì‹œê°ì— íŒŒì‚° ì˜ˆì •ì„ì„ ê³µì§€í•¨
 					cltLetterMsg_VillageNameAndDate clletter( pclMsg->siVillageUnique, &cldate, cltLetterMsg_VillageNameAndDate::LETTERTYPE_CITYHALLBANKRUPTCY_ALERT );
 					SendLetterMsg(pclMsg->siPersonID[ i ], (cltLetterHeader*)&clletter );
 				}
 				break;
 			case cltLetterMsg_VillageNameAndDate::LETTERTYPE_CITYHALLBANKRUPTED:
 				{
-					// ÇöÀç ½Ã°¢À¸·Î ÆÄ»êÇÏ¿© ÁõÀÚ ÀÔÂû ÁÖ½Ä º¸»ó ÇßÀ½À» ÅëÁö
+					// í˜„ì¬ ì‹œê°ìœ¼ë¡œ íŒŒì‚°í•˜ì—¬ ì¦ì ì…ì°° ì£¼ì‹ ë³´ìƒ í–ˆìŒì„ í†µì§€
 					cltLetterMsg_VillageNameAndDate clletter( pclMsg->siVillageUnique, &(pclTime->clDate), cltLetterMsg_VillageNameAndDate::LETTERTYPE_CITYHALLBANKRUPTED );
 					SendLetterMsg(pclMsg->siPersonID[ i ], (cltLetterHeader*)&clletter );
 				}
@@ -2061,7 +2062,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DONATEVILLAGEMONEY( sPacketHeader *pPacket 
 
 	cltStrInfo *pStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_CITYHALL );
 
-	// ¼º°øÀÌ¸é °Ç¹° º¸À¯ÀÚ±İ °»½Å 
+	// ì„±ê³µì´ë©´ ê±´ë¬¼ ë³´ìœ ìê¸ˆ ê°±ì‹  
 	if( pStrInfo )
 	{
 		pclCM->CR[id]->pclCI->clIP.SetMoney( pclMsg->siChangedMyMoney );
@@ -2084,9 +2085,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DONATEVILLAGEMONEY( sPacketHeader *pPacket 
 
 		//if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		//{
-		//	// [·Î±×Ãß°¡ : È²Áø¼º 2007. 10. 18] // °üÃ» º¸À¯ÀÚ±İ ÀÔÃâ±İ ³»¿ª.				
-		//	// param1 == ÀÔÃâ±İ ±İ¾×, param2 == »ó´Üº¸À¯ÀÚ±İ, pszParam1 == ½Ã°£.
-		//	// charparam1 == °ÔÀÓ½Ã°£
+		//	// [ë¡œê·¸ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 18] // ê´€ì²­ ë³´ìœ ìê¸ˆ ì…ì¶œê¸ˆ ë‚´ì—­.				
+		//	// param1 == ì…ì¶œê¸ˆ ê¸ˆì•¡, param2 == ìƒë‹¨ë³´ìœ ìê¸ˆ, pszParam1 == ì‹œê°„.
+		//	// charparam1 == ê²Œì„ì‹œê°„
 		//	TCHAR szCharParam1[50];
 		//	StringCchPrintf(szCharParam1, sizeof(szCharParam1), TEXT("%03d-%02d-%02d %02d:%02d"), 
 		//																pclTime->clDate.uiYear, 
@@ -2125,7 +2126,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DONATEMEMBERLIST( sPacketHeader *pPacket )
 	cltMsg clMsg(GAMEMSG_RESPONSE_DONATEMEMBERLIST, sizeof( clDonateMemberList ), (BYTE*)&clDonateMemberList );
 	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
 }
-// ÆÄ»ê ÈÄ ¸¶À» ¿©·¯ Á¤º¸ ÃÊ±âÈ­´Â ¼­¹ö Á¡°Ë½Ã ¼öÀÛ¾÷À¸·Î ÇÑ´Ù.
+// íŒŒì‚° í›„ ë§ˆì„ ì—¬ëŸ¬ ì •ë³´ ì´ˆê¸°í™”ëŠ” ì„œë²„ ì ê²€ì‹œ ìˆ˜ì‘ì—…ìœ¼ë¡œ í•œë‹¤.
 //void cltServer::DoMsg_DBMSG_RESPONSE_VILLAGE_INITIALIZATION( sPacketHeader *pPacket )
 //{
 //	sDBRepose_Village_Initialization *pclMsg = (sDBRepose_Village_Initialization*)pPacket;
@@ -2138,7 +2139,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DONATEMEMBERLIST( sPacketHeader *pPacket )
 //
 //		switch( pclMsg->usCurStatus )
 //		{
-//		case 	CITYHALL_HAS_BEEN_INITIALIZED	:		// DB¿¡ ¸¶À» ÆÄ»ê »óÅÂ ÀúÀå ¿Ï·á
+//		case 	CITYHALL_HAS_BEEN_INITIALIZED	:		// DBì— ë§ˆì„ íŒŒì‚° ìƒíƒœ ì €ì¥ ì™„ë£Œ
 //			{
 //				pclStrInfo->clCityhallStrInfo.usCurStatus = CITYHALL_BEING_INITIALIZED;
 //			}
@@ -2199,7 +2200,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_INSERTMATERIAL( sPacketHeader *pPacke
 							szCharParam1, szCharParam2);
 	}
 
-	// [Ãá±â] ¿£Æç¸®½º¾Õ ¿ùµå Æ®¸®ÀÇ °æ¿ì¿¡´Â Àç·á °¹¼öÀÇ À¯¹«¸¦ µûÁ®¼­ Àç·á°¡ ´Ù Ã¤¿öÁ³À¸¸é ¿Ï·á ¸Ş½ÃÁö¸¦ ¿äÃ»ÇÑ´Ù.
+	// [ì¶˜ê¸°] ì—”í ë¦¬ìŠ¤ì• ì›”ë“œ íŠ¸ë¦¬ì˜ ê²½ìš°ì—ëŠ” ì¬ë£Œ ê°¯ìˆ˜ì˜ ìœ ë¬´ë¥¼ ë”°ì ¸ì„œ ì¬ë£Œê°€ ë‹¤ ì±„ì›Œì¡Œìœ¼ë©´ ì™„ë£Œ ë©”ì‹œì§€ë¥¼ ìš”ì²­í•œë‹¤.
 	if(pclMsg->m_siConstructType == EVENT_STRUCTURE_WORLDCHRISTMASTREE)
 	{
 		cltEventStructureUnit* pEventStruct = pclEventStructure->GetEventStructure(pclMsg->m_siConstructType);
@@ -2210,10 +2211,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_INSERTMATERIAL( sPacketHeader *pPacke
 			&& pclMsg->clMaterial[3].siUseItemNum == pEventStruct->clMaterial[3].siNeedNum && pclMsg->clMaterial[4].siUseItemNum == pEventStruct->clMaterial[4].siNeedNum
 			&& pclMsg->clMaterial[5].siUseItemNum == pEventStruct->clMaterial[5].siNeedNum)
 		{
-			SI16	siItemUnique[MAX_MATERIAL_NUMBER];	// °Ç¼³ Àç·á Á¤º¸
-			SI16	siItemNum[MAX_MATERIAL_NUMBER];		// °Ç¼³ Àç·á Á¤º¸
+			SI16	siItemUnique[MAX_MATERIAL_NUMBER];	// ê±´ì„¤ ì¬ë£Œ ì •ë³´
+			SI16	siItemNum[MAX_MATERIAL_NUMBER];		// ê±´ì„¤ ì¬ë£Œ ì •ë³´
 
-			// °Ç¼³ Àç·á¿¡¼­ ÇÊ¿ä°³¼ö¸¦ Ã£¾Æ Ã¤¿î´Ù.
+			// ê±´ì„¤ ì¬ë£Œì—ì„œ í•„ìš”ê°œìˆ˜ë¥¼ ì°¾ì•„ ì±„ìš´ë‹¤.
 			for(int i = 0; i < MAX_MATERIAL_NUMBER; i++)
 			{
 				cltMaterialInfo* pMaterial = &pEventStruct->clMaterial[i];
@@ -2228,7 +2229,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_INSERTMATERIAL( sPacketHeader *pPacke
 				siItemUnique, siItemNum, 0, NULL, false );
 			pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
 
-			// ´Ù½Ã ³ÖÀ»¼ö ÀÖ°Ô Àç·á¸¦ ÃÊ±âÈ­ ½ÃÅ²´Ù.
+			// ë‹¤ì‹œ ë„£ì„ìˆ˜ ìˆê²Œ ì¬ë£Œë¥¼ ì´ˆê¸°í™” ì‹œí‚¨ë‹¤.
 			//DBStructMaterialInfo clinfo[MAX_MATERIAL_NUMBER];
 
 			//for(i=0; i<MAX_MATERIAL_NUMBER; i++)
@@ -2243,7 +2244,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_INSERTMATERIAL( sPacketHeader *pPacke
 			//pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg2);
 		}
 	}
-	// Àç·á¸®½ºÆ®¸¦ ´Ù½Ã ¿äÃ»ÇÑ´Ù.
+	// ì¬ë£Œë¦¬ìŠ¤íŠ¸ë¥¼ ë‹¤ì‹œ ìš”ì²­í•œë‹¤.
 	sDBRequest_Event_MaterialList clMsg( id, pclchar->pclCI->GetPersonID(), pclMsg->m_siVillageUnique, pclMsg->m_siConstructType );
 	pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
 }
@@ -2271,7 +2272,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 #ifdef _DEBUG
 	if(-200 > pclMsg->siResult)
 	{
-		MessageBox(NULL, "DB¿¡ ÀÌ¹Ì ³ÖÀº ¾ÆÀÌÅÛÀÌ ³»°¡ ³Ö¾î¼­ ¸¸µç ¾ÆÀÌÅÛÀÌ¶û Æ²·Á.", "¾Ë¸²",  NULL);
+		MessageBox(NULL, "DBì— ì´ë¯¸ ë„£ì€ ì•„ì´í…œì´ ë‚´ê°€ ë„£ì–´ì„œ ë§Œë“  ì•„ì´í…œì´ë‘ í‹€ë ¤.", "ì•Œë¦¼",  NULL);
 		return;
 	}
 #endif
@@ -2283,14 +2284,14 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 	if(pclchar == NULL)											return;
 	if(pclchar->pclCI->GetPersonID() != pclMsg->siPersonID)		return;
 
-	// µ¥ÀÌÅÍ °ËÁõ - by LEEKH 2008.02.13
+	// ë°ì´í„° ê²€ì¦ - by LEEKH 2008.02.13
 	if( pclMsg->siOutputPos < 0 || pclMsg->siOutputPos >= MAX_ITEM_PER_PERSON )		return;
 
 	if( pclMsg->siOutputPos > 0 &&
 		pclMsg->clItem.siUnique > 0 )
 	{
 		//--------------------------
-		// ÀÎº¥À» ¾÷µ¥ÀÌÆ® ÇÑ´Ù. 
+		// ì¸ë²¤ì„ ì—…ë°ì´íŠ¸ í•œë‹¤. 
 		//--------------------------
 		pclchar->pclCI->clCharItem.clItem[pclMsg->siOutputPos].Set(&pclMsg->clItem);
 
@@ -2301,21 +2302,21 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 
 	switch(pclMsg->m_siConstructType)
 	{
-	case EVENT_STRUCTURE_TREE:		// Æ®¸®¿ë ³ª¹«
+	case EVENT_STRUCTURE_TREE:		// íŠ¸ë¦¬ìš© ë‚˜ë¬´
 		{
-			SI32 PineTreeKind		= pclClient->GetUniqueFromHash(TEXT("KIND_PINE_TREE"));//±âÁ¸ÀÇ º¯½ÅÀü ³ª¹«
-			SI32 ChristmastreeKind	= pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASTREE"));//Å©¸®½º¸¶½º Æ®¸® Ä«ÀÎµå Ã£±â.
+			SI32 PineTreeKind		= pclClient->GetUniqueFromHash(TEXT("KIND_PINE_TREE"));//ê¸°ì¡´ì˜ ë³€ì‹ ì „ ë‚˜ë¬´
+			SI32 ChristmastreeKind	= pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASTREE"));//í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬ ì¹´ì¸ë“œ ì°¾ê¸°.
 
-			//NPC ÇØ°í¸¦
+			//NPC í•´ê³ ë¥¼
 			SI32 siIndex = 0;
 
-			// npc ½½·ÔÀÌ 1¹øÀÌ´Ù.
+			// npc ìŠ¬ë¡¯ì´ 1ë²ˆì´ë‹¤.
 			cltStrInfo* pclinfo = pclCityHallManager->GetStrInfo(pclMsg->m_siVillageUnique);
 			if( pclinfo == NULL ) 
 				return;
 
 
-			// 1´Ü°è µ¿»óÀÇ ½½·ÔÀ» Ã£´Â´Ù.
+			// 1ë‹¨ê³„ ë™ìƒì˜ ìŠ¬ë¡¯ì„ ì°¾ëŠ”ë‹¤.
 			for (SI32 i = 0; i<MAX_HIRED_EVENTNPC_NUM; i++)
 			{
 				if (pclinfo->clCityhallStrInfo.clHiredEventNPC[i].siNPCKind == PineTreeKind ) 
@@ -2327,11 +2328,11 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 						
             if( pclMsg->siResult == 1 && siIndex >= 0 )
 			{
-				// NPC ÇØ°í¸¦ ¼­¹ö¿¡ ¿äÃ»ÇÑ´Ù 
+				// NPC í•´ê³ ë¥¼ ì„œë²„ì— ìš”ì²­í•œë‹¤ 
 				sDBRequest_HireNPC clMsg( id, pclMsg->m_siVillageUnique, siIndex, 0, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
 
-				//NPC °í¿ë ¿äÃ»
+				//NPC ê³ ìš© ìš”ì²­
 				sDBRequest_HireNPC clHireMsg( id, pclMsg->m_siVillageUnique, siIndex, ChristmastreeKind, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clHireMsg );
 				
@@ -2341,21 +2342,21 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 			}
 		}
 		break;
-	case EVENT_STRUCTURE_CHRISTMASTREEBASE:		// Æ®¸®¿ë ³ª¹«
+	case EVENT_STRUCTURE_CHRISTMASTREEBASE:		// íŠ¸ë¦¬ìš© ë‚˜ë¬´
 		{
-			SI32 PineTreeKind		= pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASTREEBASE"));//±âÁ¸ÀÇ º¯½ÅÀü ³ª¹«
-			SI32 ChristmastreeKind	= pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASTREE1"));//Å©¸®½º¸¶½º Æ®¸® Ä«ÀÎµå Ã£±â.
+			SI32 PineTreeKind		= pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASTREEBASE"));//ê¸°ì¡´ì˜ ë³€ì‹ ì „ ë‚˜ë¬´
+			SI32 ChristmastreeKind	= pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASTREE1"));//í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬ ì¹´ì¸ë“œ ì°¾ê¸°.
 
-			//NPC ÇØ°í¸¦
+			//NPC í•´ê³ ë¥¼
 			SI32 siIndex = 0;
 
-			// npc ½½·ÔÀÌ 1¹øÀÌ´Ù.
+			// npc ìŠ¬ë¡¯ì´ 1ë²ˆì´ë‹¤.
 			cltStrInfo* pclinfo = pclCityHallManager->GetStrInfo(pclMsg->m_siVillageUnique);
 			if( pclinfo == NULL ) 
 				return;
 
 
-			// 1´Ü°è µ¿»óÀÇ ½½·ÔÀ» Ã£´Â´Ù.
+			// 1ë‹¨ê³„ ë™ìƒì˜ ìŠ¬ë¡¯ì„ ì°¾ëŠ”ë‹¤.
 			for (SI32 i = 0; i<MAX_HIRED_EVENTNPC_NUM; i++)
 			{
 				if (pclinfo->clCityhallStrInfo.clHiredEventNPC[i].siNPCKind == PineTreeKind ) 
@@ -2367,11 +2368,11 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 
 			if( pclMsg->siResult == 1 && siIndex >= 0 )
 			{
-				// NPC ÇØ°í¸¦ ¼­¹ö¿¡ ¿äÃ»ÇÑ´Ù 
+				// NPC í•´ê³ ë¥¼ ì„œë²„ì— ìš”ì²­í•œë‹¤ 
 				sDBRequest_HireNPC clMsg( id, pclMsg->m_siVillageUnique, siIndex, 0, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
 
-				//NPC °í¿ë ¿äÃ»
+				//NPC ê³ ìš© ìš”ì²­
 				sDBRequest_HireNPC clHireMsg( id, pclMsg->m_siVillageUnique, siIndex, ChristmastreeKind, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clHireMsg );
 
@@ -2382,21 +2383,21 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 		}
 		break;
 
-	case EVENT_STRUCTURE_HERO_BRONZE:		// ¿µ¿õµ¿»ó.
+	case EVENT_STRUCTURE_HERO_BRONZE:		// ì˜ì›…ë™ìƒ.
 		{
-			// 1´Ü°è µ¿»ó.
+			// 1ë‹¨ê³„ ë™ìƒ.
 			SI32 HeroBonzeBase		= pclClient->GetUniqueFromHash(TEXT("KIND_ROULETTESTATUEBASE"));
-			// 2´Ü°è µ¿»ó.
+			// 2ë‹¨ê³„ ë™ìƒ.
 			SI32 HeroBonzeComplete	= pclClient->GetUniqueFromHash(TEXT("KIND_NEWYEARTREE"));
 			SI32 siIndex = -1;
 
-			// npc ½½·ÔÀÌ 1¹øÀÌ´Ù.
+			// npc ìŠ¬ë¡¯ì´ 1ë²ˆì´ë‹¤.
 			cltStrInfo* pclinfo = pclCityHallManager->GetStrInfo(pclMsg->m_siVillageUnique);
 			if( pclinfo == NULL ) 
 				return;
 
 		
-			// 1´Ü°è µ¿»óÀÇ ½½·ÔÀ» Ã£´Â´Ù.
+			// 1ë‹¨ê³„ ë™ìƒì˜ ìŠ¬ë¡¯ì„ ì°¾ëŠ”ë‹¤.
 			for (SI32 i = 0; i<MAX_HIRED_EVENTNPC_NUM; i++)
 			{
 				if (pclinfo->clCityhallStrInfo.clHiredEventNPC[i].siNPCKind == HeroBonzeBase ) 
@@ -2409,11 +2410,11 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 
 			if( pclMsg->siResult == 1 && siIndex >= 0 )
 			{
-				// NPC ÇØ°í¸¦ ¼­¹ö¿¡ ¿äÃ»ÇÑ´Ù 
+				// NPC í•´ê³ ë¥¼ ì„œë²„ì— ìš”ì²­í•œë‹¤ 
 				sDBRequest_HireNPC clMsg( id, pclMsg->m_siVillageUnique, siIndex, 0, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
 
-				//NPC °í¿ë ¿äÃ»
+				//NPC ê³ ìš© ìš”ì²­
 				sDBRequest_HireNPC clHireMsg( id, pclMsg->m_siVillageUnique, siIndex, HeroBonzeComplete, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clHireMsg );
 
@@ -2423,21 +2424,21 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 			}
 		}
 		break;
-	case EVENT_STRUCTURE_HALLOWEEN:		// ÇÒ·ÎÀ© ÃĞ´ë //Switch_HalloweenEvent
+	case EVENT_STRUCTURE_HALLOWEEN:		// í• ë¡œìœˆ ì´›ëŒ€ //Switch_HalloweenEvent
 		{
-			// ÇÒ·ÎÀ© ÃĞ´ë º£ÀÌ½º
+			// í• ë¡œìœˆ ì´›ëŒ€ ë² ì´ìŠ¤
 			SI32 HalloweenBase		= pclClient->GetUniqueFromHash(TEXT("KIND_HALLOWEENBASE"));
-			// 2´Ü°è µ¿»ó.
+			// 2ë‹¨ê³„ ë™ìƒ.
 			SI32 HalloweenComplete	= pclClient->GetUniqueFromHash(TEXT("KIND_HALLOWEEN"));
 			SI32 siIndex = -1;
 
-			// npc ½½·ÔÀÌ 1¹øÀÌ´Ù.
+			// npc ìŠ¬ë¡¯ì´ 1ë²ˆì´ë‹¤.
 			cltStrInfo* pclinfo = pclCityHallManager->GetStrInfo(pclMsg->m_siVillageUnique);
 			if( pclinfo == NULL ) 
 				return;
 
 
-			// 1´Ü°è µ¿»óÀÇ ½½·ÔÀ» Ã£´Â´Ù.
+			// 1ë‹¨ê³„ ë™ìƒì˜ ìŠ¬ë¡¯ì„ ì°¾ëŠ”ë‹¤.
 			for (SI32 i = 0; i<MAX_HIRED_EVENTNPC_NUM; i++)
 			{
 				if (pclinfo->clCityhallStrInfo.clHiredEventNPC[i].siNPCKind == HalloweenBase ) 
@@ -2450,11 +2451,11 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 
 			if( pclMsg->siResult == 1 && siIndex >= 0 )
 			{
-				// NPC ÇØ°í¸¦ ¼­¹ö¿¡ ¿äÃ»ÇÑ´Ù 
+				// NPC í•´ê³ ë¥¼ ì„œë²„ì— ìš”ì²­í•œë‹¤ 
 				sDBRequest_HireNPC clMsg( id, pclMsg->m_siVillageUnique, siIndex, 0, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
 
-				//NPC °í¿ë ¿äÃ»
+				//NPC ê³ ìš© ìš”ì²­
 				sDBRequest_HireNPC clHireMsg( id, pclMsg->m_siVillageUnique, siIndex, HalloweenComplete, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clHireMsg );
 
@@ -2466,19 +2467,19 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 		break;
 	case EVENT_STRUCTURE_NEWYEARTREEBASE:
 		{
-			// ÇÒ·ÎÀ© ÃĞ´ë º£ÀÌ½º
+			// í• ë¡œìœˆ ì´›ëŒ€ ë² ì´ìŠ¤
 			SI32 NewYearTreeBase		= pclClient->GetUniqueFromHash(TEXT("KIND_NEWYEARTREEBASE"));
-			// 2´Ü°è µ¿»ó.
+			// 2ë‹¨ê³„ ë™ìƒ.
 			SI32 NewYearTreeComplete	= pclClient->GetUniqueFromHash(TEXT("KIND_NEWYEARTREE"));
 			SI32 siIndex = -1;
 
-			// npc ½½·ÔÀÌ 1¹øÀÌ´Ù.
+			// npc ìŠ¬ë¡¯ì´ 1ë²ˆì´ë‹¤.
 			cltStrInfo* pclinfo = pclCityHallManager->GetStrInfo(pclMsg->m_siVillageUnique);
 			if( pclinfo == NULL ) 
 				return;
 
 
-			// 1´Ü°è µ¿»óÀÇ ½½·ÔÀ» Ã£´Â´Ù.
+			// 1ë‹¨ê³„ ë™ìƒì˜ ìŠ¬ë¡¯ì„ ì°¾ëŠ”ë‹¤.
 			for (SI32 i = 0; i<MAX_HIRED_EVENTNPC_NUM; i++)
 			{
 				if (pclinfo->clCityhallStrInfo.clHiredEventNPC[i].siNPCKind == NewYearTreeBase ) 
@@ -2490,11 +2491,11 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 
 			if( pclMsg->siResult == 1 && siIndex >= 0 )
 			{
-				// NPC ÇØ°í¸¦ ¼­¹ö¿¡ ¿äÃ»ÇÑ´Ù 
+				// NPC í•´ê³ ë¥¼ ì„œë²„ì— ìš”ì²­í•œë‹¤ 
 				sDBRequest_HireNPC clMsg( id, pclMsg->m_siVillageUnique, siIndex, 0, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
 
-				//NPC °í¿ë ¿äÃ»
+				//NPC ê³ ìš© ìš”ì²­
 				sDBRequest_HireNPC clHireMsg( id, pclMsg->m_siVillageUnique, siIndex, NewYearTreeComplete, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
 				((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clHireMsg );
 
@@ -2508,12 +2509,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 		{
 			cltServer* pclserver = (cltServer*)pclClient;
 
-			// ¿ùµåÆ®¸® 1´Ü°è
+			// ì›”ë“œíŠ¸ë¦¬ 1ë‹¨ê³„
 			SI32 siWorldTreeKind01 = pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASWORLDTREE01"));
-			// ¿ùµåÆ®¸® 2´Ü°è
+			// ì›”ë“œíŠ¸ë¦¬ 2ë‹¨ê³„
 			SI32 siWorldTreeKind02 = pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASWORLDTREE02"));
 
-			// 1´Ü°è Æ®¸®¸¦ ¾ø¾Ø´Ù.
+			// 1ë‹¨ê³„ íŠ¸ë¦¬ë¥¼ ì—†ì•¤ë‹¤.
 			SI32 siWorldTreeID01 = 0;
 			SI32 siIndex = 0;
 
@@ -2527,19 +2528,19 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 
 					if (pclWorldTreeChar01->GetKind() == siWorldTreeKind01 )
 					{
-						// ¼¿ ³»¿¡¼­ÀÇ Á¤º¸¸¦ »èÁ¦ÇÑ´Ù. 
+						// ì…€ ë‚´ì—ì„œì˜ ì •ë³´ë¥¼ ì‚­ì œí•œë‹¤. 
 						pclClient->pclCM->CR[siWorldTreeID01]->DeleteInCell();
 						pclCM->DeleteChar(siWorldTreeID01);
 					}
 				}
 			}
 
-			// 2´Ü°è Æ®¸®¸¦ °Ç¼³ÇÑ´Ù.
+			// 2ë‹¨ê³„ íŠ¸ë¦¬ë¥¼ ê±´ì„¤í•œë‹¤.
 			pclserver->siWorldTreeID[0] = 0;
 			pclserver->bWorldTreeConstruct = true;
 			pclserver->siEventNPCId[3] = 0;
 
-			// ÇØ´çÁ¤º¸¸¦ ¼­¹ö¿¡ ÀúÀåÇÑ´Ù.
+			// í•´ë‹¹ì •ë³´ë¥¼ ì„œë²„ì— ì €ì¥í•œë‹¤.
 			TCHAR szFileName[256] = "";
 			StringCchPrintf(szFileName, sizeof(szFileName), TEXT("Config\\WorldTree.dat"));
 
@@ -2551,10 +2552,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 			}		
 		}
 		break;
-	case 1001:	// Å©¸®½º¸¶½º Æ®¸®
+	case 1001:	// í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬
 		{
-			// Å©¸®½º¸¶½º Æ®¸®¿¡¼­ ¼±¹°À» Áö±ŞÇß´Ù.
-			// DBÀÛ¾÷À¸·Î ¼±¹°ÀÌ Áö±ŞµÇ¾úÀ¸¹Ç·Î ¼­¹ö¿¡¼­ ÇÒ ÀÏÀº ¾ø´Ù.
+			// í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬ì—ì„œ ì„ ë¬¼ì„ ì§€ê¸‰í–ˆë‹¤.
+			// DBì‘ì—…ìœ¼ë¡œ ì„ ë¬¼ì´ ì§€ê¸‰ë˜ì—ˆìœ¼ë¯€ë¡œ ì„œë²„ì—ì„œ í•  ì¼ì€ ì—†ë‹¤.
 		}
 		break;
 	}
@@ -2566,8 +2567,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE( sPacketHeader *pPac
 
 void cltServer::DoMsg_DBMSG_RESPONSE_CITYHALL_SETINOUTMONEY(sPacketHeader* pPacket)
 {
-	// ·Î±×¸¦ ³²±â±â À§ÇØ ³»¿ë Ãß°¡ÇÔ.
-	// param1 = ÀÔÃâ±İ °Ç¹°Å¸ÀÔ, charparam1 == °ÔÀÓ½Ã°£
+	// ë¡œê·¸ë¥¼ ë‚¨ê¸°ê¸° ìœ„í•´ ë‚´ìš© ì¶”ê°€í•¨.
+	// param1 = ì…ì¶œê¸ˆ ê±´ë¬¼íƒ€ì…, charparam1 == ê²Œì„ì‹œê°„
 	sDBResponse_CityHallSetInOutMoney* pclMsg = (sDBResponse_CityHallSetInOutMoney*)pPacket;
 
 	TCHAR szCharParam1[50];
@@ -2583,7 +2584,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_CITYHALL_SETINOUTMONEY(sPacketHeader* pPack
 		pclMsg->siInOutCode, NULL, NULL, 0, pclMsg->clInOutMoney.itMoney, pclMsg->clCityHallMoney.itMoney, NULL, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
 		pclMsg->siStrType, 0, 0, 0, 0, szCharParam1, NULL);
 }
-//¸í¿¹ÀÇ Àü´Ş ¸®½ºÆ® ÆĞÀÌÁö
+//ëª…ì˜ˆì˜ ì „ë‹¬ ë¦¬ìŠ¤íŠ¸ íŒ¨ì´ì§€
 
 
 

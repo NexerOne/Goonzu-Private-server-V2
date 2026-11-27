@@ -163,7 +163,7 @@ bool CGachaManager::LoadGachaProductDataFromTxt()
 		}
 	}
 
-	// °¡Â÷ ¾ÆÀÌÅÛÀÇ ³ª¿Ã È®·üÀ» ÀüºÎ ´õÇßÀ»¶§ 1000 ÀÌ µÇ¾î¾ß ÇÑ´Ù.
+	// ê°€ì°¨ ì•„ì´í…œì˜ ë‚˜ì˜¬ í™•ë¥ ì„ ì „ë¶€ ë”í–ˆì„ë•Œ 1000 ì´ ë˜ì–´ì•¼ í•œë‹¤.
 	if ( GoldGachaRateSum != 1000 || SilverGachaRateSum != 1000 || BronzeGachaRateSum != 1000 || Counter < MAX_GACHA_PRODUCT )
 	{
 		MsgBox(TEXT("LoadGachaProductDataFromTxt()"), TEXT("LoadError:[%s], GachaData ReadError"), datfilename);
@@ -186,7 +186,7 @@ bool CGachaManager::LoadCarryOverGachaProductDataFromTxt()
 	ZeroMemory(m_CarryOverProduct, sizeof(m_CarryOverProduct));
 #endif
 
-	// ÆÄÀÏ ÀĞ¾î¿À±â
+	// íŒŒì¼ ì½ì–´ì˜¤ê¸°
 	NDataLoader	dataloader;
 	BOOL bLoadFile=false;
 	TCHAR datfilename[128] = TEXT("");
@@ -235,7 +235,7 @@ bool CGachaManager::LoadCarryOverGachaProductDataFromTxt()
 		return false;
 	}
 
-	// ÆÄÀÏ ÀĞ¾î¿À±â ¿©±â±îÁö
+	// íŒŒì¼ ì½ì–´ì˜¤ê¸° ì—¬ê¸°ê¹Œì§€
 
 	SI32 siIndex			= 0;
 
@@ -299,7 +299,7 @@ bool CGachaManager::LoadCarryOverGachaProductDataFromTxt()
 			if ( MAX_GACHA_PRODUCT <= siCounter )
 			{
 			#ifdef _DEBUG
-				MsgBox(TEXT("ÀÌ¿ù°¡Ã­ »óÇ° ¿À·ù"), TEXT("ÀÌ¿ù °¡Ã­ »óÇ°Áß ÇÑ »óÇ°ÀÇ °¹¼ö°¡ 9°³¸¦ ÃÊ°ú Çß½À´Ï´Ù") );
+				MsgBox(TEXT("ì´ì›”ê°€ì±  ìƒí’ˆ ì˜¤ë¥˜"), TEXT("ì´ì›” ê°€ì±  ìƒí’ˆì¤‘ í•œ ìƒí’ˆì˜ ê°¯ìˆ˜ê°€ 9ê°œë¥¼ ì´ˆê³¼ í–ˆìŠµë‹ˆë‹¤") );
 			#endif
 			}
 
@@ -312,7 +312,7 @@ bool CGachaManager::LoadCarryOverGachaProductDataFromTxt()
 			{
 				if ( false == m_CarryOverProduct[siIndex].IsCorrectRateSum() )
 				{
-					MsgBox(TEXT("ÀÌ¿ù°¡Ã­ »óÇ° ¿À·ù"), TEXT("[%d]¹øÂ° »óÇ°ÀÇ °¡Ã­ ºñÀ²ÀÇ ÇÕÀÌ 1000ÀÌ ¾Æ´Õ´Ï´Ù "), siIndex );
+					MsgBox(TEXT("ì´ì›”ê°€ì±  ìƒí’ˆ ì˜¤ë¥˜"), TEXT("[%d]ë²ˆì§¸ ìƒí’ˆì˜ ê°€ì±  ë¹„ìœ¨ì˜ í•©ì´ 1000ì´ ì•„ë‹™ë‹ˆë‹¤ "), siIndex );
 					return false;
 				}
 			}
@@ -336,7 +336,7 @@ bool CGachaManager::LoadGachaTimePeriodFromTxt()
 	ZeroMemory(m_GacharareTimePeriod, sizeof(m_GacharareTimePeriod));
 #endif
 
-	// ÆÄÀÏ ÀĞ¾î¿À±â
+	// íŒŒì¼ ì½ì–´ì˜¤ê¸°
 	NDataLoader	dataloader;
 	BOOL bLoadFile=false;
 	TCHAR datfilename[128] = TEXT("");
@@ -385,7 +385,7 @@ bool CGachaManager::LoadGachaTimePeriodFromTxt()
 		return false;
 	}
 
-	// ÆÄÀÏ ÀĞ¾î¿À±â ¿©±â±îÁö
+	// íŒŒì¼ ì½ì–´ì˜¤ê¸° ì—¬ê¸°ê¹Œì§€
 
 	SI32 siIndex	= 0;
 
@@ -447,7 +447,7 @@ bool CGachaManager::LoadGachaTimePeriodFromTxt()
 			if ( MAX_CHANGERARE_PRODUCT <= siCounter )
 			{
 #ifdef _DEBUG
-				MsgBox(TEXT("°¡Â÷·¹¾î¾ÆÀÌÅÛµ¥ÀÌÅÍº¯°æ¿À·ù"), TEXT("º¯°æ¾ÆÀÌÅÛÀÌ 12°³¸¦ ÃÊ°úÇÔ") );
+				MsgBox(TEXT("ê°€ì°¨ë ˆì–´ì•„ì´í…œë°ì´í„°ë³€ê²½ì˜¤ë¥˜"), TEXT("ë³€ê²½ì•„ì´í…œì´ 12ê°œë¥¼ ì´ˆê³¼í•¨") );
 #endif
 				break	;
 			}
@@ -501,7 +501,7 @@ bool CGachaManager::LoadGachaRareListDataFromTxt()
 
 	}
 
-	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( datfilename);		
@@ -538,6 +538,9 @@ bool CGachaManager::LoadGachaRareListDataFromTxt()
 		{
 			if ( ItemUniqueGold > 0 )
 			{
+				if ( Counter >= GACHA_MAX_RARELIST )
+					break;
+
 				m_GachaRareList[Counter] = ItemUniqueGold;
 
 				++Counter;				

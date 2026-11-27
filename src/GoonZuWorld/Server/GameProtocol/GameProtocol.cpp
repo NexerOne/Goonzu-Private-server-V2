@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/7/8 ±èÅÂ°ï
+// 2003/7/8 ê¹€íƒœê³¤
 //---------------------------------
 
 #include "GameProtocol.h"
@@ -19,14 +19,14 @@ cltGameProtocol::cltGameProtocol(cltCommonLogic* pclclient)
 {
 	pclClient = pclclient;
 
-	m_SF.CreateFactory(GetSessionManager(), MAX_PERSON_NUMBER-1, 262144, 262144, 0, true );
+	m_SF.CreateFactory(GetSessionManager(), MAX_PERSON_NUMBER-1, 65536, 65536, 0, true );
 
 	GetNetIOCP()->CreateIOCP(GetSessionManager(), 2);
 
 	//GetListen()->CreateListen(GetSessionManager(), 4010);
 	
 	//--------------------------------
-	// ÃÊ´ç 10ÇÁ·¹ÀÓÀ» À¯ÁöÇÑ´Ù. 
+	// ì´ˆë‹¹ 10í”„ë ˆìž„ì„ ìœ ì§€í•œë‹¤. 
 	//--------------------------------
 	//SetFPS( 10 );
 }
@@ -58,14 +58,14 @@ void cltGameProtocol::LogOut(ITZSession* pSession)
 
 void cltGameProtocol::SessionProc(ITZSession *pSession)
 {
-	// ¹öÆÛ¿¡¼­ ÆÐÅ¶À» ÇÏ³ª ²¨³»¿Â´Ù. 
+	// ë²„í¼ì—ì„œ íŒ¨í‚·ì„ í•˜ë‚˜ êº¼ë‚´ì˜¨ë‹¤. 
 	sPacketHeader *pPacket = (sPacketHeader*)(pSession->GetRecvBuffer()->GetFirstPacket());
 
-	if(pPacket == NULL)return ;		// ÆÐÅ¶ÀÌ ¾øÀ¸¸é ¸®ÅÏ. 
+	if(pPacket == NULL)return ;		// íŒ¨í‚·ì´ ì—†ìœ¼ë©´ ë¦¬í„´. 
 
 
 	if( pSession->GetEncrypt()->Decode( (UI08*)pPacket, m_encrBuf ) == FALSE ) {
-	// Àß¸øµÈ ÆÐÅ¶ÀÌ¸é, Á¢¼ÓÀ» ²÷´Â´Ù
+	// ìž˜ëª»ëœ íŒ¨í‚·ì´ë©´, ì ‘ì†ì„ ëŠëŠ”ë‹¤
 
 		cltCharServer* pcr = (cltCharServer*)pSession->GetPerson();
 		pclClient->pclLog->FilePrint(TEXT("Config\\ErrorLog.log"), TEXT("Invalid Secret Decode[personid:%d][%d][%d]"), 
@@ -81,7 +81,7 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 	}
 
 	//-------------------------------------------
-	// ¹ÞÀº ¸Þ½ÃÁö¸¦ Ã³¸®ÇÑ´Ù. 
+	// ë°›ì€ ë©”ì‹œì§€ë¥¼ ì²˜ë¦¬í•œë‹¤. 
 	//-------------------------------------------
 	cltMsg* pclMsg = (cltMsg*)m_encrBuf;
 	cltServer* pclserver = (cltServer*)pclClient;
@@ -89,7 +89,7 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 	UI32 uiCompSize = 0;
 	EnterCriticalSection( &pclserver->m_cs_SendNetMsg );
 	{
-		// Ä¿¸ÇµåÀÇ ÃÖ»óÀ§ ºñÆ®¸¦ ¾ÐÃà¿©ºÎ·Î »ç¿ëÇÑ´Ù.
+		// ì»¤ë§¨ë“œì˜ ìµœìƒìœ„ ë¹„íŠ¸ë¥¼ ì••ì¶•ì—¬ë¶€ë¡œ ì‚¬ìš©í•œë‹¤.
 		if( pclMsg->clHead.usCmd & 0x8000 )
 		{
 			BYTE* pbufComp = pclserver->m_bufComp;
@@ -100,7 +100,7 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 													  &pbufComp[sizeof(sPacketHeader)],	sizeof(pclserver->m_bufComp) - sizeof(sPacketHeader) );
 			if( uiDecompSize == 0 )
 			{
-				// Àß¸øµÈ ÆÐÅ¶ÀÌ¸é, Á¢¼ÓÀ» ²÷´Â´Ù
+				// ìž˜ëª»ëœ íŒ¨í‚·ì´ë©´, ì ‘ì†ì„ ëŠëŠ”ë‹¤
 
 				cltCharServer* pcr = (cltCharServer*)pSession->GetPerson();
 				pclClient->pclLog->FilePrint(	TEXT("Config\\ErrorLog.log"), TEXT("Invalid Decompress[personid:%d][%d][%d]"), 
@@ -122,7 +122,7 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 
 #ifdef WRITE_NETMESSAGE_STATISTICS
 	//-------------------------------------------
-	// ¹ÞÀº ¸Þ½ÃÁö °³¼ö¸¦ Ä«¿îÆ® ÇÑ´Ù.
+	// ë°›ì€ ë©”ì‹œì§€ ê°œìˆ˜ë¥¼ ì¹´ìš´íŠ¸ í•œë‹¤.
 	//-------------------------------------------
 	if( pclMsg->clHead.usCmd >= 0 && pclMsg->clHead.usCmd < GAMEMSG_END )
 	{
@@ -134,7 +134,7 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 	//NStatistics_Add("NetMessage", pclMsg->clHead.usCmd, "RecvCount", 1);
 	//NStatistics_Add("NetMessage", pclMsg->clHead.usCmd, "RecvSize", pclMsg->clHead.usSize);
 
-	// ´©±¸ÇÑÅ× ¹ÞÀº ¸Þ½ÃÁöÀÎÁö¸¦ Á¤¸®ÇÑ´Ù. 
+	// ëˆ„êµ¬í•œí…Œ ë°›ì€ ë©”ì‹œì§€ì¸ì§€ë¥¼ ì •ë¦¬í•œë‹¤. 
 	cltCharServer* pcr = (cltCharServer*)pSession->GetPerson();
 	
 	((cltServer*)pclClient)->pclGMProtocol->GMLock();
@@ -148,7 +148,7 @@ void cltGameProtocol::Update()
 {
 	((cltServer*)pclClient)->pclGMProtocol->GMLock();
 
-	// GameDBProcess Ã³¸®.
+	// GameDBProcess ì²˜ë¦¬.
 	((cltServer*)pclClient)->GameDBAction();
 
 	pclClient->GameProcess();
@@ -160,7 +160,7 @@ void cltGameProtocol::Update()
 	SYSTEMTIME sTime;
 	GetLocalTime(&sTime);
 
-	// "hh½Ã"¿Í "hh½Ã30ºÐ"¶§ ·Î±×¸¦ ¾´´Ù.
+	// "hhì‹œ"ì™€ "hhì‹œ30ë¶„"ë•Œ ë¡œê·¸ë¥¼ ì“´ë‹¤.
 	if( (sTime.wMinute == 0 || sTime.wMinute == 30) &&
 		sTime.wMinute == 0 &&
 		sTime.wSecond == 0 )

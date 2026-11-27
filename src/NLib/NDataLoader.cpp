@@ -1,5 +1,5 @@
 //-----------------------------------------------------------------------------
-// 2005/09/22 ÀÌÁ¦¿Ï
+// 2005/09/22 ì´ì œì™„
 //-----------------------------------------------------------------------------
 
 #include "NDataLoader.h"
@@ -55,18 +55,18 @@ bool NDataLoader::LoadDataFromFile( TCHAR *filename )
 
 	_tcsncpy(m_szFileName, filename, sizeof(m_szFileName));
 
-	// ÆÄÀÏ Å©±â¸¦ ¾ò¾î¿Â´Ù
+	// íŒŒì¼ í¬ê¸°ë¥¼ ì–»ì–´ì˜¨ë‹¤
 	DWORD dwFileSize;
 	DWORD dwFileSizeHigh;
 	dwFileSize = GetFileSize( hFile, &dwFileSizeHigh );
 
 
-	// ¸Ş¸ğ¸®¸¦ ÇÒ´ç ¹Ş´Â´Ù
+	// ë©”ëª¨ë¦¬ë¥¼ í• ë‹¹ ë°›ëŠ”ë‹¤
 	if( m_pBuffer ) delete [] m_pBuffer;
 
 	m_pBuffer = new WCHAR[ dwFileSize ];
 
-	// µ¥ÀÌÅÍ¸¦ ÀĞ¾î¿Â´Ù
+	// ë°ì´í„°ë¥¼ ì½ì–´ì˜¨ë‹¤
 	DWORD dwRead;
 	ReadFile( hFile, m_pBuffer, dwFileSize, &dwRead, NULL );
 
@@ -80,6 +80,11 @@ bool NDataLoader::LoadDataFromFile( TCHAR *filename )
 	}
 
 	CloseHandle( hFile );
+
+	if( dwFileSize >= 4 && memcmp( m_pBuffer, "NCR\0", 4 ) == 0 ) {
+		NDelete_Array( m_pBuffer );
+		return LoadDataFromCryptFile( filename );
+	}
 
 	m_pStartPos = m_pBuffer;
 	m_pCurPos = m_pBuffer;
@@ -121,21 +126,17 @@ bool NDataLoader::LoadDataFromCryptFile( TCHAR *filename )
 	}
 	else
 	{
-#ifdef _DEBUG // µğ¹ö±× ¸ğµåÀÏ½Ã¿¡´Â ¾ÏÈ£È­ µÇÁö ¾ÊÀº ÆÄÀÏµµ ÀĞ´Â´Ù.
-		if ( LoadDataFromFile( filename )  )
+		if ( LoadDataFromFile( filename ) )
 			return true;
 		else
 			return false;
-#else	
-		return false;
-#endif
 	}
 }
 
 
 bool NDataLoader::LoadDataFromMem( unsigned char *pBuffer, int size )
 {
-	// ¸Ş¸ğ¸®¸¦ ÇÒ´ç ¹Ş´Â´Ù
+	// ë©”ëª¨ë¦¬ë¥¼ í• ë‹¹ ë°›ëŠ”ë‹¤
 	if( m_pBuffer ) delete [] m_pBuffer;
 
 	m_pBuffer = new WCHAR[ size ];
@@ -177,7 +178,7 @@ void NDataLoader::ReadyToRead()
 	int iCurCol = 0;
 	while( m_pCurPos < m_pEndPos ) 
 	{
-		// ÅÇ ±¸ºĞÀÚ ÀÌ¸é
+		// íƒ­ êµ¬ë¶„ì ì´ë©´
 		if( *m_pCurPos == L'\t' )	
 		{
 			*m_pCurPos = L'\0';
@@ -190,7 +191,8 @@ void NDataLoader::ReadyToRead()
 					temp[ 6 ] = L'\0';
 
 					if( wcsicmp( temp, L"<data>" ) == 0 ) {
-						SkipRow( 2 );
+						SkipRow( 1 );
+						ParseHeaderRow();
 						m_bDataSection = TRUE;
 						return;
 					}
@@ -204,7 +206,7 @@ void NDataLoader::ReadyToRead()
 
 			continue;
 
-		// ÁÙ¹Ù²Ş ±¸ºĞÀÚ ÀÌ¸é 
+		// ì¤„ë°”ê¿ˆ êµ¬ë¶„ì ì´ë©´ 
 		} else if( *m_pCurPos == L'\r' ) {
 			*m_pCurPos = L'\0';
 
@@ -216,7 +218,9 @@ void NDataLoader::ReadyToRead()
 					temp[ 6 ] = L'\0';
 
 					if( wcsicmp( temp, L"<data>" ) == 0 ) {
-						SkipRow( 1 );
+						m_pCurPos += 2;
+						m_pStartPos = m_pCurPos;
+						ParseHeaderRow();
 						m_bDataSection = TRUE;
 						return;						
 					}
@@ -260,6 +264,71 @@ void NDataLoader::SkipRow( int rowcount )
 	}
 }
 
+void NDataLoader::ParseHeaderRow()
+{
+	ZeroMemory( m_bSkipCol, sizeof( m_bSkipCol ) );
+
+	WCHAR* starts[ 128 ];
+	int lens[ 128 ];
+	int headerCols = 0;
+
+	WCHAR* pStart = m_pCurPos;
+	while( m_pCurPos < m_pEndPos )
+	{
+		if( *m_pCurPos == L'\t' )
+		{
+			if( headerCols < 128 )
+			{
+				starts[ headerCols ] = pStart;
+				lens[ headerCols ] = (int)(m_pCurPos - pStart);
+				++headerCols;
+			}
+			++m_pCurPos;
+			pStart = m_pCurPos;
+			continue;
+		}
+		else if( *m_pCurPos == L'\r' )
+		{
+			if( headerCols < 128 )
+			{
+				starts[ headerCols ] = pStart;
+				lens[ headerCols ] = (int)(m_pCurPos - pStart);
+				++headerCols;
+			}
+			m_pCurPos += 2;
+			m_pStartPos = m_pCurPos;
+			break;
+		}
+		++m_pCurPos;
+	}
+	if( m_pCurPos >= m_pEndPos )
+	{
+		m_pStartPos = m_pCurPos;
+	}
+
+	if( headerCols > m_iColumnNum )
+	{
+		int excess = headerCols - m_iColumnNum;
+		int skipped = 0;
+		int maxCheck = headerCols < 128 ? headerCols : 128;
+		for( int c = 0; c < maxCheck && skipped < excess; ++c )
+		{
+			WCHAR* s = starts[ c ];
+			int len = lens[ c ];
+			while( len > 0 && ( *s == L' ' || *s == L'\t' ) ) { ++s; --len; }
+			while( len > 0 && ( s[len - 1] == L' ' || s[len - 1] == L'\t' ) ) { --len; }
+
+			if( (len == 5 && _wcsnicmp( s, L"NameK", 5 ) == 0) ||
+				(len == 5 && _wcsnicmp( s, L"NameJ", 5 ) == 0) ||
+				(len == 0 && c >= 2 && c <= 4) )
+			{
+				m_bSkipCol[ c ] = true;
+				++skipped;
+			}
+		}
+	}
+}
+
 bool NDataLoader::ReadData(bool bCheckColumnCount /* = false */)
 {
 	WCHAR temp[ 10 ];
@@ -268,7 +337,7 @@ bool NDataLoader::ReadData(bool bCheckColumnCount /* = false */)
 
 	if( m_pCurPos >= m_pEndPos ) return false;
 
-	// <end>ÀÎÁö Ã¼Å©
+	// <end>ì¸ì§€ ì²´í¬
 	if( *m_pStartPos != L'\0' ) 
 	{
 		wmemcpy( temp, m_pStartPos, 6 );
@@ -284,49 +353,58 @@ bool NDataLoader::ReadData(bool bCheckColumnCount /* = false */)
 	NDataTypeInfo *pDataTypeInfo;
 
 	int iCurCol = 0;
+	int iRawCol = 0;
 	while( m_pCurPos < m_pEndPos ) 
 	{
-		// ÅÇ ±¸ºĞÀÚ ÀÌ¸é
+		// íƒ­ êµ¬ë¶„ì ì´ë©´
 		if( *m_pCurPos == L'\t' )	
 		{
 			*m_pCurPos = L'\0';
 
-			if( iCurCol < m_iColumnNum ) {
-				
-				pDataTypeInfo = &m_pDataTypeInfo[ iCurCol ];
+			if( !(iRawCol < 128 && m_bSkipCol[ iRawCol ]) )
+			{
+				if( iCurCol < m_iColumnNum ) {
+					
+					pDataTypeInfo = &m_pDataTypeInfo[ iCurCol ];
 
-				if( m_pCurPos != m_pStartPos ) {
-					(this->*(m_pFuncPtr[ pDataTypeInfo->datatype ].Func))( 						
-						m_pStartPos, pDataTypeInfo->pVar, pDataTypeInfo->size );
-				} else {
-					memset( pDataTypeInfo->pVar, 0, NDATATYPE_SIZE[ pDataTypeInfo->datatype ] );
+					if( m_pCurPos != m_pStartPos ) {
+						(this->*(m_pFuncPtr[ pDataTypeInfo->datatype ].Func))( 						
+							m_pStartPos, pDataTypeInfo->pVar, pDataTypeInfo->size );
+					} else {
+						memset( pDataTypeInfo->pVar, 0, NDATATYPE_SIZE[ pDataTypeInfo->datatype ] );
+					}
 				}
+
+				++iCurCol;
 			}
 
-			++iCurCol;
+			++iRawCol;
 			++m_pCurPos;
 
 			m_pStartPos = m_pCurPos;
 
 			continue;
 
-		// ÁÙ¹Ù²Ş ±¸ºĞÀÚ ÀÌ¸é 
+		// ì¤„ë°”ê¿ˆ êµ¬ë¶„ì ì´ë©´ 
 		} else if( *m_pCurPos == L'\r' ) {
 			*m_pCurPos = L'\0';
 
-			if( iCurCol < m_iColumnNum ) {
+			if( !(iRawCol < 128 && m_bSkipCol[ iRawCol ]) )
+			{
+				if( iCurCol < m_iColumnNum ) {
 
-				pDataTypeInfo = &m_pDataTypeInfo[ iCurCol ];
+					pDataTypeInfo = &m_pDataTypeInfo[ iCurCol ];
 
-				if( m_pCurPos != m_pStartPos ) {
-					(this->*(m_pFuncPtr[ pDataTypeInfo->datatype ].Func))( 						
-						m_pStartPos, pDataTypeInfo->pVar, pDataTypeInfo->size );
-				} else {
-					memset( pDataTypeInfo->pVar, 0, NDATATYPE_SIZE[ pDataTypeInfo->datatype ] );
+					if( m_pCurPos != m_pStartPos ) {
+						(this->*(m_pFuncPtr[ pDataTypeInfo->datatype ].Func))( 						
+							m_pStartPos, pDataTypeInfo->pVar, pDataTypeInfo->size );
+					} else {
+						memset( pDataTypeInfo->pVar, 0, NDATATYPE_SIZE[ pDataTypeInfo->datatype ] );
+					}
 				}
-			}
 
-			++iCurCol;
+				++iCurCol;
+			}
 
 			m_pCurPos += 2;
 			m_pStartPos = m_pCurPos;
@@ -343,7 +421,7 @@ bool NDataLoader::ReadData(bool bCheckColumnCount /* = false */)
 #ifdef _DEBUG
 		if(iCurCol != m_iColumnNum)
 		{
-			MessageBox(NULL, m_szFileName, TEXT("ÄÃ·³°³¼ö Æ²¸²"), MB_OK|MB_TOPMOST);
+			MessageBox(NULL, m_szFileName, TEXT("ì»¬ëŸ¼ê°œìˆ˜ í‹€ë¦¼"), MB_OK|MB_TOPMOST);
 		}
 #endif
 	}

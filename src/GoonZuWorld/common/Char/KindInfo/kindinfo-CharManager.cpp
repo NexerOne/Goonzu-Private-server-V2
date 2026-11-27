@@ -1,5 +1,5 @@
 //---------------------------------
-// 2004/4/17 ±èÅÂ°ï
+// 2004/4/17 ê¹€íƒœê³¤
 //---------------------------------
 
 #include "../../../CommonLogic/CommonLogic.h"
@@ -35,7 +35,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 
 	NDataAtbParser  atbparser, blockatbparser, saatbparser;
 
-	// Char ATB µî·Ï
+	// Char ATB ë“±ë¡
 	atbparser.AddAtbInfo( TEXT("ATB_MOVE"), ATB_MOVE);
 	atbparser.AddAtbInfo( TEXT("ATB_HERO"), ATB_HERO);
 	atbparser.AddAtbInfo( TEXT("ATB_ATTACK"), ATB_ATTACK);
@@ -65,12 +65,12 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 	atbparser.AddAtbInfo( TEXT("ATB_MINE"), ATB_MINE);
 	atbparser.AddAtbInfo( TEXT("ATB_NOHEALTHBAR"), ATB_NOHEALTHBAR);
 	atbparser.AddAtbInfo( TEXT("ATB_NOICE"), ATB_NOICE);
-	atbparser.AddAtbInfo( TEXT("ATB_TRANSFORM"), ATB_TRANSFORM);		// [¼öÁ¤ : È²Áø¼º 2007. 12. 28 => º¯½Å ATB]
+	atbparser.AddAtbInfo( TEXT("ATB_TRANSFORM"), ATB_TRANSFORM);		// [ìˆ˜ì • : í™©ì§„ì„± 2007. 12. 28 => ë³€ì‹  ATB]
 	atbparser.AddAtbInfo( TEXT("ATB_EVENT"), ATB_EVENT);
-	atbparser.AddAtbInfo( TEXT("ATB_DAILYQUEST2"), ATB_DAILYQUEST2);	// µ¥ÀÏ¸®Äù½ºÆ®2 ATBÃß°¡.
-	atbparser.AddAtbInfo( TEXT("ATB_SUMMONSTAMINASTATIC"), ATB_SUMMONSTAMINASTATIC);	// ¼ÒÈ¯¼ö ½ºÅÂ¹Ì³Ê Ãß°¡.
+	atbparser.AddAtbInfo( TEXT("ATB_DAILYQUEST2"), ATB_DAILYQUEST2);	// ë°ì¼ë¦¬í€˜ìŠ¤íŠ¸2 ATBì¶”ê°€.
+	atbparser.AddAtbInfo( TEXT("ATB_SUMMONSTAMINASTATIC"), ATB_SUMMONSTAMINASTATIC);	// ì†Œí™˜ìˆ˜ ìŠ¤íƒœë¯¸ë„ˆ ì¶”ê°€.
 
-	// ServiceArea ATB µî·Ï
+	// ServiceArea ATB ë“±ë¡
 	saatbparser.AddAtbInfo( TEXT("SERVICEAREA_ATB_KOREA"),		SERVICEAREA_ATB_KOREA);
 	saatbparser.AddAtbInfo( TEXT("SERVICEAREA_ATB_CHINA"),		SERVICEAREA_ATB_CHINA);
 	saatbparser.AddAtbInfo( TEXT("SERVICEAREA_ATB_JAPAN"),		SERVICEAREA_ATB_JAPAN);
@@ -80,7 +80,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 	saatbparser.AddAtbInfo( TEXT("SERVICEAREA_ATB_NHNCHINA"),	SERVICEAREA_ATB_NHNCHINA);
 	saatbparser.AddAtbInfo( TEXT("SERVICEAREA_ATB_EUROPE"),		SERVICEAREA_ATB_EUROPE);
 
-	// BLock ATB µî·Ï
+	// BLock ATB ë“±ë¡
 	blockatbparser.AddAtbInfo( TEXT("BLOCK_NONE"), BLOCK_NONE);
 	blockatbparser.AddAtbInfo( TEXT("BLOCK_DEEPWATER"), BLOCK_DEEPWATER);
 	blockatbparser.AddAtbInfo( TEXT("BLOCK_SHALLOWWATER"), BLOCK_SHALLOWWATER);
@@ -98,7 +98,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 	NDataLoader dataloader;
 	BOOL bLoadFile = FALSE;
   
-	//KHY - 0810 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0810 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( TEXT("Data/KindInfo_Create.txt") );
@@ -130,14 +130,14 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 
 	BOOL bFind;
 
-	SI32 siSortNum;			// ±âÈ¹ÂÊ¿¡¼­ »ç¿ëÇÏ´Â µ¥ÀÌÅÍ·Î ÇÁ·Î±×·¥¿¡¼± »ç¿ëÇÏÁö ¾ÊÀ½
+	SI32 siSortNum;			// ê¸°íšìª½ì—ì„œ ì‚¬ìš©í•˜ëŠ” ë°ì´í„°ë¡œ í”„ë¡œê·¸ëž¨ì—ì„  ì‚¬ìš©í•˜ì§€ ì•ŠìŒ
 
 	NDataTypeInfo pCreateInfo [] =
 	{
 		//KI_Create
 			NDATA_MBSTRING,	kindtype,			128,
 			NDATA_MBSTRING,	szcode,				128,
-			NDATA_INT32,	&siSortNum, 		4,	// ±âÈ¹ÂÊ¿¡¼­ »ç¿ëÇÏ´Â µ¥ÀÌÅÍ·Î ÇÁ·Î±×·¥¿¡¼± »ç¿ëÇÏÁö ¾ÊÀ½
+			NDATA_INT32,	&siSortNum, 		4,	// ê¸°íšìª½ì—ì„œ ì‚¬ìš©í•˜ëŠ” ë°ì´í„°ë¡œ í”„ë¡œê·¸ëž¨ì—ì„  ì‚¬ìš©í•˜ì§€ ì•ŠìŒ
 			NDATA_INT32,	&movespeed, 		4,
 			NDATA_INT32,	&sisize,			4,
 			NDATA_MBSTRING,	siblock,			128,
@@ -189,8 +189,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 			{
 				bFind = pclClient->pclHashTableString->Find(kindtype, iKindType);
 
-				if (!bFind)
-					MsgBox(TEXT("Error"), TEXT("Not Found KindInfo_DrawEffect(%s) in HashTable"), kindtype);
+				if (!bFind || iKindType <= 0 || iKindType >= MAX_KIND_NUMBER) continue;
 
 				blockatb = blockatbparser.GetValueByString(siblock);
 				isiblock = blockatb;
@@ -220,15 +219,15 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 				if (name != 0)
 					pText = GetTxtFromMgr(name);
 				else
-					pText = TEXT("Å×½ºÆ®");
+					pText = TEXT("í…ŒìŠ¤íŠ¸");
 
-				// ¿©±â¿¡¼­ ¸Þ¸ð¸®°¡ ¼¾´Ù°í º¸°í°¡ µÇ¸é KindInfo_Create.txt¿¡ ÇØ´ç Ä«ÀÎµå°¡ 2¹øÀÌ»ó Á¤ÀÇµÇ¾î ÀÖ´ÂÁö ¸ÕÀú È®ÀÎÇÏÀÚ -kkm
+				// ì—¬ê¸°ì—ì„œ ë©”ëª¨ë¦¬ê°€ ì„¼ë‹¤ê³  ë³´ê³ ê°€ ë˜ë©´ KindInfo_Create.txtì— í•´ë‹¹ ì¹´ì¸ë“œê°€ 2ë²ˆì´ìƒ ì •ì˜ë˜ì–´ ìžˆëŠ”ì§€ ë¨¼ì € í™•ì¸í•˜ìž -kkm
 				pclKI[ iKindType ] = new cltKindInfo(szcode, &clKIDrawInfo, &clKIEffectInfo,&clHireCond, &clbossitem,
 					MOVESPEED(movespeed), SIZE(sisize), isiblock, datb, saAtb, idefenceatb, vibrateswitch, pText, icountry);
 
 				pclKI[ iKindType ]->siSex = sex;
 
-				// pclGMCommandKindInfo new·Î ¼±¾ð.
+				// pclGMCommandKindInfo newë¡œ ì„ ì–¸.
 				pclGMCommandKindInfo[ iKindType ] = new cltGMCommandKindInfo();
 
 				if(pclClient->IsCountrySwitch(Switch_Summon_Separate)) 
@@ -237,7 +236,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 					if( pclSummonKI[ iKindType ] != NULL )
 					{
 						NTCHARStringBuilder	build;
-						build.SetFormat("[KindInfo_Create.txt]¿¡ ¿©·¯¹ø ¼±¾ðµÊ. KIND={1}") << szcode;
+						build.SetFormat("[KindInfo_Create.txt]ì— ì—¬ëŸ¬ë²ˆ ì„ ì–¸ë¨. KIND={1}") << szcode;
 						MessageBox(NULL, build, "ERROR", MB_OK);
 					}
 #else
@@ -264,7 +263,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 		}
 	}
 
-	//KHY - 0810 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0810 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( TEXT("Data/KindInfo_BossItem.txt") );
@@ -281,7 +280,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 
 	int itemunique=0, rate=0;
 
-	// º¸½º ¾ÆÀÌÅÛ Ãß°¡
+	// ë³´ìŠ¤ ì•„ì´í…œ ì¶”ê°€
 	NDataTypeInfo pBossItem[] =
 	{
 			NDATA_MBSTRING,	kindtype,		128,
@@ -300,8 +299,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 			{
 				bFind = pclClient->pclHashTableString->Find(kindtype, iKindType);
 
-				if (!bFind)
-					MsgBox(TEXT("Error"), TEXT("Not Found KindInfo_BossItem(%s) in HashTable"), kindtype);
+				if (!bFind || iKindType <= 0 || iKindType >= MAX_KIND_NUMBER || pclKI[iKindType] == NULL) continue;
 
 				pclKI[ iKindType ]->clBossItemInfo.Add(itemunique, rate);
 
@@ -314,7 +312,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 		}
 	}
 
-	//KHY - 0810 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0810 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( TEXT("Data/KindInfo_Chat.txt") );
@@ -331,7 +329,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 	int chatnum = 0, chatgubun = 0;
 	int imapindex;
 
-	// ÄÉ¸¯ÅÍ Chat Ãß°¡
+	// ì¼€ë¦­í„° Chat ì¶”ê°€
 	NDataTypeInfo pChat[] =
 	{
 		NDATA_MBSTRING, kindtype,	128,
@@ -351,8 +349,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 			if (!kindtype[ 0 ] == NULL)
 			{
 				bFind = pclClient->pclHashTableString->Find(kindtype, iKindType);
-				if (!bFind)
-					MsgBox(TEXT("Error"), TEXT("Not Found KindInfo_Chat(%s) in HashTable"), kindtype);
+				if (!bFind || iKindType <= 0 || iKindType >= MAX_KIND_NUMBER || pclKI[iKindType] == NULL) continue;
 
 				pclClient->pclHashTableString->Find(mapindex, imapindex);
 
@@ -384,7 +381,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 		}
 	}
 
-	//KHY - 0810 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0810 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( TEXT("Data/KindInfo_SetFile.txt") );
@@ -405,7 +402,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 	int iTransmode	= 0;
 	int iShadowani	= 0;
 
-	// SetFile ¼³Á¤
+	// SetFile ì„¤ì •
 	NDataTypeInfo pSetFileInfo[] =
 	{
 			NDATA_MBSTRING, kindtype,	128,
@@ -439,8 +436,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 				bFind = pclClient->pclHashTableString->Find(kindtype, iKindType);
 				bFind = bFind && pclClient->pclHashTableString->Find(anitype, iAniType);
 
-				if (!bFind)
-					MsgBox(TEXT("Error"), TEXT("Not Found KindInfo_SetFile(%s) in HashTable"), kindtype);
+				if (!bFind || iKindType <= 0 || iKindType >= MAX_KIND_NUMBER || pclKI[iKindType] == NULL) continue;
 
 				pclClient->pclHashTableString->Find(shadowani, iShadowani);
 				pclClient->pclHashTableString->Find(transmode, iTransmode);
@@ -471,7 +467,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 		}
 	}
 
-	//KHY - 0810 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0810 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( TEXT("Data/KindInfo_SetShadow.txt") );
@@ -487,7 +483,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 
 	int locx=0, locy=0;
 
-	// SetShadow ¼³Á¤
+	// SetShadow ì„¤ì •
 	NDataTypeInfo pSetShadow[] =
 	{
 		NDATA_MBSTRING, kindtype,	128,
@@ -508,8 +504,7 @@ void cltKindInfoSet::AddCharKindInfoSetFromFile()
 			{
 				bFind = pclClient->pclHashTableString->Find(kindtype, iKindType);
 				bFind = bFind && pclClient->pclHashTableString->Find(anitype, iAniType);
-				if (!bFind)
-					MsgBox(TEXT("Error"), TEXT("Not Found KindInfo_Shadow(%s) in HashTable"), kindtype);
+				if (!bFind || iKindType <= 0 || iKindType >= MAX_KIND_NUMBER || pclKI[iKindType] == NULL) continue;
 
 				pclKI [ iKindType]->SetShadowIndentXY(iAniType, locx, locy);
 				

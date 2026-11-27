@@ -72,6 +72,7 @@
       <AdditionalDependencies>ijl15.lib;Advapi32.lib;Oleaut32.lib;ddraw.lib;dsound.lib;dxguid.lib;ws2_32.lib;DxErr.lib;comCtl32.lib;winmm.lib;Comdlg32.lib;Wininet.lib;netapi32.lib;Dbghelp.lib;legacy_stdio_definitions.lib;quartz.lib;strmiids.lib;imm32.lib;iphlpapi.lib;ALut.lib;ogg_static.lib;OpenAL32.lib;vorbis_static.lib;vorbisfile_static.lib;BugTrap.lib;zlibstat.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <LargeAddressAware>true</LargeAddressAware>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -95,6 +96,7 @@
       <AdditionalDependencies>ijl15.lib;Advapi32.lib;Oleaut32.lib;ddraw.lib;dsound.lib;dxguid.lib;ws2_32.lib;DxErr.lib;comCtl32.lib;winmm.lib;Comdlg32.lib;Wininet.lib;netapi32.lib;Dbghelp.lib;legacy_stdio_definitions.lib;quartz.lib;strmiids.lib;imm32.lib;iphlpapi.lib;ALut.lib;ogg_static.lib;OpenAL32.lib;vorbis_static.lib;vorbisfile_static.lib;BugTrap.lib;zlibstat.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <LargeAddressAware>true</LargeAddressAware>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>

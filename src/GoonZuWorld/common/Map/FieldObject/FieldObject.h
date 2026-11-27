@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/5/17 ±èÅÂ°ï
+// 2003/5/17 ê¹€íƒœê³¤
 //---------------------------------
 
 #ifndef _FIELDOBJECT_H
@@ -14,105 +14,105 @@
 class HashStringInt;
 class cltFieldObjectManager;
 
-#define MAX_FIELDOBJECTSET_NUMBER			3000
+#define MAX_FIELDOBJECTSET_NUMBER			5000
 #define MAX_FIELDOBJECTTYPE_NUMBER			200
-#define MAX_FIELDOBJECT_PER_BRUSH			20	// ÇÑ°³ ºê·¯½Ã´ç °¡Áú ¼ö ÀÖ´Â Field Object °¹¼ö. 
-#define MAX_FIELDOBJECTBRUSH_NUMBER			20	// °¡Áú ¼ö ÀÖ´Â ÃÖ´ë ºê·¯½Ã ¼ıÀÚ. 
-#define	MAX_FIELD_OBJECT_PER_STRUCTURE_SET	15  // ÇÑ°³ÀÇ StructureSetÀÌ °¡Áú ¼ö ÀÖ´Â FieldObect ¼ıÀÚ. 
-#define MAX_VILLAGE_STRUCTURE_NUMBER		20	// °¡Áú ¼ö ÀÖ´Â ÃÖ´ë StructureÀÇ ¼ıÀÚ. (°Ç¹° Á¾·ùÀÇ ¼ö.) 
-#define MAX_STRUCTURE_NAME_LENGTH			20	// °Ç¹°ÀÇ ÀÌ¸§ ±æÀÌ. 
-#define MAX_FOUNIQUE						10000	// FieldObject ÀÇ ÃÖ´ë Unique
+#define MAX_FIELDOBJECT_PER_BRUSH			20	// í•œê°œ ë¸ŒëŸ¬ì‹œë‹¹ ê°€ì§ˆ ìˆ˜ ìˆëŠ” Field Object ê°¯ìˆ˜. 
+#define MAX_FIELDOBJECTBRUSH_NUMBER			20	// ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìµœëŒ€ ë¸ŒëŸ¬ì‹œ ìˆ«ì. 
+#define	MAX_FIELD_OBJECT_PER_STRUCTURE_SET	15  // í•œê°œì˜ StructureSetì´ ê°€ì§ˆ ìˆ˜ ìˆëŠ” FieldObect ìˆ«ì. 
+#define MAX_VILLAGE_STRUCTURE_NUMBER		20	// ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìµœëŒ€ Structureì˜ ìˆ«ì. (ê±´ë¬¼ ì¢…ë¥˜ì˜ ìˆ˜.) 
+#define MAX_STRUCTURE_NAME_LENGTH			20	// ê±´ë¬¼ì˜ ì´ë¦„ ê¸¸ì´. 
+#define MAX_FOUNIQUE						15000	// FieldObject ì˜ ìµœëŒ€ Unique
 	#define MAX_FOSPR_NUMBER				100
 
 //--------------------------------------------
-// ÇÊµå ¿ÀºêÁ§Æ®ÀÇ Å¸ÀÔ. 
+// í•„ë“œ ì˜¤ë¸Œì íŠ¸ì˜ íƒ€ì…. 
 //--------------------------------------------
 #define FOTYPE_VILLAGE						0
-#define FOTYPE_GATE							12			// ¹® 
+#define FOTYPE_GATE							12			// ë¬¸ 
 /*
-#define FOTYPE_TREE							1			// ³ª¹«. 			
-#define FOTYPE_BAMBOO						2			// ´ë³ª¹« . 			
+#define FOTYPE_TREE							1			// ë‚˜ë¬´. 			
+#define FOTYPE_BAMBOO						2			// ëŒ€ë‚˜ë¬´ . 			
 #define FOTYPE_FLOWER						3			// Flower
-#define FOTYPE_SUNFLOWER					4			// ÇØ¹Ù¶ó±â
-#define FOTYPE_FLOWERTREE					5			// ²É³ª¹«
-#define FOTYPE_PINETREE						6			// ¼Ò³ª¹«
-#define FOTYPE_MT							7			// »ê 
-#define FOTYPE_MTGREEN						8			// ³ì»ö»ê. 
-#define FOTYPE_MTFALL						9			// °¡À»»ê 
-#define FOTYPE_MTSNOW						10			// °Ü¿ï»ê 
-#define FOTYPE_VOLCANO						11			// È­»ê 
+#define FOTYPE_SUNFLOWER					4			// í•´ë°”ë¼ê¸°
+#define FOTYPE_FLOWERTREE					5			// ê½ƒë‚˜ë¬´
+#define FOTYPE_PINETREE						6			// ì†Œë‚˜ë¬´
+#define FOTYPE_MT							7			// ì‚° 
+#define FOTYPE_MTGREEN						8			// ë…¹ìƒ‰ì‚°. 
+#define FOTYPE_MTFALL						9			// ê°€ì„ì‚° 
+#define FOTYPE_MTSNOW						10			// ê²¨ìš¸ì‚° 
+#define FOTYPE_VOLCANO						11			// í™”ì‚° 
 
-#define FOTYPE_WATERFALL					13			// ÆøÆ÷ 
-#define FOTYPE_STATUE						14			// Á¶°¢ 
-#define FOTYPE_BUILD						15			// °Ç¹° 
-#define FOTYPE_VILLAGE1OBJ					16			// ¸¶À»1 ±¸Á¶¹° 
-#define FOTYPE_SEAPALACE					17			// ¿ë±Ã 1Ãş ±¸Á¶¹° 
-#define FOTYPE_GOBLINHOUSE1					18			// ±úºñÁı 1Ãş. 
+#define FOTYPE_WATERFALL					13			// í­í¬ 
+#define FOTYPE_STATUE						14			// ì¡°ê° 
+#define FOTYPE_BUILD						15			// ê±´ë¬¼ 
+#define FOTYPE_VILLAGE1OBJ					16			// ë§ˆì„1 êµ¬ì¡°ë¬¼ 
+#define FOTYPE_SEAPALACE					17			// ìš©ê¶ 1ì¸µ êµ¬ì¡°ë¬¼ 
+#define FOTYPE_GOBLINHOUSE1					18			// ê¹¨ë¹„ì§‘ 1ì¸µ. 
 #define FOTYPE_NPC							19			// NPC
 #define FOTYPE_POND							20			// Pond
 #define FOTYPE_BRIDGE						21			// Bridge
-#define FOTYPE_AROUNDBEAR					22			// ¿õ³àµ¿±¼ ÁÖº¯ºÎ. 
-#define FOTYPE_AROUNDWOOD					23			// ³ª¹«¼Ò±¼ ÁÖº¯ºÎ. 
-#define FOTYPE_AROUNDSMALLFOREST			24			// ÀÛÀºÇ®½£ ÁÖº¯ºÎ. 
-#define FOTYPE_AROUNDCASTLE					25			// ³²ÇÑ»ê¼º ÁÖº¯ºÎ. 
-#define FOTYPE_AROUNDCASTLESUB				26			// ³²ÇÑ»ê¼º ÁÖº¯ºÎ. (¹Ù´Ú) 
-#define FOTYPE_AROUNDGOBLIN					27			// ±úºñÁı ÁÖº¯ºÎ. 
-#define FOTYPE_ARSANTA						28			// »êÅ¸ ÀÛ¾÷Àå ÁÖº¯ºÎ.
-#define FOTYPE_AROUNDMIHWANG				29			// ¹ÌÈ²»ç ÁÖº¯. 
-#define FOTYPE_PRISON						30			// °¨¿Á 
+#define FOTYPE_AROUNDBEAR					22			// ì›…ë…€ë™êµ´ ì£¼ë³€ë¶€. 
+#define FOTYPE_AROUNDWOOD					23			// ë‚˜ë¬´ì†Œêµ´ ì£¼ë³€ë¶€. 
+#define FOTYPE_AROUNDSMALLFOREST			24			// ì‘ì€í’€ìˆ² ì£¼ë³€ë¶€. 
+#define FOTYPE_AROUNDCASTLE					25			// ë‚¨í•œì‚°ì„± ì£¼ë³€ë¶€. 
+#define FOTYPE_AROUNDCASTLESUB				26			// ë‚¨í•œì‚°ì„± ì£¼ë³€ë¶€. (ë°”ë‹¥) 
+#define FOTYPE_AROUNDGOBLIN					27			// ê¹¨ë¹„ì§‘ ì£¼ë³€ë¶€. 
+#define FOTYPE_ARSANTA						28			// ì‚°íƒ€ ì‘ì—…ì¥ ì£¼ë³€ë¶€.
+#define FOTYPE_AROUNDMIHWANG				29			// ë¯¸í™©ì‚¬ ì£¼ë³€. 
+#define FOTYPE_PRISON						30			// ê°ì˜¥ 
 #define FOTYPE_PRISONBOTTOM					31
 #define FOTYPE_PRISONWALL					32
-#define FOTYPE_WOOD2PART					33			// È­·æ¼ººÎºĞ. 
-#define FOTYPE_AROUNDGUMHA					34			// ±İÇÏ±¼ÁÖº¯ºÎ 
-#define FOTYPE_PALACE						35			// °æº¹±Ã 
+#define FOTYPE_WOOD2PART					33			// í™”ë£¡ì„±ë¶€ë¶„. 
+#define FOTYPE_AROUNDGUMHA					34			// ê¸ˆí•˜êµ´ì£¼ë³€ë¶€ 
+#define FOTYPE_PALACE						35			// ê²½ë³µê¶ 
 #define FOTYPE_PALACEFLOOR					36
-#define FOTYPE_FLOOR						37			// ¶¥¿¡ ºÙ°í Ä³¸¯ÅÍ°¡ À§·Î ³ª´Ù´Ï´Â ¿ÀºêÁ§Æ®µé
-#define FOTYPE_WALL							38			// º® ±¸Á¶¹°
-#define FOTYPE_FLAG							39			// ±ê¹ßµé
-#define FOTYPE_FRONTSCREEN					40			// ½ºÅ©¸° ¸ğµå·Î Âï´Â ¿ÀºêÁ§Æ®µé - Ä³¸¯ÅÍ°¡ µÚ·Î °¡¸é ¾ÕÀ¸·Î ³ª¿È ex: ¿¬±âµî
-#define FOTYPE_FIELDTILE					41			// ÇÊµå¿ÀºêÁ§Æ®¸¦ Å¸ÀÏÃ³·³ Âï´Â °Í - ¸ø ¿Ã¶ó°¨
-#define FOTYPE_FIELDTILESTATUE				42			// ÇÊµå¿ÀºêÁ§Æ®¸¦ Å¸ÀÏÃ³·³ Âï´Â °Í - ±¸Á¶¹° Á¾·ù
-#define FOTYPE_FIELDTILEBOTTOM				43			// ÇÊµå¿ÀºêÁ§Æ®¸¦ Å¸ÀÏÃ³·³ Âï´Â °Í - ¹«Á¶°Ç ¿Ã¶ó°¨
-#define FOTYPE_GYUNGJOO						44			// ÇÊµå¿ÀºêÁ§Æ®¸¦ Å¸ÀÏÃ³·³ Âï´Â °Í - °æÁÖÁö¿ª¿¡ ÂïÈ÷´Â °Í
-#define FOTYPE_SHELLFISH_FLOOR				45			// ÅÂ¾ÈÁö¿ª°¹¹ú Á¶°³ - floor
-#define FOTYPE_SHELLFISH_STATUE				46			// ÅÂ¾ÈÁö¿ª°¹¹ú Á¶°³ - statue
-#define FOTYPE_FENCE						47			// ¾î¸Áµé
-#define FOTYPE_MTBAECKDOO					48			// ¹éµÎ»ê
-#define FOTYPE_BEGINNER1					49			// ÃÊº¸ÀÚ »ç³ÉÅÍ
-// °í±¸·Á À¯ÀûÁö
-#define FOTYPE_GAURI_BUILD					50			// °Ç¹°
-#define FOTYPE_GAURI_STATUE					51			// ±¸Á¶¹°
-#define FOTYPE_GAURI_FLOOR					52			// ¹Ù´Ú¿¡ ºÙ¾î¼­ »ç¶÷ ¿Ã¶ó°¡´Â °Í
-#define FOTYPE_SEASIDE_FLOOR				53			// ÆÄµµ,°í±âµîµî
-#define FOTYPE_AOZI_STATUE					54			// ¾Æ¿ÀÁö Åº±¤
-#define FOTYPE_PORTHOLE						55			// °æ»ó¿ì¼ö¿µ
-#define FOTYPE_TOPOGRAPHY					56			// ±¤»ê,°ú¼ö¿øµîµî
-#define FOTYPE_MTSPECIAL					57			// Æ¯Á¤ÇÑ »êµé
-#define FOTYPE_TREESHADOW					58			// ³ª¹« ±×¸²ÀÚ
-// »ı¼º ´øÀü¿ë
-#define FOTYPE_DUNGEON_TILE					59			// ´øÀü ¼öµ¿Å¸ÀÏ
-#define FOTYPE_DUNGEON_STATUE				60			// ´øÀü ¿ÀºêÁ§Æ®µé
-#define FOTYPE_DUNGEON_WALL					61			// ´øÀüº®µé
+#define FOTYPE_FLOOR						37			// ë•…ì— ë¶™ê³  ìºë¦­í„°ê°€ ìœ„ë¡œ ë‚˜ë‹¤ë‹ˆëŠ” ì˜¤ë¸Œì íŠ¸ë“¤
+#define FOTYPE_WALL							38			// ë²½ êµ¬ì¡°ë¬¼
+#define FOTYPE_FLAG							39			// ê¹ƒë°œë“¤
+#define FOTYPE_FRONTSCREEN					40			// ìŠ¤í¬ë¦° ëª¨ë“œë¡œ ì°ëŠ” ì˜¤ë¸Œì íŠ¸ë“¤ - ìºë¦­í„°ê°€ ë’¤ë¡œ ê°€ë©´ ì•ìœ¼ë¡œ ë‚˜ì˜´ ex: ì—°ê¸°ë“±
+#define FOTYPE_FIELDTILE					41			// í•„ë“œì˜¤ë¸Œì íŠ¸ë¥¼ íƒ€ì¼ì²˜ëŸ¼ ì°ëŠ” ê²ƒ - ëª» ì˜¬ë¼ê°
+#define FOTYPE_FIELDTILESTATUE				42			// í•„ë“œì˜¤ë¸Œì íŠ¸ë¥¼ íƒ€ì¼ì²˜ëŸ¼ ì°ëŠ” ê²ƒ - êµ¬ì¡°ë¬¼ ì¢…ë¥˜
+#define FOTYPE_FIELDTILEBOTTOM				43			// í•„ë“œì˜¤ë¸Œì íŠ¸ë¥¼ íƒ€ì¼ì²˜ëŸ¼ ì°ëŠ” ê²ƒ - ë¬´ì¡°ê±´ ì˜¬ë¼ê°
+#define FOTYPE_GYUNGJOO						44			// í•„ë“œì˜¤ë¸Œì íŠ¸ë¥¼ íƒ€ì¼ì²˜ëŸ¼ ì°ëŠ” ê²ƒ - ê²½ì£¼ì§€ì—­ì— ì°íˆëŠ” ê²ƒ
+#define FOTYPE_SHELLFISH_FLOOR				45			// íƒœì•ˆì§€ì—­ê°¯ë²Œ ì¡°ê°œ - floor
+#define FOTYPE_SHELLFISH_STATUE				46			// íƒœì•ˆì§€ì—­ê°¯ë²Œ ì¡°ê°œ - statue
+#define FOTYPE_FENCE						47			// ì–´ë§ë“¤
+#define FOTYPE_MTBAECKDOO					48			// ë°±ë‘ì‚°
+#define FOTYPE_BEGINNER1					49			// ì´ˆë³´ì ì‚¬ëƒ¥í„°
+// ê³ êµ¬ë ¤ ìœ ì ì§€
+#define FOTYPE_GAURI_BUILD					50			// ê±´ë¬¼
+#define FOTYPE_GAURI_STATUE					51			// êµ¬ì¡°ë¬¼
+#define FOTYPE_GAURI_FLOOR					52			// ë°”ë‹¥ì— ë¶™ì–´ì„œ ì‚¬ëŒ ì˜¬ë¼ê°€ëŠ” ê²ƒ
+#define FOTYPE_SEASIDE_FLOOR				53			// íŒŒë„,ê³ ê¸°ë“±ë“±
+#define FOTYPE_AOZI_STATUE					54			// ì•„ì˜¤ì§€ íƒ„ê´‘
+#define FOTYPE_PORTHOLE						55			// ê²½ìƒìš°ìˆ˜ì˜
+#define FOTYPE_TOPOGRAPHY					56			// ê´‘ì‚°,ê³¼ìˆ˜ì›ë“±ë“±
+#define FOTYPE_MTSPECIAL					57			// íŠ¹ì •í•œ ì‚°ë“¤
+#define FOTYPE_TREESHADOW					58			// ë‚˜ë¬´ ê·¸ë¦¼ì
+// ìƒì„± ë˜ì „ìš©
+#define FOTYPE_DUNGEON_TILE					59			// ë˜ì „ ìˆ˜ë™íƒ€ì¼
+#define FOTYPE_DUNGEON_STATUE				60			// ë˜ì „ ì˜¤ë¸Œì íŠ¸ë“¤
+#define FOTYPE_DUNGEON_WALL					61			// ë˜ì „ë²½ë“¤
 
-#define FOTYPE_GUMHA_WALL					62			// ±İÇÏ
-#define FOTYPE_AOZI_WALL					63			// ¾Æ¿ÀÁö
-#define FOTYPE_HAHOI_WALL					64			// ÇÏÈ¸
-#define FOTYPE_JEJU_WALL					65			// Á¦ÁÖ
+#define FOTYPE_GUMHA_WALL					62			// ê¸ˆí•˜
+#define FOTYPE_AOZI_WALL					63			// ì•„ì˜¤ì§€
+#define FOTYPE_HAHOI_WALL					64			// í•˜íšŒ
+#define FOTYPE_JEJU_WALL					65			// ì œì£¼
 
-#define FOTYPE_HANGWA_WALL					66			// ÇÑ°ú
+#define FOTYPE_HANGWA_WALL					66			// í•œê³¼
 #define FOTYPE_HANGWA_STATUE				67
 
-#define FOTYPE_PRISON_WALL					68			// ÁöÇÏ°¨¿Á
+#define FOTYPE_PRISON_WALL					68			// ì§€í•˜ê°ì˜¥
 #define FOTYPE_PRISON_STATUE				69
 
 #define FOTYPE_JEJUVILLAGE_WALL				70
 #define FOTYPE_JEJUVILLAGE_STATUE			71
 
-#define FOTYPE_ICEFORTRESS_WALL				72			// ¾óÀ½¼º
+#define FOTYPE_ICEFORTRESS_WALL				72			// ì–¼ìŒì„±
 #define FOTYPE_ICEFORTRESS_STATUE			73
 
-#define	FOTYPE_WOOD1_STATUE					74			// ³ª¹« ¼Ò±¼ 1Ãş Å¸ÀÏÆú´ø¿£ wood3À¸·Î µÇ¾î ÀÖÀ½
-#define	FOTYPE_WOOD2_STATUE					75			// ³ª¹« ¼Ò±¼ 2Ãş Å¸ÀÏÆú´ø¿£ wood1À¸·Î µÇ¾î ÀÖÀ½
+#define	FOTYPE_WOOD1_STATUE					74			// ë‚˜ë¬´ ì†Œêµ´ 1ì¸µ íƒ€ì¼í´ë˜ì—” wood3ìœ¼ë¡œ ë˜ì–´ ìˆìŒ
+#define	FOTYPE_WOOD2_STATUE					75			// ë‚˜ë¬´ ì†Œêµ´ 2ì¸µ íƒ€ì¼í´ë˜ì—” wood1ìœ¼ë¡œ ë˜ì–´ ìˆìŒ
 
 #define FOTYPE_BEARCAVE03_WALL				76
 #define FOTYPE_BEARCAVE03_STATUE			77
@@ -125,33 +125,33 @@ class cltFieldObjectManager;
 #define FOTYPE_OSAKA_FLOOR					83
 
 #define FOTYPE_KANGHWADO_WALL				84
-#define FOTYPE_NEWHEAVENS01_WALL			85				// Ãµ»ó°è 1Ãş
+#define FOTYPE_NEWHEAVENS01_WALL			85				// ì²œìƒê³„ 1ì¸µ
 #define FOTYPE_NEWHEAVENS01_STATUE			86
-#define FOTYPE_DOSUNPALACE_STATUE			87				// µµ¼±±Ã
-#define FOTYPE_PIRATESHIP01_STATUE			88				// ÇØÀû¼± 1Ãş
+#define FOTYPE_DOSUNPALACE_STATUE			87				// ë„ì„ ê¶
+#define FOTYPE_PIRATESHIP01_STATUE			88				// í•´ì ì„  1ì¸µ
 
-#define FOTYPE_CHINA_PALACE					89				// ÀÚ±İ¼º
-#define FOTYPE_CHINA_BEGINNER_STATUE		90				// Áß±¹ ÃÊº¸ÀÚ º® ¹× ±âµÕ
-#define FOTYPE_CHINA_BEGINNER_FLOOR			91				// Áß±¹ ÃÊº¸ÀÚ ¹Ù´Ú
-#define FOTYPE_CHINA_PALACESHADOW			92				// ÀÚ±İ¼º ±×¸²ÀÚ
+#define FOTYPE_CHINA_PALACE					89				// ìê¸ˆì„±
+#define FOTYPE_CHINA_BEGINNER_STATUE		90				// ì¤‘êµ­ ì´ˆë³´ì ë²½ ë° ê¸°ë‘¥
+#define FOTYPE_CHINA_BEGINNER_FLOOR			91				// ì¤‘êµ­ ì´ˆë³´ì ë°”ë‹¥
+#define FOTYPE_CHINA_PALACESHADOW			92				// ìê¸ˆì„± ê·¸ë¦¼ì
 
-#define FOTYPE_CHINA_GOVERMENTOFFICE		93				// °üÃ»
-#define FOTYPE_CHINA_GUILD					94				// »ó´Ü °ü¸®¼Ò
-#define FOTYPE_CHINA_VILLAGE				95				// ¸¶À» °ü·Ã ¿ÀºêÁ§Æ®
+#define FOTYPE_CHINA_GOVERMENTOFFICE		93				// ê´€ì²­
+#define FOTYPE_CHINA_GUILD					94				// ìƒë‹¨ ê´€ë¦¬ì†Œ
+#define FOTYPE_CHINA_VILLAGE				95				// ë§ˆì„ ê´€ë ¨ ì˜¤ë¸Œì íŠ¸
 */
 
 // MAX_FIELDOBJECTTYPE_NUMBER				100
 
 //---------------------------------------------
-// ÇÊµå ¿ÀºêÁ§Æ® ¼Ó¼º 
+// í•„ë“œ ì˜¤ë¸Œì íŠ¸ ì†ì„± 
 //---------------------------------------------
-// ¸¶À» 
-// »óÀ§ 15ºñÆ® : Field Object Unique 
-// »óÀ§ 1ºñÆ®  : °ø°¥ºñÆ® 
-// ÇÏÀ§ 16ºñÆ® : Village Unique
-// ³ª¹« (Tree, BambooµîÀÌ ¸ğµÎ ³ª¹« ¼Ó¼ºÀ» °®´Â´Ù. )
-// »óÀ§ 15ºñÆ® : Field Object Unique 
-// »óÀ§ 1ºñÆ®  : °ø°¥ºñÆ® 
+// ë§ˆì„ 
+// ìƒìœ„ 15ë¹„íŠ¸ : Field Object Unique 
+// ìƒìœ„ 1ë¹„íŠ¸  : ê³µê°ˆë¹„íŠ¸ 
+// í•˜ìœ„ 16ë¹„íŠ¸ : Village Unique
+// ë‚˜ë¬´ (Tree, Bambooë“±ì´ ëª¨ë‘ ë‚˜ë¬´ ì†ì„±ì„ ê°–ëŠ”ë‹¤. )
+// ìƒìœ„ 15ë¹„íŠ¸ : Field Object Unique 
+// ìƒìœ„ 1ë¹„íŠ¸  : ê³µê°ˆë¹„íŠ¸ 
 
 #define FOATB_VILLAGE					((DWORD)1)
 #define FOATB_TREE						((DWORD)1 << 1)
@@ -159,22 +159,22 @@ class cltFieldObjectManager;
 #define FOATB_GATE						((DWORD)1 << 3)
 #define FOATB_STATUE					((DWORD)1 << 4)
 #define FOATB_BUILD						((DWORD)1 << 5)
-#define FOATB_FLOOR						((DWORD)1 << 6)  // ¹Ù´Ú¿¡ ºÙ¾îÀÖ´Â ¿ÀºêÁ§Æ®. 
+#define FOATB_FLOOR						((DWORD)1 << 6)  // ë°”ë‹¥ì— ë¶™ì–´ìˆëŠ” ì˜¤ë¸Œì íŠ¸. 
 #define FOATB_BRIDGE					((DWORD)1 << 7)
 
-// Field Object Type¿¡ ´ëÇÑ Á¤º¸ 
+// Field Object Typeì— ëŒ€í•œ ì •ë³´ 
 class cltFieldObjectTypeInfo
 {
 public:
 	cltFieldObjectTypeInfo(DWORD dwtype, UI08 color, TCHAR* name, DWORD atb, cltFieldObjectTypeInfo* pclinfo);
 	~cltFieldObjectTypeInfo();
 
-	cltFieldObjectTypeInfo* pParent;		// ºÎ¸ğ TypeInfoÀÇ Æ÷ÀÎÅÍ.  
+	cltFieldObjectTypeInfo* pParent;		// ë¶€ëª¨ TypeInfoì˜ í¬ì¸í„°.  
 
 	DWORD		dwType;
-	DWORD		dwAtb;						// typeÀÇ ¼Ó¼º. FOATB_VILLAGE|FOATB_TREE µî.. 
-	TCHAR*		pszName;					// TypeÀÇ ÀÌ¸§. 
-	SHORT		Unique;						// °¢ ¿ÀºêÅØÆ® ¸¶´ÙÀÇ °íÀ¯ ¹øÈ£. 
+	DWORD		dwAtb;						// typeì˜ ì†ì„±. FOATB_VILLAGE|FOATB_TREE ë“±.. 
+	TCHAR*		pszName;					// Typeì˜ ì´ë¦„. 
+	SHORT		Unique;						// ê° ì˜¤ë¸Œí…íŠ¸ ë§ˆë‹¤ì˜ ê³ ìœ  ë²ˆí˜¸. 
 	UI08		uiColor;
 };
 
@@ -189,25 +189,25 @@ public:
 
 	bool		GetInfoFileName(TCHAR* szfilename);
 	
-	bool		ReadSetArrayInfo(TCHAR* szfilename);								// ¹è¿­ Á¤º¸¸¦ ÀĞ¾î¿Â´Ù. 
-	bool		WriteSetArrayInfo(TCHAR* szfilename);								// ¹è¿­ Á¤º¸¸¦ ÀúÀåÇÑ´Ù. 
+	bool		ReadSetArrayInfo(TCHAR* szfilename);								// ë°°ì—´ ì •ë³´ë¥¼ ì½ì–´ì˜¨ë‹¤. 
+	bool		WriteSetArrayInfo(TCHAR* szfilename);								// ë°°ì—´ ì •ë³´ë¥¼ ì €ì¥í•œë‹¤. 
 
-	bool		ReadSetArrayInfoFromMemory(BYTE* pMemory);						// ¹è¿­ Á¤º¸¸¦ ÀĞ¾î¿Â´Ù. 
+	bool		ReadSetArrayInfoFromMemory(BYTE* pMemory);						// ë°°ì—´ ì •ë³´ë¥¼ ì½ì–´ì˜¨ë‹¤. 
 
-	TSpr*		GetSpr(cltFieldObjectManager* pFOManager, DWORD dwframe);			// ÀÌ¹ÌÁö¸¦ ´ã°í ÀÖ´Â °ø°£ÀÇ Æ÷ÀÎÅÍ¸¦ ¸®ÅÏÇÑ´Ù. 	
-	void		SetLastUseFrame(cltFieldObjectManager* pFOManager, DWORD frame);	// ¸¶Áö¸·À¸·Î »ç¿ëµÈ ÇÁ·¹ÀÓÀ» ¼³Á¤ÇÑ´Ù. 
+	TSpr*		GetSpr(cltFieldObjectManager* pFOManager, DWORD dwframe);			// ì´ë¯¸ì§€ë¥¼ ë‹´ê³  ìˆëŠ” ê³µê°„ì˜ í¬ì¸í„°ë¥¼ ë¦¬í„´í•œë‹¤. 	
+	void		SetLastUseFrame(cltFieldObjectManager* pFOManager, DWORD frame);	// ë§ˆì§€ë§‰ìœ¼ë¡œ ì‚¬ìš©ëœ í”„ë ˆì„ì„ ì„¤ì •í•œë‹¤. 
 	void		LoadDetailInfo();
 
-	//BOOL AddChild(cltFieldObjectInfo* pparent);									// ÀÚ½Ä ¼¼Æ®¸¦ Ãß°¡ÇÑ´Ù. 
+	//BOOL AddChild(cltFieldObjectInfo* pparent);									// ìì‹ ì„¸íŠ¸ë¥¼ ì¶”ê°€í•œë‹¤. 
 
 public:
-	SHORT		Unique;					// °¢ ¿ÀºêÅØÆ® ¸¶´ÙÀÇ °íÀ¯ ¹øÈ£. 
-	DWORD		dwType;					// ¼Ó¼ºÀÇ Á¾·ù.
-	TCHAR*		pszName;				// ¼¼Æ®ÀÇ ÀÌ¸§. 
-	SI32		siTransMode;			// Âï¾îÁÖ´Â ¸ğµå 
-	SI32		siAlphaValue;			// ¾ËÆÄ°ª
-	SI32		siTreeShadow;			// ³ª¹« ±×¸²ÀÚµé
-	SI16		siFOSprRef;				// ÀÌ¹ÌÁö°¡ ÀúÀåµÇ¾î ÀÖ´Â °ø°£¿¡ ´ëÇÑ ref
+	SHORT		Unique;					// ê° ì˜¤ë¸Œí…íŠ¸ ë§ˆë‹¤ì˜ ê³ ìœ  ë²ˆí˜¸. 
+	DWORD		dwType;					// ì†ì„±ì˜ ì¢…ë¥˜.
+	TCHAR*		pszName;				// ì„¸íŠ¸ì˜ ì´ë¦„. 
+	SI32		siTransMode;			// ì°ì–´ì£¼ëŠ” ëª¨ë“œ 
+	SI32		siAlphaValue;			// ì•ŒíŒŒê°’
+	SI32		siTreeShadow;			// ë‚˜ë¬´ ê·¸ë¦¼ìë“¤
+	SI16		siFOSprRef;				// ì´ë¯¸ì§€ê°€ ì €ì¥ë˜ì–´ ìˆëŠ” ê³µê°„ì— ëŒ€í•œ ref
 	SI32		TileXsize;
 	SI32		TileYsize;
 	SI32		TileCenterX;
@@ -218,7 +218,7 @@ public:
 	SI32		AniDelay;
 	bool		bIsMainMap;
 
-	TCHAR*		pszZipName;				// ¾ĞÃàÆÄÀÏ ÀÌ¸§. 
+	TCHAR*		pszZipName;				// ì••ì¶•íŒŒì¼ ì´ë¦„. 
 
 };
 
@@ -230,18 +230,18 @@ public:
 	cltFieldObjectBrush(TCHAR* pname);
 	~cltFieldObjectBrush();
 
-	BOOL		Add(cltFieldObjectInfo* pfieldobjectinfo);		// ºê·¯½¬¿¡ Field Object¸¦ Ãß°¡ÇÑ´Ù. 
-	SI32		GetRandUnique();								// °¡Áö°í ÀÖ´Â cltFieldObjectInfoÁß¿¡¼­ ÇÑ°³¸¦ ·£´ıÇÏ°Ô °í¸¥ ÈÄ ÀÌÀÇ unique°ªÀ» ¸®ÅÏÇÑ´Ù. 
+	BOOL		Add(cltFieldObjectInfo* pfieldobjectinfo);		// ë¸ŒëŸ¬ì‰¬ì— Field Objectë¥¼ ì¶”ê°€í•œë‹¤. 
+	SI32		GetRandUnique();								// ê°€ì§€ê³  ìˆëŠ” cltFieldObjectInfoì¤‘ì—ì„œ í•œê°œë¥¼ ëœë¤í•˜ê²Œ ê³ ë¥¸ í›„ ì´ì˜ uniqueê°’ì„ ë¦¬í„´í•œë‹¤. 
 
 
 public:
 #ifdef _SAFE_MEMORY
 	NSafeTArray<cltFieldObjectInfo*, MAX_FIELDOBJECT_PER_BRUSH>		pFieldObjectInfo;
 #else
-	cltFieldObjectInfo* pFieldObjectInfo[MAX_FIELDOBJECT_PER_BRUSH];	// ºê·¯½¬°¡ °®°í ÀÖ´Â ÇÊµå ¿ÀºêÁ§Æ®ÀÇ Æ÷ÀÎÅÍ. 
+	cltFieldObjectInfo* pFieldObjectInfo[MAX_FIELDOBJECT_PER_BRUSH];	// ë¸ŒëŸ¬ì‰¬ê°€ ê°–ê³  ìˆëŠ” í•„ë“œ ì˜¤ë¸Œì íŠ¸ì˜ í¬ì¸í„°. 
 #endif
 
-	SI32		FielObjectNumber;								// Field ObjectÀÇ °³¼ö. 
+	SI32		FielObjectNumber;								// Field Objectì˜ ê°œìˆ˜. 
 	TCHAR		szName[MAX_PATH];
 };
 
@@ -253,31 +253,31 @@ public:
 
 
 	//--------------------------------------------------------
-	// Field Object Type °ü·Ã 
+	// Field Object Type ê´€ë ¨ 
 	//--------------------------------------------------------
 
 	bool		InitFieldObjectManager();
 	bool		InitFieldObjectManager_China();
 
 	
-	BOOL		InitTypeSet();									// Field Object Type¸¦ ÃÊ±âÈ­ÇÑ´Ù. 
+	BOOL		InitTypeSet();									// Field Object Typeë¥¼ ì´ˆê¸°í™”í•œë‹¤. 
 	BOOL		InitTypeSet_China();
 
-	BOOL		InitBrush();									// ºê·¯½¬¸¦ ¼³Á¤ÇÑ´Ù. 
+	BOOL		InitBrush();									// ë¸ŒëŸ¬ì‰¬ë¥¼ ì„¤ì •í•œë‹¤. 
 	BOOL		InitSet();
-	BOOL		LoadSet(DWORD frame, cltFieldObjectInfo* pclinfo, bool bmainmap = false );		// ÇöÀç ¼³Á¤¿¡ ¸Â°Ô ¼¼Æ®¸¦ ÀĞ¾î¿Â´Ù. 
-	SI32		FindRefFromUniqueMinus(SI32 siunique);			// À¯´ÏÅ© °ªÀ» ±Ù°Å·Î ·¹ÆÛ·±½º¸¦ Ã£´Â´Ù. 
+	BOOL		LoadSet(DWORD frame, cltFieldObjectInfo* pclinfo, bool bmainmap = false );		// í˜„ì¬ ì„¤ì •ì— ë§ê²Œ ì„¸íŠ¸ë¥¼ ì½ì–´ì˜¨ë‹¤. 
+	SI32		FindRefFromUniqueMinus(SI32 siunique);			// ìœ ë‹ˆí¬ ê°’ì„ ê·¼ê±°ë¡œ ë ˆí¼ëŸ°ìŠ¤ë¥¼ ì°¾ëŠ”ë‹¤. 
 
-	SI32		AnalyzeAtbString(TCHAR* string);					// ¼¼Æ®ÀÇ ¼Ó¼º Á¤º¸°¡ ´ã±ä string¹®ÀÚ¿­À» ºĞ¼®ÇÏ¿© ¹®ÀÚ¿­·Î µÇ¾î ÀÖ´Â ÅØ½ºÆ®¸¦ °ÔÀÓ³»¿¡¼­ ÀÇ¹ÌÀÖ´Â ¼ıÀÚ·Î º¯°æÇÏ¿© ¸®ÅÏÇÑ´Ù. 
-	SI32		GetAtb(SI32 founique);							// FieldObjectÀÇ Atb¸¦ Ã£´Â´Ù.
-	void		DeleteIfNotUse(DWORD curframe);					// »ç¿ëµÇÁö ¾ÊÀº Field Object¸¦ ¸Ş¸ğ¸®¿¡¼­ »èÁ¦ÇÑ´Ù. 
-	SI32		FindUniqueFromName(TCHAR* name);					// ÀÌ¸§À» ±Ù°Å·Î Unique¸¦ Ã£´Â´Ù. 
-	SI32		FindEmptySpr();									// SprÀÌ¹ÌÁö¸¦ ÀúÀåÇÒ ºó °ø°£À» Ã£´Â´Ù. 
-	cltFieldObjectInfo* GetInfoPointer(TCHAR* szname);			// ½Äº°ÀÚ¸¦ »ç¿ëÇÏ¿© ÀÎÆ÷ÀÇ Æ÷ÀÎÅÍ¸¦ ±¸ÇÑ´Ù. 
+	SI32		AnalyzeAtbString(TCHAR* string);					// ì„¸íŠ¸ì˜ ì†ì„± ì •ë³´ê°€ ë‹´ê¸´ stringë¬¸ìì—´ì„ ë¶„ì„í•˜ì—¬ ë¬¸ìì—´ë¡œ ë˜ì–´ ìˆëŠ” í…ìŠ¤íŠ¸ë¥¼ ê²Œì„ë‚´ì—ì„œ ì˜ë¯¸ìˆëŠ” ìˆ«ìë¡œ ë³€ê²½í•˜ì—¬ ë¦¬í„´í•œë‹¤. 
+	SI32		GetAtb(SI32 founique);							// FieldObjectì˜ Atbë¥¼ ì°¾ëŠ”ë‹¤.
+	void		DeleteIfNotUse(DWORD curframe);					// ì‚¬ìš©ë˜ì§€ ì•Šì€ Field Objectë¥¼ ë©”ëª¨ë¦¬ì—ì„œ ì‚­ì œí•œë‹¤. 
+	SI32		FindUniqueFromName(TCHAR* name);					// ì´ë¦„ì„ ê·¼ê±°ë¡œ Uniqueë¥¼ ì°¾ëŠ”ë‹¤. 
+	SI32		FindEmptySpr();									// Sprì´ë¯¸ì§€ë¥¼ ì €ì¥í•  ë¹ˆ ê³µê°„ì„ ì°¾ëŠ”ë‹¤. 
+	cltFieldObjectInfo* GetInfoPointer(TCHAR* szname);			// ì‹ë³„ìë¥¼ ì‚¬ìš©í•˜ì—¬ ì¸í¬ì˜ í¬ì¸í„°ë¥¼ êµ¬í•œë‹¤. 
 
 
 public:
-	SI32					siLoadedSize;						// ¸Ş¸ğ¸®¿¡ ºÒ·Á¿Â µ¥ÀÌÅÍÀÇ ÃÑ ¹ÙÀÌÆ® ¼ö. 
+	SI32					siLoadedSize;						// ë©”ëª¨ë¦¬ì— ë¶ˆë ¤ì˜¨ ë°ì´í„°ì˜ ì´ ë°”ì´íŠ¸ ìˆ˜. 
 
 #ifdef _SAFE_MEMORY
 	NSafeTArray<cltFieldObjectInfo*, MAX_FIELDOBJECTSET_NUMBER>			pclInfo;
@@ -286,9 +286,9 @@ public:
 
 	NSafeTArray<SI16, MAX_FOUNIQUE>			siFORef;
 
-	NSafeTArray<DWORD, MAX_FOSPR_NUMBER>	dwLastUseFrame;	// ¸¶Áö¸·À¸·Î »ç¿ëµÈ ÇÁ·¹ÀÓ. 
+	NSafeTArray<DWORD, MAX_FOSPR_NUMBER>	dwLastUseFrame;	// ë§ˆì§€ë§‰ìœ¼ë¡œ ì‚¬ìš©ëœ í”„ë ˆì„. 
 	NSafeTArray<SI16, MAX_FOSPR_NUMBER>		FOInfoUnique;
-	NSafeTArray<TSpr, MAX_FOSPR_NUMBER>		FOSpr;			// ÀÌ¹ÌÁö¿¡ ´ëÇÑ Æ÷ÀÎÅÍ. 
+	NSafeTArray<TSpr, MAX_FOSPR_NUMBER>		FOSpr;			// ì´ë¯¸ì§€ì— ëŒ€í•œ í¬ì¸í„°. 
 #else
 	cltFieldObjectInfo*		pclInfo[MAX_FIELDOBJECTSET_NUMBER];
 	cltFieldObjectTypeInfo* pclTypeInfo[MAX_FIELDOBJECTTYPE_NUMBER];
@@ -296,9 +296,9 @@ public:
 
 	SI16					siFORef[MAX_FOUNIQUE];
 
-	DWORD					dwLastUseFrame[MAX_FOSPR_NUMBER];	// ¸¶Áö¸·À¸·Î »ç¿ëµÈ ÇÁ·¹ÀÓ. 
+	DWORD					dwLastUseFrame[MAX_FOSPR_NUMBER];	// ë§ˆì§€ë§‰ìœ¼ë¡œ ì‚¬ìš©ëœ í”„ë ˆì„. 
 	SI16					FOInfoUnique[MAX_FOSPR_NUMBER];
-	TSpr					FOSpr[MAX_FOSPR_NUMBER];			// ÀÌ¹ÌÁö¿¡ ´ëÇÑ Æ÷ÀÎÅÍ. 
+	TSpr					FOSpr[MAX_FOSPR_NUMBER];			// ì´ë¯¸ì§€ì— ëŒ€í•œ í¬ì¸í„°. 
 #endif
 
 	HashStringInt*			pclHashTable;
@@ -306,7 +306,7 @@ public:
 };
 
 //------------------------------------
-// ¸¶À»¿¡ µé¾î°¡´Â VillageStructure Á¤º¸. 
+// ë§ˆì„ì— ë“¤ì–´ê°€ëŠ” VillageStructure ì •ë³´. 
 //------------------------------------
 class cltVillageStructureUnitInfo
 {
@@ -330,29 +330,29 @@ public:
 	cltVillageStructureInfo(SI32 unique, TCHAR* szname, SI32 ranktype);
 	~cltVillageStructureInfo();
 
-	bool		IsKeyStructure(SI32 sicenterx, SI32 sicentery);									//sicenterx, sicentery¸¦ Áß½ÉÀ¸·Î »ï°í ÀÖ´Â °Ç¹°ÀÌ °Ç¹° ¼¼Æ®ÀÇ Å°°¡ µÇ´Â °Ç¹°ÀÎÁö È®ÀÎÇÑ´Ù. 
-	BOOL		Add(SI32 six, SI32 siy, SI32 sifieldobjectunique, bool bkeyswitch = false);		// FieldObject¸¦ StructureInfo¿¡ Ãß°¡ÇÑ´Ù. 	
-	BOOL		AddUP(SI32 six, SI32 siy, SI32 sifieldobjectunique, bool bkeyswitch = false);	// UPFieldObject¸¦ StructureInfo¿¡ Ãß°¡ÇÑ´Ù. 
+	bool		IsKeyStructure(SI32 sicenterx, SI32 sicentery);									//sicenterx, sicenteryë¥¼ ì¤‘ì‹¬ìœ¼ë¡œ ì‚¼ê³  ìˆëŠ” ê±´ë¬¼ì´ ê±´ë¬¼ ì„¸íŠ¸ì˜ í‚¤ê°€ ë˜ëŠ” ê±´ë¬¼ì¸ì§€ í™•ì¸í•œë‹¤. 
+	BOOL		Add(SI32 six, SI32 siy, SI32 sifieldobjectunique, bool bkeyswitch = false);		// FieldObjectë¥¼ StructureInfoì— ì¶”ê°€í•œë‹¤. 	
+	BOOL		AddUP(SI32 six, SI32 siy, SI32 sifieldobjectunique, bool bkeyswitch = false);	// UPFieldObjectë¥¼ StructureInfoì— ì¶”ê°€í•œë‹¤. 
 	void		SetConstructionInfo( SI32 needVillageLevel, GMONEY needMoney, BOOL destroy, SI32 siNeedVillageScore = 0 );
-	SI32		GetNeedVillagelevel();															// °Ç¼³¿¡ ÇÊ¿äÇÑ ¸¶À» ·¹º§À» ±¸ÇÑ´Ù. 
+	SI32		GetNeedVillagelevel();															// ê±´ì„¤ì— í•„ìš”í•œ ë§ˆì„ ë ˆë²¨ì„ êµ¬í•œë‹¤. 
 
 	SI32		siUnique;
 	SI32		siRankType;
-	SI32		siNeedVillageLevelRate;			// Áş±â À§ÇØ¼­ ÇÊ¿ä·ÎÇÏ´Â ¸¶À»ÀÇ ·¹º§ .
-	GMONEY		siNeedMoney;					// °Ç¼³¿¡ ÇÊ¿äÇÑ ÀÚ±İ. 
-	BOOL		bDestroyable;					// ÇØÃ¼ °¡´É ¿©ºÎ
-	SI32		siNeedVillageScore;				// ÇÊ¿äÇÑ ¸¶À» Á¡¼ö.
+	SI32		siNeedVillageLevelRate;			// ì§“ê¸° ìœ„í•´ì„œ í•„ìš”ë¡œí•˜ëŠ” ë§ˆì„ì˜ ë ˆë²¨ .
+	GMONEY		siNeedMoney;					// ê±´ì„¤ì— í•„ìš”í•œ ìê¸ˆ. 
+	BOOL		bDestroyable;					// í•´ì²´ ê°€ëŠ¥ ì—¬ë¶€
+	SI32		siNeedVillageScore;				// í•„ìš”í•œ ë§ˆì„ ì ìˆ˜.
 
 	TCHAR		szName[MAX_STRUCTURE_NAME_LENGTH];
 
-	SI32		siFieldObjectNumber;		// °¡Áö°í ÀÖ´Â FieldObjectÀÇ ¼ıÀÚ. 
+	SI32		siFieldObjectNumber;		// ê°€ì§€ê³  ìˆëŠ” FieldObjectì˜ ìˆ«ì. 
 #ifdef _SAFE_MEMORY
 	NSafeTArray<cltVillageStructureUnitInfo, MAX_FIELD_OBJECT_PER_STRUCTURE_SET>	clUnit;
 #else
 	cltVillageStructureUnitInfo clUnit[MAX_FIELD_OBJECT_PER_STRUCTURE_SET];
 #endif
 
-	SI32		siUPFieldObjectNumber;		// °¡Áö°í ÀÖ´Â UPFieldObjectÀÇ ¼ıÀÚ
+	SI32		siUPFieldObjectNumber;		// ê°€ì§€ê³  ìˆëŠ” UPFieldObjectì˜ ìˆ«ì
 #ifdef _SAFE_MEMORY
 	NSafeTArray<cltVillageStructureUnitInfo, MAX_FIELD_OBJECT_PER_STRUCTURE_SET>	clUPUnit;
 #else
@@ -364,7 +364,7 @@ public:
 };
 
 //-----------------------------------
-// VillageStructure Á¤º¸ÀÇ °ü¸®ÀÚ. 
+// VillageStructure ì •ë³´ì˜ ê´€ë¦¬ì. 
 //-----------------------------------
 class cltVillageStructureSet
 {
@@ -374,13 +374,13 @@ public:
 
 	SI32		FindRefFromUnique(SI32 unique);
 
-	//sicenterx, sicentery¸¦ Áß½ÉÀ¸·Î »ï°í ÀÖ´Â °Ç¹°ÀÌ strunique°Ç¹° ¼¼Æ®ÀÇ Å°°¡ µÇ´Â °Ç¹°ÀÎÁö È®ÀÎÇÑ´Ù. 
+	//sicenterx, sicenteryë¥¼ ì¤‘ì‹¬ìœ¼ë¡œ ì‚¼ê³  ìˆëŠ” ê±´ë¬¼ì´ struniqueê±´ë¬¼ ì„¸íŠ¸ì˜ í‚¤ê°€ ë˜ëŠ” ê±´ë¬¼ì¸ì§€ í™•ì¸í•œë‹¤. 
 	bool		IsKeyStructure(SI32 sicenterx, SI32 sicentery, SI32 strunique);
 
-	// ranktypeÀ» ±Ù°Å·Î °Ç¹° ÀÌ¸§À» ¾ò¾î³½´Ù. 
+	// ranktypeì„ ê·¼ê±°ë¡œ ê±´ë¬¼ ì´ë¦„ì„ ì–»ì–´ë‚¸ë‹¤. 
 	bool		GetStructureNameFromRankType(SI32 ranktype, TCHAR* pname, SI16 txtSize);
 
-	// °Ç¹° ÀÌ¸§À» ±Ù°Å·Î ranktypeÀ» ¾ò¾î¾Ø´Ù.
+	// ê±´ë¬¼ ì´ë¦„ì„ ê·¼ê±°ë¡œ ranktypeì„ ì–»ì–´ì•¤ë‹¤.
 	SI32		GetRankTypeFromStructureName(TCHAR* pname);
 	SI32		GetRankTypeFromStrUnique( SI32 strunique );
 	SI32		GetStrUniqueFromRankType( SI32 ranktype );
