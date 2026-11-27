@@ -4001,8 +4001,6 @@ bool cltClient::OperateAutoRightOrder()
 		}
 		
 #else
-	#ifdef _CHINA
-	#else
 		if ( pclUnderMouseObject->siDeskUnique == FOUNIQUE(30) ) // 병조판서
 		{
 			CreateInterface(NBYUNGZO_DLG);
@@ -4045,7 +4043,6 @@ bool cltClient::OperateAutoRightOrder()
 		{
 			CreateInterface( NWEDDINGCEREMONY_MENU_DLG );
 		}
-	#endif
 #endif
 	}
 

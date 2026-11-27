@@ -168,15 +168,6 @@ void CNSelectWorldListDlg::Create()
 			m_pImageButton[i]->Show( FALSE );
 		}
 
-#ifdef USE_PROMOTOR_CLIENT
-		
-			// 프로모터 관련.
-			file.CreateControl( m_InterfaceFactory.CreateUserInterface( BUTTON,		 NSELECTWORLDLIST_DIALOG_ENTER_SERVER_BUTTON,	this ), NSELECTWORLDLIST_DIALOG_ENTER_SERVER_BUTTON,	"button_enter_server"	);
-			file.CreateControl( m_InterfaceFactory.CreateUserInterface( BUTTON,		 NSELECTWORLDLIST_DIALOG_CLOSE_BUTTON,			this ), NSELECTWORLDLIST_DIALOG_CLOSE_BUTTON,			"button_close"			); 
-			file.CreateControl( m_InterfaceFactory.CreateUserInterface( STATIC,		 NSELECTWORLDLIST_DIALOG_EXPLAIN_STATIC,		this ), NSELECTWORLDLIST_DIALOG_EXPLAIN_STATIC,			"statictext_explain"	);
-			file.CreateControl( m_InterfaceFactory.CreateUserInterface( IMAGESTATIC, NSELECTWORLDLIST_DIALOG_BACK_STATIC,			this ), NSELECTWORLDLIST_DIALOG_BACK_STATIC,			"imagestatic_back"		);
-			PromoterHide();
-#endif
 
 	}
 

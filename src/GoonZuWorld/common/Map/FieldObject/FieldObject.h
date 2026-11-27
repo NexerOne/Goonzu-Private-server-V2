@@ -22,11 +22,7 @@ class cltFieldObjectManager;
 #define MAX_VILLAGE_STRUCTURE_NUMBER		20	// 가질 수 있는 최대 Structure의 숫자. (건물 종류의 수.) 
 #define MAX_STRUCTURE_NAME_LENGTH			20	// 건물의 이름 길이. 
 #define MAX_FOUNIQUE						10000	// FieldObject 의 최대 Unique
-#ifdef _CHINA
-	#define MAX_FOSPR_NUMBER				500	// FieldObject를 한번에 로딩할 수 있는 최대 개수. 
-#else
 	#define MAX_FOSPR_NUMBER				100
-#endif
 
 //--------------------------------------------
 // 필드 오브젝트의 타입. 

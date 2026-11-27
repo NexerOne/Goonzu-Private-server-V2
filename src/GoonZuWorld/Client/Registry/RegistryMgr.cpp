@@ -16,11 +16,7 @@ CRegistryMgr::CRegistryMgr(SI32 servicearea)
 	if ( servicearea == ConstServiceArea_English )
 		RegistryCreateKey( HKEY_CURRENT_USER, TEXT("Software\\NDOORS\\GoonZuEng"), KEY_ALL_ACCESS );
 	else if( servicearea == ConstServiceArea_Japan )
-#ifdef	_JAPAN_USER_TEST
-		RegistryCreateKey( HKEY_CURRENT_USER, TEXT("Software\\GamePot\\Kunshu User Test"), KEY_ALL_ACCESS );
-#else
 		RegistryCreateKey( HKEY_CURRENT_USER, TEXT("Software\\GamePot\\Kunshu Online"), KEY_ALL_ACCESS );
-#endif
 	else if( servicearea == ConstServiceArea_China )
 		RegistryCreateKey( HKEY_CURRENT_USER, TEXT("Software\\NDOORS\\GoonZuChina"), KEY_ALL_ACCESS );
 	else if( servicearea == ConstServiceArea_Taiwan )

@@ -8,7 +8,6 @@
 #include "..\..\Server\Server.h"
 #include "ITZEncrypt.h"
 
-#include "../../Apex/ApexGoonZu.h"
 #include "../GMSystem/GMProtocol.h"
 
 //--------------------------------------
@@ -20,11 +19,7 @@ cltGameProtocol::cltGameProtocol(cltCommonLogic* pclclient)
 {
 	pclClient = pclclient;
 
-#ifdef _CHINA
-	m_SF.CreateFactory(GetSessionManager(), MAX_PERSON_NUMBER-1, 30000, 80000, 0, true );
-#else
 	m_SF.CreateFactory(GetSessionManager(), MAX_PERSON_NUMBER-1, 50000, 50000, 0, true );
-#endif
 
 	GetNetIOCP()->CreateIOCP(GetSessionManager(), 1);
 
@@ -78,15 +73,8 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 			pPacket->usCmd, pPacket->ucChk);
 
 		// apex-
-#ifdef _CHINA
-		NoticeApexProxy_UserLogout( pcr->GetID(), (char*)pcr->pclCI->clBI.szAccountID );
-		pcr->bApexLogin = false;
-#endif
 		// -apex
 
-#ifdef USE_GAME_GUARD_SERVER
-		pcr->CCSAuthClose();
-#endif
 		pSession->CloseSocket();
 		return;
 
@@ -119,15 +107,8 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 												pcr->pclCI->GetPersonID(),
 												pPacket->usCmd, pPacket->ucChk);
 				// apex-
-#ifdef _CHINA
-				NoticeApexProxy_UserLogout( pcr->GetID(), (char*)pcr->pclCI->clBI.szAccountID );
-				pcr->bApexLogin = false;
-#endif
 				// -apex
 
-#ifdef USE_GAME_GUARD_SERVER
-				pcr->CCSAuthClose();
-#endif
 				pSession->CloseSocket();
 				return;
 			}

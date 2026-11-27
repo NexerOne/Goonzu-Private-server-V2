@@ -1629,16 +1629,6 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 				}
 
 
-#ifdef USE_HANAUTH
-				HanAuthMiniExplorer( true );	// 익스플로러 복구
-#endif // USE_HANAUTH
-				#if defined (USE_HANPOLL)
-					if (pclClient->IsCountrySwitch(Switch_PopupCheck) )
-					{
-						// [ 성웅] 한게임 설문 조사 홈페이지를 띄운다.
-						HanPollProcess("");
-					}
-				#endif
 
 			}
 

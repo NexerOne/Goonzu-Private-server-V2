@@ -2,7 +2,6 @@
 // 2003/8/6 ±èÅÂ°ï
 //---------------------------------
 // APEX- 
-#include "../../Apex/ApexGoonZu.h"
 // -APEX
 
 #include "../../Common/CommonHeader.h"

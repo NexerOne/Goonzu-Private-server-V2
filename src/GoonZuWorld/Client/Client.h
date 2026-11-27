@@ -29,55 +29,15 @@
 
 #include "NUpdateTimer.h"
 
-#ifdef USE_HANAUTH
-	#ifndef _SERVER
-		// - NHN ACM -
-		#include "../HanAuth/HanAuthForClient.h"
-		// - NHN ACM -
-	#endif
-#endif
 
-#ifdef USE_HANREPORT
-	#ifdef _SERVER
-
-	#else
-		#include "../HanAuth/HanReportForClient.h"
-
-			#ifdef _DEBUG
-				#pragma comment(lib, "HanReportForClientD.lib") 
-			#else
-				#pragma comment(lib, "HanReportForClient.lib") 
-			#endif // _DEBUG
-	
-	#endif // _SERVER
-#endif // USE_HANREPORT
 
 
 
 // -HanAuth_Lib
 //한게임 투표 모듈
-#ifdef USE_HANPOLL
-	#ifdef _SERVER
-	#else
-		// 한게임 설문 조사 모듈
-		#include "../HanPollForClient/HanPollForClient.h"
-
-		#ifdef _DEBUG
-			#pragma comment(lib, "HanPollForClientD.lib") 
-		#else
-			#pragma comment(lib, "HanPollForClient.lib") 
-		#endif
-	#endif		
-#endif
 
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	#ifndef _SERVER
-		#include "../Porte/PorteAuthForClient.h"
-		using namespace Porte::PorteAuthSystem;
-	#endif
-#endif
 
 #include "../CommonLogic/BattleRoyal/CBattleRoyalClient.h"
 
@@ -272,31 +232,14 @@ public:
 	BYTE									m_encRecvBuf[ 100000 ];  // 서버에서 받은 패킷 암호화 해제 버퍼
 
 	// APEX-
-	bool									m_bStartApex;
 	CRITICAL_SECTION						m_CSSendToGameServer;
 	// -APEX
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-#ifndef _SERVER //서버가 정의되어 있지 않다면.
-	TCHAR									m_szPorteAuth_GameInfoString[SIZE_GAMEINFOSTRING];
-	TCHAR									m_szPorteAuth_szAuthTICKET[SIZE_AUTHTICKET];
-	TCHAR									m_szPorteAuth_szServiceCode[SIZE_GAMEINFOSTRING];	// 알파 값을 받아와야 한다 .
-#endif
-#endif // USE_PORTEAUTH
 	SI08									m_siPorteAuth_TryCount;  // 3까지 제접속을 시도한다.
 
-#ifdef _USA_NEW_AUTH_
-	TCHAR									m_szUSAAuth_String[4096];
-#endif
 
 
-#ifdef USE_HANAUTH
-	// -HanAuth
-	TCHAR									m_szHanAuth_GameString[SIZE_GAMESTRING];
-	TCHAR									m_szHanAuth_AuthString[SIZE_AUTHSTRING];
-	// -HanAuth
-#endif // USE_HANAUTH
 	SI32									m_siHanAuth_ServiceTypeCode;
 	TCHAR									m_szHanAuth_UserID[MAX_PLAYER_NAME];
 	SI08									m_siHanAuth_TryCount;

@@ -156,16 +156,7 @@ void CALLBACK CNMyGuildMasterMark::NMyGuildMasterMarkDlgProc(UINT nEvent, int nC
 			CEdit* pEditNewName = m_InterfaceFactory.GetEdit(NMYGUILDMASTERMARK_EDIT_NEWNAME);
 			MStrCpy(temp,pEditNewName->GetText(),128);
 
-#ifdef _IAF_EXPORT
-			if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-			{
-				TCHAR ResultBuf[1024] = "";
-				IAF::Filtering( temp, ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-				memcpy( temp, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-			}
-#else	
 			pclclient->m_pCAbuseFilter->CheckAbuse(temp);
-#endif
 			SI32 len = strlen(temp);
 			if ( len <= 0 )
 				break;

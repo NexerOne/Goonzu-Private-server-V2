@@ -470,17 +470,8 @@ void CALLBACK CNPresentWindowDlg::CallBackDialogNPresentWindowDlg( UINT nEvent, 
 
 						return;
 					}
-#ifdef _IAF_EXPORT
-					if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-					{
-						TCHAR ResultBuf[1024] = "";
-						IAF::Filtering( m_pEdit[1]->GetText(), ResultBuf, sizeof(ResultBuf) );
-						memcpy( m_pEdit[1]->GetText(), ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-					}
-#else
 					//KHY - 0813 - ¿å¼³ ÇÊÅÍ¸µ.
 					pclclient->m_pCAbuseFilter->CheckAbuse( m_pEdit[1]->GetText());
-#endif
 
 					if(pclclient->m_pDialog[ NPRESENTINFOWINDOW_DLG ] == NULL)
 					{

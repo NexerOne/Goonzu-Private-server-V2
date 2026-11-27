@@ -200,16 +200,13 @@ void cltServer::DoMsg_AUTHMSG_RESPONSE_GAMEAUTH(sPacketHeader* pPacket)
 		else if( pclMsg->siAccountStatus == 0 )
 		{
 			siNDECharNum++;
-#ifdef _ENGLISH
 			siGlobalNum++;
-#endif
 		}
 		// NEXON
 		else if( pclMsg->siAccountStatus == 10 )
 		{
 			siNEXONCharNum++;
 		}
-#ifdef _ENGLISH
 		else if( pclMsg->siAccountStatus == 100 )
 		{
 			siNHNNum++;
@@ -219,7 +216,6 @@ void cltServer::DoMsg_AUTHMSG_RESPONSE_GAMEAUTH(sPacketHeader* pPacket)
 		{
 			siGlobalNum++;
 		}
-#endif
 
 		// Netmarble
 		/*if( pclMsg->siAccountStatus == 6 ) 

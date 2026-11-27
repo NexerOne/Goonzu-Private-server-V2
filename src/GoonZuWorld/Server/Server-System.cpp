@@ -57,7 +57,6 @@
 #include "Minister/Minister-Goonzu.h"
 
 // APEX-
-#include "../Apex/ApexGoonZu.h"
 // -APEX
 
 bool cltServer::CheckWarp( SI32 ID, SI32 MapIndex, SI32 DestX, SI32 DestY )
@@ -773,35 +772,14 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_CHAT(cltMsg* pclMsg, SI32 id)
 
 	if(bAbuseGameMaster == true || bPlayerGM == true)
 	{
-#ifdef _IAF_EXPORT
-		if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-		{
-			if(!(chatbuffer[0] == '/'))
-			{
-				TCHAR ResultBuf[1024] = "";
-				IAF::Filtering( chatbuffer, ResultBuf, sizeof(ResultBuf) );
-				memcpy( chatbuffer, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-			}
-		}
-#else
 		// 운영자(PlayerGM포함)이고 "/"로 시작하는 메시지는 욕설필터를 하지 않는다.
 		if(!(chatbuffer[0] == '/'))
 			m_pCAbuseFilter->CheckAbuse(chatbuffer);
-#endif
 	}
 	else
 	{
-#ifdef _IAF_EXPORT
-		if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-		{
-			TCHAR ResultBuf[1024] = "";
-			IAF::Filtering( chatbuffer, ResultBuf, sizeof(ResultBuf) );
-			memcpy( chatbuffer, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-		}
-#else
 		//모든메세지 욕설필터 적용[영진]
 		m_pCAbuseFilter->CheckAbuse(chatbuffer);
-#endif
 	}
 
 	// 운영자 공지 체크를 위한 설정
@@ -1215,15 +1193,8 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HOPETOQUIT(cltMsg* pclMsg, SI32 id)
 	}
 
 // APEX-
-#ifdef _CHINA
-	NoticeApexProxy_UserLogout( id, pclchar->pclCI->clBI.szAccountID );
-	pclchar->bApexLogin = false;
-#endif
 	// -APEX
 
-#ifdef USE_GAME_GUARD_SERVER
-	pclchar->CCSAuthClose();
-#endif	
 
 	pclchar->bHopeToQuitSwitch = true;
 
@@ -1259,16 +1230,9 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HOPETOFRONT(cltMsg* pclMsg,SI32 id)
 	}
 
 	// APEX-
-#ifdef _CHINA
-	NoticeApexProxy_UserLogout( id, pclchar->pclCI->clBI.szAccountID );
-	pclchar->bApexLogin = false;
-#endif
 	// -APEX
 
 
-#ifdef USE_GAME_GUARD_SERVER
-	pclchar->CCSAuthClose();
-#endif	
 
 	pclchar->bHopeToQuitSwitch = true;
 
@@ -2107,10 +2071,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PERSONALSHOPWARP(cltMsg* pclMsg,SI32 id)
 {
 	cltGameMsgRequest_PersonalShopWarp* pclInfo = (cltGameMsgRequest_PersonalShopWarp*)pclMsg->cData;
 
-#ifdef _CHINA
-	if( false == CheckWarp( id, pclInfo->siMapIndex, pclInfo->siX, pclInfo->siY ) )
-		return;
-#else
 	if( pclCM->IsAlive( id ) == false )
 		return;
 
@@ -2228,119 +2188,12 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PERSONALSHOPWARP(cltMsg* pclMsg,SI32 id)
 		SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
 		//////////////////////////////////////////////////////////////////////////
 	}
-#endif
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_FRIENDWARP(cltMsg* pclMsg,SI32 id)
 {
 	cltGameMsgRequest_FriendWarp* pclInfo = (cltGameMsgRequest_FriendWarp*)pclMsg->cData;
 
-#ifdef _CHINA
-	SI32 FriendID = pclCM->GetIDFromPersonID( pclInfo->siPersonID );
-	if ( FriendID < 1 || pclCM->IsValidID( FriendID ) == FALSE )
-	{
-		return;
-	}
-
-	// 상대방이 길드전 맵에 있다면.
-	if ( IsGuildWarMap( pclCM->CR[FriendID]->GetMapIndex() )  )
-	{
-		BOOL				bInBattle = FALSE;
-		cltGuildWarManager*	pclFriendGuildWarManager = NULL;
-
-		// 상대방이 참여중인 길드전쟁 정보를 찾는다.
-		if (IsCountrySwitch(Switch_NewGuildHuntMapWar )) // 변경후
-		{
-			for(SI32 i=0; i<GUILDWAR_FIELDNUM_OLD; i++)
-			{
-				if(i >= GUILDWAR_FIELDNUM_OLD) continue	;
-				if( pclGuildWarManager[i]->m_siAwayGuildUnique == pclCM->CR[FriendID]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() ||
-					pclGuildWarManager[i]->m_siHomeGuildUnique == pclCM->CR[FriendID]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() )
-				{
-					pclFriendGuildWarManager = pclGuildWarManager[i];
-				}
-			}
-		}
-		else	// 변경전
-		{
-			for(SI32 i=0; i<GUILDWAR_FIELDNUM; i++)
-			{
-				if(i >= GUILDWAR_FIELDNUM) continue	;
-				if( pclGuildWarManager[i]->m_siAwayGuildUnique == pclCM->CR[FriendID]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() ||
-					pclGuildWarManager[i]->m_siHomeGuildUnique == pclCM->CR[FriendID]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() )
-				{
-					pclFriendGuildWarManager = pclGuildWarManager[i];
-				}
-			}
-		}
-		// 길드전쟁에 우리 길드가 참여중인가?
-		if ( pclFriendGuildWarManager != NULL &&
-			(pclFriendGuildWarManager->m_siAwayGuildUnique == pclCM->CR[id]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() ||
-			pclFriendGuildWarManager->m_siHomeGuildUnique == pclCM->CR[id]->pclCI->clBI.clGuildRank.GetGuildUnitIndex()) )
-		{
-			bInBattle = TRUE;
-		}
-
-		// 전쟁에 참여중인 길드원이 아니므로 전장에 들어갈 수 없다.
-	}
-	// 상대방이 길드전 맵에 있다면.
-	if ( IsGuildWarMap_NEW( pclCM->CR[FriendID]->GetMapIndex() )  )
-	{
-		if (IsCountrySwitch(Switch_NewGuildHuntMapWar )) // 변경후
-		{
-			BOOL				bInBattle = FALSE;
-
-			// 전쟁에 참여중인 길드원이 아니므로 전장에 들어갈 수 없다.
-			SI32 siMyGuilindex = pclCM->CR[id]->pclCI->clBI.clGuildRank.GetGuildUnitIndex()	;
-			if(GUILDWAR_HOMEGUILD ==pclGuildHuntMapManager->IsHomeGuildorAwayGuild( siMyGuilindex )	)
-			{	
-				bInBattle = TRUE;
-			}
-			else if(GUILDWAR_AWAYGUILD ==pclGuildHuntMapManager->IsHomeGuildorAwayGuild( siMyGuilindex )	)
-			{
-				bInBattle = TRUE;
-			}
-
-		}
-	}
-	if (bVillageWarSwitch)
-	{
-		SI32 returnval = SRVAL_FAIL_FORBID_BATTLE;
-		SendServerResponseMsg( 0, returnval,  0, 0, pclCM->CR[id]->GetCharUnique() );
-		return;
-	}
-
-	if(pclCM->CR[id]->pclFriendInfo)
-	{
-		// 친구 목록에 있는지 확인
-		SI16 i = 0;
-		for ( ; i < MAX_FRIEND_NUMBER; ++i )
-		{
-			if ( pclCM->CR[id]->pclFriendInfo->clFriend[ i ].GetPersonID() > 0 &&
-				pclCM->CR[id]->pclFriendInfo->clFriend[ i ].GetPersonID() == pclInfo->siPersonID
-				)
-			{
-				break;
-			}
-		}
-
-		if ( i == MAX_FRIEND_NUMBER )
-		{
-			return;
-		}
-	}
-
-	SI32 mapIndex = pclCM->CR[FriendID]->GetMapIndex();
-	SI32 posX = pclCM->CR[FriendID]->GetX();
-	SI32 posY = pclCM->CR[FriendID]->GetY();
-
-	bool bFound = pclMapManager->IsValidArea( mapIndex, posX, posY );
-	if( bFound == false ) 
-		return;
-
-	if( false == CheckWarp( id, mapIndex, posX, posY ) )
-		return;
-#else
 
 	if( pclCM->IsAlive( id ) == false )
 		return;
@@ -2509,106 +2362,12 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_FRIENDWARP(cltMsg* pclMsg,SI32 id)
 		SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
 		//////////////////////////////////////////////////////////////////////////
 	}
-#endif
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_PARTYWARP(cltMsg* pclMsg,SI32 id)
 {
 	cltGameMsgRequest_PartyWarp* pclInfo = (cltGameMsgRequest_PartyWarp*)pclMsg->cData;
 
-#ifdef _CHINA
-	SI32 partyID = pclCM->GetIDFromName( pclInfo->szName );
-	if ( partyID < 1 || pclCM->IsValidID( partyID ) == FALSE || partyID == id )
-	{
-		return;
-	}
-
-	// 상대방이 길드전 맵에 있다면.
-	if ( IsGuildWarMap( pclCM->CR[partyID]->GetMapIndex() )  )
-	{
-		BOOL				bInBattle = FALSE;
-		cltGuildWarManager*	pclPartyGuildWarManager = NULL;
-
-		// 상대방이 참여중인 길드전쟁 정보를 찾는다.
-		// 변경후 
-		if ( IsCountrySwitch( Switch_NewGuildHuntMapWar ))
-		{
-			for(SI32 i=0; i<GUILDWAR_FIELDNUM_OLD; i++)
-			{
-				if(i >= GUILDWAR_FIELDNUM_OLD) continue	;
-				if( pclGuildWarManager[i]->m_siAwayGuildUnique == pclCM->CR[partyID]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() ||
-					pclGuildWarManager[i]->m_siHomeGuildUnique == pclCM->CR[partyID]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() )
-				{
-					pclPartyGuildWarManager = pclGuildWarManager[i];
-				}
-			}
-
-		}
-		else	//변경전
-		{
-			for(SI32 i=0; i<GUILDWAR_FIELDNUM; i++)
-			{
-				if(i >= GUILDWAR_FIELDNUM) continue	;
-				if( pclGuildWarManager[i]->m_siAwayGuildUnique == pclCM->CR[partyID]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() ||
-					pclGuildWarManager[i]->m_siHomeGuildUnique == pclCM->CR[partyID]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() )
-				{
-					pclPartyGuildWarManager = pclGuildWarManager[i];
-				}
-			}
-
-		}
-		
-		// 길드전쟁에 우리 길드가 참여중인가?
-		if ( pclPartyGuildWarManager != NULL &&
-			(pclPartyGuildWarManager->m_siAwayGuildUnique == pclCM->CR[id]->pclCI->clBI.clGuildRank.GetGuildUnitIndex() ||
-			pclPartyGuildWarManager->m_siHomeGuildUnique == pclCM->CR[id]->pclCI->clBI.clGuildRank.GetGuildUnitIndex()) )
-		{
-			bInBattle = TRUE;
-		}
-
-		// 전쟁에 참여중인 길드원이 아니므로 전장에 들어갈 수 없다.
-		if (bInBattle == FALSE)
-		{
-			return;
-		}
-	}
-
-	// 상대방이 길드전 맵에 있다면.
-	if ( IsGuildWarMap_NEW( pclCM->CR[partyID]->GetMapIndex() )  )
-	{
-		if ( IsCountrySwitch( Switch_NewGuildHuntMapWar ))
-		{
-			BOOL				bInBattle = FALSE;
-			cltGuildWarManager*	pclPartyGuildWarManager = NULL;
-
-			SI32 siMyGuildIndex = pclCM->CR[id]->pclCI->clBI.clGuildRank.GetGuildUnitIndex()	;
-			if( GUILDWAR_HOMEGUILD ==pclGuildHuntMapManager->IsHomeGuildorAwayGuild( siMyGuildIndex) ||
-				GUILDWAR_AWAYGUILD ==pclGuildHuntMapManager->IsHomeGuildorAwayGuild( siMyGuildIndex) )
-		 {
-			 bInBattle = TRUE;
-		 }
-
-		 // 전쟁에 참여중인 길드원이 아니므로 전장에 들어갈 수 없다.
-		 if (bInBattle == FALSE)
-		 {
-			 return;
-		 }
-
-		}
-	}
-
-	SI32 mapIndex = pclCM->CR[partyID]->GetMapIndex();
-	SI32 posX = pclCM->CR[partyID]->GetX();
-	SI32 posY = pclCM->CR[partyID]->GetY();
-
-
-	bool bFound = pclMapManager->IsValidArea( mapIndex, posX, posY );
-	if(bFound == false) 
-		return;
-
-	if( false == CheckWarp( id, mapIndex, posX, posY ) )
-		return;
-#else
 	if( pclCM->IsAlive( id ) == false )
 		return;
 
@@ -2744,7 +2503,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PARTYWARP(cltMsg* pclMsg,SI32 id)
 		SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
 		//////////////////////////////////////////////////////////////////////////
 	}
-#endif
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_WARJOIN(cltMsg* pclMsg,SI32 id)

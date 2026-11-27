@@ -130,7 +130,6 @@
 #include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
 #include "..\..\DBManager\GameDBManager_World\DBMsg-System.h"
 
-#include "../Apex/ApexGoonZu.h"
 
 #include "../Client/ninterface/NBlackWarReformDlg/NBlackWarReformRewardDlg.h"
 
@@ -3075,13 +3074,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HOPETOFRONT(cltMsg* pclMsg, SI32 id)
 		SetGameStatus(GS_INITCONNECTFRONTSERVER);
 
 		// APEX-
-#ifdef _CHINA
-		if( true == m_bStartApex )
-		{
-			StopApexClient();
-			m_bStartApex = false;
-		}
-#endif
 		// -APEX
 
 	}

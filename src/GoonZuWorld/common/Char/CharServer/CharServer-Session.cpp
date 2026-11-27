@@ -43,7 +43,6 @@
 
 #include "../../Server/AuthServer/AuthMsg.h"
 
-#include "../../../Apex/ApexGoonZu.h"
 
 #include "../../CommonLogic/MsgRval-Define.h"
 #include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
@@ -68,10 +67,6 @@ void cltCharServer::Init()
 
 	siAccountStatus = -2;
 
-#ifdef USE_GAME_GUARD_SERVER
-	// 게임가드 객체 초기화
-	CCSAuthInit();
-#endif
 }
 
 // 게임을 종료하기 전에 캐릭터가 수행해야 할 일들. 
@@ -609,11 +604,6 @@ void cltCharServer::Close()
 		bnormalquitswitch = false;
 
 		// apex-
-#ifdef _CHINA
-		if( 0 < GetID() )
-			NoticeApexProxy_UserLogout( GetID(), (char*)pclCI->clBI.szAccountID );
-		bApexLogin = false;
-#endif
 		// -apex
 	}
 
@@ -706,64 +696,11 @@ void cltCharServer::Close()
 		pclClient->SendDBMsg( DBSELECT_BASE, (sPacketHeader*)&clScore );
 	}
 
-#ifdef USE_GAME_GUARD_SERVER
-	CCSAuthClose();
-#endif
 
 
 	// Auth Server로 유저 로그 아웃 정보를 보낸다 
 	if( siIDNUM > 0 && siAccountStatus >= 0 )
 	{
-#ifdef _CHINA
-		sRequest_GameLogout	sendMsg;
-
-		sendMsg.packetHeader.usCmd = AUTHMSG_REQUEST_GAMELOGOUT;
-		sendMsg.packetHeader.usSize = sizeof( sendMsg );
-
-		sendMsg.uiIDNum =  siIDNUM;
-
-		memcpy( sendMsg.szAccountID, pclCI->clBI.szAccountID, 20 );
-		sendMsg.szAccountID[ 19 ] = NULL;
-		memcpy( sendMsg.userServerID, pclClient->szServerID, 20 );
-		sendMsg.userServerID[ 19 ] = NULL;
-		memcpy( sendMsg.szPlayingCharNmae, GetName(), 20 );
-		sendMsg.szPlayingCharNmae[ 19 ] = NULL;
-
-		sendMsg.siLevel = pclCI->clIP.GetLevel();
-
-		ITZSession *pSession = pclServer->pclFrontAuthProcess->GetAuthSession();
-
-		if( pSession )
-		{
-			pSession->GetSendBuffer()->Write( (BYTE*)&sendMsg );
-		}
-
-		// Gamania
-		if( siAccountStatus == 2 )
-		{		
-			pclServer->siGamaniaCharNum--;
-		}
-		else if( siAccountStatus == 4 )
-		{
-			pclServer->siHangameCharNum--;
-		}
-		else if( siAccountStatus == 8 )
-		{
-			pclServer->siGamePotCharNum--;
-		}
-		else if( siAccountStatus == 0 )
-		{
-			pclServer->siNDECharNum--;
-		}
-		/*
-		else if( siAccountStatus == 6 )
-		{
-		pclServer->siNetmarbleCharNum--;
-		}
-		*/
-		siAccountStatus = -2;
-		siIDNUM = 0;
-#else
 		sRequest_GameLogout	sendMsg;
 
 		sendMsg.packetHeader.usCmd = AUTHMSG_REQUEST_GAMELOGOUT;
@@ -810,16 +747,13 @@ void cltCharServer::Close()
 		else if( siAccountStatus == 0 ) // NDE
 		{
 			pclServer->siNDECharNum--;
-#ifdef _ENGLISH		
 			pclServer->siGlobalNum--;
-#endif
 		}
 		else if( siAccountStatus == 10 ) // NEXON
 		{
 			pclServer->siNEXONCharNum--;
 		}
 
-#ifdef _ENGLISH		
 		else if( siAccountStatus == 100 ) // NDE
 		{
 			pclServer->siNHNNum--;
@@ -828,7 +762,6 @@ void cltCharServer::Close()
 		{
 			pclServer->siGlobalNum--;
 		}
-#endif
 		/*
 		else if( siAccountStatus == 6 )
 		{
@@ -838,7 +771,6 @@ void cltCharServer::Close()
 
 		siAccountStatus = -2;
 		siIDNUM = 0;
-#endif
 	}
 
 	CloseAction(pclServer, bnormalquitswitch);

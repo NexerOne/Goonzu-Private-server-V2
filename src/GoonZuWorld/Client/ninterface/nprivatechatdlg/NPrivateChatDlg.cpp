@@ -335,20 +335,6 @@ void CNPrivateChatDlg::SendChat()
 	//	pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
 	//	return;
 	//}
-#ifdef _IAF_EXPORT
-	if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-	{
-		TCHAR ResultBuf[1024] = "";
-		if( 1 == IAF::Filtering( ChatText, ResultBuf, sizeof(ResultBuf) ) )
-		{
-			TCHAR* pTitle = GetTxtFromMgr(1853);
-			TCHAR* pText = GetTxtFromMgr(1854);
-			pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
-			m_pInputEdit->SetText(TEXT(""));
-			return;
-		}
-	}
-#else
 	if ( pclclient->m_pCAbuseFilter->CheckAbuse( ChatText ) == false )
 	{
 		TCHAR* pTitle = GetTxtFromMgr(1853);
@@ -357,7 +343,6 @@ void CNPrivateChatDlg::SendChat()
 		m_pInputEdit->SetText(TEXT(""));
 		return;
 	}
-#endif
 
 
 	BOOL bGameMaster = FALSE;

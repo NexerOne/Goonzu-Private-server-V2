@@ -64,12 +64,6 @@ void NCityhallDlg::Create()
 		pText = GetTxtFromMgr(10163);
 		AddUserTabDialog( 5, pText, 100, new NCityhallDonateDlg, TEXT("NInterface/Data/NStructureDlg/DLG_Cityhall_Donate.ddf"), TEXT("dialog_donate") );
 	}
-#ifdef _CHINA
-	SetTabInfo( 2, 3 );
-
-	pText = GetTxtFromMgr(10204);
-	 AddUserTabDialog( 6, pText, 80, new NCityhallUserMenuEmpireDlg, TEXT("NInterface/Data/NStructureDlg/DLG_Cityhall_Empire.ddf"), TEXT("dialog_Empire") );
-#endif
 
 	// 배당관련탭 통합
 	// pText = GetTxtFromMgr(5254);
@@ -130,12 +124,6 @@ void NCityhallDlg::Create()
 	AddChiefTabDialog( 6, pText, 90, new NStrResignChiefDlg, 
 		TEXT("NInterface/Data/NStructureDlg/DLG_NStrResignChief.ddf"), TEXT("dialog_resignchief") );
 
-#ifdef _CHINA
-	SetTabInfo( 2, 3 );
-
-	pText = GetTxtFromMgr(10212);
-	AddChiefTabDialog( 7, pText, 80, new NCityhallChiefMenuEmpireDlg, TEXT("NInterface/Data/NStructureDlg/DLG_Cityhall_Empire2.ddf"), TEXT("dialog_Empire2") );
-#endif
 
 	// [영훈] 초보자 마을 : 관청 버튼들의 각종 제한사항
 	if ( pclClient->IsCountrySwitch(Switch_TutorialVillage) )

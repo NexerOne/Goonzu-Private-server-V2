@@ -85,13 +85,8 @@
 
 #define MAX_FLY_VIBRATE     8
 
-#ifdef _CHINA
-	#define CANFARM_LEVEL			30	// 농경 가능 레벨
-	#define CANMINE_LEVEL			30	// 채광 가능 레벨
-#else
 	#define CANFARM_LEVEL			20	// 농경 가능 레벨
 	#define CANMINE_LEVEL			20	// 채광 가능 레벨
-#endif
 
 
 //--------------------------------------

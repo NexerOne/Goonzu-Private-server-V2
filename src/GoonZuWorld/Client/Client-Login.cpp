@@ -35,7 +35,6 @@
 #include "Interface/RichEditChatMgrDlg/RichEditChatMgrDlg.h"
 
 // APEX-
-#include "../Apex/ApexGoonZu.h"
 // -APEX
 
 #include "../Client/MiniHomeUpdates/PopupCheck.h"
@@ -371,13 +370,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LOGIN(cltMsg* pclMsg, SI32 id)
 		pclCM->CR[1]->DeleteSlave();
 	}
 	// APEX- 한번만 실행되게 한다.
-#ifdef _CHINA
-	if( false == m_bStartApex )
-	{
-		m_bStartApex = true;
-		StartApexClient();
-	}
-#endif
 	// -APEX
 
 	// [영훈] 멥 이름 보여주기 (2008.06.17)

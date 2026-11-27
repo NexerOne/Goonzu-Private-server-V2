@@ -5,6 +5,20 @@
 #ifndef _COMMONLOGIC_H
 #define _COMMONLOGIC_H
 
+// Legacy Promoter packet buffer sizes preserved for wire compatibility
+#ifndef NHNCHINAPROMOTER_MSG_SIZE
+#define NHNCHINAPROMOTER_MSG_SIZE					200
+#define NHNCHINAPROMOTER_LOGSEQ_SIZE				21
+#define NHNCHINAPROMOTER_PROMOTER_USERID_SIZE		64
+#define NHNCHINAPROMOTER_PROMOTER_CHARID_SIZE		180
+#define NHNCHINAPROMOTER_NEWBIE_USERID_SIZE			64
+#define NHNCHINAPROMOTER_NEWBIE_CHARID_SIZE			180
+#define NHNCHINAPROMOTER_SVRID_SIZE					80
+#define NHNCHINAPROMOTER_CODE_SIZE					200
+#define NHNCHINAPROMOTER_AUTH_SIZE					10
+#define NHNCHINAPROMOTER_URL_SIZE					1000
+#endif
+
 #define CHANNELINGCODE_NETMARBLEJP 1 //현재는 사용 안함.
 
 //----------------------------------------------------------
@@ -30,37 +44,9 @@
 
 #include "../Lib/CRC32/CRC32.h"
 
-#ifdef USE_GAME_GUARD_SERVER
 
-#include "../GameGuard/ggsrv25.h"
-#pragma comment(lib, "ggsrvlib25.lib")
-
-#endif
-
-#ifdef USE_GAME_GUARD_CLIENT
-#ifdef _KOREA
-#include "../GameGuard/NPGameLib.h"
-#pragma comment(lib, "NPGameLib.lib") 
-#endif
-
-//#define NO_GAMEGUARD
-#ifdef _TAIWAN
-#include "../GameGuard/NPGameLib_MD_DE.h"
-#pragma comment(lib, "NPGameLib_MD_DE.lib")
-#endif
-
-#endif
 
 // 욕설 필터링.
-#ifdef _IAF_EXPORT
-	#include "../IAF/IAF_Export.h"		
-
-	#ifdef _DEBUG
-		#pragma comment(lib, "IAFD.lib") 
-	#else
-		#pragma comment(lib, "IAF.lib") 
-	#endif
-#endif
 
 
 
@@ -273,15 +259,7 @@ enum eGameStatus{
 
 #define HANREPORT_CLIENT_GAMESTART			"300"
 
-#ifdef _KOREA
-	#define HANREPORT_CLIENT_GAMEEND		"301"
-#else
-	#ifdef _NHN_CHINA
-		#define HANREPORT_CLIENT_GAMEEND		"331"
-	#else 
 		#define HANREPORT_CLIENT_GAMEEND		"900"
-	#endif
-#endif
 
 #define HANREPORT_CLIENT_INITCOMPLETE		"302"
 
@@ -345,7 +323,6 @@ extern cltCommonLogic *pclClient;
 #define DEV_TOOL_SERVERINFO				3
 #define DEV_TOOL_INHEREMAPCHAR			4			// 현재 내가 있는 멥의 케릭터/NPC에 관련된 정보를본다
 
-#ifndef _CHINA
 	const SI32 Recommendpoint[120] = {	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 										0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 										10, 4, 5, 6, 7, 8, 9, 10, 11, 20,
@@ -360,21 +337,6 @@ extern cltCommonLogic *pclClient;
 										720, 740, 760, 780, 800, 820, 840, 860, 880, 1000,
 								   	
 };
-#else
-	const SI32 Recommendpoint[120] = {	0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-										0, 0, 0, 0, 0, 0, 0, 0, 0, 10,
-										1, 2, 3, 4, 5, 6, 7, 8, 9, 20,
-										11, 12, 13, 14, 15, 16, 17, 18, 19, 30,
-										21, 22, 23, 24, 25, 26, 27, 28, 29, 40,
-										31, 32, 33, 34, 35, 36, 37, 38, 39, 60,
-										41, 42, 43, 44, 45, 46, 47, 48, 49, 80,
-										51, 52, 53, 54, 55, 56, 57, 58, 59, 120,
-										61, 62, 63, 64, 65, 66, 67, 68, 69, 160,
-										71, 72, 73, 74, 75, 76, 77, 78, 79, 200,
-										81, 82, 83, 84, 85, 86, 87, 88, 89, 240,
-										91, 92, 93, 94, 95, 96, 97, 98, 99, 280,
-};    
-#endif
 
 
 // 캐릭터 정보를 서버에서 클라이언트로 보낼 때 

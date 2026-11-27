@@ -2100,55 +2100,7 @@ public:
 
 
 
-	#ifdef USE_GAME_GUARD_CLIENT
 
-		class cltGameMsgResponse_GameGuardAuth
-		{
-		public:
-			GG_AUTH_DATA ggData;
-			cltGameMsgResponse_GameGuardAuth( GG_AUTH_DATA * pggdata )
-			{
-				memcpy( &ggData , pggdata , sizeof(GG_AUTH_DATA) );
-			}
-
-		};
-
-		class cltGameMsgRequest_GameGuardAuth
-		{
-		public:
-			GG_AUTH_DATA ggData;
-			cltGameMsgRequest_GameGuardAuth( GG_AUTH_DATA * pggdata )
-			{
-				memcpy( &ggData , pggdata , sizeof(GG_AUTH_DATA) );
-			}
-		};
-
-	#endif
-
-	#ifdef USE_GAME_GUARD_SERVER
-
-		class cltGameMsgResponse_GameGuardAuth
-		{
-		public:
-			GG_AUTH_DATA ggData;
-			cltGameMsgResponse_GameGuardAuth( GG_AUTH_DATA * pggdata )
-			{
-				memcpy( &ggData , pggdata , sizeof(GG_AUTH_DATA) );
-			}
-
-		};
-
-		class cltGameMsgRequest_GameGuardAuth
-		{
-		public:
-			GG_AUTH_DATA ggData;
-			cltGameMsgRequest_GameGuardAuth( GG_AUTH_DATA * pggdata )
-			{
-				memcpy( &ggData , pggdata , sizeof(GG_AUTH_DATA) );
-			}
-		};
-
-	#endif
 
 //KHY - 0910 - 클라이언트로 캐릭터형태의 리턴값을 보낸다.
 class cltGameMsgRequest_CharServerRTN

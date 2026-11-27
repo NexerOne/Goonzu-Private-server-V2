@@ -16,19 +16,9 @@
 #define MAX_MARKET_TAB_NUMBER		4
 
 // 중국은 객구거래 20000개
-#ifdef _CHINA
-	#define MAX_MARKET_ORDER_NUMBER		30000
-#else
 	#define MAX_MARKET_ORDER_NUMBER		15000
-#endif
 
-#if defined (_CHINA)
-	#define MAX_RESPONSE_ORDER_NUMBER	150				// 서버의 주문 정보중 이 개수 만큼만 받는다. 
-#elif defined (_KOREA)
-	#define MAX_RESPONSE_ORDER_NUMBER	150
-#else
 	#define MAX_RESPONSE_ORDER_NUMBER	100	
-#endif
 
 #define MAX_PRICE_IN_MARKET			100000000000	// 1000억. 객주에 올려 놓을 수 있는 최대 가격. 
 #define MARKET_ORDER_SEND_UNIT		10				// 객주 주문은 10개 단위로 클라이언트로 보내진다. 

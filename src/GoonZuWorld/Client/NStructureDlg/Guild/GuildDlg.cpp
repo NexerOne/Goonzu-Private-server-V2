@@ -106,23 +106,6 @@ void NGuildDlg::RetMsgBox(bool RetValue, SI16 MsgIndex, BYTE *pData, SI16 DataLe
 				memcpy(GuildName,(TCHAR*)(pData + 4),DataLen - 4 );
 					
 				
-#ifdef _IAF_EXPORT
-				if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-				{
-					TCHAR ResultBuf[1024] = "";
-					if( 1 == IAF::Filtering( GuildName, ResultBuf, sizeof(ResultBuf) , IAF::FILTER_CHARACTER ) )
-					{                    
-						TCHAR * pText = GetTxtFromMgr(1854);
-						TCHAR * pTitle = GetTxtFromMgr(6527);
-
-						if ( pclclient->m_pDialog[ NOTIFYMSG_DLG ] )
-						{
-							pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle , pText);						
-						}
-						return;
-					}	
-				}
-#else
 				if(pclclient->m_pCAbuseFilter->CheckAbuseWord( GuildName ))
 				{                    
 					TCHAR * pText = GetTxtFromMgr(1854);
@@ -145,7 +128,6 @@ void NGuildDlg::RetMsgBox(bool RetValue, SI16 MsgIndex, BYTE *pData, SI16 DataLe
 					return; 
 				}
 
-#endif
 				cltGameMsgRequest_Guild_CreateGuild CreateGuild(VillageUnique,GuildName);
 				cltMsg clMsg(GAMEMSG_REQUEST_GUILD_CREATEGUILD, sizeof(CreateGuild), (BYTE*)&CreateGuild);
 				pclClient->SendMsgToServer((sPacketHeader*)&clMsg);

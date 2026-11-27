@@ -28,9 +28,5 @@ bool UserdoubleKeyEvent(SI32 KeyEvent);
 void AddDevMsg(TCHAR* pmsg);
 
 //한게임 투표 모듈
-#if defined (USE_HANPOLL)
-	// 한게임 설문 조사 모듈
-	#include "../HanPollForClient/HanPollForClient.h"
-#endif
 
 #endif

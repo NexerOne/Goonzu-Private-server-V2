@@ -23,12 +23,6 @@
 
 //#include "../Server/gbillweb.h.h"
 
-#ifdef USE_HAN_BAN_CHECK
-	#ifdef _SERVER
-		// 한게임 설문 조사 모듈
-		#include "../HanBanCheckForSvr/HanBanCheckForSvr.h"
-	#endif		
-#endif
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_ITEMMALLEXISTENCE( cltMsg* pclMsg, SI32 id )
 {
@@ -1155,23 +1149,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_ITEMMALL_GIFTITEM(cltMsg* pclMsg, SI32 id)
 	}
 	else if (pclClient->siServiceArea == ConstServiceArea_USA ) //[진성] USA 선물주기.
 	{
-#ifdef USE_HAN_BAN_CHECK
-	#ifdef _SERVER
-			//[진성] 사용자의 제제상태 확인. => 2008-8-26
-			char szBuffer1[SIZE_OUTBUFF] = "";
-			char szBuffer2[SIZE_OUTBUFF] = "";
-			//pclinfo->szGetAccountID
-			int ret = HanBanCheckReq( pclinfo->szGetAccountID, szBuffer1, sizeof(szBuffer1) );
-			if( HAN_BANCHECKSVR_OK != ret )	return;
-
-			// '0' / '1' / '2' <= 형식으로 되어있다. 그중에 1번 정보 파싱.
-			ret = HanBanCheckParsing( szBuffer1, 1, szBuffer2, sizeof(szBuffer2) );
-			if( HAN_BANCHECKSVR_OK != ret )	return;
-
-			// 계정이 true이면 선물 전달. false 이면 제제를 당하였으므로 선물 하지마~~~ ㅋㅋ
-			if( 0 != strcmp("true", szBuffer2) ) return;
-	#endif
-#endif
 	
 
 

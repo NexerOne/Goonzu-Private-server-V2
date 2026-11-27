@@ -182,46 +182,6 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 #endif
 //--------------------------------------------------------------------------------------------------
 
-#ifdef _CHINA
-	#ifdef _DEBUG
-	#else
-		#ifdef _SERVER
-		#else
-			static void SetupExceptionHandler()
-			{
-				// required since VS 2005 SP1
-				BT_InstallSehFilter();
-
-				// Setup exception handler
-			#ifdef _SERVER
-			//	BT_SetAppName(_T("GoonzuBugServerReport"));
-			#else
-				BT_SetActivityType(BTA_SENDREPORT);
-				BT_SetAppName(_T("GoonzuBugClinetReport"));
-			#endif
-				BT_SetSupportEMail(_T(""));
-				BT_SetFlags(BTF_DETAILEDMODE);
-
-				// = BugTrapServer ===========================================
-				BT_SetSupportServer(_T("222.246.132.110"), 9999);
-				// - or -
-				//BT_SetSupportServer(_T("127.0.0.1"), 9999);
-
-				// = BugTrapWebServer ========================================
-				//BT_SetSupportServer(_T("http://localhost/BugTrapWebServer/RequestHandler.aspx"), BUGTRAP_HTTP_PORT);
-
-				// Add custom log file using default name
-				g_iLogHandle = BT_OpenLogFile(NULL, BTLF_TEXT);
-				BT_SetLogSizeInEntries(g_iLogHandle, 100);
-				BT_SetLogFlags(g_iLogHandle, BTLF_SHOWTIMESTAMP);
-				BT_SetLogEchoMode(g_iLogHandle, BTLE_STDERR | BTLE_DBGOUT);
-
-				PCTSTR pszLogFileName = BT_GetLogFileName(g_iLogHandle);
-				BT_AddLogFile(pszLogFileName);
-			}
-		#endif
-	#endif
-#endif
 
 // BugTrap includes //////////////////////////////////////////////////////////////
 
@@ -241,11 +201,6 @@ bool g_bHanAuth;
 bool g_bUSA_Auth;
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-bool g_bPorteAuth;
-char g_szServerIP[20]; // 인증서버 IP
-char g_szServerPORTE[10]; // 인증서버 PORTE
-#endif
 
 //PCK : IOVATION 인증 모듈
 bool	g_bIovationAuth;
@@ -256,10 +211,6 @@ DWORD dwQuitTimer;
 cltCommonLogic *pclClient;
 
 // 게임가드 전역 객체
-#ifdef USE_GAME_GUARD_CLIENT
-	CNPGameLib * pNpgl = NULL;
-	TCHAR g_szHackMsg[256] = { 0 };
-#endif
 
 // 활성화 여부 
 bool		bActiveSwitch;	
@@ -282,11 +233,6 @@ bool		g_bCreate = false;
 
 HANDLE FileMapHandle1;
 // USE_NELO
-#ifdef USE_NELO
-	#ifdef _CLIENT
-		NELO_HANDLE								hNELO = NULL	;
-	#endif _CLIENT
-#endif USE_NELO
 // USE_NELO
 
 
@@ -424,20 +370,6 @@ int MakeArgument( TCHAR* pszString, TCHAR** pszArgc )
 int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
 	// -USE_NELO 크래싱 모듈이라서 생성 하면서 바로 핸들을 만든다.
-#ifdef USE_NELO
-	#ifdef _CLIENT
-		hNELO = NELO_Create( "C_GZ","1.0.0.3","新樂君主");
-		if ( hNELO != NULL)
-		{
-			// 핸들이 널이 아닐때 넬로를 셋팅하고 시작한다.
-			NELO_SetReportServer(hNELO,"ecs.naver.com",10007);	// 서버 셋팅
-			NELO_SetAutoReport(true);							// 자동 리포트 기능 활선화
-			NELO_StartCrashHandler(hNELO);						// 서버 시작
-			NELO_SendLog_TCP(hNELO,NELLO_LL_INFO,"TCPSENDLOG","NELOSTART","NULL");
-			NELO_SendLog_UDP(hNELO,NELLO_LL_INFO,"UDPSENDLOG","NELOSTART","NULL");
-		}
-	#endif _CLIENT
-#endif USE_NELO
 	// -USE_NELO
 
 	//_CrtSetBreakAlloc(6920);
@@ -482,15 +414,6 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	}
 	//-------------------------------------------------------------------------------
 
-#ifdef _CHINA
-	#ifdef _DEBUG
-	#else
-		#ifdef _SERVER
-		#else
-//			SetupExceptionHandler();
-		#endif
-	#endif
-#endif
 
 #if defined (USE_MINIDUMP)
 	MiniDumper		GoonZuDump;
@@ -509,241 +432,18 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	//PCK : IOVATION 인증 모듈
 	g_bIovationAuth = false;
 
-#ifdef USE_HANAUTH
-	char	szHanAuth_GameString[SIZE_GAMESTRING];
-#endif //USE_HANAUTH
 
-#ifdef _USA_NEW_AUTH_
-	char	szUSAAuth_GameString[4096];
-#endif //USE_HANAUTH
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	g_bPorteAuth = false;
-#ifndef _SERVER //서버가 정의되어 있지 않다면.
-	char	szPorteAuth_GameInfoString[SIZE_GAMEINFOSTRING];
-#endif
-#endif // USE_PORTEAUTH	
 
 
 // 일본 서비스
-#ifdef _JAPAN
-#ifndef _DEBUG
-	{
-
-		char szCmdLine[ 10 ][ 1024 ];
-		for( int i = 0; i < 10; ++i ) szCmdLine[ i ][ 0 ] = NULL;
-
-		char *temp;
-		char *argv;
-		char *token;
-		char seps[] = " "; 
-
-		temp = argv = GetCommandLine(); 
-
-		int c = 0;
-		while( c < 2 && *argv ) {
-			if( *argv == '\"' ) ++c;
-			++argv;
-		}
-		
-		if( c < 2 ) argv = temp;
-		c = 0;	
-
-		if( argv ) {
-
-			if( *argv == ' ' ) ++argv;
-
-			token = strtok( argv, seps );
-			while( token != NULL && c < 9 ) {
-
-				if( token ) {		
-					strcpy( szCmdLine[ c ], token );
-				}
-				++c;
-
-				token = strtok(NULL, seps);
-			}
-		}
-
-		g_nm_id[0] = '\0';
-		g_nm_pw[0] = '\0';
-		
-		//---------------------------------------------------------
-		//KHY - 0617 - 일본 채널링 추가. - 웹로그인의 경우에만 채널링 표시.
-		//---------------------------------------------------------
-		if( szCmdLine[0][0] && szCmdLine[1][0] && strcmp( szCmdLine[2], "HANGAMEJP") == 0 )
-		{
-			g_siChannelingCode = CHANNELINGCODE_HANGAMEJP;
-			strcpy(  g_nm_id , szCmdLine[0] );
-			strcpy(  g_nm_pw , szCmdLine[1] );
-		}
-		else if( szCmdLine[0][0] && szCmdLine[1][0] && strcmp( szCmdLine[2], "GAMANIAJP") == 0 )
-		{
-			g_siChannelingCode = CHANNELINGCODE_GAMANIAJP;
-			strcpy(  g_nm_id , szCmdLine[0] );
-			strcpy(  g_nm_pw , szCmdLine[1] );
-		}
-		else if( szCmdLine[0][0] && szCmdLine[1][0] && strcmp( szCmdLine[2], "GAMEPOTJP") == 0 )
-		{
-			g_siChannelingCode = CHANNELINGCODE_GAMEPOTJP;
-			strcpy(  g_nm_id , szCmdLine[0] );
-			strcpy(  g_nm_pw , szCmdLine[1] );
-		}
-		else if( szCmdLine[0][0] && szCmdLine[1][0] && strcmp( szCmdLine[2], "NEXONJP") == 0 )
-		{
-			g_siChannelingCode = CHANNELINGCODE_NEXONJP;
-			strcpy(  g_nm_id , szCmdLine[0] );
-			strcpy(  g_nm_pw , szCmdLine[1] );
-		}
-		else  // NDE 는 웹 로근인이 아니다.
-		{
-			g_siChannelingCode = 0; 
-		}
-		/*
-		else if( szCmdLine[0][0] && szCmdLine[1][0] )
-		{
-			g_siChannelingCode = CHANNELINGCODE_NETMARBLEJP;
-			strcpy(  g_nm_id , szCmdLine[0] );
-			strcpy( g_nm_pw , szCmdLine[1] );
-		}
-		*/
-		//---------------------------------------------------------
-	}
-#endif
-#endif
 
 	// 대만 서비스
-#ifdef _TAIWAN
-#ifndef _DEBUG
 
-	char *argv;
-	SI32 siPtr = 0;
-	char szFileName[MAX_PATH];
-	SI32 siLen = 0;
-	argv = GetCommandLine();
-
-	// 실행파일명
-//	siLen = GetArgument(&argv[siPtr], szFileName, MAX_PATH);
-//	siPtr += siLen;
-//	siPtr++;
-
-	// 첫번째 Argument
-	siLen = GetArgument(&argv[siPtr], g_szWeb_id, 1024);
-	siPtr += siLen;
-	siPtr++;
-
-	// 첫번째 Argument
-	siLen = GetArgument(&argv[siPtr], g_szWeb_pw, 1024);
-	siPtr += siLen;
-	siPtr++;
-
-	g_bWebLoginService = true;
-
-	//TCHAR szBuf[256];
-	//wsprintf(szBuf, "WEBID:%s, WEBPW:%s", g_szWeb_id, g_szWeb_pw);
-	//MessageBox(NULL, szBuf, "DEBUG", MB_OK);
-
-#endif
-#endif
-
-#ifdef USE_HANAUTH
-	{
-		char *argv;
-		SI32 siPtr = 0;
-		char szFileName[MAX_PATH];
-		SI32 siLen = 0;
-		argv = GetCommandLine();
-
-		// 실행파일명
-		siLen = GetArgument(&argv[siPtr], szFileName, MAX_PATH);
-		siPtr += siLen;
-		siPtr++;
-		// 첫번째 Argument
-		siLen = GetArgument(&argv[siPtr], szHanAuth_GameString, SIZE_GAMESTRING);
-
-		// 해당 변수가 true이면 한게임 인증을 사용한다.
-		g_bHanAuth = true;
-
-		//if(strlen(szHanAuth_GameString) > 0)
-		//	MessageBox(NULL, szHanAuth_GameString, TEXT("HanAuth"), MB_OK);
-
-		HanAuthMiniExplorer( false );	// 익스플로러 감추기
-	}
-#endif // USE_HANAUTH
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-#ifndef _SERVER //서버가 정의되어 있지 않다면.
-	{
-		char *argv;
-		SI32 siPtr = 0;
-		char szFileName[MAX_PATH];
-		SI32 siLen = 0;
-		argv = GetCommandLine();
 
-#if 1 // 주의하자~!
-		// 실행파일명
-		siLen = GetArgument(&argv[siPtr], szFileName, MAX_PATH);
-		siPtr += siLen;
-		siPtr++;
-		// 첫번째 Argument
-		siLen = GetArgument(&argv[siPtr], szPorteAuth_GameInfoString, SIZE_GAMEINFOSTRING);
-
-		// 두번째 Argument - 인증서버 접속용 IP가 들어올 예정.
-		//siLen = GetArgument(&argv[siPtr], g_szServerIP, 20);
-#else
-		strcpy(  szPorteAuth_GameInfoString , 
-			"P=&P0=bmRvb3JzMDg=&P1=Q19HWg==&P2=NDM1Ng==&P4=QzRVK3RuUTAxRytpbmNvRUE4K0YxYUZaeHJsc3dScmVRYTlNMXpicXp0aldtTk9FcnRqMWZkbzIxVCs4amhDMm5hamI2RDJIYW0wbG84cndHNlk5d3NKd2VkVWNXb0Nzb2xTdkluT1RDSXM2dkVvOXV1L2taSERybm1ZWGJiYVp5SzFNdjBYdjhIeHVOY2Z1ZHBNdlVDc0R1UWp5aTE0anhhY0pZL0c4b0FvaDRxN1V3dUg3STZiazhMbE5hZXUw&P5=dmY=&PC1=Tg==&PC2=Tg==&H1=&H2=");
-
-		strcpy(  g_szServerIP , 
-			"116.127.220.204"
-			);
-
-		// 임시 주석.
-		if(strlen(szPorteAuth_GameInfoString) > 0)
-			MessageBox(NULL, szPorteAuth_GameInfoString, TEXT("PurpleAuth"), MB_OK);
-#endif
-
-		// 해당 변수가 true이면 PurpleAuth 인증을 사용한다.
-		g_bPorteAuth = true;
-
-	}
-#endif
-#endif // USE_PORTEAUTH
-
-#ifdef _IOVATION
-	#ifdef _USA_NEW_AUTH_
-		//진성 test
-		//MessageBox(NULL, "으~ 짱나!!", TEXT("USA 이관작업이다."), MB_OK);
-		
-		char *argv;
-		SI32 siPtr = 0;
-		char szFileName[MAX_PATH];
-		char szidentity[8];
-		SI32 siLen = 0;
-		argv = GetCommandLine();
-
-		// 실행파일명
-		siLen = GetArgument(&argv[siPtr], szFileName, MAX_PATH);
-		siPtr += siLen;
-		siPtr++;
-
-		// 첫번째 Argument (인증스트링)
-		siLen = GetArgument(&argv[siPtr], szUSAAuth_GameString, 4096);
-
-		// 인증스트링이 10개 이상 넘어오면 USA로 실행, 아니면 글로벌로 실행
-		if( 10 < strlen(szUSAAuth_GameString) )
-		{
-			// 해당 변수가 true이면 한게임 인증을 사용한다.
-			g_bUSA_Auth = true;
-		}
-		else
-	#endif
-		{
-			g_bIovationAuth = true;
-		}
-#endif
 
 	#ifdef _DEBUG
 		_CrtSetDbgFlag( _CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF );
@@ -969,10 +669,6 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 #ifndef _DEBUG
 
-	#ifndef _CHINA
-	#ifndef _KOREA
-	#ifndef _TAIWAN
-	#ifndef _NHN_CHINA
 		// 중복된 게임이 있는지 확인한다. 
 		if( (_taccess( TEXT("Config/master.dat"), 0 )) == -1)
 		{
@@ -984,18 +680,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 				return FALSE;
 			}
 		}
-	#endif
-	#endif
-	#endif
-	#endif
 	
-	#ifdef _NHN_CHINA
-		// NHN중국은 멀티 제한 개수가 다르기 때문에 새로운 루틴으로 검사한다
-		if ( TRUE == CheckMultiClient() )
-		{
-			return FALSE;
-		}
-	#endif
 
 #endif
 
@@ -1045,9 +730,6 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 				TCHAR* pText = GetTxtFromMgr(7103);
 
 				MsgBox(pTitle, pText);
-		#ifdef USE_GAME_GUARD_CLIENT
-				SAFE_DELETE(pNpgl);
-		#endif
 				SAFE_DELETE(pclClient);
 				
 				// 프로그램 종료
@@ -1127,235 +809,13 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 			g_ServerOnStepNotifyDlg.Create( hInstance, hwnd, GAMEMODE_CLIENT ,ScreenMode , defaultservicearea );
 
-#ifdef USE_HANAUTH
-			pclClient = new cltClient( NAME, hwnd, hInstance, GAMEMODE_CLIENT, defaultservicearea, szHanAuth_GameString, runmode);
-#else
-	#ifdef _USA_NEW_AUTH_
-			if( g_bUSA_Auth )
-			{
-				//MessageBox(NULL, "USA 클라이언트 객체 생성및 초기화", TEXT("클라이언트 초기화"), MB_OK);
-				pclClient = new cltClient( NAME, hwnd, hInstance, GAMEMODE_CLIENT, defaultservicearea, szUSAAuth_GameString, runmode);
-			}
-			else
-			{
-				pclClient = new cltClient( NAME, hwnd, hInstance, GAMEMODE_CLIENT, defaultservicearea, NULL, runmode);
-			}
-	#else
 		//KHY - 0204 -  중국 PurpleAuth 인증 모듈
-		#ifdef USE_PORTEAUTH
-			#ifndef _SERVER //서버가 정의되어 있지 않다면.
-					pclClient = NkNew cltClient( NAME, hwnd, hInstance, GAMEMODE_CLIENT, defaultservicearea, szPorteAuth_GameInfoString, runmode);
-			#endif
-		#else
 				pclClient = NkNew cltClient( NAME, hwnd, hInstance, GAMEMODE_CLIENT, defaultservicearea, NULL, runmode);
-		#endif
-	#endif
-#endif
 
 			cltClient* pclclient = (cltClient*)pclClient;
 
 
 			// 게임가드 초기화 및 결과 처리
-#ifdef USE_GAME_GUARD_CLIENT
-
-			if( defaultservicearea == ConstServiceArea_Korea )
-			{
-#ifdef USE_HANAUTH
-				if(pclclient->m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-				{
-					pNpgl = new CNPGameLib("GoonzuSKRTest");
-				}
-				else
-				{
-					pNpgl = new CNPGameLib("GoonzuSKR");
-				}
-#else //USE_HANAUTH
-				pNpgl = new CNPGameLib("GoonzuSKR");
-#endif //USE_HANAUTH
-			}
-			else if( defaultservicearea == ConstServiceArea_Taiwan )
-			{
-				if( pclClient->siRunMode == RUNMODE_REAL )
-				{
-					pNpgl = new CNPGameLib("GoonzuTW");
-				}
-				else if ( pclClient->siRunMode == RUNMODE_TEST )
-				{
-					pNpgl = new CNPGameLib("GoonzuTWTEST");
-				}
-			}			
-			else if( defaultservicearea == ConstServiceArea_USA )
-			{
-#ifdef USE_HANAUTH
-				if(pclclient->m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-				{
-					pNpgl = new CNPGameLib("GoonzuUSTest");
-				}
-				else
-				{
-					pNpgl = new CNPGameLib("GoonzuUS");
-				}
-#else //USE_HANAUTH
-			pNpgl = new CNPGameLib("GoonzuUS");
-#endif //USE_HANAUTH
-			}
-
-			DWORD dwResult = pNpgl->Init();
-			//pclClient->pclLog->FilePrint( "config\\nProtectLog.txt" , "pNpgl->Init()" );
-
-			if( dwResult != NPGAMEMON_SUCCESS )
-			{				
-				TCHAR msg[256];
-				LPCSTR lpszMsg;
-
-				//  '주요에러코드'를 참조하여 상황에 맞는 메시지를 출력해줍니다.
-				switch (dwResult)
-				{
-				case NPGAMEMON_ERROR_EXIST:
-#ifdef _KOREA
-					lpszMsg = "게임가드가 실행 중 입니다. 잠시 후나 재부팅 후에 다시 실행해보시기 바랍니다.";
-#else
-					lpszMsg = "GameGuard is already running. Try rebooting first and executing the game again.";
-#endif
-					break;
-				case NPGAMEMON_ERROR_GAME_EXIST:
-#ifdef _KOREA
-					lpszMsg = "게임이 중복 실행되었거나 게임가드가 이미 실행 중 입니다. 게임 종료 후 다시 실행해보시기 바랍니다.";
-#else
-					lpszMsg = "There are multiple events of game execution or GameGuard is already running. Close the game then try again.";
-#endif
-					break;
-				case NPGAMEMON_ERROR_INIT:
-#ifdef _KOREA
-					lpszMsg = "게임가드 초기화 에러입니다. 재부팅 후 다시 실행해보거나 충돌할 수 있는 다른 프로그램들을 종료한 후 실행해 보시기 바랍니다.";
-#else
-					lpszMsg = "GameGuard initialization error. Try rebooting and executing the game or close the program considered to cause a collision.";
-#endif					break;
-				case NPGAMEMON_ERROR_AUTH_GAMEGUARD:
-				case NPGAMEMON_ERROR_NFOUND_GG:
-				case NPGAMEMON_ERROR_AUTH_INI:
-				case NPGAMEMON_ERROR_NFOUND_INI:
-#ifdef _KOREA
-					lpszMsg = "게임가드 파일이 없거나 변조되었습니다. 게임가드 셋업 파일을 설치해보시기 바랍니다.";
-#else
-					lpszMsg = "GameGuard file does not exist or is corrupted. Please install the GameGuard setup file.";
-#endif
-					break;
-				case NPGAMEMON_ERROR_CRYPTOAPI:
-#ifdef _KOREA 
-					lpszMsg = "윈도우의 일부 시스템 파일이 손상되었습니다. 인터넷 익스플로러(IE)를 다시 설치해보시기 바랍니다.";
-#else
-					lpszMsg = "Window system files might be corrupted. Please reinstall the Internet Explorer(IE).";
-#endif
-					break;
-				case NPGAMEMON_ERROR_EXECUTE:
-#ifdef _KOREA
-					lpszMsg = "게임가드 실행에 실패했습니다. 게임가드 셋업 파일을 다시 설치해보시기 바랍니다.";
-#else
-					lpszMsg = "Fail to run GameGuard. Please reinstall the GameGuard setup file.";
-#endif
-					break;
-				case NPGAMEMON_ERROR_ILLEGAL_PRG:
-#ifdef _KOREA
-					lpszMsg = "불법 프로그램이 발견되었습니다. 불필요한 프로그램을 종료한 후 다시 실행해보시기 바랍니다.";
-#else
-					lpszMsg = "Illegal program detected. Close all the unnecessary programs before running the game.";
-#endif
-					break;
-				case NPGMUP_ERROR_ABORT:
-#ifdef _KOREA
-					lpszMsg = "게임가드 업데이트를 취소하셨습니다. 접속이 계속 되지 않을 경우 인터넷 및 개인 방화벽 설정을 조정해 보시기 바랍니다.";
-#else
-					lpszMsg = "GameGuard update has been aborted. Please check the status of Internet network or personal firewall settings when unable to connect continuously.";
-#endif
-					break;
-				case NPGMUP_ERROR_CONNECT:
-#ifdef _KOREA
-					lpszMsg = "게임가드 업데이트 서버 접속에 실패하였습니다. 잠시 후 다시 접속하거나, 네트웍 상태를 점검해봅니다.";
-#else
-					lpszMsg = "Fail to connect the GameGuard update server. Please try again after a while, or check personal Firewall settings if any.";
-#endif					
-					break;
-			/*case HOOK_TIMEOUT:
-					lpszMsg = "바이러스나 스파이웨어로 인해 후킹이 실패하였습니다. 최신백신을 받으신 후 컴퓨터 전체검사를 해봅니다.";
-					break;*/
-				case NPGAMEMON_ERROR_GAMEGUARD:
-#ifdef _KOREA
-					lpszMsg = "게임가드 초기화 에러 또는 구버젼의 게임가드 파일입니다. 게임가드 셋업파일을 다시 설치하고 게임을 실행해봅니다.";
-#else
-					lpszMsg = "Game Guard Initialization fails or Previous Game Guard File exists. Please reinstall the Game Guard setup file and retry the game.";
-#endif
-					break;
-#ifdef _TAIWAN
-				case NPGMUP_ERROR_PARAM:
-					//lpszMsg = "ini 파일이 없거나 변조되었습니다. 게임가드 셋업 파일을 설치하면 해결할 수 있습니다.";
-
-					lpszMsg = "ini file does not exist or is corrupted. Please install the Game Guard setup file and retry the game.";
-					break;
-				case NPGMUP_ERROR_INIT:
-					//lpszMsg = "npgmup.des 초기화 에러입니다. 게임가드폴더를 삭제후 다시 게임실행을 해봅니다.";
-
-					lpszMsg = "npgmup.des initialization error. Please delete the Game Guard folder and retry the game.";
-					break;
-#endif
-				case NPGMUP_ERROR_DOWNCFG:
-#ifdef _KOREA
-					lpszMsg = "게임가드 업데이트 서버 접속에 실패하였습니다. 잠시 후 재시도 해보거나, 개인 방화벽이 있다면 설정을 조정해 보시기 바랍니다.";
-#else
-					lpszMsg = "Fail to connect the GameGuard update server. Please try again after a while, or check personal Firewall settings if any.";
-#endif
-					break;
-				case NPGMUP_ERROR_AUTH:
-#ifdef _KOREA
-					lpszMsg = "게임가드 업데이트를 완료하지 못 했습니다. 바이러스 백신을 일시 중시 시킨 후 재시도 해보시거나, PC 관리 프로그램을 사용하시면 설정을 조정해 보시기 바랍니다.";
-#else
-					lpszMsg = "“Fail to complete GameGuard update. Suspend Anti-Virus program temporarily and try the game, or check the settings of PC management programs if any.";
-#endif
-					break;
-				case NPGAMEMON_ERROR_NPSCAN:
-#ifdef _KOREA
-					lpszMsg = "바이러스 및 해킹툴 검사 모듈 로딩에 실패 했습니다. 메모리 부족이거나 바이러스에 의한 감염일 수 있습니다.";
-#else 
-					lpszMsg = "“Failed to load virus and hacking tool scanning module. Possibly due to lack of memory or virus infection.";
-#endif
-					break;
-#ifdef _TAIWAN
-				case NPGG_ERROR_COLLISION:
-					//lpszMsg = "게임가드와 충돌 프로그램이 발견되었습니다.";
-
-					lpszMsg = "Collision program detected with Game Guard";
-					break;
-#endif
-				default:
-					// 적절한 종료 메시지 출력
-#ifdef _KOREA
-					lpszMsg = "게임가드 실행 중 에러가 발생하였습니다. 게임 폴더 안의 GameGuard 폴더에 있는 *.erl 파일들을 Game1@inca.co.kr로 첨부하여 메일 보내주시기 바랍니다.";
-#else
-					lpszMsg = "Error occurred while running GameGuard. Please send all *.erl files in GameGuard folder to Game2@inca.co.kr via email.";
-#endif
-					break;
-				}
-#ifdef _KOREA
-				wsprintf(msg, "게임가드 에러 : %lu", dwResult);
-#else
-				wsprintf(msg, "GameGuard execute error : %lu", dwResult);
-#endif
-				MessageBox(NULL, lpszMsg, msg, MB_OK);
-
-#ifdef _KOREA
-				//// 게임에 맞게 종료 코드
-				//dwQuitTimer = 1;
-				//// 에러 코드를 넘겨주면 에러 발생시 자동으로 게임가드 FAQ 페이지를 띄워줌
-				//pNpgl->RunFAQ(dwResult);
-#endif
-
-#ifdef _TAIWAN
-				return FALSE;
-#endif
-
-			}
-
-#endif // USE_GAME_GUARD_CLIENT
 
 
 			//cltClient* pclclient = (cltClient*)pclClient;
@@ -1475,63 +935,12 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	HACCEL haccel;      // handle to accelerator table 
 	haccel = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDR_ACCELERATOR)); 
 
-#ifdef USE_HANREPORT
-	// 한게임 보고 모듈 코딩
-	if(gamemode == 1)
-	{
-	}
-	else if(gamemode == 2)
-	{
-		cltClient* pclclient = (cltClient*)pclClient;
-		if(pclclient)
-		{
-			if(pclClient->siServiceArea == ConstServiceArea_NHNChina)
-			{
-				pclclient->HanAuth_Lib_HanReportSendPosLog_Client_NHNCHINA(pclclient->clSelectedWorldInfo.baseinfo.siServerID ,pclclient->m_szPorteAuth_UserID, HANREPORT_CLIENT_INITCOMPLETE);
-			}
-			else
-			{
-				pclclient->HanAuth_Lib_HanReportSendPosLog_Client(pclclient->m_szHanAuth_UserID, HANREPORT_CLIENT_INITCOMPLETE);
-
-			}
-		}
-	}
-#endif //USE_HANREPORT
 
 	//게임가드에 게임 클라이언트의 메인 윈도우 핸들 전달
 
 
-#ifdef USE_GAME_GUARD_SERVER
-	
-	DWORD dwResult = InitGameguardAuth( "./nProtect/" , 50 , true ,  NPLOG_DEBUG | NPLOG_ERROR );
-
-	if( dwResult != ERROR_SUCCESS )
-	{		
-		MessageBox( NULL, "Fail InitGameguardAuth", "nProtect", MB_OK );
-		dwQuitTimer = 1;
-	}
-
-	SetUpdateCondition(30, 50);
-
-	// 게임가드 타이머
-	if(gamemode == 1)
-	{
-		cltServer* pclserver = (cltServer*)pclClient;
-		pclserver->m_kUpdateTimer_GameGuard.Init(5 * 60 * 1000);	//5분 주기 권장
-		pclserver->m_kUpdateTimer_GameGuard.SetActive(true, GetTickCount());
-	}
-
-	// 게임가드용 로그 폴더 생성
-	CreateDirectory("GameGuardLog", NULL);
-
-#endif
 
 
-#ifdef USE_GAME_GUARD_CLIENT
-
-	pNpgl->SetHwnd( pclClient->GetHwnd() );
-
-#endif
 
 	// Config 폴더 생성
 	CreateDirectory("Config", NULL);
@@ -1599,15 +1008,6 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 			if(bquitswitch)
 			{
-				#ifdef USE_NELO
-					#ifdef _CLIENT
-						// -USE_NELO 윈도우를 디스트로이 하기 전에
-						NELO_SendLog_TCP(hNELO,NELLO_LL_INFO,"TCPSENDLOG","NELOEND","NULL");
-						NELO_SendLog_UDP(hNELO,NELLO_LL_INFO,"UDPSENDLOG","NELOEND","NULL");
-						NELO_StopCrashHandler(hNELO);
-						NELO_Destroy(hNELO);
-					#endif _CLIENT
-				#endif USE_NELO
 				// -USE_NELO
 
 				DestroyWindow(hwnd);
@@ -1639,21 +1039,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		g_hVersionIMEDll = NULL;
 	}
 
-#ifdef USE_GAME_GUARD_CLIENT
-	if(g_szHackMsg)
-	{
-		MessageBox ( NULL , g_szHackMsg , "nProtect GameGuard", MB_OK );
-	}
 
-	if( pNpgl )
-	{
-		SAFE_DELETE(pNpgl);
-	}
-#endif
-
-#ifdef USE_GAME_GUARD_SERVER
-	CleanupGameguardAuth();
-#endif
 
 	if(hMutex)
 	{
@@ -1684,22 +1070,6 @@ bool GetDefaultServiceArea(SI32* pservicearea)//, SI32* psiAge /* = NULL */ )
 
 	fclose(fp);
 
-#ifdef _JAPAN
-#ifndef _DEBUG
-
-	fp = _tfopen( TEXT("NDE"), TEXT("r") );
-	if(fp != NULL)
-	{
-		g_siChannelingCode = CHANNELINGCODE_NDEJP;
-
-		fclose(fp);
-
-
-
-	}
-
-#endif
-#endif
 
 
 	*pservicearea = GetServiceAreaFromCode(szservicearea);
@@ -2040,20 +1410,6 @@ bool SetFullScreenInFile( BOOL bFullScreen )
 void GetServerNameFromServerUnique(SI32 ServerUnique, TCHAR* szServername)
 {
 
-#ifndef _ENGLISH
-	switch(ServerUnique)
-	{
-	case 0:  sprintf(szServername,"%s","테스트"); break;
-	case 1:  sprintf(szServername,"%s","jpn1"); break;
-	case 2:  sprintf(szServername,"%s","jpn2"); break;
-	default: 
-		{
-			sprintf(szServername,"%s","없음");
-			MsgBox("fhjskhfjd", "servername:%s", szServername);			
-			break;
-		}		
-	}	
-#else
 	switch(ServerUnique)
 	{
 	case 0:  sprintf(szServername,"%s","테스트"); break;
@@ -2064,6 +1420,5 @@ void GetServerNameFromServerUnique(SI32 ServerUnique, TCHAR* szServername)
 				 //MsgBox("fhjskhfjd", "servername:%s", szServername);			
 			 }		
 	}	
-#endif
 
 }

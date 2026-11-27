@@ -1215,7 +1215,6 @@
     <ClCompile Include="Server\Gacha2Manager\Gacha2Manager.cpp" />
     <ClCompile Include="Server\ServerReward\ServerReward.cpp" />
     <ClCompile Include="Server\ServerBoxItem\ServerBoxItem.cpp" />
-    <ClCompile Include="Server\PromoterManager\clPromoterManager.cpp" />
     <ClCompile Include="Server\GawiBawiBoMgr\GawiBawiBoMgr_Server.cpp" />
     <ClCompile Include="Server\SummonTransformManager\SummonTransformManager.cpp" />
     <ClCompile Include="Server\GZFtpMgr\GZFtpMgr.cpp" />
@@ -1442,8 +1441,6 @@
     <ClCompile Include="Server\Server-Client\Server-Wedding.cpp" />
     <ClCompile Include="Server\Server-Client\Server-WorldMoney.cpp" />
     <ClCompile Include="Server\Server-Message.cpp" />
-    <ClCompile Include="Apex\ApexGoonZu.cpp" />
-    <ClCompile Include="Apex\ApexProxy.cpp" />
     <ClCompile Include="Apex\des.cpp" />
     <ClCompile Include="Apex\dhkey.cpp" />
     <ClCompile Include="Apex\gamecode.cpp" />
@@ -2408,7 +2405,6 @@
     <ClInclude Include="Server\Gacha2Manager\Gacha2Manager.h" />
     <ClInclude Include="Server\ServerReward\ServerReward.h" />
     <ClInclude Include="Server\ServerBoxItem\ServerBoxItem.h" />
-    <ClInclude Include="Server\PromoterManager\clPromoterManager.h" />
     <ClInclude Include="Server\GawiBawiBoMgr\GawiBawiBoMgr_Server.h" />
     <ClInclude Include="Server\SummonTransformManager\SummonTransformManager.h" />
     <ClInclude Include="Server\GZFtpMgr\GZFtpMgr.h" />
@@ -2594,9 +2590,6 @@
     <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Wedding.h" />
     <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-WorldMoney.h" />
     <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg.h" />
-    <ClInclude Include="Apex\ApexClient.h" />
-    <ClInclude Include="Apex\ApexGoonZu.h" />
-    <ClInclude Include="Apex\ApexProxy.h" />
     <ClInclude Include="Apex\des.h" />
     <ClInclude Include="Apex\dhkey.h" />
     <ClInclude Include="Apex\gamecode.h" />

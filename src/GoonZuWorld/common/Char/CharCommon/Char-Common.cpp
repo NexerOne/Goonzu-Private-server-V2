@@ -1561,9 +1561,6 @@ BOOL cltCharCommon::Action()
 				IncreaseLife(pclCM->siIncLifeUnit);
 
 #ifdef _DEBUG
-#ifdef _CHINA
-				pclClient->pclLog->FileConfigPrint( "ReservedLife", "Update" );
-#endif
 #endif
 			}
 			else
@@ -1571,9 +1568,6 @@ BOOL cltCharCommon::Action()
 				pclCI->clIP.Life	+= clPB.siReservedLife;
 				clPB.siReservedLife	= 0;
 #ifdef _DEBUG
-#ifdef _CHINA
-				pclClient->pclLog->FileConfigPrint( "ReservedLife", "Update" );
-#endif
 #endif
 			}
 

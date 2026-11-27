@@ -2,7 +2,6 @@
 // 2003/8/6 김태곤
 //---------------------------------
 // APEX- 
-#include "../../Apex/ApexGoonZu.h"
 // -APEX
 
 #include "../../Common/CommonHeader.h"
@@ -1482,14 +1481,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOCREATE(sPacketHeader* pPacke
 			cltMsg clMsg( GAMEMSG_RESPONSE_MAKENEWCHAR, sizeof( sendMsg ), (BYTE*)&sendMsg );
 			pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg );
 
-			if( pclPromoterManager )
-			{
-				// 프로모터 시스템에서 캐릭터 생성시 프로모터와 관계등록을 위해 사용한다.
-				clPromoterInfo PromoterInfo( id, clPromoterInfo::SET_PROMOTER_CHAR );
-				PromoterInfo.SetName( pclMsg->szName ); 
-				PromoterInfo.SetAccountID( pclMsg->szAccountID );
-				pclPromoterManager->Push( PromoterInfo );
-			}
 
 
 			if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
@@ -1915,102 +1906,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 	
 
 	// 군주 스페셜이라면 ip를 통해 한게임 pc방인지 체크한다
-#ifdef USE_HANIPCHECK
-
-	if( pclClient->siServiceArea == ConstServiceArea_Korea )
-	{
-		TCHAR szBuffer[256] = {0,};
-
-		SI32 rVal =	HanIPCheckRequest( szBuffer , 256 , pclCM->CR[id]->GetSession()->GetIP() ) ;
-
-		if( 0 == rVal)
-		{
-
-			TCHAR szReturn[2] = {0,};
-
-			_tcsncpy( szReturn , szBuffer , 1 );
-
-			if( 0 == _tcscmp(szReturn , "Y"))	// 성공
-			{
-				clPersonInfo.clBI.bPCRoom = true;
-				TCHAR* pszGradeCode = NULL;	// 등급 코드를 마저 읽는다.
-				TCHAR* pszCRMcode = NULL;
-				pszGradeCode =  strtok(&szBuffer[1], "|");
-				pszCRMcode	= strtok(NULL,"|");
-
-				if( pszGradeCode != NULL )
-				{
-					if( 0 == _tcscmp(pszGradeCode , "G") )
-					{
-						clPersonInfo.clBI.sPCroomGrade = 'G';
-					}
-					else if( 0 == _tcscmp(pszGradeCode , "P") )
-					{
-						clPersonInfo.clBI.sPCroomGrade = 'P';
-					}
-					else if( 0 == _tcscmp(pszGradeCode , "T") )
-					{
-						clPersonInfo.clBI.sPCroomGrade = 'T';
-					}
-				}
-
-				if(pszCRMcode != NULL)
-				{
-					_tcsncpy(clPersonInfo.clBI.szCRMcode, pszCRMcode ,16);
-				}
-
-			}			
-			else	// pc방이 아님
-			{
-				clPersonInfo.clBI.bPCRoom = false;				
-			}
-
-		}
-		else
-		{
-			// pc방이 아님
-			clPersonInfo.clBI.bPCRoom = false;	
-
-			// 오류코드 체크
-			TCHAR * pszError = NULL;
-			pszError =	(TCHAR*)HanIPCheckErrorString(rVal);
-			if( pszError )
-			{
-				pclClient->pclLog->FilePrint( "Config\\PCRoomErrorLog.log", pszError );
-			}
-		}
-	}	// if( pclClient->siServiceArea == ConstServiceArea_Korea )
-	else if ( IsWhereServiceArea(ConstServiceArea_NHNChina) )
-	{
-		char szBuffer[256]	= { 0, };
-		
-		SI32 siReturnValue	= HanIPCheckRequestEx( szBuffer, sizeof(szBuffer), pclCM->CR[id]->GetSession()->GetIP(), "N" );
-		if ( HAN_IPCHECK_OK == siReturnValue )
-		{
-			// 성공코드 Y만 검출하고 기타 플러스/CRM등은 체크하지 않아도 된다
-			if ( 'Y' == szBuffer[0] )
-			{
-				clPersonInfo.clBI.bPCRoom = true;	
-			}
-			else
-			{
-				clPersonInfo.clBI.bPCRoom = false;	
-			}
-		}
-		else
-		{
-			// pc방이 아님
-			clPersonInfo.clBI.bPCRoom = false;	
-
-			// 에러 로그
-			TCHAR * pszError = (TCHAR*)HanIPCheckErrorString( siReturnValue );
-			if( pszError )
-			{
-				pclClient->pclLog->FilePrint( "Config\\PCRoomErrorLog.log", pszError );
-			}
-		}
-	}	// else if ( IsWhereServiceArea(ConstServiceArea_NHNChina) )
-#endif //#ifdef USE_HANIPCHECK
 
 	// 강제 PC방 설정
 	if(pclClient->IsCountrySwitch(Switch_PCRoom))
@@ -2154,16 +2049,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 			clPersonInfo.clBI.SetY(72);
 		}
 	}
-#ifdef USE_PROMOTOR_SERVER
-	// 프로모터 새내기 유저는 인사말을 전달하기 위해서.
-	if( clPersonInfo.clIP.GetLevel() <= 1 )
-	{
-		clPromoterInfo PromoterInfo( id, clPromoterInfo::PROMOTER_INTRODUCE );
-		PromoterInfo.SetName( (TCHAR*)clPersonInfo.clBI.GetName() ); 
-		PromoterInfo.SetAccountID( clPersonInfo.clBI.szAccountID );
-		pclPromoterManager->Push( PromoterInfo );
-	}
-#endif
 	//---------------------------------------------------
 	// 레벨이 10이상인데 초보자 수련장에 있따면 ,, 신이
 	//---------------------------------------------------
@@ -2663,13 +2548,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 	}
 
 	// APEX-
-#ifdef _CHINA
-	if( false == pclchar->bApexLogin )
-	{
-		NoticeApexProxy_UserLogin( id, pclchar->pclCI->clBI.szAccountID );
-		pclchar->bApexLogin = true;
-	}
-#endif
 	// -APEX
 
 	cltMsg clMsg(GAMEMSG_RESPONSE_LOGIN, sizeof(clMakeCharInfo), (BYTE*)&clMakeCharInfo);
@@ -2678,11 +2556,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
 
 	// 프로모터 정보 초기화.
-	if( pclPromoterManager )
-	{
-		clPromoterInfo PromoterInfo( id, clPromoterInfo::GET_PROMOTER_INFO );
-		pclPromoterManager->Push( PromoterInfo );
-	}
 	
 
 
@@ -2726,18 +2599,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 
 			TCHAR FullURL[100] = {'\0', };
 
-#ifdef USE_HANRTA
-			if(siServiceType == SERVICE_REAL)
-			{
-				StringCchPrintf(FullURL, sizeof(FullURL),
-					"http://gzs.hangame.com/event/promotion.nhn?m=isPCBangIP&ip=%s", pclchar->GetSession()->GetIP());
-			}
-			else
-			{
-				StringCchPrintf(FullURL, sizeof(FullURL),
-					"http://alpha-gzs.hangame.com/event/promotion.nhn?m=isPCBangIP&ip=%s", pclchar->GetSession()->GetIP());
-			}
-#endif // USE_HANRTA
 
 			SendServerResponseCharMsg(0, SRVAL_CHECK_WEBVAL, FullURL, NULL, pclCM->CR[id]->GetCharUnique());
 
@@ -3932,13 +3793,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETLEVELINFO(sPacketHeader* pPacket)
 			
 			SendNoticeMsg(-1, 0, id, TEXT("부적절한 데이터로 인해 접속을 종료합니다."));
 			
-#ifdef _CHINA
-			pclLog->FilePrint( TEXT("ErrorSerLevelInfo"), TEXT("SetLevelInfo name:%s"),
-				pclchar->GetName());
-#else
 			pclLog->FilePrint( TEXT("Config\\ErrorLog.log"), TEXT("SetLevelInfo name:%s"),
 				pclchar->GetName());
-#endif
 		}
 
 
@@ -4941,10 +4797,6 @@ void cltServer::DOMSG_DBMSG_RESPONSE_CHANGERECOMMENDPOINT(sPacketHeader* pPacket
 	if(pclCM->IsValidID(pclMsg->siCharID) == false) return;
 	if(pclCM->CR[pclMsg->siCharID]->pclCI->GetPersonID() != pclMsg->siPersonID ) return;
 
-#ifdef USE_PROMOTOR_SERVER
-	// 중국은 프로모터와 핸드폰 인증이 되야만 아이템과 포인트를 준다.	
-	if( /*true == pclCM->CR[pclMsg->siCharID]->bCellularPhoneAuth &&*/ true == pclCM->CR[pclMsg->siCharID]->bIsPromoter )
-#endif
 	{
 		// 추천인을 등록해 두었다면 추천인에게 아이템 지급, 중국 제외
 		if ( true == pclEventTimeManager->InEventTime( TEXT("RecommendReward"), &sTime ) )
@@ -5006,29 +4858,6 @@ void cltServer::DOMSG_DBMSG_RESPONSE_CHANGERECOMMENDPOINT(sPacketHeader* pPacket
 			}	// if( IsWhereServiceArea( ConstServiceArea_China ) == false  ) 종료
 		}
 	}
-#ifdef USE_PROMOTOR_SERVER
-	// 중국은 프로모터가 있으면서 핸드폰 인증이 되야만 아이템과 포인트를 준다.	
-	else if( true == pclCM->CR[pclMsg->siCharID]->bIsPromoter )
-	{
-		// 핸드폰 인증이 안되서 줄수 있는 아이템이 있는데 못줄때 메시지를 보낸다.
-		if( pclRewardMgr->IsGiveRecommendRewardItem( pclCM->CR[pclMsg->siCharID]->pclCI->GetPersonID(), pclCM->CR[pclMsg->siCharID]->pclCI->clIP.GetLevel(), false, NULL ) )
-		{
-			SI32 recommenderpersonid = pclCM->CR[pclMsg->siCharID]->pclCI->clBI.clRecommenderInfo.siPersonID;
-			if( recommenderpersonid > 0 ) 
-			{
-				SI32 siID = pclCM->GetIDFromPersonID(recommenderpersonid);
-				cltCharServer* pRecommendeeChar = pclCM->GetCharServer( siID );
-				if( pRecommendeeChar )
-				{
-					// 중국은 핸드폰 인증이 안되면 해당 메시지를 클라에 준다.
-					//SendServerResponseMsg(0, SRVAL_PROMOTER_NOT_CELLULAR_PHONE_AUTH, 1, 0, pRecommendeeChar->GetCharUnique());
-					
-					SendServerResponseCharMsg2( 0, SRVAL_RECOMMENDEE_GIVE_ITEM_FAIL, (TCHAR*)pclCM->CR[pclMsg->siCharID]->GetName(), NULL, NULL, pclCM->CR[pclMsg->siCharID]->GetCharUnique() );		
-				}
-			}
-		}
-	}
-#endif
 
 
     

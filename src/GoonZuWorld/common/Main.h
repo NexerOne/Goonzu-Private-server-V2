@@ -32,16 +32,6 @@ BOOL CheckMultiClient( void );
 #include "dbghelp.h"
 
 // -USE_NELO
-#ifdef USE_NELO
-	#ifdef _CLIENT
-		#include "../HanAuth/NELO/include/NELO.h"
-		#ifdef _DEBUG
-			#pragma comment(lib, "HanAuth\\NELO\\lib\\NELOD.lib") 
-		#else
-			#pragma comment(lib, "HanAuth\\NELO\\lib\\NELO.lib") 
-		#endif
-	#endif
-#endif
 // -USE_NELO
 
 //--------------------------------------------------------------------------------------------------

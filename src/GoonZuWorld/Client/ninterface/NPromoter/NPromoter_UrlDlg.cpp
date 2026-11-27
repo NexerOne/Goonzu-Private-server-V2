@@ -6,7 +6,6 @@
 
 #include "../../CommonLogic/Msg/MsgType-Quest.h"
 
-#include "../../Promoter/NHNChinaPromoter.h"
 #include "../../../CommonLogic/Msg/MsgType-NPC.h"
 
 NPromoter_UrlDlg::NPromoter_UrlDlg()

@@ -71,9 +71,6 @@ void cltServer::RegisterServerMsgMap()
 		}
 
 		// APEX-
-#ifdef _CHINA
-		ServerMessageMap(GAMEMSG_REQUEST_APEXDATA, DoMsg_GAMEMSG_REQUEST_APEXDATA);
-#endif
 		// -APEX
 
 		//---------------------------------

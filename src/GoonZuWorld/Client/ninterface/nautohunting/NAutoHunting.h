@@ -26,11 +26,7 @@
 #define CLIENT_UPDATE_TIME			2
 #define NOSUSPICTION_PRISON_TIME	5	// 매크로 사용자 허위 신고시 수감 시간(분) 
 
-#ifdef _CHINA
-	#define REPORT_MINLEVEL			70
-#else
 	#define REPORT_MINLEVEL			20
-#endif
 
 #include "../../../Resource.h"
 #include "../../InterfaceMgr/DialogController.h"

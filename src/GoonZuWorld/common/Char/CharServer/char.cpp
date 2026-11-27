@@ -93,7 +93,6 @@ extern UI64	uiSec; // 시간 계산을 위한 기준 변수
 #include "../../Skill/Skill-Manager.h"
 #include "../../common/Item/ItemCommon/cltSetItem.h"
 
-#include "../../Apex/ApexGoonZu.h"
 
 #include "MsgType-Person.h"
 
@@ -677,12 +676,6 @@ cltCharServer::cltCharServer() : cltCharCommon()
 
 	//	dwStartMiniGame = 0;
 
-#ifdef USE_GAME_GUARD_SERVER
-	m_bCCSAuthInit				= false;
-	m_siCCSAuthState			= CCSAUTH_STATE_NONE;
-	m_dwCCSAuthLastActionTick	= 0;
-	m_siCCSAuthCount			= 0;
-#endif
 
 	uiIDNo						= 0;
 	bMakeTimeReduce				= false;
@@ -733,11 +726,6 @@ void cltCharServer::InitCharServer()
 {
 	SI32 i;
 
-#ifdef USE_GAME_GUARD_SERVER
-
-	//clWarpCSA.Init(this, true, true);
-
-#endif
 
 	LastReceveFromClientClock	=	0;
 	dwLastCheckAutoFoodClock	=	0;
@@ -2008,11 +1996,6 @@ void cltCharServer::CharServerAction_PC()
 		clSimpleVary.dwLastCheckCharServerActionPCClock = pclClient->CurrentClock;
 		CalcPlayTime();
 
-#ifdef USE_GAME_GUARD_SERVER
-
-		CCSAuthRun();
-
-#endif
 
 		// 30초에 한번씩 버그 캐릭터 체크를 한다
 		if( m_clCharUpdateTimer[CHAR_UPDATETIMER_BUGCHAR_CHECK].IsTimed(GetTickCount()) )
@@ -2869,16 +2852,8 @@ void cltCharServer::CharServerAction_PC()
 					if(dwCloseSocketTimer == 0)
 					{
 						// apex-
-#ifdef _CHINA
-						if( 0 < GetID() )
-							NoticeApexProxy_UserLogout( GetID(), (char*)pclCI->clBI.szAccountID );
-						bApexLogin = false;
-#endif
 						// -apex
 
-#ifdef USE_GAME_GUARD_SERVER
-						CCSAuthClose();
-#endif
 						bCloseSocketSwitch = false;
 						GetSession()->CloseSocket();
 
@@ -5150,19 +5125,7 @@ bool cltCharServer::AutoLogOut()
 		if(GetSession())
 		{
 			// apex-
-#ifdef _CHINA
-			SI32 id = pclCM->GetIDFromCharUnique( GetCharUnique() );
-			if( 0 < id )
-			{
-				NoticeApexProxy_UserLogout( id, (char*)pclCI->clBI.szAccountID );
-				bApexLogin = false;
-				pclClient->pclLog->FileConfigPrint ("AutoLogOut", "%s", (char*)GetName() );
-			}
-#endif
 
-#ifdef USE_GAME_GUARD_SERVER
-			CCSAuthClose();
-#endif
 			// -apex
 			GetSession()->CloseSocket();
 		}
@@ -6155,17 +6118,6 @@ void cltCharServer::LevelUpAction()
 				}
 			}
 
-#ifdef USE_PROMOTOR_SERVER
-			if( true == bIsPromoter )
-			{
-				// 클라이언트에 프로모터 정보창과 연결된 작은 버튼을 보여주라는 메시지 전달. (보상을 받을 수 있는 레벨이 있다면)
-				if( pclCI->clIP.GetLevel() < pclserver->pclRewardMgr->GetRecommendGiveItemMaxLevel() )
-					pclserver->SendServerResponseMsg(0, SRVAL_PROMOTER_CHAR_LEVELUP_MINI_BUTTON, 0, 0, GetCharUnique());
-			}
-			
-			// 중국은 핸드폰 인증이 되야만 아이템과 포인트를 준다.	
-			if( /*true == bCellularPhoneAuth &&*/ true == bIsPromoter )
-#endif
 			{
 				// 추천인이 있는지 확인한다. 
 				SI32 recommenderpersonid = pclCI->clBI.clRecommenderInfo.siPersonID;
@@ -6246,32 +6198,6 @@ void cltCharServer::LevelUpAction()
 					}
 				}
 			}
-#ifdef USE_PROMOTOR_SERVER	
-			else if( true == bIsPromoter )
-			{
-				// 핸드폰 인증이 안되서 줄수 있는 아이템이 있는데 못줄때 메시지를 보낸다.
-				if( pclserver->pclRewardMgr->IsGiveRecommendRewardItem( pclCI->GetPersonID(), pclCI->clIP.GetLevel(), true, NULL ) )
-				{
-					// 중국은 핸드폰 인증이 안되면 해당 메시지를 클라에 준다.
-					//pclserver->SendServerResponseMsg(0, SRVAL_PROMOTER_NOT_CELLULAR_PHONE_AUTH, 0, 0, GetCharUnique());
-					pclserver->SendServerResponseCharMsg2( 0, SRVAL_RECOMMEND_GIVE_ITEM_FAIL, NULL, NULL, NULL, GetCharUnique() );		
-
-					SI32 recommenderpersonid = pclCI->clBI.clRecommenderInfo.siPersonID;
-					if( recommenderpersonid > 0 ) 
-					{
-						SI32 siID = pclCM->GetIDFromPersonID(recommenderpersonid);
-						cltCharServer* pRecommendeeChar = pclCM->GetCharServer( siID );
-						if( pRecommendeeChar )
-						{
-							// 중국은 핸드폰 인증이 안되면 해당 메시지를 클라에 준다.
-							//SendServerResponseMsg(0, SRVAL_PROMOTER_NOT_CELLULAR_PHONE_AUTH, 1, 0, pRecommendeeChar->GetCharUnique());
-
-							pclserver->SendServerResponseCharMsg2( 0, SRVAL_RECOMMENDEE_GIVE_ITEM_FAIL, (TCHAR*)GetName(), NULL, NULL, pRecommendeeChar->GetCharUnique() );		
-						}
-					}
-				}
-			}
-#endif
 			//KHY - 0610 - 스승제자 S 추가수정.
 			if ( ConstServiceArea_Japan != pclClient->siServiceArea )
 			{

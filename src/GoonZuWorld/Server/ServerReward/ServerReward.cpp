@@ -912,29 +912,7 @@ void cltRecommendReward::SendRecommenderMessage( cltRewardItem* pclRewardItem, S
 	// 접속 중일 때
 	if ( pclchar )
 	{
-#ifdef USE_PROMOTOR_SERVER 
-		//pclserver->SendServerResponseMsg(0, SRVAL_PROMOTER_NOT_CELLULAR_PHONE_AUTH, siItemUnique, 1, pclchar->GetCharUnique()); 
-		TCHAR*	pszItemName	= (TCHAR*)pclClient->pclItemManager->GetName( siItemUnique );
-		NTCHARString64 strItemName;
-		
-		SI16 siSrval = 0;
-		if( _bAuth )	
-		{
-			siSrval = SRVAL_RECOMMEND_GIVE_ITEM_SUCCEED;
-			strItemName = "Y";
-		}
-		else			
-		{
-			siSrval = SRVAL_RECOMMEND_GIVE_ITEM_SUCCEED_NO_AUTH;
-			strItemName = "N";
-		}
-
-		strItemName += pszItemName;
-
-		pclserver->SendServerResponseCharMsg2( 0, siSrval, NULL, strItemName, SI32ToString(siItemNum), pclchar->GetCharUnique() );
-#else
 		pclserver->SendServerResponseMsg( 0, SRVAL_GIVEITEM_RECOMMANDER, siLevel, siItemUnique, pclchar->GetCharUnique() );
-#endif
 		
 	}
 	// 접속 중이 아닐때
@@ -986,27 +964,7 @@ void cltRecommendReward::SendRecommendMessage( cltRewardItem* pclRewardItem, SI3
 	if ( pclchar )
 	{
 		NTCHARString64 strItemName;
-#ifdef USE_PROMOTOR_SERVER 
-		//pclserver->SendServerResponseMsg(0, SRVAL_PROMOTER_NOT_CELLULAR_PHONE_AUTH, 1, 1, pclchar->GetCharUnique()); 
-	
-		SI16 siSrval = 0;
-		if( _bAuth )	
-		{
-			strItemName = "Y";
-			siSrval = SRVAL_RECOMMENDEE_GIVE_ITEM_SUCCEED;
-		}
-		else			
-		{
-			strItemName = "N";
-			siSrval = SRVAL_RECOMMENDEE_GIVE_ITEM_SUCCEED_NO_AUTH;
-		}
-
-		strItemName += pszItemName;
-
-		pclserver->SendServerResponseCharMsg2( 0, siSrval, pszRecommenderName, strItemName, SI32ToString(siItemNum), pclchar->GetCharUnique() );		
-#else
 		pclserver->SendServerResponseCharMsg2( 0, SRVAL_GIVEITEM_RECOMMAND, pszRecommenderName, SI32ToString(siLevel), strItemName, pclchar->GetCharUnique() );		
-#endif
 	}
 	// 접속 중이 아닐때
 	else

@@ -234,16 +234,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_MAKENEWCHAR(cltMsg* pclMsg, SI32 id)
 
 	TCHAR buf[128];
 	StringCchPrintf(buf, 128, pclCharlistInfo->clBI.GetName() );
-#ifdef _IAF_EXPORT
-	if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-	{
-		TCHAR ResultBuf[1024] = "";
-		IAF::Filtering( buf, ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-		memcpy( buf, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-	}
-#else
     m_pCAbuseFilter->CheckAbuse(buf);
-#endif
 
 	if ( IsCorrectID( buf ) == FALSE )
 		return;

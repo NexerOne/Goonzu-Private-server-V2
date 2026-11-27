@@ -18,11 +18,7 @@
 #define MAX_SKILL_TYPE_NUMBER		15
 
 //KHY - 0318 - 군주중국 스킬 70제한.
-#if _NHN_CHINA
-	#define MAX_SKILL_LEVEL				70			// 경험에 의한 레벨 최고단계. 
-#else
 	#define MAX_SKILL_LEVEL				80			// 경험에 의한 레벨 최고단계. 
-#endif
 
 #define MAX_WEAPONSKILL_LEVEL		5			// 전투향상술 최고 레벨
 

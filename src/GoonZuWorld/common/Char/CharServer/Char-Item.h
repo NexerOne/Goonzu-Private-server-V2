@@ -14,15 +14,6 @@
 
 // 대만에서만 흑마,백마,갈색마가 나오게한다. (PCK - 2007.09.11)
 // 추가 - 얼룩마도 나오게 추가한다 (PCK - 2007.10.24)
-#ifdef _TAIWAN
-const cltUniqueRange ItemUnique_5600_SmallMedal[] = 
-{
-	{	HORSEUNIQUE_BLACK,		30	}	// < 3		흑마
-	,{	HORSEUNIQUE_WHITE,		20	}	// < 5		백마
-	,{  HORSEUNIQUE_ZEBRA,		10  }	// < 6		얼룩마
-	,{	HORSEUNIQUE_THOUSAND,	10  }	// < 7		천리마
-};
-#else
 
 const cltUniqueRange ItemUnique_5600_SmallMedal[] = 
 {
@@ -33,7 +24,6 @@ const cltUniqueRange ItemUnique_5600_SmallMedal[] =
 	,{	HORSEUNIQUE_RED,		10	}	// < 80		적토마
 	,{	HORSEUNIQUE_STEEL,		10	}	// < 90		철기마
 };
-#endif
 
 const cltUniqueRange ItemUnique_13057_Treasure[] =
 {

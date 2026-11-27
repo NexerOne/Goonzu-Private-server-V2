@@ -54,15 +54,7 @@
 
 #define MAX_FONTKIND_NAME_LEN						32
 
-#if defined(_ENGLISH)
 	#define DEFAULT_FONT_KIND							TEXT("Tahoma")
-#elif defined(_USA)
-	#define DEFAULT_FONT_KIND							TEXT("Tahoma")
-#elif defined(_EUROPE)
-	#define DEFAULT_FONT_KIND							TEXT("Tahoma")
-#else
-	#define DEFAULT_FONT_KIND							TEXT("MS UI Gothic")
-#endif
 
 // Dialog 개수
 #define MAX_CONTROLLER_MGR_NUM						128
@@ -76,15 +68,7 @@
 
 #define MAX_COMBOBOXITEM_TEXT_LEN					256
 
-#if defined (_ENGLISH)
 	#define BASE_FONT_HEIGHT							13
-#elif defined (_USA)
-	#define BASE_FONT_HEIGHT							13
-#elif defined (_EUROPE)
-	#define BASE_FONT_HEIGHT							13
-#else
-	#define BASE_FONT_HEIGHT							12
-#endif
 
 
 #define BASE_BORDER_WIDTH							5
@@ -309,15 +293,7 @@
 
 #define MAX_FONTKIND_NAME_LEN						32
 
-#if defined(_ENGLISH)
 	#define DEFAULT_FONT_KIND							TEXT("Tahoma")
-#elif defined(_USA)
-	#define DEFAULT_FONT_KIND							TEXT("Tahoma")
-#elif defined(_EUROPE)
-	#define DEFAULT_FONT_KIND							TEXT("Tahoma")
-#else
-	#define DEFAULT_FONT_KIND							TEXT("MS UI Gothic")
-#endif
 
 // Dialog 개수
 #define MAX_CONTROLLER_MGR_NUM						128
@@ -331,15 +307,7 @@
 
 #define MAX_COMBOBOXITEM_TEXT_LEN					256
 
-#if defined (_ENGLISH)
 	#define BASE_FONT_HEIGHT							13
-#elif defined (_USA)
-	#define BASE_FONT_HEIGHT							13
-#elif defined (_EUROPE)
-	#define BASE_FONT_HEIGHT							13
-#else
-	#define BASE_FONT_HEIGHT							12
-#endif
 
 
 #define BASE_BORDER_WIDTH							5

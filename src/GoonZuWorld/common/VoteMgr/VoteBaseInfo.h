@@ -7,10 +7,6 @@
 
 const SI32 Const_MapIndex_PollMap	=	96;		// 군주 투표소 맵 인덱스
 
-#if defined(_USA)
-	const SI32 Const_CanVote_MinLevel	=	30;		// 투표를 하기위한 최소 레벨 - 미국 서비스
-#else
 	const SI32 Const_CanVote_MinLevel	=	40;		// 투표를 하기위한 최소 레벨
-#endif
 
 #endif	// end of _VOTEBASEINFO_H_

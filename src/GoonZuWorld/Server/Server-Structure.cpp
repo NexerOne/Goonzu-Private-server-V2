@@ -279,17 +279,8 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_SETSTRUCTUREMESSAGE( cltMsg *pclMsg, SI32 
 	
 	if( pclinfo)
 	{
-#ifdef _IAF_EXPORT
-		if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-		{
-			TCHAR ResultBuf[1024] = "";
-			IAF::Filtering( pclInfo->szMessage, ResultBuf, sizeof(ResultBuf) );
-			memcpy( pclInfo->szMessage, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-		}
-#else
 		//KHY - 0118 - 서버 욕설 필터링 추가.
 		m_pCAbuseFilter->CheckAbuse(pclInfo->szMessage);
-#endif
 	
 		memcpy( pclinfo->clCommonInfo.strNotice, pclInfo->szMessage, MAX_STR_NOTICE_SIZE );
 		pclinfo->clCommonInfo.strNotice[ MAX_STR_NOTICE_SIZE - 1 ] = NULL;

@@ -1286,19 +1286,10 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PROMOTER_INFO_TOTAL_GET(cltMsg* pclMsg, SI
 	cltCharServer* pclChar = pclCM->GetCharServer( id );
 	if( NULL == pclChar ) return;
 
-	clPromoterInfo PromoterInfo( id, clPromoterInfo::GET_PROMOTER_INFO_TOTAL );
-	pclPromoterManager->Push( PromoterInfo );
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_PROMOTER_INFO_GET(cltMsg* pclMsg, SI32 id )
 {
-	/*cltGameRequest_Promoter_Info_Get* pclinfo = (cltGameRequest_Promoter_Info_Get*)pclMsg->cData;
-
-	cltCharServer* pclChar = pclCM->GetCharServer( id );
-	if( NULL == pclChar ) return;
-
-	clPromoterInfo PromoterInfo( id, clPromoterInfo::GET_PROMOTER_INFO );
-	pclPromoterManager->Push( PromoterInfo );*/
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_PROMOTER_URL_GET(cltMsg* pclMsg, SI32 id )
@@ -1308,8 +1299,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PROMOTER_URL_GET(cltMsg* pclMsg, SI32 id )
 	cltCharServer* pclChar = pclCM->GetCharServer( id );
 	if( NULL == pclChar ) return;
 
-	clPromoterInfo PromoterInfo( id, clPromoterInfo::GET_PROMOTER_URL );
-	pclPromoterManager->Push( PromoterInfo );
 }
 
 

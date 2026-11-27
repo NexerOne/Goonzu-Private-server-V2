@@ -12,11 +12,7 @@
 
 #define CUR_GLOBAL_VILLAGE_LIMIT	42		// 마을의 최종 VillageUnique 몇개나 추가하는가? - 현재 서귀포까지 
 
-#ifdef _JAPAN
-	#define NEWMARKET_REPAIR_RANKING	20		// [진성] 통합마켓 건물 수리가능한 마을 순위.
-#else
 	#define NEWMARKET_REPAIR_RANKING	5		// [진성] 통합마켓 건물 수리가능한 마을 순위.
-#endif
 
 #include <windowsx.h>
 

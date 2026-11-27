@@ -50,7 +50,6 @@
 //----------------------------------
 #include "Statistics\Statistics.h"
 
-#include "../Apex/ApexGoonZu.h"
 
 #include "Util/Util.h"
 
@@ -2423,18 +2422,8 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_USEBONUS(cltMsg* pclMsg, SI32 id)
 	if(data != (siBaseValue + (pclCM->CR[id]->pclCI->clIP.GetLevel()-1) * 5) ) 
 	{
 		// apex-
-#ifdef _CHINA
-		if( 0 < id )
-			NoticeApexProxy_UserLogout( id, (char*)pclCM->CR[id]->pclCI->clBI.szAccountID );
-
-		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
-		pclchar->bApexLogin = false;
-#endif
 		// -apex
 
-#ifdef USE_GAME_GUARD_SERVER
-		((cltCharServer*)pclCM->CR[id])->CCSAuthClose();
-#endif	
 		pclCM->CR[id]->GetSession()->CloseSocket();
 		return ;
 	}
@@ -3908,19 +3897,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_SETEMOTICON(cltMsg* pclMsg, SI32 id )
 void cltServer::DoMsg_GAMEMSG_REQUEST_GAME_GUARD_AUTH(cltMsg* pclMsg, SI32 id )
 {
 
-#ifdef USE_GAME_GUARD_SERVER
-
-	cltGameMsgRequest_GameGuardAuth * pclinfo = (cltGameMsgRequest_GameGuardAuth *)pclMsg->cData;
-
-	if(pclCM->IsValidID(id) == false)		return;
-
-	cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
-	if(pclchar == NULL)						return;
-
-	// 인증처리
-	pclchar->CCSReceivedAuth(&pclinfo->ggData);
-
-#endif
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_ATTEND(cltMsg* pclMsg, SI32 id )

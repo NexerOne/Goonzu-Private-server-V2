@@ -7,23 +7,12 @@
 #include "../NLib/NUtil.h"
 #include "../common/Util/Util.h"
 // HanAuth_Lib
-#ifdef USE_HANRTA
-#ifdef _SERVER
-#include "../HanAuth/HanRTA.h"
-#endif
-#endif // USE_HANRTA
 // HanAuth_Lib
 
 //USE_CNRTA
-#ifdef USE_CNRTA
-#ifdef _SERVER
-#include "../HanAuth/HanRTA_c.h"
-#endif
-#endif // USE_HANRTA
 //USE_CNRTA
 
 // APEX-
-#include "../Apex/ApexGoonZu.h"
 // -APEX
 
 #include "../GMSystem/GMProtocol.h"
@@ -178,116 +167,15 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	GetHanGameInfo();
 
 	// -HanAuth_Lib
-#ifdef USE_HANRTA
-
-	if(servicearea == ConstServiceArea_USA)
-	{
-		m_kHanRTA_Timer.Init(1 * 60 * 1000);		// 1분
-	}
-	else
-	{
-		m_kHanRTA_Timer.Init(5 * 60 * 1000);		// 5분
-	}
-
-
-//#ifdef _KOREA
-//	if(siServiceType == SERVICE_ALPHA)
-//		HanRTAInit("K_GOONZU", SERVICE_KOR | SERVICE_ALPHA, 2);
-//	else
-//		HanRTAInit("K_GOONZU", SERVICE_KOR | SERVICE_REAL, 2);
-//#endif
-
-#ifdef _USA
-	if(siServiceType == SERVICE_ALPHA)
-		HanRTAInit("U_GOONZU", SERVICE_USA | SERVICE_ALPHA, 2);
-	else
-		HanRTAInit("U_GOONZU", SERVICE_USA | SERVICE_REAL, 2);
-#endif
-	m_kHanRTA_Timer.SetActive(true, ::GetTickCount());
-#endif // USE_HANRTA
 
 	// USE_CN_RTA
-#ifdef USE_CNRTA
-	// 5분에 한번 보고 초기화
-	if ( servicearea == ConstServiceArea_NHNChina )
-	{
-		m_kCNRTA_Timer.Init(5 * 60 * 1000);		// 5분
-	}
-	HanRTAInit("C_GZ");
-	m_kCNRTA_Timer.SetActive(true, ::GetTickCount());
-#endif
 	// USE_CN_RTA
 
 
-#ifdef USE_HANXNOTI
 
-	InitializeCriticalSection(&m_HanXNoti_CS);
 
-	for(SI32 i=0; i<HANXNOTI_MAX_WAITING; i++)
-	{
-		m_kHanXNoti_Waitings[i].m_hWaitingHandle = CreateEvent(NULL, FALSE, FALSE, "HANXNOTI_EVENT");
-		m_kHanXNoti_Waitings[i].m_siIdx = -1;
-
-		m_pkHanXNoti_AnsMessages[i] = NULL;
-	}
-
-#endif // USE_HANXNOTI
-
-#ifdef USE_HANREPORT
-
-#ifdef _KOREA
-	if(siServiceType == SERVICE_ALPHA)
-		;//HanReportInit("K_GOONZU", SERVICE_KOR | SERVICE_REAL, 10);		// 알파에선 보고 하지 않음.
-	else
-		;//HanReportInit("K_GOONZU", SERVICE_KOR | SERVICE_REAL, 10);		// 리얼에서도 보고 안함
-#endif
-
-#ifdef _USA
-	if(siServiceType == SERVICE_ALPHA)
-		HanReportInit("U_GOONZU", SERVICE_USA | SERVICE_ALPHA, 10);
-	else
-		HanReportInit("U_GOONZU", SERVICE_USA | SERVICE_REAL, 10);
-#endif
-
-#endif // USE_HANREPORT
-
-#ifdef USE_HANIPCHECK
-
-	#ifdef _KOREA
-		HanIPCheckInit( "K_GOONZU" );//, SERVICE_KOR | SERVICE_REAL , true );
-	#endif
-
-	#ifdef _USA
-		if(siServiceType == SERVICE_ALPHA)
-			HanIPCheckInit( "U_GOONZU", SERVICE_USA | SERVICE_ALPHA, true );
-		else
-			HanIPCheckInit( "U_GOONZU", SERVICE_USA | SERVICE_REAL, true );
-	#endif
-
-	#ifdef _NHN_CHINA
-		HanIPCheckInit( "C_GZ" );
-	#endif
-
-#endif // USE_HANIPCHECK
 	// -HanAuth_Lib
 
-#if defined (USE_HAN_BAN_CHECK)
-	// 한게임 캐릭터 제제상태 체크 => 2008-8-25
-#ifdef _DEBUG
-	int ret = HanBanCheckInit("U_GOONZU", SERVICE_ALPHA | SERVICE_USA);
-#else
-	int ret = 0;
-	if(siServiceType == SERVICE_ALPHA)
-		ret = HanBanCheckInit("U_GOONZU", SERVICE_ALPHA  | SERVICE_USA);
-	else
-		ret = HanBanCheckInit("U_GOONZU", SERVICE_REAL  | SERVICE_USA);
-#endif
-
-	if (HAN_BANCHECKSVR_OK != ret)
-	{
-		MessageBox( NULL, "HanBanCheckInit() Fail", "Fail", NULL );
-	}
-#endif
 
 	bZeroStatistics		= FALSE;
 	bWriteStatistics	= FALSE;
@@ -429,7 +317,6 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	pclRewardMgr					= NULL;
 	pclNewSelectBoxMgr				= NULL;
 
-	pclPromoterManager				= NULL;
 	m_pclSummonTransformManager		= NULL;		
 
 	m_pclBattleRoyalMgr				= NULL;
@@ -445,43 +332,6 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	// 현재 서버의 정보를 획득한다. 
 	GetServerInfo();
 
-#ifdef USE_HANXNOTI
-	m_pkHanAuth_XNotiConnector = XNoti::Connector::CreateHandle();
-	if(m_pkHanAuth_XNotiConnector != NULL)
-	{
-#ifdef _KOREA
-		// mrs 2.0
-		/*if( XNoti::Connector::Initialize(m_pkHanAuth_XNotiConnector, "XNOTI-PGMT5", "K_GOONZU", m_szMRSServerID, 
-		XNoti::Connector::EnumNetType_Multicast, 0, 10) )*/
-
-			// mrs 3.0
-			if( XNoti::Connector::Initialize(m_pkHanAuth_XNotiConnector, "X:0:8000:0:0:0", "K_GOONZU", m_szMRSServerID, 0, 10) )
-#else
-
-		if( XNoti::Connector::Initialize(m_pkHanAuth_XNotiConnector, "XNOTI-PGMT5", "U_GOONZU", m_szMRSServerID, 
-			XNoti::Connector::EnumNetType_Multicast, 0, 10) )
-#endif
-		{
-			XNoti::Connector::RegistrationMassageHandler(m_pkHanAuth_XNotiConnector, __messageid(GMTMessageReq_K_GOONZU),	HanXNoti_DoMsg_GMTMessageReq_K_GOONZU, this);
-			XNoti::Connector::RegistrationMassageHandler(m_pkHanAuth_XNotiConnector, __messageid(GMTKickReq_K_GOONZU),		HanXNoti_DoMsg_GMTKickReq_K_GOONZU, this);
-			XNoti::Connector::RegistrationMassageHandler(m_pkHanAuth_XNotiConnector, __messageid(GMTChatBlockReq_K_GOONZU),	HanXNoti_DoMsg_GMTChatBlockReq_K_GOONZU, this);
-			XNoti::Connector::RegistrationMassageHandler(m_pkHanAuth_XNotiConnector, __messageid(GMTCmdReq_K_GOONZU),		HanXNoti_DoMsg_GMTCmdReq_K_GOONZU, this);
-
-			XNoti::Connector::RegistrationMassageHandler(m_pkHanAuth_XNotiConnector, __messageid(GameCharacterListReq),		HanXNoti_DoMsg_GameCharacterListReq, this);
-			XNoti::Connector::RegistrationMassageHandler(m_pkHanAuth_XNotiConnector, __messageid(AddInventoryItemReq),		HanXNoti_DoMsg_AddInventoryItemReq, this);
-			XNoti::Connector::RegistrationMassageHandler(m_pkHanAuth_XNotiConnector, __messageid(DeleteInventoryReq),		HanXNoti_DoMsg_DeleteInventoryReq, this);
-
-		}
-		else
-		{
-			MsgBox("HanAuth", "Fail to init XNotiConnector");
-		}
-	}
-	else
-	{
-		MsgBox("HanAuth", "Fail to create XNotiConnector");
-	}
-#endif // USE_HANXNOTI
 	// -HanAuth_Lib
 
 	bAutoStockDistriubtionSwitch= false;
@@ -1075,13 +925,6 @@ void cltServer::Create()
 	if(m_pGawiBawiBoMgr != NULL)
 		m_pGawiBawiBoMgr->Initialize();
 
-#ifdef USE_PROMOTOR_SERVER	
-	pclPromoterManager = new clPromoterManager;
-	if ( NULL == pclPromoterManager )
-	{
-		MessageBox( NULL, TEXT("pclPromoterManager = new clPromoterManager"), "Fail", 0 );
-	}
-#endif
 
 	if ( IsCountrySwitch(Switch_WeddingSystem) )
 	{
@@ -1118,9 +961,6 @@ void cltServer::Create()
 	}
 
 	// APEX-
-#ifdef _CHINA
-	StartApexProxy();
-#endif
 	// -APEX
 
 	// 배틀필드 흑의군단 데이터 파일 읽기
@@ -1196,27 +1036,8 @@ cltServer::~cltServer()
 #ifdef _SERVER
 	//----------------------------------------------------------------
 
-#ifdef USE_HANXNOTI
-	if(m_pkHanAuth_XNotiConnector)
-	{
-		XNoti::Connector::DestroyHandle(m_pkHanAuth_XNotiConnector);
-		m_pkHanAuth_XNotiConnector = NULL;
-	}
-
-	for(SI32 i=0; i<HANXNOTI_MAX_WAITING; i++)
-	{
-		CloseHandle(m_kHanXNoti_Waitings[i].m_hWaitingHandle);
-		if(m_pkHanXNoti_AnsMessages[i])		delete m_pkHanXNoti_AnsMessages[i];
-	}
-
-	DeleteCriticalSection(&m_HanXNoti_CS);
-
-#endif // USE_HANXNOTI
 
 	// APEX-
-#ifdef _CHINA
-	StopApexProxy();
-#endif
 	// -APEX
 
 	NDelete( pclIDNumTable );
@@ -1264,7 +1085,6 @@ cltServer::~cltServer()
 	NDelete( pclRewardMgr );
 	NDelete( pclNewSelectBoxMgr );
 	//NDelete( m_pclElixirManager );
-	NDelete( pclPromoterManager );
 	NDelete(m_pGawiBawiBoMgr);
 	NDelete(m_pclSummonTransformManager);
 	NDelete(m_pclBattleRoyalMgr);
@@ -1327,13 +1147,9 @@ void cltServer::KillUser( int id )
 		return;
 
 	cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
-	NoticeApexProxy_UserLogout( id, (char*)pclchar->pclCI->clBI.szAccountID );
 
 	pclchar->bApexLogin = false;
 
-#ifdef USE_GAME_GUARD_SERVER
-	pclchar->CCSAuthClose();
-#endif
 
 	pclchar->GetSession()->CloseSocket();
 
@@ -1380,7 +1196,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_APEXDATA(cltMsg* pclMsg, SI32 id)
 
 	OutputDebugString( "Receive Apex Data\r\n" );
 
-	NoticeApexProxy_UserData( id, pPacketChar + sizeof( sPacketHeader ), pPacket->usSize - sizeof( sPacketHeader ) );
 
 	//----------------------------------------------------------------
 	// 서버만 컴파일 됨
@@ -2130,49 +1945,9 @@ BOOL cltServer::ServerAction()
 
 	WRITE_MEMLOG( 120, 3, 0, 0 );
 
-#ifndef	_JAPAN_USER_TEST
 	// -HanAuth_Lib
-	#ifdef USE_HANRTA
-		//------------------------------------
-		// HanAuth_Lib : 동접보고 - 5분마다 호출
-		//------------------------------------
-		if(m_kHanRTA_Timer.IsTimed(GetTickCount(), true))
-		{
-			TCHAR buffer[256];
-			SI32 siCurUserNum = pclGameProtocol->GetSessionManager()->GetActiveSessionCount();
-	#if defined (_KOREA)
-			StringCchPrintf( buffer, 256, TEXT("gameid=K_GOONZU&servername=%d&conncount=%d"), siServerID, siCurUserNum );
-	#elif defined (_USA)
-			StringCchPrintf( buffer, 256, TEXT("gameid=U_GOONZU&servername=%d&conncount=%d"), siServerID, siCurUserNum );
-	#endif
-			HanRTA( buffer );
-			//SYSTEMTIME CT;
-			//GetLocalTime(&CT);
-		}
-	#endif // USE_HANRTA
 		// -HanAuth_Lib
-	#ifdef USE_CNRTA
-		//------------------------------------
-		// USE_CNRTA : 동접보고 - 5분마다 호출
-		//------------------------------------
-		if(m_kCNRTA_Timer.IsTimed(GetTickCount(), true))
-		{
-			TCHAR buffer[256];
-			SI32 IdcID	=	siServerID/1000	;
-			SI32 Serverid =	siServerID%1000	;
-			SI32 siCurUserNum = pclGameProtocol->GetSessionManager()->GetActiveSessionCount();
-			StringCchPrintf( buffer, 256, TEXT("gameid=C_GZ&idcid=%0.2d&serverid=%0.3d&membercnt=%d"),IdcID, Serverid, siCurUserNum );		
-			HanRTA( buffer );
-		}
-	#endif
-#endif
 
-#ifdef USE_GAME_GUARD_SERVER
-	if(m_kUpdateTimer_GameGuard.IsTimed(GetTickCount(), true))
-	{
-		GGAuthUpdateTimer();
-	}
-#endif // USE_GAME_GUARD_SERVER
 
 	//WriteFileLog("HanRTA.txt", __FILE__, __LINE__, TEXT("gameid=K_GOONZU&servername=%d&conncount=%d"), siServerID, siCurUserNum);
 
@@ -4817,11 +4592,6 @@ BOOL cltServer::ServerAction()
 			pclCheckProcessManager->Action();
 		}
 
-		// USE_PROMOTOR_SERVER
-		if ( pclPromoterManager )
-		{
-			pclPromoterManager->Action();
-		}
 
 		if (m_kUpdateTimer_PVP_League.IsTimed(GetTickCount(), true))
 		{
@@ -6659,11 +6429,6 @@ void cltServer::GetHanGameInfo()
 		if(strcmp(key, "ServiceType") == 0)
 		{
 			siServiceType = 0;
-#ifdef USE_HANRTA
-			siServiceType = SERVICE_REAL;		// 초기값 REAL
-			if(strcmp(value, "ALPHA") == 0)			siServiceType = SERVICE_ALPHA;
-			else if(strcmp(value, "REAL") == 0)		siServiceType = SERVICE_REAL;
-#endif
 		}
 		else if(strcmp(key, "ServiceAge") == 0)
 		{
@@ -8033,16 +7798,6 @@ void cltServer::HanAuth_Lib_HanReportSendPosLog_Server(TCHAR* pszID, TCHAR* pszV
 	TCHAR	szReportString[1024];
 	StringCchPrintf(szReportString, sizeof(szReportString), "id=%s&value=%s", pszID, pszValue);
 
-#ifdef USE_HANREPORT
-#if defined(_KOREA)		// 한국 서비스
-	if(siServiceType == SERVICE_ALPHA)
-		;//HanReportSendPosLog(szReportString);		// 알파에선 보고 하지 않음. 
-	else
-		;//HanReportSendPosLog(szReportString);		// 리얼에서도 보고 안함 
-#elif defined(_USA)		// 미국 서비스
-	HanReportSendPosLog(szReportString);
-#endif
-#endif // USE_HANREPORT
 
 	// TEST LOG
 	//WriteFileLog("HanReport.txt", __FILE__, __LINE__, "id=%s&value=%s", pszID, pszValue);
@@ -8054,108 +7809,7 @@ void cltServer::HanAuth_Lib_HanReportSendPosLog_Server(TCHAR* pszID, TCHAR* pszV
 	//----------------------------------------------------------------
 }
 
-#ifdef USE_GAME_GUARD_SERVER
 
-GGAUTHS_API void NpLog(int mode , char* msg)
-{
-	if( msg == NULL || msg[0] == 0) return;
-
-	TCHAR	szFileName[MAX_PATH] = { '\0', };
-	TCHAR	szType[MAX_PATH] = { '\0', };
-
-	if( mode & NPLOG_DEBUG ||
-		mode & NPLOG_ERROR )
-	{
-		// DEBUG LOG
-		if( mode & NPLOG_DEBUG )		StringCchPrintf(szType, sizeof(szType), TEXT("%s"), "Debug");
-		// ERROR LOG
-		if( mode & NPLOG_ERROR )		StringCchPrintf(szType, sizeof(szType), TEXT("%s"), "Error");
-
-		SYSTEMTIME CT;
-		GetLocalTime(&CT);
-
-		TCHAR szFileName[256] = "";
-		StringCchPrintf(szFileName, sizeof(szFileName), TEXT("GameGuardLog\\GameGuard%s_%02d%02d%02d.txt"), szType, CT.wYear, CT.wMonth, CT.wDay);
-
-		FILE * fp = NULL;
-		fp = fopen(szFileName, "a+");
-
-		if( fp )
-		{
-			fprintf(fp , "[%02d:%02d:%02d]\t%s\n" ,CT.wHour , CT.wMinute , CT.wSecond ,msg);
-			fclose(fp);
-		}		
-	}
-}
-
-GGAUTHS_API void GGAuthUpdateCallback(PGG_UPREPORT repot)
-{
-	TCHAR szReportMsg[1024] = "";
-	StringCchPrintf( szReportMsg, sizeof(szReportMsg), TEXT("GGAuth version update [%s] : [%ld] -> [%ld] \n") ,
-		repot->nType == 1 ? TEXT("GameGuard Ver") : TEXT("Protocol Num"), repot->dwBefore, repot->dwNext );
-
-	// 게임가드 업데이트 로그를 남긴다
-
-	SYSTEMTIME CT;
-	GetLocalTime(&CT);
-
-	TCHAR szFileName[MAX_PATH] = "";
-	StringCchPrintf(szFileName, sizeof(szFileName), TEXT("GameGuardLog\\GameGuardUpdate_%02d%02d%02d.txt"), CT.wYear, CT.wMonth, CT.wDay);
-
-	FILE * fp = NULL;
-	fp = fopen(szFileName, "a+");
-
-	if( fp )
-	{
-		fprintf(fp , szReportMsg);
-		fclose(fp);
-	}
-}
-
-#endif	// USE_GAME_GUARD_SERVER
-
-#ifdef USE_HANXNOTI
-
-SI32 cltServer::HanXNoti_GetEmptyWaiting(SI32 siIdx)
-{
-	SI32	siRet = -1;
-
-	EnterCriticalSection(&m_HanXNoti_CS);
-	{
-		for(SI32 i=0; i<HANXNOTI_MAX_WAITING; i++)
-		{
-			if(m_kHanXNoti_Waitings[i].m_siIdx < 0)
-			{
-				::ResetEvent(m_kHanXNoti_Waitings[i].m_hWaitingHandle);
-				m_kHanXNoti_Waitings[i].m_siIdx = siIdx;
-				siRet = i;
-
-				break;
-			}
-		}
-	}
-	LeaveCriticalSection(&m_HanXNoti_CS);
-
-	return siRet;
-}
-
-void cltServer::HanXNoti_ClearWaiting(SI32 siArrayIndex)
-{
-	if(siArrayIndex < 0 && siArrayIndex >= HANXNOTI_MAX_WAITING)		return;
-
-	EnterCriticalSection(&m_HanXNoti_CS);
-	{
-		m_kHanXNoti_Waitings[siArrayIndex].m_siIdx = -1;
-		if(m_pkHanXNoti_AnsMessages[siArrayIndex] != NULL)
-		{
-			delete m_pkHanXNoti_AnsMessages[siArrayIndex];
-			m_pkHanXNoti_AnsMessages[siArrayIndex] = NULL;
-		}
-	}
-	LeaveCriticalSection(&m_HanXNoti_CS);
-}
-
-#endif // USE_HANXNOTI
 
 
 SI32 cltServer::GetGuildWarBattleIndex( SI32 siGuildUnitIndex )

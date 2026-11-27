@@ -23,9 +23,6 @@ extern bool g_bHanAuth;
 extern bool g_bUSA_Auth;
 extern DWORD dwQuitTimer;
 
-#ifdef USE_GAME_GUARD_CLIENT
-	extern CNPGameLib * pNpgl;
-#endif
 
 // WInMain안에서의 클라이언트 기능. 
 void cltClient::ClientWinMain()
@@ -135,39 +132,7 @@ void cltClient::ClientWinMain()
 		DrawGovernMentRankMark(1);
 	}
 
-#ifdef USE_GAME_GUARD_CLIENT
 
-	if(m_kTimer_Check_GameGuard_Interval.IsTimed(GetTickCount()) == true)
-	{
-		if( pNpgl->Check() != NPGAMEMON_SUCCESS ) dwQuitTimer = 1;
-	}
-
-#endif
-
-#ifdef USE_HANAUTH
-
-	// 일정시간 간격으로 서버를 사용할 수 있는 나이인지 체크한다.
-/*	if( GetGameStatus() >= GS_GAME &&
-		kHanAuth_UpdateTimer_GameRunAuth.IsTimed(::GetTickCount(), true))
-	{
-		// 한국 NHN에서만 게임중에 나이를 체크한다.
-		if(IsWhereServiceArea(ConstServiceArea_Korea))
-		{
-			// 인증스트링 얻기
-			SI32 siHanAuthRet = GetAuthString(m_szHanAuth_AuthString, SIZE_AUTHSTRING);
-			if(siHanAuthRet != 0)		{		m_szHanAuth_GameString[0] = '\0';		}
-
-			cltHanAuth_GameRunAuth clRunAuth;
-			MStrCpy(clRunAuth.authstring,	m_szHanAuth_AuthString,	2048 );
-			MStrCpy(clRunAuth.userid,		m_szHanAuth_UserID,		MAX_PLAYER_NAME );
-
-			cltMsg clMsg(GAMEMSG_REQUEST_HANAUTH_GAMERUNAUTH, sizeof(cltHanAuth_GameRunAuth), (BYTE*)&clRunAuth);
-
-			SendMsgToServer((sPacketHeader*)&clMsg);
-		}
-	}
-*/
-#endif
 
 	if ( GetGameStatus() >= GS_INITCONNECTFRONTSERVER && GetGameStatus() < GS_GAME )
 	{

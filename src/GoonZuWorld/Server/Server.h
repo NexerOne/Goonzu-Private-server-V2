@@ -40,99 +40,16 @@
 #include "../Client/CheckProcess/CheckProcess.h"
 
 // -HanAuth_Lib
-#ifdef USE_HANREPORT
-	#ifdef _SERVER
-		#include "../HanAuth/HanReportForSvr.h"
-
-		#ifdef _DEBUG
-			#pragma comment(lib, "HanReportForSvrD.lib") 
-		#else
-			#pragma comment(lib, "HanReportForSvr.lib") 
-		#endif // _DEBUG
-	#endif // _SERVER
-#endif // USE_HANREPORT
 // -HanAuth_Lib
 
-#ifdef USE_HANIPCHECK
-	#ifdef _NHN_CHINA
-		#include "../HanAuth/HANIPCHECK_CHI/HanIPCheckForSvr_CHI.h"
-		#ifdef _DEBUG
-			#pragma comment(lib, "HanIPCheckForSvrD_CHI.lib") 
-		#else
-			#pragma comment(lib, "HanIPCheckForSvr_CHI.lib")
-		#endif
-	#else
-	#include "../HanAuth/HanIPCheckForSvr.h"
-		#ifdef _DEBUG
-			#pragma comment(lib, "HanReportForSvrD.lib") 
-		#else
-			#pragma comment(lib, "HanReportForSvr.lib")
-		#endif
-	#endif // _NHN_CHINA
-#endif // USE_HANREPORT
 
-#ifdef USE_HANXNOTI
-	//#ifdef _SERVER
-		#include <XDR/XDR.h>
-		
-		#include <XnotiAppMessage.h>
-		#include <XNotiConnectorAPI.h>
 
-		#include <GoonZuGMT.h>
-		#include <SHOP.h>		// 웹 상점
-
-		#ifdef _DEBUG
-		#else
-			#pragma comment(lib, "XPlatform.lib") 
-			#pragma comment(lib, "XStream.lib") 
-			#pragma comment(lib, "XSystem.lib") 
-			#pragma comment(lib, "Connector.lib") 
-			#pragma comment(lib, "Log4XCore.lib") 
-			#pragma comment(lib, "Log4XBase.lib") 
-			#pragma comment(lib, "XNotiConnector.lib") 
-			#pragma comment(lib, "XInNetwork.lib") 
-		#endif
-	//#endif
-#endif // USE_HANXNOTI
-
-#ifdef USE_HAN_BAN_CHECK
-	#ifdef _SERVER
-		// 한게임 설문 조사 모듈
-		#include "../HanBanCheckForSvr/HanBanCheckForSvr.h"
-
-		#ifdef _DEBUG
-			#pragma comment(lib, "HanBanCheckForSvrD.lib") 
-		#else
-			#pragma comment(lib, "HanBanCheckForSvr.lib") 
-		#endif
-	#endif		
-#endif
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	#ifdef _SERVER
-		#include "../Porte/PorteAuthForSvr.h"	
-		using namespace Porte::PorteAuthSystem;
-#endif		
-#endif // USE_PORTEAUTH
 
 //////////////////////////////////////////////////////////////////////////
 // [진성] 중국 프로모터. 
-#include "PromoterManager/clPromoterManager.h"
-#include "../Promoter/NHNChinaPromoter.h"
 
-#ifdef USE_PROMOTOR_SERVER	
-	
-	// 제공받은 모듈
-	#ifdef _DEBUG	
-		#ifndef _DBMANAGER
-			#pragma comment(lib, "NHNChinaPromoterDllD.lib") 
-		#endif
-	#else
-		#pragma comment(lib, "NHNChinaPromoterDll.lib") 
-	#endif
-
-#endif
 //////////////////////////////////////////////////////////////////////////
 #include "SummonTransformManager/SummonTransformManager.h"
 
@@ -1085,7 +1002,6 @@ protected:
 	//-------------------------------------
 	cltCheckProcessManager*		pclCheckProcessManager;
 
-	clPromoterManager*			pclPromoterManager;
 
 	CGawiBawiBoMgr_Server*		m_pGawiBawiBoMgr;
 
@@ -1144,37 +1060,9 @@ public:
 	// -APEX
 
 	// -HanAuth_Lib
-#ifdef USE_HANRTA
-//#ifdef _SERVER
-	NUpdateTimer					m_kHanRTA_Timer;
-#endif // USE_HANRTA
 
 	// 중국RTA - USE_CNRTA
-#ifdef USE_CNRTA
-	//#ifdef _SERVER
-	NUpdateTimer					m_kCNRTA_Timer;
-#endif // USE_CNRTA
 
-#ifdef USE_HANXNOTI
-	XNoti::Connector::THandle		m_pkHanAuth_XNotiConnector;
-	TCHAR							m_szMRSServerID[ 50 ];
-
-	static bool __stdcall HanXNoti_DoMsg_GMTMessageReq_K_GOONZU(XStream::Handle stream, void* pAdditionalData, void* pContext);
-	static bool __stdcall HanXNoti_DoMsg_GMTKickReq_K_GOONZU(XStream::Handle stream, void* pAdditionalData, void* pContext);
-	static bool __stdcall HanXNoti_DoMsg_GMTChatBlockReq_K_GOONZU(XStream::Handle stream, void* pAdditionalData, void* pContext);
-	static bool __stdcall HanXNoti_DoMsg_GMTCmdReq_K_GOONZU(XStream::Handle stream, void* pAdditionalData, void* pContext);
-	static bool __stdcall HanXNoti_DoMsg_GameCharacterListReq(XStream::Handle stream, void* pAdditionalData, void* pContext);
-	static bool __stdcall HanXNoti_DoMsg_AddInventoryItemReq(XStream::Handle stream, void* pAdditionalData, void* pContext);
-	static bool __stdcall HanXNoti_DoMsg_DeleteInventoryReq(XStream::Handle stream, void* pAdditionalData, void* pContext);
-
-	CRITICAL_SECTION				m_HanXNoti_CS;
-	stHanXNoti_Waiting				m_kHanXNoti_Waitings[HANXNOTI_MAX_WAITING];
-	XDR::IMessage*					m_pkHanXNoti_AnsMessages[HANXNOTI_MAX_WAITING];
-	SI32 HanXNoti_GetEmptyWaiting(SI32 siIdx);
-	void HanXNoti_ClearWaiting(SI32 siArrayIndex);
-
-//#endif
-#endif // USE_HANXNOTI
 
 	// -HanAuth_Lib
 

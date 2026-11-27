@@ -164,14 +164,6 @@ void CNPartyDlg::SendPartyChat()
 		return;
 	}
 
-#ifdef _IAF_EXPORT
-	if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-	{
-		TCHAR ResultBuf[MAX_CHAT_DATA_LENGTH] = "";
-		IAF::Filtering( m_strChatData, ResultBuf, sizeof(ResultBuf) );
-		memcpy( m_strChatData, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-	}
-#endif
 
 	stPartyChatSend PartyChatSend( m_strChatData ) ;
 	pTemp->SetData( (BYTE*)&PartyChatSend, sizeof( stPartyChatSend ) );

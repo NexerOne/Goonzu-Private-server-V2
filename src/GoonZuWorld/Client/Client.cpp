@@ -11,7 +11,6 @@
 #include <Graphic_Capsule.h>
 
 // APEX-
-#include "../Apex/ApexGoonZu.h"
 #include "../Apex/gamecode.h"
 // -APEX
 
@@ -773,11 +772,6 @@
 
 class CItemPeriodMgr;
 
-#ifdef USE_GAME_GUARD_CLIENT
-#ifdef _TAIWAN
-#include "../GameGuard/NPGameLib_MD_DE.h"
-#endif
-#endif
 
 
 
@@ -793,16 +787,7 @@ extern bool g_bHanAuth;
 extern bool g_bUSA_Auth;
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-extern bool g_bPorteAuth;
-extern char g_szServerIP[20];
-extern char g_szServerPORTE[10];
-#endif
 
-#ifdef USE_GAME_GUARD_CLIENT
-extern CNPGameLib * pNpgl;
-extern TCHAR g_szHackMsg[256];
-#endif
 
 
 static DWORD PrevFrameClock;
@@ -839,147 +824,23 @@ cltClient::cltClient(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 	m_siHanAuth_ServiceTypeCode = 0;
 
-#ifdef _USA_NEW_AUTH_
-	m_szUSAAuth_String[0] = '\0';
-#endif
 
-#ifdef USE_HANAUTH
-	m_szHanAuth_GameString[0] = '\0';
-	m_szHanAuth_AuthString[0] = '\0';
-#endif // USE_HANAUTH
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	m_szPorteAuth_UserID[0] = '\0';
-#ifndef _SERVER //서버가 정의되어 있지 않다면.
-	m_szPorteAuth_GameInfoString[0] = '\0';
-	m_szPorteAuth_szAuthTICKET[0] = '\0'; 
-#endif
-#endif // USE_PORTEAUTH
 
 //	kHanAuth_UpdateTimer_GameRunAuth.Init(4 * 60 * 1000);
 //	kHanAuth_UpdateTimer_GameRunAuth.SetActive(true, ::GetTickCount());
 
 	// APEX-
-#ifdef _CHINA
-	InitializeCriticalSection( &m_CSSendToGameServer );
-#endif
 	// -APEX
 
-#ifdef _USA_NEW_AUTH_
-	if(g_bUSA_Auth && pszHanAuth_GameString != NULL)
-	{
-		StringCchCopy( m_szUSAAuth_String, sizeof(m_szUSAAuth_String), pszHanAuth_GameString );
-	}
-#endif
 
 	// -HanAuth
-#ifdef USE_HANAUTH
-	if(g_bHanAuth && pszHanAuth_GameString != NULL)
-	{
-		StringCchCopy(m_szHanAuth_GameString, sizeof(m_szHanAuth_GameString), pszHanAuth_GameString);
-		SI32	siHanAuthRet = 0;
-		//TCHAR	szRet[32];
-
-		// HanAuth InitGameString
-		siHanAuthRet = HanAuthInitGameString(m_szHanAuth_GameString);
-		if(siHanAuthRet != 0)		{		m_szHanAuth_GameString[0] = '\0';		}
-
-		// HanAuth For Client
-		siHanAuthRet = HanAuthForClientGameString(m_szHanAuth_GameString);
-		if(siHanAuthRet != 0)		{		m_szHanAuth_GameString[0] = '\0';		}
-
-		siHanAuthRet = HanAuthGetServiceTypeCode(m_szHanAuth_GameString, &m_siHanAuth_ServiceTypeCode);
-		if(siHanAuthRet != 0)		{		m_szHanAuth_GameString[0] = '\0';		}
-
-		// HanAuth Get ID
-		siHanAuthRet = HanAuthGetId(m_szHanAuth_GameString, m_szHanAuth_UserID, MAX_PLAYER_NAME);
-		if(siHanAuthRet != 0)		{		m_szHanAuth_GameString[0] = '\0';		}
-
-		// HanAuth Refresh
-		siHanAuthRet = HanAuthRefresh(m_szHanAuth_UserID);
-		if(siHanAuthRet != 0)		{		m_szHanAuth_GameString[0] = '\0';		}
-	}
-#endif // USE_HANAUTH
 	// -HanAuth
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-#ifndef _SERVER //서버가 정의되어 있지 않다면.
-	if(g_bPorteAuth&& pszHanAuth_GameString != NULL)  //pszHanAuth_GameString 은 실제로 szPorteAuth_GameInfoString 이다.
-	{
-		StringCchCopy(m_szPorteAuth_GameInfoString, sizeof(m_szPorteAuth_GameInfoString), pszHanAuth_GameString);
-
-		SI32	siPorteAuthRet = 0;
-
-		// 초기화
-		siPorteAuthRet = PubAuthInit(m_szPorteAuth_GameInfoString , "Game Client");
-		if(siPorteAuthRet != 0)		{		m_szPorteAuth_GameInfoString[0] = '\0';		}
-
-		// HANAUTH를 안쓰는 중국에 게임 아이디 및 정보를 얻는다.
-		siPorteAuthRet = PubGetUserID( m_szPorteAuth_UserID,sizeof(m_szPorteAuth_UserID));
-		if(siPorteAuthRet != 0)		{		m_szPorteAuth_UserID[0] = '\0';		}
-
-		TCHAR szServerIP[30] = { '\0', };
-		TCHAR szServerPORTE[10] = { '\0', };
-		
-		int GetValueretIP  	 = PubGetValue("H1",szServerIP, sizeof(szServerIP));
-		int GetValueretPORTE  = PubGetValue("H2",szServerPORTE, sizeof(szServerPORTE));
 
 
-		if((GetValueretIP ==0) && (GetValueretPORTE == 0))
-		{
-			StringCchCopy( g_szServerIP, sizeof(g_szServerIP) , szServerIP);
-			StringCchCopy( g_szServerPORTE, sizeof(g_szServerPORTE) , szServerPORTE);
-		}
-
-		// 알파/리얼 구분 포트 어스에서는 이걸로 받아 온대.
-		int GetValueretGamecode  = PubGetValue("P2",m_szPorteAuth_szServiceCode, sizeof(m_szPorteAuth_szServiceCode));
-		if(m_szPorteAuth_szServiceCode != NULL)
-		{
-			m_siHanAuth_ServiceTypeCode = atoi( m_szPorteAuth_szServiceCode);
-		}
-		//pclClient->pclLog->FilePrint( "config\\GetArtument.txt" , "1.GameString = %s \n2.g_szServerIP = %s",m_szPorteAuth_GameInfoString, g_szServerIP );
-
-		/*
-		// ID 받아오기.
-		siPorteAuthRet = PubGetUserID(m_szPorteAuth_UserID, sizeof(m_szPorteAuth_UserID));
-		if(siPorteAuthRet != 0)		{		m_szPorteAuth_UserID[0] = '\0';		}
-
-		// Auth 티켓 받아 오기.
-		siPorteAuthRet = PubGetAuthTicket(m_szPorteAuth_szAuthTICKET, sizeof(m_szPorteAuth_szAuthTICKET));
-		if(siPorteAuthRet != 0)		{		m_szPorteAuth_szAuthTICKET[0] = '\0';		}
-		*/
-	}
-#endif
-#endif // USE_PORTEAUTH
-
-#ifdef USE_HANREPORT
-
-	#if defined (_KOREA)
-		if (m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-			HanReportInit("K_GOONZU", SERVICE_KOR | SERVICE_ALPHA, true);
-		else
-			HanReportInit("K_GOONZU", SERVICE_KOR | SERVICE_REAL, true);
-	#elif defined (_USA)
-	
-		if(m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-			HanReportInit("U_GOONZU", SERVICE_USA | SERVICE_ALPHA, true);
-		else
-			HanReportInit("U_GOONZU", SERVICE_USA | SERVICE_REAL, true);
-		//중국 안정화 지표모듈
-	#elif defined (_NHN_CHINA)
-		//if(m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-			HanReportInit("C_GZ", SERVICE_CHN | m_siHanAuth_ServiceTypeCode, false);
-		//else
-			//HanReportInit("C_GZ", SERVICE_CHN | SERVICE_REAL, false);
-		#endif 
-#endif // USE_HANREPORT
-
-#if defined (USE_HANPOLL)
-	// 한게임 설문 조사 모듈 초기화. - 종료팝업
-	HanPollInit( m_szHanAuth_GameString );
-#endif
 
 	SI16 i = 0;
 
@@ -1381,7 +1242,6 @@ cltClient::cltClient(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	uiTiredState = 0;
 
 	// apex-
-	m_bStartApex = false;
 	// -apex
 
 	// 매크로
@@ -1524,49 +1384,7 @@ void cltClient::Create()
 	cltCommonLogic::Create();
 	//g_ServerOnStepNotifyDlg.LoadSpr();
 
-#ifdef USE_HANAUTH
 
-	// 한게임 인증 체크
-	if(strlen(m_szHanAuth_GameString) <= 0)
-	{
-		TCHAR* pTitle = GetTxtFromMgr(3168);
-		TCHAR* pText  = GetTxtFromMgr(7504);
-
-		MsgBox( pTitle, pText);
-
-		exit(0);
-	}
-#endif // USE_HANAUTH
-
-#ifdef _JAPAN
-#ifndef _DEBUG
-	if( g_siChannelingCode != CHANNELINGCODE_NDEJP )
-	{
-		if( _tcslen(g_nm_id) <= 0 || _tcslen(g_nm_pw) <= 0 )
-		{
-			TCHAR* pTitle = GetTxtFromMgr(3168);
-			TCHAR* pText  = GetTxtFromMgr(7504);
-			TCHAR	szMsg[2048] = { '\0', };
-			_tcscpy(szMsg, pText);
-
-			FILE *fp = fopen("PatchInfo\\ExecWebMsg.txt", "r");
-            if( fp != NULL )
-			{
-				fseek(fp, 0, SEEK_END);
-				int size = ftell(fp);
-				fseek(fp, 0, SEEK_SET);
-
-				fread(szMsg, sizeof(TCHAR), size, fp);
-				fclose(fp);
-			}
-			MessageBox(NULL, szMsg, pTitle, MB_OK);
-
-			exit(0);
-		}
-	}
-
-#endif
-#endif
 
 	// KHY - 0810 - 이모티콘 초기화 위치 수정
 	clEmoticonInfo.Initialize();
@@ -2027,13 +1845,6 @@ void cltClient::Create()
 	}	
 #endif 
 
-#ifdef USE_GAME_GUARD_CLIENT
-
-//	pNpgl->SetHwnd( GetHwnd() );
-
-//	pclLog->FilePrint( "config\\nProtectLog.log" , "SetHwnd" );
-
-#endif
 	//	}
 }
 
@@ -3077,13 +2888,6 @@ void cltClient::DestroyInterface( CControllerMgr *pDialogController )
 cltClient::~cltClient() 
 {
 	// APEX-
-#ifdef _CHINA
-	StopApexClient();
-
-	Sleep( 1000 );
-
-	DeleteCriticalSection( &m_CSSendToGameServer );
-#endif
 	// -APEX
 
 	SI16 i  = 0;
@@ -3327,38 +3131,14 @@ BOOL cltClient::SendChatMessage(SI16 chatmode, TCHAR* pmsg,SI32 systemtxt)
 
 	if(bGameMster == true || bPlayerGM == true)
 	{
-#ifdef _IAF_EXPORT
-		if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-		{
-			if(!(pChatMsg[0] == '/'))
-			{
-				TCHAR buf[256] = "";
-				IAF::Filtering( pmsg, buf, sizeof(buf) );
-				memcpy( pmsg, buf, strlen(buf) * sizeof(buf[0]) );
-			}
-		}
-#else
 		// 운영자(PlayerGM포함)이고 "/"로 시작하는 메시지는 욕설필터를 하지 않는다.
 		if(!(pChatMsg[0] == '/'))
 			m_pCAbuseFilter->CheckAbuse(pmsg);
-#endif
 	}
 	else
 	{
-#ifdef _IAF_EXPORT
-		if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-		{
-			if(!(pChatMsg[0] == '/'))
-			{
-				TCHAR buf[256] = "";
-				IAF::Filtering( pmsg, buf, sizeof(buf) );
-				memcpy( pmsg, buf, strlen(buf) * sizeof(buf[0]) );
-			}
-		}
-#else
 		//모든메세지 욕설필터 적용[영진]
 		m_pCAbuseFilter->CheckAbuse(pmsg);
-#endif
 	}
 
 	bool bSecret = false ;
@@ -6538,19 +6318,6 @@ bool cltClient::RequestSecretChatByPersonID(SI32 personid,TCHAR * buf)
 	{
 		if ( pclCM->CR[1]->GetGameMasterLevel() < BASIC_GAMEMASTER_LEVEL )
 		{
-#ifdef _IAF_EXPORT
-			if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-			{
-				TCHAR ResultBuf[256] = "";
-				if( 1 == IAF::Filtering( buf, ResultBuf, sizeof(ResultBuf) ) )
-				{
-					TCHAR* pTitle = GetTxtFromMgr(1853);
-					TCHAR* pText = GetTxtFromMgr(1854);
-					m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-					return FALSE ;
-				}
-			}
-#else
 			if ( m_pCAbuseFilter->CheckAbuse(buf) == false )
 			{
 				TCHAR* pTitle = GetTxtFromMgr(1853);
@@ -6558,7 +6325,6 @@ bool cltClient::RequestSecretChatByPersonID(SI32 personid,TCHAR * buf)
 				m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
 				return FALSE ;
 			}
-#endif
 		}
 
 		cltGameMsgRequest_MakeSecretChatChannel clinfo(personid, 0,TEXT(""),buf);
@@ -6584,19 +6350,6 @@ bool cltClient::RequestSecretChatByCharUnique(SI32 charunique,TCHAR * buf)
 	{
 		if ( pclCM->CR[1]->GetGameMasterLevel() < BASIC_GAMEMASTER_LEVEL )
 		{
-#ifdef _IAF_EXPORT
-			if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-			{
-				TCHAR ResultBuf[256] = "";
-				if( 1 == IAF::Filtering( buf, ResultBuf, sizeof(ResultBuf) ) )
-				{
-					TCHAR* pTitle = GetTxtFromMgr(1853);
-					TCHAR* pText = GetTxtFromMgr(1854);
-					m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-					return FALSE ;
-				}
-			}
-#else
 			if ( m_pCAbuseFilter->CheckAbuse(buf) == false )
 			{
 				TCHAR* pTitle = GetTxtFromMgr(1853);
@@ -6604,7 +6357,6 @@ bool cltClient::RequestSecretChatByCharUnique(SI32 charunique,TCHAR * buf)
 				m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
 				return FALSE ;
 			}
-#endif
 		}
 
 
@@ -6639,19 +6391,6 @@ bool cltClient::RequestSecretChatByCharName(TCHAR * szName,TCHAR * buf )
 	{
 		if ( pclCM->CR[1]->GetGameMasterLevel() < BASIC_GAMEMASTER_LEVEL )
 		{
-#ifdef _IAF_EXPORT
-			if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-			{
-				CHAR ResultBuf[256] = "";
-				if( 1 == IAF::Filtering( buf, ResultBuf, sizeof(ResultBuf) ) )
-				{
-					TCHAR* pTitle = GetTxtFromMgr(1853);
-					TCHAR* pText = GetTxtFromMgr(1854);
-					m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-					return FALSE ;
-				}
-			}
-#else
 			if ( m_pCAbuseFilter->CheckAbuse(buf) == false )
 			{
 				TCHAR* pTitle = GetTxtFromMgr(1853);
@@ -6659,7 +6398,6 @@ bool cltClient::RequestSecretChatByCharName(TCHAR * szName,TCHAR * buf )
 				m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
 				return FALSE ;
 			}
-#endif
 		}
 
 
@@ -8173,23 +7911,13 @@ SI16 cltClient::GetFpsFromFile()
 	}
 	else
 	{
-#ifdef _KOREA
-		// 군주스페셜(한국) 기본 40FPS로 변경 - By LEEKH - 2007-06-12
-		return ConstFrameRate_High;
-#else
 		return ConstFrameRate_Low;
-#endif
 	}
 
 	SI16 framerate = _tstoi( strLine );
 	if ( framerate != ConstFrameRate_Low && framerate != ConstFrameRate_High )
 	{
-#ifdef _KOREA
-		// 군주스페셜(한국)기본 40FPS로 변경 - By LEEKH - 2007-06-12
-		return ConstFrameRate_High;
-#else
 		return ConstFrameRate_Low;
-#endif
 	}
 	else
 	{
@@ -8288,7 +8016,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_APEXDATA(cltMsg* pclMsg, SI32 id)
 	sPacketHeader *pPacket = (sPacketHeader *)pclMsg;
 	char *pPacketChar = (char*)pPacket;
 
-	NoticeApec_UserData( pPacketChar + sizeof( sPacketHeader ), pPacket->usSize - sizeof( sPacketHeader ) );
 }
 // -APEX
 
@@ -8301,9 +8028,6 @@ void cltClient::HanAuth_Lib_HanReportSendPosLog_Client(TCHAR* pszID, TCHAR* pszV
 	TCHAR	szReportString[1024];
 	StringCchPrintf(szReportString, sizeof(szReportString), "id=%s&value=%s", pszID, pszValue);
 
-#ifdef USE_HANREPORT
-	HanReportSendPosLog(szReportString);
-#endif // USE_HANREPORT
 
 }
 void cltClient::HanAuth_Lib_HanReportSendPosLog_Client_NHNCHINA( SI32 siserverid, TCHAR* pszUserID, TCHAR* pszValue)//서버아이디/유저 아이디/ 밸류
@@ -8316,106 +8040,5 @@ void cltClient::HanAuth_Lib_HanReportSendPosLog_Client_NHNCHINA( SI32 siserverid
 
 	StringCchPrintf(szReportString, sizeof(szReportString), "svrno=%0.5d%&id=%s&value=%s", siserverid,pszUserID, pszValue);
 
-	#ifdef USE_HANREPORT
-		HanReportSendPosLog(szReportString);
-	#endif // USE_HANREPORT
 }
-#ifdef USE_GAME_GUARD_CLIENT
-
-
-// 메시지 처리 Callback 함수
-// 게임 종료시에는 false를 return 해주고, 종료하지 않는 경우는 true를 return 합니다.
-BOOL CALLBACK NPGameMonCallback(DWORD dwMsg, DWORD dwArg)
-{
-	if(pclClient)
-	{
-		//pclClient->pclLog->FilePrint("config\\nProtectLog.log" ,"CALLBACK NPGameMonCallback" );
-	}		
-
-	switch (dwMsg)
-	{
-	case NPGAMEMON_CHECK_CSAUTH2:
-		if(pclClient)
-		{
-			GG_AUTH_DATA clGGAuthData;
-			memcpy( &clGGAuthData , (PVOID)dwArg , sizeof(GG_AUTH_DATA) );
-
-			cltGameMsgRequest_GameGuardAuth clinfo(&clGGAuthData) ;
-			cltMsg clMsg(GAMEMSG_REQUEST_GAME_GUARD_AUTH,sizeof(clinfo),(BYTE*)&clinfo);
-			((cltClient*)pclClient)->SendMsgToServer((sPacketHeader*)&clMsg);
-
-			//if(pclClient)	pclClient->pclLog->FilePrint("config\\nProtectLog.log" ,"NPGAMEMON_CHECK_CSAUTH2" );
-			return true;
-		}
-
-	case NPGAMEMON_COMM_ERROR:
-	case NPGAMEMON_COMM_CLOSE:
-		dwQuitTimer = 1; // 종료 코드
-		return false;
-	case NPGAMEMON_INIT_ERROR:
-#ifdef  _KOREA
-		wsprintf(g_szHackMsg, "게임가드 초기화 에러 : %lu", dwArg);
-#else
-		wsprintf(g_szHackMsg, "GameGuard initialization error : %lu", dwArg);
-#endif
-		dwQuitTimer = 1; // 종료 코드
-		return false;
-	case NPGAMEMON_SPEEDHACK:
-#ifdef _KOREA
-		wsprintf(g_szHackMsg, "스피드핵이 감지되었습니다.");
-#else
-		wsprintf(g_szHackMsg, "Speedhack detected.");
-#endif
-		dwQuitTimer = 1; // 종료 코드
-		return false;
-	case NPGAMEMON_GAMEHACK_KILLED:
-#ifdef _KOREA
-		wsprintf(g_szHackMsg, "게임핵이 발견되었습니다.\r\n%s", pNpgl->GetInfo());
-#else
-		wsprintf(g_szHackMsg, "Gamehack detected.\r\n%s", pNpgl->GetInfo());
-#endif
-		dwQuitTimer = 1; // 종료 코드
-		return false;
-	case NPGAMEMON_GAMEHACK_DETECT:
-#ifdef _KOREA
-		wsprintf(g_szHackMsg, "게임핵이 발견되었습니다.\r\n%s", pNpgl->GetInfo());
-#else
-		wsprintf(g_szHackMsg, "Gamehack detected.\r\n%s", pNpgl->GetInfo());
-#endif
-		dwQuitTimer = 1; // 종료 코드
-		return false;
-	case NPGAMEMON_GAMEHACK_DOUBT:
-#ifdef _KOREA
-		wsprintf(g_szHackMsg, "게임이나 게임가드가 변조되었습니다.");
-#else
-		wsprintf(g_szHackMsg, "Game or GameGuard file corrupted.");
-#endif
-		dwQuitTimer = 1; // 종료 코드
-		return false;
-#ifdef _TAIWAN
-	case NPGAMEMON_GAMEHACK_REPORT:
-		{
-		DWORD dwHackInfoSize = 0;
-		LPBYTE pHackInfo = NULL;
-		pHackInfo = GetHackInfoFromGameMon(&dwHackInfoSize);
-		if(pHackInfo && dwHackInfoSize > 0)
-			{
-				//서버로 데이터 전송
-				//SendMsgToServer(pHackInfo);
-			}
-		}
-		return true;
-#endif
-	}
-
-	// 게임 가드 관련 코드 수행 종료 전에 저장된 오류 메세지 있으면 메세지 박스 띄움
-	if (g_szHackMsg[0])
-	{
-		MessageBox(NULL, g_szHackMsg, TEXT("nProtect GameGuard"), MB_OK);
-	}
-
-	return true; // 계속 진행
-}
-
-#endif
 

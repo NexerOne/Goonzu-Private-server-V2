@@ -37,30 +37,10 @@
 #include "../../NetworkLib/ITZNetLib/NLZF.h"
 
 // 군주S는 FRONTSERVER PORT 가 11000 이다.
-#ifdef _KOREA
-	#ifdef _DEBUG
-		#define FRONTSERVER_PORT	5700
-	#else
-		#define FRONTSERVER_PORT	11000
-	#endif
-//KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#elif USE_PORTEAUTH
-	#define FRONTSERVER_PORT	11000
-#else
 	#define FRONTSERVER_PORT	5700
-#endif
 
-#ifdef USE_GAME_GUARD_CLIENT
-
-	extern CNPGameLib * pNpgl;
-
-#endif
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	extern char g_szServerIP[20];
-	extern char g_szServerPORTE[20];
-#endif
 
 extern SI16 g_siChannelingCode;
 extern char g_nm_id[ 1024 ];
@@ -154,22 +134,7 @@ BOOL cltClient::SendFrontServerMsg(sPacketHeader* psendmsg)
 // 메시지를 서버로 보낸다. 
 BOOL cltClient::SendMsgToServer(sPacketHeader* pmsg)
 {
-#ifdef _CHINA
-	// APEX-
-	EnterCriticalSection( &m_CSSendToGameServer );
-	// -APEX
-
-	if(bGameServerSecretKeySwitch == false) 
-	{
-		// APEX-
-		LeaveCriticalSection( &m_CSSendToGameServer );
-		// -APEX
-
-		return FALSE;
-	}
-#else
 	if(bGameServerSecretKeySwitch == false)return FALSE;
-#endif
 
 	ITZEncrypt *pEncrypt = pGameSession->GetEncrypt();
 
@@ -203,9 +168,6 @@ BOOL cltClient::SendMsgToServer(sPacketHeader* pmsg)
 	pGameSession->GetSendBuffer()->Write((BYTE*)cSecretBuffer);
 
 	// APEX-
-#ifdef _CHINA
-	LeaveCriticalSection( &m_CSSendToGameServer );
-#endif
 	// -APEX
 	return TRUE;
 }
@@ -227,25 +189,8 @@ void cltClient::FrontServerOperation(sPacketHeader *pPacket)
 
 			pencrypt->SetKey(pRecvMsg->ucKey1, pRecvMsg->ucKey2);
 
-#ifdef _CHINA // dhm-
-			m_pClientDiffHellMan->create_a0();
-			m_pClientDiffHellMan->encrypt_a0_with_PublicKey_Key0();
-
-			sRequest_DiffHellManKey sendMsg;
-			sendMsg.packetHeader.usSize	= sizeof(sendMsg);
-			sendMsg.packetHeader.usCmd = FRONTMSG_REQUEST_DIFFHELLMAN_KEY;
-
-			memcpy( sendMsg.tempKey, m_pClientDiffHellMan->m_pstPacket, m_pClientDiffHellMan->m_pstPacket->sPacketSize );
-			
-			ITZEncrypt *pEncrypt = pFrontSession->GetEncrypt();
-			// 메시지를 암호호한다. 
-			pEncrypt->Encode( ((UI08*)((sPacketHeader*)&sendMsg)), cSecretBuffer );
-			pFrontSession->GetSendBuffer()->Write((BYTE*)cSecretBuffer );
-//			bFrontServerSecretKeySwitch	= true;
-#else
 			// 암호화키를 프런트 서버로부터 받았음을 확인한다. 
 			bFrontServerSecretKeySwitch	= true;
-#endif
 		}
 		break;
 	case FRONTMSG_RESPONSE_JOINGAME:
@@ -299,54 +244,12 @@ void cltClient::FrontServerOperation(sPacketHeader *pPacket)
 
 //			WriteFileLog("ProcessLog.txt", __FILE__, __LINE__, "sResponse_LogIn-Result=%d", pRecvMsg->usResult);
 
-#ifdef USE_HANAUTH
-			if(pRecvMsg->usResult != 0)
-			{
-				m_siHanAuth_TryCount++;
-//				WriteFileLog("ProcessLog.txt", __FILE__, __LINE__, "m_siHanAuth_TryCount=%d", m_siHanAuth_TryCount);
-			}
-#endif // USE_HANAUTH
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-			if(pRecvMsg->usResult != 0)
-			{
-				m_siPorteAuth_TryCount++;
-			}
-#endif // USE_PORTEAUTH
-
-#ifdef _JAPAN
-			// 일본도 웹로그인 실패시 카운트를 한다.
-			if( pRecvMsg->usResult != 0 )
-			{
-				if( g_siChannelingCode == CHANNELINGCODE_GAMEPOTJP ||
-					g_siChannelingCode == CHANNELINGCODE_HANGAMEJP ||
-					g_siChannelingCode == CHANNELINGCODE_GAMANIAJP ||
-					g_siChannelingCode == CHANNELINGCODE_NEXONJP )
-				{
-					m_siHanAuth_TryCount++;
-				}
-			}
-#endif
 
 
-#ifdef _EUROPE
-			if ( 0 != pRecvMsg->usResult )
-			{
-				// 실패시 아이디/비번 지운다
-				ZeroMemory( szID, sizeof(szID) );
-				ZeroMemory( szPassword, sizeof(szPassword) );
-			}
-#endif
 
-#ifdef _KOREA
-			if ( 0 != pRecvMsg->usResult )
-			{
-				// 실패시 아이디/비번 지운다
-				ZeroMemory( szID, sizeof(szID) );
-				ZeroMemory( szPassword, sizeof(szPassword) );
-			}
-#endif
+
 			switch(pRecvMsg->usResult)
 			{
 			case 0:	
@@ -368,11 +271,6 @@ void cltClient::FrontServerOperation(sPacketHeader *pPacket)
 						HanAuth_Lib_HanReportSendPosLog_Client(m_szHanAuth_UserID, HANREPORT_CLIENT_LOGINOK);
 					}
 
-#ifdef USE_GAME_GUARD_CLIENT
-					// 게임가드에 유저의 계정정보 설정
-					pNpgl->Send( szID );
-
-#endif
 					// 넥슨 채널링을 위한 ID체크 -넥슨은 DB에서 ID가 변환되어 들어와야 한다.
 					memcpy( szID, pRecvMsg->userid, 20 );
 
@@ -624,16 +522,6 @@ void cltClient::FrontServerOperation(sPacketHeader *pPacket)
 
 	case FRONTMSG_RESPONSE_DIFFHELLMAN_KEY:
 		{
-#ifdef _CHINA // dhm-
-			sResponse_DiffHellManKey* pRecvMsg = (sResponse_DiffHellManKey*)pPacket;
-
-			memcpy( m_pClientDiffHellMan->m_client_buf, pRecvMsg->tempKey, Net_Packet_Max_Size );
-			m_pClientDiffHellMan->decrypt_c0_with_PublicKey_Key0();
-			m_pClientDiffHellMan->create_PrivateKey_Key1_with_c0();
-
-			// 암호화키를 프런트 서버로부터 받았음을 확인한다. 
-			bFrontServerSecretKeySwitch	= true;
-#endif
 		}
 		break;
 
@@ -699,14 +587,7 @@ bool cltClient::FrontServerAction()
 
 				TCHAR* pdomain = NULL;
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈 - 중국은 인증서버(front)IP를 따로 H1에서 읽어온다.
-#ifdef USE_PORTEAUTH
-				memcpy( domain1, g_szServerIP, 20 );
-				pdomain = domain1;
-
-				if(pdomain != NULL)
-#else
 				if(GetServeIPInFile(domain1, 128, domain2, 128) == true)
-#endif
 				{
 					TCHAR* pdomain;
 
@@ -724,21 +605,7 @@ bool cltClient::FrontServerAction()
 						}
 					}
 
-#ifdef USE_HANAUTH
-					pdomain = domain1;
-					if (m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-						pdomain = domain2;
-					else if (m_siHanAuth_ServiceTypeCode == SERVICE_REAL)
-						pdomain = domain1;
-
-					if(sm.Connect(1, pdomain, 11000) == pFrontSession)
-//KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#elif USE_PORTEAUTH
-//g_szServerPORTE
-					if(sm.Connect(1, pdomain, atoi(g_szServerPORTE)) == pFrontSession)
-#else
 					if(sm.Connect(1, pdomain, 5700) == pFrontSession)
-#endif
 					{
 						((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->Show( GetTxtFromMgr(926) );
 
@@ -947,16 +814,6 @@ bool cltClient::GetServeIPInFile(TCHAR* ip1, SI16 ip1txtSize, TCHAR*ip2, SI16 ip
 	}
 
 //#ifdef _KOREA
-#ifdef USE_HANAUTH
-
-	char buf1[ 256 ] = {'\0'};
-	char buf2[ 256 ] = {'\0'};
-	_stscanf( abuffer, "%s %s", buf1, buf2 );
-
-	strcpy( ip1, buf1 );
-	strcpy( ip2, buf2 );
-
-#else
 
 	char buf[ 256 ] = {'\0'};
 	_stscanf( abuffer, "%s", buf );
@@ -967,7 +824,6 @@ bool cltClient::GetServeIPInFile(TCHAR* ip1, SI16 ip1txtSize, TCHAR*ip2, SI16 ip
 	strcpy( ip1, buf );
 	strcpy( ip2, buf );
 
-#endif
 
 	return true;
 }

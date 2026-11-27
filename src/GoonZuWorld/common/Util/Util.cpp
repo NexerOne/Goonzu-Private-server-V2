@@ -63,11 +63,7 @@ SI32 GetAverage(SI32 basicrate, bool brareswitch, SI32 addlevel, bool bCreateHig
 	SI32 y = 0;
 	SI32 high = 0;
 
-#ifdef _CHINA
-	high = 0;
-#else
 	high = 350;
-#endif
 
 	if( 0 == extraskilllevel )
 	{

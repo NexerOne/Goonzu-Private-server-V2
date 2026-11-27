@@ -510,16 +510,7 @@ void CALLBACK cltNHorseStatus::NHorseStatusProc( UINT nEvent, int nControlID, CC
 					//cyj 말이름에도 욕설필터 적용
 					TCHAR buf[ MAX_HORSE_NAME ];
 					StringCchPrintf(buf, MAX_HORSE_NAME, ChangeHorseName);
-#ifdef _IAF_EXPORT
-					if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-					{
-						TCHAR ResultBuf[1024] = "";
-						IAF::Filtering( buf, ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-						memcpy( buf, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-					}
-#else
 					pclclient->m_pCAbuseFilter->CheckAbuse(buf);
-#endif
 
 					if ( IsCorrectID( buf ) == FALSE )
 					{

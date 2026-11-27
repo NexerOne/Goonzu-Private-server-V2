@@ -65,13 +65,8 @@
 class cGMClient;
 
 //KHY - 0318 - NHNChina는 일단 100레벨 제한이다.
-#if _NHN_CHINA 
-	#define MAX_EXPTABLE_LEVEL					100			// 경험치 테이블의 최고 단계
-	#define MAX_CHARACTER_LEVEL					100			// 캐릭터 레벨의 단계. 
-#else
 	#define MAX_EXPTABLE_LEVEL					120			// 경험치 테이블의 최고 단계
 	#define MAX_CHARACTER_LEVEL					120			// 캐릭터 레벨의 단계. 
-#endif
 
 #define MAX_GUILD_LEVEL						100			// 길드 레벨의 단계. 
 #define MAX_FAME_LEVEL						100			// 명성등급의 단계.
@@ -551,15 +546,9 @@ const SI16 ConstFrameRate_High		=	40;
 
 #define MAX_CHAR_NUMBER							20000			// 게임에 등장할 수 있는 최대의 캐릭터 갯수 
 
-#ifdef _CHINA
 	#define MAX_PERSON_NUMBER						3000
 	#define MAX_NPC_NUMBER							11000	// 건물과 캐릭터 포함함.
 	#define MAX_INSTANCE_NPC_NUMBER					5500		// 인스턴스 던전 NPC
-#else
-	#define MAX_PERSON_NUMBER						3000
-	#define MAX_NPC_NUMBER							11000	// 건물과 캐릭터 포함함.
-	#define MAX_INSTANCE_NPC_NUMBER					5500		// 인스턴스 던전 NPC
-#endif
 	
 #define MAX_KIND_NUMBER								500		// 총 캐릭터의 종류 갯수 420->500 눈의 여왕 들어가면서 눈의 여왕이 420으로 꽉참
 //#define MAX_KIND_PER_PLAYER						10		// 주인공 캐릭터의 종류 갯수(에서 +1임! 10부터 NPC)

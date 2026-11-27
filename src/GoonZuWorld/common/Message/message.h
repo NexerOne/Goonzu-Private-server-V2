@@ -1,11 +1,7 @@
 #ifndef _MESSAGE_H
 #define _MESSAGE_H
 
-#ifdef _CHINA
-	#define MAX_MESSAGE_NUMBER     3				// 메시지를 표시할 수 있는 개수. 				
-#else
 	#define MAX_MESSAGE_NUMBER     10				// 메시지를 표시할 수 있는 개수. 				
-#endif 
 
 #define MAX_PERSONAL_MESSAGE_NUMBER     5				// 메시지를 표시할 수 있는 개수. 				
 

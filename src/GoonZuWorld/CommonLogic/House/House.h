@@ -18,11 +18,7 @@
 #define MAX_HOUSE_TAB_NUMBER							5
 
 // 마을에 창고(시전) 갯수를 우선 한국만 150개로 늘리고 나머지 국가는 차후 사양변경한다
-#ifdef _KOREA
-	#define MAX_HOUSEUNIT_NUMBER							150		// 각 마을별 시전의 개수
-#else
 	#define MAX_HOUSEUNIT_NUMBER							100		// 각 마을별 시전의 개수
-#endif
 
 #define MAX_HOUSEUNIT_HORSENUMBER						5		// 각 시전에 말을 넣어둘수 있는 개수
 #define MAX_HOUSEUNIT_SUMMONNUMBER						5		// 각 시전에 소환수를 넣어둘수 있는 개수

@@ -20,9 +20,6 @@ extern bool g_bHanAuth;
 extern bool g_bWebLoginService;
 extern bool g_bUSA_Auth;
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-extern bool g_bPorteAuth;
-#endif
 
 // WEB LOGIN SERVICE
 extern char g_szWeb_id[ 1024 ];
@@ -349,16 +346,6 @@ void CNLoginDlg::Create()
 		m_pButton[2]->Enable(FALSE);
 	}
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	if(g_bPorteAuth )
-	{
-		m_pEdit[0]->Enable(FALSE);
-		m_pEdit[1]->Enable(FALSE);
-		m_pButton[0]->Enable(FALSE);
-		m_pButton[1]->Enable(TRUE);
-		m_pButton[2]->Enable(FALSE);
-	}
-#endif
 	//KHY - 0109 - 중국 홈피 막음 - 임시
 	if(pclClient->siServiceArea == ConstServiceArea_NHNChina)
 		m_pButton[2]->Show(false);
@@ -668,14 +655,8 @@ void CNLoginDlg::BigShow()
 
 void CNLoginDlg::Show( TCHAR *strErrorMsg )
 {
-#ifdef USE_HANAUTH		// 한게임 인증시엔 창이 보이지 않는다.
-	return;
-#endif
 
 	//KHY - 0204 -  중국 PurpleAuth 인증 모듈 - PorteAuth사용시 ID/PW창이 보이지 않는다.
-#ifdef USE_PORTEAUTH
-	return;
-#endif
 
 	cltClient* pclclient = (cltClient*)pclClient;
 

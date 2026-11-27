@@ -720,10 +720,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ITEMMALL_BUYITEM(sPacketHeader* pPacket)
 		// 서버에 설정된 값이 있는지 확인
 		if( siItemmallRPRate )
 		{
-#ifdef USE_PROMOTOR_SERVER
-			// 중국은 프로모터가 있고 핸드폰 인증이 되야만 아이템과 포인트를 준다.	
-			if( /*true == pclChar->bCellularPhoneAuth &&*/ true == pclChar->bIsPromoter )
-#endif
 			{
 				SI32 recommendPoint = pclMsg->siProductPrice * pclMsg->siProductNum / siItemmallRPRate;
 				sDBRequest_ChangeRecommendPoint clMsg( pclChar->GetID() , pclChar->pclCI->GetPersonID() , (TCHAR*)pclChar->GetName() , pclChar->pclCI->clIP.GetLevel()  , recommenderpersonid,  recommendPoint, RPGIVE_REASON_ITEMMALL );
@@ -1174,64 +1170,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ITEMMALL_BUYITEM_FORXNOTI(sPacketHeader* pP
 	// FOR EVENT
 	if( pclMsg->siArrayIndex < 0 && pclMsg->siIdx < 0 )		return;
 
-#ifdef USE_HANXNOTI
-
-	if(pclMsg->siArrayIndex < 0 || pclMsg->siArrayIndex >= HANXNOTI_MAX_WAITING)		return;
-
-	AddInventoryItemAns*	pkSendMsg = NULL;
-	if( m_kHanXNoti_Waitings[pclMsg->siArrayIndex].m_siIdx == pclMsg->siIdx )
-	{
-		// 정상적인 메시지 처리
-		m_pkHanXNoti_AnsMessages[pclMsg->siArrayIndex] = new AddInventoryItemAns;
-		pkSendMsg = (AddInventoryItemAns*)m_pkHanXNoti_AnsMessages[pclMsg->siArrayIndex];
-	}
-	else
-	{
-		// 메시지가 늦게 도착했으므로 DB에 취소를 요청
-		sDBRequest_ItemMall_CancelOrder_XNoti clMsg( pclMsg->szTxCode );
-		pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-		
-		pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog.log"), TEXT("Msg:[%s] [Cancel Order:Time Out] [txcode:%s]"), TEXT("AddInventoryItemAns"), pclMsg->szTxCode );
-		pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog_Error.log"), TEXT("Msg:[%s] [Cancel Order:Time Out] [txcode:%s]"), TEXT("AddInventoryItemAns"), pclMsg->szTxCode );
-	}
-
-	if(pkSendMsg != NULL)
-	{
-		pkSendMsg->nIdx = pclMsg->siIdx;
-
-		if(pclMsg->siResult == 1)
-		{
-			pkSendMsg->result = MRS_ERRORCODE_SUCCESS;
-		}
-		else
-		{
-			pkSendMsg->result = MRS_ERRORCODE_ADDINVENTORYITEMREQ_FAILED;
-		}
-
-		pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog.log"), TEXT("Msg:[%s] [result:%d]"), TEXT("AddInventoryItemAns"), pkSendMsg->result );
-	}
-	else
-	{
-		// 메모리 생성 오류
-		if( m_kHanXNoti_Waitings[pclMsg->siArrayIndex].m_siIdx == pclMsg->siIdx )
-		{
-			// 오류처리 이므로 DB에 취소를 요청
-			sDBRequest_ItemMall_CancelOrder_XNoti clMsg( pclMsg->szTxCode );
-			pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-
-			pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog.log"), TEXT("Msg:[%s] [Cancel Order:Mem Error] [txcode:%s]"), TEXT("AddInventoryItemAns"), pclMsg->szTxCode );
-			pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog_Error.log"), TEXT("Msg:[%s] [Cancel Order:Mem Error] [txcode:%s]"), TEXT("AddInventoryItemAns"), pclMsg->szTxCode );
-		}
-	}
-
-	// Idx 가 일치할 경우에만 
-	if( m_kHanXNoti_Waitings[pclMsg->siArrayIndex].m_siIdx == pclMsg->siIdx )
-	{
-		// 이벤트 SET !!
-		::SetEvent(m_kHanXNoti_Waitings[pclMsg->siArrayIndex].m_hWaitingHandle);
-	}
-
-#endif
 }
 
 void cltServer::DoMsg_DBMSG_RESPONSE_ITEMMALL_GIFTITEM_FORXNOTI(sPacketHeader* pPacket)
@@ -1239,123 +1177,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ITEMMALL_GIFTITEM_FORXNOTI(sPacketHeader* p
 	sDBResponse_ItemMall_Giftitem_ForXNoti* pclMsg = (sDBResponse_ItemMall_Giftitem_ForXNoti*)pPacket;
 	pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog.log"), TEXT("Msg:[%s] [siArrayIndex:%d]"), TEXT("sDBResponse_ItemMall_Giftitem_ForXNoti"), pclMsg->siArrayIndex );
 
-#ifdef USE_HANXNOTI
-
-	if(pclMsg->siArrayIndex < 0 || pclMsg->siArrayIndex >= HANXNOTI_MAX_WAITING)		return;
-
-	AddInventoryItemAns*	pkSendMsg = NULL;
-	if( m_kHanXNoti_Waitings[pclMsg->siArrayIndex].m_siIdx == pclMsg->siIdx )
-	{
-		m_pkHanXNoti_AnsMessages[pclMsg->siArrayIndex] = new AddInventoryItemAns;
-		pkSendMsg = (AddInventoryItemAns*)m_pkHanXNoti_AnsMessages[pclMsg->siArrayIndex];
-	}
-	else
-	{
-		if(pclMsg->siResult == 1)
-		{
-			// 메시지가 늦게 도착했으므로 DB에 취소를 요청
-			sDBRequest_ItemMall_CancelOrder_XNoti clMsg( pclMsg->szTxCode );
-			pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-
-			pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog.log"), TEXT("Msg:[%s] [Cancel Order:Time Out] [txcode:%s]"), TEXT("AddInventoryItemAns"), pclMsg->szTxCode );
-			pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog_Error.log"), TEXT("Msg:[%s] [Cancel Order:Time Out] [txcode:%s]"), TEXT("AddInventoryItemAns"), pclMsg->szTxCode );
-		}
-	}
-
-	if(pkSendMsg != NULL)
-	{
-		pkSendMsg->nIdx = pclMsg->siIdx;
-
-		if(pclMsg->siResult == 1)
-		{
-			pkSendMsg->result = MRS_ERRORCODE_SUCCESS;
-		}
-		else
-		{
-			pkSendMsg->result = MRS_ERRORCODE_ADDINVENTORYITEMREQ_FAILED;
-		}
-
-		pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog.log"), TEXT("Msg:[%s] [result:%d]"), TEXT("AddInventoryItemAns"), pkSendMsg->result );
-	}
-	else
-	{
-		// 메모리 생성 오류
-		if( m_kHanXNoti_Waitings[pclMsg->siArrayIndex].m_siIdx == pclMsg->siIdx )
-		{
-			if(pclMsg->siResult == 1)
-			{
-				// 오류처리 이므로 DB에 취소를 요청
-				sDBRequest_ItemMall_CancelOrder_XNoti clMsg( pclMsg->szTxCode );
-				pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-
-				pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog.log"), TEXT("Msg:[%s] [Cancel Order:No Mem] [txcode:%s]"), TEXT("AddInventoryItemAns"), pclMsg->szTxCode );
-				pclClient->pclLog->FilePrint(TEXT("Config\\MRSLog_Error.log"), TEXT("Msg:[%s] [Cancel Order:Time Out] [txcode:%s]"), TEXT("AddInventoryItemAns"), pclMsg->szTxCode );
-			}
-		}
-	}
-
-	// Idx 가 일치할 경우에만 
-	if( m_kHanXNoti_Waitings[pclMsg->siArrayIndex].m_siIdx == pclMsg->siIdx )
-	{
-		// 이벤트 SET !!
-		::SetEvent(m_kHanXNoti_Waitings[pclMsg->siArrayIndex].m_hWaitingHandle);
-
-		//[진성] 선물하기. 웹에서 선물받은 아이템을 선물 받는 넘에게 알림. => 2008-7-24
-		cltLetterMsg_Present clletter(  0, 
-										pclMsg->szSendCharName,
-										pclMsg->szComment,
-										NULL,
-										pclMsg->siProductNum,
-										NULL, 
-										pclMsg->szMyAccountID );
-
-		SI32 toid = pclClient->pclCM->GetIDFromName( pclMsg->szGetCharName );
-		if(toid == 0)
-		{
-			if( ConstServiceArea_China == pclClient->siServiceArea )
-			{
-			} 
-			else if( ConstServiceArea_Japan == pclClient->siServiceArea )
-			{
-				SendAccountLetterMsg( pclMsg->szGetAccountID , (cltLetterHeader*)&clletter);	
-			}
-			// [진성] 선물하기. 접속 안한 유저고 같은 서버이면 선물을 받았다는 메시지를 DB에 저장. => 2008-7-24
-			else if( ConstServiceArea_USA == pclClient->siServiceArea )
-			{
-				//SendAccountLetterMsg( pclMsg->szGetAccountID , (cltLetterHeader*)&clletter);	
-			}
-			else
-			{
-				/*if(pclMsg->siGetItemPersonID)
-				{
-					SendLetterMsg(pclMsg->siGetItemPersonID, (cltLetterHeader*)&clletter);
-				}*/
-			}
-		}
-		else
-		{
-			cltAccountLetterUnit clLetterUnit((cltLetterHeader*)&clletter);
-			if( pclCM->IsValidID(toid) )
-				((cltCharServer*)pclCM->CR[toid])->SendAccountLetterMsg(&clLetterUnit);			
-		}
-
-		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
-		{
-// [로그추가 : 황진성 2007. 10. 16] // 웹에서 ITEMMALL이용 선물하기
-			// param1	 == 상품 수량, 
-			// param2	 == 상품 인덱스, 
-			// param3	 == 이벤트 캐쉬
-			// pszParam1 == 선물 보내는 사람 이름, 
-			// pszParam2 == 선물 받을 사람 이름, 
-			cltServer* pclserver = (cltServer*)pclClient;
-			pclserver->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_ITEMMALL, LOGCOMMAND_INDEX_ITEMMALL_WEB_GIFT,
-											0, NULL, NULL, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 
-											pclMsg->siProductNum,  pclMsg->siProductKey, pclMsg->siProductPrice, 0, 0, 
-											pclMsg->szSendCharName, pclMsg->szGetCharName);
-		}
-	}
-
-#endif
 }
 
 // 목표 지역으로 이동 한다

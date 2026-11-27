@@ -119,43 +119,6 @@ void CALLBACK CNExitConfirmDlg::CallBackDialogNExitConfirmDlg( UINT nEvent, int 
 						}
 						((CNCommonMsgDlg*)pclclient->m_pDialog[ NCOMMONMSG_DLG ])->Set(COMMONDLG_EXITCOUNT);					
 										
-#ifdef USE_HANAUTH
-						TCHAR FullURL[1024] = {'\0', };						
-						if (pclclient->IsWhereServiceArea(Switch_AuctionEvent)
-							&&  pclclient->m_siSucceedEventType > 0) //옥션이벤트라면 종료시 이벤트페이지등장 [2007.09.11 손성웅]
-						{
-							if(pclclient->m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-							{
-								StringCchPrintf(FullURL,1024,
-									"http://alpha-gzs.hangame.com/event/auction.nhn");
-								ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-							}
-							else
-							{
-								StringCchPrintf(FullURL,1024,
-									"http://gzs.hangame.com/event/auction.nhn");
-								ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-							}
-						}
-
-						if (pclclient->IsWhereServiceArea(Switch_NowComEvent)
-							&&  pclclient->m_siSucceedEventType > 0) //KHY - 1025 - 나우콤 이벤트
-						{
-							if(pclclient->m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-							{
-								StringCchPrintf(FullURL,1024,
-									"http://alpha-gzs.hangame.com/event/nowevent.nhn");
-								ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWMAXIMIZED);
-							}
-							else
-							{
-								StringCchPrintf(FullURL,1024,
-									"http://gzs.hangame.com/event/nowevent.nhn");
-								ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWMAXIMIZED);
-							}
-						}
-
-#endif // USE_HANAUTH
 					}
 					else
 					{

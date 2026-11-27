@@ -37,7 +37,6 @@
 
 #include "../CommonLogic/MsgRval-Define.h"
 
-#include "../../../Apex/ApexGoonZu.h"
 
 #include "MsgType-Person.h"
 
@@ -845,15 +844,8 @@ void cltCharManager::CloseAllSocket()
 		if(pclchar->GetSession())
 		{
 			// apex-
-#ifdef _CHINA
-			NoticeApexProxy_UserLogout(id, (char*)pclchar->pclCI->clBI.szAccountID );
-			pclchar->bApexLogin = false;
-#endif
 
 
-#ifdef USE_GAME_GUARD_SERVER
-			pclchar->CCSAuthClose();
-#endif
 			// -apex
 			pclchar->GetSession()->CloseSocket();
 		}
@@ -900,15 +892,8 @@ bool cltCharManager::OutByPersonID(SI32 personid)
 			if(pclchar->pclCI->GetPersonID() == personid)
 			{
 				// apex-
-#ifdef _CHINA
-				NoticeApexProxy_UserLogout(id, (char*)pclchar->pclCI->clBI.szAccountID );
-				pclchar->bApexLogin = false;
-#endif
 
 
-#ifdef USE_GAME_GUARD_SERVER
-				pclchar->CCSAuthClose();
-#endif
 				// -apex
 				pclchar->GetSession()->CloseSocket();
 				return true;

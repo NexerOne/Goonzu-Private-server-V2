@@ -843,20 +843,6 @@ void CNFamilyInfoDlg::SendChat( )
 	{
 		return;
 	}
-#ifdef _IAF_EXPORT
-	if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-	{
-		TCHAR ResultBuf[1024] = "";
-		if( 1 == IAF::Filtering( ChatText, ResultBuf, sizeof(ResultBuf) ) )
-		{
-			TCHAR* pTitle = GetTxtFromMgr(1853);
-			TCHAR* pText = GetTxtFromMgr(1854);
-			pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
-			m_pInputEdit->SetText(TEXT(""));
-			return;
-		}
-	}
-#else
 	if ( pclclient->m_pCAbuseFilter->CheckAbuse( ChatText ) == false )
 	{
 		TCHAR* pTitle = GetTxtFromMgr(1853);
@@ -865,7 +851,6 @@ void CNFamilyInfoDlg::SendChat( )
 		m_pInputEdit->SetText(TEXT(""));
 		return;
 	}
-#endif
 
 	//가족 채팅 메세지를 날린다.
 	cltGameRequest_ChatFamily clinfo ((TCHAR*)pclClient->pclCM->CR[1]->GetName() ,ChatText);

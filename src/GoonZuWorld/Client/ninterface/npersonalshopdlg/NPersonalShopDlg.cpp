@@ -3922,16 +3922,7 @@ void CNPersonalShopDlg::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI
 						return ;
 					}
 
-#ifdef _IAF_EXPORT
-					if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-					{
-						TCHAR ResultBuf[1024] = "";
-						IAF::Filtering( m_pShopTitle_Edit->GetText(), ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-						memcpy( m_pShopTitle_Edit->GetText(), ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-					}
-#else
 					pclclient->m_pCAbuseFilter->CheckAbuse(m_pShopTitle_Edit->GetText());
-#endif
 
 
 					StringCchCopy(m_clShopData.m_szShopTitle,MAX_SHOP_TITLE_LENGTH,m_pShopTitle_Edit->GetText());
@@ -4136,16 +4127,7 @@ void CNPersonalShopDlg::SendServermessgeSpecialShop(BYTE *pData)
 		return ;
 	}
 
-#ifdef _IAF_EXPORT
-	if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-	{
-		TCHAR ResultBuf[1024] = "";
-		IAF::Filtering( m_pShopTitle_Edit->GetText(), ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-		memcpy( m_pShopTitle_Edit->GetText(), ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-	}
-#else
 	pclclient->m_pCAbuseFilter->CheckAbuse(m_pShopTitle_Edit->GetText());
-#endif
 
 	StringCchCopy(m_clShopData.m_szShopTitle,MAX_SHOP_TITLE_LENGTH,m_pShopTitle_Edit->GetText());
 

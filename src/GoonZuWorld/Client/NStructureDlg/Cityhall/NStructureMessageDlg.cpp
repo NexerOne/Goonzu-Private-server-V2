@@ -80,16 +80,7 @@ void NStructureMessageDlg::Create()
 		m_siStrType = RANKTYPE_CITYHALL;
 
 		cltStrInfo *pStrInfo = &m_pclStructureManager->clClientStrInfo;
-#ifdef _IAF_EXPORT
-		if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-		{
-			TCHAR ResultBuf[1024] = "";
-			IAF::Filtering( pStrInfo->clCommonInfo.strNotice, ResultBuf, sizeof(ResultBuf) );
-			memcpy( pStrInfo->clCommonInfo.strNotice, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-		}
-#else
 		pclClient->m_pCAbuseFilter->CheckAbuse(pStrInfo->clCommonInfo.strNotice);
-#endif
 		if( pStrInfo ) {			
 			m_pEdit_message->SetText( pStrInfo->clCommonInfo.strNotice );
 		}
@@ -157,16 +148,7 @@ void NStructureMessageDlg::NStructureMessageProc( UINT nEvent, int nControlID, C
 					}
 					//GetDlgItemText( hDlg, IDC_EDIT_MESSAGE, buf, MAX_VILLAGENOTICE_LENGTH - 1 );
                     cltGameMsgRequest_SetStructureMessage sendMsg( m_pclStructureManager->siVillageUnique, m_siStrType, buf );
-#ifdef _IAF_EXPORT
-					if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-					{
-						TCHAR ResultBuf[1024] = "";
-						IAF::Filtering( sendMsg.szMessage, ResultBuf, sizeof(ResultBuf) );
-						memcpy( sendMsg.szMessage, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-					}
-#else					
 					pclClient->m_pCAbuseFilter->CheckAbuse(sendMsg.szMessage);
-#endif
 					cltMsg clMsg( GAMEMSG_REQUEST_SETSTRUCTUREMESSAGE, sizeof( sendMsg ), (BYTE*)&sendMsg );
 					pclClient->SendMsgToServer((sPacketHeader*)&clMsg );
 

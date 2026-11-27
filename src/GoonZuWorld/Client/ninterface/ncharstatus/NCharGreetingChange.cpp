@@ -226,17 +226,8 @@ void CALLBACK cltNCharGreetingChange::NCharGreetingChangeProc( UINT nEvent, int 
 				{
 					MStrCpy(m_szGreetMessage, m_pEditbox_newtext->GetText(), MAX_GREETING_LENGTH + 1 );
 
-#ifdef _IAF_EXPORT
-					if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-					{
-						TCHAR ResultBuf[1024] = "";
-						IAF::Filtering( m_szGreetMessage, ResultBuf, sizeof(ResultBuf) );
-						memcpy( m_szGreetMessage, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-					}
-#else
 					//KHY - 0813 - ¿å¼³ ÇÊÅÍ¸µ.
 					pclclient->m_pCAbuseFilter->CheckAbuse( m_szGreetMessage);
-#endif				
 					SI32 limit = _tcslen(m_szGreetMessage);
 					if ( limit > 0 && limit < 128 )
 					{

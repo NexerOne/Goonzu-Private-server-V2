@@ -1,12 +1,25 @@
 #ifndef _NSELCTWORLDLIST_H_
 #define _NSELCTWORLDLIST_H_
 
+// Legacy Promoter buffer sizes preserved for compatibility
+#ifndef NHNCHINAPROMOTER_MSG_SIZE
+#define NHNCHINAPROMOTER_MSG_SIZE					200
+#define NHNCHINAPROMOTER_LOGSEQ_SIZE				21
+#define NHNCHINAPROMOTER_PROMOTER_USERID_SIZE		64
+#define NHNCHINAPROMOTER_PROMOTER_CHARID_SIZE		180
+#define NHNCHINAPROMOTER_NEWBIE_USERID_SIZE			64
+#define NHNCHINAPROMOTER_NEWBIE_CHARID_SIZE			180
+#define NHNCHINAPROMOTER_SVRID_SIZE					80
+#define NHNCHINAPROMOTER_CODE_SIZE					200
+#define NHNCHINAPROMOTER_AUTH_SIZE					10
+#define NHNCHINAPROMOTER_URL_SIZE					1000
+#endif
+
 #include "../../InterfaceMgr/DialogController.h"
 #include "../../Server/FrontServer/WorldList.h"
 #include <Graphic.h>
 #include <Graphic_Capsule.h>
 
-#include "../../Promoter/NHNChinaPromoter.h"
 
 class CImageStatic;
 class CButton;

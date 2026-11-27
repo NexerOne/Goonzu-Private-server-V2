@@ -414,20 +414,6 @@ void CALLBACK CNCommonMsgDlg::CallBackDialogNCommonMsgDlg( UINT nEvent, int nCon
 							TCHAR	buffer[256] = {0,};
 
 							TCHAR FullURL[1024] = {'\0', };
-#ifdef USE_HANAUTH
-							if(pclclient->m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-							{
-								StringCchPrintf(FullURL,1024,
-									"http://alpha-gzs.hangame.com/event/freecoupon.nhn?m=freecoupon");
-								ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-							}
-							else
-							{
-								StringCchPrintf(FullURL,1024,
-									"http://gzs.hangame.com/event/freecoupon.nhn?m=freecoupon");
-								ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-							}
-#endif // USE_HANAUTH
 							DeleteDialog();
 						}
 						break;
@@ -438,20 +424,6 @@ void CALLBACK CNCommonMsgDlg::CallBackDialogNCommonMsgDlg( UINT nEvent, int nCon
 							TCHAR	buffer[256] = {0,};
 
 							TCHAR FullURL[1024] = {'\0', };
-#ifdef USE_HANAUTH //수정해야함.
-							if(pclclient->m_siHanAuth_ServiceTypeCode == SERVICE_ALPHA)
-							{
-								StringCchPrintf(FullURL,1024,
-									"http://alpha-eventpark.hangame.com/event/publish/vipevent.nhn");
-								ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-							}
-							else
-							{
-								StringCchPrintf(FullURL,1024,
-									"http://eventpark.hangame.com/event/publish/vipevent.nhn");
-								ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-							}
-#endif // USE_HANAUTH
 							DeleteDialog();
 						}
 						break;						
@@ -480,38 +452,6 @@ void CALLBACK CNCommonMsgDlg::CallBackDialogNCommonMsgDlg( UINT nEvent, int nCon
 							TCHAR	buffer[256] = {0,};
 
 							TCHAR FullURL[1024] = {'\0', };
-#ifdef USE_HANAUTH
-							if(pclclient->m_siHanAuth_ServiceTypeCode)
-							{
-								if (pclclient->m_siGoStopPockerEventType == 1)	// 알파용 포커이벤트 페이지
-								{
-									StringCchPrintf(FullURL,1024,
-										"http://alpha-eventpark.hangame.com/event/publish/gzsevent.nhn?m=poker");
-									ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-								}
-								else if (pclclient->m_siGoStopPockerEventType == 2)	//알파용 고스톱이벤트 페이지
-								{
-									StringCchPrintf(FullURL,1024,
-										"http://alpha-eventpark.hangame.com/event/publish/gzsevent.nhn?m=gostop");
-									ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-								}
-							}
-							else
-							{
-								if (pclclient->m_siGoStopPockerEventType == 1)	// 리얼용 포커이벤트 페이지
-								{
-									StringCchPrintf(FullURL,1024,
-										"http://eventpark.hangame.com/event/publish/gzsevent.nhn?m=poker");
-									ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-								}
-								else if (pclclient->m_siGoStopPockerEventType == 2)	// 리얼용 고스톱이벤트 페이지
-								{
-									StringCchPrintf(FullURL,1024,
-										"http://eventpark.hangame.com/event/publish/gzsevent.nhn?m=gostop");
-									ShellExecute(NULL,NULL,TEXT("IEXPLORE.EXE"),FullURL,NULL,SW_SHOWNORMAL);
-								}
-							}
-#endif
 							DeleteDialog();
 						}
 						break;

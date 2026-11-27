@@ -120,32 +120,11 @@ void CALLBACK CNFriendChangeGroupNameDlg::NFriendChangeGroupNameDlgProc(UINT nEv
 				TCHAR* pText3 = pEdit3->GetText();
 				TCHAR* pText4 = pEdit4->GetText();
 
-#ifdef _IAF_EXPORT
-				if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-				{
-					TCHAR ResultBuf[1024] = "";
-					IAF::Filtering( pText1, ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-					memcpy( pText1, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-					
-					ZeroMemory(ResultBuf, sizeof(ResultBuf));
-					IAF::Filtering( pText2, ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-					memcpy( pText2, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-					
-					ZeroMemory(ResultBuf, sizeof(ResultBuf));
-					IAF::Filtering( pText3, ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-					memcpy( pText3, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-					
-					ZeroMemory(ResultBuf, sizeof(ResultBuf));
-					IAF::Filtering( pText4, ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-					memcpy( pText4, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-				}
-#else
 				// 욕설 필터링 적용
 				pclclient->m_pCAbuseFilter->CheckAbuse(pText1);
 				pclclient->m_pCAbuseFilter->CheckAbuse(pText2);
 				pclclient->m_pCAbuseFilter->CheckAbuse(pText3);
 				pclclient->m_pCAbuseFilter->CheckAbuse(pText4);
-#endif			
 				size_t textSize1 = _tcslen( pText1 );
 				size_t textSize2 = _tcslen( pText2 );
 				size_t textSize3 = _tcslen( pText3 );

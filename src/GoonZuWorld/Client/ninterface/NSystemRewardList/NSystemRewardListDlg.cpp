@@ -52,9 +52,6 @@ void CNSystemRewardListDlg::Create()
 	file.CreateControl( m_InterfaceFactory.CreateUserInterface( BUTTON, NSYSTEMREWARDLIST_BUTTON_NEXT , this ), NSYSTEMREWARDLIST_BUTTON_NEXT,   "button_systemreward_next");
 	file.CreateControl( m_InterfaceFactory.CreateUserInterface( STATIC, NSYSTEMREWARDLIST_STATIC_PAGE , this ), NSYSTEMREWARDLIST_STATIC_PAGE,   "statictext_systemreward_page");
 
-#ifdef _CHINA // exs
-	file.CreateControl( m_InterfaceFactory.CreateUserInterface( BUTTON, NSYSTEMREWARDLIST_BUTTON_EXCHANGE , this ), NSYSTEMREWARDLIST_BUTTON_EXCHANGE,   "button_exchange");
-#endif 
 	//KHY - 1115 - 보상NPC 초상 및 텍스트 추가.
 	CImageStatic* pImage  = m_InterfaceFactory.GetImageStatic(NSYSTEMREWARDLIST_IMAGE_PORTRAIT);
 	if( pImage )

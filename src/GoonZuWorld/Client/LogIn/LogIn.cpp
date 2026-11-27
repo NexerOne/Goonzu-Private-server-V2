@@ -42,9 +42,6 @@ extern bool g_bWebLoginService;
 extern DWORD dwQuitTimer;
 
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-extern bool g_bPorteAuth;
-#endif
 
 extern bool g_bIovationAuth;
 
@@ -94,19 +91,7 @@ SI32 cltClient::ConnectToFrontServer()
 	{
 		returnval = LOGIN_OK;
 	}
-#ifdef _USA_NEW_AUTH_
-	else if( bLoginRequest == FALSE && g_bUSA_Auth )
-	{
-		returnval = LOGIN_OK;
-	}
-#endif
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-	else if  (bLoginRequest == FALSE && g_bPorteAuth)
-	{
-		returnval = LOGIN_OK;
-	}
-#endif // USE_PORTEAUTH
 	else if (bLoginRequest == FALSE && g_bWebLoginService)
 	{
 		returnval = LOGIN_OK;
@@ -172,53 +157,6 @@ SI32 cltClient::ConnectToFrontServer()
 			//---------------------------------------------------------------------------
 			//KHY - 0617 - 일본 채널링 추가.
 			//---------------------------------------------------------------------------
-#ifdef _JAPAN			
-			// 한게임 사용자이면,
-			if( g_siChannelingCode == CHANNELINGCODE_HANGAMEJP )
-			{	
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->SetText( "HangameJP" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->Refresh();
-
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->SetText( "password" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->Refresh();
-			}
-			// 감마니아사용자이면,
-			if( g_siChannelingCode == CHANNELINGCODE_GAMANIAJP )
-			{	
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->SetText( "GamaniaJP" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->Refresh();
-
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->SetText( "password" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->Refresh();
-			}
-			// 게임팟 사용자이면,
-			if( g_siChannelingCode == CHANNELINGCODE_GAMEPOTJP )
-			{	
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->SetText( "GamePotJP" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->Refresh();
-
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->SetText( "password" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->Refresh();
-			}
-			// 넥슨 사용자이면,
-			if( g_siChannelingCode == CHANNELINGCODE_NEXONJP )
-			{	
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->SetText( "NexonJP" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->Refresh();
-
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->SetText( "password" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->Refresh();
-			}
-			// NDE 사용자이면,
-			if( g_siChannelingCode == 0 )
-			{	
-//				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->SetText( "NdeJP" );
-//				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->Refresh();
-//
-//				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->SetText( "password" );
-//				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->Refresh();
-			}
-#endif
 			//---------------------------------------------------------------------------
 
 			// [진성] USA 새로운 인증.
@@ -242,16 +180,6 @@ SI32 cltClient::ConnectToFrontServer()
 			}
 
 			//KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-			if (g_bPorteAuth)
-			{
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->SetText( "PorteHanGame" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[0]->Refresh();
-
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->SetText( "password" );
-				((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->m_pEdit[1]->Refresh();
-			}
-#endif // USE_PORTEAUTH
 
 			// 웹로그인 사용
 			if (g_bWebLoginService)
@@ -336,395 +264,16 @@ SI32 cltClient::ConnectToFrontServer()
 			//---------------------------------------------------------
 			//KHY - 0617 - 일본 채널링 추가.
 			//---------------------------------------------------------
-#ifdef _JAPAN
-			// 한게임.
-			else if( g_siChannelingCode == CHANNELINGCODE_HANGAMEJP ) 
-			{
-				if(m_siHanAuth_TryCount > 1)
-				{
-					// 인증 실패 클라이언트 강제 종료
-					TCHAR* pTitle = GetTxtFromMgr(3168);	TCHAR* pText  = GetTxtFromMgr(7503);
-					MsgBox( pTitle, pText);					dwQuitTimer = 1;
-				}
-				else
-				{
-					sRequest_HANGAMEJP_LogIn sendmsg;
-
-					sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-					sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_HANGAMEJP_LOGIN;
-
-					MStrCpy( sendmsg.userid, g_nm_id, sizeof(sendmsg.userid));
-					MStrCpy( sendmsg.userpw, g_nm_pw, sizeof(sendmsg.userpw) );
-
-					MStrCpy( szID, g_nm_id , MAX_PLAYER_NAME );
-					MStrCpy( szPassword, g_nm_pw , MAX_PLAYER_NAME );
-
-					GetMacAddress( sendmsg.macaddress , 20);
-
-					pclClient->pclLog->FilePrint("Config\\ErrorLog.log", "Hangame Request Login  %s %s" ,
-						sendmsg.userid , sendmsg.macaddress );
-
-					// 프런트 서버로 메시지를 보낸다. 
-					SendFrontServerMsg((sPacketHeader*)&sendmsg);
-				}
-			} 
-			// 감마니아
-			else if( g_siChannelingCode == CHANNELINGCODE_GAMANIAJP ) 
-			{
-				if(m_siHanAuth_TryCount > 1)
-				{
-					// 인증 실패 클라이언트 강제 종료
-					TCHAR* pTitle = GetTxtFromMgr(3168);	TCHAR* pText  = GetTxtFromMgr(7503);
-					MsgBox( pTitle, pText);					dwQuitTimer = 1;
-				}
-				else
-				{
-					sRequest_GAMANIAJP_LogIn sendmsg;
-
-					sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-					sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_GAMANIAJP_LOGIN;
-
-					MStrCpy( sendmsg.userid, g_nm_id, sizeof(sendmsg.userid));
-					MStrCpy( sendmsg.userpw, g_nm_pw, sizeof(sendmsg.userpw) );
-
-					MStrCpy( szID, g_nm_id , MAX_PLAYER_NAME );
-					MStrCpy( szPassword, g_nm_pw , MAX_PLAYER_NAME );
-
-					GetMacAddress( sendmsg.macaddress , 20);
-
-					pclClient->pclLog->FilePrint("Config\\ErrorLog.log", "Gamania Request Login  %s %s" ,
-						sendmsg.userid , sendmsg.macaddress );
-
-					// 프런트 서버로 메시지를 보낸다. 
-					SendFrontServerMsg((sPacketHeader*)&sendmsg);
-				}
-			} 
-			// 게임팟
-			else if( g_siChannelingCode == CHANNELINGCODE_GAMEPOTJP ) 
-			{
-				if(m_siHanAuth_TryCount > 1)
-				{
-					// 인증 실패 클라이언트 강제 종료
-					TCHAR* pTitle = GetTxtFromMgr(3168);	TCHAR* pText  = GetTxtFromMgr(7503);
-					MsgBox( pTitle, pText);					dwQuitTimer = 1;
-				}
-				else
-				{
-					sRequest_GAMEPOTJP_LogIn sendmsg;
-
-					sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-					sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_GAMEPOTJP_LOGIN;
-
-					MStrCpy( sendmsg.userid, g_nm_id,  sizeof(sendmsg.userid) );
-					MStrCpy( sendmsg.userpw, g_nm_pw, sizeof(sendmsg.userpw) );
-
-					MStrCpy( szID, g_nm_id , MAX_PLAYER_NAME );
-					MStrCpy( szPassword, g_nm_pw , MAX_PLAYER_NAME );
-
-					GetMacAddress( sendmsg.macaddress , 20);
-
-					pclClient->pclLog->FilePrint("Config\\ErrorLog.log", "Gamepot Request Login  %s %s" ,
-						sendmsg.userid ,  sendmsg.macaddress );
-
-					// 프런트 서버로 메시지를 보낸다. 
-					SendFrontServerMsg((sPacketHeader*)&sendmsg);
-				}
-			} 
-			// 넥슨
-			else if( g_siChannelingCode == CHANNELINGCODE_NEXONJP ) 
-			{
-				if(m_siHanAuth_TryCount > 1)
-				{
-					// 인증 실패 클라이언트 강제 종료
-					TCHAR* pTitle = GetTxtFromMgr(3168);	TCHAR* pText  = GetTxtFromMgr(7503);
-					MsgBox( pTitle, pText);					dwQuitTimer = 1;
-				}
-				else
-				{
-					sRequest_NEXONJP_LogIn sendmsg;
-
-					sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-					sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_NEXONJP_LOGIN;
-
-					MStrCpy( sendmsg.userid, g_nm_id,  512); // 넥슨은 ID안에 기타정보가 모두 들어온다.
-					MStrCpy( sendmsg.userpw, g_nm_pw, sizeof(sendmsg.userpw) );
-
-					// ID는 나중에 AC에서 돌아와야 알 수 있다.
-					//MStrCpy( szID, g_nm_id , MAX_PLAYER_NAME );
-					//MStrCpy( szPassword, g_nm_pw , MAX_PLAYER_NAME );
-
-					GetMacAddress( sendmsg.macaddress , 20);
-
-					pclClient->pclLog->FilePrint("Config\\ErrorLog.log", "Nexon Request Login  %s %s" ,
-						sendmsg.userid ,  sendmsg.macaddress );
-
-					// 프런트 서버로 메시지를 보낸다. 
-					SendFrontServerMsg((sPacketHeader*)&sendmsg);
-				}
-			} 
-#endif
 			//---------------------------------------------------------
 			else if ( g_bWebLoginService )
 			{
-#ifdef _TAIWAN
-				sRequest_Taiwan_LogIn sendmsg;
-
-				sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-				sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_TAIWAN_LOGIN;
-
-				MStrCpy( sendmsg.szGameAccount,		g_szWeb_id, sizeof(sendmsg.szGameAccount) );
-				MStrCpy( sendmsg.szOneTimePassword, g_szWeb_pw, sizeof(sendmsg.szOneTimePassword) );
-
-				GetMacAddress( sendmsg.macaddress , 20);
-
-//#ifdef _DEBUG
-				pclClient->pclLog->FilePrint("Config\\ErrorLog.log", "sRequest_Taiwan_LogIn  %s %s" ,
-					sendmsg.szGameAccount , sendmsg.szOneTimePassword);
-//#endif
-
-				// 프런트 서버로 메시지를 보낸다. 
-				SendFrontServerMsg((sPacketHeader*)&sendmsg);
-#endif
 			}
-#ifdef _USA_NEW_AUTH_
-			// [진성]  USA 새로운 인증.
-			else if ( g_bUSA_Auth )
-			{
-				//MessageBox(NULL, "USA 인증하려고 여기에 왔다.", "USA 인증", 0 );
-								
-				sRequest_USA_LogIn sendMsg;
 
-				sendMsg.packetHeader.usSize	= sizeof(sendMsg);
-				sendMsg.packetHeader.usCmd	= FRONTMSG_REQUEST_USA_LOGIN;
-
-				memcpy( sendMsg.authstring, m_szUSAAuth_String, sizeof(sendMsg.authstring) );
-
-				pclClient->pclLog->FilePrint("Config\\ErrorLog.log", "sRequest_USA_LogIn  %s", sendMsg.authstring );
-							
-				// 프런트 서버로 메시지를 보낸다. 
-				SendFrontServerMsg((sPacketHeader*)&sendMsg);
-
-				//MessageBox(NULL, sendMsg.authstring, "USA 인증", 0 );
-			}
-#endif
-
-#ifdef USE_HANAUTH
-			else if ( g_bHanAuth )
-			{
-				if(m_siHanAuth_TryCount > 3)
-				{
-					// 인증 실패 클라이언트 강제 종료
-					TCHAR* pTitle = GetTxtFromMgr(3168);
-					TCHAR* pText  = GetTxtFromMgr(7503);
-
-					MsgBox( pTitle, pText);
-					dwQuitTimer = 1;
-				}
-				else
-				{
-					sRequest_HanAuth_LogIn sendmsg;
-
-					sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-					sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_HANAUTH_LOGIN;
-
-					// 인증스트링 얻기
-					SI32 siHanAuthRet = GetAuthString(m_szHanAuth_AuthString, SIZE_AUTHSTRING);
-					if(siHanAuthRet != 0)		{		m_szHanAuth_GameString[0] = '\0';		}
-
-					if(strlen(m_szHanAuth_GameString) <= 0)
-					{
-						// 인증 실패 클라이언트 강제 종료
-						TCHAR* pTitle = GetTxtFromMgr(3168);
-						TCHAR* pText  = GetTxtFromMgr(7503);
-
-						MsgBox( pTitle, pText);
-						dwQuitTimer = 1;
-					}
-
-					MStrCpy( sendmsg.authstring, m_szHanAuth_AuthString, SIZE_AUTHSTRING );
-					MStrCpy( sendmsg.userid,	 m_szHanAuth_UserID,	MAX_PLAYER_NAME );
-					sendmsg.userpw[0] = '\0';
-
-					GetMacAddress( sendmsg.macaddress , 20);
-
-					// 프런트 서버로 메시지를 보낸다. 
-					SendFrontServerMsg((sPacketHeader*)&sendmsg);
-
-	//				WriteFileLog("ProcessLog.txt", __FILE__, __LINE__, "Send sRequest_HanAuth_LogIn");
-				}
-			}
-#endif // USE_HANAUTH
 
 			//KHY - 0204 -  중국 PurpleAuth 인증 모듈
-#ifdef USE_PORTEAUTH
-#ifndef _SERVER //서버가 정의되어 있지 않다면.
-			else if ( g_bPorteAuth )
-			{
-				if(m_siPorteAuth_TryCount > 3) // 3번 시도.
-				{
-					// 인증 실패 클라이언트 강제 종료
-					TCHAR* pTitle = GetTxtFromMgr(3168);
-					TCHAR* pText  = GetTxtFromMgr(7503);
 
-					MsgBox( pTitle, pText);
-					dwQuitTimer = 1;
-				}
-				else
-				{
-					sRequest_PorteAuth_LogIn sendmsg;
-
-					sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-					sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_PORTEAUTH_LOGIN;
-
-					// ID 받아오기.
-					SI32 siPorteAuthRet = PubGetUserID(m_szPorteAuth_UserID, sizeof(m_szPorteAuth_UserID));
-					if(siPorteAuthRet != 0)		{		m_szPorteAuth_UserID[0] = '\0';		}
-
-					// Auth 티켓 받아 오기.
-					siPorteAuthRet = PubGetAuthTicket(m_szPorteAuth_szAuthTICKET, sizeof(m_szPorteAuth_szAuthTICKET));
-					if(siPorteAuthRet != 0)		{		m_szPorteAuth_szAuthTICKET[0] = '\0';		}
-
-					if(strlen(m_szPorteAuth_szAuthTICKET) <= 0)
-					{
-						// 인증 실패 클라이언트 강제 종료
-						TCHAR* pTitle = GetTxtFromMgr(3168);
-						TCHAR* pText  = GetTxtFromMgr(7503);
-
-						MsgBox( pTitle, pText);
-						dwQuitTimer = 1;
-					}
-
-					MStrCpy( sendmsg.authstring, m_szPorteAuth_szAuthTICKET, sizeof(m_szPorteAuth_szAuthTICKET) );
-					MStrCpy( sendmsg.userid,	 m_szPorteAuth_UserID,	MAX_PLAYER_NAME );
-					sendmsg.userpw[0] = '\0';
-
-					MStrCpy( szID, m_szPorteAuth_UserID , MAX_PLAYER_NAME );
-					GetMacAddress( sendmsg.macaddress , 20);
-
-					// 프런트 서버로 메시지를 보낸다. 
-					SendFrontServerMsg((sPacketHeader*)&sendmsg);
-
-					//				WriteFileLog("ProcessLog.txt", __FILE__, __LINE__, "Send sRequest_HanAuth_LogIn");
-				}
-			}
-#endif
-#endif // USE_PORTEAUTH
-
-#ifdef _IOVATION
-			// PCK : IOVATION인증을 위한 새로운 패킷 작성 (2009.02.03)
-			else if( g_bIovationAuth )
-			{
-				sRequest_English_LogIn sendmsg;
-
-				// BlackBox 얻기
-				Registeriovation();
-
-				HRESULT hr;
-				CComPtr<IStm>	clIStm;
-
-				char	szBlackBox[2048] = { '\0', };
-
-				hr = clIStm.CoCreateInstance( CLSID_Stm );
-				if( SUCCEEDED(hr) )
-				{
-					//BSTR	bstrVersion;
-					//bstrVersion = clIStm->ioVersion();
-
-					BSTR	bstrBlackbox;
-					bstrBlackbox = clIStm->ioBegin();
-
-					int len = ::WideCharToMultiByte(CP_ACP, 0, bstrBlackbox, wcslen(bstrBlackbox), szBlackBox, 2048, NULL, NULL);
-					printf("BlackBox String -----\n%s\n", szBlackBox);
-
-					if(clIStm)		clIStm.Release();
-				}
-
-				sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-				sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_ENGLISH_LOGIN;
-
-				MStrCpy(sendmsg.userid, szID,		MAX_PLAYER_NAME );
-				MStrCpy(sendmsg.userpw, szPassword, MAX_PLAYER_NAME );
-				
-				GetMacAddress( sendmsg.macaddress , 20);
-				
-				MStrCpy(sendmsg.Blackbox, szBlackBox, 2048);
-
-				// 프런트 서버로 메시지를 보낸다. 
-				SendFrontServerMsg((sPacketHeader*)&sendmsg);
-			}
-#endif
 			else
 			{
-#ifdef _CHINA // dhm-
-				sRequest_LogIn sendmsg;
-
-				sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-				sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_LOGIN;
-
-				m_pClientDiffHellMan->encrypt_data_with_PrivateKey_Key1( (const char*)szID, Net_Packet_Max_Size );
-				memcpy(sendmsg.userid, m_pClientDiffHellMan->m_client_buf,	Net_Packet_Max_Size );
-				m_pClientDiffHellMan->encrypt_data_with_PrivateKey_Key1( (const char*)szPassword, Net_Packet_Max_Size );
-				memcpy(sendmsg.userpw, m_pClientDiffHellMan->m_client_buf, Net_Packet_Max_Size );
-
-				GetMacAddress( sendmsg.macaddress , 20);
-
-				// 프런트 서버로 메시지를 보낸다. 
-				SendFrontServerMsg((sPacketHeader*)&sendmsg);
-
-#elif _JAPAN
-				//---------------------------------------------------------
-				//KHY - 0617 - 일본 채널링 추가.
-
-				// NDE
-				sRequest_NDEJP_LogIn sendmsg;
-
-				sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-				sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_NDEJP_LOGIN;
-
-	#ifndef _DEBUG // 디버그 모드가 아닐때만.
-				//  NDE 의 경우, 클라이언트 로그인이 때문에 수동으로 붙여준다. 웹로그인시, 웹에 요청후, 삭제필요. 
-				strcat( szID, "@ND"); 
-	#endif				
-				MStrCpy(sendmsg.userid, szID,		MAX_PLAYER_NAME );
-				MStrCpy(sendmsg.userpw, szPassword, MAX_PLAYER_NAME );
-
-				GetMacAddress( sendmsg.macaddress , 20);
-
-				pclClient->pclLog->FilePrint("Config\\ErrorLog.log", "NDE Request Login  %s %s" ,
-									sendmsg.userid ,  sendmsg.macaddress );
-				
-				// 프런트 서버로 메시지를 보낸다. 
-				SendFrontServerMsg((sPacketHeader*)&sendmsg);
-
-#elif _EUROPE
-				sRequest_EUROPE_LogIn sendmsg;
-
-				sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-				sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_EUROPE_LOGIN;
-
-				MStrCpy(sendmsg.userid, szID,		MAX_PLAYER_NAME );
-				MStrCpy(sendmsg.userpw, szPassword, MAX_PLAYER_NAME );
-
-				GetMacAddress( sendmsg.macaddress , 20);
-
-				// 프런트 서버로 메시지를 보낸다. 
-				SendFrontServerMsg((sPacketHeader*)&sendmsg);
-
-#elif _KOREA	//////////////////////////////////////////////////
-				//	[종호_NHN->NDOORS] 이관 관련 군주S 플로어 추가
-				sRequest_LogIn sendmsg;
-
-				sendmsg.packetHeader.usSize	= sizeof(sendmsg);
-				sendmsg.packetHeader.usCmd	= FRONTMSG_REQUEST_KOREA_LOGIN;
-
-				MStrCpy(sendmsg.userid, szID,		MAX_PLAYER_NAME );
-				MStrCpy(sendmsg.userpw, szPassword, MAX_PLAYER_NAME );
-
-				GetMacAddress( sendmsg.macaddress , 20);
-
-				// 프런트 서버로 메시지를 보낸다. 
-				SendFrontServerMsg((sPacketHeader*)&sendmsg);
-#else	// _KOREA
 
 				//---------------------------------------------------------
 				sRequest_LogIn sendmsg;
@@ -745,7 +294,6 @@ SI32 cltClient::ConnectToFrontServer()
 
 				// 프런트 서버로 메시지를 보낸다. 
 				SendFrontServerMsg((sPacketHeader*)&sendmsg);
-#endif
 
 			}
 
@@ -1012,27 +560,9 @@ SI32 cltClient::ConnectToGameServer()
 	{
 		if(g_bHanAuth)		
 		{
-#ifdef USE_HANAUTH
-			// 인증스트링 얻기
-			SI32 siHanAuthRet = GetAuthString(m_szHanAuth_AuthString, SIZE_AUTHSTRING);
-			if(siHanAuthRet != 0)		{		m_szHanAuth_GameString[0] = '\0';		}
-
-//			WriteFileLog("ProcessLog.txt", __FILE__, __LINE__, "Send cltLogIn_HanAuthInfo;siAuthKey = %d", siAuthKey);
-
-			cltLogIn_HanAuthInfo cllogin(siAuthKey, m_szHanAuth_AuthString, m_szHanAuth_UserID, uiGamemode);
-			cltMsg clMsg(GAMEMSG_REQUEST_HANAUTH_LOGIN, sizeof(cltLogIn_HanAuthInfo), (BYTE*)&cllogin);
-
-			SendMsgToServer((sPacketHeader*)&clMsg);
-#endif // USE_HANAUTH
 		}
 		else if(g_bWebLoginService)
 		{
-#ifdef _TAIWAN // -- 대만 로그인 --
-			cltLogIn_TaiwanInfo cllogin( siAuthKey, g_szWeb_id, g_szWeb_pw, uiGamemode );
-			cltMsg clMsg(GAMEMSG_REQUEST_TAIWAN_LOGIN, sizeof(cltLogIn_TaiwanInfo), (BYTE*)&cllogin);
-
-			SendMsgToServer((sPacketHeader*)&clMsg);
-#endif
 		}
 		else
 		{

@@ -6,7 +6,6 @@
 
 #include "../../CommonLogic/Msg/MsgType-Quest.h"
 
-#include "../../Promoter/NHNChinaPromoter.h"
 
 #include "../../../CommonLogic/Msg/MsgType-NPC.h"
 #include "../../CommonLogic/MsgType-Person.h"

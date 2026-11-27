@@ -43,13 +43,8 @@
 
 #define REMOVEUNLUCK_QUESTNPC_COUNT	9			// [지연] : 2010신년이벤트 - 세계관 퀘스트 주는 npc의 총 마리수
 
-#ifdef _TAIWAN
-	#define	GAMEGUARD_GAMESTART_CERTIFICATION	2*60+30	// 2분 30초
-	#define GAMEGUARD_CERTIFICATION				1*60	// 1분
-#else
 	#define	GAMEGUARD_GAMESTART_CERTIFICATION	50	// 50초
 	#define GAMEGUARD_CERTIFICATION				25	// 25초
-#endif
 
 class cltGameMsgRequest_MakeItemInv;
 class DBToolInfo;
@@ -302,19 +297,6 @@ public:
 	}
 };
 
-#ifdef USE_GAME_GUARD_SERVER
-
-	enum CCAAUTH_STATE
-	{
-		CCSAUTH_STATE_NONE,
-		CCSAUTH_STATE_INIT,
-		CCSAUTH_STATE_FIRST_AUTH_SENDED,
-		CCSAUTH_STATE_FIRST_AUTH_RECEIVED,
-		CCSAUTH_STATE_N_AUTH_SEND,
-		CCSAUTH_STATE_N_WAIT_NEXTTIME,
-	};
-
-#endif
 
 class cltAgriculture
 {
@@ -385,31 +367,6 @@ public:
 	//----------------------------------------
 	// 게임 가드용 멤버들
 	//----------------------------------------
-#ifdef USE_GAME_GUARD_SERVER
-	//cltWrapCCSAuth2	clWarpCSA;
-
-	CCSAuth2		m_clCSA;
-
-	bool			m_bCCSAuthInit;
-	SI32			m_siCCSAuthState;
-
-	DWORD			m_dwCCSAuthLastActionTick;
-
-	SI32			m_siCCSAuthCount;
-
-	void CCSAuthInit();
-	void CCSAuthClose();
-
-	void CCSCloseClient();
-
-	void CCSReceivedAuth(GG_AUTH_DATA* ggData);
-
-	void CCSAuthRun();
-
-	void CCSAuthWriteProcessLog(TCHAR* pszMsg);
-	void CCSAuthWriteErrorLog(TCHAR* pszMsg);
-
-#endif
 
 	UI32			uiCSAAuth_Count;
 	DWORD			dwLastGameGuardAuthClock;

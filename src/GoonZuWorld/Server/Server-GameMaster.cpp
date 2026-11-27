@@ -108,12 +108,7 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 		if(pclchar->pclCI->clCharItem.clItem[PERSONITEM_DRESS].siUnique == ITEMUNIQUE(23500)	// 적의 
 			|| pclchar->pclCI->clCharItem.clItem[PERSONITEM_DRESS].siUnique == ITEMUNIQUE(23505) )	// 면복.
 		{
-#ifdef _CHINA
-			bkingswitch = false;
-//#elif _NHNChina
-#else
 			bkingswitch = true;
-#endif
 
 		}
 	}
@@ -135,12 +130,7 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 	{
 		if(pclchar->pclCI->clCharItem.clItem[PERSONITEM_DRESS].siUnique == ITEMUNIQUE(23510))	// 관복 
 		{
-#ifdef _CHINA
 			minister5switch = true;
-//#elif _NHNChina
-#else
-			minister5switch = true;
-#endif
 		}
 	}
 
@@ -7401,11 +7391,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 	}
 	
 	// 중국에서는 운영자 명령어 실행시 툴스 컴퓨터로 옮긴다.
-#ifdef _CHINA
-	sRequest_Send_ToolsLog_MasterServer		sendMsg( szServerID, order, pclCM->CR[serverid]->pclCI->clBI.szAccountID,
-		                                            (TCHAR*)pclCM->CR[serverid]->GetName(), pstring );
-	pclAgentProcess->GetAgentSession()->GetSendBuffer()->Write( (BYTE*)&sendMsg );
-#endif
 
 	if(bnotenoughmasterlevel)
 	{

@@ -15,7 +15,6 @@
 #include "../../InterfaceMgr/DialogController.h"
 #include "MsgType-System.h"
 
-#include "../../Promoter/NHNChinaPromoter.h"
 
 class NPromoter_Give_Item_Notice : public CDialogController
 {

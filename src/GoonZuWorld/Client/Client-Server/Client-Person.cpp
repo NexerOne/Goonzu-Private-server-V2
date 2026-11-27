@@ -122,9 +122,6 @@
 
 extern SI32 gsiResolution;
 
-#ifdef USE_GAME_GUARD_CLIENT
-extern CNPGameLib * pNpgl;
-#endif
 
 // 제자 리스트 정보 통보. 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_UPDATECHILDLIST(cltMsg* pclMsg, SI32 id)
@@ -1520,17 +1517,12 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_USERID(cltMsg* pclMsg, SI32 id)
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_RECOMMENDPERSONAVAILABLE(cltMsg* pclMsg, SI32 id)
 {
-#ifdef USE_PROMOTOR_CLIENT
-	// USE_PROMOTOR_CLIENT 는 추천인 창을 띄우지 않는다. (다른거 사용하거든.)
-	return;
-#else			
 	if(g_SoundOnOffDlg.m_bFullScreenMode)
 	{
 		if( ((CNRecommendPersonDlg*)m_pDialog[ NRECOMMENDPERSON_DLG ])->IsShow() == false )
 			((CNRecommendPersonDlg*)m_pDialog[ NRECOMMENDPERSON_DLG ])->Show();
 	}
 
-#endif
 }
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_RECOMMENDPERSON(cltMsg* pclMsg, SI32 id)
@@ -3358,17 +3350,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ATTEND(cltMsg* pclMsg, SI32 id)
 void cltClient::DoMSg_GAMEMSG_RESPONSE_GAME_GUARD_AUTH(cltMsg* pclMsg , SI32 id )
 {
 
-#ifdef USE_GAME_GUARD_CLIENT
-
-	cltGameMsgResponse_GameGuardAuth * pclinfo = (cltGameMsgResponse_GameGuardAuth*)pclMsg->cData;
-
-	if( pNpgl )
-	{
-		DWORD dwResult = pNpgl->Auth2(&pclinfo->ggData);
-		//pclClient->pclLog->FilePrint("config\\nProtectLog.txt","pNpgl->Auth2(&pclinfo->ggData) - Ret:%d", dwResult );
-	}
-
-#endif
 }
 
 //[추가 : 황진성 2007. 12. 11 => 신년 버튼 뜨우라는 메시지 처리.]

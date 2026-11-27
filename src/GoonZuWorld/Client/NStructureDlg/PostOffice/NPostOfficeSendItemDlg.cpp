@@ -242,20 +242,6 @@ void NPostOfficeSendItemDlg::NDlgTabProc( UINT nEvent, int nControlID, CControll
 			return;
 		}
 
-#ifdef _IAF_EXPORT
-		if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-		{
-			TCHAR ResultBuf[1024] = "";
-			if( 1 == IAF::Filtering( szmsg, ResultBuf, sizeof(ResultBuf) ) )
-			{
-				TCHAR* pTitle = GetTxtFromMgr(1853);
-				TCHAR* pText = GetTxtFromMgr(1854);
-				pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
-				return;
-			}
-
-		}
-#else
 		//cyj 역창메세지에도 욕설필터 적용
 		if (pclclient->m_pCAbuseFilter->CheckAbuse( szmsg ) == false)
 		{
@@ -264,7 +250,6 @@ void NPostOfficeSendItemDlg::NDlgTabProc( UINT nEvent, int nControlID, CControll
 			pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
 			return;
 		}
-#endif
 		TCHAR* pText = GetTxtFromMgr(1730);
 		StringCchPrintf( buf, 256, 
 			pText,

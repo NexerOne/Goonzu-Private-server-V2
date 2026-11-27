@@ -53,11 +53,7 @@ void CNRPBase::Create()
 	{
 		CInterfaceFile file;
 
-#ifdef USE_PROMOTOR_CLIENT
-			file.LoadFile(TEXT("NInterface/Data/NRPMerchant/DLG_RPBase_China.ddf"));
-#else
 			file.LoadFile(TEXT("NInterface/Data/NRPMerchant/DLG_RPBase.ddf"));
-#endif
 		
 		file.CreatePopupDialog( this, NRPBASE_DLG, TEXT("dialog_RPbase"), StatiCNRPBaseDlgProc);		
 
@@ -70,12 +66,6 @@ void CNRPBase::Create()
 		file.CreateControl( m_InterfaceFactory.CreateUserInterface( BUTTON ,NRPBASE_BUTTON_LIST ,				this)  , NRPBASE_BUTTON_LIST ,			TEXT("button_List"));
 		file.CreateControl( m_InterfaceFactory.CreateUserInterface( BUTTON ,NRPBASE_BUTTON_MERCHANT ,			this)  , NRPBASE_BUTTON_MERCHANT ,		TEXT("button_Merchant"));
 
-#ifdef USE_PROMOTOR_CLIENT		
-		
-		file.CreateControl( m_InterfaceFactory.CreateUserInterface( BUTTON ,NRPBASE_BUTTON_RECOMMENDEE_URL,		this), NRPBASE_BUTTON_RECOMMENDEE_URL,	TEXT("button_recommendee_url"));
-		file.CreateControl( m_InterfaceFactory.CreateUserInterface( BUTTON ,NRPBASE_BUTTON_RECOMMENDEE_INFO,	this), NRPBASE_BUTTON_RECOMMENDEE_INFO,	TEXT("button_recommendee_info"));
-
-#endif
 
 		TCHAR * pText = GetTxtFromMgr(6241);
 		m_InterfaceFactory.GetEdit(NRPBASE_EDIT_GREETING)->SetText(pText);
@@ -91,17 +81,6 @@ void CNRPBase::Create()
 		RPMerchantTab->Hide();
 		RPListTab->Show();
 
-#ifdef USE_PROMOTOR_CLIENT
-		m_NPromoter_InfoDlg = new NPromoter_InfoDlg;
-		m_NPromoter_UrlDlg  = new NPromoter_UrlDlg;
-		m_NPromoter_InfoDlg->Create(this);
-		m_NPromoter_UrlDlg->Create(this);
-
-		RPMerchantTab->Hide();
-		RPListTab->Hide();
-		m_NPromoter_InfoDlg->Hide();
-		m_NPromoter_UrlDlg->Show();
-#endif
 		
 		// 초상설정
 		m_InterfaceFactory.GetStatic(NRPBASE_STATIC_POTRAIT)->SetFontIndex(pclClient->GetUniqueFromHash(TEXT("KIND_RECOMMENDER"))-1);
@@ -150,35 +129,21 @@ void CALLBACK CNRPBase::NRPBaseDlgProc(UINT nEvent, int nControlID, CControllerO
 	
 	case NRPBASE_BUTTON_MERCHANT:
 		{		
-#ifdef USE_PROMOTOR_CLIENT
-			RPListTab->Hide();
-			RPMerchantTab->Show();
-			m_NPromoter_InfoDlg->Hide();
-			m_NPromoter_UrlDlg->Hide();
-#else			
 			if(RPMerchantTab->IsShow())
 				break;
 			if(RPListTab->IsShow())
 				RPListTab->Hide();
 			RPMerchantTab->Show();			
-#endif
 		}
 		break;
 
 	case NRPBASE_BUTTON_LIST:
 		{	
-#ifdef USE_PROMOTOR_CLIENT
-			RPListTab->Show();
-			RPMerchantTab->Hide();
-			m_NPromoter_InfoDlg->Hide();
-			m_NPromoter_UrlDlg->Hide();
-#else
 			if(RPListTab->IsShow())
 				break;
 			if(RPMerchantTab->IsShow())
 				RPMerchantTab->Hide();
 			RPListTab->Show();				
-#endif
 		}
 		break;
 
@@ -187,10 +152,6 @@ void CALLBACK CNRPBase::NRPBaseDlgProc(UINT nEvent, int nControlID, CControllerO
 			RPListTab->Hide();
 			RPMerchantTab->Hide();
 
-#ifdef USE_PROMOTOR_CLIENT
-			m_NPromoter_InfoDlg->Hide();
-			m_NPromoter_UrlDlg->Show();
-#endif
 		}
 		break;
 
@@ -198,10 +159,6 @@ void CALLBACK CNRPBase::NRPBaseDlgProc(UINT nEvent, int nControlID, CControllerO
 		{	
 			RPListTab->Hide();
 			RPMerchantTab->Hide();
-#ifdef USE_PROMOTOR_CLIENT
-			m_NPromoter_InfoDlg->Show();
-			m_NPromoter_UrlDlg->Hide();
-#endif
 	}
 		break;
 	}
@@ -225,9 +182,6 @@ void CNRPBase::VDirectDrawToBackScreen( LPDIRECTDRAWSURFACE7 lpBackScreen, SI32 
 {
     RPMerchantTab->VDirectDrawToBackScreen(lpBackScreen, ScreenRX, ScreenRY);
 	
-#ifdef USE_PROMOTOR_CLIENT
-	m_NPromoter_InfoDlg->VDirectDrawToBackScreen(lpBackScreen, ScreenRX, ScreenRY);
-#endif
 }
 
 

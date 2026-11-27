@@ -896,11 +896,7 @@ cltCommonLogic::cltCommonLogic(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 
 	case ConstServiceArea_Korea:	kRegistryName = "Software\\NDOORS\\GoonZuS";			break;
 	case ConstServiceArea_China:	kRegistryName = "Software\\NDOORS\\GOONZUCHINA";		break;
 	case ConstServiceArea_English:	kRegistryName = "Software\\NDOORS\\GoonZuEng";			break;
-#ifdef	_JAPAN_USER_TEST
-	case ConstServiceArea_Japan:	kRegistryName = "Software\\GamePot\\Kunshu User Test";	break;
-#else
 	case ConstServiceArea_Japan:	kRegistryName = "Software\\GamePot\\Kunshu Online";		break;
-#endif
 	case ConstServiceArea_Taiwan:	kRegistryName = "Software\\NDOORS\\GoonZuTaiwan";		break;
 	case ConstServiceArea_USA:		kRegistryName = "Software\\NDOORS\\Luminary";			break;
 	case ConstServiceArea_NHNChina:	kRegistryName = "Software\\NDOORS\\GoonZuC";			break;
@@ -1721,14 +1717,6 @@ void cltCommonLogic::Create()
 	}
 
 	//[진성] USA 욕설 필터링.
-#if defined (_IAF_EXPORT)
-	int iRet = IAF::LoadAbuseDB();
-
-	if( 0 != iRet )
-	{
-		MessageBox( NULL, "LoadAbuseDB() Fail", "Fail", NULL );
-	}
-#endif
 	
 	//if(IsCountrySwitch(Switch_Server_Event))
 	{

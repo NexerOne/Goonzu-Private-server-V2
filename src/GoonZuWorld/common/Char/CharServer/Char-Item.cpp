@@ -6887,18 +6887,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 			//------------------------------------------------------------------------------------------------------
 			else if(clitem.siUnique == ITEMUNIQUE(13301))	// 틴틴상자
 			{
-#ifdef _CHINA
-				const SI32 siTreasureBoxItemList[]=
-				{
-					ITEMUNIQUE(24000),
-						ITEMUNIQUE(24020),
-						ITEMUNIQUE(5350),
-						ITEMUNIQUE(5355),
-						ITEMUNIQUE(5360),
-						ITEMUNIQUE(5365),
-						ITEMUNIQUE(24045),
-				};
-#else
 				const SI32 siTreasureBoxItemList[]=
 				{
 					ITEMUNIQUE(24000),
@@ -6913,7 +6901,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 						ITEMUNIQUE(24045),
 						ITEMUNIQUE(3865),
 				};
-#endif
 				const SI32 siTinTinUnique			= ITEMUNIQUE(18510);	// 이호식 망토 유니크
 				const SI32 siArchdevilMakeUnique	= ITEMUNIQUE(13027);	// 대악마 날개 유니크
 

@@ -93,16 +93,7 @@ void NGuildUserDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj *pC
 		TCHAR buffer[256] = "" ;
 		TCHAR * GuildName = GetEditText(EDIT_GUILDNAME);
 		StringCchPrintf(buffer, 256, GuildName);
-#ifdef _IAF_EXPORT
-		if( pclClient->IsWhereServiceArea(ConstServiceArea_USA) )
-		{
-			TCHAR ResultBuf[1024] = "";
-			IAF::Filtering( buffer, ResultBuf, sizeof(ResultBuf), IAF::FILTER_CHARACTER );
-			memcpy( buffer, ResultBuf, strlen(ResultBuf) * sizeof(ResultBuf[0]) + 1 );
-		}
-#else	
 		pclclient->m_pCAbuseFilter->CheckAbuse(buffer);
-#endif
 
 		if ( GuildName == NULL || _tcslen( GuildName ) < 1)
 		{

@@ -208,9 +208,6 @@ void cltClient::RegisterClientMsgMap()
 			ClientMessageMap(i, ClientMsgNullFunc);
 
 		// APEX-
-#ifdef _CHINA
-		ClientMessageMap(GAMEMSG_RESPONSE_APEXDATA,								DoMsg_GAMEMSG_RESPONSE_APEXDATA);
-#endif
 		// -APEX
 		ClientMessageMap(GAMEMSG_RESPONSE_USERORDER,							DoMsg_GAMEMSG_RESPONSE_USERORDER);
 		ClientMessageMap(GAMEMSG_RESPONSE_UPDATECHILDLIST, 						DoMsg_GAMEMSG_RESPONSE_UPDATECHILDLIST);
