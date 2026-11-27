@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "../../Common/CrashHandler.h"
 #include <stdio.h>
 #include <conio.h>
 #include <time.h>
@@ -319,6 +320,7 @@ void main()
 	MiniDumper		GoonZuDump;
 #endif
 
+	InstallCrashHandler( "GameDBManager" );
 	InitHeadlessSupport( "GameDBManager" );
 	bLogDB = TRUE;
 

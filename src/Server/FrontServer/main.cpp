@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "../../Common/CrashHandler.h"
 #include <stdio.h>
 #include <conio.h>
 #include <time.h>
@@ -106,6 +107,7 @@ void main()
 {
 
 
+	InstallCrashHandler( "FrontServer" );
 	InitHeadlessSupport( "FrontServer" );
 	CoInitialize(NULL);
 

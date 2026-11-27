@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "../../Common/CrashHandler.h"
 #include <stdio.h>
 #include <conio.h>
 
@@ -143,6 +144,7 @@ void main()
 
 //	GetHanGameInfo();
 
+	InstallCrashHandler( "AccountDBManager" );
 	InitHeadlessSupport( "AccountDBManager" );
 	dispInitView();
 	

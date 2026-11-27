@@ -27,6 +27,7 @@
 
 // BugTrap includes //////////////////////////////////////////////////////////////
 #include <process.h>
+#include "../../Common/CrashHandler.h"
 #include <stdio.h>
 #include <tchar.h>
 #include <eh.h>                 // include set_terminate() declaration
@@ -418,6 +419,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 #if defined (USE_MINIDUMP)
 	MiniDumper		GoonZuDump;
 #endif
+	InstallCrashHandler( "GameServer" );
 	//---------------------------------------------------------------------------------
 	// 넷마블 id, pw 인자를 넘겨 받는지 검사..
 	g_siChannelingCode = 0;

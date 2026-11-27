@@ -38,3 +38,5 @@ runtime/**/ProcessLog.txt
 # Python
 __pycache__/
 *.pyc
+runtime/**/CrashDumps/
+runtime/**/ProcessLog*.txt

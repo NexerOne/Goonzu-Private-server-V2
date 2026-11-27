@@ -103,6 +103,7 @@
     <ClCompile Include="AuthUserList.cpp" />
     <ClCompile Include="..\FrontServer\Log.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="..\..\Common\CrashHandler.cpp" />
     <ClCompile Include="NDataTypes.cpp" />
     <ClCompile Include="NUtil.cpp" />
     <ClCompile Include="UserManager.cpp" />

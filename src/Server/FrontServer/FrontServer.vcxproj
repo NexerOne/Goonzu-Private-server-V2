@@ -104,6 +104,7 @@
     <ClCompile Include="FrontGameProtocol.cpp" />
     <ClCompile Include="Log.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="..\..\Common\CrashHandler.cpp" />
     <ClCompile Include="WorldList.cpp" />
     <ClCompile Include="..\..\NetworkLib\itznetlib\ITZEncrypt.cpp" />
     <ClCompile Include="..\..\NetworkLib\itznetlib\ITZListen.cpp" />

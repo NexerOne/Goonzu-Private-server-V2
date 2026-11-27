@@ -101,6 +101,7 @@
     <ClCompile Include="AccessInfo.cpp" />
     <ClCompile Include="LogFile.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="..\..\Common\CrashHandler.cpp" />
     <ClCompile Include="MasterClientProtocol.cpp" />
     <ClCompile Include="ServerInfo.cpp" />
     <ClCompile Include="ServerProcess.cpp" />

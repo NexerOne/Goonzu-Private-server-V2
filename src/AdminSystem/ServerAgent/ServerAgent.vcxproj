@@ -101,6 +101,7 @@
     <ClCompile Include="AgentMasterProtocol.cpp" />
     <ClCompile Include="AgentServerProtocol.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="..\..\Common\CrashHandler.cpp" />
     <ClCompile Include="ServerAgent.cpp" />
     <ClCompile Include="SessionList.cpp" />
     <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZEncrypt.cpp" />

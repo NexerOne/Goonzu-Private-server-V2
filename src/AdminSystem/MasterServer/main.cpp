@@ -1,5 +1,6 @@
 
 #include <windows.h>
+#include "../../Common/CrashHandler.h"
 #include <stdio.h>
 #include <conio.h>
 
@@ -111,6 +112,7 @@ static void CleanupHeadlessSupport( const char* pszServiceName )
 
 void main()
 {
+	InstallCrashHandler( "MasterServer" );
 	InitHeadlessSupport( "MasterServer" );
 	g_dwLastNewCharTick = GetTickCount();
 	g_dwLastServerUserNum = GetTickCount();

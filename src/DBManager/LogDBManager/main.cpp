@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "../../Common/CrashHandler.h"
 #include <stdio.h>
 #include <conio.h>
 
@@ -84,6 +85,7 @@ static void CleanupHeadlessSupport( const char* pszServiceName )
 
 void main()
 {
+	InstallCrashHandler( "LogDBManager" );
 	InitHeadlessSupport( "LogDBManager" );
 	g_bInitReady = FALSE;
 	g_bInitComplete = FALSE;

@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "../../Common/CrashHandler.h"
 #include <conio.h>
 #include <time.h>
 
@@ -197,6 +198,7 @@ void main()
 #endif
 
 	// webservice-
+	InstallCrashHandler( "AuthServer" );
 	InitHeadlessSupport( "AuthServer" );
 	CoInitialize(NULL);
 

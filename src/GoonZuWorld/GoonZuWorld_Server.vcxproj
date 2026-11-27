@@ -101,6 +101,7 @@
     <ClCompile Include="common\Common.cpp" />
     <ClCompile Include="common\Common_GMSystem.cpp" />
     <ClCompile Include="common\main.cpp" />
+    <ClCompile Include="..\Common\CrashHandler.cpp" />
     <ClCompile Include="common\mainfunction.cpp" />
     <ClCompile Include="common\mouse.cpp" />
     <ClCompile Include="common\movemark.cpp" />

@@ -159,6 +159,7 @@
     <ClCompile Include="DBMsgWorldMoney.cpp" />
     <ClCompile Include="..\..\GoonZuWorld\common\Family\Family.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="..\..\Common\CrashHandler.cpp" />
     <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZEncrypt.cpp" />
     <ClCompile Include="..\..\NetworkLib\itznetlib\ITZListen.cpp" />
     <ClCompile Include="..\..\NetworkLib\itznetlib\ITZNetIOCP.cpp" />

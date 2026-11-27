@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "../../Common/CrashHandler.h"
 #include <stdio.h>
 #include <conio.h>
 #include <time.h>
@@ -74,6 +75,7 @@ void main()
 {
 
 	// init 
+	InstallCrashHandler( "ServerAgent" );
 	InitHeadlessSupport( "ServerAgent" );
 	g_amp.Init();
 	g_asp.Init();

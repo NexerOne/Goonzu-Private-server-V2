@@ -100,6 +100,7 @@
   <ItemGroup>
     <ClCompile Include="DBLogProtocol.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="..\..\Common\CrashHandler.cpp" />
     <ClCompile Include="ThreadRunning.cpp" />
     <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZEncrypt.cpp" />
     <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZListen.cpp" />

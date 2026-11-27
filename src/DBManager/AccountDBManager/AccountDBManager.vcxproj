@@ -101,6 +101,7 @@
     <ClCompile Include="DBAuthProtocol.cpp" />
     <ClCompile Include="DBMasterProtocol.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="..\..\Common\CrashHandler.cpp" />
     <ClCompile Include="..\..\NetworkLib\itznetlib\ITZEncrypt.cpp" />
     <ClCompile Include="..\..\NetworkLib\itznetlib\ITZListen.cpp" />
     <ClCompile Include="..\..\NetworkLib\itznetlib\ITZNetIOCP.cpp" />
