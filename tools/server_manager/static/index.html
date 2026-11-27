@@ -402,6 +402,31 @@
           <div class="muted" id="cfg-file-path"></div>
           <textarea id="cfg-editor" class="code-editor" spellcheck="false"></textarea>
         </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Client Patch Server</h2>
+            <button id="btn-rebuild-patch" class="btn btn-primary btn-sm">Rebuild Manifest</button>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">Patch Files</div>
+              <div id="patch-file-count" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Size</div>
+              <div id="patch-total-bytes" class="stat-value">0 B</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Manifest URL</div>
+              <div id="patch-manifest-url" class="stat-value" style="font-size:0.9rem;word-break:break-all;">/patch/manifest.json</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Updated</div>
+              <div id="patch-updated-at" class="stat-value" style="font-size:0.9rem;">-</div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   </div>

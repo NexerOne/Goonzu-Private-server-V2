@@ -40,3 +40,8 @@ __pycache__/
 *.pyc
 runtime/**/CrashDumps/
 runtime/**/ProcessLog*.txt
+
+# Launcher binaries & client patch payload
+tools/launcher/*.exe
+tools/launcher/*.pdb
+patch_files/

@@ -352,6 +352,15 @@
       if (m.PublicIP) $("sync-public-ip").value = m.PublicIP;
       if (m.PrivateIP) $("sync-private-ip").value = m.PrivateIP;
       if (acc.PublicIP) $("sync-db-ip").value = acc.PublicIP;
+      try {
+        const patch = await api("/api/patch/status");
+        if (patch.ok) {
+          $("patch-file-count").textContent = String(patch.file_count ?? 0);
+          $("patch-total-bytes").textContent = formatBytes(patch.total_bytes ?? 0);
+          $("patch-manifest-url").textContent = `${location.origin}/patch/manifest.json`;
+          $("patch-updated-at").textContent = patch.updated_at ? patch.updated_at.slice(0, 19).replace("T", " ") : "-";
+        }
+      } catch (_) {}
       await loadSelectedConfigFile();
     } catch (err) {
       toast(err.message, false);
@@ -588,6 +597,13 @@
           content: $("cfg-editor").value,
         });
         toast(res.ok ? `Saved ${res.path}` : res.error, res.ok);
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-rebuild-patch").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/patch/rebuild", "POST", {});
+        toast(res.ok ? `Patch manifest rebuilt (${res.file_count} files)` : res.error, res.ok);
+        await loadConfigOverview();
       } catch (e) { toast(e.message, false); }
     });
   }

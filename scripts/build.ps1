@@ -36,3 +36,23 @@ if ($LASTEXITCODE -ne 0) {
     throw "MSBuild failed with exit code $LASTEXITCODE"
 }
 Write-Host "Build succeeded [$Configuration|Win32]." -ForegroundColor Green
+
+if ($Target -eq "") {
+    $launcherProj = Join-Path $repoRoot "src\Tools\LuminaryLauncher\LuminaryLauncher.vcxproj"
+    if (Test-Path -LiteralPath $launcherProj) {
+        $launcherArgs = @(
+            $launcherProj,
+            "/p:Configuration=$Configuration",
+            "/p:Platform=Win32",
+            "/m:1",
+            "/nr:false",
+            "/v:minimal"
+        )
+        Write-Host "Building $launcherProj [$Configuration|Win32] ..." -ForegroundColor Cyan
+        & $msbuild @launcherArgs
+        if ($LASTEXITCODE -ne 0) {
+            throw "MSBuild failed on LuminaryLauncher with exit code $LASTEXITCODE"
+        }
+        Write-Host "Build succeeded [LuminaryLauncher $Configuration|Win32]." -ForegroundColor Green
+    }
+}

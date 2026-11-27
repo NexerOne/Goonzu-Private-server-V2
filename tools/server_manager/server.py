@@ -8,10 +8,11 @@ import json
 import mimetypes
 from pathlib import Path
 import queue
+import sys
 import threading
 import time
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from .config import (
     CONFIG_FILES,
@@ -31,6 +32,7 @@ from .config import (
 from .db_client import DbClient
 from .log_aggregator import LogAggregator
 from .master_client import MasterProtocolClient
+from .patch_server import MANIFEST_PATH, get_manifest, rebuild_manifest, resolve_patch_file
 from .process_manager import ProcessManager
 
 
@@ -212,6 +214,45 @@ def make_handler(ctx: ManagerContext):
                     self._send_json({"ok": True, "key": key, "path": fpath, "content": content})
                 except KeyError as exc:
                     self._send_json({"ok": False, "error": str(exc)}, status=404)
+                return
+
+            if path == "/api/patch/status":
+                m = get_manifest()
+                self._send_json(
+                    {
+                        "ok": True,
+                        "version": m.get("version"),
+                        "generated_at": m.get("generated_at"),
+                        "updated_at": m.get("generated_at"),
+                        "file_count": m.get("file_count", 0),
+                        "total_bytes": m.get("total_bytes", 0),
+                        "manifest_path": str(MANIFEST_PATH),
+                    }
+                )
+                return
+
+            if path == "/patch/manifest.json":
+                self._send_json(get_manifest())
+                return
+
+            if path.startswith("/patch/files/"):
+                rel = unquote(path[len("/patch/files/") :])
+                target = resolve_patch_file(rel)
+                if target is None:
+                    self._send_json({"ok": False, "error": "Patch file not found"}, status=404)
+                    return
+                size = target.stat().st_size
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Content-Length", str(size))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                with target.open("rb") as f:
+                    while True:
+                        chunk = f.read(256 * 1024)
+                        if not chunk:
+                            break
+                        self.wfile.write(chunk)
                 return
 
             self._serve_static(path)
@@ -411,6 +452,25 @@ def make_handler(ctx: ManagerContext):
                     self._send_json({"ok": False, "error": str(exc)}, status=400)
                 return
 
+            if path == "/api/patch/rebuild":
+                m = rebuild_manifest()
+                ctx.logs.append(
+                    "Manager",
+                    f"Rebuilt client patch manifest ({m.get('file_count', 0)} files, {m.get('total_bytes', 0)} bytes)",
+                    source="manager",
+                )
+                self._send_json(
+                    {
+                        "ok": True,
+                        "version": m.get("version"),
+                        "generated_at": m.get("generated_at"),
+                        "updated_at": m.get("generated_at"),
+                        "file_count": m.get("file_count", 0),
+                        "total_bytes": m.get("total_bytes", 0),
+                    }
+                )
+                return
+
             self._send_json({"ok": False, "error": f"Not found: {path}"}, status=404)
 
         def _handle_sse(self) -> None:
@@ -459,8 +519,18 @@ def make_handler(ctx: ManagerContext):
     return Handler
 
 
+class QuietThreadingHTTPServer(ThreadingHTTPServer):
+    """ThreadingHTTPServer that suppresses expected client keep-alive socket resets."""
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (ConnectionResetError, BrokenPipeError, ConnectionAbortedError)):
+            return
+        super().handle_error(request, client_address)
+
+
 def create_server(host: str = "127.0.0.1", port: int = 9090, ctx: ManagerContext | None = None) -> tuple[ThreadingHTTPServer, ManagerContext]:
     """Instantiate the ThreadingHTTPServer and its shared ManagerContext."""
     shared = ctx or ManagerContext()
-    httpd = ThreadingHTTPServer((host, port), make_handler(shared))
+    httpd = QuietThreadingHTTPServer((host, port), make_handler(shared))
     return httpd, shared

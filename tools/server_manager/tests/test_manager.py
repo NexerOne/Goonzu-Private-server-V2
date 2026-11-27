@@ -148,6 +148,30 @@ class HttpServerSmokeTests(unittest.TestCase):
             resp = conn.getresponse()
             resp.read()
             self.assertEqual(resp.status, 400)
+
+            # Patch server endpoints & traversal guard
+            conn.request("GET", "/api/patch/status")
+            resp = conn.getresponse()
+            pdata = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertTrue(pdata.get("ok"))
+
+            conn.request("POST", "/api/patch/rebuild", body=b"{}", headers={"Content-Type": "application/json"})
+            resp = conn.getresponse()
+            rdata = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertTrue(rdata.get("ok"))
+
+            conn.request("GET", "/patch/manifest.json")
+            resp = conn.getresponse()
+            mdata = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertIn("files", mdata)
+
+            conn.request("GET", "/patch/files/../tools/server_manager/config.py")
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 404)
             conn.close()
         finally:
             httpd.shutdown()
