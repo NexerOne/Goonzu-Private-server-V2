@@ -34,3 +34,7 @@ runtime/GameServer/Config/LiveTelemetry.json*
 runtime/**/*.bak
 runtime/MasterServer/20*.txt
 runtime/**/ProcessLog.txt
+
+# Python
+__pycache__/
+*.pyc
