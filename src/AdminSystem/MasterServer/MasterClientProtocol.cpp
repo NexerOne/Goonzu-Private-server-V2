@@ -460,13 +460,26 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 			}
 
 
+			// Handle local MasterServer hot-reload request from Unified Server Manager
+			if( _stricmp(pSession->m_szIP, "127.0.0.1") == 0 && _stricmp(pRecvMsg->order, "/reload_master") == 0 )
+			{
+				g_AccessInfo.ReadFromFile();
+				g_versioninfo.ReadFromFile();
+				printf("[MasterServer] Reloaded accessip.txt and versioninfo.txt\n");
+				break;
+			}
+
 			cClient *pClient = g_mcp.m_SF.GetPerson(uiCharID);
-			if( pClient == NULL || pClient->m_nMasterLevel < 102)		break;
+			BOOL bLocalTrusted = (_stricmp(pSession->m_szIP, "127.0.0.1") == 0);
+			if( !bLocalTrusted && (pClient == NULL || pClient->m_nMasterLevel < 102) )		break;
 
-			// 전송할 게임 서버
 			ITZSession* pGameServer = g_sp.GetGameServerSession(pRecvMsg->siWorldId);
+			if( pGameServer == NULL || pGameServer->GetState() != SESSION_STATE_ESTABLISHED )
+			{
+				printf("[MasterServer] GMOrder skipped (%s): GameServer world %d not connected\n", pRecvMsg->order, pRecvMsg->siWorldId);
+				break;
+			}
 
-			// 전송
 			sRequest_GMOrder sendMsg( pRecvMsg->order ,uiCharID, pRecvMsg->siWorldId);
 			pGameServer->GetSendBuffer()->Write((BYTE *)&sendMsg);
 		}

@@ -4779,6 +4779,7 @@ BOOL cltServer::ServerAction()
 #endif //_SERVER	`
 		//----------------------------------------------------------------
 
+		ExportLiveTelemetry();
 		return TRUE;
 }
 
@@ -7559,6 +7560,33 @@ pclNoticeManager->OnOffLogInNotice();
 		pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
 
 	}
+	else if(_tcscmp(cmd, TEXT("/reload")) == 0)
+	{
+		TCHAR szTarget[64] = {0,};
+		_stscanf(&szOrder[1], TEXT("%s %63s"), order, szTarget);
+		if (szTarget[0] == 0) StringCchCopy(szTarget, 64, TEXT("all"));
+
+		BOOL bAll = (_tcsicmp(szTarget, TEXT("all")) == 0);
+		SI32 siReloaded = 0;
+		if (bAll || _tcsicmp(szTarget, TEXT("boxitem")) == 0)
+		{
+			if (m_pclBoxItemMgr) { m_pclBoxItemMgr->LoadBoxItemInfo(); siReloaded++; }
+		}
+		if (bAll || _tcsicmp(szTarget, TEXT("reward")) == 0)
+		{
+			if (pclRewardMgr) { pclRewardMgr->LoadRewardList(); siReloaded++; }
+		}
+		if (bAll || _tcsicmp(szTarget, TEXT("kingguri")) == 0)
+		{
+			if (pclGoonzuKingGuriEventManager) { pclGoonzuKingGuriEventManager->LoadData(); siReloaded++; }
+		}
+		if (bAll || _tcsicmp(szTarget, TEXT("global")) == 0)
+		{
+			if (LoadGlobalValue()) { siReloaded++; }
+		}
+		if (siReloaded == 0) return FALSE;
+		pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("HotReload:[%s] sections=%d"), szTarget, siReloaded);
+	}
 	else
 	{
 		return FALSE;
@@ -7578,6 +7606,107 @@ pclNoticeManager->OnOffLogInNotice();
 #endif //_SERVER
 		//----------------------------------------------------------------
 		return TRUE;
+}
+
+static void AppendJsonEscaped( FILE* fp, const char* src )
+{
+	if( !fp ) return;
+	fputc( '"', fp );
+	if( src )
+	{
+		for( const unsigned char* p = (const unsigned char*)src; *p; ++p )
+		{
+			unsigned char c = *p;
+			if( c == '"' ) fputs( "\\\"", fp );
+			else if( c == '\\' ) fputs( "\\\\", fp );
+			else if( c == '\b' ) fputs( "\\b", fp );
+			else if( c == '\f' ) fputs( "\\f", fp );
+			else if( c == '\n' ) fputs( "\\n", fp );
+			else if( c == '\r' ) fputs( "\\r", fp );
+			else if( c == '\t' ) fputs( "\\t", fp );
+			else if( c < 0x20 ) fprintf( fp, "\\u%04x", (unsigned int)c );
+			else fputc( c, fp );
+		}
+	}
+	fputc( '"', fp );
+}
+
+void cltServer::ExportLiveTelemetry()
+{
+#ifdef _SERVER
+	static DWORD s_dwLastTelemetryTick = 0;
+	DWORD dwNow = GetTickCount();
+	if( s_dwLastTelemetryTick != 0 && (dwNow - s_dwLastTelemetryTick) < 2000 )
+		return;
+	s_dwLastTelemetryTick = dwNow;
+
+	sGameServerRefreshInfo snap;
+	if( pRefreshInfo )
+	{
+		blockRefresh();
+		snap = *pRefreshInfo;
+		unblockRefresh();
+	}
+
+	FILE* fp = fopen( "Config\\LiveTelemetry.json.tmp", "wb" );
+	if( !fp ) return;
+
+	SI32 maintState = pclFrontAuthProcess ? pclFrontAuthProcess->m_refreshInfo.state : -1;
+	fprintf( fp, "{\n" );
+	fprintf( fp, "  \"timestamp_ms\": %lu,\n", (unsigned long)dwNow );
+	fprintf( fp, "  \"pid\": %lu,\n", (unsigned long)GetCurrentProcessId() );
+	fprintf( fp, "  \"server_unique\": %d,\n", (int)siServerUnique );
+	fprintf( fp, "  \"frame\": %lu,\n", (unsigned long)GetFrame() );
+	fprintf( fp, "  \"fps\": %u,\n", (unsigned int)snap.usFPS );
+	fprintf( fp, "  \"db_latency\": %u,\n", (unsigned int)snap.usDBLatency );
+	fprintf( fp, "  \"db_init_complete\": %s,\n", bCompleteDBInitAll ? "true" : "false" );
+	fprintf( fp, "  \"maintenance_state\": %d,\n", (int)maintState );
+	fprintf( fp, "  \"bonus_exp\": %s,\n", bBonusTimeSwitch ? "true" : "false" );
+	fprintf( fp, "  \"bonus_make\": %s,\n", bBonus2TimeSwitch ? "true" : "false" );
+	fprintf( fp, "  \"user_count\": %u,\n", (unsigned int)snap.usCurrentUserNum );
+	fprintf( fp, "  \"max_user_count\": %u,\n", (unsigned int)snap.usMaxUserNum );
+	fprintf( fp, "  \"npc_count\": %u,\n", (unsigned int)snap.usCurrentNPCNum );
+	fprintf( fp, "  \"front_connected\": %s,\n", snap.usFrontServerConnection ? "true" : "false" );
+	fprintf( fp, "  \"auth_connected\": %s,\n", snap.usAuthServerConnection ? "true" : "false" );
+	fprintf( fp, "  \"db_connected\": %s,\n", snap.usDBManagerConnection ? "true" : "false" );
+	fprintf( fp, "  \"players\": [" );
+
+	if( pclCM )
+	{
+		bool first = true;
+		SI32 index = 0;
+		SI32 id = 0;
+		while( (id = pclCM->GetCharOrder(index)) != 0 )
+		{
+			index++;
+			if( !pclCM->IsValidID(id) || !IsPC(id) ) continue;
+			cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
+			if( !pclchar || !pclchar->IsValidConnection() || !pclchar->pclCI ) continue;
+
+			const char* pszIp = (pclchar->GetSession() && pclchar->GetSession()->m_szIP) ? pclchar->GetSession()->m_szIP : "";
+			if( !first ) fputc( ',', fp );
+			first = false;
+			fprintf( fp, "\n    {\"char_id\": %d, \"person_id\": %d, \"name\": ", (int)id, (int)pclchar->pclCI->GetPersonID() );
+			AppendJsonEscaped( fp, pclchar->GetName() );
+			fprintf( fp, ", \"account_id\": " );
+			AppendJsonEscaped( fp, pclchar->pclCI->clBI.szAccountID );
+			fprintf( fp, ", \"level\": %d, \"map_index\": %d, \"x\": %d, \"y\": %d, \"money\": %I64d, \"gm_level\": %d, \"ip\": ",
+				(int)pclchar->pclCI->clIP.GetLevel(),
+				(int)pclchar->GetMapIndex(),
+				(int)pclchar->GetX(),
+				(int)pclchar->GetY(),
+				(__int64)pclchar->pclCI->clIP.GetMoney(),
+				(int)pclchar->GetGameMasterLevel()
+			);
+			AppendJsonEscaped( fp, pszIp );
+			fputc( '}', fp );
+		}
+	}
+
+	fprintf( fp, "\n  ]\n}\n" );
+	fclose( fp );
+	MoveFileExA( "Config\\LiveTelemetry.json.tmp", "Config\\LiveTelemetry.json", MOVEFILE_REPLACE_EXISTING );
+#endif
 }
 
 void cltServer::RestartTradeServer()

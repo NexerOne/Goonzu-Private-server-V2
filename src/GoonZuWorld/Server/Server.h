@@ -1043,6 +1043,7 @@ public:
 	void Create();
 
 	BOOL GMOrder( TCHAR *pOrder );
+	void ExportLiveTelemetry();
 	void RestartTradeServer();
 
 	//----------------------------------------

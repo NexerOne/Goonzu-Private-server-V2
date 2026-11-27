@@ -24,10 +24,57 @@ AgentServerProtocol g_asp;
 SessionList			g_sessionList;
 
 
+static volatile BOOL g_bHeadlessShutdown = FALSE;
+static HANDLE g_hShutdownEvent = NULL;
+
+static BOOL WINAPI GoonZuConsoleCtrlHandler( DWORD dwCtrlType )
+{
+	switch( dwCtrlType )
+	{
+	case CTRL_C_EVENT:
+	case CTRL_BREAK_EVENT:
+	case CTRL_CLOSE_EVENT:
+	case CTRL_SHUTDOWN_EVENT:
+		g_bHeadlessShutdown = TRUE;
+		return TRUE;
+	default:
+		return FALSE;
+	}
+}
+
+static void InitHeadlessSupport( const char* pszServiceName )
+{
+	setvbuf( stdout, NULL, _IONBF, 0 );
+	setvbuf( stderr, NULL, _IONBF, 0 );
+	SetConsoleCtrlHandler( GoonZuConsoleCtrlHandler, TRUE );
+	char szEvt[ 64 ];
+	sprintf( szEvt, "Local\\GoonZuShutdown_%lu", GetCurrentProcessId() );
+	g_hShutdownEvent = CreateEventA( NULL, TRUE, FALSE, szEvt );
+	printf( "[%s] Starting (PID=%lu)\n", pszServiceName, GetCurrentProcessId() );
+}
+
+static BOOL IsShutdownSignaled()
+{
+	if( g_bHeadlessShutdown ) return TRUE;
+	if( g_hShutdownEvent && WaitForSingleObject( g_hShutdownEvent, 0 ) == WAIT_OBJECT_0 ) return TRUE;
+	return FALSE;
+}
+
+static void CleanupHeadlessSupport( const char* pszServiceName )
+{
+	printf( "[%s] Stopping cleanly...\n", pszServiceName );
+	if( g_hShutdownEvent )
+	{
+		CloseHandle( g_hShutdownEvent );
+		g_hShutdownEvent = NULL;
+	}
+}
+
 void main()
 {
 
 	// init 
+	InitHeadlessSupport( "ServerAgent" );
 	g_amp.Init();
 	g_asp.Init();
 
@@ -55,6 +102,7 @@ void main()
 
 	// console
 	while( bRun ) {
+		if( IsShutdownSignaled() ) { bRun = FALSE; break; }
 
 		Sleep( 10 );
 
@@ -81,6 +129,7 @@ void main()
 
 	}
 
+	CleanupHeadlessSupport( "ServerAgent" );
 	CloseHandle( g_hMainView );
 }
 

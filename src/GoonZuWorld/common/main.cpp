@@ -754,7 +754,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	// 클라이언트 객체를 만든다.
 	if(gamemode == 1)
 	{
-		ShowWindow(hwnd, SW_SHOWNORMAL );
+		ShowWindow(hwnd, (nCmdShow == SW_HIDE) ? SW_HIDE : SW_SHOWNORMAL );
 		UpdateWindow(hwnd);
 
 //----------------------------------------------------------------
@@ -945,6 +945,14 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	// Config 폴더 생성
 	CreateDirectory("Config", NULL);
 
+	HANDLE hServerStopEvent = NULL;
+	if (gamemode == 1)
+	{
+		char szEvtName[64];
+		sprintf(szEvtName, "Local\\GoonZuShutdown_%lu", GetCurrentProcessId());
+		hServerStopEvent = CreateEventA(NULL, TRUE, FALSE, szEvtName);
+	}
+
 	int i;
 	bool loop = true;
 	while( loop )
@@ -1025,6 +1033,17 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 			pclClient->ClientWinMain();
 		}
 
+		if (hServerStopEvent && WaitForSingleObject(hServerStopEvent, 0) == WAIT_OBJECT_0)
+		{
+			DestroyWindow(hwnd);
+			break;
+		}
+
+	}
+	if (hServerStopEvent)
+	{
+		CloseHandle(hServerStopEvent);
+		hServerStopEvent = NULL;
 	}
 
 	if ( g_hIMEDll )
