@@ -16,7 +16,7 @@
 #include "../CommonLogic/MsgType.h"
 
 extern cltCommonLogic* pclClient;
-extern gsiResolution;
+extern SI32 gsiResolution;
 
 
 CRouletteGameDlg::CRouletteGameDlg() :CDialogController()

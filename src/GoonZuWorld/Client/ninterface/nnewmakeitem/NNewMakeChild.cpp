@@ -452,7 +452,7 @@ void CNNewMakeChild::MaterialListViewMsgProc( CListView* pListView, SI16 ItemPos
 	CListView* m_pInventoryListView = ((CNNewInventory*) pclclient->m_pDialog[ NNEWINVENTORY_DLG])->m_pInventoryListView;
 	SI16 m_siCurrentInventoryIndex =((CNNewInventory*) pclclient->m_pDialog[ NNEWINVENTORY_DLG])->m_siCurrentInventoryIndex;
 
-	static TempCounter =0 ;
+	static int TempCounter =0 ;
 
 	switch( nEvent )
 	{
@@ -499,7 +499,7 @@ void CNNewMakeChild::ToolListViewMsgProc( CListView* pListView, SI16 ItemPos, UI
 	//	if( m_pInventoryListView == NULL )
 	//		return;
 
-	static TempCounter =0 ;
+	static int TempCounter =0 ;
 
 	switch( nEvent )
 	{

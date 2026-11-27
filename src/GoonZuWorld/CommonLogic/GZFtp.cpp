@@ -10,7 +10,7 @@
 
 GZFtpSendFuncPtr	cltGZFtp::m_sendfuncptr;
 GZFtpErrorHandler	cltGZFtp::m_errorhandler;
-GZFtpErrorHandler	cltGZFtp::m_recvcompletedfuncptr;
+GZFtpRecvCompleted	cltGZFtp::m_recvcompletedfuncptr;
 
 VOID	cltGZFtp::InitializeStaticVariable( GZFtpSendFuncPtr sendfuncptr, GZFtpErrorHandler errorhandler, GZFtpRecvCompleted recvcompletedfuncptr )
 {
@@ -64,7 +64,7 @@ DWORD	cltGZFtp::Initialize( GZFTPOpenMode mode, CHAR *pszFileName, CHAR *pszsend
 
 	case GZFTP_OPENMODE_RECV:
 		{
-			// ÆÄÀÏÀ» ¹Ş´Â°Ç Å¬¶óÀÌ¾ğÆ®´Ï±î Å¬¶óÀÌ¾ğÆ® ½Ã°£À» ¾´´Ù 
+			// íŒŒì¼ì„ ë°›ëŠ”ê±´ í´ë¼ì´ì–¸íŠ¸ë‹ˆê¹Œ í´ë¼ì´ì–¸íŠ¸ ì‹œê°„ì„ ì“´ë‹¤ 
 			cltClient* pclclient = (cltClient*)pclClient;
 
 			TCHAR	szFullFileNamePath[ MAX_PATH ];
@@ -75,7 +75,7 @@ DWORD	cltGZFtp::Initialize( GZFTPOpenMode mode, CHAR *pszFileName, CHAR *pszsend
 			sprintf( szFileNamePath, "recvfiles\\%s\\", pszsendername);
 			sprintf( szTempFileName, "%s.gma", pszsendername);
 
-			// µ¿ÀÏÇÑ ÆÄÀÏ¸íÀÌ ÀÖ³ª È®ÀÎ ÇÑ´Ù 	
+			// ë™ì¼í•œ íŒŒì¼ëª…ì´ ìˆë‚˜ í™•ì¸ í•œë‹¤ 	
 			WIN32_FIND_DATA FindData;
 			HANDLE hFind;
 			for ( SI32 sifileindex = 0 ; sifileindex< MAX_MACROACTION_SAMENAME_COUNT ; sifileindex++)
@@ -106,7 +106,7 @@ DWORD	cltGZFtp::Initialize( GZFTPOpenMode mode, CHAR *pszFileName, CHAR *pszsend
 			
 			m_recvinfo.state	=	GZFTP_RECVSTATE_INITIALIZING;
 
-			// ID¸¦ °áÁ¤ÇÑ´Ù.
+			// IDë¥¼ ê²°ì •í•œë‹¤.
 			m_dwID		=	GenerateID();
 		}
 
@@ -126,7 +126,7 @@ END:
 
 VOID	cltGZFtp::Free()
 {
-	// ±âÁ¸¿¡ ¹Ş´Â ÆÄÀÏÀÌ ÀÖ¾ú´Ù¸é »èÁ¦ÇÑ´Ù.
+	// ê¸°ì¡´ì— ë°›ëŠ” íŒŒì¼ì´ ìˆì—ˆë‹¤ë©´ ì‚­ì œí•œë‹¤.
 	if( m_openmode == GZFTP_OPENMODE_RECV )
 	{
 		if( m_recvinfo.state != GZFTP_RECVSTATE_RECV_COMPLETED )
@@ -386,7 +386,7 @@ DWORD	cltGZFtp::OpenInRecvMode( CHAR *pszFileName )
 
 	strcpy( m_szFileName, pszFileName );
 		
-	// ±âÁ¸¿¡ ÆÄÀÏÀÌ ÀÖÀ» ¼ö ÀÖÀ¸¹Ç·Î »èÁ¦ÇÑ´Ù.
+	// ê¸°ì¡´ì— íŒŒì¼ì´ ìˆì„ ìˆ˜ ìˆìœ¼ë¯€ë¡œ ì‚­ì œí•œë‹¤.
 	DeleteFile( m_szFileName );
 
 	if( MakeSureDirectoryPathExists( m_szFileName ) == FALSE )
@@ -405,12 +405,12 @@ VOID	cltGZFtp::OnSentPacketArrived( DWORD dwID )
 
 	m_sendinfo.bissending	=	false;
 
-	// ÃÖÁ¾ µ¥ÀÌÅÍ¸¦ ¸ğµÎ º¸³Â´Ù¸é ÇØÁ¦ÇÑ´Ù.
+	// ìµœì¢… ë°ì´í„°ë¥¼ ëª¨ë‘ ë³´ëƒˆë‹¤ë©´ í•´ì œí•œë‹¤.
 	if( m_sendinfo.ltotalbytes == m_sendinfo.lsentbytes )
 	{
 		if( m_sendinfo.bDeleteFile == TRUE )
 		{
-			// ¸¶Áö¸· ÆĞÅ¶±îÁö ¾ÈÁ¤ÀûÀ¸·Î °¬´Ù¸é ÆÄÀÏÀ» »èÁ¦ÇÑ´Ù.
+			// ë§ˆì§€ë§‰ íŒ¨í‚·ê¹Œì§€ ì•ˆì •ì ìœ¼ë¡œ ê°”ë‹¤ë©´ íŒŒì¼ì„ ì‚­ì œí•œë‹¤.
 			DeleteFile( m_szFileName );
 		}
 

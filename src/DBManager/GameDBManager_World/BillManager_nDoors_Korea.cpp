@@ -1,6 +1,7 @@
 #include "BillManager_nDoors_Korea.h"
 
-// [Á¾È£_NHN->NDOORS] Billing¸ğµâÀû¿ë
+#ifdef _KOREA
+// [ì¢…í˜¸_NHN->NDOORS] Billingëª¨ë“ˆì ìš©
 #include <comutil.h>
 #include <objbase.h>
 #import "bxpgincli.tlb" named_guids
@@ -11,6 +12,7 @@ using namespace BXPGCLILib;
 
 extern IPGTXCli *g_pIPGTXCli;
 extern IIPGCli	*g_plPGCli;
+#endif
 
 
 CBillManager_nDoors_Korea::CBillManager_nDoors_Korea()
@@ -25,7 +27,10 @@ CBillManager_nDoors_Korea::~CBillManager_nDoors_Korea()
 
 SI32 CBillManager_nDoors_Korea::GetUserCash(char*accountid,SI32*real,SI32*bonus,SI32*etc)
 {
-	// ÀÜ¾× Á¶È¸
+#ifndef _KOREA
+	return -1;
+#else
+	// ì”ì•¡ ì¡°íšŒ
 	CoInitialize(NULL);
 
 	IIPGCli *pIPGCli = NULL;
@@ -97,7 +102,7 @@ SI32 CBillManager_nDoors_Korea::GetUserCash(char*accountid,SI32*real,SI32*bonus,
 		return -5 ;
 	}
 
-	// Á¶È¸ ¼º°ø
+	// ì¡°íšŒ ì„±ê³µ
 	if ( result != NULL && !strcmp(result,"Success") )
 	{
 		*real = RealCash.intVal ;
@@ -110,11 +115,15 @@ SI32 CBillManager_nDoors_Korea::GetUserCash(char*accountid,SI32*real,SI32*bonus,
 
 	CoUninitialize();
 	return -2 ;
+#endif
 }
 
 SI32 CBillManager_nDoors_Korea::Get_Approve(char* accountid,SI32 *price,char*code, bool bGift)
 {
-	// ½ÂÀÎ ¿äÃ»
+#ifndef _KOREA
+	return -1;
+#else
+	// ìŠ¹ì¸ ìš”ì²­
 	IIPGCli *pIPGCli = NULL;
 
 	CoInitialize(NULL);
@@ -178,7 +187,7 @@ SI32 CBillManager_nDoors_Korea::Get_Approve(char* accountid,SI32 *price,char*cod
 		return -6 ;
 	}
 
-	// ½ÂÀÎ ¼º°ø
+	// ìŠ¹ì¸ ì„±ê³µ
 	if ( !strcmp(result,"Success") )
 	{
 		if ( tx_no.bstrVal != NULL )
@@ -204,11 +213,15 @@ SI32 CBillManager_nDoors_Korea::Get_Approve(char* accountid,SI32 *price,char*cod
 
 	CoUninitialize();
 	return -3 ;
+#endif
 }
 
 SI32 CBillManager_nDoors_Korea::ConfirmTX(char* accountid,SI32 price,char*code, bool bGift)
 {
-	// °áÁ¦ ¿äÃ»
+#ifndef _KOREA
+	return -1;
+#else
+	// ê²°ì œ ìš”ì²­
 	CoInitialize(NULL);
 
 	IIPGCli *pIPGCli = NULL;
@@ -279,7 +292,7 @@ SI32 CBillManager_nDoors_Korea::ConfirmTX(char* accountid,SI32 price,char*code, 
 		return -6 ;
 	}
 
-	// Ãâ±İ ¼º°ø
+	// ì¶œê¸ˆ ì„±ê³µ
 	if ( result != NULL && !strcmp(result,"Success") )
 	{
 		CoUninitialize();
@@ -288,11 +301,15 @@ SI32 CBillManager_nDoors_Korea::ConfirmTX(char* accountid,SI32 price,char*code, 
 
 	CoUninitialize();
 	return -2 ;
+#endif
 }
 
 SI32 CBillManager_nDoors_Korea::GetUsePkgCash(char*accountid,SI32*eventmoney) 
 {
-	// ÀÌº¥Æ® ÀÜ¾× Á¶È¸
+#ifndef _KOREA
+	return -1;
+#else
+	// ì´ë²¤íŠ¸ ì”ì•¡ ì¡°íšŒ
 	CoInitialize(NULL);
 
 	IPGTXCli *pIPGTXCli = NULL;
@@ -314,7 +331,7 @@ SI32 CBillManager_nDoors_Korea::GetUsePkgCash(char*accountid,SI32*eventmoney)
 	_variant_t user_no,company_cd,user_id,pkg_no,pkgRemainAmt;
 	_variant_t ret_val,ret_message;
 
-	/*	// SBS¶ó¸é
+	/*	// SBSë¼ë©´
 	if( usertype == 1 )
 	{
 	menu_id.SetString("000000131700000000010000000001");
@@ -365,7 +382,7 @@ SI32 CBillManager_nDoors_Korea::GetUsePkgCash(char*accountid,SI32*eventmoney)
 		return -5 ;
 	}
 
-	// Á¶È¸ ¼º°ø
+	// ì¡°íšŒ ì„±ê³µ
 	if ( result != NULL && !strcmp(result,"Success") )
 	{
 		*eventmoney = pkgRemainAmt.intVal ;
@@ -376,5 +393,5 @@ SI32 CBillManager_nDoors_Korea::GetUsePkgCash(char*accountid,SI32*eventmoney)
 
 	CoUninitialize();
 	return -2 ;
-
+#endif
 }

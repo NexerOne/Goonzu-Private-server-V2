@@ -1,8 +1,8 @@
 //---------------------------------
-// 2003/5/17 ±èÅÂ°ï
+// 2003/5/17 ê¹€íƒœê³¤
 //---------------------------------
 
-// ¼­¹ö¿Í Å¬¶óÀÌ¾ğÆ® µî¿¡¼­ °øÅäÀÀ·Î »ç¿ëÇÏ´Â Define
+// ì„œë²„ì™€ í´ë¼ì´ì–¸íŠ¸ ë“±ì—ì„œ ê³µí† ì‘ë¡œ ì‚¬ìš©í•˜ëŠ” Define
 
 #ifndef _COMMONHEADER_H
 #define _COMMONHEADER_H
@@ -64,34 +64,34 @@
 
 class cGMClient;
 
-//KHY - 0318 - NHNChina´Â ÀÏ´Ü 100·¹º§ Á¦ÇÑÀÌ´Ù.
+//KHY - 0318 - NHNChinaëŠ” ì¼ë‹¨ 100ë ˆë²¨ ì œí•œì´ë‹¤.
 #if _NHN_CHINA 
-	#define MAX_EXPTABLE_LEVEL					100			// °æÇèÄ¡ Å×ÀÌºíÀÇ ÃÖ°í ´Ü°è
-	#define MAX_CHARACTER_LEVEL					100			// Ä³¸¯ÅÍ ·¹º§ÀÇ ´Ü°è. 
+	#define MAX_EXPTABLE_LEVEL					100			// ê²½í—˜ì¹˜ í…Œì´ë¸”ì˜ ìµœê³  ë‹¨ê³„
+	#define MAX_CHARACTER_LEVEL					100			// ìºë¦­í„° ë ˆë²¨ì˜ ë‹¨ê³„. 
 #else
-	#define MAX_EXPTABLE_LEVEL					120			// °æÇèÄ¡ Å×ÀÌºíÀÇ ÃÖ°í ´Ü°è
-	#define MAX_CHARACTER_LEVEL					120			// Ä³¸¯ÅÍ ·¹º§ÀÇ ´Ü°è. 
+	#define MAX_EXPTABLE_LEVEL					120			// ê²½í—˜ì¹˜ í…Œì´ë¸”ì˜ ìµœê³  ë‹¨ê³„
+	#define MAX_CHARACTER_LEVEL					120			// ìºë¦­í„° ë ˆë²¨ì˜ ë‹¨ê³„. 
 #endif
 
-#define MAX_GUILD_LEVEL						100			// ±æµå ·¹º§ÀÇ ´Ü°è. 
-#define MAX_FAME_LEVEL						100			// ¸í¼ºµî±ŞÀÇ ´Ü°è.
+#define MAX_GUILD_LEVEL						100			// ê¸¸ë“œ ë ˆë²¨ì˜ ë‹¨ê³„. 
+#define MAX_FAME_LEVEL						100			// ëª…ì„±ë“±ê¸‰ì˜ ë‹¨ê³„.
 
-#define MAX_MACROACTION_SAMENAME_COUNT		1000		// ¸ÅÅ©·Î ¾×¼ÇÀ» ¹ŞÀ»¶§ ÃÖ´ë 1000°³ ±îÁö µ¿ÀÏ ÄÉ¸¯ ³×ÀÓÀ¸·Î ÆÄÀÏÀ» ÀúÀå ÇÒ¼ö ÀÖ´Ù .
+#define MAX_MACROACTION_SAMENAME_COUNT		1000		// ë§¤í¬ë¡œ ì•¡ì…˜ì„ ë°›ì„ë•Œ ìµœëŒ€ 1000ê°œ ê¹Œì§€ ë™ì¼ ì¼€ë¦­ ë„¤ì„ìœ¼ë¡œ íŒŒì¼ì„ ì €ì¥ í• ìˆ˜ ìˆë‹¤ .
 
 typedef NSafeTArray< NSafeTArray<SI64, 3>, MAX_EXPTABLE_LEVEL >		ExpTable;
 typedef NSafeTArray< NSafeTArray<SI64, 3>, MAX_FAME_LEVEL >			FameExpTable;
 
-#define MAXORG(level)	(25 + (level) / 2)			// ·¹º§¿¡ µû¸¥ ±â°üÀÇ ÃÖ´ë Çã¿ë ¹üÀ§. 
+#define MAXORG(level)	(25 + (level) / 2)			// ë ˆë²¨ì— ë”°ë¥¸ ê¸°ê´€ì˜ ìµœëŒ€ í—ˆìš© ë²”ìœ„. 
 
-//#define NAME  "±ºÁÖ"
-//#define TITLE "±ºÁÖ"
+//#define NAME  "êµ°ì£¼"
+//#define TITLE "êµ°ì£¼"
 
 #define ITEMUNIQUE(a)			(a)
 #define FOUNIQUE(a)				(a)
 #define QUESTUNIQUE(a)			(a)
 
 //-------------------------------------------------------------
-// ¼­ºñ½º Áö¿ª ( 16Áø¼ö·Î Ã³¸®ÇØ¼­ Á¶ÇÕÀÌ °¡´ÉÇÏ°Ô ÇÑ´Ù )
+// ì„œë¹„ìŠ¤ ì§€ì—­ ( 16ì§„ìˆ˜ë¡œ ì²˜ë¦¬í•´ì„œ ì¡°í•©ì´ ê°€ëŠ¥í•˜ê²Œ í•œë‹¤ )
 //-------------------------------------------------------------
 const SI32 ConstServiceArea_Invalid		= 0x80000000;
 
@@ -109,9 +109,9 @@ const SI32 ConstServiceArea_DEV			= 0x00000100;
 const SI32 ConstServiceArea_All			= 0x7FFFFFFF;
 
 //-------------------------------------------------------------
-// ±¹°¡ ½ºÀ§Ä¡ - Started by LEEKH
+// êµ­ê°€ ìŠ¤ìœ„ì¹˜ - Started by LEEKH
 //-------------------------------------------------------------
-const SI32 ConstSwitch_TextEncryption	= ConstServiceArea_Japan | ConstServiceArea_Taiwan | ConstServiceArea_China | ConstServiceArea_Korea | ConstServiceArea_English | ConstServiceArea_USA | ConstServiceArea_NHNChina | ConstServiceArea_EUROPE;	//KHY - 0809 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+const SI32 ConstSwitch_TextEncryption	= ConstServiceArea_Japan | ConstServiceArea_Taiwan | ConstServiceArea_China | ConstServiceArea_Korea | ConstServiceArea_English | ConstServiceArea_USA | ConstServiceArea_NHNChina | ConstServiceArea_EUROPE;	//KHY - 0809 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 const SI32 ConstSwitch_NewLog			= ConstServiceArea_Taiwan | ConstServiceArea_China | ConstServiceArea_Korea | ConstServiceArea_English | ConstServiceArea_USA | ConstServiceArea_Japan | ConstServiceArea_NHNChina | ConstServiceArea_EUROPE;	// ConstServiceArea_All
 
 enum SWITCH_COUNTRY
@@ -218,103 +218,103 @@ enum SWITCH_COUNTRY
 	Switch_ClickAndDrop					,
 	Switch_TutorialVillage				,
 	Switch_PartyHall					,
-	Switch_PirateShip					,		// [¿µÈÆ] ÇØÀû¼± : ÆÄÆ¼ÀÎ´ø ½ºÀ§Ä¡
-	Switch_PCRoom						,		// [°­Çü] PC¹æ ¼³Á¤ - Å×½ºÆ® ¿ë
-	Switch_UseDayPlusRevitalize			,		// [°­Çü] ±â°£¿¬ÀåÀÇ µ¹ °³¼± - ¸íÇ°°ú È£Ç°µµ ±â°£¿¬ÀåÀÌ °¡´É
-	Switch_CharStatusReform				,		// [Áø¼º] Ä³¸¯ÅÍ Á¤º¸Ã¢ º¯°æ. 2008-3-24	Z
-	Switch_SpecialPersonShop			,		// [Áø¼º] ¹ĞºÀ ÇÁ¸®¹Ì¾ö »óÁ¡. 2008-3-25	
-	Switch_HealthAddChange				,		// KHY - 0325 - Çï½º Àû¿ë ½ºÀ§Ä¡.
-	Switch_Event_Monster_Attack			,		// [Áø¼º] ¸¶À» ÀÌº¥Æ® - ¸ó½ºÅÍ ½À°İ. 2008-3-26	
-	Switch_BigItemModify				,		// [°­Çü] ´ë¹Ú ½Ã½ºÅÛ °³Æí
-	Switch_MakeItemEXP					,		// [°­Çü] Á¦Á¶ °æÇèÄ¡ °³Æí
-	Switch_MarketBuyNew					,		// [Áø¼º] ¾ÆÀÌÅÛ ±¸ÀÔÃ¢ »õ·Î º¯°æ.
-	Switch_GongZoArmorPercent			,		// [°­Çü] ¹éÀÛ - ¹æ¾î±¸ Á¦Á¶ ÆÛ¼¾Æ® Ãß°¡
-	Switch_Izo_TinTinPercent			,		// [°­Çü] ÀÚÀÛ - ¾ÆÀÌÅÛ µî·Ï ¼ö¼ö·á
-	Switch_SummonReform					,		// [Áø¼º] Ä³¸¯ÅÍ Á¤º¸Ã¢ º¯°æ. 2008-3-24
-	Switch_FishFarmMineChange			,		// [Ãá±â] Ã¤±¤,³ó°æ,³¬½Ã º¯°æ. 2008.04.15
-	Switch_FindInfo						,		// [¼º¿õ] Á¤º¸Ã¢ °Ë»ö ±â´É 
-	Switch_BlackArmyTicket				,		// [¼º¿õ] ÈæÀÇ±º´Ü Áö·É¼­ ±¹°¡ÄÚµå Ãß°¡
-	Switch_NoPayBack					,		// [¼º¿õ] Ã»¾àÃ¶È¸¹®ÀÚ Ãß°¡.
-	Switch_PopupCheck					,		// [Áø¼º] ÆË¾÷Ã¢ ¶ç¿ì±â.
-	Switch_Event_Hunt_Reform			,		// [Áø¼º] ¸¶À»ÀÌº¥Æ® Å°¸Ş¶ó ¸ó½ºÅÍ ·¹º§ º¯°æ.
-	Switch_Notice_Separate				,		// [Áø¼º] °øÁö ºĞ¸®. 2008-6-2
-	Switch_Char_Option					,		// [¼º¿õ] ÄÉ¸¯ÅÍ¿É¼ÇÁ¤º¸ÀúÀå.( 2008-06-03 Ã¤ÆÃÃ¢ Á¤º¸ºĞ¸® Ãß°¡ )
-	Switch_Hero_Bronze_Statue			,		// [Áø¼º] ¿µ¿õÀÇ µ¿»ó ¸¶À» ÀÌº¥Æ®. => 2008-6-9
-	Switch_Summon_Separate				,		// [Áø¼º] ¼ÒÈ¯¼ö Å×ÀÌºí ºĞ¸®. 2008-6-10
-	Switch_Show_MapName					,		// [¿µÈÆ] ¸Ê ÀÌµ¿½Ã ¸Ê ÀÌ¸§ º¸¿©ÁÖ±â (2008.06.19)
-	Switch_Server_Event					,		// [Áø¼º] ¼­¹ö ÀÌº¥Æ® 2008-6-20
-	Switch_Artifact_Reform				,		// [Áø¼º] ¾ÆÆ¼ÆåÆ® °³Æí. => 2008-7-9
-	Switch_DestroyDropItem				,		// [¼º¿õ] ¾ÆÀÌÅÛ Drop½Ã ¾ÆÀÌÅÛ ÆÄ±«
-	Switch_ChangeHouseList				,		// [Ãá±â] Ã¢°í ÀÎÅÍÆäÀÌ½º °³Æí (08.07.10)
-	Switch_Summon_Market				,		// [Áø¼º] ¼ÒÈ¯¼ö °Å·¡¼Ò. => 2008-7-15
-	Switch_MarketConditions 			,		// [Èñ¿µ] ½Ã¼¼È®ÀÎ  2008-07-18
-	Switch_Summon_EquipSton				,		// [¼º¿õ] ¼ÒÈ¯¼ö ¹«±â ÀåÂø¼®
-	Switch_Summon_StaminaCharge			,		// [Ãá±â] ¼ÒÈ¯¼ö ½ºÅÂÀÌÅÍ½º Ãß°¡
-	Switch_Guild_DestroyOverMOnth		,		// [¼º¿õ] ÇÑ´ŞÀÌ»ó ¹ÌÈ°µ¿ ±æµå »èÁ¦ 
-	Switch_Postoffice_Group_Message		,		// [Áø¼º] ¿ìÃ¼±¹ ´ÜÃ¼ ¸Ş½ÃÁö º¸³»±â. => 2008-8-4
-	Switch_Guild_GuildMaster_Change		,		// [¼º¿õ] ±æµå ¸¶½ºÅÍ À§ÀÓ ½Ã½ºÅÛ
-	Switch_QuestInfoDlg_Renewal			,		// [¿µÈÆ] Äù½ºÆ® ¾Ë¸²Ã¢ ¸®´º¾ó
-	Switch_ShowQuestNotice				,		// [¿µÈÆ] Äù½ºÆ® °øÁöÃ¢
-	Switch_Homepage_link				,		// [Èñ¿µ] È¨ÆäÀÌÁö ¸µÅ© ½Ã½ºÅÛ.
-	Switch_FourLeaf						,		// [Áø¼º] ±ºÁÖ ÀÓ±âº° ³×ÀÙÅ©·Î¹ö ¼³Á¤. => 2008-8-14 
-	Switch_SummonHouse					,		// [¼º¿õ] ¼ÒÈ¯¼ö º¸°ü 
-	Switch_Gacha_Reform					,		// [Áø¼º] °¡Â÷ °³Æí. 
-	Switch_Mykey						,		// [Áø¼º] ³ª¸¸ÀÇ ¸Ş´º.	=> 2008-9-3
-	Switch_HalloweenEvent				,		// [¼º¿õ] ÇÒ·ÎÀ© ÀÌº¥Æ®
-	Switch_MudangPresent				,		// [Èñ¿µ] ¼±¹«´çÀÇ ¼±¹°.
-	Switch_Trade_Renewal				,		// [¿µÈÆ] ¹«¿ª °³Æí
-	Switch_GlobalItemMall_Limit			,		// [°­Çü] ±Û·Î¹ú ¾ÆÀÌÅÛ ¸ô ·¹º§Á¦ÇÑ
-	Switch_EditWordBreak				,		// [¼º¿õ] ¿¡µğÅÍ ´ÙÀÌ¾ó·Î±× ÄÁÆ®·Ñ ÀÚµ¿ WORDBREAKÀû¿ë
-	Switch_GameTip						,		// [Áø¼º] °ÔÀÓ ÆÁ.
-	Switch_Helper						,		// [Áø¼º] µµ¿ì¹Ì.
-	Switch_Teacher_Reform				,		// [Áø¼º] ½º½Â,Á¦ÀÚ °³Æí.
-	Switch_SystemMarketSell				,		// [Áø¼º] ½Ã½ºÅÛ¿¡¼­ ½ÃÀå¿¡ Àåºñ ÆÇ¸Å.
-	Switch_IKillU						,		// [¼º¿õ] °³ÀÎ°£PVP½Ã½ºÅÛ
-	Switch_PVP_League					,		// [¿µÈÆ] PVP ¸®±×
-	Switch_Set_Item_Add					,		// [Áø¼º] ¼¼Æ® ¾ÆÀÌÅÛ Ãß°¡.
-	Switch_Elixir						,		// [Áø¼º] ¿¤¸¯¼­.
-	Switch_ValenTineWar					,		// [¼º¿õ] ¹ß·»Å¸ÀÎµ¥ÀÌ ÀüÀï 
-	Switch_NewMarket					,		// [Áø¼º] ÅëÇÕ¸¶ÄÏ.
-	Switch_ManufactureInfluenceLuck		,		// [¿µÈÆ] Á¦Á¶½Ã¿¡ ¼ÕÀçÁÖ ´ë½Å¿¡ Çà¿îÀ¸·Î º¯°æµÈ´Ù
-	Switch_MakeFoodHealEXP				,		// [¿µÈÆ] À½½Ä/¾à Á¦Á¶°æÇèÄ¡ º¯°æ(½ºÀ§Ä¡°¡ ÄÑÁ®ÀÖ¾îµµ À½½Ä/¾àÀÌ ¾Æ´Ï¸é ±âÁ¸ °æÇèÄ¡ °ø½ÄÀ¸·Î)
-	Switch_WeaponSkill					,		// [¿µÈÆ] ÀüÅõÇâ»ó¼ú
-	Switch_NewGuildHuntMapWar			,		// [¼º¿õ] »õ·Î¿î ±æµå »ç³ÉÅÍ ½ÅÃ» 2009-03-24
-	Switch_PeriodItem					,		// [Á¾È£] ItemMall°ü·Ã Á¤º¸ »Ñ·ÁÁÖ´ø°÷ => (BUFF & Service °ü·Ã) ±â°£ ¾ÆÀÌÅÛ Á¤º¸·Î º¯°æ  
-	Switch_CarryOverGacha				,		// [¿µÈÆ] ÀÌ¿ù °¡Ã­(Switch_Gacha_Reform ½ºÀ§Ä¡ º¸´Ù ¿ì¼± ¼øÀ§·Î Ã³¸®µÊ)
-	Switch_Avatar_artisan				,		// [Á¾È£] ¾Æ¹ÙÅ¸ ÀåÀÎ Ãß°¡
-	Switch_TreasureEvent				,		// [¼º¿õ] º¸¹°Ã£±â ÀÌº¥Æ®
-	Switch_WeddingSystem				,		// [¿µÈÆ] °áÈ¥ ½Ã½ºÅÛ
-	Switch_ItemExplain2					,		// [Á¾È£] ¾ÆÀÌÅÛ ¼³¸í2
-	Switch_BalanceCurrency				,		// [Á¾È£] ÅëÈ­·® Á¶Àı
-	Switch_SoulGuard					,		// [¿µÈÆ] ¼öÈ£Á¤·É
-	Switch_We_Are_Family				,		// [¼º¿õ] °áÈ¥ ½Ã½ºÅÛ
-	Switch_GACHA_RAREITEM_CHANGE		,		// [¼º¿õ] °¡Â÷ ·¹¾î¾ÆÀÌÅÛ º¯°æ 
-	Switch_Durability			 		,		// [¼º¿õ] ³»±¸µµ Ç¥½Ã - Áß±¹¸¸ »ç¿ë ÇÏ±â À§ÇØ¼­ 
-	Switch_10MonthEvent_RacoonDodge		,		// [¼º¿õ] ¶óÄï ÇÇÇÏ±â ÀÌº¥Æ® [ 10¿ù ÀÌº¥Æ® ]
-	Switch_NewDurability			 	,		// [°­Çü] ½Å ³»±¸µµ ½Ã½ºÅÛ - ±âÁ¸ ½Ã½ºÅÛ ÄÚµå¸¦ È°¿ëÇÏ¿© °³¹ßÇÔ.
-	Switch_BokBulBok					,		// [Áö¿¬] º¹ºÒº¹ °ÔÀÓ. (2009.08.03)
-	Switch_GawiBawiBo					,		// [Á¾È£] ÃàÁ¦-°¡À§¹ÙÀ§º¸
-	Switch_SummonTramsform				,		// [Áø¼º] ¼ÒÈ¯¼ö º¯½Å.
-	Switch_Dormancy						,		// [±âÇü] ÈŞ¸é °èÁ¤ ½Ã½ºÅÛ.
-	Switch_Festival_Food				,		// [Áø¼º] ÃàÁ¦ À½½Ä.
-	Switch_SkillBook					,		// [Áø¼º] ½ºÅ³ºÏ.
-	Switch_CharHouse					,		// [¿µÈÆ] Ä³¸¯ÅÍ º¸°ü¼Ò
-	Switch_RaccoonEvent_Change_Goonzu	,		// [¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ 2009-10
-	Switch_BattleRoyal					,		// [±âÇü] ¹èÆ²·Î¾â
-	Switch_NewYearEvent_2010			,		// [Áö¿¬] 2010½Å³âÀÌº¥Æ®.
-	Switch_PartyQuest_PartyMatching		,		// [Áö¿¬] ÃÊº¸ÀÚ ÆÄÆ¼ Äù½ºÆ® ½Ã½ºÅÛ(ÆÄÆ¼¸ÅÄª).
-	Switch_ValentineDayEvent			,		// [±âÇü] ¹ß·»Å¸ÀÎµ¥ÀÌÀÌº¥Æ®
-	Switch_Change_manufacture_request_interface,// [¼º¿õ] Á¦Á¶ ÀÇ·Ú ÀÎÅÍÆäÀÌ½º °³¼±
-	Switch_PKHuntMap_Change_Info,				// [¼º¿õ] pk »ç³ÉÅÍ »ç¾ç º¯°æ 
-	Switch_Go_RaccoonWorld,						// [¼º¿õ] ¶óÄï¿ùµå ÀÌµ¿ º¯°æ 
-	Switch_LevelLimitBox,						// [¼º¿õ] *Áß±¹¿ë* ·¹º§Á¦ÇÑ º¸»ó »óÀÚ 
+	Switch_PirateShip					,		// [ì˜í›ˆ] í•´ì ì„  : íŒŒí‹°ì¸ë˜ ìŠ¤ìœ„ì¹˜
+	Switch_PCRoom						,		// [ê°•í˜•] PCë°© ì„¤ì • - í…ŒìŠ¤íŠ¸ ìš©
+	Switch_UseDayPlusRevitalize			,		// [ê°•í˜•] ê¸°ê°„ì—°ì¥ì˜ ëŒ ê°œì„  - ëª…í’ˆê³¼ í˜¸í’ˆë„ ê¸°ê°„ì—°ì¥ì´ ê°€ëŠ¥
+	Switch_CharStatusReform				,		// [ì§„ì„±] ìºë¦­í„° ì •ë³´ì°½ ë³€ê²½. 2008-3-24	Z
+	Switch_SpecialPersonShop			,		// [ì§„ì„±] ë°€ë´‰ í”„ë¦¬ë¯¸ì—„ ìƒì . 2008-3-25	
+	Switch_HealthAddChange				,		// KHY - 0325 - í—¬ìŠ¤ ì ìš© ìŠ¤ìœ„ì¹˜.
+	Switch_Event_Monster_Attack			,		// [ì§„ì„±] ë§ˆì„ ì´ë²¤íŠ¸ - ëª¬ìŠ¤í„° ìŠµê²©. 2008-3-26	
+	Switch_BigItemModify				,		// [ê°•í˜•] ëŒ€ë°• ì‹œìŠ¤í…œ ê°œí¸
+	Switch_MakeItemEXP					,		// [ê°•í˜•] ì œì¡° ê²½í—˜ì¹˜ ê°œí¸
+	Switch_MarketBuyNew					,		// [ì§„ì„±] ì•„ì´í…œ êµ¬ì…ì°½ ìƒˆë¡œ ë³€ê²½.
+	Switch_GongZoArmorPercent			,		// [ê°•í˜•] ë°±ì‘ - ë°©ì–´êµ¬ ì œì¡° í¼ì„¼íŠ¸ ì¶”ê°€
+	Switch_Izo_TinTinPercent			,		// [ê°•í˜•] ìì‘ - ì•„ì´í…œ ë“±ë¡ ìˆ˜ìˆ˜ë£Œ
+	Switch_SummonReform					,		// [ì§„ì„±] ìºë¦­í„° ì •ë³´ì°½ ë³€ê²½. 2008-3-24
+	Switch_FishFarmMineChange			,		// [ì¶˜ê¸°] ì±„ê´‘,ë†ê²½,ë‚šì‹œ ë³€ê²½. 2008.04.15
+	Switch_FindInfo						,		// [ì„±ì›…] ì •ë³´ì°½ ê²€ìƒ‰ ê¸°ëŠ¥ 
+	Switch_BlackArmyTicket				,		// [ì„±ì›…] í‘ì˜êµ°ë‹¨ ì§€ë ¹ì„œ êµ­ê°€ì½”ë“œ ì¶”ê°€
+	Switch_NoPayBack					,		// [ì„±ì›…] ì²­ì•½ì² íšŒë¬¸ì ì¶”ê°€.
+	Switch_PopupCheck					,		// [ì§„ì„±] íŒì—…ì°½ ë„ìš°ê¸°.
+	Switch_Event_Hunt_Reform			,		// [ì§„ì„±] ë§ˆì„ì´ë²¤íŠ¸ í‚¤ë©”ë¼ ëª¬ìŠ¤í„° ë ˆë²¨ ë³€ê²½.
+	Switch_Notice_Separate				,		// [ì§„ì„±] ê³µì§€ ë¶„ë¦¬. 2008-6-2
+	Switch_Char_Option					,		// [ì„±ì›…] ì¼€ë¦­í„°ì˜µì…˜ì •ë³´ì €ì¥.( 2008-06-03 ì±„íŒ…ì°½ ì •ë³´ë¶„ë¦¬ ì¶”ê°€ )
+	Switch_Hero_Bronze_Statue			,		// [ì§„ì„±] ì˜ì›…ì˜ ë™ìƒ ë§ˆì„ ì´ë²¤íŠ¸. => 2008-6-9
+	Switch_Summon_Separate				,		// [ì§„ì„±] ì†Œí™˜ìˆ˜ í…Œì´ë¸” ë¶„ë¦¬. 2008-6-10
+	Switch_Show_MapName					,		// [ì˜í›ˆ] ë§µ ì´ë™ì‹œ ë§µ ì´ë¦„ ë³´ì—¬ì£¼ê¸° (2008.06.19)
+	Switch_Server_Event					,		// [ì§„ì„±] ì„œë²„ ì´ë²¤íŠ¸ 2008-6-20
+	Switch_Artifact_Reform				,		// [ì§„ì„±] ì•„í‹°í™íŠ¸ ê°œí¸. => 2008-7-9
+	Switch_DestroyDropItem				,		// [ì„±ì›…] ì•„ì´í…œ Dropì‹œ ì•„ì´í…œ íŒŒê´´
+	Switch_ChangeHouseList				,		// [ì¶˜ê¸°] ì°½ê³  ì¸í„°í˜ì´ìŠ¤ ê°œí¸ (08.07.10)
+	Switch_Summon_Market				,		// [ì§„ì„±] ì†Œí™˜ìˆ˜ ê±°ë˜ì†Œ. => 2008-7-15
+	Switch_MarketConditions 			,		// [í¬ì˜] ì‹œì„¸í™•ì¸  2008-07-18
+	Switch_Summon_EquipSton				,		// [ì„±ì›…] ì†Œí™˜ìˆ˜ ë¬´ê¸° ì¥ì°©ì„
+	Switch_Summon_StaminaCharge			,		// [ì¶˜ê¸°] ì†Œí™˜ìˆ˜ ìŠ¤íƒœì´í„°ìŠ¤ ì¶”ê°€
+	Switch_Guild_DestroyOverMOnth		,		// [ì„±ì›…] í•œë‹¬ì´ìƒ ë¯¸í™œë™ ê¸¸ë“œ ì‚­ì œ 
+	Switch_Postoffice_Group_Message		,		// [ì§„ì„±] ìš°ì²´êµ­ ë‹¨ì²´ ë©”ì‹œì§€ ë³´ë‚´ê¸°. => 2008-8-4
+	Switch_Guild_GuildMaster_Change		,		// [ì„±ì›…] ê¸¸ë“œ ë§ˆìŠ¤í„° ìœ„ì„ ì‹œìŠ¤í…œ
+	Switch_QuestInfoDlg_Renewal			,		// [ì˜í›ˆ] í€˜ìŠ¤íŠ¸ ì•Œë¦¼ì°½ ë¦¬ë‰´ì–¼
+	Switch_ShowQuestNotice				,		// [ì˜í›ˆ] í€˜ìŠ¤íŠ¸ ê³µì§€ì°½
+	Switch_Homepage_link				,		// [í¬ì˜] í™ˆí˜ì´ì§€ ë§í¬ ì‹œìŠ¤í…œ.
+	Switch_FourLeaf						,		// [ì§„ì„±] êµ°ì£¼ ì„ê¸°ë³„ ë„¤ìí¬ë¡œë²„ ì„¤ì •. => 2008-8-14 
+	Switch_SummonHouse					,		// [ì„±ì›…] ì†Œí™˜ìˆ˜ ë³´ê´€ 
+	Switch_Gacha_Reform					,		// [ì§„ì„±] ê°€ì°¨ ê°œí¸. 
+	Switch_Mykey						,		// [ì§„ì„±] ë‚˜ë§Œì˜ ë©”ë‰´.	=> 2008-9-3
+	Switch_HalloweenEvent				,		// [ì„±ì›…] í• ë¡œìœˆ ì´ë²¤íŠ¸
+	Switch_MudangPresent				,		// [í¬ì˜] ì„ ë¬´ë‹¹ì˜ ì„ ë¬¼.
+	Switch_Trade_Renewal				,		// [ì˜í›ˆ] ë¬´ì—­ ê°œí¸
+	Switch_GlobalItemMall_Limit			,		// [ê°•í˜•] ê¸€ë¡œë²Œ ì•„ì´í…œ ëª° ë ˆë²¨ì œí•œ
+	Switch_EditWordBreak				,		// [ì„±ì›…] ì—ë””í„° ë‹¤ì´ì–¼ë¡œê·¸ ì»¨íŠ¸ë¡¤ ìë™ WORDBREAKì ìš©
+	Switch_GameTip						,		// [ì§„ì„±] ê²Œì„ íŒ.
+	Switch_Helper						,		// [ì§„ì„±] ë„ìš°ë¯¸.
+	Switch_Teacher_Reform				,		// [ì§„ì„±] ìŠ¤ìŠ¹,ì œì ê°œí¸.
+	Switch_SystemMarketSell				,		// [ì§„ì„±] ì‹œìŠ¤í…œì—ì„œ ì‹œì¥ì— ì¥ë¹„ íŒë§¤.
+	Switch_IKillU						,		// [ì„±ì›…] ê°œì¸ê°„PVPì‹œìŠ¤í…œ
+	Switch_PVP_League					,		// [ì˜í›ˆ] PVP ë¦¬ê·¸
+	Switch_Set_Item_Add					,		// [ì§„ì„±] ì„¸íŠ¸ ì•„ì´í…œ ì¶”ê°€.
+	Switch_Elixir						,		// [ì§„ì„±] ì—˜ë¦­ì„œ.
+	Switch_ValenTineWar					,		// [ì„±ì›…] ë°œë Œíƒ€ì¸ë°ì´ ì „ìŸ 
+	Switch_NewMarket					,		// [ì§„ì„±] í†µí•©ë§ˆì¼“.
+	Switch_ManufactureInfluenceLuck		,		// [ì˜í›ˆ] ì œì¡°ì‹œì— ì†ì¬ì£¼ ëŒ€ì‹ ì— í–‰ìš´ìœ¼ë¡œ ë³€ê²½ëœë‹¤
+	Switch_MakeFoodHealEXP				,		// [ì˜í›ˆ] ìŒì‹/ì•½ ì œì¡°ê²½í—˜ì¹˜ ë³€ê²½(ìŠ¤ìœ„ì¹˜ê°€ ì¼œì ¸ìˆì–´ë„ ìŒì‹/ì•½ì´ ì•„ë‹ˆë©´ ê¸°ì¡´ ê²½í—˜ì¹˜ ê³µì‹ìœ¼ë¡œ)
+	Switch_WeaponSkill					,		// [ì˜í›ˆ] ì „íˆ¬í–¥ìƒìˆ 
+	Switch_NewGuildHuntMapWar			,		// [ì„±ì›…] ìƒˆë¡œìš´ ê¸¸ë“œ ì‚¬ëƒ¥í„° ì‹ ì²­ 2009-03-24
+	Switch_PeriodItem					,		// [ì¢…í˜¸] ItemMallê´€ë ¨ ì •ë³´ ë¿Œë ¤ì£¼ë˜ê³³ => (BUFF & Service ê´€ë ¨) ê¸°ê°„ ì•„ì´í…œ ì •ë³´ë¡œ ë³€ê²½  
+	Switch_CarryOverGacha				,		// [ì˜í›ˆ] ì´ì›” ê°€ì± (Switch_Gacha_Reform ìŠ¤ìœ„ì¹˜ ë³´ë‹¤ ìš°ì„  ìˆœìœ„ë¡œ ì²˜ë¦¬ë¨)
+	Switch_Avatar_artisan				,		// [ì¢…í˜¸] ì•„ë°”íƒ€ ì¥ì¸ ì¶”ê°€
+	Switch_TreasureEvent				,		// [ì„±ì›…] ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸
+	Switch_WeddingSystem				,		// [ì˜í›ˆ] ê²°í˜¼ ì‹œìŠ¤í…œ
+	Switch_ItemExplain2					,		// [ì¢…í˜¸] ì•„ì´í…œ ì„¤ëª…2
+	Switch_BalanceCurrency				,		// [ì¢…í˜¸] í†µí™”ëŸ‰ ì¡°ì ˆ
+	Switch_SoulGuard					,		// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹
+	Switch_We_Are_Family				,		// [ì„±ì›…] ê²°í˜¼ ì‹œìŠ¤í…œ
+	Switch_GACHA_RAREITEM_CHANGE		,		// [ì„±ì›…] ê°€ì°¨ ë ˆì–´ì•„ì´í…œ ë³€ê²½ 
+	Switch_Durability			 		,		// [ì„±ì›…] ë‚´êµ¬ë„ í‘œì‹œ - ì¤‘êµ­ë§Œ ì‚¬ìš© í•˜ê¸° ìœ„í•´ì„œ 
+	Switch_10MonthEvent_RacoonDodge		,		// [ì„±ì›…] ë¼ì¿¤ í”¼í•˜ê¸° ì´ë²¤íŠ¸ [ 10ì›” ì´ë²¤íŠ¸ ]
+	Switch_NewDurability			 	,		// [ê°•í˜•] ì‹  ë‚´êµ¬ë„ ì‹œìŠ¤í…œ - ê¸°ì¡´ ì‹œìŠ¤í…œ ì½”ë“œë¥¼ í™œìš©í•˜ì—¬ ê°œë°œí•¨.
+	Switch_BokBulBok					,		// [ì§€ì—°] ë³µë¶ˆë³µ ê²Œì„. (2009.08.03)
+	Switch_GawiBawiBo					,		// [ì¢…í˜¸] ì¶•ì œ-ê°€ìœ„ë°”ìœ„ë³´
+	Switch_SummonTramsform				,		// [ì§„ì„±] ì†Œí™˜ìˆ˜ ë³€ì‹ .
+	Switch_Dormancy						,		// [ê¸°í˜•] íœ´ë©´ ê³„ì • ì‹œìŠ¤í…œ.
+	Switch_Festival_Food				,		// [ì§„ì„±] ì¶•ì œ ìŒì‹.
+	Switch_SkillBook					,		// [ì§„ì„±] ìŠ¤í‚¬ë¶.
+	Switch_CharHouse					,		// [ì˜í›ˆ] ìºë¦­í„° ë³´ê´€ì†Œ
+	Switch_RaccoonEvent_Change_Goonzu	,		// [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½ 2009-10
+	Switch_BattleRoyal					,		// [ê¸°í˜•] ë°°í‹€ë¡œì–„
+	Switch_NewYearEvent_2010			,		// [ì§€ì—°] 2010ì‹ ë…„ì´ë²¤íŠ¸.
+	Switch_PartyQuest_PartyMatching		,		// [ì§€ì—°] ì´ˆë³´ì íŒŒí‹° í€˜ìŠ¤íŠ¸ ì‹œìŠ¤í…œ(íŒŒí‹°ë§¤ì¹­).
+	Switch_ValentineDayEvent			,		// [ê¸°í˜•] ë°œë Œíƒ€ì¸ë°ì´ì´ë²¤íŠ¸
+	Switch_Change_manufacture_request_interface,// [ì„±ì›…] ì œì¡° ì˜ë¢° ì¸í„°í˜ì´ìŠ¤ ê°œì„ 
+	Switch_PKHuntMap_Change_Info,				// [ì„±ì›…] pk ì‚¬ëƒ¥í„° ì‚¬ì–‘ ë³€ê²½ 
+	Switch_Go_RaccoonWorld,						// [ì„±ì›…] ë¼ì¿¤ì›”ë“œ ì´ë™ ë³€ê²½ 
+	Switch_LevelLimitBox,						// [ì„±ì›…] *ì¤‘êµ­ìš©* ë ˆë²¨ì œí•œ ë³´ìƒ ìƒì 
 	//==================================================
 	Switch_Last,
 	Switch_Count = Switch_Last - 1		,
 };
 
 //-------------------------------------------------------------
-// »ç¿ë¾ğ¾î
+// ì‚¬ìš©ì–¸ì–´
 //-------------------------------------------------------------
 const SI16 ConstLanguage_English	=	1;
 const SI16 ConstLanguage_China		=	2;
@@ -323,7 +323,7 @@ const SI16 ConstLanguage_Korea		=	4;
 const SI16 ConstLanguage_USA		=	5;
 
 //-------------------------------------------------------------
-// ¸¶½ºÅÍ ¸ğµå
+// ë§ˆìŠ¤í„° ëª¨ë“œ
 //-------------------------------------------------------------
 const SI32 ConstMaster_Korea		=	1;
 const SI32 ConstMaster_Japan		=	2;
@@ -338,9 +338,9 @@ const SI16 ConstFrameRate_Low		=	20;
 const SI16 ConstFrameRate_High		=	40;
 
 
-#define MAX_SERVER_NUMBER						4	// ÇÏ³ªÀÇ ¾îÄ«¿îÆ® DB¸¦ ÅëÇØ ¼­ºñ½º µÇ°í ÀÖ´Â ¼­¹öÀÇ ¼ö. 
-													// ¼­¹ö³¢¸® °¢°¢ ´Ù¸¥ siServerUnique ¸¦ °¡Áö°í ÀÖ¾î¾ß ÇÑ´Ù. ex) 1,2,3,4 ..
-													// ¾ÆÀÌÅÛ¸ôÀ» ÅëÇØ ¾ÆÀÌÅÛÀ» ¼±¹°ÇÒ¶§ °¢ ¼­¹ö¸¦ ±¸ºĞÇÑ´Ù.
+#define MAX_SERVER_NUMBER						4	// í•˜ë‚˜ì˜ ì–´ì¹´ìš´íŠ¸ DBë¥¼ í†µí•´ ì„œë¹„ìŠ¤ ë˜ê³  ìˆëŠ” ì„œë²„ì˜ ìˆ˜. 
+													// ì„œë²„ë¼ë¦¬ ê°ê° ë‹¤ë¥¸ siServerUnique ë¥¼ ê°€ì§€ê³  ìˆì–´ì•¼ í•œë‹¤. ex) 1,2,3,4 ..
+													// ì•„ì´í…œëª°ì„ í†µí•´ ì•„ì´í…œì„ ì„ ë¬¼í• ë•Œ ê° ì„œë²„ë¥¼ êµ¬ë¶„í•œë‹¤.
 
 #define NOOBJECT								0
 #define OBJECT1									1
@@ -349,19 +349,19 @@ const SI16 ConstFrameRate_High		=	40;
 #define NEW_SELECTED_DELAY						6
 #define MOUSE_OVER_DELAY						1
 
-#define MAX_WAIT_STEP_NUMBER					16	// Ä³¸¯ÅÍ°¡ °¡Áú ¼ö ÀÖ´Â ÃÖ´ë Á¤Áö ¸ğ¼Ç ÇÁ·¹ÀÓÀÇ ¼ö 
-#define MAX_WAIT_TYPE							2   // ´ë±â½Ã ÃëÇÏ´Â ¾Ö´Ï¸ŞÀÌ¼ÇÀÇ ÃÖ´ë ¼ö .
+#define MAX_WAIT_STEP_NUMBER					16	// ìºë¦­í„°ê°€ ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìµœëŒ€ ì •ì§€ ëª¨ì…˜ í”„ë ˆì„ì˜ ìˆ˜ 
+#define MAX_WAIT_TYPE							2   // ëŒ€ê¸°ì‹œ ì·¨í•˜ëŠ” ì• ë‹ˆë©”ì´ì…˜ì˜ ìµœëŒ€ ìˆ˜ .
 
-#define MAX_MOVE_STEP_NUMBER					10	// Ä³¸¯ÅÍ°¡ °¡Áú ¼ö ÀÖ´Â ÃÖ´ë ÀÌµ¿ ¸ğ¼Ç ÇÁ·¹ÀÓÀÇ ¼ö 
-#define MAX_DYING_STEP_NUMBER					16	// Ä³¸¯ÅÍ°¡ °¡Áú ¼ö ÀÖ´Â ÃÖ´ë »ç¸Á ¸ğ¼Ç ÇÁ·¹ÀÓÀÇ ¼ö 
-#define  MAX_ATTACK_STEP_NUMBER					16	// Ä³¸¯ÅÍ°¡ °¡Áú ¼ö ÀÖ´Â ÃÖ´ë °ø°İ ¸ğ¼Ç ÇÁ·¹ÀÓÀÇ ¼ö 
+#define MAX_MOVE_STEP_NUMBER					10	// ìºë¦­í„°ê°€ ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìµœëŒ€ ì´ë™ ëª¨ì…˜ í”„ë ˆì„ì˜ ìˆ˜ 
+#define MAX_DYING_STEP_NUMBER					16	// ìºë¦­í„°ê°€ ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìµœëŒ€ ì‚¬ë§ ëª¨ì…˜ í”„ë ˆì„ì˜ ìˆ˜ 
+#define  MAX_ATTACK_STEP_NUMBER					16	// ìºë¦­í„°ê°€ ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìµœëŒ€ ê³µê²© ëª¨ì…˜ í”„ë ˆì„ì˜ ìˆ˜ 
 
 #define GAMECOLOR_RED						69
 #define GAMECOLOR_YELLOW					70
 #define GAMECOLOR_GREEN						68
 
 //============================================================
-// DIALOG BOX COLOR Á¤ÀÇ 
+// DIALOG BOX COLOR ì •ì˜ 
 //============================================================
 #define COLOR_DIALOG_YELLOW					RGB(248, 255, 199)
 #define COLOR_DIALOG_GREEN					RGB(136, 251, 148)
@@ -380,7 +380,7 @@ const SI16 ConstFrameRate_High		=	40;
 
 #define DOUBLE_CLICK_DELAY						300
 
-// ¹æÇâ Á¤ÀÇ 						
+// ë°©í–¥ ì •ì˜ 						
 #define SOUTH              						1
 #define SW                 						2
 #define WEST               						4
@@ -401,58 +401,58 @@ const SI16 ConstFrameRate_High		=	40;
 
 
 //----------------------------------------------------
-//    Ä³¸¯ÅÍ  ¼Ó¼º 
+//    ìºë¦­í„°  ì†ì„± 
 //----------------------------------------------------
-#define ATB_MOVE							0x00000001		// ¿òÁ÷ÀÌ´Â Ä³¸¯ÅÍ ¼Ó¼º 
-#define ATB_HERO							0x00000002		// Á¶ÇÕÇüÄ³¸¯ÅÍ ¼Ó¼º.  
-#define ATB_ATTACK							0x00000004		// °ø°İ ¼Ó¼º
-#define ATB_SUMMONSTAMINASTATIC				0x00000008		// ¼ÒÈ¯¼öÀÇ ½ºÅÂ¹Ì³Ê ¼Ó¼º.
-#define ATB_WEAKENEMYNOATTACK				0x00000010  	// ¾àÇÑ ÀûÀº °ø°İÇÏÁö ¾Ê´Â ¼Ó¼º. 
-#define ATB_FISH							0x00000020  	// ³¬½Ã °¡´É. 
-#define ATB_NOJJIM							0x00000040		// ÂòµÇÁö ¾Ê´Â Ä³¸¯ÅÍ. 
-//#define ATB_MINRANGE						0x00000080		// Á¢±ÙÀü ºÒ°¡- »ç¿ë¾ÈÇÏ±â ¶§¹®¿¡ µ¥ÀÏ¸®Äù½ºÆ®2¸¦ À§ÇØ¼­ º¯°æ
-#define ATB_DAILYQUEST2						0x00000080		// Á¢±ÙÀü ºÒ°¡
-#define ATB_HORSE							0x00000100		// ¸»·ù. 
+#define ATB_MOVE							0x00000001		// ì›€ì§ì´ëŠ” ìºë¦­í„° ì†ì„± 
+#define ATB_HERO							0x00000002		// ì¡°í•©í˜•ìºë¦­í„° ì†ì„±.  
+#define ATB_ATTACK							0x00000004		// ê³µê²© ì†ì„±
+#define ATB_SUMMONSTAMINASTATIC				0x00000008		// ì†Œí™˜ìˆ˜ì˜ ìŠ¤íƒœë¯¸ë„ˆ ì†ì„±.
+#define ATB_WEAKENEMYNOATTACK				0x00000010  	// ì•½í•œ ì ì€ ê³µê²©í•˜ì§€ ì•ŠëŠ” ì†ì„±. 
+#define ATB_FISH							0x00000020  	// ë‚šì‹œ ê°€ëŠ¥. 
+#define ATB_NOJJIM							0x00000040		// ì°œë˜ì§€ ì•ŠëŠ” ìºë¦­í„°. 
+//#define ATB_MINRANGE						0x00000080		// ì ‘ê·¼ì „ ë¶ˆê°€- ì‚¬ìš©ì•ˆí•˜ê¸° ë•Œë¬¸ì— ë°ì¼ë¦¬í€˜ìŠ¤íŠ¸2ë¥¼ ìœ„í•´ì„œ ë³€ê²½
+#define ATB_DAILYQUEST2						0x00000080		// ì ‘ê·¼ì „ ë¶ˆê°€
+#define ATB_HORSE							0x00000100		// ë§ë¥˜. 
 #define ATB_SYSTEMNPC						0x00000200		// SystemNPC
-#define ATB_SELFBOMB						0x00000400		// ÀÚÆø±â´É
-#define ATB_WAITSELFBOMB					0x00000800		// Á¤Áö½Ã ÀÚÆø±â´É
-#define ATB_NONPCLIST						0x00001000		// NPC¸®½ºÆ®¿¡ Æ÷ÇÔµÇÁö ¾Ê´Â´Ù. 
-#define ATB_COWORK							0x00002000		// ÁÖº¯ µ¿·áµé°ú Çùµ¿°ø°İÇÑ´Ù. 
-#define ATB_MONSTER							0x00004000		// ¸ó½ºÅÍ
-#define ATB_GOD								0x00008000		// ¼ºÈ²½ÅÀÌ µÉ¼öÀÖ´Â Ä³¸¯ÅÍ 
-#define ATB_DEFAULTGOD						0x00010000		// ¼ºÈ²½ÅÁß °¡Àå ±âº»ÀÌ µÇ´Â Ä³¸¯ÅÍ 
-#define ATB_DEFAULTCASTLE					0x00020000		// ¼º¹®Áß °¡Àå ±âº»ÀÌ µÇ´Â Ä³¸¯ÅÍ 
-#define ATB_DAILYQUEST						0x00040000		// DailyQuest·Î °¡´ÉÇÑ Ä³¸¯ÅÍ
-#define ATB_WARMONSTER						0x00080000		// ÀüÀïÁß¿¡¸¸ ³ª¿À´Â ¸ó½ºÅÍ - ¸ó½ºÅÍ Ç¥½ÃÃ¢¿¡ Ç¥½Ã ºÒ°¡
-#define ATB_EVENTXBOX						0x00100000		// EVENT ¼Ó¼ºÀ» °®°í ÀÖ´Ù.
-#define ATB_CLONE							0x00200000		// ºĞ½Å¼úÀ» ¾²µµ·Ï ÇÑ´Ù.
-#define ATB_DEFAULTSUMMON					0x00400000		// ¼ÒÈ¯¼ö°¡ µÉ¼ö ÀÖ´ÂÁö ¼³Á¤ÇÑ´Ù..
-#define ATB_HIREABLE						0x00800000		// ¸¶À»¿¡¼­ °í¿ë°¡´ÉÇÏ´Ù. 
-#define ATB_BOSS							0x01000000		// º¸½º±Ş ¸ó½ºÅÍÀÌ´Ù.
-#define ATB_FARM							0x02000000		// ³ó»çÁş±â°¡ °¡´ÉÇÏ´Ù. 
-#define ATB_DAMAGELIMIT						0x04000000		// ÇÇ°İ½Ã µ¥¹ÌÁö¿¡ ÇÑ°è°¡ ÀÖ´Ù. 
-#define ATB_MINE							0x08000000		// Ã¤±¼ÀÌ °¡´ÉÇÏ´Ù.
-#define ATB_NOHEALTHBAR						0x10000000		// Ã¼·Â¹Ù¸¦ ¾È º¸¿©ÁØ´Ù.
-#define ATB_NOICE							0x20000000		// ¾î´Â È®À²ÀÌ 10ºĞÀÇ 1·Î ÁÙ¾îµç´Ù.
-#define ATB_TRANSFORM						0x40000000		// [¼öÁ¤ : È²Áø¼º 2007. 12. 28 => º¯½Å ATB]
-#define ATB_EVENT							0x80000000		// ÀÌº¥Æ®¿ë ¸ó½ºÅÍ
+#define ATB_SELFBOMB						0x00000400		// ìí­ê¸°ëŠ¥
+#define ATB_WAITSELFBOMB					0x00000800		// ì •ì§€ì‹œ ìí­ê¸°ëŠ¥
+#define ATB_NONPCLIST						0x00001000		// NPCë¦¬ìŠ¤íŠ¸ì— í¬í•¨ë˜ì§€ ì•ŠëŠ”ë‹¤. 
+#define ATB_COWORK							0x00002000		// ì£¼ë³€ ë™ë£Œë“¤ê³¼ í˜‘ë™ê³µê²©í•œë‹¤. 
+#define ATB_MONSTER							0x00004000		// ëª¬ìŠ¤í„°
+#define ATB_GOD								0x00008000		// ì„±í™©ì‹ ì´ ë ìˆ˜ìˆëŠ” ìºë¦­í„° 
+#define ATB_DEFAULTGOD						0x00010000		// ì„±í™©ì‹ ì¤‘ ê°€ì¥ ê¸°ë³¸ì´ ë˜ëŠ” ìºë¦­í„° 
+#define ATB_DEFAULTCASTLE					0x00020000		// ì„±ë¬¸ì¤‘ ê°€ì¥ ê¸°ë³¸ì´ ë˜ëŠ” ìºë¦­í„° 
+#define ATB_DAILYQUEST						0x00040000		// DailyQuestë¡œ ê°€ëŠ¥í•œ ìºë¦­í„°
+#define ATB_WARMONSTER						0x00080000		// ì „ìŸì¤‘ì—ë§Œ ë‚˜ì˜¤ëŠ” ëª¬ìŠ¤í„° - ëª¬ìŠ¤í„° í‘œì‹œì°½ì— í‘œì‹œ ë¶ˆê°€
+#define ATB_EVENTXBOX						0x00100000		// EVENT ì†ì„±ì„ ê°–ê³  ìˆë‹¤.
+#define ATB_CLONE							0x00200000		// ë¶„ì‹ ìˆ ì„ ì“°ë„ë¡ í•œë‹¤.
+#define ATB_DEFAULTSUMMON					0x00400000		// ì†Œí™˜ìˆ˜ê°€ ë ìˆ˜ ìˆëŠ”ì§€ ì„¤ì •í•œë‹¤..
+#define ATB_HIREABLE						0x00800000		// ë§ˆì„ì—ì„œ ê³ ìš©ê°€ëŠ¥í•˜ë‹¤. 
+#define ATB_BOSS							0x01000000		// ë³´ìŠ¤ê¸‰ ëª¬ìŠ¤í„°ì´ë‹¤.
+#define ATB_FARM							0x02000000		// ë†ì‚¬ì§“ê¸°ê°€ ê°€ëŠ¥í•˜ë‹¤. 
+#define ATB_DAMAGELIMIT						0x04000000		// í”¼ê²©ì‹œ ë°ë¯¸ì§€ì— í•œê³„ê°€ ìˆë‹¤. 
+#define ATB_MINE							0x08000000		// ì±„êµ´ì´ ê°€ëŠ¥í•˜ë‹¤.
+#define ATB_NOHEALTHBAR						0x10000000		// ì²´ë ¥ë°”ë¥¼ ì•ˆ ë³´ì—¬ì¤€ë‹¤.
+#define ATB_NOICE							0x20000000		// ì–´ëŠ” í™•ìœ¨ì´ 10ë¶„ì˜ 1ë¡œ ì¤„ì–´ë“ ë‹¤.
+#define ATB_TRANSFORM						0x40000000		// [ìˆ˜ì • : í™©ì§„ì„± 2007. 12. 28 => ë³€ì‹  ATB]
+#define ATB_EVENT							0x80000000		// ì´ë²¤íŠ¸ìš© ëª¬ìŠ¤í„°
 
-#define SERVICEAREA_ATB_KOREA				0x00000001		// ÇÑ±¹¹öÀü¿¡ »ç¿ëµÇ´Â Ä³¸¯ÅÍÀÎÁö
-#define SERVICEAREA_ATB_CHINA				0x00000002		// Áß±¹¹öÀü¿¡ »ç¿ëµÇ´Â Ä³¸¯ÅÍÀÎÁö
-#define SERVICEAREA_ATB_JAPAN				0x00000004		// ÀÏº»¹öÀü¿¡ »ç¿ëµÇ´Â Ä³¸¯ÅÍÀÎÁö
-#define SERVICEAREA_ATB_ENGLISH				0x00000008		// ¿µ¾î¹öÀü¿¡ »ç¿ëµÇ´Â Ä³¸¯ÅÍÀÎÁö
-#define SERVICEAREA_ATB_TAIWAN				0x00000010		// Å¸ÀÌ¿Ï¹öÀü¿¡ »ç¿ëµÇ´Â Ä³¸¯ÅÍÀÎÁö
-#define SERVICEAREA_ATB_USA					0x00000020		// USA¹öÁ¯¿¡¼­ »ç¿ëµÇ´Â Ä³¸¯ÅÍÀÎÁö
-#define SERVICEAREA_ATB_NHNCHINA			0x00000040		// NHN_China¹öÁ¯¿¡¼­ »ç¿ëµÇ´Â Ä³¸¯ÅÍÀÎÁö
-#define SERVICEAREA_ATB_EUROPE				0x00000080		// À¯·´¹öÁ¯¿¡¼­ »ç¿ëµÇ´Â Ä³¸¯ÅÍÀÎÁö
+#define SERVICEAREA_ATB_KOREA				0x00000001		// í•œêµ­ë²„ì „ì— ì‚¬ìš©ë˜ëŠ” ìºë¦­í„°ì¸ì§€
+#define SERVICEAREA_ATB_CHINA				0x00000002		// ì¤‘êµ­ë²„ì „ì— ì‚¬ìš©ë˜ëŠ” ìºë¦­í„°ì¸ì§€
+#define SERVICEAREA_ATB_JAPAN				0x00000004		// ì¼ë³¸ë²„ì „ì— ì‚¬ìš©ë˜ëŠ” ìºë¦­í„°ì¸ì§€
+#define SERVICEAREA_ATB_ENGLISH				0x00000008		// ì˜ì–´ë²„ì „ì— ì‚¬ìš©ë˜ëŠ” ìºë¦­í„°ì¸ì§€
+#define SERVICEAREA_ATB_TAIWAN				0x00000010		// íƒ€ì´ì™„ë²„ì „ì— ì‚¬ìš©ë˜ëŠ” ìºë¦­í„°ì¸ì§€
+#define SERVICEAREA_ATB_USA					0x00000020		// USAë²„ì ¼ì—ì„œ ì‚¬ìš©ë˜ëŠ” ìºë¦­í„°ì¸ì§€
+#define SERVICEAREA_ATB_NHNCHINA			0x00000040		// NHN_Chinaë²„ì ¼ì—ì„œ ì‚¬ìš©ë˜ëŠ” ìºë¦­í„°ì¸ì§€
+#define SERVICEAREA_ATB_EUROPE				0x00000080		// ìœ ëŸ½ë²„ì ¼ì—ì„œ ì‚¬ìš©ë˜ëŠ” ìºë¦­í„°ì¸ì§€
 
 
-// UI08 ÀÌ¹Ç·Î 0x00000008±îÁö¸¸ »ç¿ë °¡´É
-#define GMMODE_ATB_NONE						0		// ÀÏ¹İ¸ğµå
-#define GMMODE_ATB_GMSHOW					1		// ¿î¿µÀÚÀÓÀ» ³ªÅ¸³»´Â ¸ğµå( [GM] Ç¥½Ã )
-#define GMMODE_ATB_HIDE						2		// ÇÏÀÌµå¸ğµå
-#define GMMODE_ATB_WARMVP					3		// ÀüÀï MVP [ÀÏ¹İÀ¯Àúµµ °¡´É]
-#define GMMODE_ATB_BUFF						5		// [Ãß°¡ : È²Áø¼º 2007. 11. 27 ¿î¿µÀÚ ¸ğµåÀÌ°í ÁÖº¯ Ä³¸¯¿¡°Ô ¹öÇÁ Àû¿ë]
+// UI08 ì´ë¯€ë¡œ 0x00000008ê¹Œì§€ë§Œ ì‚¬ìš© ê°€ëŠ¥
+#define GMMODE_ATB_NONE						0		// ì¼ë°˜ëª¨ë“œ
+#define GMMODE_ATB_GMSHOW					1		// ìš´ì˜ìì„ì„ ë‚˜íƒ€ë‚´ëŠ” ëª¨ë“œ( [GM] í‘œì‹œ )
+#define GMMODE_ATB_HIDE						2		// í•˜ì´ë“œëª¨ë“œ
+#define GMMODE_ATB_WARMVP					3		// ì „ìŸ MVP [ì¼ë°˜ìœ ì €ë„ ê°€ëŠ¥]
+#define GMMODE_ATB_BUFF						5		// [ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 27 ìš´ì˜ì ëª¨ë“œì´ê³  ì£¼ë³€ ìºë¦­ì—ê²Œ ë²„í”„ ì ìš©]
 
 //------------------------------------------------------------------------------------------------
 // 
@@ -466,81 +466,81 @@ const SI16 ConstFrameRate_High		=	40;
 #define	TRANSPARENT_MODE_ALPHA					7
 
 //------------------------------------------------------------------------------------------------
-// ½ÅºĞ ¼Ó¼º - MAX_KINDINFO_NUMBER Å©±â°¡ 420->500 ¹Û¿¡ ¾ÈµÇ±â ¶§¹®¿¡ ´ÜÁö Ä«ÀÎµå¸¸(¼Ó¼ºµîÀº°°À½) ´Ù¸¦°æ¿ì ¸®¼Ò½º¿¡ »õ·Ó°Ô Ãß°¡ÇÏÁö ¾Ê°í ÇØ´ç Ä«ÀÎµå¿¡ IDENTITY °ª¸¸ µû·Î ÁöÁ¤ÇØ¼­ »ç¿ëÇÏ¸é µÊ.
+// ì‹ ë¶„ ì†ì„± - MAX_KINDINFO_NUMBER í¬ê¸°ê°€ 420->500 ë°–ì— ì•ˆë˜ê¸° ë•Œë¬¸ì— ë‹¨ì§€ ì¹´ì¸ë“œë§Œ(ì†ì„±ë“±ì€ê°™ìŒ) ë‹¤ë¥¼ê²½ìš° ë¦¬ì†ŒìŠ¤ì— ìƒˆë¡­ê²Œ ì¶”ê°€í•˜ì§€ ì•Šê³  í•´ë‹¹ ì¹´ì¸ë“œì— IDENTITY ê°’ë§Œ ë”°ë¡œ ì§€ì •í•´ì„œ ì‚¬ìš©í•˜ë©´ ë¨.
 //------------------------------------------------------------------------------------------------
-#define IDENTITY_CASTLE							1			// ½ÅºĞÀÌ ¼ºº® ÀÎÁö
-#define IDENTITY_VILLAGEGOD						2			// ½ÅºĞÀÌ ¼ºÈ²½Å ÀÎÁö
-#define IDENTITY_VILLAGEGOD_SUMMON				3			// ½ÅºĞÀÌ ¸¶À»ÀÇ ¼ºÈ²½ÅÀÌ ¼ÒÈ¯ÇÑ ¼ÒÈ¯¼ö ÀÎÁö
-#define IDENTITY_PERSON_SUMMON					4			// ½ÅºĞÀÌ °³ÀÎÀÌ ¼ÒÈ¯ÇÑ ¼ÒÈ¯¼ö ÀÎÁö 
-#define IDENTITY_VILLAGEHUNT					5			// ½ÅºĞÀÌ ¸¶µé´ÜÀ§ »ç³É¿ë ¸ó½ºÅÍ 
-#define IDENTITY_BLACKARMY						6			// ÈæÀÇ±º´Ü ¸ó½ºÅÍ
-#define IDENTITY_VILLAGE_KINGMONUMENT			7			// ¸¶À» ¼öÈ£»ó
-#define IDENTITY_BLACKWAR						8			// ÈæÀÇ±º´Ü ¸ó½ºÅÍ
-#define IDENTITY_MOFUMOFUEVENT					9			// ¸ğÈÄ¸ğÈÄÀÌº¥Æ® ¸ó½ºÅÍ
-#define IDENTITY_INSTANCEMAP					10			// ÀÎ½ºÅÏ½º¸Ê ¸ó½ºÅÍ
-#define IDENTITY_MONSTER_ATTACK_EVENT			11			// [Áø¼º] ¸¶À» ÀÌº¥Æ® - ¸ó½ºÅÍ ½À°İ => 2008-3-26
-#define IDENTITY_QUEST							12			// Äù½ºÆ®¿ë ¸ó½ºÅÍ
-#define IDENTITY_SOULBOUND						13			// ±Í¼Ó¸ó½ºÅÍ (¼ÒÈ¯µÈ »ç¶÷¸¸ °ø°İÇÒ¼öÀÖ´Ù)
-#define IDENTITY_SOULGUARD						14			// [¿µÈÆ] ¼öÈ£Á¤·É_090525 : 
-#define IDENTITY_TREASURE_EVENT					15			// [¼º¿õ] Æ®·¹Àú ÀÌº¥Æ®·Î »ı¼ºµÈ ¸ó½ºÅÍ 2009.07.01
-#define IDENTITY_RACOONDODGE_EVENT				16			// [¼º¿õ] 6¿ùÀÌº¥Æ® ¶óÄïÇÇÇÏ±â ÀÌº¥À¸·Î »ı¼ºµÈ ¸ó½ºÅÍ 2009.08.11
-#define IDENTITY_BOKBULBOK_EVENTMONSTER			17			// [Áö¿¬] º¹ºÒº¹ÀÌº¥Æ® : ÀÏ¹İ ¸ó½ºÅÍ 2009.08.23
-#define IDENTITY_BOKBULBOK_KEYMONSTER			18			// [Áö¿¬] º¹ºÒº¹ÀÌº¥Æ® : Å° ¸ó½ºÅÍ 2009.08.23
-#define IDENTITY_BOKBULBOK_ONEKILLMONSTER		19			// [Áö¿¬] º¹ºÒº¹ÀÌº¥Æ® : ¿øÅ³ ¸ó½ºÅÍ 2009.08.23
-#define IDENTITY_SOULGUARD_SUMMONPUMKIN			20			// [¼º¿õ] ¼Ò¿ï°¡µå ÆßÅ²ÀÌ ¼ÒÈ¯ÇÑ ¸ó½ºÅÍ 2009-8-28
-#define IDENTITY_BOKBULBOK_ITEMMONSTER			21			// [Áö¿¬] º¹ºÒº¹ÀÌº¥Æ® : ¼±¹° ¸ó½ºÅÍ
-#define IDENTITY_BATTLEROYAL_MONSTER			22			// [±âÇü] ¹èÆ²·Î¾â ¸ó½ºÅÍ
-#define IDENTITY_GMCREATE_MONSTER				23			// [Ãá±â] /CMT ¸í·É¾î·Î »ı¼ºÇÑ ¸ó½ºÅÍ
-#define IDENTITY_GMCREATE_MONSTER				23			// [Ãá±â] /CMT ¸í·É¾î·Î »ı¼ºÇÑ ¸ó½ºÅÍ
-#define IDENTITY_GIANTRACCOONRESURRECTEVENT		24			// [Áø¼º] ÀÚÀÌ¾ğÆ® ¶óÄï ºÎÈ° ÃàÁ¦ ÀÌº¥Æ®. 
+#define IDENTITY_CASTLE							1			// ì‹ ë¶„ì´ ì„±ë²½ ì¸ì§€
+#define IDENTITY_VILLAGEGOD						2			// ì‹ ë¶„ì´ ì„±í™©ì‹  ì¸ì§€
+#define IDENTITY_VILLAGEGOD_SUMMON				3			// ì‹ ë¶„ì´ ë§ˆì„ì˜ ì„±í™©ì‹ ì´ ì†Œí™˜í•œ ì†Œí™˜ìˆ˜ ì¸ì§€
+#define IDENTITY_PERSON_SUMMON					4			// ì‹ ë¶„ì´ ê°œì¸ì´ ì†Œí™˜í•œ ì†Œí™˜ìˆ˜ ì¸ì§€ 
+#define IDENTITY_VILLAGEHUNT					5			// ì‹ ë¶„ì´ ë§ˆë“¤ë‹¨ìœ„ ì‚¬ëƒ¥ìš© ëª¬ìŠ¤í„° 
+#define IDENTITY_BLACKARMY						6			// í‘ì˜êµ°ë‹¨ ëª¬ìŠ¤í„°
+#define IDENTITY_VILLAGE_KINGMONUMENT			7			// ë§ˆì„ ìˆ˜í˜¸ìƒ
+#define IDENTITY_BLACKWAR						8			// í‘ì˜êµ°ë‹¨ ëª¬ìŠ¤í„°
+#define IDENTITY_MOFUMOFUEVENT					9			// ëª¨í›„ëª¨í›„ì´ë²¤íŠ¸ ëª¬ìŠ¤í„°
+#define IDENTITY_INSTANCEMAP					10			// ì¸ìŠ¤í„´ìŠ¤ë§µ ëª¬ìŠ¤í„°
+#define IDENTITY_MONSTER_ATTACK_EVENT			11			// [ì§„ì„±] ë§ˆì„ ì´ë²¤íŠ¸ - ëª¬ìŠ¤í„° ìŠµê²© => 2008-3-26
+#define IDENTITY_QUEST							12			// í€˜ìŠ¤íŠ¸ìš© ëª¬ìŠ¤í„°
+#define IDENTITY_SOULBOUND						13			// ê·€ì†ëª¬ìŠ¤í„° (ì†Œí™˜ëœ ì‚¬ëŒë§Œ ê³µê²©í• ìˆ˜ìˆë‹¤)
+#define IDENTITY_SOULGUARD						14			// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹_090525 : 
+#define IDENTITY_TREASURE_EVENT					15			// [ì„±ì›…] íŠ¸ë ˆì € ì´ë²¤íŠ¸ë¡œ ìƒì„±ëœ ëª¬ìŠ¤í„° 2009.07.01
+#define IDENTITY_RACOONDODGE_EVENT				16			// [ì„±ì›…] 6ì›”ì´ë²¤íŠ¸ ë¼ì¿¤í”¼í•˜ê¸° ì´ë²¤ìœ¼ë¡œ ìƒì„±ëœ ëª¬ìŠ¤í„° 2009.08.11
+#define IDENTITY_BOKBULBOK_EVENTMONSTER			17			// [ì§€ì—°] ë³µë¶ˆë³µì´ë²¤íŠ¸ : ì¼ë°˜ ëª¬ìŠ¤í„° 2009.08.23
+#define IDENTITY_BOKBULBOK_KEYMONSTER			18			// [ì§€ì—°] ë³µë¶ˆë³µì´ë²¤íŠ¸ : í‚¤ ëª¬ìŠ¤í„° 2009.08.23
+#define IDENTITY_BOKBULBOK_ONEKILLMONSTER		19			// [ì§€ì—°] ë³µë¶ˆë³µì´ë²¤íŠ¸ : ì›í‚¬ ëª¬ìŠ¤í„° 2009.08.23
+#define IDENTITY_SOULGUARD_SUMMONPUMKIN			20			// [ì„±ì›…] ì†Œìš¸ê°€ë“œ íŒí‚¨ì´ ì†Œí™˜í•œ ëª¬ìŠ¤í„° 2009-8-28
+#define IDENTITY_BOKBULBOK_ITEMMONSTER			21			// [ì§€ì—°] ë³µë¶ˆë³µì´ë²¤íŠ¸ : ì„ ë¬¼ ëª¬ìŠ¤í„°
+#define IDENTITY_BATTLEROYAL_MONSTER			22			// [ê¸°í˜•] ë°°í‹€ë¡œì–„ ëª¬ìŠ¤í„°
+#define IDENTITY_GMCREATE_MONSTER				23			// [ì¶˜ê¸°] /CMT ëª…ë ¹ì–´ë¡œ ìƒì„±í•œ ëª¬ìŠ¤í„°
+#define IDENTITY_GMCREATE_MONSTER				23			// [ì¶˜ê¸°] /CMT ëª…ë ¹ì–´ë¡œ ìƒì„±í•œ ëª¬ìŠ¤í„°
+#define IDENTITY_GIANTRACCOONRESURRECTEVENT		24			// [ì§„ì„±] ìì´ì–¸íŠ¸ ë¼ì¿¤ ë¶€í™œ ì¶•ì œ ì´ë²¤íŠ¸. 
 
 //------------------------------------------------------------------------------------------------
-// ¹æ¾î ¼Ó¼º		
+// ë°©ì–´ ì†ì„±		
 //------------------------------------------------------------------------------------------------
-#define DEFENCEATB_HUMAN    					1			// ÀÏ¹İ º´»ç 
-#define DEFENCEATB_SWORD    					2			// ÀÏ¹İ º¸º´ 
-#define DEFENCEATB_ARMOUR   					3			// °©¿Ê 
-#define DEFENCEATB_HORSE    					4			// ±âº´ 
-#define DEFENCEATB_STONE    					6			// °Ç¹° 
+#define DEFENCEATB_HUMAN    					1			// ì¼ë°˜ ë³‘ì‚¬ 
+#define DEFENCEATB_SWORD    					2			// ì¼ë°˜ ë³´ë³‘ 
+#define DEFENCEATB_ARMOUR   					3			// ê°‘ì˜· 
+#define DEFENCEATB_HORSE    					4			// ê¸°ë³‘ 
+#define DEFENCEATB_STONE    					6			// ê±´ë¬¼ 
 
 
 
 //----------------------------------------
-// Ä³¸¯ÅÍ ¸í·É 
+// ìºë¦­í„° ëª…ë ¹ 
 //----------------------------------------
 #define MAX_ORDER_NUMBER				20
 
 #define ORDER_WAIT    					1
 #define ORDER_STOP    					2 
-#define ORDER_FORCESTOP    				3					// Å¬¶óÀÌ¾ğÆ®¿¡ Àü´ŞµÇ¾îÁ®¾ßÇÒ °­Á¦ STOP	 
-#define ORDER_MOVE    					4					// ´Ü¼øÀÌµ¿ 
-#define ORDER_ATTACK  					5					// ´Ü¼ø °ø°İ 
-#define ORDER_ATTACK_SUMMON				6					// ¼ÒÈ¯¼öÀÇ °ø°İ.  
+#define ORDER_FORCESTOP    				3					// í´ë¼ì´ì–¸íŠ¸ì— ì „ë‹¬ë˜ì–´ì ¸ì•¼í•  ê°•ì œ STOP	 
+#define ORDER_MOVE    					4					// ë‹¨ìˆœì´ë™ 
+#define ORDER_ATTACK  					5					// ë‹¨ìˆœ ê³µê²© 
+#define ORDER_ATTACK_SUMMON				6					// ì†Œí™˜ìˆ˜ì˜ ê³µê²©.  
 #define ORDER_DIE     					7
 #define ORDER_DEAD    					8
 #define ORDER_MAGIC						9
 #define ORDER_REVIVE					10
-#define ORDER_STRAIGHTMOVE				11					// Á÷¼±ÀÌµ¿. 
-#define ORDER_FISH						12					// ³¬½Ã ÇÏ±â. 
-#define ORDER_FARM						13					// ³ó»çÁş±â. 
-#define ORDER_MAGIC_SUMMON				14					// ¼ÒÈ¯¼öÀÇ ¸¶¹ı °ø°İ
-#define ORDER_MINE						15					// Ã¤±¼
-#define ORDER_MOVE_SUMMON				16					// ¼ÒÈ¯¼öÀÇ ÀÌµ¿
-#define ORDER_SITDOWN					17					// ¾É±â
-#define ORDER_ATTACK_CLIENT				18					// ´Ü¼ø°ø°İ( ÆÇÁ¤¿äÃ»À» Å¬¶ó->¼­¹ö·Î º¸³½´Ù )
-#define ORDER_SPECIAL_ACTION			19					// °ú±İ ¼ÒÈ¯Æê - Æ¯¼ö µ¿ÀÛ
+#define ORDER_STRAIGHTMOVE				11					// ì§ì„ ì´ë™. 
+#define ORDER_FISH						12					// ë‚šì‹œ í•˜ê¸°. 
+#define ORDER_FARM						13					// ë†ì‚¬ì§“ê¸°. 
+#define ORDER_MAGIC_SUMMON				14					// ì†Œí™˜ìˆ˜ì˜ ë§ˆë²• ê³µê²©
+#define ORDER_MINE						15					// ì±„êµ´
+#define ORDER_MOVE_SUMMON				16					// ì†Œí™˜ìˆ˜ì˜ ì´ë™
+#define ORDER_SITDOWN					17					// ì•‰ê¸°
+#define ORDER_ATTACK_CLIENT				18					// ë‹¨ìˆœê³µê²©( íŒì •ìš”ì²­ì„ í´ë¼->ì„œë²„ë¡œ ë³´ë‚¸ë‹¤ )
+#define ORDER_SPECIAL_ACTION			19					// ê³¼ê¸ˆ ì†Œí™˜í« - íŠ¹ìˆ˜ ë™ì‘
 
 
-#define MAX_HORSE_NAME			12	// ¸» ÀÌ¸§ÀÇ ±æÀÌ. 
-#define MAX_SUMMON_NAME			12	// ¼ÒÈ¯¼ö ÀÌ¸§ÀÇ ±æÀÌ. 
-#define MAX_SOULGUARD_NAME		12	// ¼öÈ£Á¤·É ÀÌ¸§ÀÇ ±æÀÌ
+#define MAX_HORSE_NAME			12	// ë§ ì´ë¦„ì˜ ê¸¸ì´. 
+#define MAX_SUMMON_NAME			12	// ì†Œí™˜ìˆ˜ ì´ë¦„ì˜ ê¸¸ì´. 
+#define MAX_SOULGUARD_NAME		12	// ìˆ˜í˜¸ì •ë ¹ ì´ë¦„ì˜ ê¸¸ì´
 
-#define MAX_SOULGUARD_HOUSE_NUM	10	// ¼öÈ£Á¤·É º¸°ü¼Ò ÃÖ´ë °¹¼ö
+#define MAX_SOULGUARD_HOUSE_NUM	10	// ìˆ˜í˜¸ì •ë ¹ ë³´ê´€ì†Œ ìµœëŒ€ ê°¯ìˆ˜
 
 #define MAX_RENT_FEE			1000000
 #define MAX_RENT_PERIOD			9
 
-// ÆÄÀÏ ÀÌ¸§ ±æÀÌ 
+// íŒŒì¼ ì´ë¦„ ê¸¸ì´ 
 #define FILE_NAME_SIZE							128
 
 #define NORMAL_TEXT_COLOR	RGB(250, 250, 250)
@@ -549,89 +549,89 @@ const SI16 ConstFrameRate_High		=	40;
 
 #define MAX_ORDER_QUE							50
 
-#define MAX_CHAR_NUMBER							20000			// °ÔÀÓ¿¡ µîÀåÇÒ ¼ö ÀÖ´Â ÃÖ´ëÀÇ Ä³¸¯ÅÍ °¹¼ö 
+#define MAX_CHAR_NUMBER							20000			// ê²Œì„ì— ë“±ì¥í•  ìˆ˜ ìˆëŠ” ìµœëŒ€ì˜ ìºë¦­í„° ê°¯ìˆ˜ 
 
 #ifdef _CHINA
 	#define MAX_PERSON_NUMBER						3000
-	#define MAX_NPC_NUMBER							11000	// °Ç¹°°ú Ä³¸¯ÅÍ Æ÷ÇÔÇÔ.
-	#define MAX_INSTANCE_NPC_NUMBER					5500		// ÀÎ½ºÅÏ½º ´øÀü NPC
+	#define MAX_NPC_NUMBER							11000	// ê±´ë¬¼ê³¼ ìºë¦­í„° í¬í•¨í•¨.
+	#define MAX_INSTANCE_NPC_NUMBER					5500		// ì¸ìŠ¤í„´ìŠ¤ ë˜ì „ NPC
 #else
 	#define MAX_PERSON_NUMBER						3000
-	#define MAX_NPC_NUMBER							11000	// °Ç¹°°ú Ä³¸¯ÅÍ Æ÷ÇÔÇÔ.
-	#define MAX_INSTANCE_NPC_NUMBER					5500		// ÀÎ½ºÅÏ½º ´øÀü NPC
+	#define MAX_NPC_NUMBER							11000	// ê±´ë¬¼ê³¼ ìºë¦­í„° í¬í•¨í•¨.
+	#define MAX_INSTANCE_NPC_NUMBER					5500		// ì¸ìŠ¤í„´ìŠ¤ ë˜ì „ NPC
 #endif
 	
-#define MAX_KIND_NUMBER								500		// ÃÑ Ä³¸¯ÅÍÀÇ Á¾·ù °¹¼ö 420->500 ´«ÀÇ ¿©¿Õ µé¾î°¡¸é¼­ ´«ÀÇ ¿©¿ÕÀÌ 420À¸·Î ²ËÂü
-//#define MAX_KIND_PER_PLAYER						10		// ÁÖÀÎ°ø Ä³¸¯ÅÍÀÇ Á¾·ù °¹¼ö(¿¡¼­ +1ÀÓ! 10ºÎÅÍ NPC)
+#define MAX_KIND_NUMBER								500		// ì´ ìºë¦­í„°ì˜ ì¢…ë¥˜ ê°¯ìˆ˜ 420->500 ëˆˆì˜ ì—¬ì™• ë“¤ì–´ê°€ë©´ì„œ ëˆˆì˜ ì—¬ì™•ì´ 420ìœ¼ë¡œ ê½‰ì°¸
+//#define MAX_KIND_PER_PLAYER						10		// ì£¼ì¸ê³µ ìºë¦­í„°ì˜ ì¢…ë¥˜ ê°¯ìˆ˜(ì—ì„œ +1ì„! 10ë¶€í„° NPC)
 #define MAX_SORT_LEVEL								2000
 
 #define MAX_BULLET_NUMBER						1004
 #define MAX_SMOKE_NUMBER						1500
 
-#define MAX_PLAYER_NAME							20	// »ç¿ëÀÚ°¡ °¡Áú ¼ö ÀÖ´Â ÃÖ´ë ÀÌ¸§ Å©±â.
-#define MAX_SERVER_NAME							20	// ¼­¹ö°¡ °¡Áú ¼ö ÀÖ´Â ÃÖ´ë ÀÌ¸§ Å©±â.
+#define MAX_PLAYER_NAME							20	// ì‚¬ìš©ìê°€ ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìµœëŒ€ ì´ë¦„ í¬ê¸°.
+#define MAX_SERVER_NAME							20	// ì„œë²„ê°€ ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìµœëŒ€ ì´ë¦„ í¬ê¸°.
 
 
-#define MAX_CHAR_PER_USER						3	// ÇÑ À¯Àú´ç °¡Áú ¼ö ÀÖ´Â Ä³¸¯ÅÍÀÇ ¼ö. 
-#define MAX_CHAR_HOUSE_PER_USER					12	// ÇÑ À¯Àú´ç °¡Áú ¼ö ÀÖ´Â Ä³¸¯ÅÍº¸°ü¼öÀÇ °¹¼ö
+#define MAX_CHAR_PER_USER						3	// í•œ ìœ ì €ë‹¹ ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìºë¦­í„°ì˜ ìˆ˜. 
+#define MAX_CHAR_HOUSE_PER_USER					12	// í•œ ìœ ì €ë‹¹ ê°€ì§ˆ ìˆ˜ ìˆëŠ” ìºë¦­í„°ë³´ê´€ìˆ˜ì˜ ê°¯ìˆ˜
 #define MAX_TOTAL_CHAR_PER_USER					((MAX_CHAR_PER_USER)+(MAX_CHAR_HOUSE_PER_USER))
 
-#define MAX_VILLAGE_NUMBER						100	// °ÔÀÓ¿¡ ¸¶À»ÀÌ ¸î°³³ª µé¾î°¡´Â°¡ ?
-#define VILLAGE_NONE							0	// 0 ¹ø¸¶À»( ¸¶À» ¾øÀ½À» ÀÇ¹Ì ) 	
+#define MAX_VILLAGE_NUMBER						100	// ê²Œì„ì— ë§ˆì„ì´ ëª‡ê°œë‚˜ ë“¤ì–´ê°€ëŠ”ê°€ ?
+#define VILLAGE_NONE							0	// 0 ë²ˆë§ˆì„( ë§ˆì„ ì—†ìŒì„ ì˜ë¯¸ ) 	
 
-#define MAX_RESIDENTS_PER_VILLAGE				300 // ÇÑ ¸¶À»ÀÇ ÃÖ´ë ÁÖ¹Î¼ö
+#define MAX_RESIDENTS_PER_VILLAGE				300 // í•œ ë§ˆì„ì˜ ìµœëŒ€ ì£¼ë¯¼ìˆ˜
 
-#define MAX_INVEST_NUMBER						100	// ±â¾ïÇØ¾ß ÇÏ´Â ¸¶À»ÀÇ ÅõÀÚÀÚ º£½ºÆ® 10 	
+#define MAX_INVEST_NUMBER						100	// ê¸°ì–µí•´ì•¼ í•˜ëŠ” ë§ˆì„ì˜ íˆ¬ìì ë² ìŠ¤íŠ¸ 10 	
 
-#define	MAX_CONSTRUCTION_NUM					10	// ÇÑ ¸¶À»¿¡ ÁöÀ» ¼ö ÀÖ´Â °Ç¹°ÀÇ ÃÖ´ë¼ö. 
+#define	MAX_CONSTRUCTION_NUM					10	// í•œ ë§ˆì„ì— ì§€ì„ ìˆ˜ ìˆëŠ” ê±´ë¬¼ì˜ ìµœëŒ€ìˆ˜. 
 
 #define MAX_HEAD_CHAT_TEXT_SIZE					128
 
-#define MAX_CHILDINFO_NUMBER					10	// Á¦ÀÚ Á¤º¸¸¦ ÇÑ¹ø¿¡ ¾ò¾î¿Ã ¼ö ÀÖ´Â ÃÖ´ë ¼ö. 
+#define MAX_CHILDINFO_NUMBER					10	// ì œì ì •ë³´ë¥¼ í•œë²ˆì— ì–»ì–´ì˜¬ ìˆ˜ ìˆëŠ” ìµœëŒ€ ìˆ˜. 
 
-#define WAR_REWARD_VILLAGE_NUMBER				20	// ¿Ö±¸ ÀüÀï½Ã 20À§ ¸¶À»±îÁö ¼ÒÆÃÇØ¼­ º¸»óÇÑ´Ù. 
+#define WAR_REWARD_VILLAGE_NUMBER				20	// ì™œêµ¬ ì „ìŸì‹œ 20ìœ„ ë§ˆì„ê¹Œì§€ ì†ŒíŒ…í•´ì„œ ë³´ìƒí•œë‹¤. 
 
-#define	MAX_CHAT_DATA_LENGTH					100	// ÇÑ±Û 50 ÀÚ
+#define	MAX_CHAT_DATA_LENGTH					100	// í•œê¸€ 50 ì
 
-#define MAX_PERSONAL_SHOP_TEXT_SIZE				256	// ÇÑ±Û 30ÀÚ °³ÀÎ»óÁ¡ banner 
+#define MAX_PERSONAL_SHOP_TEXT_SIZE				256	// í•œê¸€ 30ì ê°œì¸ìƒì  banner 
 
-#define MAX_BLOCKREASON_SIZE					200 // »ç¿ëÀÚ ºí·°½Ã ±× »çÀ¯ÀÇ ÅØ½ºÆ® »çÀÌÁî. 
-#define MAX_BLOCKLOG_NUM						10	// ºí·° ·Î±×¸¦ °¡Á®¿Ã¶§ ÃÖ´ë °¡Á®¿Ã ¼ö ÀÖ´Â °¹¼ö
+#define MAX_BLOCKREASON_SIZE					200 // ì‚¬ìš©ì ë¸”ëŸ­ì‹œ ê·¸ ì‚¬ìœ ì˜ í…ìŠ¤íŠ¸ ì‚¬ì´ì¦ˆ. 
+#define MAX_BLOCKLOG_NUM						10	// ë¸”ëŸ­ ë¡œê·¸ë¥¼ ê°€ì ¸ì˜¬ë•Œ ìµœëŒ€ ê°€ì ¸ì˜¬ ìˆ˜ ìˆëŠ” ê°¯ìˆ˜
 
-#define MAX_SCROLL_SUMMON_PER_KIND				2			// ÇÑÁ¾·ùÀÇ ¼ÒÈ¯¼ö¿¡ ¹Ù¸¦ ¼öÀÖ´Â ÃÖ´ë ºÎÀû¼ö
+#define MAX_SCROLL_SUMMON_PER_KIND				2			// í•œì¢…ë¥˜ì˜ ì†Œí™˜ìˆ˜ì— ë°”ë¥¼ ìˆ˜ìˆëŠ” ìµœëŒ€ ë¶€ì ìˆ˜
 
-#define MAX_HORSE_LIFE							3000	// °¥»ö¸¶ ¼ö¸í
-#define MAX_SPECIALHORSE_LIFE					5000	// Æ¯¼ö¸¶ ¼ö¸í
-#define MAX_UNLIMITEDHORSE_LIFE					30001	// ¼ö¸í ¾øÀ½
-//KHY - 0622 - ±ºÁÖS ÃÊº¸ÀÚ¿ë  ¸Á¾ÆÁö Ãß°¡. - 0820 - ¼öÁ¤.
-#define MAX_FOAL_LIFE							1500	//3000	// ¸Á¾ÆÁö ¼ö¸í
-//PCK - ÀÌº¥Æ® ¿ë È£¶ûÀÌ ¼ö¸í
+#define MAX_HORSE_LIFE							3000	// ê°ˆìƒ‰ë§ˆ ìˆ˜ëª…
+#define MAX_SPECIALHORSE_LIFE					5000	// íŠ¹ìˆ˜ë§ˆ ìˆ˜ëª…
+#define MAX_UNLIMITEDHORSE_LIFE					30001	// ìˆ˜ëª… ì—†ìŒ
+//KHY - 0622 - êµ°ì£¼S ì´ˆë³´ììš©  ë§ì•„ì§€ ì¶”ê°€. - 0820 - ìˆ˜ì •.
+#define MAX_FOAL_LIFE							1500	//3000	// ë§ì•„ì§€ ìˆ˜ëª…
+//PCK - ì´ë²¤íŠ¸ ìš© í˜¸ë‘ì´ ìˆ˜ëª…
 #define MAX_TIGER2_LIFE							300
-#define MAX_GRAYWOLF_LIFE						3000	// È¸»ö´Á´ë ¼ö¸í
+#define MAX_GRAYWOLF_LIFE						3000	// íšŒìƒ‰ëŠ‘ëŒ€ ìˆ˜ëª…
 
-#define MAX_USERLIST_NUM						50		// ÃÖ´ë º¸³¾¼ö À¯Àú ¸®½ºÆ®ÀÇ ¼ıÀÚ[±¹°¡º°]
+#define MAX_USERLIST_NUM						50		// ìµœëŒ€ ë³´ë‚¼ìˆ˜ ìœ ì € ë¦¬ìŠ¤íŠ¸ì˜ ìˆ«ì[êµ­ê°€ë³„]
 
 #define MAX_FRIEND_GROUPNAME					20
 
 #define MAX_CLIENT_COMMAND_SIZE					128
 
 #define BASIC_ITEMPRICE_DEFAULT					20
-//PCK - ¹éÈ£ ¼ö¸í
+//PCK - ë°±í˜¸ ìˆ˜ëª…
 #define MAX_WHITETIGER_LIFE						1000
-#define MAX_WHITEHORSE_TEST_LIFE				300		// Ã¼Çè¿ë ¹é¸¶ : ¼Õ¼º¿õ-2009.03.17
+#define MAX_WHITEHORSE_TEST_LIFE				300		// ì²´í—˜ìš© ë°±ë§ˆ : ì†ì„±ì›…-2009.03.17
 //-----------------------------------
-// °¨¿ÁÀ§Ä¡ Á¤º¸ 
+// ê°ì˜¥ìœ„ì¹˜ ì •ë³´ 
 //-----------------------------------
 #define PRISON_MAPINDEX	0
 #define PRISON_X		283
 #define PRISON_Y		672
 
 
-// PCÀÎ°¡ ?
+// PCì¸ê°€ ?
 #define IsPC(x)			(x > 0 && x < MAX_PERSON_NUMBER)
-// InstanceNPCÀÎ°¡?
+// InstanceNPCì¸ê°€?
 #define IsInstanceNPC(x)	(x >= (MAX_PERSON_NUMBER ) && x < (MAX_PERSON_NUMBER + MAX_INSTANCE_NPC_NUMBER))
-// NPCÀÎ°¡ ?
+// NPCì¸ê°€ ?
 #define IsNPC(x)		(x >= (MAX_PERSON_NUMBER + MAX_INSTANCE_NPC_NUMBER) && x < MAX_CHAR_NUMBER )
 
 #define NETWORK_SERVER		1
@@ -644,47 +644,47 @@ enum eGameMode{
 };
 
 enum eRunMode {
-	// ÀÌ ¼ø¼­°¡ º¯°æµÇ¸é ¾ÈµË´Ï´Ù
+	// ì´ ìˆœì„œê°€ ë³€ê²½ë˜ë©´ ì•ˆë©ë‹ˆë‹¤
 	RUNMODE_DEBUG = 1,
 	RUNMODE_TEST,
 	RUNMODE_BETA,
-	RUNMODE_REAL,		// ¹Ù²ÙÁö ¾Ê°í µÚ¿¡ Ãß°¡ÇÑ´Ù.
+	RUNMODE_REAL,		// ë°”ê¾¸ì§€ ì•Šê³  ë’¤ì— ì¶”ê°€í•œë‹¤.
 
-	RUNMODE_INSIDE		// ³»ºÎ ¸®¾ó Å×½ºÆ®¿ë
+	RUNMODE_INSIDE		// ë‚´ë¶€ ë¦¬ì–¼ í…ŒìŠ¤íŠ¸ìš©
 };
 
 #define BY_PLAYER     0		
 #define BY_COMPUTER   1
 
-#define MIN_ITEM_PRICE	20			// ¾ÆÀÌÅÛ °¡°İÀÇ ÃÖ¼Ò°ª(ÀÌ ÀÌÇÏ·Î´Â ¶³¾îÁöÁö ¾Ê´Â´Ù.) 
+#define MIN_ITEM_PRICE	20			// ì•„ì´í…œ ê°€ê²©ì˜ ìµœì†Œê°’(ì´ ì´í•˜ë¡œëŠ” ë–¨ì–´ì§€ì§€ ì•ŠëŠ”ë‹¤.) 
 
-#define MAX_MATERIAL_NUMBER	10								// ¾ÆÀÌÅÛ Àç·á Á¾·ù ÃÖ´ë°ª
-#define MAX_MATERIAL_NUMBER_FOR_DB	MAX_MATERIAL_NUMBER + 2	// ¾ÆÀÌÅÛ Àç·á Á¾·ù ÃÖ´ë°ª Database ¿ë - ¼º°ø±â¿ø¼®¿ë °ø°£ ÇÏ³ª Ãß°¡
-															//KHY - 1211 - °ú±İ»óÇ° - ¸¸´É µµ±¸ - ¸¸´É µµ±¸ °ø°£ Ãß°¡.
+#define MAX_MATERIAL_NUMBER	10								// ì•„ì´í…œ ì¬ë£Œ ì¢…ë¥˜ ìµœëŒ€ê°’
+#define MAX_MATERIAL_NUMBER_FOR_DB	MAX_MATERIAL_NUMBER + 2	// ì•„ì´í…œ ì¬ë£Œ ì¢…ë¥˜ ìµœëŒ€ê°’ Database ìš© - ì„±ê³µê¸°ì›ì„ìš© ê³µê°„ í•˜ë‚˜ ì¶”ê°€
+															//KHY - 1211 - ê³¼ê¸ˆìƒí’ˆ - ë§ŒëŠ¥ ë„êµ¬ - ë§ŒëŠ¥ ë„êµ¬ ê³µê°„ ì¶”ê°€.
 
 #define FATHER_LEVEL	20
 #define NEWFATHER_LEVEL 50
 
-#define INIT_LEVEL		10			// ÃÊ±âÈ­ µÇ´Â ·¹º§ 
+#define INIT_LEVEL		10			// ì´ˆê¸°í™” ë˜ëŠ” ë ˆë²¨ 
 
-#define INIT_LEVEL_SECOND		30			// µÎ¹øÂ° ÃÊ±âÈ­ µÇ´Â ·¹º§ 
+#define INIT_LEVEL_SECOND		30			// ë‘ë²ˆì§¸ ì´ˆê¸°í™” ë˜ëŠ” ë ˆë²¨ 
 
 
 #define PERSON_SUMMON_ATTACKBONUS_PERCENT 10
 
 //--------------------------
-// ½ÅÃ¼ ±â°ü 
+// ì‹ ì²´ ê¸°ê´€ 
 //--------------------------
-#define ORG_1			1			// ¼ÒÈ­°è 
-#define ORG_2			2			// ¼øÈ¯°è 
-#define ORG_3			3			// È£Èí°è 
-#define ORG_4			4			// ½Å°æ°è 
+#define ORG_1			1			// ì†Œí™”ê³„ 
+#define ORG_2			2			// ìˆœí™˜ê³„ 
+#define ORG_3			3			// í˜¸í¡ê³„ 
+#define ORG_4			4			// ì‹ ê²½ê³„ 
 
 
-#define MAX_LEVEL_FOR_BEGINNERMAP	10		// ÃÊº¸ÀÚ »ç³ÉÅÍ ÃâÀÔÀ» À§ÇÑ ÃÖ´ë ·¹º§ 
+#define MAX_LEVEL_FOR_BEGINNERMAP	10		// ì´ˆë³´ì ì‚¬ëƒ¥í„° ì¶œì…ì„ ìœ„í•œ ìµœëŒ€ ë ˆë²¨ 
 
 //----------------------------------------
-// »êÅ¸ÀÛ¾÷Àå ÀÔÀå ·¹º§ Á¦ÇÑ
+// ì‚°íƒ€ì‘ì—…ì¥ ì…ì¥ ë ˆë²¨ ì œí•œ
 //----------------------------------------
 
 #define MAX_LEVEL_FOR_SANTAFACTORY_102	30		
@@ -692,77 +692,77 @@ enum eRunMode {
 #define MAX_LEVEL_FOR_SANTAFACTORY_124	100
 
 //----------------------------------------
-// Á÷±ŞÀÇ Å¸ÀÔ 
+// ì§ê¸‰ì˜ íƒ€ì… 
 //----------------------------------------
 #define MAX_RANKTYPE_NUMBER	20
 
-#define RANKTYPE_CITYHALL				1		// ´ëÇà¼ö
-#define RANKTYPE_BANK					2		// ÀüÀåÇà¼ö 
-#define RANKTYPE_STOCK					3		// ¿©°¢Çà¼ö 
-#define RANKTYPE_MARKET					4		// °´ÁÖÇà¼ö
-#define RANKTYPE_HOUSE					5		// ½ÃÀüÇà¼ö
-#define RANKTYPE_HUNT					6		// ¼ö·ÆÀåÇà¼ö 
-#define RANKTYPE_POSTOFFICE				7		// ¿ìÃ¼±¹Çà¼ö
-#define RANKTYPE_PORT					8		// Æ÷±¸Çà¼ö
-#define RANKTYPE_HORSEMARKET			9		// »çº¹½ÃÇà¼ö
-#define RANKTYPE_REALESTATEMARKET		10		// °Å°£Çà¼ö
-#define RANKTYPE_SUMMONMARKET			11		// Àå¿¹¿øÇà¼ö
-#define RANKTYPE_SHIPMARKET				12		// ÀüÇÔ»çÇà¼ö 
-#define RANKTYPE_LAND					13		// ³óÀåÇà¼ö  
-#define RANKTYPE_FEAST					14		// ³»ÀÚ½ÃÇà¼ö
-#define RANKTYPE_SUMMONHEROMARKET		15		// ºñº¯»çÇà¼ö
-#define RANKTYPE_MINE					16		// ±¤»êÇà¼ö
-#define RANKTYPE_GUILD					17		// »ó´ÜÇà¼ö 		
-//#define RANKTYPE_NEWMARKET			18		// [Áø¼º] ÅëÇÕ¸¶ÄÏ 2009-1-5 
-#define RANKTYPE_NEWMARKET				18		// [Áø¼º] ÅëÇÕ¸¶ÄÏ 2009-1-5 
+#define RANKTYPE_CITYHALL				1		// ëŒ€í–‰ìˆ˜
+#define RANKTYPE_BANK					2		// ì „ì¥í–‰ìˆ˜ 
+#define RANKTYPE_STOCK					3		// ì—¬ê°í–‰ìˆ˜ 
+#define RANKTYPE_MARKET					4		// ê°ì£¼í–‰ìˆ˜
+#define RANKTYPE_HOUSE					5		// ì‹œì „í–‰ìˆ˜
+#define RANKTYPE_HUNT					6		// ìˆ˜ë µì¥í–‰ìˆ˜ 
+#define RANKTYPE_POSTOFFICE				7		// ìš°ì²´êµ­í–‰ìˆ˜
+#define RANKTYPE_PORT					8		// í¬êµ¬í–‰ìˆ˜
+#define RANKTYPE_HORSEMARKET			9		// ì‚¬ë³µì‹œí–‰ìˆ˜
+#define RANKTYPE_REALESTATEMARKET		10		// ê±°ê°„í–‰ìˆ˜
+#define RANKTYPE_SUMMONMARKET			11		// ì¥ì˜ˆì›í–‰ìˆ˜
+#define RANKTYPE_SHIPMARKET				12		// ì „í•¨ì‚¬í–‰ìˆ˜ 
+#define RANKTYPE_LAND					13		// ë†ì¥í–‰ìˆ˜  
+#define RANKTYPE_FEAST					14		// ë‚´ìì‹œí–‰ìˆ˜
+#define RANKTYPE_SUMMONHEROMARKET		15		// ë¹„ë³€ì‚¬í–‰ìˆ˜
+#define RANKTYPE_MINE					16		// ê´‘ì‚°í–‰ìˆ˜
+#define RANKTYPE_GUILD					17		// ìƒë‹¨í–‰ìˆ˜ 		
+//#define RANKTYPE_NEWMARKET			18		// [ì§„ì„±] í†µí•©ë§ˆì¼“ 2009-1-5 
+#define RANKTYPE_NEWMARKET				18		// [ì§„ì„±] í†µí•©ë§ˆì¼“ 2009-1-5 
 
-#define CITYHALL_UNIQUE				1		// °üÃ»
-#define BANK_UNIQUE					10		// ÀüÀå 
-#define STOCK_UNIQUE				20		// ¿©°¢ 
-#define MARKET_UNIQUE				40		// °´ÁÖ
-#define HOUSE_UNIQUE				50		// ½ÃÀü(Ã¢°í)
-#define HUNT_UNIQUE					60		// ¼ö·ÆÀå 
-#define POSTOFFICE_UNIQUE			70		// ¿ìÃ¼±¹
-//#define PORT_UNIQUE					80		// Æ÷±¸
-#define HORSEMARKET_UNIQUE			90		// »çº¹½Ã
-#define REALESTATEMARKET_UNIQUE		100		// °Å°£
-#define SUMMONMARKET_UNIQUE			110		// Àå¿¹¿ø
-//#define SHIPMARKET_UNIQUE			12		// ÀüÇÔ»ç 
-#define LAND_UNIQUE					130		// ³óÀå  
-#define FEAST_UNIQUE				140		// ³»ÀÚ½Ã
-#define SUMMONHEROMARKET_UNIQUE		150		// ºñº¯»ç
-#define MINE_UNIQUE					160		// ±¤»ê
-#define GUILD_UNIQUE				170		// »ó´Ü 		
-#define NEWMARKET_UNIQUE			180		// [Áø¼º] ÅëÇÕ¸¶ÄÏ 2009-1-5 
-
-
+#define CITYHALL_UNIQUE				1		// ê´€ì²­
+#define BANK_UNIQUE					10		// ì „ì¥ 
+#define STOCK_UNIQUE				20		// ì—¬ê° 
+#define MARKET_UNIQUE				40		// ê°ì£¼
+#define HOUSE_UNIQUE				50		// ì‹œì „(ì°½ê³ )
+#define HUNT_UNIQUE					60		// ìˆ˜ë µì¥ 
+#define POSTOFFICE_UNIQUE			70		// ìš°ì²´êµ­
+//#define PORT_UNIQUE					80		// í¬êµ¬
+#define HORSEMARKET_UNIQUE			90		// ì‚¬ë³µì‹œ
+#define REALESTATEMARKET_UNIQUE		100		// ê±°ê°„
+#define SUMMONMARKET_UNIQUE			110		// ì¥ì˜ˆì›
+//#define SHIPMARKET_UNIQUE			12		// ì „í•¨ì‚¬ 
+#define LAND_UNIQUE					130		// ë†ì¥  
+#define FEAST_UNIQUE				140		// ë‚´ìì‹œ
+#define SUMMONHEROMARKET_UNIQUE		150		// ë¹„ë³€ì‚¬
+#define MINE_UNIQUE					160		// ê´‘ì‚°
+#define GUILD_UNIQUE				170		// ìƒë‹¨ 		
+#define NEWMARKET_UNIQUE			180		// [ì§„ì„±] í†µí•©ë§ˆì¼“ 2009-1-5 
 
 
-// ÁöµµÀÇ ÃÖ´ë °³¼ö. 
+
+
+// ì§€ë„ì˜ ìµœëŒ€ ê°œìˆ˜. 
 #define MAX_MAP_NUMBER					400
 
-#define MAX_CLONEMAP_TYPE				10		// // º¹»ç¸Ê(¿øº») ÀÇ ÃÖ´ë °³¼ö
-#define CLONEMAP_NUM					10		// ÇÑ Å¸ÀÔ´ç º¹»ç¸ÊÀÇ ÃÖ´ë °¹¼ö
+#define MAX_CLONEMAP_TYPE				10		// // ë³µì‚¬ë§µ(ì›ë³¸) ì˜ ìµœëŒ€ ê°œìˆ˜
+#define CLONEMAP_NUM					10		// í•œ íƒ€ì…ë‹¹ ë³µì‚¬ë§µì˜ ìµœëŒ€ ê°¯ìˆ˜
 
-#define MAX_DUR_FOR_TUNE	200		// °³Á¶¿¡ ÇÊ¿äÇÑ ÃÖ´ë ³»±¸µµ(ÀÌ ¼öÄ¡ ÀÌÇÏÀÌ¾î¾ß ÇÑ´Ù.) 
+#define MAX_DUR_FOR_TUNE	200		// ê°œì¡°ì— í•„ìš”í•œ ìµœëŒ€ ë‚´êµ¬ë„(ì´ ìˆ˜ì¹˜ ì´í•˜ì´ì–´ì•¼ í•œë‹¤.) 
 
 //------------------------------------
-// ¸¶À» ¼öÀÍ °ü·Ã Á¤ÀÇ 
+// ë§ˆì„ ìˆ˜ìµ ê´€ë ¨ ì •ì˜ 
 //------------------------------------
-#define VILLAGE_PROFIT_RATE_FOR_MERCHANT	5	// »óÀÎÀÇ °Å·¡ °á°úÁß ¸î %¸¦ ¸¶À» ¼öÀÍÀ¸·Î Áı°èÇÏ´Â°¡. 
-#define VILLAGE_PROFIT_RATE_FOR_DAILYQUEST	5	// ¸ğº´°ü Äù½ºÆ®  °á°úÁß ¸î %¸¦ ¸¶À» ¼öÀÍÀ¸·Î Áı°èÇÏ´Â°¡. 
-#define VILLAGE_PROFIT_RATE_FOR_NPCREPAIR	5	// Àå¿µ½Ç ¼ö¸® °á°úÁß ¸î %¸¦ ¸¶À» ¼öÀÍÀ¸·Î Áı°èÇÏ´Â°¡. 
+#define VILLAGE_PROFIT_RATE_FOR_MERCHANT	5	// ìƒì¸ì˜ ê±°ë˜ ê²°ê³¼ì¤‘ ëª‡ %ë¥¼ ë§ˆì„ ìˆ˜ìµìœ¼ë¡œ ì§‘ê³„í•˜ëŠ”ê°€. 
+#define VILLAGE_PROFIT_RATE_FOR_DAILYQUEST	5	// ëª¨ë³‘ê´€ í€˜ìŠ¤íŠ¸  ê²°ê³¼ì¤‘ ëª‡ %ë¥¼ ë§ˆì„ ìˆ˜ìµìœ¼ë¡œ ì§‘ê³„í•˜ëŠ”ê°€. 
+#define VILLAGE_PROFIT_RATE_FOR_NPCREPAIR	5	// ì¥ì˜ì‹¤ ìˆ˜ë¦¬ ê²°ê³¼ì¤‘ ëª‡ %ë¥¼ ë§ˆì„ ìˆ˜ìµìœ¼ë¡œ ì§‘ê³„í•˜ëŠ”ê°€. 
 #define VILLAGE_PROFIT_FOR_WENNYOLDMAN		5000
 #define VILLAGE_PROFIT_FOR_FANPRIEST		2000
 #define VILLAGE_PROFIT_FOR_PERSONALSHOP     5000
-#define VILLAGE_PROFIT_FOR_INVESTMENT		5000 // ÅõÀÚ»ó´ã°¡(ºÀÀÌ ±è¼±´Ş)
-#define VILLAGE_PROFIT_RATE_FOR_DAILYQUEST2	5	// ¸ğº´°ü Äù½ºÆ®  °á°úÁß ¸î %¸¦ ¸¶À» ¼öÀÍÀ¸·Î Áı°èÇÏ´Â°¡. 
+#define VILLAGE_PROFIT_FOR_INVESTMENT		5000 // íˆ¬ììƒë‹´ê°€(ë´‰ì´ ê¹€ì„ ë‹¬)
+#define VILLAGE_PROFIT_RATE_FOR_DAILYQUEST2	5	// ëª¨ë³‘ê´€ í€˜ìŠ¤íŠ¸  ê²°ê³¼ì¤‘ ëª‡ %ë¥¼ ë§ˆì„ ìˆ˜ìµìœ¼ë¡œ ì§‘ê³„í•˜ëŠ”ê°€. 
 
-#define MAX_EVENT_NUMBER					8		// ÀÌº¥Æ®ÀÇ °³¼ö. 
-#define MIN_LEVEL_FOR_HORSE					15		// ¸»À» ¼ÒÀ¯ÇÏ±â À§ÇÑ ÃÖ¼Ò ·¹º§ 
+#define MAX_EVENT_NUMBER					8		// ì´ë²¤íŠ¸ì˜ ê°œìˆ˜. 
+#define MIN_LEVEL_FOR_HORSE					15		// ë§ì„ ì†Œìœ í•˜ê¸° ìœ„í•œ ìµœì†Œ ë ˆë²¨ 
 
 //--------------------------------
-// ÁöµµÀÇ °èÀı 
+// ì§€ë„ì˜ ê³„ì ˆ 
 //--------------------------------
 #define SEASON_SPRING		0
 #define SEASON_AUTUMN		1
@@ -770,40 +770,40 @@ enum eRunMode {
 
 
 //------------------------------
-// ¸¶À»ÀÇ Å¸ÀÔ 
+// ë§ˆì„ì˜ íƒ€ì… 
 //------------------------------
 #define VILLAGETYPE_SPRING_NORMAL		1
 #define VILLAGETYPE_AUTUMN_NORMAL		2
 #define VILLAGETYPE_WINTER_NORMAL		3
 
 //------------------------------
-// ¸¶À» ÀÌº¥Æ® °Ç¹° 
+// ë§ˆì„ ì´ë²¤íŠ¸ ê±´ë¬¼ 
 //------------------------------
 #define EVENT_STRUCTURE_TREE				   1
 #define EVENT_STRUCTURE_CHRISTMASTREEBASE	  10
 #define EVENT_STRUCTURE_NEWYEARTREEBASE		  11
-#define EVENT_STRUCTURE_HERO_BRONZE			   2		//[Áø¼º] ¿µ¿õÀÇ µ¿»ó. => 2008-6-9
-#define EVENT_STRUCTURE_HALLOWEEN			   3		//[¼º¿õ] ÇÒ·ÎÀ© ÀÌº¥Æ® Àè¿À·£ÅÏ ±âº» È£¹Ú
+#define EVENT_STRUCTURE_HERO_BRONZE			   2		//[ì§„ì„±] ì˜ì›…ì˜ ë™ìƒ. => 2008-6-9
+#define EVENT_STRUCTURE_HALLOWEEN			   3		//[ì„±ì›…] í• ë¡œìœˆ ì´ë²¤íŠ¸ ì­ì˜¤ëœí„´ ê¸°ë³¸ í˜¸ë°•
 #define EVENT_STRUCTURE_CHRISTMASTREE		1001
 #define EVENT_STRUCTURE__PCAKE				3001
 #define EVENT_STRUCTURE__PCHAMPAGNE			3002
 #define EVENT_STRUCTURE__PBARBECUE			3003
 #define EVENT_STRUCTURE__PGARLAND			3004
 #define EVENT_STRUCTURE__PICESTATUE			3005
-#define EVENT_PVP_LEAGUE					3006		//[¼º¿õ] PVP_League ¾ÆÀÌÅÛ È¹µæ
-#define EVENT_STRUCTURE_WORLDCHRISTMASTREE	4001		// [Ãá±â] ¿£Æç¸®½º ¾Õ¿¡ ¼¼¿öÁö´Â Å©¸®½º¸¶½º Æ®¸®
+#define EVENT_PVP_LEAGUE					3006		//[ì„±ì›…] PVP_League ì•„ì´í…œ íšë“
+#define EVENT_STRUCTURE_WORLDCHRISTMASTREE	4001		// [ì¶˜ê¸°] ì—”í ë¦¬ìŠ¤ ì•ì— ì„¸ì›Œì§€ëŠ” í¬ë¦¬ìŠ¤ë§ˆìŠ¤ íŠ¸ë¦¬
 
 //------------------------------
-// ¼ö·ÆÀå Å¸ÀÔ 
+// ìˆ˜ë µì¥ íƒ€ì… 
 //------------------------------
 #define HUNTTYPE_ALL		1
 
-// ¸íÄª
+// ëª…ì¹­
 #define MAX_NAMINGQUEST_INDEX	15
 #define MAX_NAMINGQUEST_LEVEL	15
 
 //------------------------------
-// ÀÌº¥Æ® Å¸ÀÔ -  //KHY - 0906 - °ÔÀÓ¹æ ÀÌº¥Æ® ÄíÆù.
+// ì´ë²¤íŠ¸ íƒ€ì… -  //KHY - 0906 - ê²Œì„ë°© ì´ë²¤íŠ¸ ì¿ í°.
 //------------------------------
 #define GAMEROOM_COUPON_EVENT		1
 #define AUCTION_COUPON_EVENT		2
@@ -814,62 +814,62 @@ enum eRunMode {
 
 
 //------------------------------
-// [¿µÈÆ] Ãâ¼® °ü·Ã ÀÌº¥Æ®
+// [ì˜í›ˆ] ì¶œì„ ê´€ë ¨ ì´ë²¤íŠ¸
 //------------------------------
 enum ATTEND_EVENTTYPE 
 {
-	ATTEND_EVENTTYPE_NONE			= 0 // ¾²Áö¾ÊÀ½
-	,ATTEND_EVENTTYPE_ATTENDANCE	= 1	// Ãâ¼®Ã¼Å© ÀÌº¥Æ®
-	,ATTEND_EVENTTYPE_PCROOM			// PC¹æ ³×ÀÙÅ¬·Î¹ö Áö±Ş
-	,ATTEND_EVENTTYPE_SEASON2			// ½ÃÁğ2 ¿ÀÇÂ±â³ä ÀÌº¥Æ®
+	ATTEND_EVENTTYPE_NONE			= 0 // ì“°ì§€ì•ŠìŒ
+	,ATTEND_EVENTTYPE_ATTENDANCE	= 1	// ì¶œì„ì²´í¬ ì´ë²¤íŠ¸
+	,ATTEND_EVENTTYPE_PCROOM			// PCë°© ë„¤ìí´ë¡œë²„ ì§€ê¸‰
+	,ATTEND_EVENTTYPE_SEASON2			// ì‹œì¦Œ2 ì˜¤í”ˆê¸°ë… ì´ë²¤íŠ¸
 
 	//---------------------------------
-	// »õ·Î¿î Å¸ÀÔÀº ÀÌ À§¿¡ ÇØÁÖ¼¼¿ä
+	// ìƒˆë¡œìš´ íƒ€ì…ì€ ì´ ìœ„ì— í•´ì£¼ì„¸ìš”
 	//---------------------------------
-	,ATTEND_EVENTTYPE_MAX				// ÀÌº¥Æ® Å¸ÀÔÀº À§
+	,ATTEND_EVENTTYPE_MAX				// ì´ë²¤íŠ¸ íƒ€ì…ì€ ìœ„
 };
 
-///////////////////////////////// ¼ıÀÚ°ªÀ» ¹®ÀÚ¿­·Î Ãë±ŞÇØ¼­ ÇØ´ç ¹®ÀÚ¿­°ú °°À¸¸é ¼ıÀÚ°ªÀ» ¹İÈ¯ÇÑ´Ù////////////////////////////////////
+///////////////////////////////// ìˆ«ìê°’ì„ ë¬¸ìì—´ë¡œ ì·¨ê¸‰í•´ì„œ í•´ë‹¹ ë¬¸ìì—´ê³¼ ê°™ìœ¼ë©´ ìˆ«ìê°’ì„ ë°˜í™˜í•œë‹¤////////////////////////////////////
 #define COMPARE_TEXT_WITH_VALUE( text, value ) \
 {	if ( 0 == _tcscmp(text, #value) )	return value;	}
-///////////////////////////////// ¼ıÀÚ°ªÀ» ¹®ÀÚ¿­·Î Ãë±ŞÇØ¼­ ÇØ´ç ¹®ÀÚ¿­°ú °°À¸¸é ¼ıÀÚ°ªÀ» ¹İÈ¯ÇÑ´Ù////////////////////////////////////
+///////////////////////////////// ìˆ«ìê°’ì„ ë¬¸ìì—´ë¡œ ì·¨ê¸‰í•´ì„œ í•´ë‹¹ ë¬¸ìì—´ê³¼ ê°™ìœ¼ë©´ ìˆ«ìê°’ì„ ë°˜í™˜í•œë‹¤////////////////////////////////////
 
-// [¿µÈÆ] ¼±°Å °ü·Ã
-const SI32 Const_Max_Candidate		= 21;		// ±ºÁÖ ÈÄº¸ ÁöÁöÀÚ ÀÌ¸§
-const SI32 Const_Max_Maintenance	= 256;		// ÁöÁö »çÀ¯
+// [ì˜í›ˆ] ì„ ê±° ê´€ë ¨
+const SI32 Const_Max_Candidate		= 21;		// êµ°ì£¼ í›„ë³´ ì§€ì§€ì ì´ë¦„
+const SI32 Const_Max_Maintenance	= 256;		// ì§€ì§€ ì‚¬ìœ 
 
-// [¿µÈÆ] ÃÊº¸ÀÚ ¸¶À» - ¾ÓÄ«¶õ
-const SI32 Const_Beginner_Village		= 1;	// ÃÊº¸ÀÚ ¸¶À» À¯´ÏÅ©
-const SI32 Const_BV_Max_Resident_Level	= 40;	// ÃÊº¸ÀÚ ¸¶À»¿¡ °¡ÀÔÇÒ ¼ö ÀÖ´Â ÃÖ´ë LV
-const SI32 Const_BV_StockDividend_Level	= 30;	// ÃÊº¸ÀÚ ¸¶À»¿¡ ÀÖÀ»¶§ ÁÖÁÖ¹è´çÀ» ¹Ş´Â ·¹º§
-const SI32 Const_BV_Max_Resident_Num	= 1500;	// ÃÊº¸ÀÚ ¸¶À»¿¡ °¡ÀÔÇÒ ¼ö ÀÖ´Â ÃÖ´ë ÁÖ¹Î ¼ö
+// [ì˜í›ˆ] ì´ˆë³´ì ë§ˆì„ - ì•™ì¹´ë€
+const SI32 Const_Beginner_Village		= 1;	// ì´ˆë³´ì ë§ˆì„ ìœ ë‹ˆí¬
+const SI32 Const_BV_Max_Resident_Level	= 40;	// ì´ˆë³´ì ë§ˆì„ì— ê°€ì…í•  ìˆ˜ ìˆëŠ” ìµœëŒ€ LV
+const SI32 Const_BV_StockDividend_Level	= 30;	// ì´ˆë³´ì ë§ˆì„ì— ìˆì„ë•Œ ì£¼ì£¼ë°°ë‹¹ì„ ë°›ëŠ” ë ˆë²¨
+const SI32 Const_BV_Max_Resident_Num	= 1500;	// ì´ˆë³´ì ë§ˆì„ì— ê°€ì…í•  ìˆ˜ ìˆëŠ” ìµœëŒ€ ì£¼ë¯¼ ìˆ˜
 
-const SI32 Const_Attendance_Modulation_Day = 28;	// [¿µÈÆ] Ãâ¼®ÀÏ¼ö´Â 28ÀÏ ÁÖ±â·Î 0À¸·Î ÃÊ±âÈ­ µÈ´Ù
+const SI32 Const_Attendance_Modulation_Day = 28;	// [ì˜í›ˆ] ì¶œì„ì¼ìˆ˜ëŠ” 28ì¼ ì£¼ê¸°ë¡œ 0ìœ¼ë¡œ ì´ˆê¸°í™” ëœë‹¤
 
-const SI32 Const_Passport_Issue_Cost_Acu	= 5;	// [¿µÈÆ] ¹«¿ª°ü·Ã ¿©±Ç ¹ß±Şºñ¿ë(ACU)
-const SI32 Const_Passport_Extend_Cost_Acu	= 3;	// [¿µÈÆ] ¹«¿ª°ü·Ã ¿©±Ç ¿¬Àåºñ¿ë(ACU)
+const SI32 Const_Passport_Issue_Cost_Acu	= 5;	// [ì˜í›ˆ] ë¬´ì—­ê´€ë ¨ ì—¬ê¶Œ ë°œê¸‰ë¹„ìš©(ACU)
+const SI32 Const_Passport_Extend_Cost_Acu	= 3;	// [ì˜í›ˆ] ë¬´ì—­ê´€ë ¨ ì—¬ê¶Œ ì—°ì¥ë¹„ìš©(ACU)
 
 //----------------------------------------
-// [¿µÈÆ] ÀÌº¥Æ® On/Offº¯¼ö°ü·Ã
+// [ì˜í›ˆ] ì´ë²¤íŠ¸ On/Offë³€ìˆ˜ê´€ë ¨
 //----------------------------------------
 enum EVENT_TOGGLE_SWITCH
 {
-	EVENT_TOGGLE_SWITCH_FISHINGEVENT = 0,	// ³¬½Ã ÀÌº¥Æ®
-	EVENT_TOGGLE_SWITCH_SYSTEMBUY,			// ½Ã½ºÅÛ ±¸¸Å
+	EVENT_TOGGLE_SWITCH_FISHINGEVENT = 0,	// ë‚šì‹œ ì´ë²¤íŠ¸
+	EVENT_TOGGLE_SWITCH_SYSTEMBUY,			// ì‹œìŠ¤í…œ êµ¬ë§¤
 
 
 	//------------------------------------
-	// »õ·Î¿î °ªÀº ÀÌ À§·Î Àû¾îÁÖ¼¼¿ä
+	// ìƒˆë¡œìš´ ê°’ì€ ì´ ìœ„ë¡œ ì ì–´ì£¼ì„¸ìš”
 	//------------------------------------
 	EVENT_TOGGLE_SWITCH_MAX
 };
 
 //----------------------------------------
-// [¿µÈÆ] PVP_LEAGUE µî±Ş°ü·Ã(È¤½Ã Áß°£¿¡ ´Ã¾î³¯°ÍÀ» ´ëºñÇØ¼­ °¢ 5¾¿ Áõ°¡µÇ´Â °ªÀ» °®´Â´Ù)
+// [ì˜í›ˆ] PVP_LEAGUE ë“±ê¸‰ê´€ë ¨(í˜¹ì‹œ ì¤‘ê°„ì— ëŠ˜ì–´ë‚ ê²ƒì„ ëŒ€ë¹„í•´ì„œ ê° 5ì”© ì¦ê°€ë˜ëŠ” ê°’ì„ ê°–ëŠ”ë‹¤)
 //----------------------------------------
 enum PVP_LEAGUE_GRADE
 {
-	PVP_LEAGUE_GRADE_NONE	= 0,	// µî±ŞÀÌ ¾øÀ½(PVP ¸®±×ÀüÀ» ÇÏÁö ¾Ê¾ÒÀ½)
+	PVP_LEAGUE_GRADE_NONE	= 0,	// ë“±ê¸‰ì´ ì—†ìŒ(PVP ë¦¬ê·¸ì „ì„ í•˜ì§€ ì•Šì•˜ìŒ)
 
 	PVP_LEAGUE_GRADE_9		= 5,
 	PVP_LEAGUE_GRADE_8		= 10,
@@ -887,48 +887,48 @@ enum PVP_LEAGUE_GRADE
 const SI32 Const_PVP_League_Default_Grade = PVP_LEAGUE_GRADE_6;
 
 //------------------------------
-// °ø°İ ¼Ó¼º Å¸ÀÔ  by tea-yang
+// ê³µê²© ì†ì„± íƒ€ì…  by tea-yang
 //------------------------------
-// È¦¼ö´Â °ø°İ¼Ó¼º, Â¦¼ö´Â ¹æ¾î¼Ó¼ºÀÓ
-// [¿µÈÆ] define¿¡¼­ enumÀ¸·Î º¯°æ
+// í™€ìˆ˜ëŠ” ê³µê²©ì†ì„±, ì§ìˆ˜ëŠ” ë°©ì–´ì†ì„±ì„
+// [ì˜í›ˆ] defineì—ì„œ enumìœ¼ë¡œ ë³€ê²½
 enum ENCHANT_TYPE
 {
-	 ENCHANT_TYPE_DEFAULT		= 0	// 00 ¾Æ¹«¼Ó¼ºµµ ¾È ºÙ¾îÀÖÀ½
-	,ENCHANT_TYPE_FIRE_A			// 01 ºÒ °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_FIRE_D			// 02 ºÒ ¹æ¾î¼Ó¼º
-	,ENCHANT_TYPE_WATER_A			// 03 ¹° °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_WATER_D			// 04 ¹° ¹æ¾î¼Ó¼º
-	,ENCHANT_TYPE_WIND_A			// 05 ¹Ù¶÷ °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_WIND_D			// 06 ¹Ù¶÷ ¹æ¾î¼Ó¼º
-	,ENCHANT_TYPE_GROUND_A			// 07 ¶¥ °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_GROUND_D			// 08 ¶¥ ¹æ¾î¼Ó¼º
-	,ENCHANT_TYPE_FIRE_WATER_A		// 09 ºÒ & ¹° °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_FIRE_WATER_D		// 10 ºÒ & ¹° ¹æ¾î¼Ó¼º
-	,ENCHANT_TYPE_FIRE_WIND_A		// 11 ºÒ & ¹Ù¶÷ °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_FIRE_WIND_D		// 12 ºÒ & ¹Ù¶÷ ¹æ¾î¼Ó¼º
-	,ENCHANT_TYPE_FIRE_GROUND_A		// 13 ºÒ & ¶¥ °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_FIRE_GROUND_D		// 14 ºÒ & ¶¥ ¹æ¾î¼Ó¼º
-	,ENCHANT_TYPE_WATER_WIND_A		// 15 ¹° & ¹Ù¶÷ °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_WATER_WIND_D		// 16 ¹° & ¹Ù¶÷ ¹æ¾î¼Ó¼º
-	,ENCHANT_TYPE_WATER_GROUND_A	// 17 ¹° & ¶¥ °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_WATER_GROUND_D	// 18 ¹° & ¶¥ ¹æ¾î¼Ó¼º
-	,ENCHANT_TYPE_WIND_GROUND_A		// 19 ¹Ù¶÷ & ¶¥ °ø°İ¼Ó¼º
-	,ENCHANT_TYPE_WIND_GROUND_D		// 20 ¹Ù¶÷ & ¶¥ ¹æ¾î¼Ó¼º
+	 ENCHANT_TYPE_DEFAULT		= 0	// 00 ì•„ë¬´ì†ì„±ë„ ì•ˆ ë¶™ì–´ìˆìŒ
+	,ENCHANT_TYPE_FIRE_A			// 01 ë¶ˆ ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_FIRE_D			// 02 ë¶ˆ ë°©ì–´ì†ì„±
+	,ENCHANT_TYPE_WATER_A			// 03 ë¬¼ ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_WATER_D			// 04 ë¬¼ ë°©ì–´ì†ì„±
+	,ENCHANT_TYPE_WIND_A			// 05 ë°”ëŒ ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_WIND_D			// 06 ë°”ëŒ ë°©ì–´ì†ì„±
+	,ENCHANT_TYPE_GROUND_A			// 07 ë•… ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_GROUND_D			// 08 ë•… ë°©ì–´ì†ì„±
+	,ENCHANT_TYPE_FIRE_WATER_A		// 09 ë¶ˆ & ë¬¼ ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_FIRE_WATER_D		// 10 ë¶ˆ & ë¬¼ ë°©ì–´ì†ì„±
+	,ENCHANT_TYPE_FIRE_WIND_A		// 11 ë¶ˆ & ë°”ëŒ ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_FIRE_WIND_D		// 12 ë¶ˆ & ë°”ëŒ ë°©ì–´ì†ì„±
+	,ENCHANT_TYPE_FIRE_GROUND_A		// 13 ë¶ˆ & ë•… ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_FIRE_GROUND_D		// 14 ë¶ˆ & ë•… ë°©ì–´ì†ì„±
+	,ENCHANT_TYPE_WATER_WIND_A		// 15 ë¬¼ & ë°”ëŒ ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_WATER_WIND_D		// 16 ë¬¼ & ë°”ëŒ ë°©ì–´ì†ì„±
+	,ENCHANT_TYPE_WATER_GROUND_A	// 17 ë¬¼ & ë•… ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_WATER_GROUND_D	// 18 ë¬¼ & ë•… ë°©ì–´ì†ì„±
+	,ENCHANT_TYPE_WIND_GROUND_A		// 19 ë°”ëŒ & ë•… ê³µê²©ì†ì„±
+	,ENCHANT_TYPE_WIND_GROUND_D		// 20 ë°”ëŒ & ë•… ë°©ì–´ì†ì„±
 };
 
 
 //-----------------------------------------------------------------------------
-// Data x°¡ °ªÀÌ µé¾îÀÖ´ÂÁö ¾ø´ÂÁö °Ë»ç ÀÖÀ¸¸é true(TRUE) , ¾øÀ¸¸é false(FALSE)
+// Data xê°€ ê°’ì´ ë“¤ì–´ìˆëŠ”ì§€ ì—†ëŠ”ì§€ ê²€ì‚¬ ìˆìœ¼ë©´ true(TRUE) , ì—†ìœ¼ë©´ false(FALSE)
 //-----------------------------------------------------------------------------
 #define DATA_TO_BOOL(x)				(x!=0)?(x>0):false?true:false
 #define DATA_TO_TYPE_BOOL(x)		(x!=0)?(x>0):FALSE?TRUE:FALSE
 
 // TradeServer - SJY
-#define MAX_TRADESERVER_ORDER		1 // ÃÖ´ë ÁÖ¹®¼ö
-#define MAX_LOWLEVEL_LIST_NUMBER	21 // 20¹Ì¸¸ ·¹º§ À¯Àú
+#define MAX_TRADESERVER_ORDER		1 // ìµœëŒ€ ì£¼ë¬¸ìˆ˜
+#define MAX_LOWLEVEL_LIST_NUMBER	21 // 20ë¯¸ë§Œ ë ˆë²¨ ìœ ì €
 
 //-----------------------------------------------------------------------------
-// °øÁ¶°¡ »ç¿ëÇÒ Á¤º¸µé
+// ê³µì¡°ê°€ ì‚¬ìš©í•  ì •ë³´ë“¤
 
 enum
 {
@@ -969,14 +969,14 @@ struct GongzoMember
 	GMONEY	siCraftFund;
 };
 
-#define MAX_INVESTMENT_ITEM_NUMBER	50// ÅõÀÚ»ó´ã°¡°¡ º¸¿©ÁÙ ÅõÀÚ Á¾¸ñ ÃÑ °¹¼ö
+#define MAX_INVESTMENT_ITEM_NUMBER	50// íˆ¬ììƒë‹´ê°€ê°€ ë³´ì—¬ì¤„ íˆ¬ì ì¢…ëª© ì´ ê°¯ìˆ˜
 
 struct InvestmentLines
 {
-	SI32	siInvestmentItemUnique; // ¾ÆÀÌÅÛÀÇ À¯´ÏÅ©
-	GMONEY	siInvestmentItemPrice; // ¾ÆÀÌÅÛÀÇ °¡°İ
+	SI32	siInvestmentItemUnique; // ì•„ì´í…œì˜ ìœ ë‹ˆí¬
+	GMONEY	siInvestmentItemPrice; // ì•„ì´í…œì˜ ê°€ê²©
 
-	GMONEY	siMarginalProfit; // Â÷ÀÍ
+	GMONEY	siMarginalProfit; // ì°¨ìµ
 
 #ifdef _SAFE_MEMORY
 	NSafeTArray<GMONEY, MAX_MATERIAL_NUMBER>	siMaterialItemPrice;
@@ -986,9 +986,9 @@ struct InvestmentLines
 };
 
 //-------------------------------------------
-// µ· 
+// ëˆ 
 //-------------------------------------------
-#define MAX_MONEY	2100000000	// µ·ÀÇ ÃÖ´ë ´ÜÀ§. 
+#define MAX_MONEY	2100000000	// ëˆì˜ ìµœëŒ€ ë‹¨ìœ„. 
 class cltMoney{
 public:
 	GMONEY itMoney;
@@ -1003,7 +1003,7 @@ public:
 	void Increase(cltMoney* pclmoney);
 	void Decrease(cltMoney* pclmoney);
 
-	SI32 GetPercent(cltMoney* pclmoney); // itMoney¿¡¼­ pclmoney°¡ Â÷ÁöÇÏ´Â ºñÀ². 
+	SI32 GetPercent(cltMoney* pclmoney); // itMoneyì—ì„œ pclmoneyê°€ ì°¨ì§€í•˜ëŠ” ë¹„ìœ¨. 
 	void Clear();
 	bool Empty();
 	
@@ -1013,7 +1013,7 @@ public:
 
 
 //-------------------------------------------
-// À§Ä¡ Á¤º¸ 
+// ìœ„ì¹˜ ì •ë³´ 
 //-------------------------------------------
 class cltPos{
 public:
@@ -1028,17 +1028,17 @@ public:
 	void Set(SI32 six, SI32 siy);
 };
 
-// ¿öÇÁ Á¤º¸. 
+// ì›Œí”„ ì •ë³´. 
 class cltWarpInfo{
 public:
 	UI32 uiWarpSwitch:		1;
 	UI32 uiMapIndex:		9;
-	UI32 uiForceSwitch:		1;		// ¤¸ÁÖº¯ÀÚ¸® °Ë»ö ¾øÀÌ ¹Ù·Î ±×ÀÚ¸®·Î ¿öÇÁ 
-	UI32 uiTicketUseSwitch:	1;		// À¯·á ¾ÆÀÌÅÛÀ» »ç¿ëÇÑ ¿öÇÁ. (Æ¯¼ö È¿°ú¸¦ º¸¿©Áà¾ß ÇÑ´Ù) 
+	UI32 uiForceSwitch:		1;		// ã…ˆì£¼ë³€ìë¦¬ ê²€ìƒ‰ ì—†ì´ ë°”ë¡œ ê·¸ìë¦¬ë¡œ ì›Œí”„ 
+	UI32 uiTicketUseSwitch:	1;		// ìœ ë£Œ ì•„ì´í…œì„ ì‚¬ìš©í•œ ì›Œí”„. (íŠ¹ìˆ˜ íš¨ê³¼ë¥¼ ë³´ì—¬ì¤˜ì•¼ í•œë‹¤) 
 	UI32 uiX:				10;
 	UI32 uiY:				10; 
 
-	SI16	siGateX, siGateY;	// °ÔÀÌÆ® À§Ä¡. (°ÔÀÌÆ®°¡ µû·Î ¾øÀ»¶§´Â -1) 
+	SI16	siGateX, siGateY;	// ê²Œì´íŠ¸ ìœ„ì¹˜. (ê²Œì´íŠ¸ê°€ ë”°ë¡œ ì—†ì„ë•ŒëŠ” -1) 
 
 public:
 
@@ -1062,7 +1062,7 @@ public:
 
 
 //---------------------------------
-// °£´ÜÇÑ PersonÁ¤º¸ 
+// ê°„ë‹¨í•œ Personì •ë³´ 
 //---------------------------------
 class cltSimplePerson{
 public:
@@ -1087,13 +1087,13 @@ public:
 
 
 //-------------------------------
-// Ä³¸¯ÅÍÀÇ À§Ä¡ Á¤º¸ 
+// ìºë¦­í„°ì˜ ìœ„ì¹˜ ì •ë³´ 
 //-------------------------------
 class cltCharPos{
 public:
-	SI16 siMapIndex;	// Ä³¸¯ÅÍÀÇ À§Ä¡.(Áöµµ ÀÎµ¦½º)  
-	SI16 siX;			// Ä³¸¯ÅÍÀÇ À§Ä¡ (Áöµµ ÁÂÇ¥ ) 
-	SI16 siY;			// Ä³¸¯ÅÍÀÇ À§Ä¡ (Áöµµ ÁÂÇ¥ ) 
+	SI16 siMapIndex;	// ìºë¦­í„°ì˜ ìœ„ì¹˜.(ì§€ë„ ì¸ë±ìŠ¤)  
+	SI16 siX;			// ìºë¦­í„°ì˜ ìœ„ì¹˜ (ì§€ë„ ì¢Œí‘œ ) 
+	SI16 siY;			// ìºë¦­í„°ì˜ ìœ„ì¹˜ (ì§€ë„ ì¢Œí‘œ ) 
 	SI16 siReserved;
 
 public:
@@ -1117,12 +1117,12 @@ public:
 
 
 //----------------------------------
-// °¡Àå °£´ÜÇÑ ÇüÅÂÀÇ ½ÅºĞ Á¤º¸ 
+// ê°€ì¥ ê°„ë‹¨í•œ í˜•íƒœì˜ ì‹ ë¶„ ì •ë³´ 
 //----------------------------------
 class cltSimpleRank{
 public:
-	SI08 siType;			// Á÷±ŞÀÇ Å¸ÀÔ. 
-	SI08 siVillageUnique;	// ¸¶À»°ú °ü·ÃµÈ Á÷±ŞÀÏ °æ¿ì ÇØ´ç ¸¶À». 
+	SI08 siType;			// ì§ê¸‰ì˜ íƒ€ì…. 
+	SI08 siVillageUnique;	// ë§ˆì„ê³¼ ê´€ë ¨ëœ ì§ê¸‰ì¼ ê²½ìš° í•´ë‹¹ ë§ˆì„. 
 
 public:
 
@@ -1146,27 +1146,27 @@ public:
 	
 };
 
-#define GUILDRANKTYPE_NONE			0		// ±æµå¿ø ¾Æ´Ô - ÃÊ±â°ª
-#define GUILDRANKTYPE_MASTER		1		// ±æµåÀå
-#define GUILDRANKTYPE_MEMBER		2		// ±æµå¿ø
-#define GUILDRANKTYPE_STANDING		3		// ±æµå °¡ÀÔ ´ë±âÀÚ
-#define GUILDRANKTYPE_SECONDMASTER	4		// ºÎ±æµåÀå
-#define GUILD_MAXNAMENUM				13		// ÃÖ´ë±æµåÀÌ¸§°¹¼ö
-#define MAX_GUILDRANK				10		// »ç³ÉÅÍ±æµåÀü µî¼ö
+#define GUILDRANKTYPE_NONE			0		// ê¸¸ë“œì› ì•„ë‹˜ - ì´ˆê¸°ê°’
+#define GUILDRANKTYPE_MASTER		1		// ê¸¸ë“œì¥
+#define GUILDRANKTYPE_MEMBER		2		// ê¸¸ë“œì›
+#define GUILDRANKTYPE_STANDING		3		// ê¸¸ë“œ ê°€ì… ëŒ€ê¸°ì
+#define GUILDRANKTYPE_SECONDMASTER	4		// ë¶€ê¸¸ë“œì¥
+#define GUILD_MAXNAMENUM				13		// ìµœëŒ€ê¸¸ë“œì´ë¦„ê°¯ìˆ˜
+#define MAX_GUILDRANK				10		// ì‚¬ëƒ¥í„°ê¸¸ë“œì „ ë“±ìˆ˜
 
 //----------------------------------
-// °¡Àå °£´ÜÇÑ ÇüÅÂÀÇ ±æµå ½ÅºĞ Á¤º¸ 
+// ê°€ì¥ ê°„ë‹¨í•œ í˜•íƒœì˜ ê¸¸ë“œ ì‹ ë¶„ ì •ë³´ 
 //----------------------------------
 class cltSimpleGuildRank{
 public:
-	SI08 siType;			// Á÷±ŞÀÇ Å¸ÀÔ. 
-	SI32 siVillageUnique;	// ±æµå ¼Ò¼Ó ¸¶À»
-	SI32 siGuildUnitIndex;	// ±æµå ÀÎµ¦½º 
-	TCHAR szGuildName[GUILD_MAXNAMENUM];	// ±æµå ÀÌ¸§
-	UI08 uiConfirm;			// ±æµå ½ÂÀÎ ¿©ºÎ
-	SI32 siMarkIndex;		// ±æµå ¸¶Å©
-	SI32 siEnemyGuildUnique; // Àû±æµå À¯´ÏÅ©
-	SI32 siEmpireUnique;	// ±æµå°¡ ¼Ò¼ÓµÈ Á¦±¹À¯´ÏÅ©
+	SI08 siType;			// ì§ê¸‰ì˜ íƒ€ì…. 
+	SI32 siVillageUnique;	// ê¸¸ë“œ ì†Œì† ë§ˆì„
+	SI32 siGuildUnitIndex;	// ê¸¸ë“œ ì¸ë±ìŠ¤ 
+	TCHAR szGuildName[GUILD_MAXNAMENUM];	// ê¸¸ë“œ ì´ë¦„
+	UI08 uiConfirm;			// ê¸¸ë“œ ìŠ¹ì¸ ì—¬ë¶€
+	SI32 siMarkIndex;		// ê¸¸ë“œ ë§ˆí¬
+	SI32 siEnemyGuildUnique; // ì ê¸¸ë“œ ìœ ë‹ˆí¬
+	SI32 siEmpireUnique;	// ê¸¸ë“œê°€ ì†Œì†ëœ ì œêµ­ìœ ë‹ˆí¬
 
 public:
 	cltSimpleGuildRank();
@@ -1198,16 +1198,16 @@ public:
 
 };
 
-// ¸íÄª Á¤º¸.
+// ëª…ì¹­ ì •ë³´.
 class cltPersonNaming
 {
 public:
 #ifdef _SAFE_MEMORY
-	NSafeTArray<SI32, MAX_NAMINGQUEST_INDEX>	m_siLevel;			// ÀÎµ¦½º¿¡ ÇØ´çÇÏ´Â ³×ÀÌ¹ÖÀÇ ·¹º§.
+	NSafeTArray<SI32, MAX_NAMINGQUEST_INDEX>	m_siLevel;			// ì¸ë±ìŠ¤ì— í•´ë‹¹í•˜ëŠ” ë„¤ì´ë°ì˜ ë ˆë²¨.
 #else
-	SI32 m_siLevel[MAX_NAMINGQUEST_INDEX];			// ÀÎµ¦½º¿¡ ÇØ´çÇÏ´Â ³×ÀÌ¹ÖÀÇ ·¹º§.
+	SI32 m_siLevel[MAX_NAMINGQUEST_INDEX];			// ì¸ë±ìŠ¤ì— í•´ë‹¹í•˜ëŠ” ë„¤ì´ë°ì˜ ë ˆë²¨.
 #endif
-	SI32 m_siSelectedIndex;							// ÇöÀç ¼±ÅÃµÈ ÀÎµ¦½º
+	SI32 m_siSelectedIndex;							// í˜„ì¬ ì„ íƒëœ ì¸ë±ìŠ¤
 	SI32 m_siSelectedLevel;
 
 public:
@@ -1220,14 +1220,14 @@ public:
 };
 
 
-//KHY - 1220 - º¯½Å½Ã½ºÅÛ.
-#define MAX_TRANSFORM_CHAR 16 // °¼Â÷½ºÇÇ¸´ ¸Æ½º¼öÄ¡ 14->16À¸·Î ´Ã¸².
+//KHY - 1220 - ë³€ì‹ ì‹œìŠ¤í…œ.
+#define MAX_TRANSFORM_CHAR 16 // ê°¸ì°¨ìŠ¤í”¼ë¦¿ ë§¥ìŠ¤ìˆ˜ì¹˜ 14->16ìœ¼ë¡œ ëŠ˜ë¦¼.
 
 class cltTransForm
 {
 public:
-	UI16 	uiCanTransFormKind;		// º¯½Å °¡´ÉÇÑ Ä³¸¯ÅÍÀÇ Á¾·ù.
-	SI32	siUseTotalSecond;		// º¯½Å Ä³¸¯ÅÍ ´©Àû »ç¿ë ½Ã°£.
+	UI16 	uiCanTransFormKind;		// ë³€ì‹  ê°€ëŠ¥í•œ ìºë¦­í„°ì˜ ì¢…ë¥˜.
+	SI32	siUseTotalSecond;		// ë³€ì‹  ìºë¦­í„° ëˆ„ì  ì‚¬ìš© ì‹œê°„.
 
 	cltTransForm()
 	{
@@ -1250,13 +1250,13 @@ public:
 #ifdef _SAFE_MEMORY
 	NSafeTArray<cltTransForm, MAX_TRANSFORM_CHAR>	clTransForm;
 #else
-	cltTransForm clTransForm[MAX_TRANSFORM_CHAR]; // º¯½Å Ä³¸¯ÅÍº° ±âº» Á¤º¸.
+	cltTransForm clTransForm[MAX_TRANSFORM_CHAR]; // ë³€ì‹  ìºë¦­í„°ë³„ ê¸°ë³¸ ì •ë³´.
 #endif
 
-	UI16 	uiNowTransFormKind;	// ¸¶Áö¸·(È¤Àº ÇöÀç)º¯½ÅÁßÀÎ Ä³¸¯ÅÍÀÇ Á¾·ù.
-	bool 	bTransFormMode;		// º¯½Å »óÅÂ ¿©ºÎ. - True = º¯½Å.
+	UI16 	uiNowTransFormKind;	// ë§ˆì§€ë§‰(í˜¹ì€ í˜„ì¬)ë³€ì‹ ì¤‘ì¸ ìºë¦­í„°ì˜ ì¢…ë¥˜.
+	bool 	bTransFormMode;		// ë³€ì‹  ìƒíƒœ ì—¬ë¶€. - True = ë³€ì‹ .
 
-	bool 	bTransForm100Effect;	// º¯½Å 100% ÀÌÆåÆ®¸¦ ±×¶õ´Ù.
+	bool 	bTransForm100Effect;	// ë³€ì‹  100% ì´í™íŠ¸ë¥¼ ê·¸ë€ë‹¤.
 
 public:
 	cltTransFormInfo();
@@ -1275,22 +1275,22 @@ public:
 		bTransForm100Effect = pclTransFormInfo->bTransForm100Effect;
 	}
 
-	bool SetTransFormChar(UI16 uTransFormChar);				// º¯½Å Ä³¸¯ÅÍ¸¦ ¼ÂÆÃÇÑ´Ù.
-	bool SearchTransFormChar(UI16 uTransFormChar);				// º¯½Å Ä³¸¯ÅÍ¸¦ ¼ÂÆÃÇÑ´Ù.	
+	bool SetTransFormChar(UI16 uTransFormChar);				// ë³€ì‹  ìºë¦­í„°ë¥¼ ì…‹íŒ…í•œë‹¤.
+	bool SearchTransFormChar(UI16 uTransFormChar);				// ë³€ì‹  ìºë¦­í„°ë¥¼ ì…‹íŒ…í•œë‹¤.	
 
-	SI32 AddTransFormTime(UI16 uiTransformChar, SI32 sAddSecond);		// º¯½Å Ä³¸¯ÅÍÀÇ ½Ã°£À» ´õ ÇÑ´Ù. - return = ³²Àº º¯½Å °¡´É½Ã°£.
+	SI32 AddTransFormTime(UI16 uiTransformChar, SI32 sAddSecond);		// ë³€ì‹  ìºë¦­í„°ì˜ ì‹œê°„ì„ ë” í•œë‹¤. - return = ë‚¨ì€ ë³€ì‹  ê°€ëŠ¥ì‹œê°„.
 
-	bool CanTransForm(UI16 uTransFormChar);					// º¯½Å °¡´É¿©ºÎ¸¦ È®ÀÎÇÑ´Ù.
-	REAL32 GetSynchroTransForm(UI16 uTransFormChar);			// ÇØ´ç Å¸ÀÔÀÇ Ä³¸¯ÅÍ¿ÍÀÇ ½ÌÅ©·ÎÀ²À» °è»êÇÑ´Ù. - return = ½ÌÅ©·ÎÀ²À» %·Î ¹İÈ¯ÇÑ´Ù.
+	bool CanTransForm(UI16 uTransFormChar);					// ë³€ì‹  ê°€ëŠ¥ì—¬ë¶€ë¥¼ í™•ì¸í•œë‹¤.
+	REAL32 GetSynchroTransForm(UI16 uTransFormChar);			// í•´ë‹¹ íƒ€ì…ì˜ ìºë¦­í„°ì™€ì˜ ì‹±í¬ë¡œìœ¨ì„ ê³„ì‚°í•œë‹¤. - return = ì‹±í¬ë¡œìœ¨ì„ %ë¡œ ë°˜í™˜í•œë‹¤.
 };
 
 //----------------------------------
-// °èÁÂ¹øÈ£ Å¬·¡½º 
+// ê³„ì¢Œë²ˆí˜¸ í´ë˜ìŠ¤ 
 //---------------------------------
 class cltAccountNum{
 public:
-	SI32 siVillageUnique;	// ÅëÀåÀÌ ÀÖ´Â ¸¶À»ÀÇ À¯´ÏÅ©. 
-	SI32 siAccountNum;		// °èÁÂ¹øÈ£. 
+	SI32 siVillageUnique;	// í†µì¥ì´ ìˆëŠ” ë§ˆì„ì˜ ìœ ë‹ˆí¬. 
+	SI32 siAccountNum;		// ê³„ì¢Œë²ˆí˜¸. 
 
 	cltAccountNum();
 	cltAccountNum(SI32 villageunique, SI32 accountnum);
@@ -1298,7 +1298,7 @@ public:
 	void Init();
 	void Set(const cltAccountNum* pclaccountnum);
 
-	// ÀÌ ÅëÀå °èÁÂ°¡ À¯È¿ÇÑ°¡?
+	// ì´ í†µì¥ ê³„ì¢Œê°€ ìœ íš¨í•œê°€?
 	BOOL IsValid();
 	bool IsSame(cltAccountNum* pclnum);
 
@@ -1310,8 +1310,8 @@ public:
 };
 
 //-------------------------------------
-// ½ÅºĞÀ» °¡Áø »ç¶÷ÀÇ Á¤º¸. 
-// (´ëÇà¼ö, ÀüÀåÇà¼ö, ¿©°¢Çà¼ö µîµî...
+// ì‹ ë¶„ì„ ê°€ì§„ ì‚¬ëŒì˜ ì •ë³´. 
+// (ëŒ€í–‰ìˆ˜, ì „ì¥í–‰ìˆ˜, ì—¬ê°í–‰ìˆ˜ ë“±ë“±...
 //-------------------------------------
 class cltRankPerson{
 public:
@@ -1333,7 +1333,7 @@ public:
 
 
 //------------------------------------------
-// ¼­¹ö°¡ Å¬¶óÀÌ¾ğÆ®·Î º¸³»´Â ¸®ÅÏ°ª Å¬·¡½º 
+// ì„œë²„ê°€ í´ë¼ì´ì–¸íŠ¸ë¡œ ë³´ë‚´ëŠ” ë¦¬í„´ê°’ í´ë˜ìŠ¤ 
 //------------------------------------------
 class cltServerResponseValue{
 public:
@@ -1346,9 +1346,9 @@ public:
 	cltServerResponseValue(SI16 receiver, SI16 value, SI16 sipara1, SI16 sipara2);	
 };
 
-//KHY - 0910 - Å¬¶óÀÌ¾ğÆ®·Î Ä³¸¯ÅÍÇüÅÂÀÇ ¸®ÅÏ°ªÀ» º¸³½´Ù.
+//KHY - 0910 - í´ë¼ì´ì–¸íŠ¸ë¡œ ìºë¦­í„°í˜•íƒœì˜ ë¦¬í„´ê°’ì„ ë³´ë‚¸ë‹¤.
 //------------------------------------------
-// ¼­¹ö°¡ Å¬¶óÀÌ¾ğÆ®·Î º¸³»´Â ¸®ÅÏ°ª Å¬·¡½º 
+// ì„œë²„ê°€ í´ë¼ì´ì–¸íŠ¸ë¡œ ë³´ë‚´ëŠ” ë¦¬í„´ê°’ í´ë˜ìŠ¤ 
 //------------------------------------------
 class cltServerResponseCharValue{
 public:
@@ -1362,9 +1362,9 @@ public:
 	cltServerResponseCharValue(SI16 receiver, SI16 value, TCHAR* sipara1, TCHAR* sipara2);
 	
 };
-//KHY - 0910 - Å¬¶óÀÌ¾ğÆ®·Î Ä³¸¯ÅÍÇüÅÂÀÇ ¸®ÅÏ°ªÀ» º¸³½´Ù.
+//KHY - 0910 - í´ë¼ì´ì–¸íŠ¸ë¡œ ìºë¦­í„°í˜•íƒœì˜ ë¦¬í„´ê°’ì„ ë³´ë‚¸ë‹¤.
 //------------------------------------------
-// ¼­¹ö°¡ Å¬¶óÀÌ¾ğÆ®·Î º¸³»´Â ¸®ÅÏ°ª Å¬·¡½º 
+// ì„œë²„ê°€ í´ë¼ì´ì–¸íŠ¸ë¡œ ë³´ë‚´ëŠ” ë¦¬í„´ê°’ í´ë˜ìŠ¤ 
 //------------------------------------------
 class cltServerResponseCharValue2{
 public:
@@ -1380,7 +1380,7 @@ public:
 
 };
 //------------------------------------------
-// °¢Á¾ Åë°è ÀÚ·áÀÇ ¹é¾÷ ÆÄÀÏÀ» ³²±â±â À§ÇÑ ±¸Á¶Ã¼¿Í °ªµé [¿µÁø]
+// ê°ì¢… í†µê³„ ìë£Œì˜ ë°±ì—… íŒŒì¼ì„ ë‚¨ê¸°ê¸° ìœ„í•œ êµ¬ì¡°ì²´ì™€ ê°’ë“¤ [ì˜ì§„]
 //------------------------------------------
 #define SERVER_BACKUPFILE_HEADER_VERSION 100
 
@@ -1395,24 +1395,24 @@ struct stServerBackUpFileHeader
 #define MAX_FEE	100000
 #define MAX_FEE_RATE	100		// 10%
 
-#define MIN_FEE_RATE_NEWMARKET	 5		//[Áø¼º] ÅëÇÕ¸¶ÄÏÀÇ ÃÖÀú ¼ö¼ö·á´Â   5%
-#define MAX_FEE_RATE_NEWMARKET	15		//[Áø¼º] ÅëÇÕ¸¶ÄÏÀÇ ÃÖ´ë ¼ö¼ö·á´Â  15%
+#define MIN_FEE_RATE_NEWMARKET	 5		//[ì§„ì„±] í†µí•©ë§ˆì¼“ì˜ ìµœì € ìˆ˜ìˆ˜ë£ŒëŠ”   5%
+#define MAX_FEE_RATE_NEWMARKET	15		//[ì§„ì„±] í†µí•©ë§ˆì¼“ì˜ ìµœëŒ€ ìˆ˜ìˆ˜ë£ŒëŠ”  15%
 
 //-----------------------------------------
-// ¼ö¼ö·á °ü¸® 
+// ìˆ˜ìˆ˜ë£Œ ê´€ë¦¬ 
 //-----------------------------------------
 class cltFee{
 private:
-	SI32	siFeeRate;		// Å¸Çà ÀÔÃâ±İ ¼ö¼ö·á (ÆÛ¹Ğ) 
-	GMONEY	siMinFee;		// ÃÖÀú ¼ö¼ö·á. 
-	GMONEY	siMaxFee;		// ÃÖ´ë ¼ö¼ö·á. 	
+	SI32	siFeeRate;		// íƒ€í–‰ ì…ì¶œê¸ˆ ìˆ˜ìˆ˜ë£Œ (í¼ë°€) 
+	GMONEY	siMinFee;		// ìµœì € ìˆ˜ìˆ˜ë£Œ. 
+	GMONEY	siMaxFee;		// ìµœëŒ€ ìˆ˜ìˆ˜ë£Œ. 	
 public:
 
 	void Set(cltFee* pclfee,SI32 value = 1000);
 	
-	// °Å·¡ ±İ¾×À» ±Ù°Å·Î ¼ö¼ö·á¸¦ °è»êÇÑ´Ù. 
-	GMONEY CalcFee(GMONEY money,SI32 value = 1000); // value°¡ 100ÀÌ¸é 100ºĞÀ² °è»ê , 1000ÀÌ¸é ÃµºĞÀ² °è»ê
-	BOOL SetFeeRate(SI32 rate,SI32 value = 1000 );  // value°¡ 100ÀÌ¸é 100ºĞÀ² °è»ê , 1000ÀÌ¸é ÃµºĞÀ² °è»ê
+	// ê±°ë˜ ê¸ˆì•¡ì„ ê·¼ê±°ë¡œ ìˆ˜ìˆ˜ë£Œë¥¼ ê³„ì‚°í•œë‹¤. 
+	GMONEY CalcFee(GMONEY money,SI32 value = 1000); // valueê°€ 100ì´ë©´ 100ë¶„ìœ¨ ê³„ì‚° , 1000ì´ë©´ ì²œë¶„ìœ¨ ê³„ì‚°
+	BOOL SetFeeRate(SI32 rate,SI32 value = 1000 );  // valueê°€ 100ì´ë©´ 100ë¶„ìœ¨ ê³„ì‚° , 1000ì´ë©´ ì²œë¶„ìœ¨ ê³„ì‚°
 	BOOL SetFeeRateNew( SI32 rate, SI32 value = 1000 );		// 5 ~ 10%
 	SI32 GetFeeRate() const;
 	BOOL SetMinFee(GMONEY fee);
@@ -1423,25 +1423,25 @@ public:
 	BOOL SetMaxFeeNew(GMONEY fee);
 	GMONEY GetMaxFee() const;
 
-	// ÇöÀç ¼ö¼ö·á°¡ ÀûÀıÇÑÁö È®ÀÎÇÑ´Ù. 
-	BOOL IsValid(SI32 value); // value°¡ 100ÀÌ¸é 100ºĞÀ² °è»ê , 1000ÀÌ¸é ÃµºĞÀ² °è»ê
+	// í˜„ì¬ ìˆ˜ìˆ˜ë£Œê°€ ì ì ˆí•œì§€ í™•ì¸í•œë‹¤. 
+	BOOL IsValid(SI32 value); // valueê°€ 100ì´ë©´ 100ë¶„ìœ¨ ê³„ì‚° , 1000ì´ë©´ ì²œë¶„ìœ¨ ê³„ì‚°
 	
-	// ÇöÀç ¼ö¼ö·á°¡ ÀûÀıÇÑÁö È®ÀÎÇÑ´Ù. 
+	// í˜„ì¬ ìˆ˜ìˆ˜ë£Œê°€ ì ì ˆí•œì§€ í™•ì¸í•œë‹¤. 
 	BOOL IsValid();
 
 	BOOL IsValidNew();
 };
 
 //-------------------------------------
-// ·Î±×ÀÎ¿äÃ» Á¤º¸ 
+// ë¡œê·¸ì¸ìš”ì²­ ì •ë³´ 
 //-------------------------------------
 class cltLogInInfo{
 public:
 	SI32	siAuthKey;
-	TCHAR	szID[MAX_PLAYER_NAME];			// ¾ÆÀÌµğÀÇ Æ÷ÀÎÅÍ. 
-	TCHAR	szPassword[MAX_PLAYER_NAME];	// ¾ÏÈ£ÀÇ Æ÷ÀÎÅÍ. 
-	UI08	uiGameMode;						// ÇöÀç Å¬¶óÀÌ¾ğÆ® °ÔÀÓ ¸ğµå : 0 => À©µµ¿ì Ã¢ + À©µµ¿ì ÀÎÅÍÆäÀÌ½º¸ğµå, 
-											// 1 => À©µµ¿ì + »õÀÎÅÍÆäÀÌ½º ¸ğµå, 2 => ÀüÃ¼È­¸é + »õÀÎÅÍÆäÀÌ½º ¸ğµå
+	TCHAR	szID[MAX_PLAYER_NAME];			// ì•„ì´ë””ì˜ í¬ì¸í„°. 
+	TCHAR	szPassword[MAX_PLAYER_NAME];	// ì•”í˜¸ì˜ í¬ì¸í„°. 
+	UI08	uiGameMode;						// í˜„ì¬ í´ë¼ì´ì–¸íŠ¸ ê²Œì„ ëª¨ë“œ : 0 => ìœˆë„ìš° ì°½ + ìœˆë„ìš° ì¸í„°í˜ì´ìŠ¤ëª¨ë“œ, 
+											// 1 => ìœˆë„ìš° + ìƒˆì¸í„°í˜ì´ìŠ¤ ëª¨ë“œ, 2 => ì „ì²´í™”ë©´ + ìƒˆì¸í„°í˜ì´ìŠ¤ ëª¨ë“œ
 	
 	cltLogInInfo(SI32	authkey, TCHAR* id, TCHAR* password, UI08 gamemode);
 	
@@ -1449,21 +1449,21 @@ public:
 
 
 //-------------------------------------
-// NHN HANAUTH ·Î±×ÀÎ¿äÃ» Á¤º¸ 
+// NHN HANAUTH ë¡œê·¸ì¸ìš”ì²­ ì •ë³´ 
 //-------------------------------------
 class cltLogIn_HanAuthInfo{
 public:
 	SI32	siAuthKey;
 	TCHAR	szAuthString[2048];				// NHN HANAUTH AuthString
-	TCHAR	szID[MAX_PLAYER_NAME];			// ¾ÆÀÌµğÀÇ Æ÷ÀÎÅÍ. 
-	UI08	uiGameMode;						// ÇöÀç Å¬¶óÀÌ¾ğÆ® °ÔÀÓ ¸ğµå : 0 => À©µµ¿ì Ã¢ + À©µµ¿ì ÀÎÅÍÆäÀÌ½º¸ğµå, 
-	// 1 => À©µµ¿ì + »õÀÎÅÍÆäÀÌ½º ¸ğµå, 2 => ÀüÃ¼È­¸é + »õÀÎÅÍÆäÀÌ½º ¸ğµå
+	TCHAR	szID[MAX_PLAYER_NAME];			// ì•„ì´ë””ì˜ í¬ì¸í„°. 
+	UI08	uiGameMode;						// í˜„ì¬ í´ë¼ì´ì–¸íŠ¸ ê²Œì„ ëª¨ë“œ : 0 => ìœˆë„ìš° ì°½ + ìœˆë„ìš° ì¸í„°í˜ì´ìŠ¤ëª¨ë“œ, 
+	// 1 => ìœˆë„ìš° + ìƒˆì¸í„°í˜ì´ìŠ¤ ëª¨ë“œ, 2 => ì „ì²´í™”ë©´ + ìƒˆì¸í„°í˜ì´ìŠ¤ ëª¨ë“œ
 
 	cltLogIn_HanAuthInfo(SI32 authkey, TCHAR* authstring, TCHAR* id, UI08 gamemode);
 };
 
 //-----------------------------------------------------------------------------------------------
-// ÀÎÁõ ¿äÃ»(°ÔÀÓ½ÇÇàµµÁß¿¡ ³ªÀÌÁ¦ÇÑÃ¼Å©) : NHN HANAUTH (PCK : 2007.09.19)
+// ì¸ì¦ ìš”ì²­(ê²Œì„ì‹¤í–‰ë„ì¤‘ì— ë‚˜ì´ì œí•œì²´í¬) : NHN HANAUTH (PCK : 2007.09.19)
 //-----------------------------------------------------------------------------------------------
 struct cltHanAuth_GameRunAuth
 {
@@ -1472,33 +1472,33 @@ struct cltHanAuth_GameRunAuth
 };
 
 //-------------------------------------
-// TAIWAN ·Î±×ÀÎ¿äÃ» Á¤º¸ 
+// TAIWAN ë¡œê·¸ì¸ìš”ì²­ ì •ë³´ 
 //-------------------------------------
 class cltLogIn_TaiwanInfo{
 public:
 	SI32	siAuthKey;
 	TCHAR	szGameAccount[30];				// Game Account
 	TCHAR	szOneTimePassword[40];			// One Time Password
-	UI08	uiGameMode;						// ÇöÀç Å¬¶óÀÌ¾ğÆ® °ÔÀÓ ¸ğµå : 0 => À©µµ¿ì Ã¢ + À©µµ¿ì ÀÎÅÍÆäÀÌ½º¸ğµå, 
-	// 1 => À©µµ¿ì + »õÀÎÅÍÆäÀÌ½º ¸ğµå, 2 => ÀüÃ¼È­¸é + »õÀÎÅÍÆäÀÌ½º ¸ğµå
+	UI08	uiGameMode;						// í˜„ì¬ í´ë¼ì´ì–¸íŠ¸ ê²Œì„ ëª¨ë“œ : 0 => ìœˆë„ìš° ì°½ + ìœˆë„ìš° ì¸í„°í˜ì´ìŠ¤ëª¨ë“œ, 
+	// 1 => ìœˆë„ìš° + ìƒˆì¸í„°í˜ì´ìŠ¤ ëª¨ë“œ, 2 => ì „ì²´í™”ë©´ + ìƒˆì¸í„°í˜ì´ìŠ¤ ëª¨ë“œ
 
 	cltLogIn_TaiwanInfo(SI32 authkey, TCHAR* gameaccount, TCHAR* onetimepassword, UI08 gamemode);
 };
 
 //-------------------------------
-// Ä³¸¯ÅÍ¿¡°Ô ÁÖ¾îÁö´Â ¸í·É 
+// ìºë¦­í„°ì—ê²Œ ì£¼ì–´ì§€ëŠ” ëª…ë ¹ 
 //-------------------------------
 class cltOrderDataInfo{
 public:
-	SI08 siOrder;             // ¼öÇàÇØ¾ß ÇÒ ¸í·É ÄÚµå 
-	SI08 siHostMode;          // ¸í·ÉÀ» ³»¸° ÁÖÃ¼ (ÇÃ·¹ÀÌ¾î ¶Ç´Â ÄÄÇ»ÅÍ )
+	SI08 siOrder;             // ìˆ˜í–‰í•´ì•¼ í•  ëª…ë ¹ ì½”ë“œ 
+	SI08 siHostMode;          // ëª…ë ¹ì„ ë‚´ë¦° ì£¼ì²´ (í”Œë ˆì´ì–´ ë˜ëŠ” ì»´í“¨í„° )
 
-	SI32 siPara1;				// ¸í·É¿¡ µş·Á °¡´Â ÆÄ¶ó¸ŞÅ¸ 
-	SI16 siPara2;				// ¸í·É¿¡ µş·Á °¡´Â ÆÄ¶ó¸ŞÅ¸ 
-	SI16 siPara3;				// ¸í·É¿¡ µş·Á °¡´Â ÆÄ¶ó¸ŞÅ¸ 
-	SI16 siPara4;				// ¸í·É¿¡ µş·Á °¡´Â ÆÄ¶ó¸ŞÅ¸ (PVP¶§¹®¿¡ ¾´´Ù)
+	SI32 siPara1;				// ëª…ë ¹ì— ë”¸ë ¤ ê°€ëŠ” íŒŒë¼ë©”íƒ€ 
+	SI16 siPara2;				// ëª…ë ¹ì— ë”¸ë ¤ ê°€ëŠ” íŒŒë¼ë©”íƒ€ 
+	SI16 siPara3;				// ëª…ë ¹ì— ë”¸ë ¤ ê°€ëŠ” íŒŒë¼ë©”íƒ€ 
+	SI16 siPara4;				// ëª…ë ¹ì— ë”¸ë ¤ ê°€ëŠ” íŒŒë¼ë©”íƒ€ (PVPë•Œë¬¸ì— ì“´ë‹¤)
 
-	DWORD	dwPushedTime;		// »ı¼ºµÈ ½Ã°¢
+	DWORD	dwPushedTime;		// ìƒì„±ëœ ì‹œê°
 
 	cltOrderDataInfo();
 	cltOrderDataInfo(SI08 order, SI08 hostmode, SI32 para1, SI16 para2, SI16 para3, SI16 para4);
@@ -1510,13 +1510,13 @@ public:
 
 };
 
-// ¸í·ÉÀÇ ½ÇÃ¼ 
-// ÄÄÇ»ÅÍ°¡ ½ÇÁ¦·Î Àü¼ÛÇÏ´Â ¸í·ÉÀÇ µ¥ÀÌÅÍ 
+// ëª…ë ¹ì˜ ì‹¤ì²´ 
+// ì»´í“¨í„°ê°€ ì‹¤ì œë¡œ ì „ì†¡í•˜ëŠ” ëª…ë ¹ì˜ ë°ì´í„° 
 class cltOrderData {
 public:
     cltOrderDataInfo ODI;
 
-	SI32	CharUnique;					 // ¸í·ÉÀ» ¼öÇàÇØ¾ß ÇÒ Ä³¸¯ÅÍÀÇ CharUnique
+	SI32	CharUnique;					 // ëª…ë ¹ì„ ìˆ˜í–‰í•´ì•¼ í•  ìºë¦­í„°ì˜ CharUnique
 	
 	cltOrderData();
 
@@ -1527,10 +1527,10 @@ public:
 
 class cltShapeEquipInfoUnit{
 public:
-	UI32	uiUnique:	16;  // 32767 ±îÁö´Ù.
-	UI32	uiRare:		4; // 15 ±îÁö´Ù.
-	UI32	uiEnchantPower:	4;	// 15 ·¹º§±îÁö Á¸Àç °¡´É
-	UI32	uiEnchantType: 4;	// 15°¡ÁöÀÇ Å¸ÀÔÀÌ Á¸Àç °¡´É
+	UI32	uiUnique:	16;  // 32767 ê¹Œì§€ë‹¤.
+	UI32	uiRare:		4; // 15 ê¹Œì§€ë‹¤.
+	UI32	uiEnchantPower:	4;	// 15 ë ˆë²¨ê¹Œì§€ ì¡´ì¬ ê°€ëŠ¥
+	UI32	uiEnchantType: 4;	// 15ê°€ì§€ì˜ íƒ€ì…ì´ ì¡´ì¬ ê°€ëŠ¥
 	UI32	uiReserved:	4;
 	
 	cltShapeEquipInfoUnit();
@@ -1540,7 +1540,7 @@ public:
 	void Set(cltShapeEquipInfoUnit* pclinfo);
 	
 };
-// ¿ÜºÎ ÀåºñÇ° Á¤º¸.
+// ì™¸ë¶€ ì¥ë¹„í’ˆ ì •ë³´.
 class cltShapeEquipInfo{
 public:
 	cltShapeEquipInfoUnit clArmour;
@@ -1603,33 +1603,33 @@ public:
 #define CHANGETYPE_ICE						2
 #define CHANGETYPE_DRAIN					3
 #define CHANGETYPE_HEAL						4
-#define CHANGETYPE_NOFIRSTATTACK			5	// ¼±°ø ¹æÁö È¿°ú. 
-#define CHANGETYPE_NOICEATTACK				6	// ¼±°ø ¹æÁö È¿°ú. 
+#define CHANGETYPE_NOFIRSTATTACK			5	// ì„ ê³µ ë°©ì§€ íš¨ê³¼. 
+#define CHANGETYPE_NOICEATTACK				6	// ì„ ê³µ ë°©ì§€ íš¨ê³¼. 
 #define CHANGETYPE_CURSEATTACK				7	// 
 #define CHANGETYPE_CURSECRITICAL			8
 #define CHANGETYPE_CURSEDEFENSE				9	// 
 #define CHANGETYPE_CURSEMOVESPEED			10
-#define CHANGETYPE_ANGEL					11	// ¼öÈ£Ãµ»ç ¿©ºÎ º¯°æ. 
-#define CHANGETYPE_AUTOFOOD					12	// ÀÚµ¿ ¸»¸ÔÀÌ ¼³Á¤ º¯°æ ¿©ºÎ. 
-#define CHANGETYPE_TOPSKILLUNIQUE			13	// ÃÖ°íÀåÀÎÀÇ ±â¼ú 
-#define CHANGETYPE_MAGICFIRE				14	// ºÒÇØÄ¡ÀÇ ¸¶¹ı °ø°İÀÇ ºÒ
-#define CHANGETYPE_FROZEN					15	// ¾óÀ½¼º º¸½ºÀÇ ¾ó¸² °ø°İ
-#define CHANGETYPE_POLICE					16	// Æ÷±³ ¿©ºÎ º¯°æ
-#define CHANGETYPE_INCREASEMOVESPEED		17	// ÀÌµ¿¼Óµµ¹öÇÁ º¯°æ
-#define CHANGETYPE_HEARTEFFECT				18	// ÇÏÆ® ÀÌÆåÆ® º¯°æ
-#define CHANGETYPE_FOURLEAF					19	// ³×ÀÙ Å¬·Î¹ö ÀÌÆåÆ®
-#define CHANGETYPE_TRANSFORM100EFFECT		20	// º¯½Å 100% ÀÌÆåÆ®
-#define CHANGETYPE_TRANSFORMBUF				21	// º¯½Å 100% ÀÌÆåÆ®
-#define CHANGETYPE_EMBLEM					22	// ¹«±â¼úÀÇ ´ŞÀÎ - ¿¥ºí·½º¯°æ
-#define CHANGETYPE_DISPLAYLOVELEVEL			23	// º¸¿©Áö´Â ¾ÖÁ¤µµ ·¹º§ÀÌ º¯°æµÇ¾ú´Ù
-#define CHANGETYPE_TRANSFORM_HORSE			24	// ÃàÁ¦ À½½Ä - Å»°ÍÀÌ º¯½Å
-#define CHANGETYPE_STUN						25	// ½ºÅÏ 
-#define CHANGETYPE_SUMMONNOFIRSTATTACK		26	// ¼ÒÈ¯¼ö ¼±°ø ¹æÁö È¿°ú.
-#define CHANGETYPE_NOFIRSTATTACKPREMIUM		27	// ¼±°ø ¹æÁö È¿°ú ÇÁ¸®¹Ì¾ö
-#define CHANGETYPE_POISON_SETITEM_EFFECT	28	// ¼¼Æ® ¾ÆÀÌÅÛÀ¸·Î ÀÎÇÑ µ¶È¿°ú.
+#define CHANGETYPE_ANGEL					11	// ìˆ˜í˜¸ì²œì‚¬ ì—¬ë¶€ ë³€ê²½. 
+#define CHANGETYPE_AUTOFOOD					12	// ìë™ ë§ë¨¹ì´ ì„¤ì • ë³€ê²½ ì—¬ë¶€. 
+#define CHANGETYPE_TOPSKILLUNIQUE			13	// ìµœê³ ì¥ì¸ì˜ ê¸°ìˆ  
+#define CHANGETYPE_MAGICFIRE				14	// ë¶ˆí•´ì¹˜ì˜ ë§ˆë²• ê³µê²©ì˜ ë¶ˆ
+#define CHANGETYPE_FROZEN					15	// ì–¼ìŒì„± ë³´ìŠ¤ì˜ ì–¼ë¦¼ ê³µê²©
+#define CHANGETYPE_POLICE					16	// í¬êµ ì—¬ë¶€ ë³€ê²½
+#define CHANGETYPE_INCREASEMOVESPEED		17	// ì´ë™ì†ë„ë²„í”„ ë³€ê²½
+#define CHANGETYPE_HEARTEFFECT				18	// í•˜íŠ¸ ì´í™íŠ¸ ë³€ê²½
+#define CHANGETYPE_FOURLEAF					19	// ë„¤ì í´ë¡œë²„ ì´í™íŠ¸
+#define CHANGETYPE_TRANSFORM100EFFECT		20	// ë³€ì‹  100% ì´í™íŠ¸
+#define CHANGETYPE_TRANSFORMBUF				21	// ë³€ì‹  100% ì´í™íŠ¸
+#define CHANGETYPE_EMBLEM					22	// ë¬´ê¸°ìˆ ì˜ ë‹¬ì¸ - ì— ë¸”ë ˜ë³€ê²½
+#define CHANGETYPE_DISPLAYLOVELEVEL			23	// ë³´ì—¬ì§€ëŠ” ì• ì •ë„ ë ˆë²¨ì´ ë³€ê²½ë˜ì—ˆë‹¤
+#define CHANGETYPE_TRANSFORM_HORSE			24	// ì¶•ì œ ìŒì‹ - íƒˆê²ƒì´ ë³€ì‹ 
+#define CHANGETYPE_STUN						25	// ìŠ¤í„´ 
+#define CHANGETYPE_SUMMONNOFIRSTATTACK		26	// ì†Œí™˜ìˆ˜ ì„ ê³µ ë°©ì§€ íš¨ê³¼.
+#define CHANGETYPE_NOFIRSTATTACKPREMIUM		27	// ì„ ê³µ ë°©ì§€ íš¨ê³¼ í”„ë¦¬ë¯¸ì—„
+#define CHANGETYPE_POISON_SETITEM_EFFECT	28	// ì„¸íŠ¸ ì•„ì´í…œìœ¼ë¡œ ì¸í•œ ë…íš¨ê³¼.
 
 //----------------------------------------
-// Ä³¸¯ÅÍµéÀÇ º¯°æ Á¤º¸µéÀ» À§ÇÑ Á¤º¸
+// ìºë¦­í„°ë“¤ì˜ ë³€ê²½ ì •ë³´ë“¤ì„ ìœ„í•œ ì •ë³´
 //-----------------------------------------
 class cltCharChangeStatusInfo{
 public:
@@ -1647,7 +1647,7 @@ public:
 };
 
 //----------------------------------------
-// Ä³¸¯ÅÍµéÀÇ ºÎ°¡Á¤º¸µéÀ» À§ÇÑ Á¤º¸
+// ìºë¦­í„°ë“¤ì˜ ë¶€ê°€ì •ë³´ë“¤ì„ ìœ„í•œ ì •ë³´
 //-----------------------------------------
 class cltCharAddStatusInfo{
 public:
@@ -1658,13 +1658,13 @@ public:
 #endif
 
 /*	SI08			siIdentity;
-	SI16			siHome;							// ¼ºÈ²½ÅÀÏ °æ¿ì ÀÚ½ÅÀÌ °üÇÒÇÏ´Â ¸¶À»ÀÇ Unique °ª
-	SI16			siCapa;							// ¼ºÈ²½ÅÀÇ ¼º´ÉÁö¼ö 
+	SI16			siHome;							// ì„±í™©ì‹ ì¼ ê²½ìš° ìì‹ ì´ ê´€í• í•˜ëŠ” ë§ˆì„ì˜ Unique ê°’
+	SI16			siCapa;							// ì„±í™©ì‹ ì˜ ì„±ëŠ¥ì§€ìˆ˜ 
 
-	SI32			siChildCharUnique;				// ¼ÒÈ¯¼ö¸¦ °®°í ÀÖ´Ù¸é ¼ÒÈ¯¼öÀÇ Unique
-	SI32			siParentCharUnique;				// ÀÚ½ÅÀÌ ¼ÒÈ¯¼öÀÌ¶ó¸é ºÎ¸ğÀÇ Unique
-	SI32			siParentPersonID;				// ÀÚ½ÅÀÌ ¼ÒÈ¯¼öÀÌ¶ó¸é ºÎ¸ğÀÇ PersonID : È®½ÇÇÏ°Ô ºñ±³ÇÏ±â À§ÇØ¼­¸®
-	SI16			siSummonIndex;					// ÀÚ½ÅÀÌ ¼ÒÈ¯¼ö¶ó¸é ¼ÒÈ¯¼ö Index	
+	SI32			siChildCharUnique;				// ì†Œí™˜ìˆ˜ë¥¼ ê°–ê³  ìˆë‹¤ë©´ ì†Œí™˜ìˆ˜ì˜ Unique
+	SI32			siParentCharUnique;				// ìì‹ ì´ ì†Œí™˜ìˆ˜ì´ë¼ë©´ ë¶€ëª¨ì˜ Unique
+	SI32			siParentPersonID;				// ìì‹ ì´ ì†Œí™˜ìˆ˜ì´ë¼ë©´ ë¶€ëª¨ì˜ PersonID : í™•ì‹¤í•˜ê²Œ ë¹„êµí•˜ê¸° ìœ„í•´ì„œë¦¬
+	SI16			siSummonIndex;					// ìì‹ ì´ ì†Œí™˜ìˆ˜ë¼ë©´ ì†Œí™˜ìˆ˜ Index	
 */
 
 	cltCharAddStatusInfo ();
@@ -1677,7 +1677,7 @@ public:
 };
 
 //------------------------------------
-// Event Ä³¸¯ÅÍ ¿©ºÎ Á¤º¸. 
+// Event ìºë¦­í„° ì—¬ë¶€ ì •ë³´. 
 //------------------------------------
 class cltEventCharInfo{
 public:
@@ -1697,17 +1697,17 @@ public:
 };
 
 //----------------------------------------
-// Ä³¸¯ÅÍÀÇ ³»ºÎ Status Á¤º¸ 
+// ìºë¦­í„°ì˜ ë‚´ë¶€ Status ì •ë³´ 
 //-----------------------------------------
-#define ENEMYTYPE_ALLPC							0x0001	// ¸ğµç »ç¿ëÀÚ¿Í Àû´ëÀû. 
-#define ENEMYTYPE_ALLNPC						0x0002	// ¸ğµç NPC¿Í Àû´ëÀû 
-#define ENEMYTYPE_VILLAGE						0x0004	// °ø¼º°ü°è ¸¶À»°ú Àû´ëÀû. 
-#define ENEMYTYPE_ONEVILLAGE					0x0008	// Æ¯Á¤ ÇÑ ¸¶À»°ú¸¸ Àû´ëÀû (para1¿¡ Æ¯Á¤ ¸¶À»ÀÇ À¯´ÏÅ© Á¤º¸) 
-#define ENEMYTYPE_GUILDWAR						0x0010	// ±æµåÀü - para1¿¡ ½Î¿ì´Â ±æµåÀÇ À¯´ÏÅ©
-#define ENEMYTYPE_PVP							0x0020	// PVP Ä³¸¯ÅÍ
+#define ENEMYTYPE_ALLPC							0x0001	// ëª¨ë“  ì‚¬ìš©ìì™€ ì ëŒ€ì . 
+#define ENEMYTYPE_ALLNPC						0x0002	// ëª¨ë“  NPCì™€ ì ëŒ€ì  
+#define ENEMYTYPE_VILLAGE						0x0004	// ê³µì„±ê´€ê³„ ë§ˆì„ê³¼ ì ëŒ€ì . 
+#define ENEMYTYPE_ONEVILLAGE					0x0008	// íŠ¹ì • í•œ ë§ˆì„ê³¼ë§Œ ì ëŒ€ì  (para1ì— íŠ¹ì • ë§ˆì„ì˜ ìœ ë‹ˆí¬ ì •ë³´) 
+#define ENEMYTYPE_GUILDWAR						0x0010	// ê¸¸ë“œì „ - para1ì— ì‹¸ìš°ëŠ” ê¸¸ë“œì˜ ìœ ë‹ˆí¬
+#define ENEMYTYPE_PVP							0x0020	// PVP ìºë¦­í„°
 
-#define PVPTYPE_ALL	  0	// ¸ğµç PVP³»¿ë Àû¿ë
-#define PVPTYPE_GREEN 1 // Á¦ÇÑÀûÀÎ PVP³»¿ë Àû¿ë
+#define PVPTYPE_ALL	  0	// ëª¨ë“  PVPë‚´ìš© ì ìš©
+#define PVPTYPE_GREEN 1 // ì œí•œì ì¸ PVPë‚´ìš© ì ìš©
 
 class cltEnemyTypeInfo{
 public:
@@ -1731,20 +1731,20 @@ public:
 #define INNERSTATUS_PRISON						32
 #define INNERSTATUS_CURSEDEFENSE				64
 #define INNERSTATUS_CURSEMOVESPEED				128
-#define INNERSTATUS_MAGICFIRE					256		// ºÒÇØÄ¡ ¸¶¹ı¿¡ ´çÇØ¼­ ºÒ ºÙÀ½
-#define INNERSTATUS_FROZEN						512		// ¾óÀ½¼º º¸½º ¸¶¹ı¿¡ ¸Â¾Æ¼­ ¾ó¾î¹ö¸²
-#define INNERSTATUS_INCREASEMOVESPEED			1024	// ÀÌµ¿¼Óµµ Áõ°¡ ¹öÇÁ
-#define INNERSTATUS_STUN						2048	// ½ºÅÏ
-#define INNERSTATUS_POISON_SETITEM_EFFECT		4096	// ¼¼Æ® ¾ÆÀÌÅÛÀ¸·Î »ı±â´Â µ¶È¿°ú.
+#define INNERSTATUS_MAGICFIRE					256		// ë¶ˆí•´ì¹˜ ë§ˆë²•ì— ë‹¹í•´ì„œ ë¶ˆ ë¶™ìŒ
+#define INNERSTATUS_FROZEN						512		// ì–¼ìŒì„± ë³´ìŠ¤ ë§ˆë²•ì— ë§ì•„ì„œ ì–¼ì–´ë²„ë¦¼
+#define INNERSTATUS_INCREASEMOVESPEED			1024	// ì´ë™ì†ë„ ì¦ê°€ ë²„í”„
+#define INNERSTATUS_STUN						2048	// ìŠ¤í„´
+#define INNERSTATUS_POISON_SETITEM_EFFECT		4096	// ì„¸íŠ¸ ì•„ì´í…œìœ¼ë¡œ ìƒê¸°ëŠ” ë…íš¨ê³¼.
 
 class cltInnerStatusInfo{	
 public:
 	SI32	siStatus;
-	cltEnemyTypeInfo		clEnemyType;		// Àû´ë °ü°è Á¤º¸. 
-	cltEventCharInfo		clEventInfo;		// Ä³¸¯ÅÍÀÇ ÀÌº¥Æ® Âü¿© Á¤º¸. 
+	cltEnemyTypeInfo		clEnemyType;		// ì ëŒ€ ê´€ê³„ ì •ë³´. 
+	cltEventCharInfo		clEventInfo;		// ìºë¦­í„°ì˜ ì´ë²¤íŠ¸ ì°¸ì—¬ ì •ë³´. 
 	
 	
-	SI16	siTopSkillUnique;					// ÃÖ°í ÀåÀÎÀÎ ±â¼úÀÇ À¯´ÏÅ© 
+	SI16	siTopSkillUnique;					// ìµœê³  ì¥ì¸ì¸ ê¸°ìˆ ì˜ ìœ ë‹ˆí¬ 
 
 	cltInnerStatusInfo();
 
@@ -1763,7 +1763,7 @@ public:
 };
 
 //--------------------------------
-// Ä³¸¯ÅÍ ¾ÆÀÌµ§Æ¼ Á¤º¸ 
+// ìºë¦­í„° ì•„ì´ë´í‹° ì •ë³´ 
 //--------------------------------
 class cltIdentityCommonInfo{
 public:
@@ -1823,13 +1823,13 @@ class cltIdentityQuestInfo
 {
 public:
 	SI32	m_siEnemyPersonID;
-	SI32	m_siEnemyCharID;	// Å¬¶óÀÌ¾ğÆ®¿ë
+	SI32	m_siEnemyCharID;	// í´ë¼ì´ì–¸íŠ¸ìš©
 };
 
 class cltIdentitySoulBound
 {
 public:
-	SI32	m_siPersonID;		// ±Í¼ÓÀÚ ID
+	SI32	m_siPersonID;		// ê·€ì†ì ID
 };
 
 class cltIdentitySoulGuard
@@ -1863,25 +1863,25 @@ public:
 	void Init();
 	void Set(cltIdentity* pclinfo);
 	
-	void MakeSummon(SI32 iddentity, SI32 index, SI32 parentcharid, SI32 parentpersonid);	// ¼ÒÈ¯¼ö¸¦ ¼³Á¤ÇÑ´Ù. 
-	void MakeGod(SI32 iddentity, SI32 capa);												// ¼ºº®, ¼ºÈ²½Å, ¼ºÈ¯½Å¼ÒÈ¯¼ö¸¦ ¼³Á¤ÇÑ´Ù.
-	void MakeHunt(SI32 iddentity, SI32 villageunique);										// ºÒ°¡»ç¸®¸¦ ¼³Á¤ÇÑ´Ù.
+	void MakeSummon(SI32 iddentity, SI32 index, SI32 parentcharid, SI32 parentpersonid);	// ì†Œí™˜ìˆ˜ë¥¼ ì„¤ì •í•œë‹¤. 
+	void MakeGod(SI32 iddentity, SI32 capa);												// ì„±ë²½, ì„±í™©ì‹ , ì„±í™˜ì‹ ì†Œí™˜ìˆ˜ë¥¼ ì„¤ì •í•œë‹¤.
+	void MakeHunt(SI32 iddentity, SI32 villageunique);										// ë¶ˆê°€ì‚¬ë¦¬ë¥¼ ì„¤ì •í•œë‹¤.
 	void MakeBlackWar(SI32 iddentity);
 	void MakeBlackArmy(SI32 iddentity, SI16 WarMapIndex, SI16 MapIndex);
-	void MakeKingMonument(SI32	iddentity, SI32 villageunique);								// ¸¶À» ¼öÈ£»óÀ» ¼³Á¤ÇÑ´Ù.
+	void MakeKingMonument(SI32	iddentity, SI32 villageunique);								// ë§ˆì„ ìˆ˜í˜¸ìƒì„ ì„¤ì •í•œë‹¤.
 	void MakeMofuMofuEvent(SI32 iddentity, SI16 siField, SI16 siIndex, SI32 siCanAttack);
 	void MakeInstanceMap(SI32 iddentity, SI32 siScore);
-	void MakeMonsterAttackEvent( SI32 iddentity );											//[Áø¼º] ¸¶À» ÀÌº¥Æ® - ¸ó½ºÅÍ ½À°İ => 2008-3-26
+	void MakeMonsterAttackEvent( SI32 iddentity );											//[ì§„ì„±] ë§ˆì„ ì´ë²¤íŠ¸ - ëª¬ìŠ¤í„° ìŠµê²© => 2008-3-26
 	void MakeQuest( SI16 identity, SI32 siEnemyPersonID, SI32 siEnemyCharID );
-	void MakeSoulBound( SI16 identity, SI32 siPersonID );									// ±Í¼Ó ¼Ó¼º : ºÒ·¯³½ PersonID¸¸ °ø°İÇÒ¼öÀÖÀ½
-	void MakeSoulGuard( SI08 identity, SI16 siParentCharUnique, SI32 siParentPersonID );	// [¿µÈÆ] ¼öÈ£Á¤·É_090525 : 
-	void MakeTreasureEvent( SI32 iddentity );												// [¼º¿õ] Æ®·¹Àú ÀÌº¥Æ® 
-	void MakeRaccoonDodgeEvent( SI32 iddentity );											// [¼º¿õ] ¶óÄï ÇÇÇÏ±â ÀÌº¥Æ®
-	void MakeBBBEventMonster( SI32 identity );												// [Áö¿¬] º¹ºÒº¹ ÀÌº¥Æ®¿ë ¸÷
-	void MakeSoulGuard_Summon( SI32 identity );												// [¼º¿õ] 
-	void MakeBattleRoyalMob( SI32 siIdentity);												// [±âÇü] ¹èÆ²·Î¾â ¸÷ 
-	void MakeGMCreateMonster( SI32 siIdentity);												// [Ãá±â] CMT¸í·É¾î·Î »ı¼ºÇÑ ¸ó½ºÅÍ
-	void MakeGiantRaccoonResurrectEvent( void );											// [Áø¼º] ÀÚÀÌ¾ğÆ® ¶óÄï ºÎÈ° ÃàÁ¦ ÀÌº¥Æ® ¸ó½ºÅÍ. 
+	void MakeSoulBound( SI16 identity, SI32 siPersonID );									// ê·€ì† ì†ì„± : ë¶ˆëŸ¬ë‚¸ PersonIDë§Œ ê³µê²©í• ìˆ˜ìˆìŒ
+	void MakeSoulGuard( SI08 identity, SI16 siParentCharUnique, SI32 siParentPersonID );	// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹_090525 : 
+	void MakeTreasureEvent( SI32 iddentity );												// [ì„±ì›…] íŠ¸ë ˆì € ì´ë²¤íŠ¸ 
+	void MakeRaccoonDodgeEvent( SI32 iddentity );											// [ì„±ì›…] ë¼ì¿¤ í”¼í•˜ê¸° ì´ë²¤íŠ¸
+	void MakeBBBEventMonster( SI32 identity );												// [ì§€ì—°] ë³µë¶ˆë³µ ì´ë²¤íŠ¸ìš© ëª¹
+	void MakeSoulGuard_Summon( SI32 identity );												// [ì„±ì›…] 
+	void MakeBattleRoyalMob( SI32 siIdentity);												// [ê¸°í˜•] ë°°í‹€ë¡œì–„ ëª¹ 
+	void MakeGMCreateMonster( SI32 siIdentity);												// [ì¶˜ê¸°] CMTëª…ë ¹ì–´ë¡œ ìƒì„±í•œ ëª¬ìŠ¤í„°
+	void MakeGiantRaccoonResurrectEvent( void );											// [ì§„ì„±] ìì´ì–¸íŠ¸ ë¼ì¿¤ ë¶€í™œ ì¶•ì œ ì´ë²¤íŠ¸ ëª¬ìŠ¤í„°. 
 
 };
 
@@ -1893,18 +1893,18 @@ public:
 class cltPVP_LeagueInfo
 {
 public:
-	SI16	m_siEnemyPersonID	;	// PVP¸®±×Àü½Ã Àû
-	SI16	m_siWin	;	// ¿¬½Â ±â·Ï
-	SI16	m_siDraw	;	// ¿¬¼Ó ¹«½ÂºÎ ±â·Ï
-	SI16	m_siLose	;	// ¿¬¼Ó ÆĞ¹è ±â·Ï
-	SI16	m_siStraight_Win	;	// ¿¬½Â ±â·Ï
-	SI16	m_siStraight_Draw	;	// ¿¬¼Ó ¹«½ÂºÎ ±â·Ï
-	SI16	m_siStraight_Lose	;	// ¿¬¼Ó ÆĞ¹è ±â·Ï
-	SI16	m_siGrade	;			// µî±Ş
-	SI16	m_siStraight_Win_Grade	;	// µî±Ş»ó½ÂÀ» À§ÇÑ ¿¬½Â ±â·Ï 
-	SI16	m_siStraight_Lose_Grade	;	// µî±ŞÇÏ¶ôÀ» À§ÇÑ ¿¬ÆĞ ±â·Ï 
+	SI16	m_siEnemyPersonID	;	// PVPë¦¬ê·¸ì „ì‹œ ì 
+	SI16	m_siWin	;	// ì—°ìŠ¹ ê¸°ë¡
+	SI16	m_siDraw	;	// ì—°ì† ë¬´ìŠ¹ë¶€ ê¸°ë¡
+	SI16	m_siLose	;	// ì—°ì† íŒ¨ë°° ê¸°ë¡
+	SI16	m_siStraight_Win	;	// ì—°ìŠ¹ ê¸°ë¡
+	SI16	m_siStraight_Draw	;	// ì—°ì† ë¬´ìŠ¹ë¶€ ê¸°ë¡
+	SI16	m_siStraight_Lose	;	// ì—°ì† íŒ¨ë°° ê¸°ë¡
+	SI16	m_siGrade	;			// ë“±ê¸‰
+	SI16	m_siStraight_Win_Grade	;	// ë“±ê¸‰ìƒìŠ¹ì„ ìœ„í•œ ì—°ìŠ¹ ê¸°ë¡ 
+	SI16	m_siStraight_Lose_Grade	;	// ë“±ê¸‰í•˜ë½ì„ ìœ„í•œ ì—°íŒ¨ ê¸°ë¡ 
 
-	SI16	m_siLatestPersonID[PVP_LEAGUE_MAX_LATEST_MATCH_PERSON];	// ÃÖ±Ù ³ª¿Í ½Î¿î »ó´ë
+	SI16	m_siLatestPersonID[PVP_LEAGUE_MAX_LATEST_MATCH_PERSON];	// ìµœê·¼ ë‚˜ì™€ ì‹¸ìš´ ìƒëŒ€
 
 	SYSTEMTIME	stLastPVPTime	;
 
@@ -1931,9 +1931,9 @@ enum ValentineWarStatus
 class cltValentineWarInfo
 {
 public:
-	SI16	m_siCouple	;		// Ä¿ÇÃÀÎÁö ¾Æ´ÑÁö ¾ÆÁ÷ °áÁ¤ ¾ÈÇß´ÂÁö
-	bool	m_bPrize		;		// »óÇ°À» ¹Ş¾Ò´ÂÁö ¹ŞÁö ¾Ê¾Ò´ÂÁö.
-	SYSTEMTIME	m_stAnswerTime	;	// Áú¹®¿¡ ´äº±ÇÑ ½Ã°£
+	SI16	m_siCouple	;		// ì»¤í”Œì¸ì§€ ì•„ë‹Œì§€ ì•„ì§ ê²°ì • ì•ˆí–ˆëŠ”ì§€
+	bool	m_bPrize		;		// ìƒí’ˆì„ ë°›ì•˜ëŠ”ì§€ ë°›ì§€ ì•Šì•˜ëŠ”ì§€.
+	SYSTEMTIME	m_stAnswerTime	;	// ì§ˆë¬¸ì— ë‹µë³í•œ ì‹œê°„
 
 public:
 	cltValentineWarInfo()		{	Init();											}
@@ -1958,24 +1958,24 @@ public:
 };
 
 //----------------------------------------
-// Ä³¸¯ÅÍ¸¦ ¸¸µé¶§ »ç¿ëÇÏ´Â Á¤º¸. 
+// ìºë¦­í„°ë¥¼ ë§Œë“¤ë•Œ ì‚¬ìš©í•˜ëŠ” ì •ë³´. 
 //-----------------------------------------
 class cltMakeCharInfoCommon{
 public:
-	UI32	uiType:					1;		// NPC¿ëÀÎ°¡ »ç¿ëÀÚ ¿ëÀÎ°¡. 
-	UI32    uiMakeCharKind:			16;		// ¸¸µé¾î Á®¾ßÇÒ Ä³¸¯ÅÍ Á¾·ù. 
-	UI32    uiMakeCharUnique:		16;		// ÀÌ ¸Ş½ÃÁöÀÇ °á°ú·Î ¸¸µé¾îÁ®¾ß ÇÒ Ä³¸¯ÅÍÀÇ CharUnique
+	UI32	uiType:					1;		// NPCìš©ì¸ê°€ ì‚¬ìš©ì ìš©ì¸ê°€. 
+	UI32    uiMakeCharKind:			16;		// ë§Œë“¤ì–´ ì ¸ì•¼í•  ìºë¦­í„° ì¢…ë¥˜. 
+	UI32    uiMakeCharUnique:		16;		// ì´ ë©”ì‹œì§€ì˜ ê²°ê³¼ë¡œ ë§Œë“¤ì–´ì ¸ì•¼ í•  ìºë¦­í„°ì˜ CharUnique
 	UI32	uiLevel:				8;		// (0~255)
-	UI32	uiLife:					20;		// ÇöÀç ÀÌ Ä³¸¯ÅÍÀÇ Ã¼·Â. 
+	UI32	uiLife:					20;		// í˜„ì¬ ì´ ìºë¦­í„°ì˜ ì²´ë ¥. 
 	UI32	uiX:					10;
 	UI32	uiY:					10;
-	UI32	uiMapIndex:				10;		// Áöµµ ÀÎµ¦½º (0~2^10 = 1024)
+	UI32	uiMapIndex:				10;		// ì§€ë„ ì¸ë±ìŠ¤ (0~2^10 = 1024)
 	UI32	uiTotalMoveSpeed:		6;	
-	SI08	siHomeVillageUnique;		// ÁÖ¼ÒÁö ¸¶À»ÀÇ À¯´ÏÅ©. 
-	SI16	siJimCharUnique;			// ÀÌ Ä³¸¯ÅÍ¸¦ ÂòÇÑ Ä³¸¯ÅÍÀÇ À¯´ÏÅ©. 
-	cltOrderDataInfo	clOrder;		// Ä³¸¯ÅÍ°¡ ¸¸µé¾îÁø ÈÄ ÇàÇØ¾ß ÇÒ ÀÓ¹«. 		
-	cltIdentity			clIdentity;		// ¾ÆÀÌµ§Æ¼ Á¤º¸. 
-	cltInnerStatusInfo	clInnerStatus;	// Ä³¸¯ÅÍÀÇ Ãß°¡Á¤º¸ (µ¶, ¾óÀ½)
+	SI08	siHomeVillageUnique;		// ì£¼ì†Œì§€ ë§ˆì„ì˜ ìœ ë‹ˆí¬. 
+	SI16	siJimCharUnique;			// ì´ ìºë¦­í„°ë¥¼ ì°œí•œ ìºë¦­í„°ì˜ ìœ ë‹ˆí¬. 
+	cltOrderDataInfo	clOrder;		// ìºë¦­í„°ê°€ ë§Œë“¤ì–´ì§„ í›„ í–‰í•´ì•¼ í•  ì„ë¬´. 		
+	cltIdentity			clIdentity;		// ì•„ì´ë´í‹° ì •ë³´. 
+	cltInnerStatusInfo	clInnerStatus;	// ìºë¦­í„°ì˜ ì¶”ê°€ì •ë³´ (ë…, ì–¼ìŒ)
 	cltMakeCharInfoCommon();
 	
 	cltMakeCharInfoCommon(UI32 makekind, UI32 makecharunique, SI32 home, UI32 level, 
@@ -1995,26 +1995,26 @@ public:
 
 };
 
-//[Áø¼º] ¹öÇÁ ¹ßµ¿ ¹æ¹ı. => 2008-6-11
+//[ì§„ì„±] ë²„í”„ ë°œë™ ë°©ë²•. => 2008-6-11
 enum
 {
-	BUF_GET_TYPE_NONE				// ±â³É...	
-	,BUF_GET_TYPE_BUFROULETTE		// ¹öÇÁ ·ê·¿À» ÀÌ¿ëÇÔ.
-	,BUF_GET_TYPE_NEWYEAREVENT		// ½Å³âÀÌº¥Æ® ·ê·¿À» ÀÌ¿ëÇÔ.
-	,BUF_GET_TYPE_RUMBLECHERRY		// ·³ºíÃ¼¸® ¾ÆÀÌÅÛÀ» ÀÌ¿ëÇÔ.
-	,BUF_GET_TYPE_FORTUNECOOKIE		// Æ÷ÃáÄíÅ° ¾ÆÀÌÅÛÀ» ÀÌ¿ëÇÔ.
-	,BUF_GET_TYPE_NIGHTMARKET		// ¾ß½ÃÀå À½½Ä ¹öÇÁ
+	BUF_GET_TYPE_NONE				// ê¸°ëƒ¥...	
+	,BUF_GET_TYPE_BUFROULETTE		// ë²„í”„ ë£°ë ›ì„ ì´ìš©í•¨.
+	,BUF_GET_TYPE_NEWYEAREVENT		// ì‹ ë…„ì´ë²¤íŠ¸ ë£°ë ›ì„ ì´ìš©í•¨.
+	,BUF_GET_TYPE_RUMBLECHERRY		// ëŸ¼ë¸”ì²´ë¦¬ ì•„ì´í…œì„ ì´ìš©í•¨.
+	,BUF_GET_TYPE_FORTUNECOOKIE		// í¬ì¶˜ì¿ í‚¤ ì•„ì´í…œì„ ì´ìš©í•¨.
+	,BUF_GET_TYPE_NIGHTMARKET		// ì•¼ì‹œì¥ ìŒì‹ ë²„í”„
 };
 
-// ¹öÇÁ Á¾·ù  - Àı´ë ¼ø¼­ ¹Ù²î¸é ¾ÈµÊ. DB¿¡ ÀúÀåµÇ´Â °ª
-// µÎ°¡Áö ÀÌ»óÀÇ È¿°ú, Æ¯¼ö È¿°úÀÏ°æ¿ì¿£ »õ·Î¿î ¹öÇÁ Å¸ÀÔ ¸¸µé±â
-// ´Ù¸¥ ¹öÇÁ¿Í Áßº¹µÇ¾î »ç¿ëµÆÀ»¶§ ¶Ç ´Ù¸¥ È¿°ú°¡ ³ªÅ¸³ª´Â °æ¿ì ¶ÇÇÑ »õ·Î¿î ¹öÇÁÅ¸ÀÔ ÇÊ¿ä
+// ë²„í”„ ì¢…ë¥˜  - ì ˆëŒ€ ìˆœì„œ ë°”ë€Œë©´ ì•ˆë¨. DBì— ì €ì¥ë˜ëŠ” ê°’
+// ë‘ê°€ì§€ ì´ìƒì˜ íš¨ê³¼, íŠ¹ìˆ˜ íš¨ê³¼ì¼ê²½ìš°ì—” ìƒˆë¡œìš´ ë²„í”„ íƒ€ì… ë§Œë“¤ê¸°
+// ë‹¤ë¥¸ ë²„í”„ì™€ ì¤‘ë³µë˜ì–´ ì‚¬ìš©ëì„ë•Œ ë˜ ë‹¤ë¥¸ íš¨ê³¼ê°€ ë‚˜íƒ€ë‚˜ëŠ” ê²½ìš° ë˜í•œ ìƒˆë¡œìš´ ë²„í”„íƒ€ì… í•„ìš”
 enum
 {
 	BUF_ATTACKUP = 1,
 	BUF_DEFENSEUP,
 	BUF_SPEEDUP,
-	BUF_MAKEEXPUP,									// Á¦Á¶º¸³Ê½º Å¸ÀÓ°ú ÁßÃ¸µÈ´Ù.
+	BUF_MAKEEXPUP,									// ì œì¡°ë³´ë„ˆìŠ¤ íƒ€ì„ê³¼ ì¤‘ì²©ëœë‹¤.
 	BUF_NOFIRSTATTACK,
 	BUF_SUMMONATACUP,
 	BUF_LOVEPOWER,
@@ -2025,48 +2025,48 @@ enum
 	BUF_FOURLEAF,
 	BUF_PREMIUMEXPUP,
 	BUF_HAPPYBEAN,
-	BUF_ATTACKUP30,									//ÀüÅõ·Â Áõ°¡¾à 30ÀÏ°£[2007.08.30 ¼Õ¼º¿õ]
-	BUF_DEFENSEUP30,								//¹æ¾î·Â Áõ°¡¾à 30ÀÏ°£[2007.08.30 ¼Õ¼º¿õ]
+	BUF_ATTACKUP30,									//ì „íˆ¬ë ¥ ì¦ê°€ì•½ 30ì¼ê°„[2007.08.30 ì†ì„±ì›…]
+	BUF_DEFENSEUP30,								//ë°©ì–´ë ¥ ì¦ê°€ì•½ 30ì¼ê°„[2007.08.30 ì†ì„±ì›…]
 	BUF_SUPEREXPUP,
-	BUF_NOTBONUSTIME_MAKEEXPUP,						// Á¦Á¶º¸³Ê½º Å¸ÀÓ¿¡ ÁßÃ¸µÇÁö ¾Ê´Â´Ù.
+	BUF_NOTBONUSTIME_MAKEEXPUP,						// ì œì¡°ë³´ë„ˆìŠ¤ íƒ€ì„ì— ì¤‘ì²©ë˜ì§€ ì•ŠëŠ”ë‹¤.
 	BUF_THANKSGIVING_DAY,							
-	BUF_FARMINGNMININGFOREVER,						//  Ã¤±¤¿ë ³ó°æ¿ë ¾ÆÀÌÅÛ 
+	BUF_FARMINGNMININGFOREVER,						//  ì±„ê´‘ìš© ë†ê²½ìš© ì•„ì´í…œ 
 
-	BUF_STATUE_UP_STR,								//[Áø¼º] Èû		+ a	=> 2008-6-18
-	BUF_STATUE_UP_DEX,								//[Áø¼º] ¼ø¹ß·Â	+ a	=> 2008-6-18
-	BUF_STATUE_UP_MAG,								//[Áø¼º] ¸¶·Â	+ a	=> 2008-6-18			
-	BUF_STATUE_UP_VIT,								//[Áø¼º] »ı¸í·Â	+ a	=> 2008-6-18
-	BUF_STATUE_UP_HAND,								//[Áø¼º] ¼ÕÀçÁÖ + a	=> 2008-6-18
-	BUF_EXP_UP,										//[Áø¼º] °æÇèÄ¡ + a	=> 2008-6-18	
+	BUF_STATUE_UP_STR,								//[ì§„ì„±] í˜		+ a	=> 2008-6-18
+	BUF_STATUE_UP_DEX,								//[ì§„ì„±] ìˆœë°œë ¥	+ a	=> 2008-6-18
+	BUF_STATUE_UP_MAG,								//[ì§„ì„±] ë§ˆë ¥	+ a	=> 2008-6-18			
+	BUF_STATUE_UP_VIT,								//[ì§„ì„±] ìƒëª…ë ¥	+ a	=> 2008-6-18
+	BUF_STATUE_UP_HAND,								//[ì§„ì„±] ì†ì¬ì£¼ + a	=> 2008-6-18
+	BUF_EXP_UP,										//[ì§„ì„±] ê²½í—˜ì¹˜ + a	=> 2008-6-18	
 
-	BUF_REWARDBONUS,								//[°­Çü] ÀÌ°ü º¸»ó ¾ÆÀÌÅÛ
+	BUF_REWARDBONUS,								//[ê°•í˜•] ì´ê´€ ë³´ìƒ ì•„ì´í…œ
 	BUF_OLYMPICMEDAL,
-	BUF_EVENT_EGGMOONCAKE,							//[Áø¼º] ¿¡±×¿ùº´.	=> 2008-8-14
-	BUF_TRANSFORM,									//[°­Çü] º¯½Å¹öÇÁ
+	BUF_EVENT_EGGMOONCAKE,							//[ì§„ì„±] ì—ê·¸ì›”ë³‘.	=> 2008-8-14
+	BUF_TRANSFORM,									//[ê°•í˜•] ë³€ì‹ ë²„í”„
 
-	BUF_MENTOR,										//[Áø¼º] ½º½Â, Á¦ÀÚ ¹öÇÁ.	2008-10-8						
-	BUF_PREMIUMMAKEEXPUP,							//[Ãá±â] Á¦Á¶ÇÁ¸®¹Ì¾ö ¹öÇÁ  2008-10-15
-	BUF_SPECIALAMPUL_EXPUP300,						//[Áö¿¬] ÀüÅõ°æÇèÄ¡ 300% Áß°¡ ¹öÇÁ. 2009-02-26 (½ºÆä¼È¿¥ÇÃ)
-	BUF_QUEST_ANTIPOTION,							//[¿µÈÆ] ¾Æ¼ö¶óÀÇ µ¥¹ÌÁö 30%°¨¼Ò
+	BUF_MENTOR,										//[ì§„ì„±] ìŠ¤ìŠ¹, ì œì ë²„í”„.	2008-10-8						
+	BUF_PREMIUMMAKEEXPUP,							//[ì¶˜ê¸°] ì œì¡°í”„ë¦¬ë¯¸ì—„ ë²„í”„  2008-10-15
+	BUF_SPECIALAMPUL_EXPUP300,						//[ì§€ì—°] ì „íˆ¬ê²½í—˜ì¹˜ 300% ì¤‘ê°€ ë²„í”„. 2009-02-26 (ìŠ¤í˜ì…œì— í”Œ)
+	BUF_QUEST_ANTIPOTION,							//[ì˜í›ˆ] ì•„ìˆ˜ë¼ì˜ ë°ë¯¸ì§€ 30%ê°ì†Œ
 
-	BUF_EVENT_FINDTREASURE,							//[¼º¿õ] º¸¹°Ã£±â ÀÌº¥Æ®
-	BUF_QUEST_ATTACK,								//[Ãá±â] »ÀÆ¼¶ó³ë °ø°İ½Ã 30%°ø°İ·Â Áõ°¡
-	BUF_WATERMELON,									//[Ãá±â] ¼ö¹Ú¹öÇÁ - ¾ÆÀÌÅÛ »ç¿ë½Ã 5%ÀÇ È®·ü·Î ´ë»ó¿¡°Ô ÁØ µ¥¹ÌÁö¸¦ ÇÑ¹ø ´õ ÁÖ°ÔµÊ.(Ãß°¡Å¸ »ı¼º)
-	BUF_TRANSFORM_HORSE,							//[Ãá±â] Å»°Íº¯½Å¹öÇÁ (08.09.11)
+	BUF_EVENT_FINDTREASURE,							//[ì„±ì›…] ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸
+	BUF_QUEST_ATTACK,								//[ì¶˜ê¸°] ë¼ˆí‹°ë¼ë…¸ ê³µê²©ì‹œ 30%ê³µê²©ë ¥ ì¦ê°€
+	BUF_WATERMELON,									//[ì¶˜ê¸°] ìˆ˜ë°•ë²„í”„ - ì•„ì´í…œ ì‚¬ìš©ì‹œ 5%ì˜ í™•ë¥ ë¡œ ëŒ€ìƒì—ê²Œ ì¤€ ë°ë¯¸ì§€ë¥¼ í•œë²ˆ ë” ì£¼ê²Œë¨.(ì¶”ê°€íƒ€ ìƒì„±)
+	BUF_TRANSFORM_HORSE,							//[ì¶˜ê¸°] íƒˆê²ƒë³€ì‹ ë²„í”„ (08.09.11)
 
-	BUF_STATUE_UP_WIS,								//[Áö¿¬] ÁöÇı	+ a	=> 2009-10-22 //2010
-	BUF_EVENT_FORTUNE_BAD,							//[Áö¿¬] Æ÷ÃáÄíÅ° - ÈäÀ» Ç¥½ÃÇÏ±â À§ÇÑ ¹öÇÁ(½ÇÁ¦ È¿°ú´Â ¾ø´Ù)
+	BUF_STATUE_UP_WIS,								//[ì§€ì—°] ì§€í˜œ	+ a	=> 2009-10-22 //2010
+	BUF_EVENT_FORTUNE_BAD,							//[ì§€ì—°] í¬ì¶˜ì¿ í‚¤ - í‰ì„ í‘œì‹œí•˜ê¸° ìœ„í•œ ë²„í”„(ì‹¤ì œ íš¨ê³¼ëŠ” ì—†ë‹¤)
 
-	BUF_CHRISTMASEVENT_SNOWBLESS,					//[Ãá±â] ´«ÀÇ Ãàº¹ ¹öÇÁ
-	BUF_CHRISTMASEVENT_DECORATION,					//[Ãá±â] Å©¸®½º¸¶½º Àå½Ä ¹öÇÁ
+	BUF_CHRISTMASEVENT_SNOWBLESS,					//[ì¶˜ê¸°] ëˆˆì˜ ì¶•ë³µ ë²„í”„
+	BUF_CHRISTMASEVENT_DECORATION,					//[ì¶˜ê¸°] í¬ë¦¬ìŠ¤ë§ˆìŠ¤ ì¥ì‹ ë²„í”„
 	
-	BUF_GIANTRACCOON_RESURRECT_EVENT,				//[Áø¼º] ÀÚÀÌ¾ğÆ® ¶óÄï ÀÌº¥Æ® ¹öÇÁ.
-	BUF_GIANTRACCOON_RESURRECT_EVENT_FIRST_VILLAGE,	//[Áø¼º] ÀÚÀÌ¾ğÆ® ¶óÄï ÀÌº¥Æ® °Ç¹° ÃÖÃÊ ¿Ï¼º ¹öÇÁ.
+	BUF_GIANTRACCOON_RESURRECT_EVENT,				//[ì§„ì„±] ìì´ì–¸íŠ¸ ë¼ì¿¤ ì´ë²¤íŠ¸ ë²„í”„.
+	BUF_GIANTRACCOON_RESURRECT_EVENT_FIRST_VILLAGE,	//[ì§„ì„±] ìì´ì–¸íŠ¸ ë¼ì¿¤ ì´ë²¤íŠ¸ ê±´ë¬¼ ìµœì´ˆ ì™„ì„± ë²„í”„.
 
-	BUF_RESIDENTS_EXPUP_10,				// [Áö¿¬] ¸¶À» EXP Ä¸½¶ - »ç¿ë½Ã ¼Ò¼ÓµÈ ¸¶À»ÀÇ ÁÖ¹Îµé¿¡°Ô °æÇèÄ¡ 10%Áõ°¡ È¿°ú.
-	BUF_RESIDENTS_STRONG,				// [Áö¿¬] ¸¶À» °­È­Á¦ - »ç¿ë½Ã ¼Ò¼ÓµÈ ¸¶À»ÀÇ ÁÖ¹Îµé¿¡°Ô ÃÖÁ¾ ¹°¸®/¸¶¹ı °ø°İ·Â, ¹æ¾î·Â Áõ°¡°ª¿¡ + 10% È¿°ú. 
+	BUF_RESIDENTS_EXPUP_10,				// [ì§€ì—°] ë§ˆì„ EXP ìº¡ìŠ - ì‚¬ìš©ì‹œ ì†Œì†ëœ ë§ˆì„ì˜ ì£¼ë¯¼ë“¤ì—ê²Œ ê²½í—˜ì¹˜ 10%ì¦ê°€ íš¨ê³¼.
+	BUF_RESIDENTS_STRONG,				// [ì§€ì—°] ë§ˆì„ ê°•í™”ì œ - ì‚¬ìš©ì‹œ ì†Œì†ëœ ë§ˆì„ì˜ ì£¼ë¯¼ë“¤ì—ê²Œ ìµœì¢… ë¬¼ë¦¬/ë§ˆë²• ê³µê²©ë ¥, ë°©ì–´ë ¥ ì¦ê°€ê°’ì— + 10% íš¨ê³¼. 
 
-	BUF_VALENTINEDAY,								// ¹ß·»Å¸ÀÎ µ¥ÀÌ
+	BUF_VALENTINEDAY,								// ë°œë Œíƒ€ì¸ ë°ì´
 	
 	BUF_END
 };
@@ -2076,11 +2076,11 @@ enum
 class stBuf
 {
 public:
-	SI16	siBufType;			//¹öÇÁÀÇ È¿°ú
-	SI16	siPercent;			//¹öÇÁ È¿°ú ( ÆÛ¼¾Æ®·Î Áõ°¡ÇÒ¶§ )
-	SI16	siGetType;			//[Áø¼º] ¹öÇÁ Å¸ÀÔÀ¸·Î º¯¼ö ÀÌ¸§ º¯°æ. => 2008-6-11
-	SI32	siOverTime;			//¹öÇÁ Á¾·á ½Ã°£ ( °ÔÀÓ½Ã°£À» ºĞÀ¸·Î È¯»ê )
-	//	bool	bOverlap;			//ÁßÃ¸ÀÌ °¡´ÉÇÑÁö.					- »èÁ¦ by LEEKH 2008.03.08
+	SI16	siBufType;			//ë²„í”„ì˜ íš¨ê³¼
+	SI16	siPercent;			//ë²„í”„ íš¨ê³¼ ( í¼ì„¼íŠ¸ë¡œ ì¦ê°€í• ë•Œ )
+	SI16	siGetType;			//[ì§„ì„±] ë²„í”„ íƒ€ì…ìœ¼ë¡œ ë³€ìˆ˜ ì´ë¦„ ë³€ê²½. => 2008-6-11
+	SI32	siOverTime;			//ë²„í”„ ì¢…ë£Œ ì‹œê°„ ( ê²Œì„ì‹œê°„ì„ ë¶„ìœ¼ë¡œ í™˜ì‚° )
+	//	bool	bOverlap;			//ì¤‘ì²©ì´ ê°€ëŠ¥í•œì§€.					- ì‚­ì œ by LEEKH 2008.03.08
 
 
 	stBuf()
@@ -2122,12 +2122,12 @@ public:
 	stBuf	m_stBuf[MAX_BUF_COUNT];
 #endif
 
-	// ¹öÇÁÀÇ »ç¿ë¿©ºÎ¸¦ Ç¥½ÃÇÏ´Â ºñÆ®¹è¿­
+	// ë²„í”„ì˜ ì‚¬ìš©ì—¬ë¶€ë¥¼ í‘œì‹œí•˜ëŠ” ë¹„íŠ¸ë°°ì—´
 	NBitArray<BUF_END>				m_bitBufUse;
 
 	cltBufInfo();
 
-	// ¼±°ø¹æÁö ¹öÇÁ°¡ ÇÁ¸®¹Ì¾öÀÎÁö
+	// ì„ ê³µë°©ì§€ ë²„í”„ê°€ í”„ë¦¬ë¯¸ì—„ì¸ì§€
 	bool m_bNoFirstAttackPreminum;
 
 	void Init();
@@ -2138,17 +2138,17 @@ public:
 	bool CanUseBuf( SI16 type );
 	SI32 CalcTotalBufValue( SI16 type, SI32 currentValue );
 	bool IsHaveBuf(SI16 type);
-	// ¹öÇÁ Å¸ÀÔ°ú °ÙÅ¸ÀÔÀÌ °°Àº°Í
+	// ë²„í”„ íƒ€ì…ê³¼ ê²Ÿíƒ€ì…ì´ ê°™ì€ê²ƒ
 	bool IsHaveBufWithGetType( SI16 siFindBufType, SI16 siFindGetType );
-	// ¹öÇÁ Å¸ÀÔÀÌÁö¸¸ °ÙÅ¸ÀÔÀÌ °°Àº°ÍÀº ¾ÈµÊ
+	// ë²„í”„ íƒ€ì…ì´ì§€ë§Œ ê²Ÿíƒ€ì…ì´ ê°™ì€ê²ƒì€ ì•ˆë¨
 	bool IsHaveBufExecptGetType( SI16 siFindBufType, SI16 siFindGetType );
 	SI32 GetBufPercent(SI16 type);
 	SI32 GetBufOvertime(SI16 type);	
 	stBuf* GetBuf(SI16 type);
-	// [¿µÈÆ] ÇöÀç siType·Î µé¾î¿Â Å¸ÀÔÀÌ ÀÖ´Â ½½·Ô(¹è¿­¹øÈ£)À» Ã£´Â´Ù - 2008.01.23
+	// [ì˜í›ˆ] í˜„ì¬ siTypeë¡œ ë“¤ì–´ì˜¨ íƒ€ì…ì´ ìˆëŠ” ìŠ¬ë¡¯(ë°°ì—´ë²ˆí˜¸)ì„ ì°¾ëŠ”ë‹¤ - 2008.01.23
 	SI16 FindBufSlot( SI16 siType );
 
-	// [Áø¼º] ¹öÇÁ¸¦ Æ¯Á¤ÇÏ°Ô ¾ò°ÔµÈ Å¸ÀÔÀÇ ½½·Ô Ã£±â. 
+	// [ì§„ì„±] ë²„í”„ë¥¼ íŠ¹ì •í•˜ê²Œ ì–»ê²Œëœ íƒ€ì…ì˜ ìŠ¬ë¡¯ ì°¾ê¸°. 
 	SI16 FindBufGetTypeSlot( SI16 GetType );
 
 	void GetGMSectionData(GMSectionData* pkGMSectionData);
@@ -2162,33 +2162,33 @@ class cltValentineWarInfo;
 class cltMakeCharInfo : public cltMakeCharInfoCommon{
 public:
 	//--------------------------------
-	// »ç¿ëÀÚ Àü¿ë Á¤º¸ 
+	// ì‚¬ìš©ì ì „ìš© ì •ë³´ 
 	//--------------------------------
-	UI32	uiChildCharUnique:		16;			// º¸À¯ÇÑ ¼ÒÈ¯¼öÀÇ À¯´ÏÅ©. 
-	UI32	uiSummonIndex:			3;			// ÇöÀç ¼ÒÈ¯¼öÀÇ ÀÎµ¦½º. 
-	UI32	uiHeadChatSwitch:		1;			// ¸Ó¸´¸»ÀÌ ÀÖ´Â°¡ ?
-	UI32	uiPersonalShopSwitch:	1;			// °³ÀÎ»óÁ¡ÀÌ ÀÖ´Â°¡?	
-	UI32	uiNoFirstAttackSwitch:	1;			// ¼±°ø ¹æ¾î°¡ ¼³Á¤µÇ¾î ÀÖ´Â°¡?
-	UI32	uiNoIceAttackSwitch:	1;			// ICE ¹æ¾î°¡ ¼³Á¤µÇ¾î ÀÖ´Â°¡?
-	UI32	uiHeartEffectSwitch:	1;			// ÇÏÆ® ÀÌÆåÆ®°¡ ¼³Á¤ µÇ¾î ÀÖ´Â°¡? ( »ç¶û,¿ìÁ¤ ¹öÇÁ°¡ °ãÄ¡¸é »ı±â´Â ¹öÇÁ )
-	UI32	uiFourLeafSwitch:		1;			// ³×ÀÙ Å¬·Î¹ö ÀÌÆåÆ®°¡ ¼³Á¤ µÇ¾î ÀÖ´Â°¡?
-	UI32	uiCusionSwitch:			16;			// Äí¼Ç(¹æ¼®)À» ¹Ù´Ú¿¡ ±ò°íÀÖ´Â°¡.
-	UI32	uiSex:					1;			// ¼ºº°. 
+	UI32	uiChildCharUnique:		16;			// ë³´ìœ í•œ ì†Œí™˜ìˆ˜ì˜ ìœ ë‹ˆí¬. 
+	UI32	uiSummonIndex:			3;			// í˜„ì¬ ì†Œí™˜ìˆ˜ì˜ ì¸ë±ìŠ¤. 
+	UI32	uiHeadChatSwitch:		1;			// ë¨¸ë¦¿ë§ì´ ìˆëŠ”ê°€ ?
+	UI32	uiPersonalShopSwitch:	1;			// ê°œì¸ìƒì ì´ ìˆëŠ”ê°€?	
+	UI32	uiNoFirstAttackSwitch:	1;			// ì„ ê³µ ë°©ì–´ê°€ ì„¤ì •ë˜ì–´ ìˆëŠ”ê°€?
+	UI32	uiNoIceAttackSwitch:	1;			// ICE ë°©ì–´ê°€ ì„¤ì •ë˜ì–´ ìˆëŠ”ê°€?
+	UI32	uiHeartEffectSwitch:	1;			// í•˜íŠ¸ ì´í™íŠ¸ê°€ ì„¤ì • ë˜ì–´ ìˆëŠ”ê°€? ( ì‚¬ë‘,ìš°ì • ë²„í”„ê°€ ê²¹ì¹˜ë©´ ìƒê¸°ëŠ” ë²„í”„ )
+	UI32	uiFourLeafSwitch:		1;			// ë„¤ì í´ë¡œë²„ ì´í™íŠ¸ê°€ ì„¤ì • ë˜ì–´ ìˆëŠ”ê°€?
+	UI32	uiCusionSwitch:			16;			// ì¿ ì…˜(ë°©ì„)ì„ ë°”ë‹¥ì— ê¹”ê³ ìˆëŠ”ê°€.
+	UI32	uiSex:					1;			// ì„±ë³„. 
 
 
-	UI32	uiHorseUnique1:			8;		// ¸»ÀÇ Á¤º¸.
-	UI32	uiSchoolUnique:			10;		// ÇĞ±³ÀÇ À¯´ÏÅ©. 
-	UI32	uiRequestAddinfo:		1;		// ½ÅºĞÀÇ ¼³Á¤ Ãß°¡Á¤º¸ ¿äÃ» ¿©ºÎ
-	UI32	uiTicketWarpSwitch:		1;		// À¯·áÀÌ¿ë±ÇÀ» »ç¿ëÇÑ °ø°£ÀÌµ¿ÀÎ°¡. 
-	UI32	uiBestGuild:			1;		// [Ãß°¡ : È²Áø¼º 2008. 1. 14 => ÀÚ½ÅÀÇ ±æµå°¡ ÃÖ°­ÀÎ°¡.]
-	UI32	uiElectionStump:		1;		// [¿µÈÆ] ¼±°Å À¯¼¼ ÁßÀÎ°¡
-	UI32	uiElixir:				1;		// [Áø¼º] ¿¤¸¯¼­ »ç¿ëÁßÀÎ°¡.
-	UI32	uiRepairShopSwitch:		1;		// [°­Çü] ¼ö¸®ÀÇ·Ú ÁßÀÎ°¡.
+	UI32	uiHorseUnique1:			8;		// ë§ì˜ ì •ë³´.
+	UI32	uiSchoolUnique:			10;		// í•™êµì˜ ìœ ë‹ˆí¬. 
+	UI32	uiRequestAddinfo:		1;		// ì‹ ë¶„ì˜ ì„¤ì • ì¶”ê°€ì •ë³´ ìš”ì²­ ì—¬ë¶€
+	UI32	uiTicketWarpSwitch:		1;		// ìœ ë£Œì´ìš©ê¶Œì„ ì‚¬ìš©í•œ ê³µê°„ì´ë™ì¸ê°€. 
+	UI32	uiBestGuild:			1;		// [ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 14 => ìì‹ ì˜ ê¸¸ë“œê°€ ìµœê°•ì¸ê°€.]
+	UI32	uiElectionStump:		1;		// [ì˜í›ˆ] ì„ ê±° ìœ ì„¸ ì¤‘ì¸ê°€
+	UI32	uiElixir:				1;		// [ì§„ì„±] ì—˜ë¦­ì„œ ì‚¬ìš©ì¤‘ì¸ê°€.
+	UI32	uiRepairShopSwitch:		1;		// [ê°•í˜•] ìˆ˜ë¦¬ì˜ë¢° ì¤‘ì¸ê°€.
 
 
-	SI08	siCurrentShowHorse; //( 0~4 ) ¸» 5¸¶¸®ÀÇ ÀÎµ¦½º.
-	SI08	siGameMasterLevel;			// ¿î¿µÀÚ ±ÇÇÑ ´Ü°è. 
-	SI16	siMapUnique;				// ¸ÊÀ¯´ÏÅ©. 
+	SI08	siCurrentShowHorse; //( 0~4 ) ë§ 5ë§ˆë¦¬ì˜ ì¸ë±ìŠ¤.
+	SI08	siGameMasterLevel;			// ìš´ì˜ì ê¶Œí•œ ë‹¨ê³„. 
+	SI16	siMapUnique;				// ë§µìœ ë‹ˆí¬. 
 
 	cltShapeEquipInfo clShapeEquip;
 	
@@ -2197,10 +2197,10 @@ public:
 	SI32				siAddStatusDate;
 	SI32				siStatusTicketNum;
 
-	UI08				uiGMMode;		// ¿î¿µÀÚ ¸ğµå ¼³Á¤
-	bool				bPCRoom;		// pc¹æ À¯ÀúÀÎ°¡
-	SI08				siMakeAniType;	// Á¦Á¶ ¿¡´Ï¸ŞÀÌ¼Ç ¸ğµå ¼³Á¤
-	cltSimpleGuildRank	clGuildRank;	// ±æµå
+	UI08				uiGMMode;		// ìš´ì˜ì ëª¨ë“œ ì„¤ì •
+	bool				bPCRoom;		// pcë°© ìœ ì €ì¸ê°€
+	SI08				siMakeAniType;	// ì œì¡° ì—ë‹ˆë©”ì´ì…˜ ëª¨ë“œ ì„¤ì •
+	cltSimpleGuildRank	clGuildRank;	// ê¸¸ë“œ
 	cltPersonNaming		clPersonNaming;
 	bool 				siCurrentHorseRIDEHORSE;
 
@@ -2209,10 +2209,10 @@ public:
 	bool				bTransForm100Effect;
 	SI16				siBufTransformKind;
 	SI16				siBufTransformHorseKind;
-	SI16				siEnemyUnique;		// °³ÀÎ PVP Àû À¯´ÏÅ©
+	SI16				siEnemyUnique;		// ê°œì¸ PVP ì  ìœ ë‹ˆí¬
 	cltValentineWarInfo	clValentineWarInfo	;
 	cltPVP_LeagueInfo	clPVP_LeagueInfo;
-	// ÇÁ¸®¹Ì¾ö ÆÄÃ÷ Á¤º¸
+	// í”„ë¦¬ë¯¸ì—„ íŒŒì¸  ì •ë³´
 	SI32				siPremiumPartsDate_Slot1;
 	SI32				siPremiumPartsUnique_Slot1;
 	SI32				siPremiumPartsDate_Slot2;
@@ -2221,15 +2221,15 @@ public:
 	SI32				siPremiumPartsUnique_Slot3;
 	SI32				siPremiumPartsNum;
 
-	UI08				uiWeaponSkillMasterEmblem;	// ¹«±â¼úÀÇ ´ŞÀÎ - ¿¥ºí·½
+	UI08				uiWeaponSkillMasterEmblem;	// ë¬´ê¸°ìˆ ì˜ ë‹¬ì¸ - ì— ë¸”ë ˜
 
-	SI16				siDisplayLoveLevel;			// ³²µé¿¡°Ô º¸¿©Áö°ÔµÉ ¾ÖÁ¤µµ
+	SI16				siDisplayLoveLevel;			// ë‚¨ë“¤ì—ê²Œ ë³´ì—¬ì§€ê²Œë  ì• ì •ë„
 
-	SI16				siSoulGuardUnique;			// ³» ¼öÈ£Á¤·É À¯´ÏÅ©
+	SI16				siSoulGuardUnique;			// ë‚´ ìˆ˜í˜¸ì •ë ¹ ìœ ë‹ˆí¬
 
-	cltBufInfo			m_clBufInfo;				// [Áø¼º] ¹öÇÁÁ¤º¸¸¦ ´ã´Â´Ù.
+	cltBufInfo			m_clBufInfo;				// [ì§„ì„±] ë²„í”„ì •ë³´ë¥¼ ë‹´ëŠ”ë‹¤.
 
-	//KHY - 1001 - ±â½Âµ¿¹° 5¸¶¸® º¸À¯ ¼öÁ¤.
+	//KHY - 1001 - ê¸°ìŠ¹ë™ë¬¼ 5ë§ˆë¦¬ ë³´ìœ  ìˆ˜ì •.
 	//SI08 horseindex,
 	cltMakeCharInfo();
 
@@ -2248,7 +2248,7 @@ public:
 					UI32 					bnoiceattackswitch,
 					UI32 					bhearteffectswitch,
 					UI32 					bfourleafswitch,
-					UI32 					bfarmminingswitch,//³ó°æ ±¤»ê À½½Ä
+					UI32 					bfarmminingswitch,//ë†ê²½ ê´‘ì‚° ìŒì‹
 					UI32 					bcushionswitch,
 					UI32 					bsex,
 					cltShapeEquipInfo*		pclequipinfo, 
@@ -2276,11 +2276,11 @@ public:
 					bool 					CurrentHorseRIDEHORSE,
 					UI16 					NowTransFormKind,
 					bool 					TransFormMode,
-					UI32 					uiBestGuild,					// [Ãß°¡ : È²Áø¼º 2008. 1. 14 => ÀÚ½ÅÀÇ ±æµå°¡ ÃÖ°­ÀÎ°¡.]
+					UI32 					uiBestGuild,					// [ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 14 => ìì‹ ì˜ ê¸¸ë“œê°€ ìµœê°•ì¸ê°€.]
 					bool 					bIsElectionStump,
 					bool 					TransForm100Effect,
 					SI16 					siBufTransform,
-					SI16 					EnemyUnique,					// °³ÀÎ PVP - ÀûÀ¯´ÏÅ©
+					SI16 					EnemyUnique,					// ê°œì¸ PVP - ì ìœ ë‹ˆí¬
 					cltValentineWarInfo*	pclValentineWarInfo,
 					bool					bElixir,
 					cltPVP_LeagueInfo*		pclPVP_Leagurinfo,
@@ -2307,12 +2307,12 @@ const SI16 MAX_PUPILNUMBER = 10;
 
 class cltPFatherInfo{
 public:
-	cltSimplePerson	clFather;			// ½º½Â Á¤º¸. 
+	cltSimplePerson	clFather;			// ìŠ¤ìŠ¹ ì •ë³´. 
 	TCHAR			szAccountID[MAX_PLAYER_NAME];
-	SI08			siMyLevelForFather;	// ½º½ÂÀÌ ¼±Á¤µÈ ´ç½ÃÀÇ ³» ·¹º§ 
-	SI08			siFatherChangeNumber;	// ½º½ÂÀ» º¯°æÇÑ È½¼ö. 
-	SI32		    siTeacherPoint; // ½º½Â Æ÷ÀÎÆ®
-	bool		    bOverTake;		// Ã»Ãâ¾î¶÷ Æ÷»óÀ» ¹Ş¾Ò´Â°¡?
+	SI08			siMyLevelForFather;	// ìŠ¤ìŠ¹ì´ ì„ ì •ëœ ë‹¹ì‹œì˜ ë‚´ ë ˆë²¨ 
+	SI08			siFatherChangeNumber;	// ìŠ¤ìŠ¹ì„ ë³€ê²½í•œ íšŸìˆ˜. 
+	SI32		    siTeacherPoint; // ìŠ¤ìŠ¹ í¬ì¸íŠ¸
+	bool		    bOverTake;		// ì²­ì¶œì–´ëŒ í¬ìƒì„ ë°›ì•˜ëŠ”ê°€?
     
 	cltPFatherInfo();
 	void Init();
@@ -2340,13 +2340,13 @@ public:
 class cltVillageScoreInfo
 {
 public:
-	// ¸¶À» °¡ÀÔ ÈÄ ½ÃÀÛÇÑ´Ù!!
-	SI32		siPlayTime;				// ¸¶À» °¡ÀÔ ÈÄ ÇÃ·¹ÀÌ ½Ã°£
-	SI08		siLevelUpCount;			// ¸¶À» °¡ÀÔ ÈÄ ·¹¾÷ È½¼ö
-	SI32		siWarKillNum;			// ¸¶À» °¡ÀÔ ÈÄ Àü°ø¼ö
-	SI16		siMakeRareItemCount;	// ¸¶À» °¡ÀÔ ÈÄ ¸íÇ° ¸¸µç È½¼ö
-	SI16		siMonthlyScore;			// ¿ùº° Á¡¼ö
-	SI32		siTotalScore;			// ÅäÅ» Á¡¼ö
+	// ë§ˆì„ ê°€ì… í›„ ì‹œì‘í•œë‹¤!!
+	SI32		siPlayTime;				// ë§ˆì„ ê°€ì… í›„ í”Œë ˆì´ ì‹œê°„
+	SI08		siLevelUpCount;			// ë§ˆì„ ê°€ì… í›„ ë ˆì—… íšŸìˆ˜
+	SI32		siWarKillNum;			// ë§ˆì„ ê°€ì… í›„ ì „ê³µìˆ˜
+	SI16		siMakeRareItemCount;	// ë§ˆì„ ê°€ì… í›„ ëª…í’ˆ ë§Œë“  íšŸìˆ˜
+	SI16		siMonthlyScore;			// ì›”ë³„ ì ìˆ˜
+	SI32		siTotalScore;			// í† íƒˆ ì ìˆ˜
 
 	cltVillageScoreInfo()
 	{
@@ -2355,12 +2355,12 @@ public:
 
 	void Init()
 	{
-		siPlayTime = 0;				// ¸¶À» °¡ÀÔ ÈÄ ÇÃ·¹ÀÌ ½Ã°£
-		siLevelUpCount= 0;			// ¸¶À» °¡ÀÔ ÈÄ ·¹¾÷ È½¼ö
-		siWarKillNum= 0;		// ¸¶À» °¡ÀÔ ÈÄ Àü°ø¼ö
-		siMakeRareItemCount= 0;	// ¸¶À» °¡ÀÔ ÈÄ ¸íÇ° ¸¸µç È½¼ö
-		siMonthlyScore= 0;	// ¿ùº° Á¡¼ö
-		siTotalScore= 0;	// ÅäÅ» Á¡¼ö
+		siPlayTime = 0;				// ë§ˆì„ ê°€ì… í›„ í”Œë ˆì´ ì‹œê°„
+		siLevelUpCount= 0;			// ë§ˆì„ ê°€ì… í›„ ë ˆì—… íšŸìˆ˜
+		siWarKillNum= 0;		// ë§ˆì„ ê°€ì… í›„ ì „ê³µìˆ˜
+		siMakeRareItemCount= 0;	// ë§ˆì„ ê°€ì… í›„ ëª…í’ˆ ë§Œë“  íšŸìˆ˜
+		siMonthlyScore= 0;	// ì›”ë³„ ì ìˆ˜
+		siTotalScore= 0;	// í† íƒˆ ì ìˆ˜
 	}
 
 	void MonthlyInit()
@@ -2387,20 +2387,20 @@ class CEmpireInfo
 {
 public:
 
-	SI08	m_siEmpireRank;		// Á¦±¹¿¡¼­ ³ªÀÇ ·©Å©
-	SI32	m_siEmpireUnique;   // ³ªÀÇ Á¦±¹ À¯´ÏÅ©
+	SI08	m_siEmpireRank;		// ì œêµ­ì—ì„œ ë‚˜ì˜ ë­í¬
+	SI32	m_siEmpireUnique;   // ë‚˜ì˜ ì œêµ­ ìœ ë‹ˆí¬
 	
 public:
 
 	enum
 	{
-		/// ¼Ò¼Ó¾øÀ½
+		/// ì†Œì†ì—†ìŒ
 		EMPIRE_NONE = 0,
-		/// Á¦±¹¿¡ ¼ÓÇÑ ÀÏ¹İÀÎ
+		/// ì œêµ­ì— ì†í•œ ì¼ë°˜ì¸
 		EMPIRE_PERSON,
-		/// Á¦±¹ÀÇ ¸ÍÁÖ
+		/// ì œêµ­ì˜ ë§¹ì£¼
 		EMPIRE_EMPEROR,
-		/// Á¦Á×ÀÇ ¼Ò¸ÍÁÖ( Á¦±¹¿¡ ¼ÓÇÑ ¸¶À» ´ëÇà¼ö )
+		/// ì œì£½ì˜ ì†Œë§¹ì£¼( ì œêµ­ì— ì†í•œ ë§ˆì„ ëŒ€í–‰ìˆ˜ )
 		EMPIRE_LITTLE_EMPEROR
 	};
 
@@ -2437,9 +2437,9 @@ public:
 	}
 };
 
-//KHY - 1220 - º¯½Å½Ã½ºÅÛ.
-//KHY - 1111 - ¿ÀÅä¹ÙÀÌ Ãß°¡.
-//½Ã°£ Á¾·®Á¦  Á¾·ù  - Àı´ë ¼ø¼­ ¹Ù²î¸é ¾ÈµÊ. DB¿¡ ÀúÀåµÇ´Â °ª - index ÀÌÀÚ, typeÁ¤º¸ ÀÌ´Ù.
+//KHY - 1220 - ë³€ì‹ ì‹œìŠ¤í…œ.
+//KHY - 1111 - ì˜¤í† ë°”ì´ ì¶”ê°€.
+//ì‹œê°„ ì¢…ëŸ‰ì œ  ì¢…ë¥˜  - ì ˆëŒ€ ìˆœì„œ ë°”ë€Œë©´ ì•ˆë¨. DBì— ì €ì¥ë˜ëŠ” ê°’ - index ì´ì, typeì •ë³´ ì´ë‹¤.
 enum
 {
 	TIMEMETERRATE_TRANSFORM = 1,
@@ -2447,8 +2447,8 @@ enum
 	TIMEMETERRATE_END
 };
 
-// °¢ Á¾·ùº° ¼³Á¤
-#define TIMEMETERRATE_TRANSFORM_CLIENTTIME	10  //10ÃÊ¿¡ ÇÑ¹ø.
+// ê° ì¢…ë¥˜ë³„ ì„¤ì •
+#define TIMEMETERRATE_TRANSFORM_CLIENTTIME	10  //10ì´ˆì— í•œë²ˆ.
 #define TIMEMETERRATE_TRANSFORM_DBTIME	60
 
 #define MAX_TIMEMETERRATE	TIMEMETERRATE_END 
@@ -2456,22 +2456,22 @@ enum
 /*
 struct stTimeMeterRate
 {
-	SI16	siTimeMeterRateType;			// ½Ã°£ Á¾·®Á¦ Á¾·ù.
-	SI32	siLeftTime;						// ³²Àº ½Ã°£ - »ç¿ë°¡´ÉÇÑ
-	SI64	siUsedTime;						// ÀÌ¹Ì »ç¿ëÇÑ ½Ã°£.
-	DWORD   dwGoClientTime;					// Å¬¶óÀÌ¾ğÆ®·Î ÀÌÀü¿¡ ½Ã°£Á¤º¸¸¦ º¸³½ ½Ã°£.	
-	DWORD   dwGoDBTime;						// DB·Î ÀÌÀü¿¡ ½Ã°£Á¤º¸¸¦ º¸³½ ½Ã°£.	
+	SI16	siTimeMeterRateType;			// ì‹œê°„ ì¢…ëŸ‰ì œ ì¢…ë¥˜.
+	SI32	siLeftTime;						// ë‚¨ì€ ì‹œê°„ - ì‚¬ìš©ê°€ëŠ¥í•œ
+	SI64	siUsedTime;						// ì´ë¯¸ ì‚¬ìš©í•œ ì‹œê°„.
+	DWORD   dwGoClientTime;					// í´ë¼ì´ì–¸íŠ¸ë¡œ ì´ì „ì— ì‹œê°„ì •ë³´ë¥¼ ë³´ë‚¸ ì‹œê°„.	
+	DWORD   dwGoDBTime;						// DBë¡œ ì´ì „ì— ì‹œê°„ì •ë³´ë¥¼ ë³´ë‚¸ ì‹œê°„.	
 };
 */
 
 class cltTimeMeterRate
 {
 public:
-	SI16	siTimeMeterRateType;			// ½Ã°£ Á¾·®Á¦ Á¾·ù.
-	SI32	siLeftTimeSec;					// ³²Àº ½Ã°£ - »ç¿ë°¡´ÉÇÑ (ÃÊ)
+	SI16	siTimeMeterRateType;			// ì‹œê°„ ì¢…ëŸ‰ì œ ì¢…ë¥˜.
+	SI32	siLeftTimeSec;					// ë‚¨ì€ ì‹œê°„ - ì‚¬ìš©ê°€ëŠ¥í•œ (ì´ˆ)
 
-	SI32	siUseTimeSec;					// »ç¿ë½Ã°£ - ¼­¹ö¿¡¼­ °è»ê (ÃÊ)
-	DWORD	dwStartedTime;					// »ç¿ë½ÃÀÛ ½Ã°¢
+	SI32	siUseTimeSec;					// ì‚¬ìš©ì‹œê°„ - ì„œë²„ì—ì„œ ê³„ì‚° (ì´ˆ)
+	DWORD	dwStartedTime;					// ì‚¬ìš©ì‹œì‘ ì‹œê°
 
 public:
 	cltTimeMeterRate()
@@ -2537,106 +2537,106 @@ public:
 	bool UseStart( SI16 siTimeMeterType );
 	bool UseEnd( SI16 siTimeMeterType );
 
-	//type ¿Í index´Â °°´Ù.
+	//type ì™€ indexëŠ” ê°™ë‹¤.
 	cltTimeMeterRate* GetTimeMeterRate( SI16 siTimeMeterRateType );
 };
 
 //------------------------------------
-// ½ÅºĞ. 
+// ì‹ ë¶„. 
 //------------------------------------
-#define GRANK_KING			1		// ±ºÁÖ(¿Õ) 
-#define GRANK_MINISTER1		2		// ÀÚÀÛ(ÀÌÁ¶ÆÇ¼­) 
-#define GRANK_MINISTER2		3		// °øÀÛ(È£Á¶) 
-#define GRANK_MINISTER3		4		// ?(¿¹Á¶)
-#define GRANK_MINISTER4		5		// ÈÄÀÛ(º´Á¶) 
-#define GRANK_MINISTER5		6		// ³²ÀÛ(ÇüÁ¶) 
-#define GRANK_MINISTER6		7		// ¹éÀÛ(°øÁ¶) 
+#define GRANK_KING			1		// êµ°ì£¼(ì™•) 
+#define GRANK_MINISTER1		2		// ìì‘(ì´ì¡°íŒì„œ) 
+#define GRANK_MINISTER2		3		// ê³µì‘(í˜¸ì¡°) 
+#define GRANK_MINISTER3		4		// ?(ì˜ˆì¡°)
+#define GRANK_MINISTER4		5		// í›„ì‘(ë³‘ì¡°) 
+#define GRANK_MINISTER5		6		// ë‚¨ì‘(í˜•ì¡°) 
+#define GRANK_MINISTER6		7		// ë°±ì‘(ê³µì¡°) 
 
-#define GRANK_MC_WOMAN		100		// ¿©ÀÚ MC
-#define GRANK_MC_MAN		101		// ³²ÀÚ MC
+#define GRANK_MC_WOMAN		100		// ì—¬ì MC
+#define GRANK_MC_MAN		101		// ë‚¨ì MC
 
 //-----------------------------------
-// °¡Àå ±âº»ÀÌ  µÇ´Â Ä³¸¯ÅÍ Á¤º¸. 
+// ê°€ì¥ ê¸°ë³¸ì´  ë˜ëŠ” ìºë¦­í„° ì •ë³´. 
 //-----------------------------------
 class cltPBasicInfo{
 public:
-	SI32		siIDNum;						// ÀÌ PersonÀÌ ¼Ò¼ÓµÈ IDNum
-	TCHAR		szAccountID[MAX_PLAYER_NAME];	// ÀÌ PersonÀÌ ¼Ò¼ÓµÈ °èÁ¤ÀÇ ¾ÆÀÌµğ. 	
-	UI08		uiIndex;		// Ä³¸¯ÅÍ ½½·ÔÁß ¸î ¹øÂ° ½½·Ô¿¡ À§Ä¡ÇÏ´Â°¡ ?
-	UI08		uiSex;			// ¼ºº°, (³²ÀÚ 1, ¿©ÀÚ 0)
-	UI16 		uiKind;			// Ä³¸¯ÅÍÀÇ Á¾·ù. 
-	SI08		siHomeVillage;	// ÁÖ¼ÒÁö. 
-	UI08		uiGRank;		// ½ÅºĞ. 
-	UI08		uiAngelSwitch;	// ¼öÈ£Ãµ»çÀÎÁö ¿©ºÎ. 
+	SI32		siIDNum;						// ì´ Personì´ ì†Œì†ëœ IDNum
+	TCHAR		szAccountID[MAX_PLAYER_NAME];	// ì´ Personì´ ì†Œì†ëœ ê³„ì •ì˜ ì•„ì´ë””. 	
+	UI08		uiIndex;		// ìºë¦­í„° ìŠ¬ë¡¯ì¤‘ ëª‡ ë²ˆì§¸ ìŠ¬ë¡¯ì— ìœ„ì¹˜í•˜ëŠ”ê°€ ?
+	UI08		uiSex;			// ì„±ë³„, (ë‚¨ì 1, ì—¬ì 0)
+	UI16 		uiKind;			// ìºë¦­í„°ì˜ ì¢…ë¥˜. 
+	SI08		siHomeVillage;	// ì£¼ì†Œì§€. 
+	UI08		uiGRank;		// ì‹ ë¶„. 
+	UI08		uiAngelSwitch;	// ìˆ˜í˜¸ì²œì‚¬ì¸ì§€ ì—¬ë¶€. 
 	UI08		uiPoliceSwitch;
-	cltCharPos	clPos;	// Ä³¸¯ÅÍÀÇ À§Ä¡ 
-	SI32		siPlaySecond;	// ÇÃ·¹ÀÌÇÑ ÃÑ ´©Àû ½Ã°£(ÃÊ) 
-	SI32		siPlayEventSecond;	// ÀÌº¥Æ® ½ÃÀÛÈÄ ÇÃ·¹ÀÌÇÑ ÃÑ ´©Àû ½Ã°£(ÃÊ) - tys
-	cltPos		clLastMainMapPos;	// ¾ß¿ÜÁöµµÀÇ ÃÖÁ¾ À§Ä¡. 
-	SI16		siSchoolUnique;	// µî·Ï ÇĞ±³ÀÇ À¯´ÏÅ©. 
+	cltCharPos	clPos;	// ìºë¦­í„°ì˜ ìœ„ì¹˜ 
+	SI32		siPlaySecond;	// í”Œë ˆì´í•œ ì´ ëˆ„ì  ì‹œê°„(ì´ˆ) 
+	SI32		siPlayEventSecond;	// ì´ë²¤íŠ¸ ì‹œì‘í›„ í”Œë ˆì´í•œ ì´ ëˆ„ì  ì‹œê°„(ì´ˆ) - tys
+	cltPos		clLastMainMapPos;	// ì•¼ì™¸ì§€ë„ì˜ ìµœì¢… ìœ„ì¹˜. 
+	SI16		siSchoolUnique;	// ë“±ë¡ í•™êµì˜ ìœ ë‹ˆí¬. 
 	
-	// Àç»ê °ü·Ã Á¤º¸. 
-	SI32		siWealthRank;		// Àç»ê¼øÀ§. 
-	cltMoney	clTotalWealthMoney;	// ÃÑ Àç»ê¾×. 
-	SI32		siWealthCalcDay;	//	Àç»ê¾×À» °è»êÇÑ ³¯. 
+	// ì¬ì‚° ê´€ë ¨ ì •ë³´. 
+	SI32		siWealthRank;		// ì¬ì‚°ìˆœìœ„. 
+	cltMoney	clTotalWealthMoney;	// ì´ ì¬ì‚°ì•¡. 
+	SI32		siWealthCalcDay;	//	ì¬ì‚°ì•¡ì„ ê³„ì‚°í•œ ë‚ . 
 
-	cltSimplePerson	clPerson;	// ÀÚ½ÅÀÇ Á¤º¸. 
+	cltSimplePerson	clPerson;	// ìì‹ ì˜ ì •ë³´. 
 
-	// ½º½Â °ü·Ã Á¤º¸.
+	// ìŠ¤ìŠ¹ ê´€ë ¨ ì •ë³´.
 	cltPFatherInfo clFatherInfo;
 
-	// ÃßÃµÀÎ °ü·Ã Á¤º¸
-	cltSimplePerson clRecommenderInfo;	// ÃßÃµÀÎ Á¤º¸
+	// ì¶”ì²œì¸ ê´€ë ¨ ì •ë³´
+	cltSimplePerson clRecommenderInfo;	// ì¶”ì²œì¸ ì •ë³´
 	
-	SI16	siVoteKingSelectionIndex;	// ÅõÇ¥ÇÑ ÈÄº¸ÀÇ ¹øÈ£	
+	SI16	siVoteKingSelectionIndex;	// íˆ¬í‘œí•œ í›„ë³´ì˜ ë²ˆí˜¸	
 	
-	bool	bWennyOldManUpgrade;			// È£Ç° ÇÑ ÀûÀÌ ÀÖ´À³Ä?
+	bool	bWennyOldManUpgrade;			// í˜¸í’ˆ í•œ ì ì´ ìˆëŠëƒ?
 
-	bool	bNewAccount; // Æ¯Á¤ÀÏ ÀÌÈÄ¿¡ °¡ÀÔÇÑ °èÁ¤ÀÎ°¡?
-	bool	bGameEvent; // ÇöÀç ÁøÇàµÇ°í ÀÖ´Â ÀÌº¥Æ®¸¦ ¼öÇàÇß´Â°¡?
-	bool	bWinPrizeEvent; // ÇöÀç ÁøÇàµÇ°í ÀÖ´Â ÀÌº¥Æ®¿¡ ´çÃ·µÇ¾ú´Â°¡?
+	bool	bNewAccount; // íŠ¹ì •ì¼ ì´í›„ì— ê°€ì…í•œ ê³„ì •ì¸ê°€?
+	bool	bGameEvent; // í˜„ì¬ ì§„í–‰ë˜ê³  ìˆëŠ” ì´ë²¤íŠ¸ë¥¼ ìˆ˜í–‰í–ˆëŠ”ê°€?
+	bool	bWinPrizeEvent; // í˜„ì¬ ì§„í–‰ë˜ê³  ìˆëŠ” ì´ë²¤íŠ¸ì— ë‹¹ì²¨ë˜ì—ˆëŠ”ê°€?
 
-	bool	bUseNoLimitTicketWarp ; // ¹«ÇÑ¿öÇÁ ÇÏ´Â°¡?
-	SI32	siNoLimitTicketWarpDateVary ; // ¹«ÇÑ¿öÇÁ ±â°£
+	bool	bUseNoLimitTicketWarp ; // ë¬´í•œì›Œí”„ í•˜ëŠ”ê°€?
+	SI32	siNoLimitTicketWarpDateVary ; // ë¬´í•œì›Œí”„ ê¸°ê°„
 
-	UI08	uiGMMode;	// ¿î¿µÀÚ ¸ğµå ¼³Á¤ (0 : ³ë¸Ö¸ğµå, 1 : GM¸ğµå, 2: ÇÏÀÌµå ¸ğµå)  [3¹øÀÏ¶§´Â ÀüÀïMVP ¸ğµå]
+	UI08	uiGMMode;	// ìš´ì˜ì ëª¨ë“œ ì„¤ì • (0 : ë…¸ë©€ëª¨ë“œ, 1 : GMëª¨ë“œ, 2: í•˜ì´ë“œ ëª¨ë“œ)  [3ë²ˆì¼ë•ŒëŠ” ì „ìŸMVP ëª¨ë“œ]
 	bool	bPCRoom;
 	
-	TCHAR	sPCroomGrade;	// PC¹æµî±Ş G , P , S
+	TCHAR	sPCroomGrade;	// PCë°©ë“±ê¸‰ G , P , S
 	
 	TCHAR	szCRMcode[16];
 
-	bool	bQuestEvolve; // Äù½ºÆ® ÁøÈ­¸¦ ÇÑÀûÀÌ ÀÖ´À³Ä?
+	bool	bQuestEvolve; // í€˜ìŠ¤íŠ¸ ì§„í™”ë¥¼ í•œì ì´ ìˆëŠëƒ?
 
-	TCHAR	szGreeting[128]; // ÀÎ»ç¸»
+	TCHAR	szGreeting[128]; // ì¸ì‚¬ë§
 
 	SI32	siCountryID;
 	bool	bShowCountry;
 	bool	bShowPuchikomi;
 
-	cltSimpleGuildRank	clGuildRank;	// °¡ÀÔÇÑ ±æµå°¡ ÀÖ´Â ¸¶À» ¹øÈ£
-										// °¡ÀÔÇÑ ±æµåÀÇ ÀÎµ¦½º
-										// °¡ÀÔÇÑ ±æµåÀÇ ½ÅºĞ Á¤º¸
-	bool	bPremiumService;		// ÇÁ¸®¹Ì¾ö ¼­ºñ½º ÁßÀÎ°¡?
+	cltSimpleGuildRank	clGuildRank;	// ê°€ì…í•œ ê¸¸ë“œê°€ ìˆëŠ” ë§ˆì„ ë²ˆí˜¸
+										// ê°€ì…í•œ ê¸¸ë“œì˜ ì¸ë±ìŠ¤
+										// ê°€ì…í•œ ê¸¸ë“œì˜ ì‹ ë¶„ ì •ë³´
+	bool	bPremiumService;		// í”„ë¦¬ë¯¸ì—„ ì„œë¹„ìŠ¤ ì¤‘ì¸ê°€?
 	SI32	siPremiumServiceDate;
-	bool	bCombatService;		// ÀüÅõ ÇÁ¸®¹Ì¾ö ¼­ºñ½º ÁßÀÎ°¡?
+	bool	bCombatService;		// ì „íˆ¬ í”„ë¦¬ë¯¸ì—„ ì„œë¹„ìŠ¤ ì¤‘ì¸ê°€?
 	SI32	siCombatServiceDate;
 	bool    bMakeItemService;		
-	SI32	siMakeItemServiceDate; //Á¦Á¶ ÇÁ¸®¹Ì¾ö ¼­ºñ½º ÁßÀÎ°¡?
-	bool	bBulletService;			// ÅºÈ¯ ÇÁ¸®¹Ì¾ö ¼­ºñ½ºÁßÀÎ°¡.
+	SI32	siMakeItemServiceDate; //ì œì¡° í”„ë¦¬ë¯¸ì—„ ì„œë¹„ìŠ¤ ì¤‘ì¸ê°€?
+	bool	bBulletService;			// íƒ„í™˜ í”„ë¦¬ë¯¸ì—„ ì„œë¹„ìŠ¤ì¤‘ì¸ê°€.
 	SI32	siBulletServiceDate;
-	bool	bSummonStaminaService;			// ¼ÒÈ¯¼ö ½ºÅÂ¹Ì³Ê ÇÁ¸®¹Ì¾ö ¼­ºñ½º ÁßÀÎ°¡?
+	bool	bSummonStaminaService;			// ì†Œí™˜ìˆ˜ ìŠ¤íƒœë¯¸ë„ˆ í”„ë¦¬ë¯¸ì—„ ì„œë¹„ìŠ¤ ì¤‘ì¸ê°€?
 	SI32	siSummonStaminaServiceDate;
 
-	cltVillageScoreInfo clVillageScoreInfo;	// ÁÖ¹ÎÈ°µ¿ Á¡¼ö
+	cltVillageScoreInfo clVillageScoreInfo;	// ì£¼ë¯¼í™œë™ ì ìˆ˜
 	cltBufInfo clBufInfo;
 
-	//KHY - 1220 - ½Ã°£Á¾·®Á¦
+	//KHY - 1220 - ì‹œê°„ì¢…ëŸ‰ì œ
 	cltTimeMeterRateInfo clTimeMeterRateInfo;
 
 	bool	bReceiveBeginnerWeapon;
 
-	// PVP°ü·ÃÇØ¼­ Ãß°¡ -pvp ÀÌ±äÈ½¼ö, ÆĞ¹èÇÑ È½¼ö, ³»°¡ ÀÌ±ä ÃÖ°í·¹º§À¯Àú ÀÌ¸§
+	// PVPê´€ë ¨í•´ì„œ ì¶”ê°€ -pvp ì´ê¸´íšŸìˆ˜, íŒ¨ë°°í•œ íšŸìˆ˜, ë‚´ê°€ ì´ê¸´ ìµœê³ ë ˆë²¨ìœ ì € ì´ë¦„
 	SI32	siPVPWinNumber;
 	SI32	siPVPLoseNumber;
 	TCHAR	szPVPWinHighLevelUserName[MAX_PLAYER_NAME];
@@ -2644,32 +2644,32 @@ public:
 	bool	bMarKetPremiumService;
 	SI32	siMarKetPremiumServiceDate;
 
-	bool	bNewMarketPremiumService;					// [Áø¼º] ÅëÇÕ¸¶ÄÏ ÇÁ¸®¹Ì¾ö.
+	bool	bNewMarketPremiumService;					// [ì§„ì„±] í†µí•©ë§ˆì¼“ í”„ë¦¬ë¯¸ì—„.
 	SI32	siNewMarketPremiumServiceDate;
 
-	//// °ø°£ »óÀÚ
+	//// ê³µê°„ ìƒì
 	bool	bSpaceBoxPremiumService;
 	SI32	siSpaceBoxPremiumServiceDate;
-	// PCK : ¸íÄª ·¹º§ °ü·Ã Á¤º¸
+	// PCK : ëª…ì¹­ ë ˆë²¨ ê´€ë ¨ ì •ë³´
 	cltPersonNaming clPersonNamaing;
 
 #ifdef _SAFE_MEMORY
 	NSafeTArray<bool, ATTEND_EVENTTYPE_MAX>			bAttendToday;
 #else
-	bool	bAttendToday[ATTEND_EVENTTYPE_MAX];			// ¿À´Ã ÀÌ¹Ì Ãâ¼®Ã¼Å© ÇÏ¿´´Â°¡
+	bool	bAttendToday[ATTEND_EVENTTYPE_MAX];			// ì˜¤ëŠ˜ ì´ë¯¸ ì¶œì„ì²´í¬ í•˜ì˜€ëŠ”ê°€
 #endif
-	bool	bIsAttendTime;								// Ãâ¼® µµÀåÀ» ÂïÀ» ¼ö ÀÖ´Â ½Ã°£ÀÌ µÇ¾ú´Â°¡?
-	bool	bIsCanAttend;								// Ãâ¼®À» ÇÒ ¼ö ÀÖ´Â°¡?
-	bool	bIsCanReward;								// º¸»óÀ» ¹ŞÀ» ¼ö ÀÖ´Â°¡?
-	SI32	siAttendanceDays;							// ¿¬¼Ó Ãâ¼®ÀÏ¼ö. 
-	CEmpireInfo clEmpireInfo;		// ³ªÀÇ Á¦±¹Á¤º¸
-	//KHY - 0906 - ÃÖÃÊ °èÁ¤ »ı¼º ½Ã°£.
-	_SYSTEMTIME  siFirstCreatTimeDateVary; // ÃÖÃÊ °èÁ¤ »ı¼º ½Ã°£.(DateVary)
+	bool	bIsAttendTime;								// ì¶œì„ ë„ì¥ì„ ì°ì„ ìˆ˜ ìˆëŠ” ì‹œê°„ì´ ë˜ì—ˆëŠ”ê°€?
+	bool	bIsCanAttend;								// ì¶œì„ì„ í•  ìˆ˜ ìˆëŠ”ê°€?
+	bool	bIsCanReward;								// ë³´ìƒì„ ë°›ì„ ìˆ˜ ìˆëŠ”ê°€?
+	SI32	siAttendanceDays;							// ì—°ì† ì¶œì„ì¼ìˆ˜. 
+	CEmpireInfo clEmpireInfo;		// ë‚˜ì˜ ì œêµ­ì •ë³´
+	//KHY - 0906 - ìµœì´ˆ ê³„ì • ìƒì„± ì‹œê°„.
+	_SYSTEMTIME  siFirstCreatTimeDateVary; // ìµœì´ˆ ê³„ì • ìƒì„± ì‹œê°„.(DateVary)
 
-	bool	bSummonExtraSlot		;				// ¼ÒÈ¯¼ö È®Àå Æ¼ÄÏ »ç¿ëÇÏ¿´´ÂÁö ¿©ºÎ
-	SI32	siSummonExtraSlotDate	;				// ¼ÒÈ¯¼ö È®Àå Æ¼ÄÏ »ç¿ë³¯ÀÚ
+	bool	bSummonExtraSlot		;				// ì†Œí™˜ìˆ˜ í™•ì¥ í‹°ì¼“ ì‚¬ìš©í•˜ì˜€ëŠ”ì§€ ì—¬ë¶€
+	SI32	siSummonExtraSlotDate	;				// ì†Œí™˜ìˆ˜ í™•ì¥ í‹°ì¼“ ì‚¬ìš©ë‚ ì
 
-	UI08	m_uiRealAge;	// ÁÖ¹Îµî·Ï »óÀÇ ½ÇÁ¦ ³ªÀÌ°¡ ÀúÀå(ÇöÀç ÇÑ±¹¸¸ Àû¿ë)
+	UI08	m_uiRealAge;	// ì£¼ë¯¼ë“±ë¡ ìƒì˜ ì‹¤ì œ ë‚˜ì´ê°€ ì €ì¥(í˜„ì¬ í•œêµ­ë§Œ ì ìš©)
 public:
 
 	cltPBasicInfo();
@@ -2725,7 +2725,7 @@ public:
 	bool IsQuestEvolve();
 	void SetQuestEvolve(bool questevolve);
 
-	//KHY - 0906 - ÃÖÃÊ °èÁ¤ »ı¼º ½Ã°£.
+	//KHY - 0906 - ìµœì´ˆ ê³„ì • ìƒì„± ì‹œê°„.
 	_SYSTEMTIME GetFirstCreatTime(){return siFirstCreatTimeDateVary; }
 
 	void GetGMSectionData(GMSectionData* pkGMSectionData);
@@ -2734,18 +2734,18 @@ public:
 };
 
 //-------------------------------
-// ±âº»ÀÌ µÇ´Â ´É·ÂÄ¡. 
+// ê¸°ë³¸ì´ ë˜ëŠ” ëŠ¥ë ¥ì¹˜. 
 //-------------------------------
 class cltBasicAbility{
 public:
-	// ±âº» ´É·ÂÄ¡.(»ç¿ëÀÚ°¡ º¸³Ê½º¸¦ °¡Áö°í ¿Ã¸®´Â ´É·ÂÄ¡.) 
-	SI32	siStr;				// ±Ù·Â	
-	SI32	siDex;				// ¼ø¹ß·Â
-	SI32	siVit;				// »ı¸í·Â 
-	SI32	siMag;				// µµ·Â 
-	SI32	siHnd;				// ¼ÕÀçÁÖ. 
-	SI32	siLuk;				// Çà¿î (2005-12-21 Ãß°¡ by cyj)
-	SI32	siWis;				// KHY - 0325 - ÁöÇı Ãß°¡.
+	// ê¸°ë³¸ ëŠ¥ë ¥ì¹˜.(ì‚¬ìš©ìê°€ ë³´ë„ˆìŠ¤ë¥¼ ê°€ì§€ê³  ì˜¬ë¦¬ëŠ” ëŠ¥ë ¥ì¹˜.) 
+	SI32	siStr;				// ê·¼ë ¥	
+	SI32	siDex;				// ìˆœë°œë ¥
+	SI32	siVit;				// ìƒëª…ë ¥ 
+	SI32	siMag;				// ë„ë ¥ 
+	SI32	siHnd;				// ì†ì¬ì£¼. 
+	SI32	siLuk;				// í–‰ìš´ (2005-12-21 ì¶”ê°€ by cyj)
+	SI32	siWis;				// KHY - 0325 - ì§€í˜œ ì¶”ê°€.
 	
 
 	cltBasicAbility()
@@ -2820,12 +2820,12 @@ public:
 };
 
 //-----------------------------------------
-// ¸¶À» ÅõÀÚÀÚ Á¤º¸
+// ë§ˆì„ íˆ¬ìì ì •ë³´
 //-----------------------------------------
 class cltInvestInfo{
 public:
 	cltSimplePerson	clPerson;
-	SI32			siStockNum;		// º¸À¯ ÁÖ½Ä¼ö. 
+	SI32			siStockNum;		// ë³´ìœ  ì£¼ì‹ìˆ˜. 
 
 public:
 	
@@ -2855,43 +2855,43 @@ public:
 };
 
 //--------------------------------------
-// °Ç°­ »óÅÂ
+// ê±´ê°• ìƒíƒœ
 //--------------------------------------
-#define HEALTH_ORGAN_TYPE_ORG1			1		// ¼ÒÈ­±â°ü
-#define HEALTH_ORGAN_TYPE_ORG2			2		// ¼øÈ¯±â°ü
-#define HEALTH_ORGAN_TYPE_ORG3			3		// È£Èí±â°ü
-#define HEALTH_ORGAN_TYPE_ORG4			4		// ½Å°æ±â°ü
+#define HEALTH_ORGAN_TYPE_ORG1			1		// ì†Œí™”ê¸°ê´€
+#define HEALTH_ORGAN_TYPE_ORG2			2		// ìˆœí™˜ê¸°ê´€
+#define HEALTH_ORGAN_TYPE_ORG3			3		// í˜¸í¡ê¸°ê´€
+#define HEALTH_ORGAN_TYPE_ORG4			4		// ì‹ ê²½ê¸°ê´€
 
 //--------------------------------
-// °Ç°­ Å¬·¡½º. (ÇÙ½É) 
+// ê±´ê°• í´ë˜ìŠ¤. (í•µì‹¬) 
 //--------------------------------
 class cltHealthInfo{
 public:
 	//------------------------
-	// ±âÃÊ »óÅÂ 
+	// ê¸°ì´ˆ ìƒíƒœ 
 	//------------------------
-	SI16 siHungry		;			// ¹è°íÇÄ.		(0~ 256)	±âº»Àº 128	
+	SI16 siHungry		;			// ë°°ê³ í””.		(0~ 256)	ê¸°ë³¸ì€ 128	
 
 	//-------------------------
-	// ±â°ü »óÅÂ 
+	// ê¸°ê´€ ìƒíƒœ 
 	//-------------------------
-	SI08 siInnerOrg1	;		// ¼ÒÈ­°è (-100 ~ 100)
-	SI08 siInnerOrg2	;		// ¼øÈ¯°è 
-	SI08 siInnerOrg3	;		// È£Èí°è 
-	SI08 siInnerOrg4	;		// ½Å°æ°è 
+	SI08 siInnerOrg1	;		// ì†Œí™”ê³„ (-100 ~ 100)
+	SI08 siInnerOrg2	;		// ìˆœí™˜ê³„ 
+	SI08 siInnerOrg3	;		// í˜¸í¡ê³„ 
+	SI08 siInnerOrg4	;		// ì‹ ê²½ê³„ 
 
 	//------------------------
-	// Áúº´ »óÅÂ 
+	// ì§ˆë³‘ ìƒíƒœ 
 	//------------------------
-	UI08 uiOrg1Disease	;		// ¼ÒÈ­°è Áúº´.			
-	UI08 uiOrg2Disease	;		// ¼øÈ¯°è Áúº´. 
-	UI08 uiOrg3Disease	;		// È£Èí°è Áúº´. 
-	UI08 uiOrg4Disease	;		// ½Å°æ°è Áúº´. 
+	UI08 uiOrg1Disease	;		// ì†Œí™”ê³„ ì§ˆë³‘.			
+	UI08 uiOrg2Disease	;		// ìˆœí™˜ê³„ ì§ˆë³‘. 
+	UI08 uiOrg3Disease	;		// í˜¸í¡ê³„ ì§ˆë³‘. 
+	UI08 uiOrg4Disease	;		// ì‹ ê²½ê³„ ì§ˆë³‘. 
 
 	//-----------------------
-	// Á¾ÇÕ °Ç°­ Áö¼ö.
+	// ì¢…í•© ê±´ê°• ì§€ìˆ˜.
 	//-----------------------
-	UI08 uiHealthPoint;		// 0 ~ 100	:100ÀÌ¸é ´É·ÂÄ¡¸¦ ¸ğµÎ ¹ßÈÖÇÒ ¼ö ÀÖµû. 
+	UI08 uiHealthPoint;		// 0 ~ 100	:100ì´ë©´ ëŠ¥ë ¥ì¹˜ë¥¼ ëª¨ë‘ ë°œíœ˜í•  ìˆ˜ ìˆë”°. 
 
 	cltHealthInfo();
 
@@ -2901,15 +2901,15 @@ public:
 	void IncreaseInnerOrg2(SI32 amount);
 	void IncreaseInnerOrg3(SI32 amount);
 	void IncreaseInnerOrg4(SI32 amount);
-	bool DecreaseOrg(SI32 type, SI32 amount, SI32 level, bool forceDec = false);	// ³»Àå ±â°üÀ» ¼Õ»ó½ÃÅ²´Ù. 
+	bool DecreaseOrg(SI32 type, SI32 amount, SI32 level, bool forceDec = false);	// ë‚´ì¥ ê¸°ê´€ì„ ì†ìƒì‹œí‚¨ë‹¤. 
 
-	SI32 GetOrg(SI32 type);		// ³»Àå ±â°üÀÇ »óÅÂ¸¦ ¾ò¾î¿Â´Ù. 
+	SI32 GetOrg(SI32 type);		// ë‚´ì¥ ê¸°ê´€ì˜ ìƒíƒœë¥¼ ì–»ì–´ì˜¨ë‹¤. 
 
 	void GetGMSectionData(GMSectionData* pkGMSectionData);
 };
 
 //-------------------------
-// ½Ã°£Á¤º¸¸¦ °®´Â Å¬·¡½º 
+// ì‹œê°„ì •ë³´ë¥¼ ê°–ëŠ” í´ë˜ìŠ¤ 
 //-------------------------
 class cltDate{
 public:
@@ -2928,11 +2928,11 @@ public:
 	
 	BOOL Increase
 	Time(bool* pbdaychangedswitch, bool bforcetimeswitch);
-	BOOL GetDateText(TCHAR* buffer);		// ½Ã°£À» ¹®ÀÚ¿­·Î ¸¸µç´Ù. 
-	void AddMonth(SI32 month);			// ´ŞÀ» ´õÇÑ´Ù. 
-	SI32 GetDateVary();					// ³¯Â¥ º¯¼ö¸¦ ±¸ÇÑ´Ù. (SI32 º¯¼ö ÇÏ³ª·Î ³¯Â¥¸¦ ¸ğµÎ ¹¶¶×±×¸°´Ù) 
-	SI32 GetHourVary();					// ½Ã°£ º¯¼ö¸¦ ±¸ÇÑ´Ù. 
-	void MakeFullDateFromDateVary(SI32 datevary);		// DateVary¸¦ °¡Áö°í ¿ÏÀü ³¯Â¥ Á¤º¸¸¦ Á¶ÇÕÇÑ´Ù. 
+	BOOL GetDateText(TCHAR* buffer);		// ì‹œê°„ì„ ë¬¸ìì—´ë¡œ ë§Œë“ ë‹¤. 
+	void AddMonth(SI32 month);			// ë‹¬ì„ ë”í•œë‹¤. 
+	SI32 GetDateVary();					// ë‚ ì§œ ë³€ìˆ˜ë¥¼ êµ¬í•œë‹¤. (SI32 ë³€ìˆ˜ í•˜ë‚˜ë¡œ ë‚ ì§œë¥¼ ëª¨ë‘ ë­‰ëš±ê·¸ë¦°ë‹¤) 
+	SI32 GetHourVary();					// ì‹œê°„ ë³€ìˆ˜ë¥¼ êµ¬í•œë‹¤. 
+	void MakeFullDateFromDateVary(SI32 datevary);		// DateVaryë¥¼ ê°€ì§€ê³  ì™„ì „ ë‚ ì§œ ì •ë³´ë¥¼ ì¡°í•©í•œë‹¤. 
 	
 	BOOL IsLaterDayThan( cltDate* pclDate );
 	BOOL IsLaterMonthThan( cltDate* pclDate );
@@ -2965,7 +2965,7 @@ public:
 	}
 
 
-	// ½Ã°£ º¯¼ö¸¦ ±¸ÇÑ´Ù. 
+	// ì‹œê°„ ë³€ìˆ˜ë¥¼ êµ¬í•œë‹¤. 
 	SI32 GetHourVary()
 	{
 		return  GetDateVary() * 24 + uiHour;
@@ -2976,7 +2976,7 @@ public:
 		return GetHourVary() * 60 + uiMinute;
 	}
 
-	// DateVary¸¦ °¡Áö°í ¿ÏÀü ³¯Â¥ Á¤º¸¸¦ Á¶ÇÕÇÑ´Ù. 
+	// DateVaryë¥¼ ê°€ì§€ê³  ì™„ì „ ë‚ ì§œ ì •ë³´ë¥¼ ì¡°í•©í•œë‹¤. 
 	void MakeFullDateFromDateVary(SI32 datevary)
 	{
 		uiYear  = datevary / (12* 30);
@@ -2990,7 +2990,7 @@ public:
 		uiMinute	= 0;
 	}
 	
-	// HourVary¸¦ °¡Áö°í ¿ÏÀü ³¯Â¥ Á¤º¸¸¦ Á¶ÇÕÇÑ´Ù. KHY - 0606 
+	// HourVaryë¥¼ ê°€ì§€ê³  ì™„ì „ ë‚ ì§œ ì •ë³´ë¥¼ ì¡°í•©í•œë‹¤. KHY - 0606 
 	void MakeFullHourFromHourVary(SI32 hourvary)
 	{
 		uiYear    = hourvary / (12 * 30 * 24);
@@ -3004,7 +3004,7 @@ public:
 		uiMinute  = 0;
 	}
 
-	// MinuteVary¸¦ °¡Áö°í ¿ÏÀü ³¯Â¥ Á¤º¸¸¦ Á¶ÇÕÇÑ´Ù. by LEEKH 20008-11-11
+	// MinuteVaryë¥¼ ê°€ì§€ê³  ì™„ì „ ë‚ ì§œ ì •ë³´ë¥¼ ì¡°í•©í•œë‹¤. by LEEKH 20008-11-11
 	void MakeFullHourFromMinuteVary(SI32 minutevary)
 	{
 		uiYear    = minutevary / (12 * 30 * 24 * 60);
@@ -3048,7 +3048,7 @@ public:
 	}
 
 
-	// ´ŞÀ» ´õÇÑ´Ù. 
+	// ë‹¬ì„ ë”í•œë‹¤. 
 	void AddMonth(SI32 addmonth)
 	{
 		SI32 month = uiMonth;
@@ -3066,7 +3066,7 @@ public:
 
 	BOOL IncreaseTime(bool* pbdaychangedswitch, bool bforcetimeswitch)
 	{
-		// ³¯Â¥°¡ º¯°æµÇÁö ¾Ê¾ÒÀ½À» ¼³Á¤ÇÑ´Ù. (µğÆúÆ®. ) 
+		// ë‚ ì§œê°€ ë³€ê²½ë˜ì§€ ì•Šì•˜ìŒì„ ì„¤ì •í•œë‹¤. (ë””í´íŠ¸. ) 
 		*pbdaychangedswitch	= false;
 
 		BOOL updateswitch = FALSE;
@@ -3080,7 +3080,7 @@ public:
 				uiMinute = 0;
 				uiHour++;
 
-				// ÀÏÁ¤ ½Ã°£ °£°£°İÀ¸·Î TRUE ¸®ÅÏ.
+				// ì¼ì • ì‹œê°„ ê°„ê°„ê²©ìœ¼ë¡œ TRUE ë¦¬í„´.
 				if(uiHour % 2 ==0)
 				{
 					updateswitch = TRUE;
@@ -3091,10 +3091,10 @@ public:
 					uiHour=0;
 					uiDay++;
 
-					// ³¯Â¥°¡ º¯°æµÇ¾úÀ½À» ¼³Á¤ÇÑ´Ù. 
+					// ë‚ ì§œê°€ ë³€ê²½ë˜ì—ˆìŒì„ ì„¤ì •í•œë‹¤. 
 					*pbdaychangedswitch	= true;
 
-					// ³¯Â¥°¡ º¯°æµÇ¸é ¹İµå½Ã DB¿¡ ÀúÀåÇÑ´Ù. 
+					// ë‚ ì§œê°€ ë³€ê²½ë˜ë©´ ë°˜ë“œì‹œ DBì— ì €ì¥í•œë‹¤. 
 					updateswitch = TRUE;
 
 					if(uiDay > 30)
@@ -3119,7 +3119,7 @@ public:
 				uiMinute = 0;
 				uiHour++;
 
-				// ÀÏÁ¤ ½Ã°£ °£°£°İÀ¸·Î TRUE ¸®ÅÏ.
+				// ì¼ì • ì‹œê°„ ê°„ê°„ê²©ìœ¼ë¡œ TRUE ë¦¬í„´.
 				if(uiHour % 2 ==0)
 				{
 					updateswitch = TRUE;
@@ -3130,10 +3130,10 @@ public:
 					uiHour=0;
 					uiDay++;
 
-					// ³¯Â¥°¡ º¯°æµÇ¾úÀ½À» ¼³Á¤ÇÑ´Ù. 
+					// ë‚ ì§œê°€ ë³€ê²½ë˜ì—ˆìŒì„ ì„¤ì •í•œë‹¤. 
 					*pbdaychangedswitch	= true;
 
-					// ³¯Â¥°¡ º¯°æµÇ¸é ¹İµå½Ã DB¿¡ ÀúÀåÇÑ´Ù. 
+					// ë‚ ì§œê°€ ë³€ê²½ë˜ë©´ ë°˜ë“œì‹œ DBì— ì €ì¥í•œë‹¤. 
 					updateswitch = TRUE;
 
 					if(uiDay > 30)
@@ -3154,7 +3154,7 @@ public:
 		return updateswitch;
 	}
 
-	// ½Ã°£À» ¹®ÀÚ¿­·Î ¸¸µç´Ù.  // %d³â %d¿ù %dÀÏ %d½Ã 
+	// ì‹œê°„ì„ ë¬¸ìì—´ë¡œ ë§Œë“ ë‹¤.  // %dë…„ %dì›” %dì¼ %dì‹œ 
 	BOOL GetDateText(TCHAR* buffer)
 	{
 		if(buffer == NULL)return FALSE;
@@ -3165,7 +3165,7 @@ public:
 		return TRUE;
 	}
 
-	// ½Ã°£À» ¹®ÀÚ¿­·Î ¸¸µç´Ù.  // %d³â %d¿ù %dÀÏ
+	// ì‹œê°„ì„ ë¬¸ìì—´ë¡œ ë§Œë“ ë‹¤.  // %dë…„ %dì›” %dì¼
 	BOOL GetRealDateText(TCHAR* buffer)
 	{
 		if(buffer == NULL)return FALSE;
@@ -3211,13 +3211,13 @@ public:
 };
 
 //----------------------------------------
-// ÀÓ´ë°è¾à Á¤º¸ 
+// ì„ëŒ€ê³„ì•½ ì •ë³´ 
 //----------------------------------------
 class cltRentContract{
 public:
-	GMONEY siRentFee;		// ¿ù ÀÓ´ë·á. 
-	SI32 siRentPeriod;	// ÀÓ´ë±â°£. 
-	cltDate	clDate;		// °è¾àÀÏ½Ã. 
+	GMONEY siRentFee;		// ì›” ì„ëŒ€ë£Œ. 
+	SI32 siRentPeriod;	// ì„ëŒ€ê¸°ê°„. 
+	cltDate	clDate;		// ê³„ì•½ì¼ì‹œ. 
 
 	void Set(GMONEY fee, SI32 period);
 	void Set(GMONEY Fee, SI32 Period, cltDate *pclDate );
@@ -3226,7 +3226,7 @@ public:
 	BOOL IsValid();
 	BOOL IsSame(const cltRentContract* pclcontract);
 	
-	bool IsEnd(cltDate* pcldate);			// °è¾àÀÌ Á¾·áµÇ¾ú´Â°¡?
+	bool IsEnd(cltDate* pcldate);			// ê³„ì•½ì´ ì¢…ë£Œë˜ì—ˆëŠ”ê°€?
 	void Init();
 	
 	void GetRentInfoText( TCHAR *RentInfoText, SI16 txtSize );
@@ -3235,9 +3235,9 @@ public:
 
 
 //-----------------------------------------------
-// ¸»ÀÇ Á¤º¸ 
+// ë§ì˜ ì •ë³´ 
 //-----------------------------------------------
-#define HORSE_NEED_FEED			1		// ¸ÔÀÌ¸¦ ÁÙ °ÍÀ» ¿ä±¸. 
+#define HORSE_NEED_FEED			1		// ë¨¹ì´ë¥¼ ì¤„ ê²ƒì„ ìš”êµ¬. 
 
 #define HORSE_REWARDTYPE_SPEED	1
 #define HORSE_REWARDTYPE_STR	2
@@ -3248,48 +3248,48 @@ class cltHorse{
 public:
 
 	SI16 siHorseUnique;
-	TCHAR	szName[MAX_HORSE_NAME];		// ÀÌ¸§ 
-	cltDate clBirthDate;				// »ıÀÏ 
+	TCHAR	szName[MAX_HORSE_NAME];		// ì´ë¦„ 
+	cltDate clBirthDate;				// ìƒì¼ 
 
-	SI08	siSex;						// ¼ºº° 
-	SI08	siPregnentPeriod;			// ÀÓ½Å±â°£
-	SI16	siLife;						// ¼ö¸í 
+	SI08	siSex;						// ì„±ë³„ 
+	SI08	siPregnentPeriod;			// ì„ì‹ ê¸°ê°„
+	SI16	siLife;						// ìˆ˜ëª… 
 
 	SI16	siStr;
 	SI16	siDex;
 	SI16	siMag;
 	SI16	siMoveSpeed;
 
-	SI32	siStatusBonus;				// ¸» º¸³Ê½º
+	SI32	siStatusBonus;				// ë§ ë³´ë„ˆìŠ¤
 
-	cltDate clAddStatusDate;			// ¸»´É·ÂÇâ»óÀÌ¿ë±Ç ¹Ù¸¥ ÀÏÀÚ
-	SI32	siStatusTicketNum;			// ¸»´É·ÂÇâ»óÀÌ¿ë±Ç ¸îÀå ¹ß¶ú³Ä
+	cltDate clAddStatusDate;			// ë§ëŠ¥ë ¥í–¥ìƒì´ìš©ê¶Œ ë°”ë¥¸ ì¼ì
+	SI32	siStatusTicketNum;			// ë§ëŠ¥ë ¥í–¥ìƒì´ìš©ê¶Œ ëª‡ì¥ ë°œëëƒ
 
 	//------------------------------
-	// ¸¶Áö¸·À¸·Î ¾÷µ¥ÀÌÆ® ÇÑ ½Ã°£. 
+	// ë§ˆì§€ë§‰ìœ¼ë¡œ ì—…ë°ì´íŠ¸ í•œ ì‹œê°„. 
 	//------------------------------
 	SI32	siLastUpdateSecond;
 	
 	//---------------------------
-	// ¸»ÀÇ ¿ä±¸ Á¶°Ç °ü·Ã 
+	// ë§ì˜ ìš”êµ¬ ì¡°ê±´ ê´€ë ¨ 
 	//---------------------------
-	SI32	siLastNeedTime;				// ¸¶Áö¸·À¸·Î ¿ä±¸Çß´ø ½Ã°£. 
-	SI32	siDueTime;					// ¿ä±¸Á¶°Ç ÃæÁ·ÀÇ ÇÑ°è ½Ã°£. ( ÀÌ ½Ã°£±îÁö ¿ä±¸Á¶°ÇÀ» ÃæÁ·½ÃÅ°Áö ¸øÇÏ¸é ½ÇÆĞ) 
+	SI32	siLastNeedTime;				// ë§ˆì§€ë§‰ìœ¼ë¡œ ìš”êµ¬í–ˆë˜ ì‹œê°„. 
+	SI32	siDueTime;					// ìš”êµ¬ì¡°ê±´ ì¶©ì¡±ì˜ í•œê³„ ì‹œê°„. ( ì´ ì‹œê°„ê¹Œì§€ ìš”êµ¬ì¡°ê±´ì„ ì¶©ì¡±ì‹œí‚¤ì§€ ëª»í•˜ë©´ ì‹¤íŒ¨) 
 
-	SI16	siNeed;						// ¸»ÀÇ ¿ä±¸Á¶°Ç. 
+	SI16	siNeed;						// ë§ì˜ ìš”êµ¬ì¡°ê±´. 
 	SI16	siPara1;		
 	SI16	siPara2;
-	SI16	siSupply;					// ÃæÁ· »óÈ². 
-	SI16	siRate;						// ¸»ÀÇ ¿ä±¸¸¦ ÀÌÇØÇÒ È®·ü. 
+	SI16	siSupply;					// ì¶©ì¡± ìƒí™©. 
+	SI16	siRate;						// ë§ì˜ ìš”êµ¬ë¥¼ ì´í•´í•  í™•ë¥ . 
 
 	//--------------------------
-	// º¸»ó °ü·Ã 
+	// ë³´ìƒ ê´€ë ¨ 
 	//--------------------------
 	SI16	siRewardType;
 	SI16	siRewardAmount;
 
 	//--------------------------
-	// ¸»Æ©´×°ü·Ã °ü·Ã 
+	// ë§íŠœë‹ê´€ë ¨ ê´€ë ¨ 
 	//--------------------------
 	cltDate clPremiumPartsDate_Slot1	;
 	SI32	siPremiumUnique_Slot1		;
@@ -3312,24 +3312,24 @@ public:
 	void Init();
 	void Set(cltHorse* pclhorse);	
 	
-	SI16 GetRealMoveSpeed();			// °ÔÀÓ¿¡ Àû¿ëµÉ ½ÇÁ¦ ÀÌµ¿ ¼Óµµ¸¦ ±¸ÇÑ´Ù.
-	SI32 GetAge(SI32 curday);			// ³ªÀÌ¸¦ ±¸ÇÑ´Ù. 
-	bool IsSame(cltHorse* pclhorse);	// °°Àº ¸»ÀÎÁö ¿©ºÎ¸¦ ÆÇ´ÜÇÑ´Ù.
+	SI16 GetRealMoveSpeed();			// ê²Œì„ì— ì ìš©ë  ì‹¤ì œ ì´ë™ ì†ë„ë¥¼ êµ¬í•œë‹¤.
+	SI32 GetAge(SI32 curday);			// ë‚˜ì´ë¥¼ êµ¬í•œë‹¤. 
+	bool IsSame(cltHorse* pclhorse);	// ê°™ì€ ë§ì¸ì§€ ì—¬ë¶€ë¥¼ íŒë‹¨í•œë‹¤.
 	
-	// ÇÁ¸®¹Ì¾ö ÆÄÃ÷ Á¤º¸¸¦ °¡Áö°í ¿Â´Ù 
-	// ½½·ÔÀ¯´ÏÅ©
+	// í”„ë¦¬ë¯¸ì—„ íŒŒì¸  ì •ë³´ë¥¼ ê°€ì§€ê³  ì˜¨ë‹¤ 
+	// ìŠ¬ë¡¯ìœ ë‹ˆí¬
 	SI32 GetPremiumUnique_Slot1(void);
 	SI32 GetPremiumUnique_Slot2(void);
 	SI32 GetPremiumUnique_Slot3(void);
-	// ½½·ÔÀÇ ³¯Â¥
+	// ìŠ¬ë¡¯ì˜ ë‚ ì§œ
 	cltDate GetPremiumPartsDate_Slot1(void);
 	cltDate GetPremiumPartsDate_Slot2(void);
 	cltDate GetPremiumPartsDate_Slot3(void);
-	// ÀÌ¹Ì °°Àº ÆÄÃ÷¸¦ ÀåÂøÇß´ÂÁö
+	// ì´ë¯¸ ê°™ì€ íŒŒì¸ ë¥¼ ì¥ì°©í–ˆëŠ”ì§€
 	bool HaveSamePremiumParts(SI32 siItemUnique);
-	// ºó½½·ÔÀ» Ã£´Â´Ù.
+	// ë¹ˆìŠ¬ë¡¯ì„ ì°¾ëŠ”ë‹¤.
 	SI32 FindEmptyPremiumPartsSLot(void);
-	// ÇÁ¸®¹Ì¾ö ÆÄÃ÷¸¦ ¼ÂÆÃ
+	// í”„ë¦¬ë¯¸ì—„ íŒŒì¸ ë¥¼ ì…‹íŒ…
 	void SetPremiumParts(cltDate* pclDate,SI32 siUnique );
 
 	SI32 GetPremiumPartsNum(void)	;
@@ -3349,13 +3349,13 @@ public:
 //-------------------------------------------------
 class cltAttackTarget{
 public:
-	SI32 			siAttackID;                  // °ø°İÇÒ ´ë»ó ¾ÆÀÌµğ 
+	SI32 			siAttackID;                  // ê³µê²©í•  ëŒ€ìƒ ì•„ì´ë”” 
 	cltCharPos		clPos;
 	
-	SI32			siHitRate;						// °ø°İ ´ë»ó¿¡ ´ëÇÑ ¸íÁß·ü. 
-	SI32			siDodgeRate;					// °ø°İ ´ë»ó¿¡ ´ëÇÑ È¸ÇÇ·ü. 
+	SI32			siHitRate;						// ê³µê²© ëŒ€ìƒì— ëŒ€í•œ ëª…ì¤‘ë¥ . 
+	SI32			siDodgeRate;					// ê³µê²© ëŒ€ìƒì— ëŒ€í•œ íšŒí”¼ë¥ . 
 
-	bool			bPVPHit;					// PVP·Î »ó´ë¸¦ ¶§¸®´Â°¡?
+	bool			bPVPHit;					// PVPë¡œ ìƒëŒ€ë¥¼ ë•Œë¦¬ëŠ”ê°€?
 
 	cltAttackTarget();
 	cltAttackTarget(SI32 attackid, const cltCharPos* pclpos, SI32 hitrate, SI32	DodgeRate,bool PVPHit = false);
@@ -3373,24 +3373,24 @@ public:
 };
 
 //---------------------------------
-// Àü°ú ±â·Ï. 
+// ì „ê³¼ ê¸°ë¡. 
 //---------------------------------
 #define MAX_PRISON_REASON_SIZE	50
 #define MAX_PRISON_SECOND		30
-#define MAX_PRISON_LIST_NUM		50 // ÇüÁ¶ÆÇ¼­ Ã¢¿¡¼­ º¸¿©ÁÙ ¸®½ºÆ® ÃÑ °¹¼ö
+#define MAX_PRISON_LIST_NUM		50 // í˜•ì¡°íŒì„œ ì°½ì—ì„œ ë³´ì—¬ì¤„ ë¦¬ìŠ¤íŠ¸ ì´ ê°¯ìˆ˜
 
 struct HyungzoMember
 {
-	SI32	siDate;										// ¼ö°¨¼³Á¤ÀÏ
-	SI32	siPrisonSecond;								// ¼ö°¨½Ã°£
-	TCHAR	szCharName[MAX_PLAYER_NAME];				// ¼ö°¨ÀÚ
-	TCHAR	szPrisonReason[MAX_PRISON_REASON_SIZE];		// ¼ö°¨ÀÌÀ¯
+	SI32	siDate;										// ìˆ˜ê°ì„¤ì •ì¼
+	SI32	siPrisonSecond;								// ìˆ˜ê°ì‹œê°„
+	TCHAR	szCharName[MAX_PLAYER_NAME];				// ìˆ˜ê°ì
+	TCHAR	szPrisonReason[MAX_PRISON_REASON_SIZE];		// ìˆ˜ê°ì´ìœ 
 };
 
 class cltGuiltyInfo{
 public:
-	SI32	siTotalPrisonSecond;			// ÃÑ ¼ö°¨½Ã°£. 
-	SI32	siLeftPrisonSecond;			// ³²Àº ¼ö°¨½Ã°£. 
+	SI32	siTotalPrisonSecond;			// ì´ ìˆ˜ê°ì‹œê°„. 
+	SI32	siLeftPrisonSecond;			// ë‚¨ì€ ìˆ˜ê°ì‹œê°„. 
 	TCHAR	szPrisonReason[MAX_PRISON_REASON_SIZE];
 	SI32	siTotalPrisonNum;
 
@@ -3406,7 +3406,7 @@ public:
 };
 
 //----------------------------------------------
-// ¼ö·ÆÀå ÀúÀå Á¤º¸ 
+// ìˆ˜ë µì¥ ì €ì¥ ì •ë³´ 
 //----------------------------------------------
 class cltHuntStg{
 public:
@@ -3419,9 +3419,9 @@ public:
 
 class cltHuntLineUp{
 public:
-	SI16 siLineUpKind;		// Àü¼±¿¡ ¹èÄ¡µÈ ¸ó½ºÅÍ Á¾·ù
-	SI16 siLineUpKindNum;	// Àü¼±¿¡ ¹èÄ¡µÈ ¸ó½ºÅÍ ¼ö·®
-	SI16 siLineUpKindLevel; // Àü¼±¿¡ ¹èÄ¡µÈ ¸ó½ºÅÍ ·¹º§
+	SI16 siLineUpKind;		// ì „ì„ ì— ë°°ì¹˜ëœ ëª¬ìŠ¤í„° ì¢…ë¥˜
+	SI16 siLineUpKindNum;	// ì „ì„ ì— ë°°ì¹˜ëœ ëª¬ìŠ¤í„° ìˆ˜ëŸ‰
+	SI16 siLineUpKindLevel; // ì „ì„ ì— ë°°ì¹˜ëœ ëª¬ìŠ¤í„° ë ˆë²¨
 
 	void Set(cltHuntLineUp* pclinfo);
 
@@ -3430,7 +3430,7 @@ public:
 #define MAX_FEAST_PRESENT_NUMBER							10
 #define MAX_FEAST_STG_NUMBER								10
 
-// ³»ÀÚ½Ã Ã¢°í Á¤º¸
+// ë‚´ìì‹œ ì°½ê³  ì •ë³´
 class cltFeastStg 
 {
 public:
@@ -3443,7 +3443,7 @@ public:
 
 
 //-----------------------------------------
-// ½º½Â µî·Ï ½ÅÃ»ÀÚ Á¤º¸. 
+// ìŠ¤ìŠ¹ ë“±ë¡ ì‹ ì²­ì ì •ë³´. 
 //-----------------------------------------
 #define MAX_FATHER_APPLYER_LIST_NUMBER	50
 
@@ -3453,7 +3453,7 @@ public:
 	SI32 siPersonID;
 	SI16 siLevel;
 	SI16 siFameLevel;
-	bool bAngelSwitch;					// ¼öÈ£Ãµ»çÀÎÁö ¿©ºÎ. 
+	bool bAngelSwitch;					// ìˆ˜í˜¸ì²œì‚¬ì¸ì§€ ì—¬ë¶€. 
 	TCHAR szAccountID[MAX_PLAYER_NAME];
 	//NTCHARString<MAX_PLAYER_NAME>	szAccountID;
 	TCHAR szName[MAX_PLAYER_NAME];
@@ -3468,7 +3468,7 @@ public:
 };
 
 //-------------------------------------
-// Á¦ÀÚ 1ÀÎÀÇ Á¤º¸. 
+// ì œì 1ì¸ì˜ ì •ë³´. 
 //-------------------------------------
 class cltChildInfo{
 public:
@@ -3485,7 +3485,7 @@ public:
 };
 
 //------------------------------
-// PersonÄ£±¸ Á¤º¸. 
+// Personì¹œêµ¬ ì •ë³´. 
 //------------------------------
 #define FRIEND_GROUP_UNKNOWN	0
 #define FRIEND_GROUP_1			1
@@ -3493,10 +3493,10 @@ public:
 #define FRIEND_GROUP_3			3
 #define FRIEND_GROUP_4			4
 
-#define MAX_FRIEND_GROUP					5		// 0¹øÀº ±×·ì¾øÀ½ ±×·ì
+#define MAX_FRIEND_GROUP					5		// 0ë²ˆì€ ê·¸ë£¹ì—†ìŒ ê·¸ë£¹
 #define	MAX_FRIEND_NUMBER					100
 
-#define MAX_FRIEND_NOTESIZE					201		// 50ÀÚ ±îÁö ¸Ş¸ğ °¡´É
+#define MAX_FRIEND_NOTESIZE					201		// 50ì ê¹Œì§€ ë©”ëª¨ ê°€ëŠ¥
 class cltPFriendInfo{
 public:
 	TCHAR szGroupName[MAX_FRIEND_GROUP][MAX_FRIEND_GROUPNAME];
@@ -3535,8 +3535,8 @@ public:
 	SI16 GetFriendNum();
 
 };
-// ÄÉ¸¯ÅÍ ¿É¼Ç Á¤º¸
-// [ Ãß°¡ ] PVP < 2008-10-9 >
+// ì¼€ë¦­í„° ì˜µì…˜ ì •ë³´
+// [ ì¶”ê°€ ] PVP < 2008-10-9 >
 //====================================
 // cltPDailyQuestInfo
 //====================================
@@ -3548,7 +3548,7 @@ class cltPCharOptionInfo
 		bool bChatSetGuild		;
 		bool bChatSetParty		;
 		bool bChatSetSystem		;
-		bool bPvpMode			;	//PVP¸¦ °ÅÀı ÇÒ °ÍÀÎ°¡.
+		bool bPvpMode			;	//PVPë¥¼ ê±°ì ˆ í•  ê²ƒì¸ê°€.
 
 	cltPCharOptionInfo();
 	void Init()	;
@@ -3576,8 +3576,8 @@ public:
 	SI32 siRewardExp;
 
 	GMONEY siFee;
-	SI32 siQuestTime;	// ÃÑ ½Ã°£
-	SI32 siLeftTime;    // ³²Àº ½Ã°£
+	SI32 siQuestTime;	// ì´ ì‹œê°„
+	SI32 siLeftTime;    // ë‚¨ì€ ì‹œê°„
 
 	SI16 siKillMonsterNum;
 
@@ -3590,7 +3590,7 @@ public:
 	void Set( cltPDailyQuestInfo *pclInfo );
 	BOOL IsSame(cltPDailyQuestInfo *pclInfo );
 };
-//µ¥ÀÏ¸® Äù½ºÆ® 2 
+//ë°ì¼ë¦¬ í€˜ìŠ¤íŠ¸ 2 
 class cltPDailyQuest2Info
 {
 public:
@@ -3603,8 +3603,8 @@ public:
 	SI32 siRewardExp;
 
 	GMONEY siFee;
-	SI32 siQuestTime;	// ÃÑ ½Ã°£
-	SI32 siLeftTime;    // ³²Àº ½Ã°£
+	SI32 siQuestTime;	// ì´ ì‹œê°„
+	SI32 siLeftTime;    // ë‚¨ì€ ì‹œê°„
 
 	SI16 siKillMonsterNum;
 
@@ -3619,7 +3619,7 @@ public:
 	void Set( cltPDailyQuest2Info *pclInfo );
 	BOOL IsSame(cltPDailyQuest2Info *pclInfo );
 };
-//µ¥ÀÏ¸® Äù½ºÆ® 3 
+//ë°ì¼ë¦¬ í€˜ìŠ¤íŠ¸ 3 
 class cltPDailyQuest3Info
 {
 public:
@@ -3631,8 +3631,8 @@ public:
 	SI32 siRewardExp;
 
 	GMONEY siFee;
-	SI32 siQuestTime;	// ÃÑ ½Ã°£
-	SI32 siLeftTime;    // ³²Àº ½Ã°£
+	SI32 siQuestTime;	// ì´ ì‹œê°„
+	SI32 siLeftTime;    // ë‚¨ì€ ì‹œê°„
 
 	SI16 siMadeItemNum;
 
@@ -3649,12 +3649,12 @@ public:
 };
 
 //--------------------------------------
-// Àç·á
+// ì¬ë£Œ
 //--------------------------------------
 class cltMaterialInfo {
 public:
-	SI32	siUnique;		// Àç·áÀÇ À¯´ÏÅ©. 
-	SI32	siNeedNum;		// Àç·áÀÇ ÇÊ¿ä °³¼ö. 
+	SI32	siUnique;		// ì¬ë£Œì˜ ìœ ë‹ˆí¬. 
+	SI32	siNeedNum;		// ì¬ë£Œì˜ í•„ìš” ê°œìˆ˜. 
 
 	cltMaterialInfo();
 	cltMaterialInfo(SI32 unique, SI32 itemnum);
@@ -3665,11 +3665,11 @@ public:
 };
 
 //--------------------------------------
-// µµ±¸
+// ë„êµ¬
 //--------------------------------------
 class cltToolInfo {
 public:
-	SI32	siUnique;		// µµ±¸ÀÇ À¯´ÏÅ©. 
+	SI32	siUnique;		// ë„êµ¬ì˜ ìœ ë‹ˆí¬. 
 
 	cltToolInfo();
 	cltToolInfo(SI32 unique);
@@ -3686,16 +3686,16 @@ inline void NTraceF(TCHAR* pszFormat, ...)
 	va_start(ar, pszFormat);
 
 	wvsprintf(szBuf, pszFormat, ar);
-	OutputDebugStr(szBuf);
+	OutputDebugString(szBuf);
 
 	va_end(ar);
 }
 
 //--------------------------------------
-// PVP ¹«ÇÑ´ëÀü Á¤º¸
+// PVP ë¬´í•œëŒ€ì „ ì •ë³´
 //--------------------------------------
-const SI32 Const_PVP_League_Latest_Max	= 5;	// ÃÖ½Å °æ±â ¸ñ·Ï ÃÖ´ë °¹¼ö
-const SI32 Const_PVP_League_Top_Max		= 10;	// »óÀ§ À¯Àú ¸ñ·Ï ÃÖ´ë °¹¼ö
+const SI32 Const_PVP_League_Latest_Max	= 5;	// ìµœì‹  ê²½ê¸° ëª©ë¡ ìµœëŒ€ ê°¯ìˆ˜
+const SI32 Const_PVP_League_Top_Max		= 10;	// ìƒìœ„ ìœ ì € ëª©ë¡ ìµœëŒ€ ê°¯ìˆ˜
 
 enum PVPLEAGUE_RESULT
 {
@@ -3737,13 +3737,13 @@ public:
 	}
 };
 
-//[Áø¼º] ¿¤¸¯¼­.
+//[ì§„ì„±] ì—˜ë¦­ì„œ.
 class cltElixir
 {
 public:
 	enum { 
-			LIMIT_MULTIPLE =   3,		// ¿¤¸¯¼­ ¹è¼ö Á¦ÇÑ.
-			WATER_MILTIPLE =  10,		// ¿¤¸¯¼­ »ç¿ë½Ã ¹°¾à °³¼ö¿¡ Àû¿ëµÇ´Â ¹è¼ö.
+			LIMIT_MULTIPLE =   3,		// ì—˜ë¦­ì„œ ë°°ìˆ˜ ì œí•œ.
+			WATER_MILTIPLE =  10,		// ì—˜ë¦­ì„œ ì‚¬ìš©ì‹œ ë¬¼ì•½ ê°œìˆ˜ì— ì ìš©ë˜ëŠ” ë°°ìˆ˜.
 		};
 
 
@@ -3832,22 +3832,22 @@ public:
 	}
 
 private:
-	cltDate	m_clEndDate;			// ¿¤¸¯¼­ »ç¿ëÀÌ ³¡³ª´Â ½Ã°£.
-	UI08	m_siMultiple;			// ¿¤¸¯¼­ »ç¿ë ¹è¼ö. 
+	cltDate	m_clEndDate;			// ì—˜ë¦­ì„œ ì‚¬ìš©ì´ ëë‚˜ëŠ” ì‹œê°„.
+	UI08	m_siMultiple;			// ì—˜ë¦­ì„œ ì‚¬ìš© ë°°ìˆ˜. 
 
-	SI16	m_siPoint;				// Æ÷ÀÎÆ®.
-	SI16	m_siStr;				// ±Ù·Â	
-	SI16	m_siDex;				// ¼ø¹ß·Â
-	SI16	m_siVit;				// »ı¸í·Â 
-	SI16	m_siMag;				// µµ·Â 
-	SI16	m_siHnd;				// ¼ÕÀçÁÖ. 
-	SI16	m_siWis;				// ÁöÇı Ãß°¡.
+	SI16	m_siPoint;				// í¬ì¸íŠ¸.
+	SI16	m_siStr;				// ê·¼ë ¥	
+	SI16	m_siDex;				// ìˆœë°œë ¥
+	SI16	m_siVit;				// ìƒëª…ë ¥ 
+	SI16	m_siMag;				// ë„ë ¥ 
+	SI16	m_siHnd;				// ì†ì¬ì£¼. 
+	SI16	m_siWis;				// ì§€í˜œ ì¶”ê°€.
 };
-// ¼­¹ö¶û µÑ´Ù ½á¾ß ÇÏ´Â µ¥ÀÌÅÍ¶ó ¿©±â¿¡ ¿Ã¸®´Â °­¼ö
-#define MAX_SELECTRFIELD_NUM_GOONZURACCOONEVENT	3	// ÇÑ ¶óÄïÀÌº¥Æ®¿¡¼­ ¼±ÅÃÇÒ¼ö ÀÖ´Â ÃÖ´ëÇÑÀÇ ÇÊµåÄŞº¸¹Ú½º ÀÎµ¦½º °¹¼ö
-#define MAX_SELECTRFIELD_NUM_GOONZURACCOONEVENT	3	// ÇÏ·ç°¡´ÉÇÑ ÀÚÀÌ¾ğÆ® ¶óÄïÀÇ È½¼ö 3È¸ 
-#define MAX_MONSTER_NUM_GOONZURACCOONEVENT	3		// ÃÖ´ë »ı¼º ¸ó½ºÅÍ 3¸¶¸®
-#define MAX_HOUR_GOONZURACCOONEVENT	23				// ÇÏ·ç´Â 24½Ã°£ ÀÌÁö¸¸ 0½ÃºÎÅÍ ~23½Ã±îÁö ½Ã°£À» Ç¥±â ÇÑ´Ù Ç¥±â½Ã°£Àº 23½Ã±îÁö±â¶§¹®¿¡ 24½Ã´Â 00 ½Ã 
+// ì„œë²„ë‘ ë‘˜ë‹¤ ì¨ì•¼ í•˜ëŠ” ë°ì´í„°ë¼ ì—¬ê¸°ì— ì˜¬ë¦¬ëŠ” ê°•ìˆ˜
+#define MAX_SELECTRFIELD_NUM_GOONZURACCOONEVENT	3	// í•œ ë¼ì¿¤ì´ë²¤íŠ¸ì—ì„œ ì„ íƒí• ìˆ˜ ìˆëŠ” ìµœëŒ€í•œì˜ í•„ë“œì½¤ë³´ë°•ìŠ¤ ì¸ë±ìŠ¤ ê°¯ìˆ˜
+#define MAX_SELECTRFIELD_NUM_GOONZURACCOONEVENT	3	// í•˜ë£¨ê°€ëŠ¥í•œ ìì´ì–¸íŠ¸ ë¼ì¿¤ì˜ íšŸìˆ˜ 3íšŒ 
+#define MAX_MONSTER_NUM_GOONZURACCOONEVENT	3		// ìµœëŒ€ ìƒì„± ëª¬ìŠ¤í„° 3ë§ˆë¦¬
+#define MAX_HOUR_GOONZURACCOONEVENT	23				// í•˜ë£¨ëŠ” 24ì‹œê°„ ì´ì§€ë§Œ 0ì‹œë¶€í„° ~23ì‹œê¹Œì§€ ì‹œê°„ì„ í‘œê¸° í•œë‹¤ í‘œê¸°ì‹œê°„ì€ 23ì‹œê¹Œì§€ê¸°ë•Œë¬¸ì— 24ì‹œëŠ” 00 ì‹œ 
 class RocData
 {
 public:
@@ -3859,7 +3859,7 @@ public:
 	}*/
 	void SetRoc(SI32 siMapIndex, SI32 siX, SI32 siY)
 	{ 
-		SetMapindex(siMapIndex)	;	// ÀÛÀºÇ®½£ µîÀÇ ¸ÊÀÎµ¦½º´Â ¾ø´Ù. ±×·¸±â ¶§¹®¿¡ ÇØ´ç ¸ÊÀÌ¸§À» º¸¿©ÁÖ±âÀ§ÇØ¼­ ¸ÊÀÎµ¦½º¿¡ ÅØ½ºÆ®¸Å´ÏÀú ¹øÈ£¸¦ ³Ö´Â´Ù.
+		SetMapindex(siMapIndex)	;	// ì‘ì€í’€ìˆ² ë“±ì˜ ë§µì¸ë±ìŠ¤ëŠ” ì—†ë‹¤. ê·¸ë ‡ê¸° ë•Œë¬¸ì— í•´ë‹¹ ë§µì´ë¦„ì„ ë³´ì—¬ì£¼ê¸°ìœ„í•´ì„œ ë§µì¸ë±ìŠ¤ì— í…ìŠ¤íŠ¸ë§¤ë‹ˆì € ë²ˆí˜¸ë¥¼ ë„£ëŠ”ë‹¤.
 		SetX(siX);
 		SetY(siY);
 	}
@@ -3932,21 +3932,21 @@ public:
 		if ( ArrayIndex >= MAX_SELECTRFIELD_NUM_GOONZURACCOONEVENT ) return	0	;
 		return m_RocData[ArrayIndex].GetY();
 	}
-	SI32 m_siTime	;			// ¸¸µé ½Ã°£
-	SI32 m_siMakeMonsterNum	;	// ÇØ´ç ½Ã°£¿¡ ¸¸µé¾î³¾ ´ë¿Õ±¸¸®µ¦ ¼ıÀÚ
-	RocData m_RocData[MAX_SELECTRFIELD_NUM_GOONZURACCOONEVENT]	;	// ¸¸µé¾î³¾ ¸ÊÁÂÇ¥ µ¥ÀÌÅÍ 
+	SI32 m_siTime	;			// ë§Œë“¤ ì‹œê°„
+	SI32 m_siMakeMonsterNum	;	// í•´ë‹¹ ì‹œê°„ì— ë§Œë“¤ì–´ë‚¼ ëŒ€ì™•êµ¬ë¦¬ë± ìˆ«ì
+	RocData m_RocData[MAX_SELECTRFIELD_NUM_GOONZURACCOONEVENT]	;	// ë§Œë“¤ì–´ë‚¼ ë§µì¢Œí‘œ ë°ì´í„° 
 };
 
 
-// À¯ÀúÀÇ ºí·° ·Î±×°ü·Ã Á¤º¸
+// ìœ ì €ì˜ ë¸”ëŸ­ ë¡œê·¸ê´€ë ¨ ì •ë³´
 class cltUserBlockLog
 {
 public:
-	UI08	m_uiWarnMode;							// °æ°í¸ğµå
-	UI08	m_uiBlockMode;							// ºí·°¸ğµå
-	TCHAR	m_szBlockReason[MAX_BLOCKREASON_SIZE];	// ºí·°»çÀ¯
-	TCHAR	m_szStartDate[24];						// ½ÃÀÛÀÏ
-	TCHAR	m_szEndDate[24];						// Á¾·áÀÏ
+	UI08	m_uiWarnMode;							// ê²½ê³ ëª¨ë“œ
+	UI08	m_uiBlockMode;							// ë¸”ëŸ­ëª¨ë“œ
+	TCHAR	m_szBlockReason[MAX_BLOCKREASON_SIZE];	// ë¸”ëŸ­ì‚¬ìœ 
+	TCHAR	m_szStartDate[24];						// ì‹œì‘ì¼
+	TCHAR	m_szEndDate[24];						// ì¢…ë£Œì¼
 
 public:
 	cltUserBlockLog( void )		{	ZeroMemory(this, sizeof(*this));	}

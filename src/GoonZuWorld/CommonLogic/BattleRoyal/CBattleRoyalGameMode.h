@@ -2,7 +2,7 @@
 //
 //  @ File Name : CBattleRoyalGameMode.h
 //  @ Date : 2009-09-25
-//  @ Author : ¹Ú±âÇü
+//  @ Author : ë°•ê¸°í˜•
 //
 //
 
@@ -17,10 +17,10 @@ enum
 {
 	BATTLEROYALGAMEMODE_START = 0,
 	//==================================================================
-	BATTLEROYALGAMEMODE_NORMAL,					// ÀÏ¹İ
-	BATTLEROYALGAMEMODE_RESTRICTTOUSEHEALITEM,	// "Èú¸µ ¾ÆÀÌÅÛ »ç¿ë Á¦ÇÑ" ¸ğµå			
-	BATTLEROYALGAMEMODE_ONEKILL,				// "HP º¯°æ" ¸ğµå
-	BATTLEROYALGAMEMODE_POWERUPONEUSER,			// "ÇÑ À¯Àú ÆÄ¿ö ¾÷" ¸ğµå
+	BATTLEROYALGAMEMODE_NORMAL,					// ì¼ë°˜
+	BATTLEROYALGAMEMODE_RESTRICTTOUSEHEALITEM,	// "íë§ ì•„ì´í…œ ì‚¬ìš© ì œí•œ" ëª¨ë“œ			
+	BATTLEROYALGAMEMODE_ONEKILL,				// "HP ë³€ê²½" ëª¨ë“œ
+	BATTLEROYALGAMEMODE_POWERUPONEUSER,			// "í•œ ìœ ì € íŒŒì›Œ ì—…" ëª¨ë“œ
 	//==================================================================
 	BATTLEROYALGAMEMODE_END,
 	BATTLEROYALGAMEMODE_COUNT = BATTLEROYALGAMEMODE_END -1
@@ -31,37 +31,37 @@ class CBattleRoyalGameMode {
 public:
 	CBattleRoyalGameMode();
 	~CBattleRoyalGameMode();
-	BOOL	Apply();					// GameMode Àû¿ë ½ÃÅ°±â
-	BOOL	RestrictToUseHealItem();	// "Èú¸µ ¾ÆÀÌÅÛ »ç¿ë Á¦ÇÑ" ¸ğµå
-	BOOL	OneKill();					// "OneKill" ¸ğµå
-	BOOL	PowerupOneUser();			// "ÇÑ À¯Àú ÆÄ¿ö ¾÷" ¸ğµå
-	BOOL	DetermineMode();			// ¸ğµå °áÁ¤
+	BOOL	Apply();					// GameMode ì ìš© ì‹œí‚¤ê¸°
+	BOOL	RestrictToUseHealItem();	// "íë§ ì•„ì´í…œ ì‚¬ìš© ì œí•œ" ëª¨ë“œ
+	BOOL	OneKill();					// "OneKill" ëª¨ë“œ
+	BOOL	PowerupOneUser();			// "í•œ ìœ ì € íŒŒì›Œ ì—…" ëª¨ë“œ
+	BOOL	DetermineMode();			// ëª¨ë“œ ê²°ì •
 	void	SetGamers(NkVector<CBattleRoyalPersonChangedData>& rclPersonChangedData, SI32	siCount
 					 , NkVector<SI32>& rclMobData);
-	BOOL	ChangeVisibleMode();		// À¯Àú¸¦ º¸¿©ÁØ´Ù.
-	BOOL	ChangeInvisibleMode(cltCharServer* pclChar);		// À¯Àú¸¦ °¡·ÁÁØ´Ù.
-	BOOL	ChangeCharBasicInfo();		// °ÔÀÓ ½Ã º¯°æÀÌ ÇÊ¿äÇÑ ±âº»ÀûÀÎ Ä³¸¯ÅÍ Á¤º¸ º¯°æ
-	BOOL	RestoreCharInfo(cltCharServer* pclChar);		// °ÔÀÓ Á¾·á, °ÔÀÓ ÀÌÅ» ½Ã º¯°æµÈ Ä³¸¯ÅÍ Á¤º¸¸¦ µÇµ¹·Á³õ´Â´Ù.
-	BOOL	TransformChar();			// À¯Àú¸¦ ¸÷À¸·Î º¯½Å
-	BOOL	TransformChar(cltCharServer* pclChar);			// Æ¯Á¤ À¯Àú¸¦ ¸÷À¸·Î º¯½Å
-	BOOL	RestoreTrancsformChar(cltCharServer* pclChar);	// ¸÷À¸·Î º¯ÇüµÈ À¯Àú¸¦ ¿ø·¡ »óÅÂ·Î 
+	BOOL	ChangeVisibleMode();		// ìœ ì €ë¥¼ ë³´ì—¬ì¤€ë‹¤.
+	BOOL	ChangeInvisibleMode(cltCharServer* pclChar);		// ìœ ì €ë¥¼ ê°€ë ¤ì¤€ë‹¤.
+	BOOL	ChangeCharBasicInfo();		// ê²Œì„ ì‹œ ë³€ê²½ì´ í•„ìš”í•œ ê¸°ë³¸ì ì¸ ìºë¦­í„° ì •ë³´ ë³€ê²½
+	BOOL	RestoreCharInfo(cltCharServer* pclChar);		// ê²Œì„ ì¢…ë£Œ, ê²Œì„ ì´íƒˆ ì‹œ ë³€ê²½ëœ ìºë¦­í„° ì •ë³´ë¥¼ ë˜ëŒë ¤ë†“ëŠ”ë‹¤.
+	BOOL	TransformChar();			// ìœ ì €ë¥¼ ëª¹ìœ¼ë¡œ ë³€ì‹ 
+	BOOL	TransformChar(cltCharServer* pclChar);			// íŠ¹ì • ìœ ì €ë¥¼ ëª¹ìœ¼ë¡œ ë³€ì‹ 
+	BOOL	RestoreTrancsformChar(cltCharServer* pclChar);	// ëª¹ìœ¼ë¡œ ë³€í˜•ëœ ìœ ì €ë¥¼ ì›ë˜ ìƒíƒœë¡œ 
 	SI32	GetMode();
 	void	SetMode(SI32 siMode);
 	void	SetGameTime(SI32 siGameTime);
 	BOOL	SetGMGameMode(SI32 siMode);
 	BOOL	TakeinHorse(cltCharServer* pclChar);
 protected:
-	const static LIMIT_COUNTERCHANGEPOWERUPCHAR = 3;
+	const static int LIMIT_COUNTERCHANGEPOWERUPCHAR = 3;
 	SI32 m_siCountChangePowerupChar;
 		
-	NkVector<CBattleRoyalPersonChangedData>*	m_pclPersonChangedData;	// º¯°æµÈ °³ÀÎ Á¤º¸ ¸®½ºÆ®
-	NkVector<SI32>*	m_pclMobData;	// ¸÷ charid
+	NkVector<CBattleRoyalPersonChangedData>*	m_pclPersonChangedData;	// ë³€ê²½ëœ ê°œì¸ ì •ë³´ ë¦¬ìŠ¤íŠ¸
+	NkVector<SI32>*	m_pclMobData;	// ëª¹ charid
 	SI32 m_siPersonDataCount;
 
 	SI32 m_siMode;
 	SI32 m_siGameTime;
 	SI32 m_siGmGameMode;
-	// ¸÷ kind°ª
+	// ëª¹ kindê°’
 	SI32 m_siKindBlackarmySword;
 	SI32 m_siKindBlackarmyRifle;
 	SI32 m_siKindBlackarmyKatar;

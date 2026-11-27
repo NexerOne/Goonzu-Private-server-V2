@@ -25,8 +25,10 @@
 #include <tchar.h>
 #include <atlcomcli.h>
 
+#ifdef USE_MSSOAP_GAMEPOT
 #include "C:\Program Files\MSSOAP\Inc\mssoap30.h"
 #pragma comment(lib, "C:\\Program Files\\MSSOAP\\Lib\\mssoap30.lib") 
+#endif 
 #pragma comment(lib, "Wininet.lib")
 #pragma comment(lib, "comsupp.lib")
 
@@ -59,12 +61,12 @@ DWORD					g_dwLastNewCharTick;
 DWORD					g_dwLastRecordUserNum;
 DWORD					g_dwLastServerUserNum;
 
-// ÀÏº» µ¿Á¢ º¸°í¿ë ÇÔ¼ö
+// ì¼ë³¸ ë™ì ‘ ë³´ê³ ìš© í•¨ìˆ˜
 BOOL HTTPHangameRTA(int Count);	// For HangameJP
 bool GamePotReport(int nCount);	// For Gamepot
 BOOL HTTPNexonRTA(int Count);	// For NexonJP
 
-// ÀÏº» µ¿Á¢ º¸°í¿ë ½º·¹µå
+// ì¼ë³¸ ë™ì ‘ ë³´ê³ ìš© ìŠ¤ë ˆë“œ
 unsigned __stdcall JapanUserCountReportFunc(void* pParameter);
 HANDLE					g_hJapanUserCountReport;
 BOOL					g_bJapanUserCountReportRun;
@@ -81,7 +83,7 @@ void main()
 
 	g_view  = 0;
 
-	// ÆÄÀÏ ÀÐ±â
+	// íŒŒì¼ ì½ê¸°
 	g_serverinfo.ReadFromFile();
 	g_serverinfo.printInfo();
 	
@@ -130,7 +132,7 @@ void main()
 	if( _tcscmp(g_serverinfo.m_masterServerInfo.szServiceArea, "JAPAN") == 0)
 	{
 		g_bJapanUserCountReportRun = TRUE;
-		// ÀÏº» µ¿Á¢º¸°í¿ë ½º·¹µå »ý¼º
+		// ì¼ë³¸ ë™ì ‘ë³´ê³ ìš© ìŠ¤ë ˆë“œ ìƒì„±
 		g_hJapanUserCountReport = (HANDLE)_beginthreadex(NULL, 0, &JapanUserCountReportFunc, NULL, 0, &g_uiJapanUserCountReportID);
 	}
 
@@ -226,7 +228,7 @@ void main()
 
 		//}
 
-		// ÀüÃ¼¼­¹ö Ä³¸¯ÅÍ »ý¼º ¼ýÀÚ ¾ò¾î¿À±â 
+		// ì „ì²´ì„œë²„ ìºë¦­í„° ìƒì„± ìˆ«ìž ì–»ì–´ì˜¤ê¸° 
 		if( GetTickCount() - g_dwLastNewCharTick >= 3 * 60 * 1000 ) {
 			g_dwLastNewCharTick = GetTickCount();
 
@@ -276,7 +278,7 @@ void main()
 		logFile->Run();
 
 
-		// ÃÖ°í µ¿Á¢ ÃÊ±âÈ­
+		// ìµœê³  ë™ì ‘ ì´ˆê¸°í™”
 		SYSTEMTIME systime;
 		GetLocalTime( &systime );
 
@@ -353,7 +355,7 @@ void main()
 
 
 
-// ÄÜ¼Ö Ãâ·Â ÇÔ¼ö
+// ì½˜ì†” ì¶œë ¥ í•¨ìˆ˜
 void WriteConsole( HANDLE hConsole, int x, int y, char *str, ... )
 {
 	DWORD dwWritten;
@@ -549,7 +551,7 @@ unsigned __stdcall JapanUserCountReportFunc(void* pParameter)
 {
 	CoInitialize(NULL);
 
-	// ¼­·Î °°Àº ½Ã°£¿¡ È£ÃâÇÏ¸é °£¼·ÀÌ »ý±æ ¿ì·Á°¡ ÀÖÀ¸¹Ç·Î °£°ÝÀ» µÐ´Ù.
+	// ì„œë¡œ ê°™ì€ ì‹œê°„ì— í˜¸ì¶œí•˜ë©´ ê°„ì„­ì´ ìƒê¸¸ ìš°ë ¤ê°€ ìžˆìœ¼ë¯€ë¡œ ê°„ê²©ì„ ë‘”ë‹¤.
 	DWORD	dwHangameJPClock	= GetTickCount();
 	DWORD	dwGamepotJPClock	= GetTickCount() - (30 * 1000);
 	DWORD	dwNexonJPClock	= GetTickCount() - (60 * 1000);
@@ -568,7 +570,7 @@ unsigned __stdcall JapanUserCountReportFunc(void* pParameter)
 	while(g_bJapanUserCountReportRun)
 	{
 		DWORD dw = GetTickCount() - dwHangameJPClock;
-		if( (GetTickCount() - dwHangameJPClock) >= (10 * 60 * 1000) )		// 10ºÐ
+		if( (GetTickCount() - dwHangameJPClock) >= (10 * 60 * 1000) )		// 10ë¶„
 		{
 			dwHangameJPClock += 10 * 60 * 1000;
 
@@ -583,7 +585,7 @@ unsigned __stdcall JapanUserCountReportFunc(void* pParameter)
 		}
 
 		dw = GetTickCount() - dwGamepotJPClock;
-		if( (GetTickCount() - dwGamepotJPClock) >= (1 * 60 * 1000) )		// 1ºÐ
+		if( (GetTickCount() - dwGamepotJPClock) >= (1 * 60 * 1000) )		// 1ë¶„
 		{
 			dwGamepotJPClock += 1 * 60 * 1000;
 
@@ -597,9 +599,9 @@ unsigned __stdcall JapanUserCountReportFunc(void* pParameter)
 			if(bExecuteReport)		GamePotReport( uiUserCount );
 		}
 
-		// ³Ø½¼ µ¿½ÃÁ¢¼ÓÀÚ ( RTA )º¸³»±â.
+		// ë„¥ìŠ¨ ë™ì‹œì ‘ì†ìž ( RTA )ë³´ë‚´ê¸°.
 		dw = GetTickCount() - dwNexonJPClock;
-		if( (GetTickCount() - dwNexonJPClock) >= (5 * 60 * 1000) )		// 5ºÐ
+		if( (GetTickCount() - dwNexonJPClock) >= (5 * 60 * 1000) )		// 5ë¶„
 		{
 			dwNexonJPClock += 5 * 60 * 1000;
 
@@ -623,6 +625,7 @@ unsigned __stdcall JapanUserCountReportFunc(void* pParameter)
 
 bool GamePotReport(int nCount)
 {
+#ifdef USE_MSSOAP_GAMEPOT
 	bool			bRet = false;
 	HRESULT			hr;
 	TCHAR			szMethodName[] = "GameReport";
@@ -694,6 +697,9 @@ bool GamePotReport(int nCount)
 	if(dispparams.rgvarg)		delete[] dispparams.rgvarg;
 
 	return bRet;
+#else
+	return false;
+#endif
 }
 
 BOOL HTTPHangameRTA(int Count)	// For HangameJP

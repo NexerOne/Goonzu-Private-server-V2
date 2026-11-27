@@ -23,7 +23,7 @@
 
 
 extern cltCommonLogic* pclClient;
-extern gsiResolution;
+extern SI32 gsiResolution;
 
 #define TESTSERVER_ID		11
 

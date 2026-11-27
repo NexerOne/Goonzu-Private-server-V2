@@ -14,21 +14,21 @@
 
 #include "../../GoonZuWorld/Apex/gamecode.h"
 
-#import "cryptcom.tlb" named_guids
-using namespace CRYPTCOMLib;
+//#import "cryptcom.tlb" named_guids
+//using namespace CRYPTCOMLib;
 
 extern "C" const GUID __declspec(selectany) IID_SIMPLECRYPT =
 {0xfee2b996,0x789c,0x499b,{0x9f,0xc4,0x50,0x05,0x75,0xd4,0x61,0x5f}};
 
-// ÀÏº» ³İ¸¶ºí ¼­ºñ½º Á¾·á
+// ì¼ë³¸ ë„·ë§ˆë¸” ì„œë¹„ìŠ¤ ì¢…ë£Œ
 //extern ISimpleCrypt*			g_pCrypt;
 
 extern char					g_szServiceArea[12];
 extern char					g_szServiceMode[8];
 
 
-#include "../../GoonZuWorld/Lib/commonutil.h"	// ·Î±× ÀÛ¼ºÀ» À§ÇÑ Çì´õÆÄÀÏ
-//#define DONOT_WRITEFILELOG					// ·Î±× ÀÛ¼ºÀ» ¸·±âÀ§ÇÑ DEFINE - ÀÌ DEFINEÀ» ¼±¾ğÇÏ¸é ·Î±×¸¦ ÀÛ¼ºÇÏÁö ¾Ê´Â´Ù.
+#include "../../GoonZuWorld/Lib/commonutil.h"	// ë¡œê·¸ ì‘ì„±ì„ ìœ„í•œ í—¤ë”íŒŒì¼
+//#define DONOT_WRITEFILELOG					// ë¡œê·¸ ì‘ì„±ì„ ë§‰ê¸°ìœ„í•œ DEFINE - ì´ DEFINEì„ ì„ ì–¸í•˜ë©´ ë¡œê·¸ë¥¼ ì‘ì„±í•˜ì§€ ì•ŠëŠ”ë‹¤.
 
 struct sPatchInfo
 {
@@ -73,8 +73,8 @@ extern FrontGameProtocol	g_fgp;
 extern AuthProcess			g_auth;
 extern AgentProcess			g_agent;
 
-extern BOOL					g_bInitReady;							// ÃÊ±âÈ­ ÁØºñ°¡ µÊ 
-extern BOOL					g_bInitComplete;						// ÃÊ±âÈ­ ¿Ï·á µÊ 
+extern BOOL					g_bInitReady;							// ì´ˆê¸°í™” ì¤€ë¹„ê°€ ë¨ 
+extern BOOL					g_bInitComplete;						// ì´ˆê¸°í™” ì™„ë£Œ ë¨ 
 
 extern SI32					g_siServerID;
 
@@ -125,7 +125,7 @@ public:
 
 	SI32	m_siUnique;
 
-	//SI32	m_siPacketTextPacket;					// ³²Àº(º¸³»¾ßÇÒ) °øÁö ÆĞÅ¶ ¼ıÀÚ
+	//SI32	m_siPacketTextPacket;					// ë‚¨ì€(ë³´ë‚´ì•¼í• ) ê³µì§€ íŒ¨í‚· ìˆ«ì
 
 	CRITICAL_SECTION		m_cs;
 	CGameServer				m_GameServer;
@@ -185,8 +185,8 @@ public:
 	cAuth() {};
 	~cAuth() {};
 
-	virtual void Init() { printf( "ÀÎÁõ¼­¹ö¿Í Á¢¼Ó\n" ); };
-	virtual void Close() { printf( "ÀÎÁõ¼­¹ö¿Í Á¢¼ÓÁ¾·á\n" ); };
+	virtual void Init() { printf( "ì¸ì¦ì„œë²„ì™€ ì ‘ì†\n" ); };
+	virtual void Close() { printf( "ì¸ì¦ì„œë²„ì™€ ì ‘ì†ì¢…ë£Œ\n" ); };
 };
 
 

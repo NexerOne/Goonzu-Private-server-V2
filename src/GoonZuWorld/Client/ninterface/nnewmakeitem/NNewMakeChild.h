@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Resource.h"
+#include "../../../resource.h"
 #include "NNewMakeItemDlg.h"
 
 #include "../../InterfaceMgr/DialogController.h"
@@ -31,9 +31,9 @@ public:
 	void SetMakeItemNumEnable();
 	SI32 GetComboBoxPosX();
 	SI32 GetComboBoxPosY();
-	void AutoSetItemMat();//ÀÚµ¿À¸·Î ¾ÆÀÌÅÛÀ» ³Ö´Â ºÎºĞ.
+	void AutoSetItemMat();//ìë™ìœ¼ë¡œ ì•„ì´í…œì„ ë„£ëŠ” ë¶€ë¶„.
 	void SetMakeItemComboBoxEnable(TCHAR		* m_siComboBoxSelectedName);
-	void ClearMakeItemMat();//ÀÚµ¿À¸·Î ¾ÆÀÌÅÛÀ»´Ù »«´Ù.
+	void ClearMakeItemMat();//ìë™ìœ¼ë¡œ ì•„ì´í…œì„ë‹¤ ëº€ë‹¤.
 
 	bool EndClickAndDrop( cltClickAndDrop* pclClickAndDrop );
 

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{24401E96-0306-55F2-A19A-AA410FCBD98E}</ProjectGuid>
+    <RootNamespace>FrontServer</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)..\runtime\FrontServer\</OutDir>
+    <IntDir>$(SolutionDir)..\build\$(ProjectName)\$(Configuration)\obj\</IntDir>
+    <TargetName>FrontServer</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)..\runtime\FrontServer\</OutDir>
+    <IntDir>$(SolutionDir)..\build\$(ProjectName)\$(Configuration)\obj\</IntDir>
+    <TargetName>FrontServer</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_ENGLISH;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>../../NetworkLib/ITZNetLib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+      <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_ENGLISH;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>../../NetworkLib/ITZNetLib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+      <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="AuthProcess.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\Lib\commonutil.cpp" />
+    <ClCompile Include="FrontClientProtocol.cpp" />
+    <ClCompile Include="FrontGameProtocol.cpp" />
+    <ClCompile Include="Log.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="WorldList.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZEncrypt.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZListen.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZNetIOCP.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZNetworkThread.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZPerson.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZQList.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZRecvBuffer.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZSendBuffer.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZServer.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZSession.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZSessionManager.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZWinApp.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\NLZF.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf_c.c" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf_d.c" />
+    <ClCompile Include="AgentProcess.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\Apex\des.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\Apex\dhkey.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\Apex\gamecode.cpp" />
+    <ClCompile Include="..\..\NLib\NTCHARString.cpp" />
+    <ClCompile Include="PromoterManager\clPromoterManager.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\AuthServer\AuthMsg.h" />
+    <ClInclude Include="AuthProcess.h" />
+    <ClInclude Include="..\..\GoonZuWorld\Lib\commonutil.h" />
+    <ClInclude Include="FrontClientProtocol.h" />
+    <ClInclude Include="FrontGameProtocol.h" />
+    <ClInclude Include="FrontMsg.h" />
+    <ClInclude Include="FrontServer.h" />
+    <ClInclude Include="Log.h" />
+    <ClInclude Include="WorldList.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\itzbase.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZEncrypt.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZList.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZListen.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZNetIOCP.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZNetwork.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZNetworkThread.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZObject.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZPerson.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZQList.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZQueue.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZRecvBuffer.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZSendBuffer.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZServer.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZSession.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZSessionFactory.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZSessionManager.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZWinApp.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\NLZF.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\libLZF\lzfP.h" />
+    <ClInclude Include="AgentProcess.h" />
+    <ClInclude Include="..\..\AdminSystem\MasterServer\MasterMsg.h" />
+    <ClInclude Include="..\..\GoonZuWorld\Apex\des.h" />
+    <ClInclude Include="..\..\GoonZuWorld\Apex\dhkey.h" />
+    <ClInclude Include="..\..\GoonZuWorld\Apex\gamecode.h" />
+    <ClInclude Include="..\..\NLib\NMap.h" />
+    <ClInclude Include="..\..\NLib\NTCHARString.h" />
+    <ClInclude Include="PromoterManager\clPromoterManager.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

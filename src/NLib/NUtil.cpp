@@ -1,5 +1,5 @@
 //-----------------------------------------------------------------------------
-// 2005/11/19 ÀÌÁ¦¿Ï
+// 2005/11/19 ì´ì œì™„
 //-----------------------------------------------------------------------------
 #include "NUtil.h"
 #include "NFile.h"
@@ -11,7 +11,7 @@
 
 #include <malloc.h>
 
-// ½Ã°£ °è»êÀ» À§ÇÑ ±âÁØ º¯¼ö
+// ì‹œê°„ ê³„ì‚°ì„ ìœ„í•œ ê¸°ì¤€ ë³€ìˆ˜
 UI64	uiSec = 0;
 
 bool IsEncryptedFile( TCHAR *filename )
@@ -22,17 +22,17 @@ bool IsEncryptedFile( TCHAR *filename )
 
 	NCryptHeader Header1;
 
-	//Çì´õ¸¦ ÀĞÀ½
+	//í—¤ë”ë¥¼ ì½ìŒ
 	UI32 uiRead = (UI32)fread(&Header1, 1, sizeof(Header1), pFP);
 	if (uiRead != sizeof(Header1))
 	{
 		NLibFClose(pFP);
 		return false;
 	}
-	// ÆÄÀÏ ´İ±â
+	// íŒŒì¼ ë‹«ê¸°
 	NLibFClose(pFP);
 
-	//¾ÏÈ£È­ µÈ ÆÄÀÏÀÎÁö È®ÀÎ.////////////////////////////////////////////////
+	//ì•”í˜¸í™” ëœ íŒŒì¼ì¸ì§€ í™•ì¸.////////////////////////////////////////////////
 	if( (Header1.id[ 0 ] == 'N' &&
 		 Header1.id[ 1 ] == 'C' &&
 		 Header1.id[ 2 ] == 'R') ) 
@@ -72,11 +72,11 @@ bool NWriteCryptFile( TCHAR *filename, BYTE *pSrc, int size )
 {
 	bool bRet;
 
-	// ¹öÆÛ »ı¼º
+	// ë²„í¼ ìƒì„±
 	DWORD dwBufSize = ( ( sizeof(NCryptHeader) + size ) * 4 + 3 ) / 4;
 	BYTE *pBuf = new BYTE[ dwBufSize ];
 
-	// ¾ÏÈ£È­ ÆÄÀÏ Çì´õ ¼³Á¤
+	// ì•”í˜¸í™” íŒŒì¼ í—¤ë” ì„¤ì •
 	NCryptHeader *pHeader = (NCryptHeader *)pBuf;
 
 	BYTE chksum, key;
@@ -105,7 +105,7 @@ bool NWriteCryptFile( TCHAR *filename, BYTE *pSrc, int size )
 	return bRet;
 }
 
-//KHY - 0806 - ¾ÏÈ£È­ Àû¿ë.
+//KHY - 0806 - ì•”í˜¸í™” ì ìš©.
 SI16  NWriteEnCryptFile(const TCHAR *basefilename, TCHAR *newfilename )
 {
 	SI16 bRet;
@@ -117,7 +117,7 @@ SI16  NWriteEnCryptFile(const TCHAR *basefilename, TCHAR *newfilename )
 	BYTE *pkData = NULL;
 	UI32 uiSize;
 
-	// ¾ÏÈ£È­ µÈ TextÆÄÀÏÀÇ Å©±â °è»ê
+	// ì•”í˜¸í™” ëœ TextíŒŒì¼ì˜ í¬ê¸° ê³„ì‚°
 	fseek(pFP, 0, SEEK_END);
 	uiSize = (UI32)ftell(pFP);
 	if (uiSize == 0)
@@ -127,7 +127,7 @@ SI16  NWriteEnCryptFile(const TCHAR *basefilename, TCHAR *newfilename )
 	}
 	fseek(pFP, 0, SEEK_SET);
 
-	// ¸Ş¸ğ¸® ÇÒ´ç
+	// ë©”ëª¨ë¦¬ í• ë‹¹
 	pkData = new BYTE[uiSize];
 	if (pkData == NULL)
 	{
@@ -135,7 +135,7 @@ SI16  NWriteEnCryptFile(const TCHAR *basefilename, TCHAR *newfilename )
 		SAFE_DELETE_ARRAY(pkData);
 		return FALSE;
 	}
-	// ÆÄÀÏÀÇ ÀüÃ¼¸¦ ÀĞÀ½
+	// íŒŒì¼ì˜ ì „ì²´ë¥¼ ì½ìŒ
 	UI32 uiRead = (UI32)fread(pkData, 1, uiSize, pFP);
 	if (uiRead != uiSize)
 	{
@@ -143,10 +143,10 @@ SI16  NWriteEnCryptFile(const TCHAR *basefilename, TCHAR *newfilename )
 		SAFE_DELETE_ARRAY(pkData);
 		return FALSE;
 	}
-	// ÆÄÀÏ ´İ±â
+	// íŒŒì¼ ë‹«ê¸°
 	NLibFClose(pFP);
 
-//¾ÏÈ£È­ µÈ ÆÄÀÏÀÎÁö È®ÀÎ.////////////////////////////////////////////////
+//ì•”í˜¸í™” ëœ íŒŒì¼ì¸ì§€ í™•ì¸.////////////////////////////////////////////////
 
 	NCryptHeader *pHeader1 = (NCryptHeader *)pkData;
 
@@ -154,16 +154,16 @@ SI16  NWriteEnCryptFile(const TCHAR *basefilename, TCHAR *newfilename )
 		pHeader1->id[ 1 ] == 'C' &&
 		pHeader1->id[ 2 ] == 'R') ) 
 	{
-			bRet = 2; // ÀÌ¹Ì ¾ÏÈ£È­ µÇ¾î ÀÖÀ½.
+			bRet = 2; // ì´ë¯¸ ì•”í˜¸í™” ë˜ì–´ ìˆìŒ.
 			return bRet;
 	}
 //////////////////////////////////////////////////////////////////////
 
-	// ¹öÆÛ »ı¼º
+	// ë²„í¼ ìƒì„±
 	DWORD dwBufSize = ( ( sizeof(NCryptHeader) + uiSize ) * 4 + 3 ) / 4;
 	BYTE *pBuf = new BYTE[ dwBufSize ];
 
-	// ¾ÏÈ£È­ ÆÄÀÏ Çì´õ ¼³Á¤
+	// ì•”í˜¸í™” íŒŒì¼ í—¤ë” ì„¤ì •
 	NCryptHeader *pHeader = (NCryptHeader *)pBuf;
 
 	BYTE chksum, key;
@@ -204,7 +204,7 @@ bool NWriteDeCryptFile( const TCHAR *basefilename, TCHAR *newfilename )
 	BYTE *pkData = NULL;
 	UI32 uiSize;
 
-	// ¾ÏÈ£È­ µÈ TextÆÄÀÏÀÇ Å©±â °è»ê
+	// ì•”í˜¸í™” ëœ TextíŒŒì¼ì˜ í¬ê¸° ê³„ì‚°
 	fseek(pFP, 0, SEEK_END);
 	uiSize = ftell(pFP);
 	if (uiSize == 0)
@@ -214,7 +214,7 @@ bool NWriteDeCryptFile( const TCHAR *basefilename, TCHAR *newfilename )
 	}
 	fseek(pFP, 0, SEEK_SET);
 
-	// ¸Ş¸ğ¸® ÇÒ´ç
+	// ë©”ëª¨ë¦¬ í• ë‹¹
 	pkData = new BYTE[uiSize];
 	if (pkData == NULL)
 	{
@@ -222,7 +222,7 @@ bool NWriteDeCryptFile( const TCHAR *basefilename, TCHAR *newfilename )
 		SAFE_DELETE_ARRAY(pkData);
 		return FALSE;
 	}
-	// ÆÄÀÏÀÇ ÀüÃ¼¸¦ ÀĞÀ½
+	// íŒŒì¼ì˜ ì „ì²´ë¥¼ ì½ìŒ
 	UI32 uiRead = (UI32)fread(pkData, 1, uiSize, pFP);
 	if (uiRead != uiSize)
 	{
@@ -230,7 +230,7 @@ bool NWriteDeCryptFile( const TCHAR *basefilename, TCHAR *newfilename )
 		SAFE_DELETE_ARRAY(pkData);
 		return FALSE;
 	}
-	// ÆÄÀÏ ´İ±â
+	// íŒŒì¼ ë‹«ê¸°
 	NLibFClose(pFP);
 
 	NCryptHeader *pHeader = (NCryptHeader *)pkData;
@@ -338,8 +338,8 @@ void NByteDecrypt( BYTE *pSrc, BYTE *pDest, int size, BYTE key )
 //---------------------------------------------------------------
 // FUNC   : MakeBasicTimeValue
 // DATE   : 2007-11-12
-// ÀÛ¼ºÀÚ : ÀÌ°­Çü
-// DESC   : ½Ã°£ °è»êÀ» À§ÇÑ ±âÁØ º¯¼ö °è»ê ÇÔ¼ö
+// ì‘ì„±ì : ì´ê°•í˜•
+// DESC   : ì‹œê°„ ê³„ì‚°ì„ ìœ„í•œ ê¸°ì¤€ ë³€ìˆ˜ ê³„ì‚° í•¨ìˆ˜
 //---------------------------------------------------------------
 void MakeBasicTimeValue()
 {
@@ -352,12 +352,12 @@ void MakeBasicTimeValue()
 	UI64		uicur;
 	UI64		uit;
 
-	// 2007-01-01 12:00:00 À» ±âÁØ½Ã°£À¸·Î ÇØ¼­ °è»ê
+	// 2007-01-01 12:00:00 ì„ ê¸°ì¤€ì‹œê°„ìœ¼ë¡œ í•´ì„œ ê³„ì‚°
 	st_cur.wYear = 2007;	st_cur.wMonth = 1;	st_cur.wDay = 1;
 	st_cur.wHour = 12;	st_cur.wMinute = 0;	st_cur.wSecond = 0;	st_cur.wMilliseconds = 0;
 	st_cur.wDayOfWeek = 1;
 
-	// 1ÃÊ¿¡ ÇØ´çÇÏ´Â °ªÀ» °è»ê
+	// 1ì´ˆì— í•´ë‹¹í•˜ëŠ” ê°’ì„ ê³„ì‚°
 	memcpy(&st_t, &st_cur, sizeof(st_t));
 	st_t.wSecond++;
 
@@ -373,8 +373,8 @@ void MakeBasicTimeValue()
 //---------------------------------------------------------------
 // FUNC   : TimeInBounds
 // DATE   : 2007-11-12
-// ÀÛ¼ºÀÚ : ÀÌ°­Çü
-// DESC   : Cur½Ã°¢ÀÌ Start½Ã°¢°ú End½Ã°¢ »çÀÌ¿¡ Cur½Ã°¢ ¾È¿¡ ÀÖ´ÂÁö Ã¼Å©
+// ì‘ì„±ì : ì´ê°•í˜•
+// DESC   : Curì‹œê°ì´ Startì‹œê°ê³¼ Endì‹œê° ì‚¬ì´ì— Curì‹œê° ì•ˆì— ìˆëŠ”ì§€ ì²´í¬
 // EX     : 
 //---------------------------------------------------------------
 bool TimeInBounds(SYSTEMTIME* Cur, SYSTEMTIME* Start, SYSTEMTIME* End)
@@ -404,8 +404,8 @@ bool TimeInBounds(SYSTEMTIME* Cur, SYSTEMTIME* Start, SYSTEMTIME* End)
 //---------------------------------------------------------------
 // FUNC   : DiffDate
 // DATE   : 2009-08-30
-// ÀÛ¼ºÀÚ : ¹Ú±âÇü
-// DESC   : °ú°Å ½Ã°£¿¡¼­ ÇöÀç ½Ã°£±îÁö Áö³­ ³¯Â¥¸¦ ±¸ÇÑ´Ù.
+// ì‘ì„±ì : ë°•ê¸°í˜•
+// DESC   : ê³¼ê±° ì‹œê°„ì—ì„œ í˜„ì¬ ì‹œê°„ê¹Œì§€ ì§€ë‚œ ë‚ ì§œë¥¼ êµ¬í•œë‹¤.
 // EX     : 
 //---------------------------------------------------------------
 UI32 DiffDate(SYSTEMTIME* Cur, SYSTEMTIME* Past)
@@ -438,10 +438,10 @@ UI32 DiffDate(SYSTEMTIME* Cur, SYSTEMTIME* Past)
 //---------------------------------------------------------------
 // FUNC   : TimeAddHour
 // DATE   : 2007-11-12
-// ÀÛ¼ºÀÚ : È²Áø¼º
-// DESC   : pSrc ¿¡¼­ siHour ¸¸Å­ ´õÇÑ °á°ú¸¦ pRet·Î ¹İÈ¯
-// EX     : 2007-11-12 12:00:00 ¿¡¼­ 5ºĞ ¸¸Å­ ´õÇÑ °æ¿ì
-//        : 2007-11-12 12:05:00 °¡ ¹İÈ¯µÊ
+// ì‘ì„±ì : í™©ì§„ì„±
+// DESC   : pSrc ì—ì„œ siHour ë§Œí¼ ë”í•œ ê²°ê³¼ë¥¼ pRetë¡œ ë°˜í™˜
+// EX     : 2007-11-12 12:00:00 ì—ì„œ 5ë¶„ ë§Œí¼ ë”í•œ ê²½ìš°
+//        : 2007-11-12 12:05:00 ê°€ ë°˜í™˜ë¨
 //---------------------------------------------------------------
 void TimeAddSecond(SYSTEMTIME* pSrc, SI32 siSecond, SYSTEMTIME* pRet)
 {
@@ -471,10 +471,10 @@ void TimeAddSecond(SYSTEMTIME* pSrc, SI32 siSecond, SYSTEMTIME* pRet)
 //---------------------------------------------------------------
 // FUNC   : TimeAddHour
 // DATE   : 2007-11-12
-// ÀÛ¼ºÀÚ : È²Áø¼º
-// DESC   : pSrc ¿¡¼­ siHour ¸¸Å­ ´õÇÑ °á°ú¸¦ pRet·Î ¹İÈ¯
-// EX     : 2007-11-12 12:00:00 ¿¡¼­ 5ºĞ ¸¸Å­ ´õÇÑ °æ¿ì
-//        : 2007-11-12 12:05:00 °¡ ¹İÈ¯µÊ
+// ì‘ì„±ì : í™©ì§„ì„±
+// DESC   : pSrc ì—ì„œ siHour ë§Œí¼ ë”í•œ ê²°ê³¼ë¥¼ pRetë¡œ ë°˜í™˜
+// EX     : 2007-11-12 12:00:00 ì—ì„œ 5ë¶„ ë§Œí¼ ë”í•œ ê²½ìš°
+//        : 2007-11-12 12:05:00 ê°€ ë°˜í™˜ë¨
 //---------------------------------------------------------------
 void TimeAddMinute(SYSTEMTIME* pSrc, SI32 siMinute, SYSTEMTIME* pRet)
 {
@@ -504,14 +504,14 @@ void TimeAddMinute(SYSTEMTIME* pSrc, SI32 siMinute, SYSTEMTIME* pRet)
 //---------------------------------------------------------------
 // FUNC   : TimeAddHour
 // DATE   : 2007-11-12
-// ÀÛ¼ºÀÚ : ÀÌ°­Çü
-// DESC   : pSrc ¿¡¼­ siHour ¸¸Å­ ´õÇÑ °á°ú¸¦ pRet·Î ¹İÈ¯
-// EX     : 2007-11-12 12:00:00 ¿¡¼­ 3½Ã°£ ¸¸Å­ ´õÇÑ °æ¿ì
-//        : 2007-11-12 15:00:00 °¡ ¹İÈ¯µÊ
+// ì‘ì„±ì : ì´ê°•í˜•
+// DESC   : pSrc ì—ì„œ siHour ë§Œí¼ ë”í•œ ê²°ê³¼ë¥¼ pRetë¡œ ë°˜í™˜
+// EX     : 2007-11-12 12:00:00 ì—ì„œ 3ì‹œê°„ ë§Œí¼ ë”í•œ ê²½ìš°
+//        : 2007-11-12 15:00:00 ê°€ ë°˜í™˜ë¨
 //---------------------------------------------------------------
 void TimeAddHour(SYSTEMTIME* pSrc, SI32 siHour, SYSTEMTIME* pRet)
 {
-	// ½Ã°£À» ºĞÀ¸·Î °è»êÇØ¼­ ÇÔ¼ö È£Ãâ
+	// ì‹œê°„ì„ ë¶„ìœ¼ë¡œ ê³„ì‚°í•´ì„œ í•¨ìˆ˜ í˜¸ì¶œ
 	TimeAddMinute(pSrc, siHour * 60, pRet);
 
 /*	if(uiSec == 0)		MakeBasicTimeValue();
@@ -540,51 +540,51 @@ void TimeAddHour(SYSTEMTIME* pSrc, SI32 siHour, SYSTEMTIME* pRet)
 //---------------------------------------------------------------
 // FUNC   : TimeAddDate
 // DATE   : 2007-11-12
-// ÀÛ¼ºÀÚ : ÀÌ°­Çü
-// DESC   : pSrc ¿¡¼­ siDate ¸¸Å­ ´õÇÑ °á°ú¸¦ pRet·Î ¹İÈ¯
-// EX     : 2007-11-12 12:00:00 ¿¡¼­ 3ÀÏ ¸¸Å­ ´õÇÑ°æ¿ì
-//        : 2007-11-15 12:00:00 °¡ ¹İÈ¯µÊ
+// ì‘ì„±ì : ì´ê°•í˜•
+// DESC   : pSrc ì—ì„œ siDate ë§Œí¼ ë”í•œ ê²°ê³¼ë¥¼ pRetë¡œ ë°˜í™˜
+// EX     : 2007-11-12 12:00:00 ì—ì„œ 3ì¼ ë§Œí¼ ë”í•œê²½ìš°
+//        : 2007-11-15 12:00:00 ê°€ ë°˜í™˜ë¨
 //---------------------------------------------------------------
 void TimeAddDate(SYSTEMTIME* pSrc, SI32 siDate, SYSTEMTIME* pRet)
 {
-	// ³¯Â¥¸¦ ½Ã°£À¸·Î °è»êÇØ¼­ ÇÔ¼ö È£Ãâ
+	// ë‚ ì§œë¥¼ ì‹œê°„ìœ¼ë¡œ ê³„ì‚°í•´ì„œ í•¨ìˆ˜ í˜¸ì¶œ
 	TimeAddHour(pSrc, siDate * 24, pRet);
 }
 
 //---------------------------------------------------------------
 // FUNC   : TimeSubHour
 // DATE   : 2007-11-12
-// ÀÛ¼ºÀÚ : ÀÌ°­Çü
-// DESC   : pSrc ¿¡¼­ siHour ¸¸Å­ Â÷°¨ÇÑ °á°ú¸¦ pRet·Î ¹İÈ¯
-// EX     : 2007-11-12 12:00:00 ¿¡¼­ 3À» Â÷°¨ÇÏ´Â °æ¿ì
-//        : 2007-11-12 09:00:00 °¡ ¹İÈ¯µÊ
+// ì‘ì„±ì : ì´ê°•í˜•
+// DESC   : pSrc ì—ì„œ siHour ë§Œí¼ ì°¨ê°í•œ ê²°ê³¼ë¥¼ pRetë¡œ ë°˜í™˜
+// EX     : 2007-11-12 12:00:00 ì—ì„œ 3ì„ ì°¨ê°í•˜ëŠ” ê²½ìš°
+//        : 2007-11-12 09:00:00 ê°€ ë°˜í™˜ë¨
 //---------------------------------------------------------------
 void TimeSubHour(SYSTEMTIME* pSrc, SI32 siHour, SYSTEMTIME* pRet)
 {
-	// À½¼ö·Î º¯È¯ÇØ¼­ È£Ãâ
+	// ìŒìˆ˜ë¡œ ë³€í™˜í•´ì„œ í˜¸ì¶œ
 	TimeAddHour(pSrc, -(siHour), pRet);
 }
 
 //---------------------------------------------------------------
 // FUNC   : TimeSubHour
 // DATE   : 2007-11-12
-// ÀÛ¼ºÀÚ : ÀÌ°­Çü
-// DESC   : pSrc ¿¡¼­ siDate ¸¸Å­ Â÷°¨ÇÑ °á°ú¸¦ pRet·Î ¹İÈ¯
-// EX     : 2007-11-12 12:00:00 ¿¡¼­ 3À» Â÷°¨ÇÏ´Â °æ¿ì
-//        : 2007-11-09 12:00:00 °¡ ¹İÈ¯µÊ
+// ì‘ì„±ì : ì´ê°•í˜•
+// DESC   : pSrc ì—ì„œ siDate ë§Œí¼ ì°¨ê°í•œ ê²°ê³¼ë¥¼ pRetë¡œ ë°˜í™˜
+// EX     : 2007-11-12 12:00:00 ì—ì„œ 3ì„ ì°¨ê°í•˜ëŠ” ê²½ìš°
+//        : 2007-11-09 12:00:00 ê°€ ë°˜í™˜ë¨
 //---------------------------------------------------------------
 void TimeSubDate(SYSTEMTIME* pSrc, SI32 siDate, SYSTEMTIME* pRet)
 {
-	// ³¯Â¥¸¦ ½Ã°£À¸·Î °è»êÇØ¼­ ÇÔ¼ö È£Ãâ
-	// À½¼ö·Î º¯È¯ÇØ¼­ È£Ãâ
+	// ë‚ ì§œë¥¼ ì‹œê°„ìœ¼ë¡œ ê³„ì‚°í•´ì„œ í•¨ìˆ˜ í˜¸ì¶œ
+	// ìŒìˆ˜ë¡œ ë³€í™˜í•´ì„œ í˜¸ì¶œ
 	TimeAddHour(pSrc, -(siDate * 24), pRet);
 }
 
 //---------------------------------------------------------------
 // FUNC   : TimeCompare
 // DATE   : 2007-11-12
-// ÀÛ¼ºÀÚ : ÀÌ°­Çü
-// DESC   : ½Ã°£ºñ±³ ÇÔ¼ö
+// ì‘ì„±ì : ì´ê°•í˜•
+// DESC   : ì‹œê°„ë¹„êµ í•¨ìˆ˜
 // EX     : 
 //---------------------------------------------------------------
 int TimeCompare(SYSTEMTIME* pX, SYSTEMTIME* pY)
@@ -616,8 +616,8 @@ int TimeCompare(SYSTEMTIME* pX, SYSTEMTIME* pY)
 //---------------------------------------------------------------
 // FUNC   : TimeOperation
 // DATE   : 2008-11-12
-// ÀÛ¼ºÀÚ : ÀÌ°­Çü
-// DESC   : ½Ã°£°è»ê ÇÔ¼ö
+// ì‘ì„±ì : ì´ê°•í˜•
+// DESC   : ì‹œê°„ê³„ì‚° í•¨ìˆ˜
 // EX     : 
 //---------------------------------------------------------------
 SI64 TimeOperation(SYSTEMTIME* pX, SYSTEMTIME* pY)
@@ -643,8 +643,8 @@ SI64 TimeOperation(SYSTEMTIME* pX, SYSTEMTIME* pY)
 //---------------------------------------------------------------
 // FUNC   : GetTimeValue
 // DATE   : 2008-11-12
-// ÀÛ¼ºÀÚ : ÀÌ°­Çü
-// DESC   : ½Ã°£À» SI64 °ªÀ¸·Î º¯È¯
+// ì‘ì„±ì : ì´ê°•í˜•
+// DESC   : ì‹œê°„ì„ SI64 ê°’ìœ¼ë¡œ ë³€í™˜
 // EX     : 
 //---------------------------------------------------------------
 SI64 GetTimeValue(SYSTEMTIME* pX)
@@ -698,9 +698,9 @@ inline SI32		HQStriCmp(const TCHAR* pString1, const TCHAR* pString2 )	{	return _
 inline SI32		HQStrtoL( const TCHAR* pStart, TCHAR** pEnd, SI32 siBase )	{	return _tcstoul( pStart, pEnd, siBase );	}
 inline SI32		HQStrnCmp( const TCHAR* pA, const TCHAR* pB, SI32 siCount)	{	return _tcsncmp( pA, pB, siCount );			}
 inline SI32		HQStrniCmp(const TCHAR* pA, const TCHAR* pB, SI32 siCount)	{	return _tcsnicmp( pA, pB, siCount );		}
-inline TCHAR*	HQStrStr( const TCHAR* pString, const TCHAR* pFind )		{	return _tcsstr( pString, pFind );			}
-inline TCHAR*	HQStrChr( const TCHAR* pString, SI32 c )					{	return _tcschr( pString, c );				}
-inline TCHAR*	HQStrrChr( const TCHAR* pString, SI32 c )					{	return _tcsrchr( pString, c );				}
+inline TCHAR*	HQStrStr( const TCHAR* pString, const TCHAR* pFind )		{	return const_cast<TCHAR*>(_tcsstr( pString, pFind ));			}
+inline TCHAR*	HQStrChr( const TCHAR* pString, SI32 c )					{	return const_cast<TCHAR*>(_tcschr( pString, c ));				}
+inline TCHAR*	HQStrrChr( const TCHAR* pString, SI32 c )					{	return const_cast<TCHAR*>(_tcsrchr( pString, c ));				}
 inline TCHAR*	HQStrCat( TCHAR* pDest, const TCHAR* pSrc )					{	return _tcscat( pDest, pSrc );				}
 inline TCHAR*	HQStrnCat(TCHAR* pDest, const TCHAR* pSrc, SI32 siCount)	{	return _tcsncat(pDest, pSrc , siCount);		}
 inline TCHAR*	HQStrCpy( TCHAR* pDest, const TCHAR* pSrc )					{	return _tcscpy( pDest, pSrc );				}
@@ -721,7 +721,7 @@ inline void		HQMemZero( void* pDest, SI32 siCount )							{	memset( pDest, 0,	 s
 //! @date   2006-3-30
 //! @param  X   X
 //! @return X
-//! @brief  Áö¿ø Æ÷¸Ë - %s(TCHAR*), %c(TCHAR), %d(SI32), %f(FLOAT), %I64d(SI64), %x(DWORD)
+//! @brief  ì§€ì› í¬ë§· - %s(TCHAR*), %c(TCHAR), %d(SI32), %f(FLOAT), %I64d(SI64), %x(DWORD)
 //=============================================================================
 SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 {
@@ -744,12 +744,12 @@ SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 
 	TCHAR*	pszStoped = NULL;
 
-	// ÀüÃ¼ º¹»ç - HQStrTok() ÇÔ¼öÀÇ ±â´É¶§¹®¿¡ ÀüÃ¼¸¦ º¹»çÇØ¼­ »ç¿ë
+	// ì „ì²´ ë³µì‚¬ - HQStrTok() í•¨ìˆ˜ì˜ ê¸°ëŠ¥ë•Œë¬¸ì— ì „ì²´ë¥¼ ë³µì‚¬í•´ì„œ ì‚¬ìš©
 	HQStrnCpy(szBuffer, pszStream, HQ_BUFFER_LINE);
 	SI32	siBufferLength = HQStrLen(szBuffer);
 	if (siBufferLength == 0)				return siCount;
 
-	// °ø¹é Áö¿ì±â - µÚ¿¡¼­ ºÎÅÍ ÁøÇà
+	// ê³µë°± ì§€ìš°ê¸° - ë’¤ì—ì„œ ë¶€í„° ì§„í–‰
 	siPtr = siBufferLength-1;
 	while (siPtr >= 0)
 	{
@@ -760,32 +760,32 @@ SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 		siPtr--;
 	}
 
-	// Ã¹¹øÂ° ÅäÅ« ¾ò±â
+	// ì²«ë²ˆì§¸ í† í° ì–»ê¸°
 	pszToken = HQStrTok(szBuffer, szDivider);
 	if (pszToken == NULL)		return siCount;
 
 	siPtr = 0;
-	// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+	// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 	while (HQIsSpace(pszFormat[siPtr]))
 	{
 		siPtr++;
 		if (pszFormat[siPtr] == NULL)		return siCount;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® ½ÃÀÛ
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì‹œì‘
 	va_list arglist;
 	va_start(arglist, pszFormat);
 
 	while(pszFormat[siPtr] != NULL)
 	{
-		// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+		// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 		while (HQIsSpace(pszFormat[siPtr]))
 		{
 			siPtr++;
 			if (pszFormat[siPtr] == NULL)		break;
 		}
 
-		// Å¸ÀÔÀº "%"°¡ ¸ÕÀú ³ª¿Â´Ù.
+		// íƒ€ì…ì€ "%"ê°€ ë¨¼ì € ë‚˜ì˜¨ë‹¤.
 		if (pszFormat[siPtr] == TEXT('%'))
 		{
 			siPtr++;
@@ -855,12 +855,12 @@ SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 		else
 			break;
 
-		// ´ÙÀ½ ÅäÅ« ÁøÇà
+		// ë‹¤ìŒ í† í° ì§„í–‰
 		pszToken = HQStrTok(NULL, szDivider);
 		if (pszToken == NULL)	break;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® Á¾·á
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì¢…ë£Œ
 	va_end(arglist);
 	return siCount;
 }
@@ -871,20 +871,20 @@ SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 //! @date   2006-5-19
 //! @param  X   X
 //! @return X
-//! @brief  Áö¿ø Æ÷¸Ë - %s(TCHAR*), %c(TCHAR), %d(SI32), %f(FLOAT), %I64d(SI64), %x(DWORD)
+//! @brief  ì§€ì› í¬ë§· - %s(TCHAR*), %c(TCHAR), %d(SI32), %f(FLOAT), %I64d(SI64), %x(DWORD)
 //=============================================================================
 SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszFormat, ...)
 {
-	// º¸¾ÈÄÚµå
+	// ë³´ì•ˆì½”ë“œ
 	if (pszDivider == NULL)							return 0;
 	if (pszStream == NULL)							return 0;
 	if (pszFormat == NULL)							return 0;
-	// HQStrnCpy »ç¿ë½Ã ¸Ş¸ğ¸®¿µ¿ªÀ» ³Ñ´Â°É ¹æÁöÇÏ±â À§ÇØ ¼ıÀÚ¸¦ ÁÙÀÓ
+	// HQStrnCpy ì‚¬ìš©ì‹œ ë©”ëª¨ë¦¬ì˜ì—­ì„ ë„˜ëŠ”ê±¸ ë°©ì§€í•˜ê¸° ìœ„í•´ ìˆ«ìë¥¼ ì¤„ì„
 	if (HQStrLen(pszStream) > HQ_BUFFER_LINE - 10)	return 0;
 
-	// ¹öÆÛ      ... 10240
+	// ë²„í¼      ... 10240
 	TCHAR				szBuffer[HQ_BUFFER_LINE];
-	// ÅäÅ« ÇÑ°³ ... 2048
+	// í† í° í•œê°œ ... 2048
 	TCHAR				szToken[HQ_STRING_MAX_DATA];
 
 	SI32	siCount = 0;
@@ -906,7 +906,7 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 	SI32	siBufferLength = HQStrLen(pszStream);
 	if (siBufferLength == 0)				return siCount;
 
-	// °ø¹é Áö¿ì±â - µÚ¿¡¼­ ºÎÅÍ ÁøÇà
+	// ê³µë°± ì§€ìš°ê¸° - ë’¤ì—ì„œ ë¶€í„° ì§„í–‰
 	siPtr = siBufferLength-1;
 	while (siPtr >= 0)
 	{
@@ -920,7 +920,7 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 		siPtr--;
 	}
 
-	// Ã¹¹øÂ° ÅäÅ« ¾ò±â
+	// ì²«ë²ˆì§¸ í† í° ì–»ê¸°
 	siStart = 0;
 	TCHAR* pszFind = HQStrStr(&szBuffer[siStart], pszDivider);	
 	if (pszFind == NULL)		return siCount;
@@ -929,33 +929,33 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 	HQMemZero(szToken, sizeof(szToken));
 	if (siLength > 0)
 	{
-		if (siLength >= HQ_STRING_MAX_DATA)			return 0;		// º¸¾ÈÄÚµå
+		if (siLength >= HQ_STRING_MAX_DATA)			return 0;		// ë³´ì•ˆì½”ë“œ
 		HQStrnCpy(szToken, &szBuffer[siStart], siLength + 1);		
 	}
 	siStart = siEnd + 1;
 
 	siPtr = 0;
-	// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+	// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 	while (HQIsSpace(pszFormat[siPtr]))
 	{
 		siPtr++;
 		if (pszFormat[siPtr] == NULL)		return siCount;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® ½ÃÀÛ
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì‹œì‘
 	va_list arglist;
 	va_start(arglist, pszFormat);
 
 	while(pszFormat[siPtr] != NULL)
 	{
-		// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+		// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 		while (HQIsSpace(pszFormat[siPtr]))
 		{
 			siPtr++;
 			if (pszFormat[siPtr] == NULL)		break;
 		}
 
-		// Å¸ÀÔÀº "%"°¡ ¸ÕÀú ³ª¿Â´Ù.
+		// íƒ€ì…ì€ "%"ê°€ ë¨¼ì € ë‚˜ì˜¨ë‹¤.
 		if (pszFormat[siPtr] == TEXT('%'))
 		{
 			siPtr++;
@@ -1043,7 +1043,7 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 		else
 			break;
 
-		// ´ÙÀ½ ÅäÅ« ÁøÇà
+		// ë‹¤ìŒ í† í° ì§„í–‰
 		if (siStart > siBufferLength)				break;
 		TCHAR* pszFind = HQStrStr(&szBuffer[siStart], pszDivider);
 		if (pszFind == NULL)
@@ -1059,14 +1059,14 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 		HQMemZero(szToken, sizeof(szToken));
 		if (siLength > 0)
 		{
-			if (siLength >= HQ_STRING_MAX_DATA)				break;										// º¸¾ÈÄÚµå
-			if (siStart + siLength + 1 > HQ_BUFFER_LINE)	siLength = HQ_BUFFER_LINE - siStart - 1;	// º¸¾ÈÄÚµå
+			if (siLength >= HQ_STRING_MAX_DATA)				break;										// ë³´ì•ˆì½”ë“œ
+			if (siStart + siLength + 1 > HQ_BUFFER_LINE)	siLength = HQ_BUFFER_LINE - siStart - 1;	// ë³´ì•ˆì½”ë“œ
 			HQStrnCpy(szToken, &szBuffer[siStart], siLength + 1);
 		}
 		siStart = siEnd + 1;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® Á¾·á
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì¢…ë£Œ
 	va_end(arglist);
 	return siCount;
 }
@@ -1094,12 +1094,12 @@ SI32 HQDivideBy2( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszFor
 
 	TCHAR*	pszStoped = NULL;
 
-	// ÀüÃ¼ º¹»ç - HQStrTok() ÇÔ¼öÀÇ ±â´É¶§¹®¿¡ ÀüÃ¼¸¦ º¹»çÇØ¼­ »ç¿ë
+	// ì „ì²´ ë³µì‚¬ - HQStrTok() í•¨ìˆ˜ì˜ ê¸°ëŠ¥ë•Œë¬¸ì— ì „ì²´ë¥¼ ë³µì‚¬í•´ì„œ ì‚¬ìš©
 	HQStrnCpy(szBuffer, pszStream, HQ_BUFFER_LINE);
 	SI32	siBufferLength = HQStrLen(szBuffer);
 	if (siBufferLength == 0)				return siCount;
 
-	// °ø¹é Áö¿ì±â - µÚ¿¡¼­ ºÎÅÍ ÁøÇà
+	// ê³µë°± ì§€ìš°ê¸° - ë’¤ì—ì„œ ë¶€í„° ì§„í–‰
 	siPtr = siBufferLength-1;
 	while (siPtr >= 0)
 	{
@@ -1110,32 +1110,32 @@ SI32 HQDivideBy2( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszFor
 		siPtr--;
 	}
 
-	// Ã¹¹øÂ° ÅäÅ« ¾ò±â
+	// ì²«ë²ˆì§¸ í† í° ì–»ê¸°
 	pszToken = HQStrTok(szBuffer, szDivider);
 	if (pszToken == NULL)		return siCount;
 
 	siPtr = 0;
-	// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+	// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 	while (HQIsSpace(pszFormat[siPtr]))
 	{
 		siPtr++;
 		if (pszFormat[siPtr] == NULL)		return siCount;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® ½ÃÀÛ
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì‹œì‘
 	va_list arglist;
 	va_start(arglist, pszFormat);
 
 	while(pszFormat[siPtr] != NULL)
 	{
-		// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+		// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 		while (HQIsSpace(pszFormat[siPtr]))
 		{
 			siPtr++;
 			if (pszFormat[siPtr] == NULL)		break;
 		}
 
-		// Å¸ÀÔÀº "%"°¡ ¸ÕÀú ³ª¿Â´Ù.
+		// íƒ€ì…ì€ "%"ê°€ ë¨¼ì € ë‚˜ì˜¨ë‹¤.
 		if (pszFormat[siPtr] == TEXT('%'))
 		{
 			siPtr++;
@@ -1205,12 +1205,12 @@ SI32 HQDivideBy2( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszFor
 		else
 			break;
 
-		// ´ÙÀ½ ÅäÅ« ÁøÇà
+		// ë‹¤ìŒ í† í° ì§„í–‰
 		pszToken = HQStrTok(NULL, szDivider);
 		if (pszToken == NULL)	break;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® Á¾·á
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì¢…ë£Œ
 	va_end(arglist);
 	return siCount;
 }

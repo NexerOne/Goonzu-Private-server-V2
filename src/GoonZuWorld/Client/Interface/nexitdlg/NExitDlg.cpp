@@ -34,7 +34,7 @@
 #include "../lib/MD5/md5.h"
 
 extern cltCommonLogic* pclClient;
-extern gsiResolution;
+extern SI32 gsiResolution;
 extern SI16 g_siChannelingCode;
 
 CNExitDlg::CNExitDlg() : CDialogController()

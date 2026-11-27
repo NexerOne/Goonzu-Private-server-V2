@@ -41,16 +41,16 @@ void DBGameProtocol::GetPersonItem()
 	SendPacket( (BYTE *)&sendMsg );
 }
 
-// ¾ÆÀÌÅÛÀ» ÀÎº¥¿¡ ³Ö´Â´Ù.
+// ì•„ì´í…œì„ ì¸ë²¤ì— ë„£ëŠ”ë‹¤.
 void DBGameProtocol::InputItemToPerson()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_InputItemToPerson *pRecvMsg = (sDBRequest_InputItemToPerson *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_InputItemToPerson sendMsg;
 
-	// ·Î±×¿ë
+	// ë¡œê·¸ìš©
 	char szCommand[50] = "";
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_INPUTITEMTOPERSON;
@@ -101,7 +101,7 @@ void DBGameProtocol::InputItemToPerson()
 		m_odbc.GetData( &siErrCount, 0 );
 	END_FETCHDATA()
 
-	// SID º¹»ç - ·Î±×¿ë
+	// SID ë³µì‚¬ - ë¡œê·¸ìš©
 	if( pRecvMsg->bCreateSID )
 	{
 		sendMsg.clInputedItem.siSID = sendMsg.clItem.siSID;
@@ -110,11 +110,11 @@ void DBGameProtocol::InputItemToPerson()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 	
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1 && siErrCount == 0)
 	{
 		char log[512] = "";
-		sprintf(log, "Reason = %d, ItemPos = %d, Amount = %d, LeftItemNum = %d, UseDay = %02d%02d%02d/%02dÀÏ, Element = %d/%d"
+		sprintf(log, "Reason = %d, ItemPos = %d, Amount = %d, LeftItemNum = %d, UseDay = %02d%02d%02d/%02dì¼, Element = %d/%d"
 				, pRecvMsg->siInputItemPersonOption, sendMsg.siItemPos, sendMsg.siChangedNum, sendMsg.clItem.siItemNum
 				, USEDAYDISPLAY(sendMsg.clItem), ELEMENTDISPLAY(sendMsg.clItem)
 				);
@@ -126,10 +126,10 @@ void DBGameProtocol::InputItemToPerson()
 
 void DBGameProtocol::MoveItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_MoveItem *pRecvMsg = (sDBRequest_MoveItem *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_MoveItem sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_MOVEITEM;
@@ -183,11 +183,11 @@ void DBGameProtocol::MoveItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "Result = %d, FromItemPos = %d, ToItemPos = %d, Amount = %d, LeftFromItemNum = %d, LeftFromUseDay = %02d%02d%02d/%02dÀÏ, LeftFromElement = %d/%d, LeftToItemNum = %d, LeftToUseDay = %02d%02d%02d/%02dÀÏ, LeftToElement = %d/%d, PileSwitch = %d"
+		sprintf(log, "Result = %d, FromItemPos = %d, ToItemPos = %d, Amount = %d, LeftFromItemNum = %d, LeftFromUseDay = %02d%02d%02d/%02dì¼, LeftFromElement = %d/%d, LeftToItemNum = %d, LeftToUseDay = %02d%02d%02d/%02dì¼, LeftToElement = %d/%d, PileSwitch = %d"
 			, siResult, sendMsg.siFromItemPos, sendMsg.siToItemPos
 			, pRecvMsg->clFromItem.siItemNum, sendMsg.clFromItem.siItemNum, USEDAYDISPLAY(sendMsg.clFromItem), ELEMENTDISPLAY(sendMsg.clFromItem), sendMsg.clToItem.siItemNum, USEDAYDISPLAY(sendMsg.clToItem), ELEMENTDISPLAY(sendMsg.clToItem)
 			, pRecvMsg->bFromItemPileSwitch
@@ -200,10 +200,10 @@ void DBGameProtocol::MoveItem()
 
 void DBGameProtocol::OutputItemFromPerson()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_OutputItemFromPerson *pRecvMsg = (sDBRequest_OutputItemFromPerson *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_OutputItemFromPerson sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_OUTPUTITEMFROMPERSON;
@@ -233,11 +233,11 @@ void DBGameProtocol::OutputItemFromPerson()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "ItemPos = %d, Amount = %d, LeftItemNum = %d, UseDay = %02d%02d%02d/%02dÀÏ, Element = %d/%d"
+		sprintf(log, "ItemPos = %d, Amount = %d, LeftItemNum = %d, UseDay = %02d%02d%02d/%02dì¼, Element = %d/%d"
 				, pRecvMsg->siItemPos, itemnum, sendMsg.clItem.siItemNum, USEDAYDISPLAY(pRecvMsg->clItem), ELEMENTDISPLAY(pRecvMsg->clItem)
 				);
 		sDBLogMsg_QueryString LogMsg( "Output Item", sendMsg.siPersonID, NULL, sendMsg.clItem.siUnique, log);
@@ -248,10 +248,10 @@ void DBGameProtocol::OutputItemFromPerson()
 
 void DBGameProtocol::MoveItemPerson()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_MoveItemPerson *pRecvMsg = (sDBRequest_MoveItemPerson *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_MoveItemPerson sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_MOVEITEMPERSON;
@@ -261,7 +261,7 @@ void DBGameProtocol::MoveItemPerson()
 	MStrCpy(sendMsg.szFromUserName, pRecvMsg->szFromUserName, MAX_PLAYER_NAME);
 	MStrCpy(sendMsg.szToUserName, pRecvMsg->szToUserName, MAX_PLAYER_NAME);
 
-	//[Ãß°¡ : È²Áø¼º 2007. 10. 24 »¯±â´Â ¾ÆÀÌÅÛ.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 24 ëºê¸°ëŠ” ì•„ì´í…œ.]
 	sendMsg.clMoveItem.Set(&pRecvMsg->clFromItem);
 
 	SI32 siResult = 0;
@@ -310,11 +310,11 @@ void DBGameProtocol::MoveItemPerson()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "Reason = %d, FromItemPos = %d, ToItemPos = %d, Amount = %d, LeftFromItemNum = %d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, LeftFromUseDay = %02d%02d%02d/%02dÀÏ, LeftFromElement = %d/%d, LeftToItemNum = %d, LeftToUseDay = %02d%02d%02d/%02dÀÏ, LeftToElement = %d/%d, PileSwitch = %d"
+		sprintf(log, "Reason = %d, FromItemPos = %d, ToItemPos = %d, Amount = %d, LeftFromItemNum = %d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, LeftFromUseDay = %02d%02d%02d/%02dì¼, LeftFromElement = %d/%d, LeftToItemNum = %d, LeftToUseDay = %02d%02d%02d/%02dì¼, LeftToElement = %d/%d, PileSwitch = %d"
 				, pRecvMsg->siReason, sendMsg.siFromItemPos, sendMsg.siToItemPos
 				, pRecvMsg->clFromItem.siItemNum, sendMsg.clFromItem.siItemNum, LOGITEMDISPLAY(sendMsg.clFromItem), USEDAYDISPLAY(sendMsg.clFromItem), ELEMENTDISPLAY(sendMsg.clFromItem), sendMsg.clToItem.siItemNum, USEDAYDISPLAY(sendMsg.clToItem), ELEMENTDISPLAY(sendMsg.clToItem)
 				, pRecvMsg->bFromItemPileSwitch
@@ -327,10 +327,10 @@ void DBGameProtocol::MoveItemPerson()
 
 void DBGameProtocol::UseItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_UseItem *pRecvMsg = (sDBRequest_UseItem *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_UseItem sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_USEITEM;
@@ -363,11 +363,11 @@ void DBGameProtocol::UseItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "Reason = %d, ItemPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dÀÏ, Element = %d/%d, LeftItemNum = %d"
+		sprintf(log, "Reason = %d, ItemPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dì¼, Element = %d/%d, LeftItemNum = %d"
 				, sendMsg.siUseReason, pRecvMsg->siItemPos, itemnum, USEDAYDISPLAY(pRecvMsg->clItem), ELEMENTDISPLAY(pRecvMsg->clItem), sendMsg.clItem.siItemNum
 				);
 		sDBLogMsg_QueryString LogMsg( "Use Item", sendMsg.siPersonID, NULL, pRecvMsg->clItem.siUnique, log);
@@ -378,10 +378,10 @@ void DBGameProtocol::UseItem()
 
 void DBGameProtocol::SellNPC()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_SellNPC *pRecvMsg = (sDBRequest_SellNPC *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_SellNPC sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_SELLNPC;
@@ -391,7 +391,7 @@ void DBGameProtocol::SellNPC()
 	sendMsg.siIitemUnique = pRecvMsg->clItem.siUnique;
 	sendMsg.siItemNum = pRecvMsg->clItem.siItemNum;
 
-	//[Ãß°¡ : È²Áø¼º 2007. 10. 24 ¼ø¼öÇÏ°Ô ÆÇ¸ÅÇÏ´Â ¾ÆÀÌÅÛ Á¤º¸, °¡°İ, NPC Á¾·ù]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 24 ìˆœìˆ˜í•˜ê²Œ íŒë§¤í•˜ëŠ” ì•„ì´í…œ ì •ë³´, ê°€ê²©, NPC ì¢…ë¥˜]
 	sendMsg.clSellItem.Set(&pRecvMsg->clItem);
 	sendMsg.siSellMoney = pRecvMsg->siPrice;
 	sendMsg.siNPCKind   = pRecvMsg->siNPCKind;
@@ -427,7 +427,7 @@ void DBGameProtocol::SellNPC()
 	SendPacket( (BYTE *)&sendMsg );
 
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -440,19 +440,19 @@ void DBGameProtocol::SellNPC()
 	}
 }
 
-// NPC·ÎºÎÅÍ ¾ÆÀÌÅÛÀ» ±¸ÀÔÇÑ´Ù.
+// NPCë¡œë¶€í„° ì•„ì´í…œì„ êµ¬ì…í•œë‹¤.
 void DBGameProtocol::BuyNPC()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_BuyNPC *pRecvMsg = (sDBRequest_BuyNPC *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_BuyNPC sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_BUYNPC;
 	sendMsg.packetHeader.usSize = sizeof( sendMsg );
 	sendMsg.usCharID = pRecvMsg->usCharID;
-	//[Ãß°¡ : È²Áø¼º 2007. 10. 24 ¼ø¼öÇÏ°Ô »ç´Â ¾ÆÀÌÅÛ Á¤º¸, °¡°İ, NPC Á¾·ù]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 24 ìˆœìˆ˜í•˜ê²Œ ì‚¬ëŠ” ì•„ì´í…œ ì •ë³´, ê°€ê²©, NPC ì¢…ë¥˜]
 	sendMsg.clBuyItem.Set(&pRecvMsg->clItem);
 	sendMsg.siBuyMoney = pRecvMsg->siPrice;
 	sendMsg.siNPCkind  = pRecvMsg->siNPCkind;
@@ -483,7 +483,7 @@ void DBGameProtocol::BuyNPC()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1 && siErrCount == 1)
 	{
 		char log[512] = "";
@@ -498,17 +498,17 @@ void DBGameProtocol::BuyNPC()
 
 void DBGameProtocol::MoveItemInvToStg()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_MoveItemInvToStg *pRecvMsg = (sDBRequest_MoveItemInvToStg *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_MoveItemInvToStg sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_MOVEITEMINVTOSTG;
 	sendMsg.packetHeader.usSize = sizeof( sendMsg );
 	sendMsg.usCharID = pRecvMsg->usCharID;
 	
-	//[Ãß°¡ : È²Áø¼º 2007. 10. 24 ÀÎº¥¿¡¼­ Ã¢°í ÀÌµ¿ÇÏ´Â ¾ÆÀÌÅÛÁ¤º¸.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 24 ì¸ë²¤ì—ì„œ ì°½ê³  ì´ë™í•˜ëŠ” ì•„ì´í…œì •ë³´.]
 	sendMsg.clMoveItem.Set(&pRecvMsg->clItem);
 	
 	// DB Query
@@ -539,7 +539,7 @@ void DBGameProtocol::MoveItemInvToStg()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -556,17 +556,17 @@ void DBGameProtocol::MoveItemInvToStg()
 
 void DBGameProtocol::MoveItemStgToInv()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_MoveItemStgToInv *pRecvMsg = (sDBRequest_MoveItemStgToInv *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_MoveItemStgToInv sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_MOVEITEMSTGTOINV;
 	sendMsg.packetHeader.usSize = sizeof( sendMsg );
 	sendMsg.usCharID = pRecvMsg->usCharID;
 	
-	//[Ãß°¡ : È²Áø¼º 2007. 10. 24 Ã¢°í¿¡¼­ ÀÎº¥À¸·Î ÀÌµ¿ÇÏ´Â ¾ÆÀÌÅÛÁ¤º¸.]	
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 24 ì°½ê³ ì—ì„œ ì¸ë²¤ìœ¼ë¡œ ì´ë™í•˜ëŠ” ì•„ì´í…œì •ë³´.]	
 	sendMsg.clMoveItem.Set(&pRecvMsg->clItem);
 	
 	// DB Query
@@ -598,7 +598,7 @@ void DBGameProtocol::MoveItemStgToInv()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -614,10 +614,10 @@ void DBGameProtocol::MoveItemStgToInv()
 
 void DBGameProtocol::WasteDurability()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_WasteDurability *pRecvMsg = (sDBRequest_WasteDurability *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_WasteDurability sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_WASTEDURABILITY;
@@ -646,17 +646,17 @@ void DBGameProtocol::WasteDurability()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
 
-		//cyj ±â°£Á¦·Î º¯°æ
+		//cyj ê¸°ê°„ì œë¡œ ë³€ê²½
 		//sprintf(log, "RareType = %d, ItemPos = %d, LeftItemNum %d, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
 		//		, pRecvMsg->clItem.GetRareType(), pRecvMsg->siFromPos, sendMsg.clItem.siItemNum, sendMsg.clItem.GetDurability(), sendMsg.clItem.GetMaxDurability()
 		//		, LOGITEMDISPLAY(pRecvMsg->clItem)
 		//		);
-		sprintf(log, "RareType = %d, ItemPos = %d, LeftItemNum = %d, UseDay = %02d%02d%02d/%02dÀÏ, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
+		sprintf(log, "RareType = %d, ItemPos = %d, LeftItemNum = %d, UseDay = %02d%02d%02d/%02dì¼, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
 			, pRecvMsg->clItem.GetRareType(), pRecvMsg->siFromPos, sendMsg.clItem.siItemNum, USEDAYDISPLAY(pRecvMsg->clItem), sendMsg.clItem.GetDurability(), sendMsg.clItem.GetMaxDurability()
 			, LOGITEMDISPLAY(pRecvMsg->clItem)
 			);
@@ -668,10 +668,10 @@ void DBGameProtocol::WasteDurability()
 
 void DBGameProtocol::CrystalDurability()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_CrystalDurability *pRecvMsg = (sDBRequest_CrystalDurability *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_CrystalDurability sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_CRYSTALDURABILITY;
@@ -705,10 +705,10 @@ void DBGameProtocol::CrystalDurability()
 
 void DBGameProtocol::InvRepair()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_InvRepair *pRecvMsg = (sDBRequest_InvRepair *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_InvRepair sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_INVREPAIR;
@@ -743,7 +743,7 @@ void DBGameProtocol::InvRepair()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -759,10 +759,10 @@ void DBGameProtocol::InvRepair()
 
 void DBGameProtocol::DropItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_DropItem *pRecvMsg = (sDBRequest_DropItem *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_DropItem sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_DROPITEM;
@@ -793,7 +793,7 @@ void DBGameProtocol::DropItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -809,10 +809,10 @@ void DBGameProtocol::DropItem()
 
 void DBGameProtocol::MakeItemInv()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_MakeItemInv *pRecvMsg = (sDBRequest_MakeItemInv *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_MakeItemInv sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_MAKEITEMINV;
@@ -846,7 +846,7 @@ void DBGameProtocol::MakeItemInv()
 
 	EXEC_SQL()
 
-	/* »ı»êµÈ ¹°Ç°ÀÇ °á°ú Ã³¸® */
+	/* ìƒì‚°ëœ ë¬¼í’ˆì˜ ê²°ê³¼ ì²˜ë¦¬ */
 	BEGIN_FETCHDATA()
 		m_odbc.GetData( &sendMsg.siResult, 0);
 		m_odbc.GetData( &sendMsg.siPersonID, 0);
@@ -869,7 +869,7 @@ void DBGameProtocol::MakeItemInv()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -882,8 +882,8 @@ void DBGameProtocol::MakeItemInv()
 	}
 
 	BEGIN_NEXTRECORDSET()
-		/* ¼Ò¸ğµÈ ¹°Ç°ÀÇ °á°ú Ã³¸® */
-		// º¸³¾ ÆĞÅ¶
+		/* ì†Œëª¨ëœ ë¬¼í’ˆì˜ ê²°ê³¼ ì²˜ë¦¬ */
+		// ë³´ë‚¼ íŒ¨í‚·
 		sDBResponse_InputItemToPerson sendMsg2;
 		
 		sendMsg2.packetHeader.usCmd = DBMSG_RESPONSE_INPUTITEMTOPERSON;
@@ -904,11 +904,11 @@ void DBGameProtocol::MakeItemInv()
 
 			sendMsg2.clInputedItem.Init();
 			sendMsg2.clInputedItem.siUnique = sendMsg2.clItem.siUnique;
-			sendMsg2.clInputedItem.siItemNum = siUsedNum;		// Á¦Á¶½Ã ¼Ò¸ğµÈ °³¼ö·Î º¯°æ
+			sendMsg2.clInputedItem.siItemNum = siUsedNum;		// ì œì¡°ì‹œ ì†Œëª¨ëœ ê°œìˆ˜ë¡œ ë³€ê²½
 
 			// send
 			SendPacket( (BYTE *)&sendMsg2 );
-			// ·Î±× ÀÛ¼º
+			// ë¡œê·¸ ì‘ì„±
 			if(sendMsg.siResult == 1)
 			{
 				char log[512] = "";
@@ -923,8 +923,8 @@ void DBGameProtocol::MakeItemInv()
 
 /*
 	BEGIN_NEXTRECORDSET()
-		// »ç¿ëµÈ µµ±¸ÀÇ °á°ú Ã³¸®
-		// º¸³¾ ÆĞÅ¶
+		// ì‚¬ìš©ëœ ë„êµ¬ì˜ ê²°ê³¼ ì²˜ë¦¬
+		// ë³´ë‚¼ íŒ¨í‚·
 		sDBResponse_InputItemToPerson sendMsg2;
 		
 		sendMsg2.packetHeader.usCmd = DBMSG_RESPONSE_INPUTITEMTOPERSON;
@@ -945,7 +945,7 @@ void DBGameProtocol::MakeItemInv()
 
 			// send
 			SendPacket( (BYTE *)&sendMsg2 );
-			// ·Î±× ÀÛ¼º
+			// ë¡œê·¸ ì‘ì„±
 			if(sendMsg.siResult == 1)
 			{
 				char log[512] = "";
@@ -962,10 +962,10 @@ void DBGameProtocol::MakeItemInv()
 
 void DBGameProtocol::EnchantItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Enchant *pRecvMsg = (sDBRequest_Enchant *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Enchant sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_ENCHANT;
@@ -985,7 +985,7 @@ void DBGameProtocol::EnchantItem()
 
 	EXEC_SQL()
 
-	/* »ı»êµÈ ¹°Ç°ÀÇ °á°ú Ã³¸® */
+	/* ìƒì‚°ëœ ë¬¼í’ˆì˜ ê²°ê³¼ ì²˜ë¦¬ */
 	BEGIN_FETCHDATA()
 		m_odbc.GetData( &sendMsg.siResult	,	0);
 		m_odbc.GetData( &sendMsg.siPersonID	,	0);
@@ -998,10 +998,10 @@ void DBGameProtocol::EnchantItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
-		// ¿Ï¼ºÇ°
+		// ì™„ì„±í’ˆ
 		char log[512] = "";
 		sprintf(log, "ItemPos = %d, FromItemUnique = %d, FromItemPos = %d"
 				, sendMsg.siFromPos, pRecvMsg->siFromItemUnique, pRecvMsg->siToPos, sendMsg.clFromItem.siItemNum
@@ -1012,7 +1012,7 @@ void DBGameProtocol::EnchantItem()
 	
 	if(sendMsg.siResult == 1)
 	{
-		// ¼Ò¸ğÇ°
+		// ì†Œëª¨í’ˆ
 		char log[512] = "";
 		sprintf(log, "ItemPos = %d, FromItemUnique = %d, FromItemPos = %d, AfterItemAmount = %d"
 				, sendMsg.siFromPos, pRecvMsg->siFromItemUnique, pRecvMsg->siToPos, sendMsg.clFromItem.siItemNum
@@ -1024,10 +1024,10 @@ void DBGameProtocol::EnchantItem()
 
 void DBGameProtocol::EnchantItemInv()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_EnchantItemInv *pRecvMsg = (sDBRequest_EnchantItemInv *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_EnchantItemInv sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_ENCHANTITEMINV;
@@ -1057,7 +1057,7 @@ void DBGameProtocol::EnchantItemInv()
 
 	EXEC_SQL()
 
-	/* »ı»êµÈ ¹°Ç°ÀÇ °á°ú Ã³¸® */
+	/* ìƒì‚°ëœ ë¬¼í’ˆì˜ ê²°ê³¼ ì²˜ë¦¬ */
 	BEGIN_FETCHDATA()
 		m_odbc.GetData( &sendMsg.siResult, 0);
 		m_odbc.GetData( &sendMsg.siPersonID, 0);
@@ -1073,11 +1073,11 @@ void DBGameProtocol::EnchantItemInv()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "Success = %d, RareType = %d, ItemPos = %d, PersonMoney = %I64d, MaterialPersonMoney = %I64d, Fee = %I64d, UseDay = %02d%02d%02d/%02dÀÏ, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+		sprintf(log, "Success = %d, RareType = %d, ItemPos = %d, PersonMoney = %I64d, MaterialPersonMoney = %I64d, Fee = %I64d, UseDay = %02d%02d%02d/%02dì¼, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 			, pRecvMsg->siSuccess, pRecvMsg->clItem.GetRareType(), pRecvMsg->siOutputPos, sendMsg.siPersonIDMoney, sendMsg.siMaterialPersonIDMoney, sendMsg.siFee
 			, USEDAYDISPLAY(pRecvMsg->clItem), pRecvMsg->clItem.GetDurability(), pRecvMsg->clItem.GetMaxDurability(), LOGITEMDISPLAY(pRecvMsg->clItem), ELEMENTDISPLAY(pRecvMsg->clItem)
 			);
@@ -1086,8 +1086,8 @@ void DBGameProtocol::EnchantItemInv()
 	}
 
 	BEGIN_NEXTRECORDSET()
-		/* ¼Ò¸ğµÈ ¹°Ç°ÀÇ °á°ú Ã³¸® */
-		// º¸³¾ ÆĞÅ¶
+		/* ì†Œëª¨ëœ ë¬¼í’ˆì˜ ê²°ê³¼ ì²˜ë¦¬ */
+		// ë³´ë‚¼ íŒ¨í‚·
 		sDBResponse_InputItemToPerson sendMsg2;
 
 		sendMsg2.packetHeader.usCmd = DBMSG_RESPONSE_INPUTITEMTOPERSON;
@@ -1109,11 +1109,11 @@ void DBGameProtocol::EnchantItemInv()
 
 			sendMsg2.clInputedItem.Init();
 			sendMsg2.clInputedItem.siUnique = sendMsg2.clItem.siUnique;
-			sendMsg2.clInputedItem.siItemNum = siUsedNum;		// »ç¿ëµÈ °³¼ö·Î ´Ù½Ã ¼³Á¤ÇÑ´Ù.
+			sendMsg2.clInputedItem.siItemNum = siUsedNum;		// ì‚¬ìš©ëœ ê°œìˆ˜ë¡œ ë‹¤ì‹œ ì„¤ì •í•œë‹¤.
 
 			// send
 			SendPacket( (BYTE *)&sendMsg2 );
-			// ·Î±× ÀÛ¼º
+			// ë¡œê·¸ ì‘ì„±
 			if(sendMsg.siResult == 1)
 			{
 				char log[512] = "";
@@ -1129,10 +1129,10 @@ void DBGameProtocol::EnchantItemInv()
 
 void DBGameProtocol::PrivateTrade()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_PrivateTrade *pRecvMsg = (sDBRequest_PrivateTrade *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_PrivateTrade sendMsg;
 	SI32 i = 0;
 	
@@ -1155,11 +1155,11 @@ void DBGameProtocol::PrivateTrade()
 	// DB Query
 	BEGIN_SP( "rsp_PersonItemPrivateTrade" )
 		// Person1 ////////////////////////////////////////////////////////////////////////////////////////////
-		// Çö±İ
+		// í˜„ê¸ˆ
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siPersonID1,	sizeof(pRecvMsg->siPersonID1) );
 		m_odbc.SetParam( SQL_BIGINT, &pRecvMsg->siMoney1,		sizeof(pRecvMsg->siMoney1) );
 
-		// ¾ÆÀÌÅÛ
+		// ì•„ì´í…œ
 		for(i = 0; i < MAX_PRIVATETRADEORDER_ITEM_NUM; i++ )
 		{
 			SetItemParam( &pRecvMsg->clItem1[i] );
@@ -1168,25 +1168,25 @@ void DBGameProtocol::PrivateTrade()
 			m_odbc.SetParam( SQL_TINYINT, &pRecvMsg->bPileSwitch1[i], sizeof(pRecvMsg->bPileSwitch1[i]) );
 		}
 
-		// ÁÖ½Ä
+		// ì£¼ì‹
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siStockVillageUnique1, sizeof(pRecvMsg->siStockVillageUnique1) );
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siStockNum1, sizeof(pRecvMsg->siStockNum1) );
 
-		// ½ÃÀü
+		// ì‹œì „
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siHouseVillageUnique1, sizeof(pRecvMsg->siHouseVillageUnique1) );
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siHouseUnitSlot1, sizeof(pRecvMsg->siHouseUnitSlot1) );
 
-		// ¸»
+		// ë§
 		m_odbc.SetParam( SQL_SMALLINT, &pRecvMsg->siHorse1, sizeof(pRecvMsg->siHorse1) );
 		m_odbc.SetParam( SQL_SMALLINT, &pRecvMsg->siRecvHorse1, sizeof(pRecvMsg->siRecvHorse1) );
 
 
 		// Person2 ////////////////////////////////////////////////////////////////////////////////////////////
-		// Çö±İ
+		// í˜„ê¸ˆ
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siPersonID2,	sizeof(pRecvMsg->siPersonID2) );
 		m_odbc.SetParam( SQL_BIGINT, &pRecvMsg->siMoney2,		sizeof(pRecvMsg->siMoney2) );
 
-		// ¾ÆÀÌÅÛ
+		// ì•„ì´í…œ
 		for(i = 0; i < MAX_PRIVATETRADEORDER_ITEM_NUM; i++ )
 		{
 			SetItemParam( &pRecvMsg->clItem2[i] );
@@ -1195,15 +1195,15 @@ void DBGameProtocol::PrivateTrade()
 			m_odbc.SetParam( SQL_TINYINT, &pRecvMsg->bPileSwitch2[i], sizeof(pRecvMsg->bPileSwitch2[i]) );
 		}
 
-		// ÁÖ½Ä
+		// ì£¼ì‹
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siStockVillageUnique2, sizeof(pRecvMsg->siStockVillageUnique2) );
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siStockNum2, sizeof(pRecvMsg->siStockNum2) );
 
-		// ½ÃÀü
+		// ì‹œì „
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siHouseVillageUnique2, sizeof(pRecvMsg->siHouseVillageUnique2) );
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siHouseUnitSlot2, sizeof(pRecvMsg->siHouseUnitSlot2) );
 
-		// ¸»
+		// ë§
 		m_odbc.SetParam( SQL_SMALLINT, &pRecvMsg->siHorse2, sizeof(pRecvMsg->siHorse2) );
 		m_odbc.SetParam( SQL_SMALLINT, &pRecvMsg->siRecvHorse2, sizeof(pRecvMsg->siRecvHorse2) );
 
@@ -1216,7 +1216,7 @@ void DBGameProtocol::PrivateTrade()
 	GMONEY siPerson2Money = 0;
 	GMONEY siPerson2ChangedMoney = 0;
 
-	/* Çö±İÁ¤º¸ */
+	/* í˜„ê¸ˆì •ë³´ */
 	BEGIN_FETCHDATA()
 		m_odbc.GetData( &sendMsg.siResult,	0 );
 
@@ -1229,7 +1229,7 @@ void DBGameProtocol::PrivateTrade()
 		m_odbc.GetData( &siPerson2ChangedMoney, 0 );
 	END_FETCHDATA()
 
-	// ·Î±× ÀÛ¼º (Çö±İ)
+	// ë¡œê·¸ ì‘ì„± (í˜„ê¸ˆ)
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -1240,8 +1240,8 @@ void DBGameProtocol::PrivateTrade()
 		SendLogMsg((sPacketHeader *)&LogMsg);
 	}
 
-	/* º¯°æµÈ ¾ÆÀÌÅÛ Á¤º¸ */
-	cltItem clItem[MAX_PRIVATETRADEORDER_ITEM_NUM*4]; // ¾ÆÀÌÅÛ ÇÏ³ª°¡ º¯°æµÉ¶§ ¿µÇâ¹Ş´Â ÀÎº¥ÀÇ À§Ä¡´Â 2°÷ÀÌ°í °Å·¡°¡ ½Ö¹æ°£ µÎ¸íÀÌ¹Ç·Î °á°ú¸¦ ¹ŞÀ»¶§ ÃÖ´ë °Å·¡°¡´É ¾ÆÀÌÅÛ¼ö * 4¸¦ ÇØ Áà¾ß ÇÑ´Ù.
+	/* ë³€ê²½ëœ ì•„ì´í…œ ì •ë³´ */
+	cltItem clItem[MAX_PRIVATETRADEORDER_ITEM_NUM*4]; // ì•„ì´í…œ í•˜ë‚˜ê°€ ë³€ê²½ë ë•Œ ì˜í–¥ë°›ëŠ” ì¸ë²¤ì˜ ìœ„ì¹˜ëŠ” 2ê³³ì´ê³  ê±°ë˜ê°€ ìŒë°©ê°„ ë‘ëª…ì´ë¯€ë¡œ ê²°ê³¼ë¥¼ ë°›ì„ë•Œ ìµœëŒ€ ê±°ë˜ê°€ëŠ¥ ì•„ì´í…œìˆ˜ * 4ë¥¼ í•´ ì¤˜ì•¼ í•œë‹¤.
 	SI32 siPersonID[MAX_PRIVATETRADEORDER_ITEM_NUM*4];
 	SI16 siPos[MAX_PRIVATETRADEORDER_ITEM_NUM*4];
 	SI32 siResult = 0, siCount = 0;
@@ -1258,7 +1258,7 @@ void DBGameProtocol::PrivateTrade()
 		END_FETCHDATA()
 	END_NEXTRECORDSET()
 	
-	// ·Î±× ÀÛ¼º (¾ÆÀÌÅÛ)
+	// ë¡œê·¸ ì‘ì„± (ì•„ì´í…œ)
 	if(sendMsg.siResult == 1 && siResult == 1)
 	{
 		char log[512] = "";
@@ -1284,7 +1284,7 @@ void DBGameProtocol::PrivateTrade()
 		}
 	}
 	
-	// ÁÖ½Ä
+	// ì£¼ì‹
 	BEGIN_NEXTRECORDSET()
 		BEGIN_FETCHDATA()
 			m_odbc.GetData( &sendMsg.siSendStockVillageUnique1, 0 );
@@ -1306,7 +1306,7 @@ void DBGameProtocol::PrivateTrade()
 		char log[512] = "";
 		if( sendMsg.siSendStockVillageUnique1 > 0 )
 		{
-			sprintf(log, "ÁÖ½Ä°Å·¡ Name -> DstName, VillageUnique = %d, Amount = %d, LeftSenderAmount = %d, LeftReceiverAmount = %d"
+			sprintf(log, "ì£¼ì‹ê±°ë˜ Name -> DstName, VillageUnique = %d, Amount = %d, LeftSenderAmount = %d, LeftReceiverAmount = %d"
 				, sendMsg.siSendStockVillageUnique1, pRecvMsg->siStockNum1, sendMsg.siSendStockNum1, sendMsg.siRecvStockNum2
 				);
 			sDBLogMsg_QueryString LogMsg( "Private Trade", sendMsg.siPersonID1, sendMsg.siPersonID2, NULL, log);
@@ -1315,7 +1315,7 @@ void DBGameProtocol::PrivateTrade()
 		
 		if( sendMsg.siSendStockVillageUnique2 > 0 )
 		{
-			sprintf(log, "ÁÖ½Ä°Å·¡ DstName -> Name, VillageUnique = %d, Amount = %d, LeftSenderAmount = %d, LeftReceiverAmount = %d"
+			sprintf(log, "ì£¼ì‹ê±°ë˜ DstName -> Name, VillageUnique = %d, Amount = %d, LeftSenderAmount = %d, LeftReceiverAmount = %d"
 				, sendMsg.siSendStockVillageUnique2, pRecvMsg->siStockNum2, sendMsg.siSendStockNum2, sendMsg.siRecvStockNum1
 				);
 			sDBLogMsg_QueryString LogMsg( "Private Trade", sendMsg.siPersonID1, sendMsg.siPersonID2, NULL, log);
@@ -1323,7 +1323,7 @@ void DBGameProtocol::PrivateTrade()
 		}
 	}
 
-	// °Å·¡ÇÏ´Â ½ÃÀü
+	// ê±°ë˜í•˜ëŠ” ì‹œì „
 	BEGIN_NEXTRECORDSET()
 		BEGIN_FETCHDATA()
 			m_odbc.GetData( &sendMsg.siSendHouseVillageUnique1, 0 );
@@ -1333,7 +1333,7 @@ void DBGameProtocol::PrivateTrade()
 		END_FETCHDATA()
 	END_NEXTRECORDSET()
 
-	// Person1ÀÇ ½ÃÀü
+	// Person1ì˜ ì‹œì „
 	BEGIN_NEXTRECORDSET()
 		BEGIN_FETCHDATA()
 			m_odbc.GetData( &sendMsg.siRecvHouseVillageUnique1, 0 );
@@ -1342,7 +1342,7 @@ void DBGameProtocol::PrivateTrade()
 		END_FETCHDATA()
 	END_NEXTRECORDSET()
 
-	// Person2ÀÇ ½ÃÀü
+	// Person2ì˜ ì‹œì „
 	BEGIN_NEXTRECORDSET()
 		BEGIN_FETCHDATA()
 			m_odbc.GetData( &sendMsg.siRecvHouseVillageUnique2, 0 );
@@ -1356,7 +1356,7 @@ void DBGameProtocol::PrivateTrade()
 		char log[512] = "";
 		if( sendMsg.siSendHouseVillageUnique1 > 0 )
 		{
-			sprintf(log, "½ÃÀü°Å·¡ Name -> DstName, VillageUnique = %d, HouseUnitSlot = %d"
+			sprintf(log, "ì‹œì „ê±°ë˜ Name -> DstName, VillageUnique = %d, HouseUnitSlot = %d"
 					, sendMsg.siSendHouseVillageUnique1, sendMsg.siSendHouseUnitSlot1
 					);
 			sDBLogMsg_QueryString LogMsg( "Private Trade", sendMsg.siPersonID1, sendMsg.siPersonID2, NULL, log);
@@ -1365,7 +1365,7 @@ void DBGameProtocol::PrivateTrade()
 
 		if( sendMsg.siSendHouseVillageUnique2 > 0 )
 		{
-			sprintf(log, "½ÃÀü°Å·¡ DstName -> Name, VillageUnique = %d, HouseUnitSlot = %d"
+			sprintf(log, "ì‹œì „ê±°ë˜ DstName -> Name, VillageUnique = %d, HouseUnitSlot = %d"
 					, sendMsg.siSendHouseVillageUnique2, sendMsg.siSendHouseUnitSlot2
 					);
 			sDBLogMsg_QueryString LogMsg( "Private Trade", sendMsg.siPersonID1, sendMsg.siPersonID2, NULL, log);
@@ -1373,7 +1373,7 @@ void DBGameProtocol::PrivateTrade()
 		}
 	}
 
-	// Person1ÀÇ ¸»
+	// Person1ì˜ ë§
 	BEGIN_NEXTRECORDSET()
 		BEGIN_FETCHDATA()
 			m_odbc.GetData( &sendMsg.siRecvHorse1, 0 );
@@ -1381,7 +1381,7 @@ void DBGameProtocol::PrivateTrade()
 		END_FETCHDATA()
 	END_NEXTRECORDSET()
 
-	// Person2ÀÇ ¸»
+	// Person2ì˜ ë§
 	BEGIN_NEXTRECORDSET()
 		BEGIN_FETCHDATA()
 			m_odbc.GetData( &sendMsg.siRecvHorse2, 0 );
@@ -1394,7 +1394,7 @@ void DBGameProtocol::PrivateTrade()
 		char log[512] = "";
 		if( pRecvMsg->siHorse1 >= 0 )
 		{
-			sprintf(log, "¸»°Å·¡ Name Index %d -> DstName Index %d, Name = %s, HorseUnique = %d, Str = %d, Dex = %d, Mag = %d, MoveSpeed = %d"
+			sprintf(log, "ë§ê±°ë˜ Name Index %d -> DstName Index %d, Name = %s, HorseUnique = %d, Str = %d, Dex = %d, Mag = %d, MoveSpeed = %d"
 					, sendMsg.siRecvHorse1, sendMsg.siRecvHorse2, sendMsg.clRecvHorse2.szName, sendMsg.clRecvHorse2.siHorseUnique, sendMsg.clRecvHorse2.siStr, sendMsg.clRecvHorse2.siDex, sendMsg.clRecvHorse2.siMag, sendMsg.clRecvHorse2.siMoveSpeed
 					);
 			sDBLogMsg_QueryString LogMsg( "Private Trade", sendMsg.siPersonID1, sendMsg.siPersonID2, NULL, log);
@@ -1403,7 +1403,7 @@ void DBGameProtocol::PrivateTrade()
 
 		if( pRecvMsg->siHorse2 >= 0 )
 		{
-			sprintf(log, "¸»°Å·¡ DstName Index %d -> Name Index %d, Name = %s, HorseUnique = %d, Str = %d, Dex = %d, Mag = %d, MoveSpeed = %d"
+			sprintf(log, "ë§ê±°ë˜ DstName Index %d -> Name Index %d, Name = %s, HorseUnique = %d, Str = %d, Dex = %d, Mag = %d, MoveSpeed = %d"
 					, sendMsg.siRecvHorse2, sendMsg.siRecvHorse1, sendMsg.clRecvHorse1.szName, sendMsg.clRecvHorse1.siHorseUnique, sendMsg.clRecvHorse1.siStr, sendMsg.clRecvHorse1.siDex, sendMsg.clRecvHorse1.siMag, sendMsg.clRecvHorse1.siMoveSpeed
 					);
 			sDBLogMsg_QueryString LogMsg( "Private Trade", sendMsg.siPersonID1, sendMsg.siPersonID2, NULL, log);
@@ -1420,7 +1420,7 @@ void DBGameProtocol::PrivateTrade()
 	SendPacket( (BYTE *)&sendMsg );
 
 
-	// Person1ÀÇ Çö±İÁ¤º¸¸¦ º¸³½´Ù.
+	// Person1ì˜ í˜„ê¸ˆì •ë³´ë¥¼ ë³´ë‚¸ë‹¤.
 	sDBResponse_ChangeMoney sendMoneyMsg1;
 	
 	sendMoneyMsg1.packetHeader.usCmd = DBMSG_RESPONSE_CHANGEMONEY;
@@ -1434,12 +1434,12 @@ void DBGameProtocol::PrivateTrade()
 	sendMoneyMsg1.siMoney			= siPerson1Money;
 	sendMoneyMsg1.siTargetPersonID	= sendMsg.siPersonID2;
 
-	/* º¯°æµÈ µ·ÀÌ ÀÖÀ»¶§¸¸ º¸³½´Ù. */
+	/* ë³€ê²½ëœ ëˆì´ ìˆì„ë•Œë§Œ ë³´ë‚¸ë‹¤. */
 	if( sendMoneyMsg1.siChangedMoney != 0 )
 		SendPacket( (BYTE *)&sendMoneyMsg1 );
 
 
-	// Person1ÀÇ Çö±İÁ¤º¸¸¦ º¸³½´Ù.
+	// Person1ì˜ í˜„ê¸ˆì •ë³´ë¥¼ ë³´ë‚¸ë‹¤.
 	sDBResponse_ChangeMoney sendMoneyMsg2;
 	
 	sendMoneyMsg2.packetHeader.usCmd = DBMSG_RESPONSE_CHANGEMONEY;
@@ -1453,12 +1453,12 @@ void DBGameProtocol::PrivateTrade()
 	sendMoneyMsg2.siMoney			= siPerson2Money;
 	sendMoneyMsg2.siTargetPersonID	= sendMsg.siPersonID1;
 
-	/* º¯°æµÈ µ·ÀÌ ÀÖÀ»¶§¸¸ º¸³½´Ù. */
+	/* ë³€ê²½ëœ ëˆì´ ìˆì„ë•Œë§Œ ë³´ë‚¸ë‹¤. */
 	if( sendMoneyMsg2.siChangedMoney != 0 )
 		SendPacket( (BYTE *)&sendMoneyMsg2 );
 
 
-	// º¯°æµÈ ÀÎº¥Åä¸®ÀÇ Á¤º¸¸¦ º¸³½´Ù.
+	// ë³€ê²½ëœ ì¸ë²¤í† ë¦¬ì˜ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤.
 	sDBResponse_SetItem sendItemMsg;
 	sendItemMsg.packetHeader.usCmd = DBMSG_RESPONSE_SETITEM;
 	sendItemMsg.packetHeader.usSize = sizeof( sendItemMsg );
@@ -1482,10 +1482,10 @@ void DBGameProtocol::PrivateTrade()
 
 void DBGameProtocol::WarpVillage()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_WarpVillage *pRecvMsg = (sDBRequest_WarpVillage *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_WarpVillage sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_WARPVILLAGE;
@@ -1514,7 +1514,7 @@ void DBGameProtocol::WarpVillage()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -1528,10 +1528,10 @@ void DBGameProtocol::WarpVillage()
 
 void DBGameProtocol::UpgradeItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_UpgradeItem *pRecvMsg = (sDBRequest_UpgradeItem*)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_UpgradeItem sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_UPGRADEITEM;
@@ -1556,7 +1556,7 @@ void DBGameProtocol::UpgradeItem()
 
 	EXEC_SQL()
 
-	/* »ı»êµÈ ¹°Ç°ÀÇ °á°ú Ã³¸® */
+	/* ìƒì‚°ëœ ë¬¼í’ˆì˜ ê²°ê³¼ ì²˜ë¦¬ */
 	BEGIN_FETCHDATA()
 		m_odbc.GetData( &sendMsg.siResult	,	0);
 		m_odbc.GetData( &sendMsg.siPersonID	,	0);
@@ -1571,37 +1571,37 @@ void DBGameProtocol::UpgradeItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
 		sprintf(log, "Result = %d, RareType = %d, Dur = %d/%d, PaperItemPos = %d, PaperItemUnique = %d, AfterPaperAmount = %d, UpgradeItemPos = %d, VillageUnique = %d, InputCityHallMoney = %I64d, LeftCityHallMoney = %I64d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
-				, sendMsg.siResult, pRecvMsg->clToItem.GetRareType(), pRecvMsg->clToItem.GetDurability, pRecvMsg->clToItem.GetMaxDurability(), sendMsg.siFromPos, sendMsg.clFromItem.siItemNum, pRecvMsg->siToPos, pRecvMsg->siVillageUnique, pRecvMsg->siAddCityHallMoney, sendMsg.clMoney.itMoney
+				, sendMsg.siResult, pRecvMsg->clToItem.GetRareType(), pRecvMsg->clToItem.GetDurability(), pRecvMsg->clToItem.GetMaxDurability(), sendMsg.siFromPos, sendMsg.clFromItem.siItemNum, pRecvMsg->siToPos, pRecvMsg->siVillageUnique, pRecvMsg->siAddCityHallMoney, sendMsg.clMoney.itMoney
 				, LOGITEMDISPLAY(pRecvMsg->clToItem)
 				);
 		sDBLogMsg_QueryString LogMsg( "Upgrade item", pRecvMsg->siPersonID, NULL, pRecvMsg->clToItem.siUnique, log);
 		SendLogMsg((sPacketHeader *)&LogMsg);
 	}
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
 		sprintf(log, "Result = %d, RareType = %d, Dur = %d/%d, PaperItemPos = %d, PaperItemUnique = %d, AfterPaperAmount = %d, UpgradeItemPos = %d, VillageUnique = %d, InputCityHallMoney = %I64d, LeftCityHallMoney = %I64d"
-				, sendMsg.siResult, pRecvMsg->clToItem.GetRareType(), pRecvMsg->clToItem.GetDurability, pRecvMsg->clToItem.GetMaxDurability(), sendMsg.siFromPos, sendMsg.clFromItem.siItemNum, pRecvMsg->siToPos, pRecvMsg->siVillageUnique, pRecvMsg->siAddCityHallMoney, sendMsg.clMoney.itMoney
+				, sendMsg.siResult, pRecvMsg->clToItem.GetRareType(), pRecvMsg->clToItem.GetDurability(), pRecvMsg->clToItem.GetMaxDurability(), sendMsg.siFromPos, sendMsg.clFromItem.siItemNum, pRecvMsg->siToPos, pRecvMsg->siVillageUnique, pRecvMsg->siAddCityHallMoney, sendMsg.clMoney.itMoney
 				);
 		sDBLogMsg_QueryString LogMsg( "Upgrade item Used", pRecvMsg->siPersonID, NULL, pRecvMsg->siFromItemUnique, log);
 		SendLogMsg((sPacketHeader *)&LogMsg);
 	}
 }
 
-// °³ÀÎ»óÁ¡¿¡¼­ ¹°Ç°À» ±¸ÀÔÇÑ´Ù.
+// ê°œì¸ìƒì ì—ì„œ ë¬¼í’ˆì„ êµ¬ì…í•œë‹¤.
 void DBGameProtocol::PersonalShopBuyItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_PersonalShopBuyItem *pRecvMsg = (sDBRequest_PersonalShopBuyItem*)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_PersonalShopBuyItem sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_PERSONALSHOPBUYITEM;
@@ -1612,7 +1612,7 @@ void DBGameProtocol::PersonalShopBuyItem()
 	sendMsg.siItemCost = pRecvMsg->siItemCost;
 	sendMsg.siBuyItemNum = pRecvMsg->clBuyItem.siItemNum;
 
-	//[Ãß°¡ : È²Áø¼º 2007. 10. 24 ·Î±×¿¡ ÀÌ¿ë. Buyer°¡ ¼ø¼öÇÏ°Ô »çµéÀÌ´Â ¾ÆÀÌÅÛ]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 10. 24 ë¡œê·¸ì— ì´ìš©. Buyerê°€ ìˆœìˆ˜í•˜ê²Œ ì‚¬ë“¤ì´ëŠ” ì•„ì´í…œ]
 	sendMsg.clBuyItem.Set(&pRecvMsg->clBuyItem);
 
 	// DB Query
@@ -1647,7 +1647,7 @@ void DBGameProtocol::PersonalShopBuyItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -1661,13 +1661,13 @@ void DBGameProtocol::PersonalShopBuyItem()
 	}
 }
 
-// °³ÀÎ»óÁ¡¿¡¼­ ¹°Ç°À» ±¸ÀÔÇÑ´Ù.
+// ê°œì¸ìƒì ì—ì„œ ë¬¼í’ˆì„ êµ¬ì…í•œë‹¤.
 void DBGameProtocol::PersonalShopSellItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_PersonalShopSellItem *pRecvMsg = (sDBRequest_PersonalShopSellItem*)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_PersonalShopSellItem sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_PERSONALSHOPSELLITEM;
@@ -1714,7 +1714,7 @@ void DBGameProtocol::PersonalShopSellItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -1728,24 +1728,24 @@ void DBGameProtocol::PersonalShopSellItem()
 	}
 }
 
-// PersonÀÇ ¼ÒÁöÇ°¾ÈÀÇ °³ÀÎ»óÁ¡ ÀÌ¿ë±ÇÀ» ¼Ò¸ğÇÑ´Ù.
+// Personì˜ ì†Œì§€í’ˆì•ˆì˜ ê°œì¸ìƒì  ì´ìš©ê¶Œì„ ì†Œëª¨í•œë‹¤.
 void DBGameProtocol::StartPersonalShop()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_StartPersonalShop *pRecvMsg = (sDBRequest_StartPersonalShop*)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_StartPersonalShop sendMsg;
 	
 	sendMsg.packetHeader.usCmd		= DBMSG_RESPONSE_STARTPERSONALSHOP;
 	sendMsg.packetHeader.usSize		= sizeof( sendMsg );
 	sendMsg.siCharID				= pRecvMsg->siCharID;
 
-	// ·Î±×¿ë
+	// ë¡œê·¸ìš©
 	sendMsg.clItem_Log.siUnique		= pRecvMsg->siItemUnique;
 	sendMsg.clItem_Log.siItemNum	= pRecvMsg->siItemNum;
 
-	// ¼¥¸ğµå
+	// ìƒµëª¨ë“œ
 	sendMsg.m_siShopMode			= pRecvMsg->clShopData.m_siShopMode	;
 	
 	// DB Query
@@ -1770,7 +1770,7 @@ void DBGameProtocol::StartPersonalShop()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -1790,10 +1790,10 @@ void DBGameProtocol::StartPersonalShop()
 
 void DBGameProtocol::FishingGetMarineProducts()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_FishingGetMarineProducts *pRecvMsg = (sDBRequest_FishingGetMarineProducts *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_FishingGetMarineProducts sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_FISHINGGETMARINEPRODUCTS;
@@ -1817,7 +1817,7 @@ void DBGameProtocol::FishingGetMarineProducts()
 
 	EXEC_SQL()
 
-	/* »ı»êµÈ ¹°Ç°ÀÇ °á°ú Ã³¸® */
+	/* ìƒì‚°ëœ ë¬¼í’ˆì˜ ê²°ê³¼ ì²˜ë¦¬ */
 	BEGIN_FETCHDATA()
 		m_odbc.GetData( &sendMsg.siResult, 0);
 		m_odbc.GetData( &sendMsg.siPersonID, 0);
@@ -1831,7 +1831,7 @@ void DBGameProtocol::FishingGetMarineProducts()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -1845,10 +1845,10 @@ void DBGameProtocol::FishingGetMarineProducts()
 
 void DBGameProtocol::FishingDecreaseToolDurability()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_FishingDecreaseToolDurability *pRecvMsg = (sDBRequest_FishingDecreaseToolDurability *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_FishingDecreaseToolDurability sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_FISHINGDECREASETOOLDURABILITY;
@@ -1879,7 +1879,7 @@ void DBGameProtocol::FishingDecreaseToolDurability()
 		GetItemData( &sendMsg.clFishingTool[siToolCount].clItem );
 		m_odbc.GetData( &siUsedUnique, 0 );
 		m_odbc.GetData( &siBeforeAmount, 0 );
-		// ·Î±× ÀÛ¼º
+		// ë¡œê·¸ ì‘ì„±
 		if(sendMsg.siResult == 1)
 		{
 			char log[512] = "";
@@ -1898,10 +1898,10 @@ void DBGameProtocol::FishingDecreaseToolDurability()
 
 void DBGameProtocol::PerformanceUpgradeItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_PerformanceUpgradeItem *pRecvMsg = (sDBRequest_PerformanceUpgradeItem *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_PerformanceUpgradeItem sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_PERFORMANCEUPGRADEITEM;
@@ -1932,7 +1932,7 @@ void DBGameProtocol::PerformanceUpgradeItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -1945,7 +1945,7 @@ void DBGameProtocol::PerformanceUpgradeItem()
 		SendLogMsg((sPacketHeader *)&LogMsg);
 	}
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -1960,10 +1960,10 @@ void DBGameProtocol::PerformanceUpgradeItem()
 
 void DBGameProtocol::AgricultureGetProducts()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_AgricultureGetProducts *pRecvMsg = (sDBRequest_AgricultureGetProducts *)m_pPacket;
 	
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_AgricultureGetProducts sendMsg;
 	
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_AGRICULTUREGETPRODUCTS;
@@ -1984,7 +1984,7 @@ void DBGameProtocol::AgricultureGetProducts()
 
 	EXEC_SQL()
 
-	/* »ı»êµÈ ¹°Ç°ÀÇ °á°ú Ã³¸® */
+	/* ìƒì‚°ëœ ë¬¼í’ˆì˜ ê²°ê³¼ ì²˜ë¦¬ */
 	BEGIN_FETCHDATA()
 		m_odbc.GetData( &sendMsg.siResult, 0);
 		m_odbc.GetData( &sendMsg.siPersonID, 0);
@@ -2000,7 +2000,7 @@ void DBGameProtocol::AgricultureGetProducts()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -2014,10 +2014,10 @@ void DBGameProtocol::AgricultureGetProducts()
 
 void DBGameProtocol::CountAttackInfo()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_CountAttack_Info *pRecvMsg = (sDBRequest_CountAttack_Info *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_CountAttack_Info sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_COUNTATTACK_INFO;
@@ -2055,10 +2055,10 @@ void DBGameProtocol::CountAttackInfo()
 
 void DBGameProtocol::PremiumSet()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_SetPremium *pRecvMsg = (sDBRequest_SetPremium *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_SetPremium sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_SETPREMIUM;
@@ -2099,7 +2099,7 @@ void DBGameProtocol::PremiumSet()
 	SendPacket( (BYTE *)&sendMsg );
 
 	char log[512] = "";
-	sprintf(log, "Result = %d, Type = %d, bPremium = %d, PremiumDate = %d, CombatDate = %d, MakeItemServiceDate = %d, BulletDate = %d, SummonStaminaDate = %d, ItemPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dÀÏ"
+	sprintf(log, "Result = %d, Type = %d, bPremium = %d, PremiumDate = %d, CombatDate = %d, MakeItemServiceDate = %d, BulletDate = %d, SummonStaminaDate = %d, ItemPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dì¼"
 		, sendMsg.siResult, sendMsg.siType, sendMsg.bPremium, sendMsg.siPremiumUseDate, sendMsg.siCombatUseDate, sendMsg.siMakeItemDate, sendMsg.siBulletDate, sendMsg.siSummonStaminaDate, pRecvMsg->siItemPos, pRecvMsg->clItem.siItemNum, USEDAYDISPLAY(pRecvMsg->clItem)
 		);
 	sDBLogMsg_QueryString LogMsg("Premium Set", pRecvMsg->siPersonID, NULL, pRecvMsg->clItem.siUnique, log);
@@ -2108,10 +2108,10 @@ void DBGameProtocol::PremiumSet()
 
 void DBGameProtocol::WennyOldManInvList()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Wennyoldman_InventoryList *pRecvMsg = (sDBRequest_Wennyoldman_InventoryList *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Wennyoldman_InventoryList sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_WENNYOLDMAN_INVENTORYLIST;
@@ -2144,10 +2144,10 @@ void DBGameProtocol::WennyOldManInvList()
 
 void DBGameProtocol::WennyOldManSaveInv()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Wennyoldman_SaveInventory *pRecvMsg = (sDBRequest_Wennyoldman_SaveInventory *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Wennyoldman_SaveInventory sendMsg;
 
 	sendMsg.packetHeader.usCmd		= DBMSG_RESPONSE_WENNYOLDMAN_SAVEINVENTORY;
@@ -2182,7 +2182,7 @@ void DBGameProtocol::WennyOldManSaveInv()
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "ItemPos = %d, ItemNum = %d, Useay = %02d%02d%02d/%02dÀÏ, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
+		sprintf(log, "ItemPos = %d, ItemNum = %d, Useay = %02d%02d%02d/%02dì¼, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
 			, sendMsg.siDisassembleItemPos, sendMsg.clUseItem.siItemNum, USEDAYDISPLAY(sendMsg.clUseItem), sendMsg.clUseItem.GetDurability(), sendMsg.clUseItem.GetMaxDurability(), LOGITEMDISPLAY(sendMsg.clUseItem)
 			);
 		sDBLogMsg_QueryString LogMsg("WennyOldMan UseItem", pRecvMsg->siPersonID, NULL, pRecvMsg->clUseItem.siUnique, log);
@@ -2201,7 +2201,7 @@ void DBGameProtocol::WennyOldManSaveInv()
 				if(sendMsg.clItemList[siStgPos].siUnique != 0)
 				{
 					char log[512] = "";
-					sprintf(log, "StgPos = %d, ItemNum = %d, UseDay = %02d%02d%02d/%02dÀÏ, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
+					sprintf(log, "StgPos = %d, ItemNum = %d, UseDay = %02d%02d%02d/%02dì¼, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
 						, siStgPos, sendMsg.clItemList[siStgPos].siItemNum, USEDAYDISPLAY(sendMsg.clItemList[siStgPos]), sendMsg.clItemList[siStgPos].GetDurability(), sendMsg.clItemList[siStgPos].GetMaxDurability(), LOGITEMDISPLAY(sendMsg.clItemList[siStgPos])
 						);
 					sDBLogMsg_QueryString LogMsg("WennyOldMan SaveInv", pRecvMsg->siPersonID, NULL, sendMsg.clItemList[siStgPos].siUnique, log);
@@ -2220,10 +2220,10 @@ void DBGameProtocol::WennyOldManSaveInv()
 
 void DBGameProtocol::WennyOldManMoveStgToInv()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Wennyoldman_MoveItemStgToInv *pRecvMsg = (sDBRequest_Wennyoldman_MoveItemStgToInv *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Wennyoldman_MoveItemStgToInv sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_WENNYOLDMAN_MOVEITEMSTGTOINV;
@@ -2257,7 +2257,7 @@ void DBGameProtocol::WennyOldManMoveStgToInv()
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "StgPos = %d, InvPos = %d, Amount = %d, LeftItemNum = %d,  UseDay = %02d%02d%02d/%02dÀÏ, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
+		sprintf(log, "StgPos = %d, InvPos = %d, Amount = %d, LeftItemNum = %d,  UseDay = %02d%02d%02d/%02dì¼, Dur = %d/%d, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X"
 			, sendMsg.siStgPos, sendMsg.siInvPos, pRecvMsg->clItem.siItemNum, sendMsg.clItem.siItemNum, USEDAYDISPLAY(pRecvMsg->clItem), sendMsg.clItem.GetDurability(), sendMsg.clItem.GetMaxDurability(), LOGITEMDISPLAY(pRecvMsg->clItem)
 			);
 		sDBLogMsg_QueryString LogMsg("WennyOldMan StgToInv", pRecvMsg->siPersonID, NULL, pRecvMsg->clItem.siUnique, log);
@@ -2267,10 +2267,10 @@ void DBGameProtocol::WennyOldManMoveStgToInv()
 
 void DBGameProtocol::BuyRecommendProduct()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_BuyRecommendProduct *pRecvMsg = (sDBRequest_BuyRecommendProduct *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResonse_BuyRecommendProduct sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_BUYRECOMMENDPRODUCT;
@@ -2320,10 +2320,10 @@ void DBGameProtocol::BuyRecommendProduct()
 
 void DBGameProtocol::ExchangeItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_ExchangeItem *pRecvMsg = (sDBRequest_ExchangeItem *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_ExchangeItem sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_EXCHANGEITEM;
@@ -2362,7 +2362,7 @@ void DBGameProtocol::ExchangeItem()
 	{
 		{
 			char log[512] = "";
-			sprintf(log, "InvPos = %d, ItemNum = %d, UseDay = %02d%02d%02d/%02dÀÏ, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+			sprintf(log, "InvPos = %d, ItemNum = %d, UseDay = %02d%02d%02d/%02dì¼, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 				, sendMsg.siItemPos, sendMsg.clItem.siItemNum, USEDAYDISPLAY(sendMsg.clItem), LOGITEMDISPLAY(sendMsg.clItem), ELEMENTDISPLAY(sendMsg.clItem)
 				);
 			sDBLogMsg_QueryString LogMsg("Exchange Item From", pRecvMsg->siPersonID, NULL, sendMsg.clItem.siUnique, log);
@@ -2370,7 +2370,7 @@ void DBGameProtocol::ExchangeItem()
 		}
 		{
 			char log[512] = "";
-			sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dÀÏ, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+			sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dì¼, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 				, sendMsg.siItemPos, sendMsg.clChangedItem.siItemNum, USEDAYDISPLAY(sendMsg.clChangedItem), LOGITEMDISPLAY(sendMsg.clChangedItem), ELEMENTDISPLAY(sendMsg.clChangedItem)
 				);
 			sDBLogMsg_QueryString LogMsg("Exchange Item To", pRecvMsg->siPersonID, NULL, sendMsg.clChangedItem.siUnique, log);
@@ -2381,10 +2381,10 @@ void DBGameProtocol::ExchangeItem()
 
 void DBGameProtocol::OpenTreasureBox()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_OpenTreasureBox *pRecvMsg = (sDBRequest_OpenTreasureBox *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_OpenTreasureBox sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_OPENTREASUREBOX;
@@ -2459,7 +2459,7 @@ void DBGameProtocol::OpenTreasureBox()
 	{
 		{
 			char log[512] = "";
-			sprintf(log, "InvPos = %d, ItemNum = %d, UseDay = %02d%02d%02d/%02dÀÏ, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+			sprintf(log, "InvPos = %d, ItemNum = %d, UseDay = %02d%02d%02d/%02dì¼, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 				, sendMsg.siItemPos, sendMsg.clItem.siItemNum, USEDAYDISPLAY(sendMsg.clItem), LOGITEMDISPLAY(sendMsg.clItem), ELEMENTDISPLAY(sendMsg.clItem)
 				);
 			sDBLogMsg_QueryString LogMsg("TreasureBox Open Used", pRecvMsg->siPersonID, NULL, sendMsg.clItem.siUnique, log);
@@ -2469,7 +2469,7 @@ void DBGameProtocol::OpenTreasureBox()
 		if(pRecvMsg->clToItem1.siUnique != 0)
 		{
 			char log[512] = "";
-			sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dÀÏ, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+			sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dì¼, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 				, sendMsg.siToItemPos1, sendMsg.clToItem1.siItemNum, USEDAYDISPLAY(sendMsg.clToItem1), LOGITEMDISPLAY(sendMsg.clToItem1), ELEMENTDISPLAY(sendMsg.clToItem1)
 				);
 			sDBLogMsg_QueryString LogMsg("TreasureBox Open Maked", pRecvMsg->siPersonID, NULL, sendMsg.clToItem1.siUnique, log);
@@ -2479,7 +2479,7 @@ void DBGameProtocol::OpenTreasureBox()
 		if(pRecvMsg->clToItem2.siUnique != 0)
 		{
 			char log[512] = "";
-			sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dÀÏ, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+			sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dì¼, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 				, sendMsg.siToItemPos2, sendMsg.clToItem2.siItemNum, USEDAYDISPLAY(sendMsg.clToItem2), LOGITEMDISPLAY(sendMsg.clToItem2), ELEMENTDISPLAY(sendMsg.clToItem2)
 				);
 			sDBLogMsg_QueryString LogMsg("TreasureBox Open Maked", pRecvMsg->siPersonID, NULL, sendMsg.clToItem2.siUnique, log);
@@ -2490,10 +2490,10 @@ void DBGameProtocol::OpenTreasureBox()
 
 void DBGameProtocol::EnchantUseDayPlus()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_EnchantUseDayPlus *pRecvMsg = (sDBRequest_EnchantUseDayPlus *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_EnchantUseDayPlus sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_ENCHANT_USEDAYPLUS;
@@ -2532,7 +2532,7 @@ void DBGameProtocol::EnchantUseDayPlus()
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dÀÏ, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+		sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dì¼, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 			, sendMsg.siOutputPos, sendMsg.clItem.siItemNum, USEDAYDISPLAY(sendMsg.clItem), LOGITEMDISPLAY(sendMsg.clItem), ELEMENTDISPLAY(sendMsg.clItem)
 			);
 		sDBLogMsg_QueryString LogMsg("Enchant UseDay Plus", pRecvMsg->siPersonID, NULL, pRecvMsg->clItem.siUnique, log);
@@ -2542,7 +2542,7 @@ void DBGameProtocol::EnchantUseDayPlus()
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dÀÏ, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+		sprintf(log, "InvPos = %d, UseDay = %02d%02d%02d/%02dì¼, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 			, sendMsg.siOutputMaterialPos, sendMsg.clMaterialItem.siItemNum, USEDAYDISPLAY(sendMsg.clMaterialItem), LOGITEMDISPLAY(sendMsg.clMaterialItem), ELEMENTDISPLAY(sendMsg.clMaterialItem)
 			);
 		sDBLogMsg_QueryString LogMsg("Enchant UseDay Plus Used", pRecvMsg->siPersonID, NULL, sendMsg.clMaterialItem.siUnique, log);
@@ -2552,10 +2552,10 @@ void DBGameProtocol::EnchantUseDayPlus()
 
 void DBGameProtocol::SystemRewardList()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_SystemRewardList *pRecvMsg = (sDBRequest_SystemRewardList *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_SystemRewardList sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_SYSTEMREWARDLIST;
@@ -2565,7 +2565,7 @@ void DBGameProtocol::SystemRewardList()
 	SI32 siCount = 0;
 	SI32 siMAX_SYSTEMREWARD_LIST = MAX_SYSTEMREWARD_LIST;
 	
-	// [Á¾È£_NHN->NDOORS] ÆÃÆÃ ¾ÆÀÌÅÛ °ü·Ã ¿äÃ»ÆäÀÌÁö
+	// [ì¢…í˜¸_NHN->NDOORS] íŒ…íŒ… ì•„ì´í…œ ê´€ë ¨ ìš”ì²­í˜ì´ì§€
 	SI32 siCurrentIndex = 0;
 	SI32 siMaxIndex = 0;
 
@@ -2605,10 +2605,10 @@ void DBGameProtocol::SystemRewardList()
 
 void DBGameProtocol::RecieveSystemReward()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_RecieveSystemReward *pRecvMsg = (sDBRequest_RecieveSystemReward *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_RecieveSystemReward sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_RECIEVESYSTEMREWARD;
@@ -2641,7 +2641,7 @@ void DBGameProtocol::RecieveSystemReward()
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "ReceiveMoney = %I64d, AfterMoney = %I64d, InvPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dÀÏ, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+		sprintf(log, "ReceiveMoney = %I64d, AfterMoney = %I64d, InvPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dì¼, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 			, sendMsg.clInfo.m_siMoney, sendMsg.siMoney
 			, sendMsg.siItemPos, sendMsg.clItem.siItemNum, USEDAYDISPLAY(sendMsg.clItem), LOGITEMDISPLAY(sendMsg.clItem), ELEMENTDISPLAY(sendMsg.clItem)
 			);
@@ -2652,10 +2652,10 @@ void DBGameProtocol::RecieveSystemReward()
 
 void DBGameProtocol::GiveSystemReward()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_GiveSystemReward *pRecvMsg = (sDBRequest_GiveSystemReward *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_GiveSystemReward sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_GIVESYSTEMREWARD;
@@ -2693,7 +2693,7 @@ void DBGameProtocol::GiveSystemReward()
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
-		sprintf(log, "GiveMoney = %I64d, Amount = %d, UseDay = %02d%02d%02d/%02dÀÏ, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
+		sprintf(log, "GiveMoney = %I64d, Amount = %d, UseDay = %02d%02d%02d/%02dì¼, 0x%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X, Element = %d/%d"
 			, pRecvMsg->clInfo.m_siMoney
 			, pRecvMsg->clInfo.m_clItem.siItemNum, USEDAYDISPLAY(pRecvMsg->clInfo.m_clItem), LOGITEMDISPLAY(pRecvMsg->clInfo.m_clItem), ELEMENTDISPLAY(pRecvMsg->clInfo.m_clItem)
 			);
@@ -2704,10 +2704,10 @@ void DBGameProtocol::GiveSystemReward()
 
 void DBGameProtocol::SpaceBoxList()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Space_Box_List *pRecvMsg = (sDBRequest_Space_Box_List *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Space_Box_List sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_SPACE_BOX_ITEM_LIST;
@@ -2748,10 +2748,10 @@ void DBGameProtocol::SpaceBoxList()
 
 void DBGameProtocol::SpaceBoxMoveItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Move_Item *pRecvMsg = (sDBRequest_Move_Item *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Move_Item sendMsg;
 
 	char szProc[512];
@@ -2808,7 +2808,7 @@ void DBGameProtocol::SpaceBoxMoveItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
@@ -2835,10 +2835,10 @@ void DBGameProtocol::SpaceBoxMoveItem()
 
 void DBGameProtocol::ChangeEnchant()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_ChangeEnchant *pRecvMsg = (sDBRequest_ChangeEnchant *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_ChangeEnchant sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_CHANGEENCHANT;
@@ -2881,10 +2881,10 @@ void DBGameProtocol::ChangeEnchant()
 
 void DBGameProtocol::ArtifactInventoryList()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Artifact_InventoryList *pRecvMsg = (sDBRequest_Artifact_InventoryList *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Artifact_InventoryList sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_ARTIFACT_INVENTORYLIST;
@@ -2918,10 +2918,10 @@ void DBGameProtocol::ArtifactInventoryList()
 
 void DBGameProtocol::ArtifactSaveInventory()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Artifact_SaveInventory *pRecvMsg = (sDBRequest_Artifact_SaveInventory *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Artifact_SaveInventory sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_ARTIFACT_SAVEINVENTORY;
@@ -2933,7 +2933,7 @@ void DBGameProtocol::ArtifactSaveInventory()
 	sendMsg.siWennyPercent = pRecvMsg->siWennyPercent;
 	sendMsg.siResolutionRate = pRecvMsg->siResolutionRate;
 
-	// PCK : ·Î±×¿ë Ãß°¡
+	// PCK : ë¡œê·¸ìš© ì¶”ê°€
 	sendMsg.clUseItem_Log.Set(&pRecvMsg->clUseItem);
 
 	SI16 siPos;
@@ -2977,17 +2977,17 @@ void DBGameProtocol::ArtifactSaveInventory()
 
 void DBGameProtocol::ArtifactMoveItemStgToInv()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Artifact_MoveItemStgToInv *pRecvMsg = (sDBRequest_Artifact_MoveItemStgToInv *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Artifact_MoveItemStgToInv sendMsg;
 
 	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_ARTIFACT_MOVEITEMSTGTOINV;
 	sendMsg.packetHeader.usSize = sizeof( sendMsg );
 	sendMsg.usCharID = pRecvMsg->usCharID;
 
-	// PCK : ·Î±×¿ë ÆĞÅ¶ Ãß°¡
+	// PCK : ë¡œê·¸ìš© íŒ¨í‚· ì¶”ê°€
 	sendMsg.clMoveItem.Set(&pRecvMsg->clItem);
 
 	// DB Query
@@ -3015,10 +3015,10 @@ void DBGameProtocol::ArtifactMoveItemStgToInv()
 
 void DBGameProtocol::ArtifactMixture()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Artifact_Mixture *pRecvMsg = (sDBRequest_Artifact_Mixture *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Artifact_Mixture sendMsg;
 
 	sendMsg.m_packetHeader.usCmd = DBMSG_RESPONSE_ARTIFACT_MIXTURE;
@@ -3071,10 +3071,10 @@ void DBGameProtocol::ArtifactMixture()
 
 void DBGameProtocol::ArtifactRemove()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Artifact_Remove *pRecvMsg = (sDBRequest_Artifact_Remove *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Artifact_Remove sendMsg;
 
 	sendMsg.m_packetHeader.usCmd = DBMSG_RESPONSE_ARTIFACT_REMOVE;
@@ -3140,10 +3140,10 @@ void DBGameProtocol::ArtifactRemove()
 
 void DBGameProtocol::ArtifactSlot_Create()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Artifact_Slot_Create *pRecvMsg = (sDBRequest_Artifact_Slot_Create *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Artifact_Slot_Create sendMsg;
 
 	sendMsg.m_packetHeader.usCmd = DBMSG_RESPONSE_ARTIFACT_SLOT_CREATE;
@@ -3189,10 +3189,10 @@ void DBGameProtocol::ArtifactSlot_Create()
 
 void DBGameProtocol::SpaceBoxUseItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_Use_SpaceBox_Item *pRecvMsg = (sDBRequest_Use_SpaceBox_Item *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Use_SpaceBox_Item sendMsg;
 
 	bool siType;
@@ -3250,10 +3250,10 @@ void DBGameProtocol::SpaceBoxUseItem()
 
 void DBGameProtocol::SummonPushItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_SummonPushItem *pRecvMsg = (sDBRequest_SummonPushItem*)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_SummonPushItem sendMsg;
 
 
@@ -3304,11 +3304,11 @@ void DBGameProtocol::SummonPushItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if ( sendMsg.m_siResult == 1 )
 	{
 		char log[512] = "";
-		sprintf(log, "Result = %d, SummonID = %d, FromItemPos = %d, ToItemPos = %d, Amount = %d, LeftFromItemNum = %d, LeftFromUseDay = %02d%02d%02d/%02dÀÏ, LeftFromElement = %d/%d, LeftToItemNum = %d, LeftToUseDay = %02d%02d%02d/%02dÀÏ, LeftToElement = %d/%d, PileSwitch = %d"
+		sprintf(log, "Result = %d, SummonID = %d, FromItemPos = %d, ToItemPos = %d, Amount = %d, LeftFromItemNum = %d, LeftFromUseDay = %02d%02d%02d/%02dì¼, LeftFromElement = %d/%d, LeftToItemNum = %d, LeftToUseDay = %02d%02d%02d/%02dì¼, LeftToElement = %d/%d, PileSwitch = %d"
 			, siResult, sendMsg.m_siSummonID, sendMsg.m_siFromItemPos, sendMsg.m_siToItemPos
 			, pRecvMsg->m_clFromItem.siItemNum, sendMsg.m_clFromItem.siItemNum, USEDAYDISPLAY(sendMsg.m_clFromItem), ELEMENTDISPLAY(sendMsg.m_clFromItem), sendMsg.m_clToItem.siItemNum, USEDAYDISPLAY(sendMsg.m_clToItem), ELEMENTDISPLAY(sendMsg.m_clToItem)
 			, pRecvMsg->m_bFromItemPileSwitch
@@ -3321,10 +3321,10 @@ void DBGameProtocol::SummonPushItem()
 
 void DBGameProtocol::SummonPopItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_SummonPopItem *pRecvMsg = (sDBRequest_SummonPopItem*)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_SummonPopItem sendMsg;
 
 
@@ -3374,11 +3374,11 @@ void DBGameProtocol::SummonPopItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if ( sendMsg.m_siResult == 1 )
 	{
 		char log[512] = "";
-		sprintf(log, "Result = %d, SummonID = %d, FromItemPos = %d, ToItemPos = %d, Amount = %d, LeftFromItemNum = %d, LeftFromUseDay = %02d%02d%02d/%02dÀÏ, LeftFromElement = %d/%d, LeftToItemNum = %d, LeftToUseDay = %02d%02d%02d/%02dÀÏ, LeftToElement = %d/%d, PileSwitch = %d"
+		sprintf(log, "Result = %d, SummonID = %d, FromItemPos = %d, ToItemPos = %d, Amount = %d, LeftFromItemNum = %d, LeftFromUseDay = %02d%02d%02d/%02dì¼, LeftFromElement = %d/%d, LeftToItemNum = %d, LeftToUseDay = %02d%02d%02d/%02dì¼, LeftToElement = %d/%d, PileSwitch = %d"
 			, siResult, sendMsg.m_siSummonID, sendMsg.m_siFromItemPos, sendMsg.m_siToItemPos
 			, pRecvMsg->m_clFromItem.siItemNum, sendMsg.m_clFromItem.siItemNum, USEDAYDISPLAY(sendMsg.m_clFromItem), ELEMENTDISPLAY(sendMsg.m_clFromItem), sendMsg.m_clToItem.siItemNum, USEDAYDISPLAY(sendMsg.m_clToItem), ELEMENTDISPLAY(sendMsg.m_clToItem)
 			, pRecvMsg->m_bFromItemPileSwitch
@@ -3391,10 +3391,10 @@ void DBGameProtocol::SummonPopItem()
 
 void DBGameProtocol::SummonUseItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_SummonUseItem *pRecvMsg = (sDBRequest_SummonUseItem*)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_SummonUseItem sendMsg;
 
 	sendMsg.m_packetHeader.usCmd	= DBMSG_RESPONSE_SUMMONUSEITEM;
@@ -3428,11 +3428,11 @@ void DBGameProtocol::SummonUseItem()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if ( sendMsg.m_siResult == 1 )
 	{
 		char log[512] = "";
-		sprintf(log, "Reason = %d, SummonID = %d, ItemPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dÀÏ, Element = %d/%d, LeftItemNum = %d"
+		sprintf(log, "Reason = %d, SummonID = %d, ItemPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dì¼, Element = %d/%d, LeftItemNum = %d"
 			, sendMsg.m_siUseReason, sendMsg.m_siSummonID , pRecvMsg->m_siItemPos, siItemNum, USEDAYDISPLAY(pRecvMsg->m_clItem), ELEMENTDISPLAY(pRecvMsg->m_clItem), sendMsg.m_clItem.siItemNum
 			);
 		sDBLogMsg_QueryString LogMsg( "SummmonUse Item", sendMsg.m_siPersonID, NULL, pRecvMsg->m_clItem.siUnique, log);
@@ -3442,10 +3442,10 @@ void DBGameProtocol::SummonUseItem()
 
 void DBGameProtocol::SummonItem_StatusChange()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_SummonItem_StatusChange *pRecvMsg = (sDBRequest_SummonItem_StatusChange*)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_SummonItem_StatusChange sendMsg;
 
 	sendMsg.m_packetHeader.usCmd	= DBMSG_RESPONSE_SUMMONITEM_STATUSCHANGE;
@@ -3482,11 +3482,11 @@ void DBGameProtocol::SummonItem_StatusChange()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	// ·Î±× ÀÛ¼º
+	// ë¡œê·¸ ì‘ì„±
 	if ( sendMsg.m_siResult == 1 )
 	{
 		char log[512] = "";
-		sprintf(log, "Reason = %d, SummonID = %d, ItemPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dÀÏ, Element = %d/%d, LeftItemNum = %d"
+		sprintf(log, "Reason = %d, SummonID = %d, ItemPos = %d, Amount = %d, UseDay = %02d%02d%02d/%02dì¼, Element = %d/%d, LeftItemNum = %d"
 			, sendMsg.m_siReason, sendMsg.m_siSummonID , pRecvMsg->m_siItemPos, pRecvMsg->m_clItem.siItemNum, USEDAYDISPLAY(pRecvMsg->m_clItem), ELEMENTDISPLAY(pRecvMsg->m_clItem), sendMsg.m_clItem.siItemNum
 			);
 		sDBLogMsg_QueryString LogMsg( "SummmonItem StatusChange", sendMsg.m_siPersonID, NULL, pRecvMsg->m_clItem.siUnique, log);
@@ -3497,10 +3497,10 @@ void DBGameProtocol::SummonItem_StatusChange()
 
 void DBGameProtocol::RepairItem()
 {
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_RepairItem *pRecvMsg = (sDBRequest_RepairItem*)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_RepairItem sendMsg;
 
 	sendMsg.m_packetHeader.usCmd	= DBMSG_RESPONSE_REPAIRITEM;
@@ -3541,8 +3541,8 @@ void DBGameProtocol::RepairItem()
 	if( sendMsg.m_siResult == 1 )
 	{
 		BEGIN_NEXTRECORDSET()
-			/* ¼Ò¸ğµÈ ¹°Ç°ÀÇ °á°ú Ã³¸® */
-			// º¸³¾ ÆĞÅ¶
+			/* ì†Œëª¨ëœ ë¬¼í’ˆì˜ ê²°ê³¼ ì²˜ë¦¬ */
+			// ë³´ë‚¼ íŒ¨í‚·
 			sDBResponse_InputItemToPerson sendMsg2;
 			
 			sendMsg2.packetHeader.usCmd = DBMSG_RESPONSE_INPUTITEMTOPERSON;
@@ -3563,7 +3563,7 @@ void DBGameProtocol::RepairItem()
 
 				sendMsg2.clInputedItem.Init();
 				sendMsg2.clInputedItem.siUnique = sendMsg2.clItem.siUnique;
-				sendMsg2.clInputedItem.siItemNum = siUsedNum;		// ³»±¸µµ ¼ö¸®½Ã ¼Ò¸ğµÈ °³¼ö·Î º¯°æ
+				sendMsg2.clInputedItem.siItemNum = siUsedNum;		// ë‚´êµ¬ë„ ìˆ˜ë¦¬ì‹œ ì†Œëª¨ëœ ê°œìˆ˜ë¡œ ë³€ê²½
 
 				// send
 				SendPacket( (BYTE *)&sendMsg2 );
@@ -3580,7 +3580,7 @@ void DBGameProtocol::AmberboxSelectItemList()
 {
 	sDBRequest_Amber_Box_Select_Item_List *pRecvMsg = (sDBRequest_Amber_Box_Select_Item_List *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Amber_Box_Select_Item_List sendMsg;
 
 	sendMsg.m_packetHeader.usCmd	= DBMSG_RESPONSE_AMBER_BOX_SELECT_ITEM_LIST;
@@ -3616,7 +3616,7 @@ void DBGameProtocol::AmberboxSelectItemAdd()
 {
 	sDBRequest_Amber_Box_Select_Item_Add *pRecvMsg = (sDBRequest_Amber_Box_Select_Item_Add*)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Amber_Box_Select_Item_List sendMsg;
 
 	sendMsg.m_packetHeader.usCmd	= DBMSG_RESPONSE_AMBER_BOX_SELECT_ITEM_LIST;
@@ -3653,7 +3653,7 @@ void DBGameProtocol::AmberboxSelectItemGet()
 {
 	sDBRequest_Amber_Box_Select_Item_Get *pRecvMsg = (sDBRequest_Amber_Box_Select_Item_Get*)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_Amber_Box_Select_Item_Get sendMsg;
 
 	sendMsg.m_packetHeader.usCmd	= DBMSG_RESPONSE_AMBER_BOX_SELECT_ITEM_GET;
@@ -3703,17 +3703,17 @@ void DBGameProtocol::NewSelectBoxItemGet()
 	// rsp_PersonItemReplace
 
 
-	// ¹ŞÀº ÆĞÅ¶
+	// ë°›ì€ íŒ¨í‚·
 	sDBRequest_NewSelectBox_Item_Get *pRecvMsg = (sDBRequest_NewSelectBox_Item_Get *)m_pPacket;
 
-	// º¸³¾ ÆĞÅ¶
+	// ë³´ë‚¼ íŒ¨í‚·
 	sDBResponse_NewSelectBox_Item_Get sendMsg;
 	sendMsg.m_packetHeader.usCmd	= DBMSG_RESPONSE_NEWSELECTBOX_ITEM_GET;
 	sendMsg.m_packetHeader.usSize	= sizeof(sendMsg);
 	sendMsg.m_uiCharID				= pRecvMsg->m_uiCharID;
 	sendMsg.m_siSelectIndex			= pRecvMsg->m_siSelectIndex;
 	sendMsg.m_siCanNotice			= pRecvMsg->m_siCanNotice;
-	// ·Î±×³ª °¢Á¾ ¸Ş½ÃÁö¿ë
+	// ë¡œê·¸ë‚˜ ê°ì¢… ë©”ì‹œì§€ìš©
 	sendMsg.m_clUseItem.Set( &pRecvMsg->m_clBoxItem );
 	sendMsg.m_clToItem.Set( &pRecvMsg->m_clGetItem );
 

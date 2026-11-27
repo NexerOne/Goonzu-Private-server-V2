@@ -11,7 +11,7 @@
 #include "../CommonLogic/MsgType.h"
 
 extern cltCommonLogic* pclClient;
-extern gsiResolution;
+extern SI32 gsiResolution;
 
 
 CMiniGameDlg::CMiniGameDlg() :CDialogController()

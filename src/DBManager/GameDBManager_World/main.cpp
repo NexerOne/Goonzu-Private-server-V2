@@ -17,9 +17,10 @@
 
 #include "HanGameBillingProcess/NHanGameBillingProcess.h"
 
-#include "..\..\GoonzuWorld\Common\Item\ItemCommon\cltItem.h"		// ¾ÆÀÌÅÛ Çì´õ. 
+#include "..\..\GoonzuWorld\Common\Item\ItemCommon\cltItem.h"		// ì•„ì´í…œ í—¤ë”. 
 
-// [Á¾È£_NHN->NDOORS] ºô¸µ ¸ğµâ
+#ifdef _KOREA
+// [ì¢…í˜¸_NHN->NDOORS] ë¹Œë§ ëª¨ë“ˆ
 #include <objbase.h>
 #import "bxpgincli.tlb" named_guids
 #import "bxPGCLI.tlb" named_guids
@@ -29,6 +30,7 @@ using namespace BXPGCLILib;
 
 IPGTXCli *g_pIPGTXCli;
 IIPGCli	*g_plPGCli;
+#endif
 
 #define LOGPORT		20002
 
@@ -77,23 +79,23 @@ char					g_logdbname[ 128 ];
 char					g_logdbid[ 128 ];
 char					g_logdbpw[ 128 ];
 
-// ÇÑ°ÔÀÓ ¼³Á¤ Á¤º¸ - ÀÏ¹İ ¼³Á¤
+// í•œê²Œì„ ì„¤ì • ì •ë³´ - ì¼ë°˜ ì„¤ì •
 //char					g_DBGW_ADDR[ 256 ];
 char					g_GameServerName[ 50 ];
 
-// ÇÑ°ÔÀÓ ¼³Á¤ Á¤º¸ - ºô¸µ ¼³Á¤ (µ¶ÀÏ(EUROPE)µµ µ¿ÀÏÇÏ°Ô »ç¿ë)
+// í•œê²Œì„ ì„¤ì • ì •ë³´ - ë¹Œë§ ì„¤ì • (ë…ì¼(EUROPE)ë„ ë™ì¼í•˜ê²Œ ì‚¬ìš©)
 char					g_BillingServerIP[ 256 ];
 UI16					g_BillingServerPort;
 UI32					g_BillingTimeOut;
 
-// ÇÑ°ÔÀÓ ¼³Á¤ Á¤º¸ - ºô¸µ ¸ğµå
+// í•œê²Œì„ ì„¤ì • ì •ë³´ - ë¹Œë§ ëª¨ë“œ
 SI32					g_BillingMode;
 
 char					g_szServiceArea[12];
 char					g_szServiceMode[8];
 
 //--------------------------------------------------------------------------------------------------
-// MINI DUMP - by LEEKH 2007.11.15 - ¾ÆÆ²¶õÆ¼Ä«ÆÀ¿¡¼­ °¡¸£ÃÄÁØ ´ıÇÁ »ı¼º
+// MINI DUMP - by LEEKH 2007.11.15 - ì•„í‹€ë€í‹°ì¹´íŒ€ì—ì„œ ê°€ë¥´ì³ì¤€ ë¤í”„ ìƒì„±
 //--------------------------------------------------------------------------------------------------
 #if defined (USE_MINIDUMP)
 
@@ -143,7 +145,7 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 
 			if ( true )
 			{
-				// ÀúÀåÆÄÀÏ¸í ¼ÂÆÃ
+				// ì €ì¥íŒŒì¼ëª… ì…‹íŒ…
 				SYSTEMTIME st_Time;
 				GetLocalTime(&st_Time);
 
@@ -156,7 +158,7 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 			HANDLE hFile = NULL;
 			if(_tcslen(szDumpFileName) > 0)
 			{
-				// ´ıÇÁÆÄÀÏ »ı¼º
+				// ë¤í”„íŒŒì¼ ìƒì„±
 				hFile = ::CreateFile( szDumpFileName, 
 					GENERIC_WRITE, 
 					FILE_SHARE_WRITE, 
@@ -189,7 +191,7 @@ LONG MiniDumper::TopLevelFilter( struct _EXCEPTION_POINTERS* exceptioninfo )
 
 void SendLogMsg( sPacketHeader *pPacket )
 {
-	// New·Î±×·Î ÀÎÇØ ±âÁ¸·Î±×´Â º¸³»Áö ¾ÊÀ½
+	// Newë¡œê·¸ë¡œ ì¸í•´ ê¸°ì¡´ë¡œê·¸ëŠ” ë³´ë‚´ì§€ ì•ŠìŒ
 	if ( DBLOGMSG_QUERYSTRING == pPacket->usCmd )
 	{
 		return;
@@ -227,7 +229,7 @@ void GetHanGameInfo()
 	fclose(fp);
 
 	//------------------------------------------------------------------------
-	// ±âº»°ª ¼³Á¤ - ÇÊ¿äÇÑ °æ¿ì¸¸ Ãß°¡ÇÑ´Ù.
+	// ê¸°ë³¸ê°’ ì„¤ì • - í•„ìš”í•œ ê²½ìš°ë§Œ ì¶”ê°€í•œë‹¤.
 	//------------------------------------------------------------------------
 	if(g_BillingMode == HANGAME_BILLINGMODE_NONE)		g_BillingMode = HANGAME_BILLINGMODE_SOCKET;
 	//------------------------------------------------------------------------
@@ -265,7 +267,7 @@ void InitServer( UI16 usGameServerListenPort, char *szDBIP, char *szDatabase, ch
 
 	if( bLogDB ) {
 	
-		// MasterServer¿¡¼­ LogDBÁ¤º¸¸¦ °¡Á®¿Â´Ù.
+		// MasterServerì—ì„œ LogDBì •ë³´ë¥¼ ê°€ì ¸ì˜¨ë‹¤.
 		g_dbLogProtocol.Init( LOGPORT, szLogDBIP, szLogDatabase, szLogUserID, szLogUserPW, szLogProcudure );
 
 		g_dbLogProtocol.CreateThread();
@@ -287,7 +289,7 @@ void main()
 
 	bLogDB = TRUE;
 
-    // ÇÑ°ÔÀÓ ¼­ºñ½º¿ë ¼³Á¤ÆÄÀÏ ÀĞ±â
+    // í•œê²Œì„ ì„œë¹„ìŠ¤ìš© ì„¤ì •íŒŒì¼ ì½ê¸°
 	//GetHanGameInfo();
 
 	if( bLogDB ) g_dbLogProcess.Init( "127.0.0.1", LOGPORT );		
@@ -410,7 +412,7 @@ void main()
 }
 
 
-// ÄÜ¼Ö Ãâ·Â ÇÔ¼ö
+// ì½˜ì†” ì¶œë ¥ í•¨ìˆ˜
 void WriteConsole( HANDLE hConsole, int x, int y, char *str, ... )
 {
 	DWORD dwWritten;

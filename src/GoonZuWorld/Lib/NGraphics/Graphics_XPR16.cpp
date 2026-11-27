@@ -10,18 +10,18 @@
 #include <memory.h>
 #include <wchar.h>
 
-// »ı¼ºÀÚ
+// ìƒì„±ì
 XPR16::XPR16() : m_ppImage( NULL ), m_siFontNum( 0 ), m_siXSize( 0 ), m_siYSize( 0 ), m_colorkey( 0 )
 {
 }
 
-// ¼Ò¸êÀÚ
+// ì†Œë©¸ì
 XPR16::~XPR16()
 {
 	Destroy();
 }
 
-// Á¦°ÅÇÔ¼ö 
+// ì œê±°í•¨ìˆ˜ 
 void XPR16::Destroy()
 {
 	m_siFontNum = 0;
@@ -37,12 +37,12 @@ void XPR16::Destroy()
 	NDelete_Array( m_ppImage );
 }
 
-// ÆÄÀÏ·Îµù 
+// íŒŒì¼ë¡œë”© 
 bool XPR16::LoadFromSpr16( TCHAR *szFilename )
 {
 	Destroy();
 
-	// ÀÛ¾÷¿ë ¹öÆÛ
+	// ì‘ì—…ìš© ë²„í¼
 	RGB16	*pSrcImage = NULL;
 	RGB16	*pEncodeImage = NULL;
 	
@@ -52,41 +52,41 @@ bool XPR16::LoadFromSpr16( TCHAR *szFilename )
 
 	if( GP.LoadSprFromFile( szFilename, &spr ) == FALSE ) return false;
 
-	// ÆùÆ® °³¼ö, x size, y size ¼³Á¤ 
+	// í°íŠ¸ ê°œìˆ˜, x size, y size ì„¤ì • 
 	m_siFontNum = spr.GetImageNum();
 	m_siXSize = spr.GetXSize();
 	m_siYSize = spr.GetYSize();
 
 
-	// Åõ¸í»ö ¼³Á¤
+	// íˆ¬ëª…ìƒ‰ ì„¤ì •
 	m_colorkey = spr.pal[ COLOR_TRANS ];
 
-	// ÆùÆ® °³¼ö ¸¸Å­ ÀÌ¹ÌÁö Æ÷ÀÎÅÍ »ı¼º
+	// í°íŠ¸ ê°œìˆ˜ ë§Œí¼ ì´ë¯¸ì§€ í¬ì¸í„° ìƒì„±
 	m_ppImage = new RGB16*[ m_siFontNum ];
 	if(m_ppImage == NULL)		return false;
 
-	// pSrcImage »ı¼º
+	// pSrcImage ìƒì„±
 	pSrcImage = new RGB16[ m_siXSize * m_siYSize ];
 	if(pSrcImage == NULL)		return false;
 
-	// pEncodeImage »ı¼º
+	// pEncodeImage ìƒì„±
 	pEncodeImage = new RGB16[ m_siXSize * m_siYSize * 2 ];
 	if(pEncodeImage == NULL)		return false;
 
-	// pSrcImageÃÊ±âÈ­ ( 2¹ÙÀÌÆ® ´ÜÀ§ memset )
-	wmemset( pSrcImage, m_colorkey, m_siXSize * m_siYSize );
+	// pSrcImageì´ˆê¸°í™” ( 2ë°”ì´íŠ¸ ë‹¨ìœ„ memset )
+	wmemset( reinterpret_cast<wchar_t*>(pSrcImage), static_cast<wchar_t>(m_colorkey), m_siXSize * m_siYSize );
 	
-	// g_graphicsÀÇ pitch ¹× imageÀ§Ä¡ º¸°ü
+	// g_graphicsì˜ pitch ë° imageìœ„ì¹˜ ë³´ê´€
 	long pitch = g_graphics.m_lPitch;
 	void* pImage = g_graphics.m_pImage;
 
 	g_graphics.m_lPitch = m_siXSize << 1;
 	g_graphics.m_pImage = pSrcImage;
 
-	// ÆùÆ® °³¼ö ¸¸Å­ ¹İº¹
+	// í°íŠ¸ ê°œìˆ˜ ë§Œí¼ ë°˜ë³µ
 	for( int i = 0; i < m_siFontNum; ++i )
 	{
-		// pSrcImage¿¡ Ãâ·Â
+		// pSrcImageì— ì¶œë ¥
 		if( spr.header.iEncodeType == 0 ) {
 			GP.PutSpr(&spr, 0, 0, i );
 		} else {
@@ -94,20 +94,20 @@ bool XPR16::LoadFromSpr16( TCHAR *szFilename )
 				spr.GetXSize(), spr.GetYSize() );
 		}
 
-		// pSrcImage -> pEncodeImage XPR ÀÎÄÚµù
+		// pSrcImage -> pEncodeImage XPR ì¸ì½”ë”©
 		g_graphics.EncodeXpr( pEncodeImage, m_siXSize, m_siYSize, m_colorkey, &size );
 
-		// ÀÌ¹ÌÁö »ı¼º ¹× º¹»ç
+		// ì´ë¯¸ì§€ ìƒì„± ë° ë³µì‚¬
 	
 		m_ppImage[ i ] = new RGB16[ size >> 1 ];
 		if(m_ppImage[ i ])		memcpy( m_ppImage[ i ], pEncodeImage, size );
 	}
 
-	// g_graphicsÀÇ pitch ¹× imageÀ§Ä¡ º¹±¸
+	// g_graphicsì˜ pitch ë° imageìœ„ì¹˜ ë³µêµ¬
 	g_graphics.m_lPitch = pitch;
 	g_graphics.m_pImage = pImage;
 
-	// ÀÛ¾÷¿ë ¹öÆÛ ÇØÁ¦
+	// ì‘ì—…ìš© ë²„í¼ í•´ì œ
 	NDelete_Array( pSrcImage );
 	NDelete_Array( pEncodeImage );
 

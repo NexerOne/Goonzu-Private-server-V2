@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{51000C2D-F9CC-555E-BBA8-F03F96299909}</ProjectGuid>
+    <RootNamespace>LogDBManager</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)..\runtime\LogDBManager\</OutDir>
+    <IntDir>$(SolutionDir)..\build\$(ProjectName)\$(Configuration)\obj\</IntDir>
+    <TargetName>LogDBManager</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)..\runtime\LogDBManager\</OutDir>
+    <IntDir>$(SolutionDir)..\build\$(ProjectName)\$(Configuration)\obj\</IntDir>
+    <TargetName>LogDBManager</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_ENGLISH;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>../../NetworkLib/ITZNetLib;../../GoonZuWorld/Lib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+      <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ws2_32.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_ENGLISH;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>../../NetworkLib/ITZNetLib;../../GoonZuWorld/Lib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+      <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ws2_32.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="DBLogProtocol.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="ThreadRunning.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZEncrypt.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZListen.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZNetIOCP.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZNetworkThread.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZPerson.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZQList.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZRecvBuffer.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZSendBuffer.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZServer.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZSession.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZSessionManager.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZWinApp.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\NLZF.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf_c.c" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf_d.c" />
+    <ClCompile Include="..\..\RichODBC\ODBC\RichODBC.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="DBLogProtocol.h" />
+    <ClInclude Include="LogDB.h" />
+    <ClInclude Include="LogDBMsg.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\itzbase.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZEncrypt.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZList.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZListen.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZNetIOCP.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZNetwork.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZNetworkThread.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZObject.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZPerson.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZQList.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZQueue.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZRecvBuffer.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZSendBuffer.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZServer.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZSession.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZSessionFactory.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZSessionManager.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZWinApp.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\NLZF.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\libLZF\lzfP.h" />
+    <ClInclude Include="..\..\RichODBC\ODBC\RichODBC.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

@@ -13,7 +13,7 @@ class NMap;
 template<int T_MAXKEYLEN, class DataType>
 class NMapEntry
 {
-friend class NMap;
+friend class NMap<T_MAXKEYLEN, DataType>;
 
 public:
 	NMapEntry()		{	}
@@ -97,7 +97,7 @@ public:
 	}
 
 	// Key1=Value1;"Key2"="Value2";Key3 = Value3;Key4 = "Value 4"
-	// À§¿Í °°Àº µ¥ÀÌÅÍ¸¦ MAPÀ¸·Î ÀĞÀ½
+	// ìœ„ì™€ ê°™ì€ ë°ì´í„°ë¥¼ MAPìœ¼ë¡œ ì½ìŒ
 	virtual bool Parse( const TCHAR* pszString ) = 0;
 
 protected:
@@ -115,7 +115,7 @@ protected:
 		{
 			if( _istspace( pszString[nPtr] ) )
 			{
-				if( bQuotation )		// µû¿ÈÇ¥ ¾È¿¡ ÀÖ´Â °Í¸¸ ÀúÀåÇÑ´Ù.
+				if( bQuotation )		// ë”°ì˜´í‘œ ì•ˆì— ìˆëŠ” ê²ƒë§Œ ì €ì¥í•œë‹¤.
 				{
 					switch( CurrentData )
 					{
@@ -126,7 +126,7 @@ protected:
 			}
 			else if( pszString[nPtr] == '=' )
 			{
-				CurrentData = 1;	// ÀÌÈÄ´Â µ¥ÀÌÅÍ Ã³¸®
+				CurrentData = 1;	// ì´í›„ëŠ” ë°ì´í„° ì²˜ë¦¬
 			}
 			else if( pszString[nPtr] == '\"' )
 			{
@@ -136,9 +136,9 @@ protected:
 			{
 				(*this)[kKey] = EntryFromString(kBuf);
 
-				CurrentData = 0;	// ÀÌÈÄ´Â Å° Ã³¸®
-				kKey	= "";		// ÀÓ½Ã Å° ÃÊ±âÈ­
-				kBuf	= "";		// ÀÓ½Ã µ¥ÀÌÅÍ ÃÊ±âÈ­
+				CurrentData = 0;	// ì´í›„ëŠ” í‚¤ ì²˜ë¦¬
+				kKey	= "";		// ì„ì‹œ í‚¤ ì´ˆê¸°í™”
+				kBuf	= "";		// ì„ì‹œ ë°ì´í„° ì´ˆê¸°í™”
 			}
 			else
 			{

@@ -33,7 +33,7 @@
 #include "../../ninterface/NCommonMsgDlg/NCommonMsgDlg.h"
 
 extern cltCommonLogic* pclClient;
-extern gsiResolution;
+extern SI32 gsiResolution;
 extern	bool					bActiveSwitch;		
 
 CNNewItemMallDlg::CNNewItemMallDlg() : CDialogController()

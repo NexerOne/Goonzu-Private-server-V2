@@ -192,7 +192,7 @@ void CBrowser::CloseBrowser()
 }
 
 */
-STDMETHODCALLTYPE CBrowser::Invoke
+HRESULT STDMETHODCALLTYPE CBrowser::Invoke
 		(
 		DWebBrowserEvents2 * This,
 		/* [in] */ DISPID dispIdMember,

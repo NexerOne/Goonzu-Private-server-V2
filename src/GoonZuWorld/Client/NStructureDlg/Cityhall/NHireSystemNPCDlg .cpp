@@ -37,7 +37,7 @@ SI32					CNHireSystemNPCDlg::m_siCount;
 cltHiredNPCPayInfo		CNHireSystemNPCDlg::m_clHiredNPCPayInfo[ MAX_HIREDNPC_KIND_NUM ];
 BOOL					CNHireSystemNPCDlg::m_bUpdateNPCPaySwitch;
 
-static					hiretemp;
+static int				hiretemp;
 
 extern cltCommonLogic* pclClient;
 extern CJYLibFunction g_JYLibFunction;
@@ -115,12 +115,12 @@ void CNHireSystemNPCDlg::Set(cltStructureMngBasic *pclStructureManager)
 					TCHAR* pText1 = GetTxtFromMgr(5168);
 					TCHAR* pText2 = GetTxtFromMgr(5170);
 
-					// ¾ÈÁ¤±âÀÌ¹Ç·Î °í¿ëºñ¿ëÀÌ 0¿øÀÓ ±×¸®°í °í¿ë °¡´É ¸¶À» ·¹º§ÀÌ 0 ÀÓ
+					// ì•ˆì •ê¸°ì´ë¯€ë¡œ ê³ ìš©ë¹„ìš©ì´ 0ì›ì„ ê·¸ë¦¬ê³  ê³ ìš© ê°€ëŠ¥ ë§ˆì„ ë ˆë²¨ì´ 0 ì„
 					/*StringCchPrintf( buffer, 256, pText,
 							szexplain, TEXT("0"), 
 							0 pclClient->pclKindInfoSet->GetHireVillageLevel(siSystemNPCKind)*/
 
-					//KHY - 0816 - ¸¶À»·¹º§ »èÁ¦ (NPC°í¿ë°ü·Ã)
+					//KHY - 0816 - ë§ˆì„ë ˆë²¨ ì‚­ì œ (NPCê³ ìš©ê´€ë ¨)
 					StringCchPrintf( buffer, 256, pText,szexplain, TEXT("0"));				
 
 					StringCchPrintf( buffer2, 512, TEXT("%s\r\n%s\r\n\r\n%s"), pText1, pText2, buffer );
@@ -137,7 +137,7 @@ void CNHireSystemNPCDlg::Set(cltStructureMngBasic *pclStructureManager)
 					g_JYLibFunction.SetNumUnit( pay , buf, 64 );
 
 					TCHAR* pText = GetTxtFromMgr(1646);
-					//KHY - 0816 - ¸¶À»·¹º§ »èÁ¦ (NPC°í¿ë°ü·Ã)
+					//KHY - 0816 - ë§ˆì„ë ˆë²¨ ì‚­ì œ (NPCê³ ìš©ê´€ë ¨)
 					StringCchPrintf( buffer, 256, pText,szexplain, buf);
 					
 //							pclClient->pclKindInfoSet->GetHireVillageLevel(siSystemNPCKind));
@@ -194,7 +194,7 @@ void CNHireSystemNPCDlg::Create( /*cltStructureMngBasic *pclStructureManager*/ )
 	m_siCount = 0;
 	ZeroMemory( m_clHiredNPCPayInfo, sizeof( m_clHiredNPCPayInfo ) );
 
-	// NPC ±Ş¿© Á¤º¸ ¿äÃ» 
+	// NPC ê¸‰ì—¬ ì •ë³´ ìš”ì²­ 
 	{
 		cltMsg clMsg(GAMEMSG_REQUEST_NPCPAYMENT, 0 );
 		pclClient->pclCM->CR[1]->SendNetMsg((sPacketHeader*)&clMsg);				
@@ -202,7 +202,7 @@ void CNHireSystemNPCDlg::Create( /*cltStructureMngBasic *pclStructureManager*/ )
 
 	TCHAR buffer[256 ];
 
-	// ¸®½ºÆ® ÄÁÆ®·Ñ ÃÊ±âÈ­ 
+	// ë¦¬ìŠ¤íŠ¸ ì»¨íŠ¸ë¡¤ ì´ˆê¸°í™” 
 	
 
 	m_pNHireNPC_List->Clear();
@@ -212,7 +212,7 @@ void CNHireSystemNPCDlg::Create( /*cltStructureMngBasic *pclStructureManager*/ )
 	LVITEM lvi;
 
 	int width[] = { 42, 100, 130, 105 };
-//	TCHAR *text[] = { TEXT("¹øÈ£"), TEXT("ÀÌ¸§"), TEXT("¿¬ºÀ"), TEXT("°í¿ëÀÏ") };
+//	TCHAR *text[] = { TEXT("ë²ˆí˜¸"), TEXT("ì´ë¦„"), TEXT("ì—°ë´‰"), TEXT("ê³ ìš©ì¼") };
 
 	lvcol.mask = LVCF_FMT | LVCF_WIDTH | LVCF_TEXT | LVCF_SUBITEM;
 	lvcol.fmt = LVCFMT_LEFT;
@@ -282,7 +282,7 @@ void CNHireSystemNPCDlg::Create( /*cltStructureMngBasic *pclStructureManager*/ )
 	SI32 siPortraitFont;
 	pclClient->pclKindInfoSet->GetNPCImageFileAndFont(siSystemNPCKind, szPortrait, sizeof(szPortrait), &siPortraitFont);
 	m_pNHireNPC_Static1->SetFileName(szPortrait);
-	m_pNHireNPC_Static1->SetFontIndex(siPortraitFont);  //Ã³À½È­¸é Àå±İÀÌ·Î ¼ÂÆÃ
+	m_pNHireNPC_Static1->SetFontIndex(siPortraitFont);  //ì²˜ìŒí™”ë©´ ì¥ê¸ˆì´ë¡œ ì…‹íŒ…
 	
 
 	
@@ -327,7 +327,7 @@ void CNHireSystemNPCDlg::Action()
 		StringCchPrintf(buffer, 256, TEXT("%d"),lvi.iItem+1);
 		NHireNPCListBoxData.Set(0,buffer);
 
-		// NPC¸í
+		// NPCëª…
 		lvi.iSubItem = 1;
 
 		if( pclHiredNPC[ i ].siNPCKind == 0 ) 
@@ -363,7 +363,7 @@ void CNHireSystemNPCDlg::Action()
 
 			NHireNPCListBoxData.Set(1,lvi.pszText);
 
-			// ¿¬ºÀ
+			// ì—°ë´‰
 			gmPayment = pclHiredNPC[ i ].siMonthlyPay * 12;
 
 			g_JYLibFunction.SetNumUnit( gmPayment, buf, 256 );
@@ -373,7 +373,7 @@ void CNHireSystemNPCDlg::Action()
 
 			//SendDlgItemMessage( hDlg, IDC_LIST_HIREDNPC, LVM_SETITEM, 0, (LPARAM)&lvi );
 
-			// °í¿ëÀÏ
+			// ê³ ìš©ì¼
 			TCHAR* pText = GetTxtFromMgr(1644);
 			StringCchPrintf( buf, 256, pText, 
 				pclHiredNPC[ i ].clHireDate.uiYear,
@@ -471,12 +471,12 @@ void CALLBACK CNHireSystemNPCDlg::NHireSystemNPCDlgProc(UINT nEvent, int nContro
 										TCHAR* pText1 = GetTxtFromMgr(5168);
 										TCHAR* pText2 = GetTxtFromMgr(5170);
 
-										// ¾ÈÁ¤±âÀÌ¹Ç·Î °í¿ëºñ¿ëÀÌ 0¿øÀÓ
+										// ì•ˆì •ê¸°ì´ë¯€ë¡œ ê³ ìš©ë¹„ìš©ì´ 0ì›ì„
 										/*StringCchPrintf( buffer, 1024, pText,
 												szexplain, TEXT("0"), 
 												0 pclClient->pclKindInfoSet->GetHireVillageLevel(siSystemNPCKind)*/
 
-										//KHY - 0816 - ¸¶À»·¹º§ »èÁ¦ (NPC°í¿ë°ü·Ã)
+										//KHY - 0816 - ë§ˆì„ë ˆë²¨ ì‚­ì œ (NPCê³ ìš©ê´€ë ¨)
 										StringCchPrintf( buffer, sizeof(buffer), pText,szexplain, TEXT("0"));				
 
 										StringCchPrintf( buffer2, sizeof(buffer2), TEXT("%s\r\n%s\r\n\r\n%s"), pText1, pText2, buffer );
@@ -494,8 +494,8 @@ void CALLBACK CNHireSystemNPCDlg::NHireSystemNPCDlgProc(UINT nEvent, int nContro
 										g_JYLibFunction.SetNumUnit( gmPayment , buf, 64 );
 
 										TCHAR* pText = GetTxtFromMgr(1646);								
-										//KHY - 0816 - ¸¶À»·¹º§ »èÁ¦ (NPC°í¿ë°ü·Ã)
-										//[¼öÁ¤ : È²Áø¼º 2008. 1. 18 => ¹öÆÛ¸¦ »ç¿ëÇÏ´Â Å©±â¸¦ ÀÛ°ÔÇØ¼­ NPC ¼³¸íÀÌ Â©¸®´Â°Å]
+										//KHY - 0816 - ë§ˆì„ë ˆë²¨ ì‚­ì œ (NPCê³ ìš©ê´€ë ¨)
+										//[ìˆ˜ì • : í™©ì§„ì„± 2008. 1. 18 => ë²„í¼ë¥¼ ì‚¬ìš©í•˜ëŠ” í¬ê¸°ë¥¼ ì‘ê²Œí•´ì„œ NPC ì„¤ëª…ì´ ì§¤ë¦¬ëŠ”ê±°]
 										StringCchPrintf( buffer, sizeof(buffer), pText,szexplain, buf);
 //												pclClient->pclKindInfoSet->GetHireVillageLevel(siSystemNPCKind));
 
@@ -538,7 +538,7 @@ void CALLBACK CNHireSystemNPCDlg::NHireSystemNPCDlgProc(UINT nEvent, int nContro
 						index2=m_pNHireNPC_Combo->GetSelectedIndex();
 
 
-						// ¸¶À» °í¿ë ½½·Ô ¹øÈ£¸¦ ¾ò¾î¿Â´Ù 
+						// ë§ˆì„ ê³ ìš© ìŠ¬ë¡¯ ë²ˆí˜¸ë¥¼ ì–»ì–´ì˜¨ë‹¤ 
 
 						//index1 = SendDlgItemMessage( hDlg, IDC_LIST_HIREDNPC, LVM_GETNEXTITEM, (WPARAM)-1, LVNI_ALL | LVNI_SELECTED );
 
@@ -547,7 +547,7 @@ void CALLBACK CNHireSystemNPCDlg::NHireSystemNPCDlgProc(UINT nEvent, int nContro
 
 						if( index2 < 0 ) break;
 							
-						// npc ¸®½ºÆ®¿¡¼­ ¼±ÅÃµÈ ÀÌ¸§À» ¾ò¾î¿Â´Ù 
+						// npc ë¦¬ìŠ¤íŠ¸ì—ì„œ ì„ íƒëœ ì´ë¦„ì„ ì–»ì–´ì˜¨ë‹¤ 
 
 						//SendDlgItemMessage( hDlg, IDC_COMBO_SYSTEMNPC_SELECT, CB_GETLBTEXT, index2, (LPARAM)strSystemNPCName );
 						StringCchCopy(strSystemNPCName, 32, m_pNHireNPC_Combo->GetText(index2));
@@ -561,7 +561,7 @@ void CALLBACK CNHireSystemNPCDlg::NHireSystemNPCDlgProc(UINT nEvent, int nContro
 
 						}
 
-						// Áßº¹ °í¿ë ¸·À½ 
+						// ì¤‘ë³µ ê³ ìš© ë§‰ìŒ 
 						if( i < MAX_HIRED_NPC_NUM ) {
 							TCHAR* pText = GetTxtFromMgr(1645);
 							m_pNHireNPC_Edit1->SetText(pText);							
@@ -569,7 +569,7 @@ void CALLBACK CNHireSystemNPCDlg::NHireSystemNPCDlgProc(UINT nEvent, int nContro
 							break;
 						}
 
-						// NPC °í¿ëÀ» ¼­¹ö¿¡ ¿äÃ»ÇÑ´Ù 
+						// NPC ê³ ìš©ì„ ì„œë²„ì— ìš”ì²­í•œë‹¤ 
 
 						cltGameMsgRequest_HireNPC clHireNPC( m_pclStructureManager->siVillageUnique, index1, kind );
 
@@ -601,13 +601,13 @@ void CALLBACK CNHireSystemNPCDlg::NHireSystemNPCDlgProc(UINT nEvent, int nContro
 
 						int index1, index2=0;
 
-						// ¸¶À» °í¿ë ½½·Ô ¹øÈ£¸¦ ¾ò¾î¿Â´Ù 
+						// ë§ˆì„ ê³ ìš© ìŠ¬ë¡¯ ë²ˆí˜¸ë¥¼ ì–»ì–´ì˜¨ë‹¤ 
 
 						//index1 = SendDlgItemMessage( hDlg, IDC_LIST_HIREDNPC, LVM_GETNEXTITEM, (WPARAM)-1, LVNI_ALL | LVNI_SELECTED );
 						index1=m_pNHireNPC_List->GetSelectedIndex();
 
 
-						// NPC ÇØ°í¸¦ ¼­¹ö¿¡ ¿äÃ»ÇÑ´Ù 
+						// NPC í•´ê³ ë¥¼ ì„œë²„ì— ìš”ì²­í•œë‹¤ 
 
 						cltGameMsgRequest_HireNPC clHireNPC( m_pclStructureManager->siVillageUnique, index1, 0 );
 

@@ -69,12 +69,12 @@ CNItemInfoDlg::CNItemInfoDlg() : CDialogController()
 	m_pQuestButton = NULL;
 	m_pQuestButtonProperty	= NULL;
 	m_siCurrentSelectedItemUnique = 0;
-	// °Ë»ö±â´É
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	m_timerCount = 0;
 	m_pListBox_AutoMake=NULL;
 	m_pEdit_Name=NULL;
 	m_pButton_Accept=NULL;
-	m_pStatic_Back	= NULL;//¹é±×¶ó¿îµå
+	m_pStatic_Back	= NULL;//ë°±ê·¸ë¼ìš´ë“œ
 }
 
 CNItemInfoDlg::~CNItemInfoDlg()
@@ -84,20 +84,20 @@ CNItemInfoDlg::~CNItemInfoDlg()
 	SAFE_DELETE(m_pQuestButton);
 	SAFE_DELETE(m_pQuestButtonProperty);
 	SAFE_DELETE(m_pImageStatic);
-	// °Ë»ö±â´É
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	if(m_pListBox_AutoMake)
 		delete m_pListBox_AutoMake;
 	if(m_pEdit_Name)
 		delete m_pEdit_Name;
 	if(m_pButton_Accept)
 		delete m_pButton_Accept;
-	// °Ë»ö±â´É
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	m_pListBox_AutoMake=NULL;
 	m_pEdit_Name=NULL;
 	m_pButton_Accept = NULL;
 
 	SAFE_DELETE(m_pStatic_Back);
-	//m_pStatic_Back = NULL; // ¹é±×¶ó¿îµå
+	//m_pStatic_Back = NULL; // ë°±ê·¸ë¼ìš´ë“œ
 
 	for( i=0; i<2; ++i )
 	{
@@ -172,18 +172,18 @@ void CNItemInfoDlg::Create( CControllerMgr *pParent )
 	
 	NEWCBUTTON( m_pQuestButtonProperty );
 
-	// °Ë»ö±â´É
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	m_pListBox_AutoMake = new CList(this);
 	m_pEdit_Name=new CEdit(this);
 	m_pButton_Accept = new CButton(this);
-	m_pStatic_Back = new CStatic( this );	// ¹é±×¶ó¿îµå
+	m_pStatic_Back = new CStatic( this );	// ë°±ê·¸ë¼ìš´ë“œ
 	
 	if(pclClient->IsCountrySwitch(Switch_FindInfo)) {
-		// °Ë»ö±â´É
+		// ê²€ìƒ‰ê¸°ëŠ¥
 		file.CreateControl( m_pEdit_Name, NITEMINFO_EDIT_NAME, TEXT("editbox_name") );
 		file.CreateControl( m_pListBox_AutoMake, NITEMINFO_LISTBOX_AUTOBOX , TEXT("listbox_automake") );
 		file.CreateControl( m_pButton_Accept, NITEMINFO_BUTTON_ACCEPT, TEXT("button_accept") );
-		file.CreateControl( m_pStatic_Back, NITEMINFO_DIALOG_CSTATICBACK,   TEXT("statictext_Back")); // ¹é±×¶ó¿îµå 
+		file.CreateControl( m_pStatic_Back, NITEMINFO_DIALOG_CSTATICBACK,   TEXT("statictext_Back")); // ë°±ê·¸ë¼ìš´ë“œ 
 		//---------------------------------------------------------------------------------------------------------
 	}
 	
@@ -224,9 +224,9 @@ void CNItemInfoDlg::Create( CControllerMgr *pParent )
 	file.CreateControl( m_pList[1], NITEMINFO_DIALOG_LIST2, TEXT("listbox_NONAME2")); 
 	
 	pText= GetTxtFromMgr(3291);	
-	m_pList[1]->SetColumn(0, 89, pText);//¸ó½ºÅÍ Ä®·³ Æø Á¶Àı [2007.06.29 ¼º¿õ]    
+	m_pList[1]->SetColumn(0, 89, pText);//ëª¬ìŠ¤í„° ì¹¼ëŸ¼ í­ ì¡°ì ˆ [2007.06.29 ì„±ì›…]    
 	pText= GetTxtFromMgr(3292);
-	m_pList[1]->SetColumn(1,  68, pText);//Á¤º¸ Ä®·³ Æø Á¶Àı [2007.06.29 ¼º¿õ]		
+	m_pList[1]->SetColumn(1,  68, pText);//ì •ë³´ ì¹¼ëŸ¼ í­ ì¡°ì ˆ [2007.06.29 ì„±ì›…]		
 
 	m_pList[1]->SetColumn(2,  16, TEXT(""));
 	m_pList[1]->SetBorder(TRUE);
@@ -262,8 +262,8 @@ void CNItemInfoDlg::Create( CControllerMgr *pParent )
 	SetMaterialRefresh();
 	SetItemInfo(m_pComboBox[1]->GetText(m_siItemIndex));
 
-	// ´ÙÀÌ¾ó·Î±× ÃÊ±â°ª ¼ÂÆÃ
-		// °Ë»ö±â´É
+	// ë‹¤ì´ì–¼ë¡œê·¸ ì´ˆê¸°ê°’ ì…‹íŒ…
+		// ê²€ìƒ‰ê¸°ëŠ¥
 	m_pEdit_Name->Refresh();
 	m_pButton_Accept->Refresh();
 	m_pListBox_AutoMake->SetColumn(0,1,NULL);
@@ -295,7 +295,7 @@ void CALLBACK CNItemInfoDlg::CallBackDialogNItemInfoDlg( UINT nEvent, int nContr
 			Hide();
 		}
 		break;
-	//¾ÆÀÌÅÛ Ç°Á¾
+	//ì•„ì´í…œ í’ˆì¢…
 	case NITEMINFO_DIALOG_TYPE_COMBOBOX:
 		{
 			switch( nEvent )
@@ -320,7 +320,7 @@ void CALLBACK CNItemInfoDlg::CallBackDialogNItemInfoDlg( UINT nEvent, int nContr
 			}
 		}
 		break;
-	//ÀÌÀÌÅÛ Á¾·ù
+	//ì´ì´í…œ ì¢…ë¥˜
 	case NITEMINFO_DIALOG_NAME_COMBOBOX:
 		{
 			switch( nEvent )
@@ -490,7 +490,7 @@ void CALLBACK CNItemInfoDlg::CallBackDialogNItemInfoDlg( UINT nEvent, int nContr
 			}
 		}
 		break;
-		//Ã£±â ±â´É
+		//ì°¾ê¸° ê¸°ëŠ¥
 	case NITEMINFO_EDIT_NAME:
 		{
 			switch(nEvent) 
@@ -550,8 +550,8 @@ void CNItemInfoDlg::Show()
 	SetActionTimer(5000);
 
 	//-----------------------------------------------------------
-	// Ä³¸¯ÅÍ Ã¢À» ¿©´Â Äù½ºÆ®°¡ ÁøÇàÁßÀÌ¶ó¸é 
-	// °ÔÀÓ ¼­¹ö·Î Äù½ºÆ®°¡ ¿Ï·áµÇ¾úÀ½À» ¾Ë·ÁÁØ´Ù.
+	// ìºë¦­í„° ì°½ì„ ì—¬ëŠ” í€˜ìŠ¤íŠ¸ê°€ ì§„í–‰ì¤‘ì´ë¼ë©´ 
+	// ê²Œì„ ì„œë²„ë¡œ í€˜ìŠ¤íŠ¸ê°€ ì™„ë£Œë˜ì—ˆìŒì„ ì•Œë ¤ì¤€ë‹¤.
 	//-----------------------------------------------------------
 	SI16 questtype, questunique, para1, para2;
 	SI16 questclearcond =  QUEST_CLEAR_COND_ITEMINFODLG;
@@ -577,7 +577,7 @@ void CNItemInfoDlg::Show()
 void CNItemInfoDlg::Action()
 {
 	//---------------------------
-	// ¾ÆÀÌÅÛ ¼³¸íÀ» Å¬¸¯ÇÏ¶ó´Â Äù½ºÆ® µµÁßÀÌ¸é ÇØ´ç ¿¡µğÆ® ÄÁÆ®·ÑÀÇ ¹è°æÀ» ¹Ù²Ù¾î ÁØ´Ù
+	// ì•„ì´í…œ ì„¤ëª…ì„ í´ë¦­í•˜ë¼ëŠ” í€˜ìŠ¤íŠ¸ ë„ì¤‘ì´ë©´ í•´ë‹¹ ì—ë””íŠ¸ ì»¨íŠ¸ë¡¤ì˜ ë°°ê²½ì„ ë°”ê¾¸ì–´ ì¤€ë‹¤
 
 
 	SI16 questtype, questunique, para1, para2;
@@ -594,7 +594,7 @@ void CNItemInfoDlg::Action()
 		m_pQuestButton->Show(false);
 	}
 	///////////////////////////////
-	// ¾ÆÀÌÅÛ ¼Ó¼ºÀ» Å¬¸¯ÇÏ¶ó´Â Äù½ºÆ®
+	// ì•„ì´í…œ ì†ì„±ì„ í´ë¦­í•˜ë¼ëŠ” í€˜ìŠ¤íŠ¸
 	questclearcond =  QUEST_CLEAR_COND_CLICKITEMPROPERTY;
 	if(pclClient->pclCM->CR[1]->pclCI->clQuestInfo.IsQuestGoing(questclearcond, &questtype, &questunique, &para1, &para2) == true
 		&& para1 == m_siCurrentSelectedItemUnique )
@@ -621,7 +621,7 @@ void CNItemInfoDlg::Action()
 		m_pList[0]->Clear();
 
 		//-----------------------------------------
-		// ¾ÆÀÌÅÛÀÇ »ı»ê ¹°Ç° Á¤º¸¸¦ º¸¿©ÁØ´Ù. 
+		// ì•„ì´í…œì˜ ìƒì‚° ë¬¼í’ˆ ì •ë³´ë¥¼ ë³´ì—¬ì¤€ë‹¤. 
 		//-----------------------------------------
 		cltClient *pclclient = (cltClient *)pclClient;
 
@@ -688,7 +688,7 @@ void CNItemInfoDlg::Action()
 		m_pList[0]->Refresh();
 	}
 
-	//KHY - 0609 - »ı»êÈ®·ü ¸®ÇÃ·¹½¬.
+	//KHY - 0609 - ìƒì‚°í™•ë¥  ë¦¬í”Œë ˆì‰¬.
 	SetItemInfo(m_pComboBox[1]->GetText(m_siItemIndex));
 
 	if( false == IsShow() )	return;
@@ -717,12 +717,12 @@ void CNItemInfoDlg::DrawDialogLast( SI32 ScreenRX, SI32 ScreenRY )
 
 	if ( pSpr )
 	{
-		//¾ÆÀÌÅÛ ÀÌ¹ÌÁö¸¦ ±×¸²
+		//ì•„ì´í…œ ì´ë¯¸ì§€ë¥¼ ê·¸ë¦¼
 		if(pclClient->IsCountrySwitch(Switch_FindInfo)) {
-			GP.PutSpr(pSpr, ScreenRX + GetX() + 27, ScreenRY + GetY() + 107, m_siImageIndex );//¿ø·¡ 83
+			GP.PutSpr(pSpr, ScreenRX + GetX() + 27, ScreenRY + GetY() + 107, m_siImageIndex );//ì›ë˜ 83
 		}
 		else{
-			GP.PutSpr(pSpr, ScreenRX + GetX() + 27, ScreenRY + GetY() + 83, m_siImageIndex );//¿ø·¡ 83
+			GP.PutSpr(pSpr, ScreenRX + GetX() + 27, ScreenRY + GetY() + 83, m_siImageIndex );//ì›ë˜ 83
 		}
 	}
 }
@@ -738,13 +738,13 @@ void CNItemInfoDlg::SetItemTypeInComboBox(BOOL bshowall)
 		cltItemTypeInfo* pinfo = pclclient->pclItemManager->pclItemTypeInfo[i];
 		if(pinfo == NULL)continue;
 
-		// °Å·¡ ºÒ°¡ Ç°Á¾ÀÌ¸é º¸¿©ÁÖÁö ¾Ê´Â ¼³Á¤ÀÌ¶ó¸é, 
+		// ê±°ë˜ ë¶ˆê°€ í’ˆì¢…ì´ë©´ ë³´ì—¬ì£¼ì§€ ì•ŠëŠ” ì„¤ì •ì´ë¼ë©´, 
 		if(bshowall == false)
 		{
 			if(pinfo->IsAtb(ITEMATB_NOTRADE))continue;
 		}
 
-		// ÄŞº¸¸®½ºÆ®¿¡¼­ ¼û±â´Â ¼Ó¼ºÀÌ ÀÖ´Ù¸é
+		// ì½¤ë³´ë¦¬ìŠ¤íŠ¸ì—ì„œ ìˆ¨ê¸°ëŠ” ì†ì„±ì´ ìˆë‹¤ë©´
 		if( pinfo->IsAtb(ITEMATB_HIDECOMBOLIST) ) continue;
 
 
@@ -752,7 +752,7 @@ void CNItemInfoDlg::SetItemTypeInComboBox(BOOL bshowall)
 		ComboBoxItemData.Init();
 		ComboBoxItemData.Set( (TCHAR*)pinfo->GetName() );					
 
-		m_pComboBox[0]->AddItem( &ComboBoxItemData );   // Å¸ÀÔ°ª¿¡ ³Ö´Â´Ù
+		m_pComboBox[0]->AddItem( &ComboBoxItemData );   // íƒ€ì…ê°’ì— ë„£ëŠ”ë‹¤
 		m_arrTypeIndex[cnt] = i;
 		cnt++;
 	}
@@ -770,15 +770,15 @@ BOOL CNItemInfoDlg::ShowItemListInComboBox(CComboBox* pComboBox, SI32 typeindex,
 	if(itemtypeunique >=0)
 	{
 		int i;
-		// ÄŞº¸ ¹Ú½º¿¡ ¾ÆÀÌÅÛÀÇ Á¾·ù¸¦ ¼³Á¤ÇÑ´Ù. 
+		// ì½¤ë³´ ë°•ìŠ¤ì— ì•„ì´í…œì˜ ì¢…ë¥˜ë¥¼ ì„¤ì •í•œë‹¤. 
 		for(i = 0;i < MAX_ITEMINFO_NUMBER;i++)
 		{	
 			cltItemInfo* pinfo = pclClient->pclItemManager->pclItemInfo[i];
 			if(pinfo == NULL)continue;
 			if(pinfo->siType != itemtypeunique)continue;
 
-			// ÁÖ¾îÁø Å¸ÀÔ°ú °°Àº ¾ÆÀÌÅÛ¸¸ ¿­°ÅÇÑ´Ù. 
-			// »ç¿ëÀÚ¿¡°Ô º¸¿©Áö´Â ¾ÆÀÌÅÛÀÎ °æ¿ì¿¡¸¸. 
+			// ì£¼ì–´ì§„ íƒ€ì…ê³¼ ê°™ì€ ì•„ì´í…œë§Œ ì—´ê±°í•œë‹¤. 
+			// ì‚¬ìš©ìì—ê²Œ ë³´ì—¬ì§€ëŠ” ì•„ì´í…œì¸ ê²½ìš°ì—ë§Œ. 
 			bool bshow = false;
 			if(pinfo->IsItemInfoAtb(ITEMINFOATB_SHOWLIST))
 			{
@@ -812,7 +812,7 @@ void CNItemInfoDlg::ShowItemInfo(TCHAR* pStrname)
 {
 	if(pStrname ==NULL) return;
 
-	// ´ëÈ­»óÀÚ°¡ ¾Èº¸ÀÎ´Ù¸é º¸ÀÌ°ÔÇÑ´Ù.
+	// ëŒ€í™”ìƒìê°€ ì•ˆë³´ì¸ë‹¤ë©´ ë³´ì´ê²Œí•œë‹¤.
 	if ( CDialogController::IsShow() == false )	
 	{
 		CControllerMgr::Show( true );
@@ -842,7 +842,7 @@ void CNItemInfoDlg::ShowItemInfo(TCHAR* pStrname)
 	SI32 itemtypeunique = pclClient->pclItemManager->FindItemTypeUniqueFromTypeName(ptypename);
 	if(itemtypeunique >=0)
 	{
-		// itemtypeunique¿¡ ÇØ´çÇÏ´Â ¾ÆÀÌÅÛ ¸®½ºÆ®¸¦ º¸¿©ÁØ´Ù. 
+		// itemtypeuniqueì— í•´ë‹¹í•˜ëŠ” ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ë¥¼ ë³´ì—¬ì¤€ë‹¤. 
 		cltItemManagerClient* pclitemmanager = (cltItemManagerClient*)pclClient->pclItemManager;
 		m_pComboBox[1]->Clear();
 		ShowItemListInComboBox(m_pComboBox[1], m_siTypeIndex, false);
@@ -882,7 +882,7 @@ void CNItemInfoDlg::SetItemInfo(TCHAR* pStrname)
 		m_siCurrentSelectedItemUnique = itemunique;
 
 		//----------------------------------------
-		// ¾ÆÀÌÅÛÀÇ ±âÅ¸ Á¤º¸¸¦ Ç¥½ÃÇÑ´Ù 
+		// ì•„ì´í…œì˜ ê¸°íƒ€ ì •ë³´ë¥¼ í‘œì‹œí•œë‹¤ 
 		//----------------------------------------
 		SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(itemunique);
 		if(ref > 0)
@@ -903,7 +903,7 @@ void CNItemInfoDlg::SetItemInfo(TCHAR* pStrname)
 		{
 			if(pclitemmanager->CanMakableItem(itemunique) == true)
 			{
-				SI32 addlevel = 0;  // ¸¸µé°íÀÚ ÇÏ´Â ¹«±â¿Í ÇöÀç ÀÚ½ÅÀÇ ½ºÅ³ ·¾Â÷	
+				SI32 addlevel = 0;  // ë§Œë“¤ê³ ì í•˜ëŠ” ë¬´ê¸°ì™€ í˜„ì¬ ìì‹ ì˜ ìŠ¤í‚¬ ë ™ì°¨	
 				SI32 qualityrate = pclitemmanager->GetQualityRate(itemunique, id, &addlevel);
 				TCHAR* pText = GetTxtFromMgr(1228);
 
@@ -917,7 +917,7 @@ void CNItemInfoDlg::SetItemInfo(TCHAR* pStrname)
 		}
 		else
 		{
-			TCHAR* pText = GetTxtFromMgr(1230);		// "¼º´ÉÀÌ º¯ÇÏÁö ¾Ê´Â ¹°Ç°ÀÔ´Ï´Ù."
+			TCHAR* pText = GetTxtFromMgr(1230);		// "ì„±ëŠ¥ì´ ë³€í•˜ì§€ ì•ŠëŠ” ë¬¼í’ˆì…ë‹ˆë‹¤."
 			StringCchPrintf(temp, 256, pText);
 		}
 		StringCchCat(explaintext, 1024, temp);
@@ -925,9 +925,9 @@ void CNItemInfoDlg::SetItemInfo(TCHAR* pStrname)
 		m_pEdit[0]->SetText(	explaintext);
 
 		//-----------------------------------------
-		// ¾ÆÀÌÅÛÀÇ ÀÏ¹İ Á¤º¸¸¦ ¾ò¾î¿Â´Ù. 
+		// ì•„ì´í…œì˜ ì¼ë°˜ ì •ë³´ë¥¼ ì–»ì–´ì˜¨ë‹¤. 
 		//-----------------------------------------
-		//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡	 - °áÁ¤Ã¼ÀÇ °æ¿ì ¿ÏÀüÈ÷ ¿¹¿ÜÃ³¸® ÇØÁØ´Ù.
+		//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€	 - ê²°ì •ì²´ì˜ ê²½ìš° ì™„ì „íˆ ì˜ˆì™¸ì²˜ë¦¬ í•´ì¤€ë‹¤.
 		SI32 itemtypeC = pclClient->pclItemManager->pclItemInfo[ref]->siType;
 
 		if(itemtypeC ==ITEMTYPE_CRYSTAL)
@@ -953,11 +953,11 @@ void CNItemInfoDlg::SetItemInfo(TCHAR* pStrname)
 			}
 		}
 		//-----------------------------------------
-		// ¾ÆÀÌÅÛÀÇ »ı»ê Á¤º¸¸¦ º¸¿©ÁØ´Ù. 
+		// ì•„ì´í…œì˜ ìƒì‚° ì •ë³´ë¥¼ ë³´ì—¬ì¤€ë‹¤. 
 		//-----------------------------------------
 		if(pclitemmanager->CanMakableItem(itemunique) == true)
 		{
-			// »ı»ê °¡´ÉÇÑ ¹°Ç°¸¸ »ı»ê Á¤º¸¸¦ Ç¥½ÃÇÑ´Ù. - by LEEKH 2007.06.28
+			// ìƒì‚° ê°€ëŠ¥í•œ ë¬¼í’ˆë§Œ ìƒì‚° ì •ë³´ë¥¼ í‘œì‹œí•œë‹¤. - by LEEKH 2007.06.28
 			if(pclitemmanager->GetProductionExplain(itemunique, &pclClient->pclCM->CR[id]->pclCI->clCharSkill, &pclClient->pclCM->CR[id]->pclCI->clCharItem, explaintext, 1024) == TRUE)
 			{
 				SI32 silen = _tcslen(explaintext);
@@ -969,12 +969,12 @@ void CNItemInfoDlg::SetItemInfo(TCHAR* pStrname)
 		}
 		else
 		{
-			TCHAR* pText = GetTxtFromMgr(1229);	// "[Á¦Á¶ ºÒ°¡]"	- by LEEKH 2007.06.28 Á¦Á¶°¡ ºÒ°¡´É ÇÏ´Ù°í Ç¥½Ã
+			TCHAR* pText = GetTxtFromMgr(1229);	// "[ì œì¡° ë¶ˆê°€]"	- by LEEKH 2007.06.28 ì œì¡°ê°€ ë¶ˆê°€ëŠ¥ í•˜ë‹¤ê³  í‘œì‹œ
 			m_pEdit[2]->SetText(pText);
 		}
 
 		//-----------------------------------------
-		// ¾ÆÀÌÅÛÀÇ »ı»ê ¹°Ç° Á¤º¸¸¦ º¸¿©ÁØ´Ù. 
+		// ì•„ì´í…œì˜ ìƒì‚° ë¬¼í’ˆ ì •ë³´ë¥¼ ë³´ì—¬ì¤€ë‹¤. 
 		//-----------------------------------------
 		cltMaterialExplain clMaterialExp[100];
 		SI32 siMaterialCount= 0;
@@ -1033,7 +1033,7 @@ void CNItemInfoDlg::SetItemInfo(TCHAR* pStrname)
 		if(m_bRequestMaterialRefresh)		m_pList[0]->Refresh();
 
 		//-----------------------------------------
-		// ¾ÆÀÌÅÛÀ» ÁÖ´Â ¸ó½ºÅÍ Á¤º¸¸¦ º¸¿©ÁØ´Ù. 
+		// ì•„ì´í…œì„ ì£¼ëŠ” ëª¬ìŠ¤í„° ì •ë³´ë¥¼ ë³´ì—¬ì¤€ë‹¤. 
 		//-----------------------------------------
 		cltDropItem dropitem[100];
 		SI32	siMonterCount = 100;
@@ -1061,7 +1061,7 @@ void CNItemInfoDlg::SetItemInfo(TCHAR* pStrname)
 
 		m_pList[1]->Refresh();
 		//-----------------------------------------
-		// ÇØ´ç ¾ÆÀÌÅÛÀ¸·Î ¹°°ÇÀ» ¸¸µé¼ö ÀÖ´Â ¹°Ç° Á¤º¸¸¦ º¸¿©ÁØ´Ù.
+		// í•´ë‹¹ ì•„ì´í…œìœ¼ë¡œ ë¬¼ê±´ì„ ë§Œë“¤ìˆ˜ ìˆëŠ” ë¬¼í’ˆ ì •ë³´ë¥¼ ë³´ì—¬ì¤€ë‹¤.
 		//-----------------------------------------
 		cltMakeItem makeitem[100];
 		SI32	siMakeItemCount = 100;
@@ -1090,8 +1090,8 @@ void CNItemInfoDlg::SetItemInfo(TCHAR* pStrname)
 		m_pList[2]->Refresh();
 
 		//-----------------------------------------------------------
-		// ¾ÆÀÌÅÛÀ» °Ë»öÇÏ´Â Äù½ºÆ®°¡ ÁøÇàÁßÀÌ¶ó¸é 
-		// °ÔÀÓ ¼­¹ö·Î Äù½ºÆ®°¡ ¿Ï·áµÇ¾úÀ½À» ¾Ë·ÁÁØ´Ù.
+		// ì•„ì´í…œì„ ê²€ìƒ‰í•˜ëŠ” í€˜ìŠ¤íŠ¸ê°€ ì§„í–‰ì¤‘ì´ë¼ë©´ 
+		// ê²Œì„ ì„œë²„ë¡œ í€˜ìŠ¤íŠ¸ê°€ ì™„ë£Œë˜ì—ˆìŒì„ ì•Œë ¤ì¤€ë‹¤.
 		//-----------------------------------------------------------
 		SI16 questtype, questunique, para1, para2;
 		SI16 questclearcond =  QUEST_CLEAR_COND_ITEMINFO;
@@ -1118,30 +1118,30 @@ SI32 CNItemInfoDlg::GetItemInfoPosY()
 {
 	return  GetY() +  m_pEdit[2]->GetY()  ;
 }
-// ¾ÆÀÌÅÛ °Ë»ö
+// ì•„ì´í…œ ê²€ìƒ‰
 void CNItemInfoDlg::ItemFind(TCHAR* pStrname)
 {
 	cltItemManagerClient* pclitemmanager = (cltItemManagerClient*)pclClient->pclItemManager;
 	if(pStrname == NULL)			return;
 	TCHAR* Itemname = TEXT("");
-	// ¾ÆÀÌÅÛ ÀÌ¸§À» ±Ù°Å·Î ¾ÆÀÌÅÛÀÇ À¯´ÏÅ©¸¦ ±¸ÇÑ´Ù.
+	// ì•„ì´í…œ ì´ë¦„ì„ ê·¼ê±°ë¡œ ì•„ì´í…œì˜ ìœ ë‹ˆí¬ë¥¼ êµ¬í•œë‹¤.
 	SI32 ItemUnique = pclitemmanager->FindUniqueFromName(pStrname);
-	// ref¸¦ ±¸ÇÑ´Ù.
+	// refë¥¼ êµ¬í•œë‹¤.
 	SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique( ItemUnique );
 	if ( ref == NULL ) return;
-	// ref¸¦ Åä´ë·Î ItemType¸¦ ±¸ÇÑ´Ù
+	// refë¥¼ í† ëŒ€ë¡œ ItemTypeë¥¼ êµ¬í•œë‹¤
 	SI32 ItemType = pclitemmanager->pclItemInfo[ref]->siType;
-	// ItemTypeÀ» Åä´ë·Î ¾ÆÀÌÅÛ Å¸ÀÓ³×ÀÓÀ» ±¸ÇÏ°í ÇØ´ç Å¸ÀÔ³×ÀÓÀ» ÄŞº¸¹Ú½º¿¡¼­ Ã£´Â´Ù.
+	// ItemTypeì„ í† ëŒ€ë¡œ ì•„ì´í…œ íƒ€ì„ë„¤ì„ì„ êµ¬í•˜ê³  í•´ë‹¹ íƒ€ì…ë„¤ì„ì„ ì½¤ë³´ë°•ìŠ¤ì—ì„œ ì°¾ëŠ”ë‹¤.
 	SI16 FindIndexType = m_pComboBox[0]->FindIndexFromText( pclitemmanager->pclItemTypeInfo[ ItemType ]->szName );
 	m_pComboBox[0]->SetCursel(FindIndexType);
-	//¾ÆÀÌÅÛÀÌ¸§À¸·Î ÀÎµ¦½º¸¦ Ã£¾Æ¼­
+	//ì•„ì´í…œì´ë¦„ìœ¼ë¡œ ì¸ë±ìŠ¤ë¥¼ ì°¾ì•„ì„œ
 	SI16 FindIndex = m_pComboBox[1]->FindIndexFromText(pStrname);
-	//ÇØ´ç ÀÎµ¦½º¸¦ Å¾À¸·Î 
+	//í•´ë‹¹ ì¸ë±ìŠ¤ë¥¼ íƒ‘ìœ¼ë¡œ 
 	m_pComboBox[1]->SetCursel(FindIndex);
 }
 void CNItemInfoDlg :: Find(TCHAR* pItemname)
 {
-	if ( strlen(pItemname) == 0) return;// ºó¹®ÀÚ¿­ÀÏ °æ¿ì´Â ¸®ÅÏ
+	if ( strlen(pItemname) == 0) return;// ë¹ˆë¬¸ìì—´ì¼ ê²½ìš°ëŠ” ë¦¬í„´
 	Show();
 	ItemFind(pItemname);
 	m_pEdit_Name->Clear();
@@ -1172,7 +1172,7 @@ void CNItemInfoDlg ::Update(){
 		return;
 	}
 
-	// °°Àº ³»¿ëÀº Ã³¸®ÇÏÁö ¾Ê´Â´Ù.
+	// ê°™ì€ ë‚´ìš©ì€ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	if (m_LastInput == kInputText)		return;
 
 	m_pListBox_AutoMake->Clear();
@@ -1182,7 +1182,7 @@ void CNItemInfoDlg ::Update(){
 		if(pinfo == NULL)continue;
 		if (pinfo->IsItemInfoAtb( ITEMINFOATB_SHOWLIST ) )
 		{
-			TCHAR* findname = _tcsstr(pinfo->GetName(), kInputText);
+			const TCHAR* findname = _tcsstr(pinfo->GetName(), kInputText);
 			if(findname)		AddListItem((TCHAR*)pinfo->GetName());
 		}		
 	}

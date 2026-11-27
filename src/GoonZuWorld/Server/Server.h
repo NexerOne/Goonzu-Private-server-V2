@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/5/17 ±èÅÂ°ï
+// 2003/5/17 ê¹€íƒœê³¤
 //---------------------------------
 
 #ifndef _SERVER_H
@@ -79,7 +79,7 @@
 		#include <XNotiConnectorAPI.h>
 
 		#include <GoonZuGMT.h>
-		#include <SHOP.h>		// À¥ »óÁ¡
+		#include <SHOP.h>		// ì›¹ ìƒì 
 
 		#ifdef _DEBUG
 		#else
@@ -97,7 +97,7 @@
 
 #ifdef USE_HAN_BAN_CHECK
 	#ifdef _SERVER
-		// ÇÑ°ÔÀÓ ¼³¹® Á¶»ç ¸ğµâ
+		// í•œê²Œì„ ì„¤ë¬¸ ì¡°ì‚¬ ëª¨ë“ˆ
 		#include "../HanBanCheckForSvr/HanBanCheckForSvr.h"
 
 		#ifdef _DEBUG
@@ -108,7 +108,7 @@
 	#endif		
 #endif
 
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 #ifdef USE_PORTEAUTH
 	#ifdef _SERVER
 		#include "../Porte/PorteAuthForSvr.h"	
@@ -117,13 +117,13 @@
 #endif // USE_PORTEAUTH
 
 //////////////////////////////////////////////////////////////////////////
-// [Áø¼º] Áß±¹ ÇÁ·Î¸ğÅÍ. 
+// [ì§„ì„±] ì¤‘êµ­ í”„ë¡œëª¨í„°. 
 #include "PromoterManager/clPromoterManager.h"
 #include "../Promoter/NHNChinaPromoter.h"
 
 #ifdef USE_PROMOTOR_SERVER	
 	
-	// Á¦°ø¹ŞÀº ¸ğµâ
+	// ì œê³µë°›ì€ ëª¨ë“ˆ
 	#ifdef _DEBUG	
 		#ifndef _DBMANAGER
 			#pragma comment(lib, "NHNChinaPromoterDllD.lib") 
@@ -150,7 +150,7 @@ struct stHanXNoti_Waiting
 	HANDLE			m_hWaitingHandle;
 };
 
-// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
+// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
 #define MAX_SYSTEMBUYTEM_NUM				50
 
 struct SystemBuyItem
@@ -191,9 +191,9 @@ extern NMsgShareBuffer g_msgsharebuffer;
 
 
 #define EVENT_NPC_COUNT			5
-#define MAX_RANDOM_ROC_COUNT	100	// ·£´ı ÁÂÇ¥ »ı¼ºÀ» À§ÇØ ÃÖ´ëÇÑ µµ´Â ¹İº¹ È½¼ö
+#define MAX_RANDOM_ROC_COUNT	100	// ëœë¤ ì¢Œí‘œ ìƒì„±ì„ ìœ„í•´ ìµœëŒ€í•œ ë„ëŠ” ë°˜ë³µ íšŸìˆ˜
 
-// ¼¿¹æ½Ä °ü·Ã
+// ì…€ë°©ì‹ ê´€ë ¨
 #include "ITZWorld.h"
 #include "ServerMap/ServerMap.h"
 #include "ItemList\ItemList.h"
@@ -212,54 +212,54 @@ class cltIDNumTable;
 class GMProtocol;
 class CKingGuriEvent;
 class CEmpireManager;
-class CSantaRaccoon;				//[Ãß°¡ : È²Áø¼º 2007. 11. 29 »êÅ¸¶óÄï Å¬·¹½º.]
+class CSantaRaccoon;				//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 29 ì‚°íƒ€ë¼ì¿¤ í´ë ˆìŠ¤.]
 class cltRewardMgr;
 class cltNewSelectBoxMgr;
 class CGawiBawiBoMgr_Server;
-class CBattleRoyalMgr;					// ¹èÆ²·Î¾â ¸Å´ÏÁ®
+class CBattleRoyalMgr;					// ë°°í‹€ë¡œì–„ ë§¤ë‹ˆì ¸
 class cltContributionEvent_Common;
-class cltGiantRaccoonResurrectEvent;	// ÀÚÀÌ¾ğÆ® ¶óÄï ºÎÈ°
+class cltGiantRaccoonResurrectEvent;	// ìì´ì–¸íŠ¸ ë¼ì¿¤ ë¶€í™œ
 
 
-class CGoonzuKingGuriEvent;//[¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ
+class CGoonzuKingGuriEvent;//[ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½
 
 struct sGameServerRefreshInfo;
 
-#define REPAIR_ERR_NOTSAMEITEM	1	// ¼ö¸® ¿äÃ»ÇÑ ¾ÆÀÌÅÛ°ú ½ÇÁ¦ ¾ÆÀÌÅÛÀÌ ´Ù¸£´Ù. 
-#define REPAIR_ERR_SETITEM		2	// ¼¼Æ® ¾ÆÀÌÅÛÀº »ç¶÷ÀÌ ¼ö¸®ÇÒ ¼ö ¾ø´Ù.
+#define REPAIR_ERR_NOTSAMEITEM	1	// ìˆ˜ë¦¬ ìš”ì²­í•œ ì•„ì´í…œê³¼ ì‹¤ì œ ì•„ì´í…œì´ ë‹¤ë¥´ë‹¤. 
+#define REPAIR_ERR_SETITEM		2	// ì„¸íŠ¸ ì•„ì´í…œì€ ì‚¬ëŒì´ ìˆ˜ë¦¬í•  ìˆ˜ ì—†ë‹¤.
 
-#define MAX_SPECIAL_QUEST_BONUS_BUFFER_SIZE		1000	// ÈïºÎ¹Ú Äù½ºÆ® ¿Ï·áÀÚ ¹öÆÛ »çÀÌÁî 
+#define MAX_SPECIAL_QUEST_BONUS_BUFFER_SIZE		1000	// í¥ë¶€ë°• í€˜ìŠ¤íŠ¸ ì™„ë£Œì ë²„í¼ ì‚¬ì´ì¦ˆ 
 #define MAX_SPECIAL_NEWS_BUFFER_SIZE			1000
 
 //-------------------------------------------
-// NPCÀÇ ¾ÆÀÌÅÛ º¸À¯ »óÈ² 
+// NPCì˜ ì•„ì´í…œ ë³´ìœ  ìƒí™© 
 //-------------------------------------------
-#define NPCITEMMODE_NONE		0	// ¾ÆÀÌÅÛ º¸À¯ ¾ÈÇÔ. 
-#define NPCITEMMODE_NORMAL		1	// ÀÏ¹İÀûÀÎ ¾ÆÀÌÅÛ º¸À¯. 
-#define NPCITEMMODE_HUNT		2	// ¼ö·ÆÀå ¸ó½ºÅÍ·Î ¾ÆÀÌÅÛ º¸À¯È®·ü Áõ´ë. 
-#define NPCITEMMODE_DOCKDO		3	// µ¶µµ ¸ó½ºÅÍ·Î ¾ÆÀÌÅÛ º¸À¯È®À² °¨¼Ò
-#define NPCITEMMODE_GM			4	// GMÀÌ ¸¸µå´Â ¸ó½ºÅÍ·Î ´ë¹Ú ¾ÆÀÌÅÛ ¾øÀ½
+#define NPCITEMMODE_NONE		0	// ì•„ì´í…œ ë³´ìœ  ì•ˆí•¨. 
+#define NPCITEMMODE_NORMAL		1	// ì¼ë°˜ì ì¸ ì•„ì´í…œ ë³´ìœ . 
+#define NPCITEMMODE_HUNT		2	// ìˆ˜ë µì¥ ëª¬ìŠ¤í„°ë¡œ ì•„ì´í…œ ë³´ìœ í™•ë¥  ì¦ëŒ€. 
+#define NPCITEMMODE_DOCKDO		3	// ë…ë„ ëª¬ìŠ¤í„°ë¡œ ì•„ì´í…œ ë³´ìœ í™•ìœ¨ ê°ì†Œ
+#define NPCITEMMODE_GM			4	// GMì´ ë§Œë“œëŠ” ëª¬ìŠ¤í„°ë¡œ ëŒ€ë°• ì•„ì´í…œ ì—†ìŒ
 
 
 //----------------------------------------
-// CashÁö±Ş °ü·Ã 
+// Cashì§€ê¸‰ ê´€ë ¨ 
 //----------------------------------------
 #define MAX_PUSH_CASH_LIST_NUMBER	(MAX_PERSON_NUMBER)
-#define PUSHCASH_REASON_QUEST		1		// Äù½ºÆ® º¸»óÀ¸·Î Áö±Ş. 
-#define PUSHCASH_REASON_GAMEMASTER	2		// ¿î¿µÀÚ±ÇÇÑÀ¸·Î Áö±Ş. 
-#define PUSHCASH_FOREIGNMERCHANTBUY	3		// »óÀÎÀÌ À¯·á ¾ÆÀÌÅÛ ±¸ÀÔ
-#define PUSHCASH_REASON_ATTENDANCE	4		// Ãâ¼®À¸·Î Áö±Ş. 
-#define PUSHCASH_REASON_QUESTEVENT	5		// Äù½ºÆ® ÀÌº¥Æ®·Î Áö±Ş
+#define PUSHCASH_REASON_QUEST		1		// í€˜ìŠ¤íŠ¸ ë³´ìƒìœ¼ë¡œ ì§€ê¸‰. 
+#define PUSHCASH_REASON_GAMEMASTER	2		// ìš´ì˜ìê¶Œí•œìœ¼ë¡œ ì§€ê¸‰. 
+#define PUSHCASH_FOREIGNMERCHANTBUY	3		// ìƒì¸ì´ ìœ ë£Œ ì•„ì´í…œ êµ¬ì…
+#define PUSHCASH_REASON_ATTENDANCE	4		// ì¶œì„ìœ¼ë¡œ ì§€ê¸‰. 
+#define PUSHCASH_REASON_QUESTEVENT	5		// í€˜ìŠ¤íŠ¸ ì´ë²¤íŠ¸ë¡œ ì§€ê¸‰
 
-#define WARLOSS_STOCK				1000	// ÀüÀï ÆĞ¹è½Ã ÁÖ½Ä ¼Ò°¢ ±âÁØ 
+#define WARLOSS_STOCK				1000	// ì „ìŸ íŒ¨ë°°ì‹œ ì£¼ì‹ ì†Œê° ê¸°ì¤€ 
 
 //----------------------------------------
-//cyj ÁÖÁÖÃÑÈ¸, °ø¼ºÀü ÀÚ¸·´º½º °£°İ(ºĞ´ÜÀ§)
+//cyj ì£¼ì£¼ì´íšŒ, ê³µì„±ì „ ìë§‰ë‰´ìŠ¤ ê°„ê²©(ë¶„ë‹¨ìœ„)
 //----------------------------------------
 #define GENERALMEETING_NEWS_INTERVAL	10
 #define VILLAGEWAR_NEWS_INTERVAL		5
 
-#define BLACKARMY_NEWS_INTERVAL			1		// ½Ã°£´ÜÀ§
+#define BLACKARMY_NEWS_INTERVAL			1		// ì‹œê°„ë‹¨ìœ„
 
 enum HUNAMAPWARP_MODE
 {
@@ -275,9 +275,9 @@ enum DBINITIALIZE_STEP
 	DBINITIALIZE_STEP_2,
 };
 
-#define FINDTREASURE_CUTLEVEL	-21	// º¸¹°Ã£±â ÀÌº¥Æ® ¸ó½ºÅÍ¸¦ ÀâÀ»¶§ ³¯¼ö ÀÖ´Â ·¹º§Â÷ÀÌÀÇ ÃÖÀú ·¡º§Â÷ÀÌ
-#define	MAX_TREASUREEVENT_POSITION_NUM	30		// º¸¹°Ã£±â ÀÌº¥Æ® ÇÑ¸Ê¿¡ °¡Áö°í ÀÖ´Â ÃÖ´ë ÁÂÇ¥ °¹¼ö
-#define	MAX_TREASUREEVENT_USEMAP_NUM	100		// º¸¹°Ã£±â ÀÌº¥Æ®¿¡¼­ »ç¿ëÇÒ ¸Ê ÃÖ´ë °¹¼ö
+#define FINDTREASURE_CUTLEVEL	-21	// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸ ëª¬ìŠ¤í„°ë¥¼ ì¡ì„ë•Œ ë‚ ìˆ˜ ìˆëŠ” ë ˆë²¨ì°¨ì´ì˜ ìµœì € ë˜ë²¨ì°¨ì´
+#define	MAX_TREASUREEVENT_POSITION_NUM	30		// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸ í•œë§µì— ê°€ì§€ê³  ìˆëŠ” ìµœëŒ€ ì¢Œí‘œ ê°¯ìˆ˜
+#define	MAX_TREASUREEVENT_USEMAP_NUM	100		// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸ì—ì„œ ì‚¬ìš©í•  ë§µ ìµœëŒ€ ê°¯ìˆ˜
 class cltPushCash{
 public:
 	UI16 usCharID;
@@ -320,7 +320,7 @@ public:
 class cltServerStartInfo
 {
 public:
-	SI32	siStockDistributionVillageUnique;		// ÁÖ½Ä °ø¸ğ ÁßÀÌ¾ú´Ù¸é, °ø¸ğ ÁßÀÌ¾ú´ø ¸¶À» Index
+	SI32	siStockDistributionVillageUnique;		// ì£¼ì‹ ê³µëª¨ ì¤‘ì´ì—ˆë‹¤ë©´, ê³µëª¨ ì¤‘ì´ì—ˆë˜ ë§ˆì„ Index
 
 	void Set( cltServerStartInfo *pclServerStartInfo )
 	{
@@ -336,27 +336,27 @@ struct GMServerInfo
 
 class cltCurrencyInfo{
 public:
-	cltMoney clInputMoney_NPC;				// NPC°¡ °ø±ŞÇÏ´Â ÀÚ±İ. 
+	cltMoney clInputMoney_NPC;				// NPCê°€ ê³µê¸‰í•˜ëŠ” ìê¸ˆ. 
 	cltMoney clInputMoney_Quest;
 	cltMoney clInputMoney_War;
-	cltMoney clInputMoney_Father;			// Á¦ÀÚ ¾ç¼º¿¡ ÀÇÇÑ ÅõÀÔ ÀÚ±İ. 
-	cltMoney clInputMoney_Recommender;		// ÃßÃµÀÎ¿¡ ÀÇÇÑ ÅõÀÔ ÀÚ±İ. 
+	cltMoney clInputMoney_Father;			// ì œì ì–‘ì„±ì— ì˜í•œ íˆ¬ì… ìê¸ˆ. 
+	cltMoney clInputMoney_Recommender;		// ì¶”ì²œì¸ì— ì˜í•œ íˆ¬ì… ìê¸ˆ. 
 
 
-	cltMoney clOutputMoney_NPC;				// NPC°¡ ¼Ò¸ğÇÏ´Â ÀÚ±İ. 
-	cltMoney clOutputMoney_Dead;			// »ç¸Á¿¡ ÀÇÇÑ ¼Õ½Ç 
-	cltMoney clOutputMoney_Repair;			// ¼ö¸®¿¡ ÀÇÇÑ ¼Ò¸ğ. 
-	cltMoney clOutputMoney_Stock;			// ÁÖ½Ä ±¸ÀÔ¿¡ ÀÇÇÑ ¼Õ½Ç. 
-	cltMoney clOutputMoney_clMarketTax;		// °´ÁÖ ¼¼±İ¿¡ ÀÇÇÑ È¸¼ö. 
-	cltMoney clOutputMoney_clStockBidTax;	// ÁõÀÚ¼¼¿¡ ÀÇÇÑ È¸¼ö. 
-	cltMoney clOutputMoney_clVillageWar;	// °ø¼ºÀüÀ» À§ÇØ ÅõÀÔµÇ´Â ÀÚ±İ 
-	cltMoney clOutputMoney_NPCPayment;		// ¸¶À» ÁÖ¹Î °í¿ëºñ ¹× ±Ş¿© 
-	cltMoney clOutputMoney_QuestFee;		// Äù½ºÆ®½Ã ÁöºÒ ¼ö¼ö·á
-	cltMoney clOutputMoney_TradeTax;		// ¹«¿ª ¼¼±İ¿¡ ÀÇÇÑ È¸¼ö.
+	cltMoney clOutputMoney_NPC;				// NPCê°€ ì†Œëª¨í•˜ëŠ” ìê¸ˆ. 
+	cltMoney clOutputMoney_Dead;			// ì‚¬ë§ì— ì˜í•œ ì†ì‹¤ 
+	cltMoney clOutputMoney_Repair;			// ìˆ˜ë¦¬ì— ì˜í•œ ì†Œëª¨. 
+	cltMoney clOutputMoney_Stock;			// ì£¼ì‹ êµ¬ì…ì— ì˜í•œ ì†ì‹¤. 
+	cltMoney clOutputMoney_clMarketTax;		// ê°ì£¼ ì„¸ê¸ˆì— ì˜í•œ íšŒìˆ˜. 
+	cltMoney clOutputMoney_clStockBidTax;	// ì¦ìì„¸ì— ì˜í•œ íšŒìˆ˜. 
+	cltMoney clOutputMoney_clVillageWar;	// ê³µì„±ì „ì„ ìœ„í•´ íˆ¬ì…ë˜ëŠ” ìê¸ˆ 
+	cltMoney clOutputMoney_NPCPayment;		// ë§ˆì„ ì£¼ë¯¼ ê³ ìš©ë¹„ ë° ê¸‰ì—¬ 
+	cltMoney clOutputMoney_QuestFee;		// í€˜ìŠ¤íŠ¸ì‹œ ì§€ë¶ˆ ìˆ˜ìˆ˜ë£Œ
+	cltMoney clOutputMoney_TradeTax;		// ë¬´ì—­ ì„¸ê¸ˆì— ì˜í•œ íšŒìˆ˜.
 	
-	cltMoney clTotalBudget;					// ÀçÁ¤ 
-	cltMoney clReservedBudget;				// ¿¹ºñÀçÁ¤ 		
-	cltMoney clOutputMoney_clNewMarketTax;	// ÅëÇÕ½ÃÀå ¼¼±İ¿¡ ÀÇÇÑ È¸¼ö. 
+	cltMoney clTotalBudget;					// ì¬ì • 
+	cltMoney clReservedBudget;				// ì˜ˆë¹„ì¬ì • 		
+	cltMoney clOutputMoney_clNewMarketTax;	// í†µí•©ì‹œì¥ ì„¸ê¸ˆì— ì˜í•œ íšŒìˆ˜. 
 
 
 	cltCurrencyInfo()
@@ -416,7 +416,7 @@ public:
 	}
 
 };
-// »õ·Ó°Ô ÀĞÀ» ¸ÊÁ¤º¸ ·çÆ¾.
+// ìƒˆë¡­ê²Œ ì½ì„ ë§µì •ë³´ ë£¨í‹´.
 class cltTreasure_RocData
 {
 private:
@@ -463,10 +463,10 @@ class cltTreasure_MapInfo
 {
 private:
 	SI32				m_siMapIndex	;	
-	SI32				m_RocNum		;	// ÁÂÇ¥¸¦ ¸î°³³ª °¡Áö°í ÀÖ³ª.
-	SI32				m_MaxUse_RocNum		;	// ÁÂÇ¥¸¦ ¸î°³³ª °¡Áö°í ÀÖ³ª.
+	SI32				m_RocNum		;	// ì¢Œí‘œë¥¼ ëª‡ê°œë‚˜ ê°€ì§€ê³  ìˆë‚˜.
+	SI32				m_MaxUse_RocNum		;	// ì¢Œí‘œë¥¼ ëª‡ê°œë‚˜ ê°€ì§€ê³  ìˆë‚˜.
 public:
-	cltTreasure_Roc*	pclTreasure		;	// X Y ÁÂÇ¥
+	cltTreasure_Roc*	pclTreasure		;	// X Y ì¢Œí‘œ
 
 	cltTreasure_MapInfo()
 	{ ZeroMemory(this, sizeof(cltTreasure_MapInfo)); };
@@ -499,8 +499,8 @@ public:
 class clTreasureEvent_Npc_KillCounnt
 {
 private:
-	SI32 m_siMapIndex ;			// »ı¼º ¸ÊÀÎµ¦½º
-	SI32 m_siKillCount ;	// ¸¸µé¾îÁö´Â »ı¼º ÃÖ´ë ¼ıÀÚ
+	SI32 m_siMapIndex ;			// ìƒì„± ë§µì¸ë±ìŠ¤
+	SI32 m_siKillCount ;	// ë§Œë“¤ì–´ì§€ëŠ” ìƒì„± ìµœëŒ€ ìˆ«ì
 public:
 	clTreasureEvent_Npc_KillCounnt()
 	{ ZeroMemory(this, sizeof(clTreasureEvent_Npc_KillCounnt)); };
@@ -535,43 +535,43 @@ public:
 
 
 
-#define KIND_TREASURE_DAEGUM1		377		//½â¾î°¡´Â ½º¿öµå¸Ç
-#define KIND_TREASURE_CATAR1		378		//½â¾î°¡´Â ½ºÇÇ¾î¸Ç
-#define KIND_TREASURE_RIFLE1		379		//½â¾î°¡´Â °Å³Ê
-#define KIND_TREASURE_DAEGUM2		380		//ÀúÁÖ¹ŞÀº ½º¿öµå¸Ç
-#define KIND_TREASURE_CATAR2		381		//ÀúÁÖ¹ŞÀº ½ºÇÇ¾î¸Ç
-#define KIND_TREASURE_RIFLE2		382		//ÀúÁÖ¹ŞÀº °Å³Ê
-#define KIND_TREASURE_REDSHABEL		383		//ÀúÁÖ¹ŞÀº ·¹µå»şº§
-#define KIND_TREASURE_BLUESHABEL	384		//ÀúÁÖ¹ŞÀº ºí·ç»şº§
-#define KIND_BLESSINGJEAN			385		//Á¤È­µÈ ¹«»çÀÇ ¿µÈ¥
-#define KIND_BLESSINGMERIEL			386		//Á¤È­µÈ ¹«³àÀÇ ¿µÈ¥
-#define KIND_BLESSINGCLARA			387		//Á¤È­µÈ ¾ÆÀÌÀÇ ¿µÈ¥
-#define KIND_BLESSINGSPARKY			388		//Á¤È­µÈ µ¿¹°ÀÇ ¿µÈ¥
-#define KIND_CURSEHIRO				389		//±¤±âÀÇ ¿µ¿õ
-#define KIND_BLESSINGHIRO			390		//¾È½ÄÀ» Ã£Àº ¿µ¿õÀÇ ¿µÈ¥
+#define KIND_TREASURE_DAEGUM1		377		//ì©ì–´ê°€ëŠ” ìŠ¤ì›Œë“œë§¨
+#define KIND_TREASURE_CATAR1		378		//ì©ì–´ê°€ëŠ” ìŠ¤í”¼ì–´ë§¨
+#define KIND_TREASURE_RIFLE1		379		//ì©ì–´ê°€ëŠ” ê±°ë„ˆ
+#define KIND_TREASURE_DAEGUM2		380		//ì €ì£¼ë°›ì€ ìŠ¤ì›Œë“œë§¨
+#define KIND_TREASURE_CATAR2		381		//ì €ì£¼ë°›ì€ ìŠ¤í”¼ì–´ë§¨
+#define KIND_TREASURE_RIFLE2		382		//ì €ì£¼ë°›ì€ ê±°ë„ˆ
+#define KIND_TREASURE_REDSHABEL		383		//ì €ì£¼ë°›ì€ ë ˆë“œìƒ¤ë²¨
+#define KIND_TREASURE_BLUESHABEL	384		//ì €ì£¼ë°›ì€ ë¸”ë£¨ìƒ¤ë²¨
+#define KIND_BLESSINGJEAN			385		//ì •í™”ëœ ë¬´ì‚¬ì˜ ì˜í˜¼
+#define KIND_BLESSINGMERIEL			386		//ì •í™”ëœ ë¬´ë…€ì˜ ì˜í˜¼
+#define KIND_BLESSINGCLARA			387		//ì •í™”ëœ ì•„ì´ì˜ ì˜í˜¼
+#define KIND_BLESSINGSPARKY			388		//ì •í™”ëœ ë™ë¬¼ì˜ ì˜í˜¼
+#define KIND_CURSEHIRO				389		//ê´‘ê¸°ì˜ ì˜ì›…
+#define KIND_BLESSINGHIRO			390		//ì•ˆì‹ì„ ì°¾ì€ ì˜ì›…ì˜ ì˜í˜¼
 
-#define  FAMILY_ADD_CHILDREN_EXP	0.003f	// °¡Á·°ü°è¸¦ ¸ÎÀº »ç¶÷µéÁß ÀÚ½Äµé¿¡°Ô ³ª´²¹ŞÀ» ºÎ¸ğ °æÇèÄ¡ÀÇ ºñÀ²
-#define  MAX_FAMILY_ADD_EXP			10		// °¡Á·°ü°è¸¦ ¸ÎÀº »ç¶÷ÀÌ Á¢¼ÓÇßÀ»¶§ ¹ŞÀ»¼ö ÀÖ´Â °æÇèÄ¡ Áõ°¡ÀÇ ÃÖ´ë
+#define  FAMILY_ADD_CHILDREN_EXP	0.003f	// ê°€ì¡±ê´€ê³„ë¥¼ ë§ºì€ ì‚¬ëŒë“¤ì¤‘ ìì‹ë“¤ì—ê²Œ ë‚˜ëˆ ë°›ì„ ë¶€ëª¨ ê²½í—˜ì¹˜ì˜ ë¹„ìœ¨
+#define  MAX_FAMILY_ADD_EXP			10		// ê°€ì¡±ê´€ê³„ë¥¼ ë§ºì€ ì‚¬ëŒì´ ì ‘ì†í–ˆì„ë•Œ ë°›ì„ìˆ˜ ìˆëŠ” ê²½í—˜ì¹˜ ì¦ê°€ì˜ ìµœëŒ€
 
 
 class cltServer : public cltCommonLogic {
 
-// [Áø¼º] º¯¼ö, ÇÔ¼ö ¸ğÀ½
+// [ì§„ì„±] ë³€ìˆ˜, í•¨ìˆ˜ ëª¨ìŒ
 public:
-	// [Ãß°¡ : È²Áø¼º 2008. 2. 20 => ¼ÒÈ¯¼ö ´É·ÂÄ¡ º¯°æÀû¿ëÇÏ´Â ºÎºĞÀ» ÇÔ¼ö·Î »­.]
+	// [ì¶”ê°€ : í™©ì§„ì„± 2008. 2. 20 => ì†Œí™˜ìˆ˜ ëŠ¥ë ¥ì¹˜ ë³€ê²½ì ìš©í•˜ëŠ” ë¶€ë¶„ì„ í•¨ìˆ˜ë¡œ ëºŒ.]
 	void Use_Summon_Bonus(cltGameMsgRequest_SummonUseBonusPoint* pclinfo, SI32 id);
 	void New_Use_Summon_Bonus(cltGameMsgRequest_SummonUseBonus* pclinfo, SI32 id);
 
 	void	DayLogFileWrite(void);
 
-	//[Ãß°¡ : È²Áø¼º 2007. 11. 19 ¸í³ª¶ó »óÀÎ ¾ÆÀÌÅÛ °Å·¡ ´©Àû Á¤º¸.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 19 ëª…ë‚˜ë¼ ìƒì¸ ì•„ì´í…œ ê±°ë˜ ëˆ„ì  ì •ë³´.]
 #ifdef _SAFE_MEMORY
 	NSafeTArray<clTradeItemInfo, 6>		clItemInfo;
 #else
 	clTradeItemInfo clItemInfo[6];
 #endif
 
-	//[Ãß°¡ : È²Áø¼º 2007. 11. 26 ½Ã½ºÅÛ¿¡¼­ À¯Àú°¡ ½ÃÀå¿¡ ¿Ã¸° ¾ÆÀÌÅÛ ±¸¸Å°ü·Ã ´©Àû Á¤º¸.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 26 ì‹œìŠ¤í…œì—ì„œ ìœ ì €ê°€ ì‹œì¥ì— ì˜¬ë¦° ì•„ì´í…œ êµ¬ë§¤ê´€ë ¨ ëˆ„ì  ì •ë³´.]
 	clTradeItemInfo clSystemBuyItem;
 
 	void StartPersonalSpecialShop(cltMsg* pclMsg, SI32 id);
@@ -597,23 +597,23 @@ public:
 	cltIDNumTable*		pclIDNumTable;
 
 
-	bool				bServerNetoworkStartSwitch;	// ¼­¹öÀÇ ³×Æ®¿öÅ©°¡ ¿ÏÀüÈ÷ ÁØºñµÇ¾ú´ÂÁö È®ÀÎÇÑ´Ù. 
-	bool				bGameTimeRequestSwitch;		// °ÔÀÓ ½Ã°£À» ¾ò¾î ¿Ã °ÍÀ» ¿äÃ»ÇßÀ½À» È®ÀÎÇÑ´Ù. 
-	bool				bGetTimeSwitch;				// DB·ÎºÎÅÍ °ÔÀÓ ½Ã°£À» ¾ò¾î¿ÔÀ½À» È®ÀÎÇÑ´Ù. 
-	// °ÔÀÓ ½Ã°£À» ¾ò¾î¿À±â Àü±îÁö´Â ¼­¹öÀÇ Çàµ¿À» ÇÏÁö ¾Ê´Â´Ù. 
+	bool				bServerNetoworkStartSwitch;	// ì„œë²„ì˜ ë„¤íŠ¸ì›Œí¬ê°€ ì™„ì „íˆ ì¤€ë¹„ë˜ì—ˆëŠ”ì§€ í™•ì¸í•œë‹¤. 
+	bool				bGameTimeRequestSwitch;		// ê²Œì„ ì‹œê°„ì„ ì–»ì–´ ì˜¬ ê²ƒì„ ìš”ì²­í–ˆìŒì„ í™•ì¸í•œë‹¤. 
+	bool				bGetTimeSwitch;				// DBë¡œë¶€í„° ê²Œì„ ì‹œê°„ì„ ì–»ì–´ì™”ìŒì„ í™•ì¸í•œë‹¤. 
+	// ê²Œì„ ì‹œê°„ì„ ì–»ì–´ì˜¤ê¸° ì „ê¹Œì§€ëŠ” ì„œë²„ì˜ í–‰ë™ì„ í•˜ì§€ ì•ŠëŠ”ë‹¤. 
 
-	bool				bMapTypeInfoRequestSwitch;	// ¸Ê Å¸ÀÔÀ» ¿äÃ»ÇßÀ½À» È®ÀÎÇÑ´Ù. 
-	bool				bGetMapTypeInfoSwitch;		// ¸Ê Å¸ÀÔÁ¤º¸¸¦ ¹Ş¾ÒÀ½À» È®ÀÎÇÑ´Ù. 
+	bool				bMapTypeInfoRequestSwitch;	// ë§µ íƒ€ì…ì„ ìš”ì²­í–ˆìŒì„ í™•ì¸í•œë‹¤. 
+	bool				bGetMapTypeInfoSwitch;		// ë§µ íƒ€ì…ì •ë³´ë¥¼ ë°›ì•˜ìŒì„ í™•ì¸í•œë‹¤. 
 
-	bool				bForcePersonalShopSwitch;	// °³ÀÎ¼ºÁ¡À» Á¦ÇÑÇÑ´Ù.
-	bool				bForceVillageWarSwitch;		// °ø¼ºÀ» °­Á¦·Î ½ÃÀÛÇÏ°Ô ÇÑ´Ù.
-	bool				bForceTimeSwitch;			// ½Ã°£À» »¡¸®µ¹¸°´Ù.
-	bool				bAutoWarSwitch;				// ÀÚµ¿ ÀüÀï ¿©ºÎ. 
+	bool				bForcePersonalShopSwitch;	// ê°œì¸ì„±ì ì„ ì œí•œí•œë‹¤.
+	bool				bForceVillageWarSwitch;		// ê³µì„±ì„ ê°•ì œë¡œ ì‹œì‘í•˜ê²Œ í•œë‹¤.
+	bool				bForceTimeSwitch;			// ì‹œê°„ì„ ë¹¨ë¦¬ëŒë¦°ë‹¤.
+	bool				bAutoWarSwitch;				// ìë™ ì „ìŸ ì—¬ë¶€. 
 
-	bool				bAutoStockDistriubtionSwitch;	// ÀÚµ¿ °ø¸ğ ¿©ºÎ
+	bool				bAutoStockDistriubtionSwitch;	// ìë™ ê³µëª¨ ì—¬ë¶€
 
 	DWORD				dwVillageWarTimeMin;
-	DWORD				dwVillageWarStartHour,	dwVillageWarStartMin;		// °ø¼º½Ã°£ ¼³Á¤ 
+	DWORD				dwVillageWarStartHour,	dwVillageWarStartMin;		// ê³µì„±ì‹œê°„ ì„¤ì • 
 	DWORD				dwVillageWarFinishHour,	dwVillageWarFinishMin;
 	DWORD				dwSpecialNews;
 	DWORD				dwGeneralMeetingNewsMin;
@@ -629,33 +629,33 @@ public:
 
 	bool				bProcess_InitCalcCharNum;
 
-	bool				bCalcInvestment; // ±è¼±´Ş(ÅõÀÚ»ó´ã°¡) °è»êÇÏ±â
+	bool				bCalcInvestment; // ê¹€ì„ ë‹¬(íˆ¬ììƒë‹´ê°€) ê³„ì‚°í•˜ê¸°
 
 	bool				bProcess_InitGameEvent ;
 
 	bool				bProcessDB_TotalVillageScore_NEED;
-	// ÀÚµ¿ ¹è´ç °ü·Ã
+	// ìë™ ë°°ë‹¹ ê´€ë ¨
 	bool				bProcessDB_AutoPayDividend_NEED;
 	
-	// ´çÀÏ °ø¼ºÁ¤º¸°¡ ¾÷µ¥ÀÌÆ® µÇ¾ú´ÂÁö ½ºÀ§Ä¡
+	// ë‹¹ì¼ ê³µì„±ì •ë³´ê°€ ì—…ë°ì´íŠ¸ ë˜ì—ˆëŠ”ì§€ ìŠ¤ìœ„ì¹˜
 	bool				bProcess_SetNowVillageWarInfo;
 	cltDate				clLastSettedNowVillageWarIinfo;
 
-	// ¸¶Áö¸·À¸·Î À¯ÀúµéÀÇ °ø¼ºÀü Á¤º¸°¡ ÃÊ±âÈ­ µÈ ³¯Â¥¸¦ ±â¾ï. ³¯Â¥°¡ º¯°æµÇ¸é À¯ÀúµéÀÇ °ø¼ºÀü ÀüÀûÀ» ÃÊ±âÈ­
+	// ë§ˆì§€ë§‰ìœ¼ë¡œ ìœ ì €ë“¤ì˜ ê³µì„±ì „ ì •ë³´ê°€ ì´ˆê¸°í™” ëœ ë‚ ì§œë¥¼ ê¸°ì–µ. ë‚ ì§œê°€ ë³€ê²½ë˜ë©´ ìœ ì €ë“¤ì˜ ê³µì„±ì „ ì „ì ì„ ì´ˆê¸°í™”
 	SI32				siLastVillageWarKillNumClearDay;
 
 	cltServerStartInfo	clServerStartInfo;
 
 	bool				bHorseCurrentPriceSet;
 
-	UI08				bGMBonusTimeSwitch;		// GM¸í·ÉÀ¸·Î º¸³Ê½º Å¸ÀÓ ¼±¾ğÇßÀ»¶§ÀÇ ½ºÀ§Ä¡
-	bool				bIsGMBonusTime;			// GMº¸³Ê½º Å¸ÀÓÁßÀÎ°¡?
-	bool				bIsGMBonusTime2;		// GMº¸³Ê½º Å¸ÀÓÁßÀÎ°¡?(Á¦Á¶)
+	UI08				bGMBonusTimeSwitch;		// GMëª…ë ¹ìœ¼ë¡œ ë³´ë„ˆìŠ¤ íƒ€ì„ ì„ ì–¸í–ˆì„ë•Œì˜ ìŠ¤ìœ„ì¹˜
+	bool				bIsGMBonusTime;			// GMë³´ë„ˆìŠ¤ íƒ€ì„ì¤‘ì¸ê°€?
+	bool				bIsGMBonusTime2;		// GMë³´ë„ˆìŠ¤ íƒ€ì„ì¤‘ì¸ê°€?(ì œì¡°)
 	
-	SI16				siGMBonusTimePercent;	// GMº¸³Ê½º Å¸ÀÓÀÌ ¼³Á¤ÇØÁÖ´Â º¸³Ê½º ÆÛ¼¾Æ®
-	SI16				siGMBonusTime2Percent;	// GMº¸³Ê½º Å¸ÀÓÀÌ ¼³Á¤ÇØÁÖ´Â º¸³Ê½º ÆÛ¼¾Æ®
+	SI16				siGMBonusTimePercent;	// GMë³´ë„ˆìŠ¤ íƒ€ì„ì´ ì„¤ì •í•´ì£¼ëŠ” ë³´ë„ˆìŠ¤ í¼ì„¼íŠ¸
+	SI16				siGMBonusTime2Percent;	// GMë³´ë„ˆìŠ¤ íƒ€ì„ì´ ì„¤ì •í•´ì£¼ëŠ” ë³´ë„ˆìŠ¤ í¼ì„¼íŠ¸
 
-	bool				bDoNotAutoBonus;		// ÀÚµ¿º¸³Ê½º ½Ã°£ ±İÁö ½ºÀ§Ä¡
+	bool				bDoNotAutoBonus;		// ìë™ë³´ë„ˆìŠ¤ ì‹œê°„ ê¸ˆì§€ ìŠ¤ìœ„ì¹˜
 
 	SI16				siHorseTradeCount;
 	GMONEY				siHorseCurrentPrice;
@@ -674,22 +674,22 @@ public:
 	SI32				siTopLevelVillageUnique[10] ;
 #endif
 
-	//KHY - 1113 - Å©¸®½º¸¶½º ÀÌº¥Æ® - ¸Ê¿¡ ¼³Ä¡µÉ ÀÌº¥Æ®¿ë npc ID¸¦ ÀúÀåÇÑ´Ù.
+	//KHY - 1113 - í¬ë¦¬ìŠ¤ë§ˆìŠ¤ ì´ë²¤íŠ¸ - ë§µì— ì„¤ì¹˜ë  ì´ë²¤íŠ¸ìš© npc IDë¥¼ ì €ì¥í•œë‹¤.
 #ifdef _SAFE_MEMORY
 	NSafeTArray<SI32, EVENT_NPC_COUNT>		siEventNPCId;
 #else
 	SI32				siEventNPCId[EVENT_NPC_COUNT];
 #endif	
 
-	bool				bAlldayBonus;		//[Áø¼º] ÀÚµ¿º¸³Ê½º ½Ã°£ ÇÏ·çÁ¾ÀÏ Àû¿ëµÇ¸é ±× ÇÏ·ç Áß ±ºÁÖ º¸³Ê½º ½Ã°£Àº »ı·«ÇÏ±â À§ÇØ Ãß°¡.
+	bool				bAlldayBonus;		//[ì§„ì„±] ìë™ë³´ë„ˆìŠ¤ ì‹œê°„ í•˜ë£¨ì¢…ì¼ ì ìš©ë˜ë©´ ê·¸ í•˜ë£¨ ì¤‘ êµ°ì£¼ ë³´ë„ˆìŠ¤ ì‹œê°„ì€ ìƒëµí•˜ê¸° ìœ„í•´ ì¶”ê°€.
 
 	SI16				siFourLeafUnique;
 
-	// ¼­¹ö ´Ù¿î °ËÁõÀ» À§ÇØ ÄÚµå À§Ä¡ º¯°æ
+	// ì„œë²„ ë‹¤ìš´ ê²€ì¦ì„ ìœ„í•´ ì½”ë“œ ìœ„ì¹˜ ë³€ê²½
 	//======================================================
-	// ¸Ş½ÃÁö¸Ê
+	// ë©”ì‹œì§€ë§µ
 	//======================================================
-	// ¼­¹ö¸Ş½ÃÁö Ã³¸® ÇÔ¼öÆ÷ÀÎÅÍ
+	// ì„œë²„ë©”ì‹œì§€ ì²˜ë¦¬ í•¨ìˆ˜í¬ì¸í„°
 	class stServerMsgPtr
 	{
 	public:
@@ -701,7 +701,7 @@ public:
 	void	ServerMsgNullFunc(cltMsg* pclMsg, SI32 id);
 	void	RegisterServerMsgMap();
 
-	// DB¸Ş½ÃÁö Ã³¸® ÇÔ¼öÆ÷ÀÎÅÍ
+	// DBë©”ì‹œì§€ ì²˜ë¦¬ í•¨ìˆ˜í¬ì¸í„°
 	class stDBMsgPtr
 	{
 	public:
@@ -716,36 +716,36 @@ public:
 public:
 	SI32			siServerID;						// Server ID
 
-	ItemList*		pclItemList;					// ¹Ù´Ú¿¡ ¶³¾îÁø ¾ÆÀÌÅÛÀÇ º¸°ü °ü¸®ÀÚ. 
+	ItemList*		pclItemList;					// ë°”ë‹¥ì— ë–¨ì–´ì§„ ì•„ì´í…œì˜ ë³´ê´€ ê´€ë¦¬ì. 
 
-	// Á÷±Ş °ü¸®ÀÚ.
+	// ì§ê¸‰ ê´€ë¦¬ì.
 	cltRankManager* pclRankManager;
 
-	// ½Ã°£ °ü¸®ÀÚ. 
+	// ì‹œê°„ ê´€ë¦¬ì. 
 	cltTime*		pclTime;
 
-	// ³¯¾¾ °ü¸®ÀÚ. 
+	// ë‚ ì”¨ ê´€ë¦¬ì. 
 	CWeather*		pclWeather;
 
 	cltStockOfferingManager*	pclStockOfferingManager;
 
 	//------------------------------
-	// °øÁö °ü¸®ÀÚ. 
+	// ê³µì§€ ê´€ë¦¬ì. 
 	//------------------------------
 	cltNoticeManager*	pclNoticeManager;
 
 	//------------------------------
-	// CHAR NAMEÀ¸·Î °Ë»öÀ» À§ÇÑ HASH TABLE
+	// CHAR NAMEìœ¼ë¡œ ê²€ìƒ‰ì„ ìœ„í•œ HASH TABLE
 	//------------------------------
 	HashStringInt*		pclHashTable;
 
 	//------------------------------
-	// PERSON IDÀ¸·Î °Ë»öÀ» À§ÇÑ HASH TABLE
+	// PERSON IDìœ¼ë¡œ ê²€ìƒ‰ì„ ìœ„í•œ HASH TABLE
 	//------------------------------
 	HashIntInt*			pclPersonHashTable;
 
 	//-----------------------------------
-	// À°Á¶ÆÇ¼­  
+	// ìœ¡ì¡°íŒì„œ  
 	//-----------------------------------
 	CMinisterMgr*		pclMinisterMgr;
 
@@ -753,36 +753,36 @@ public:
 	cltAccessDenyMgr*	pclAccessDenyMgr;
 
 	//-------------------------------
-	// Ã¤ÆÃ °Ç¼ö
+	// ì±„íŒ… ê±´ìˆ˜
 	//-------------------------------
 	SI32 siChatCount_Private;
 	SI32 siChatCount_General;
 
 	//--------------------------------
-	// ±æµåÀü ¿¹¾à °ü¸®ÀÚ
+	// ê¸¸ë“œì „ ì˜ˆì•½ ê´€ë¦¬ì
 	//--------------------------------
 	cltGuildWarReserveManager*	pclGuildWarReserveManager;
 	NSafeTArray<cltGuildWarManager*, GUILDWAR_FIELDNUM>		pclGuildWarManager;
 	//--------------------------------
-	// ±æµå¼ÒÀ¯ ´øÀü °ü¸®ÀÚ
+	// ê¸¸ë“œì†Œìœ  ë˜ì „ ê´€ë¦¬ì
 	//--------------------------------
 	cltGuildDungeonMgr*			pclGuildDungeonMgr;
 
 	//--------------------------------
-	// Ã¥»óÀÚ µå·Ó °ü·Ã
+	// ì±…ìƒì ë“œë¡­ ê´€ë ¨
 	//--------------------------------
 	cltBookBox*			pclBookBox;
 
 	//--------------------------------
-	// °«ÇÚµå ¾ÆÀÌÅÛ
+	// ê°“í•¸ë“œ ì•„ì´í…œ
 	//--------------------------------
 	CItemGodHandManager*	pclGodHandManager;
 
 	//-------------------------------
-	// µ¿Á¢ÀÚ ¼ö. 
+	// ë™ì ‘ì ìˆ˜. 
 	//-------------------------------
-	SI32 siTodayMaxUserNum;				// ¿À´ÃÀÇ ÃÖ°í µ¿Á¢. 
-	SI32 siCurUserNum;					// ÇöÀç µ¿Á¢. 
+	SI32 siTodayMaxUserNum;				// ì˜¤ëŠ˜ì˜ ìµœê³  ë™ì ‘. 
+	SI32 siCurUserNum;					// í˜„ì¬ ë™ì ‘. 
 	SI32 si1To19UserNum;
 	SI32 si20To39UserNum;
 	SI32 si40To59UserNum;
@@ -791,65 +791,65 @@ public:
 	SI32 si100To119UserNum;
 	SI32 si120To150UserNum;
 
-	SI32 siTotalNewCharNum;				// ÀüÃ¼ ¼­¹öÀÇ ÀÏÁÖÀÏ°£ Ä³¸¯ÅÍ »ı¼º ¼ıÀÚ 
-	SI32 siTotalDelCharNum;				// ÀüÃ¼ ¼­¹öÀÇ ÀÏÁÖÀÏ°£ Ä³¸¯ÅÍ »èÁ¦ ¼ıÀÚ
+	SI32 siTotalNewCharNum;				// ì „ì²´ ì„œë²„ì˜ ì¼ì£¼ì¼ê°„ ìºë¦­í„° ìƒì„± ìˆ«ì 
+	SI32 siTotalDelCharNum;				// ì „ì²´ ì„œë²„ì˜ ì¼ì£¼ì¼ê°„ ìºë¦­í„° ì‚­ì œ ìˆ«ì
 
-	SI32 siServerNewCharNum;			// ÇöÀç ¼­¹öÀÇ ÀÏÁÖÀÏ°£ Ä³¸¯ÅÍ »ı¼º ¼ıÀÚ
-	SI32 siServerDelCharNum;			// ÇöÀç ¼­¹öÀÇ ÀÏÁÖÀÏ°£ Ä³¸¯ÅÍ »èÁ¦ ¼ıÀÚ
+	SI32 siServerNewCharNum;			// í˜„ì¬ ì„œë²„ì˜ ì¼ì£¼ì¼ê°„ ìºë¦­í„° ìƒì„± ìˆ«ì
+	SI32 siServerDelCharNum;			// í˜„ì¬ ì„œë²„ì˜ ì¼ì£¼ì¼ê°„ ìºë¦­í„° ì‚­ì œ ìˆ«ì
 
-	SI32 siNewCharNum;					// »õ·Î¿î Ä³¸¯ÅÍ »ı¼º ¼ıÀÚ  
-	SI32 siDelCharNum;					// Ä³¸¯ÅÍ »èÁ¦ ¼ıÀÚ 
-	SI32 siPCRoomCharNum;				// pc¹æ Ä³¸¯ÅÍ Á¢¼ÓÀÚ ¼ıÀÚ
+	SI32 siNewCharNum;					// ìƒˆë¡œìš´ ìºë¦­í„° ìƒì„± ìˆ«ì  
+	SI32 siDelCharNum;					// ìºë¦­í„° ì‚­ì œ ìˆ«ì 
+	SI32 siPCRoomCharNum;				// pcë°© ìºë¦­í„° ì ‘ì†ì ìˆ«ì
 
-	//SI32 siNetmarbleCharNum;			// Netmarble Ä³¸¯ÅÍ Á¢¼ÓÀÚ ¼ıÀÚ
+	//SI32 siNetmarbleCharNum;			// Netmarble ìºë¦­í„° ì ‘ì†ì ìˆ«ì
 
-	SI32 siHangameCharNum;				// ÇÑ°ÔÀÓ Ä³¸¯ÅÍ Á¢¼ÓÀÚ ¼ıÀÚ.
-	SI32 siGamaniaCharNum;				// Gamania Ä³¸¯ÅÍ Á¢¼ÓÀÚ ¼ıÀÚ
-	SI32 siGamePotCharNum;				// GamePot Ä³¸¯ÅÍ Á¢¼ÓÀÚ ¼ıÀÚ
-	SI32 siNDECharNum;					// NDEÄ³¸¯ÅÍ Á¢¼ÓÀÚ ¼ıÀÚ
-	SI32 siNEXONCharNum;				// NEXONÄ³¸¯ÅÍ Á¢¼ÓÀÚ ¼ıÀÚ
+	SI32 siHangameCharNum;				// í•œê²Œì„ ìºë¦­í„° ì ‘ì†ì ìˆ«ì.
+	SI32 siGamaniaCharNum;				// Gamania ìºë¦­í„° ì ‘ì†ì ìˆ«ì
+	SI32 siGamePotCharNum;				// GamePot ìºë¦­í„° ì ‘ì†ì ìˆ«ì
+	SI32 siNDECharNum;					// NDEìºë¦­í„° ì ‘ì†ì ìˆ«ì
+	SI32 siNEXONCharNum;				// NEXONìºë¦­í„° ì ‘ì†ì ìˆ«ì
 
-	// [Áø¼º] USA ÀÌ°ü.
-	SI32 siGlobalNum;					// ±Û·Î¹ú Á¢¼ÓÀÚ ¼ö.
-	SI32 siNHNNum;						// NHN Á¢¼ÓÀÚ ¼ö.
-
-	//-------------------------------
-	// °ÔÀÓ ¸ğµå ´©Àû¼ö
-	//-------------------------------
-	SI32 siWndInterfaceNum;				// ÇöÀç ¼­¹öÀÇ Àç½ÃÀÛ ÈÄ À©µµ¿ìÃ¢ + À©µµ¿ì ÀÎÅÍÆäÀÌ½º »ç¿ëÀÚ ´©Àû¼ö
-	SI32 siWnd_NewInterfaceNum;			// ÇöÀç ¼­¹öÀÇ Àç½ÃÀÛ ÈÄ À©µµ¿ìÃ¢ + »õÀÎÅÍÆäÀÌ½º »ç¿ëÀÚ ´©Àû¼ö
-	SI32 siFullWnd_NewInterfaceNum;		// ÇöÀç ¼­¹öÀÇ Àç½ÃÀÛ ÈÄ ÀüÃ¼È­¸é + »õÀÎÅÍÆäÀÌ½º »ç¿ëÀÚ ´©Àû¼ö
-
+	// [ì§„ì„±] USA ì´ê´€.
+	SI32 siGlobalNum;					// ê¸€ë¡œë²Œ ì ‘ì†ì ìˆ˜.
+	SI32 siNHNNum;						// NHN ì ‘ì†ì ìˆ˜.
 
 	//-------------------------------
-	// ÇÁ¸®¹Ì¾ö ½Ã°£´ë 
+	// ê²Œì„ ëª¨ë“œ ëˆ„ì ìˆ˜
+	//-------------------------------
+	SI32 siWndInterfaceNum;				// í˜„ì¬ ì„œë²„ì˜ ì¬ì‹œì‘ í›„ ìœˆë„ìš°ì°½ + ìœˆë„ìš° ì¸í„°í˜ì´ìŠ¤ ì‚¬ìš©ì ëˆ„ì ìˆ˜
+	SI32 siWnd_NewInterfaceNum;			// í˜„ì¬ ì„œë²„ì˜ ì¬ì‹œì‘ í›„ ìœˆë„ìš°ì°½ + ìƒˆì¸í„°í˜ì´ìŠ¤ ì‚¬ìš©ì ëˆ„ì ìˆ˜
+	SI32 siFullWnd_NewInterfaceNum;		// í˜„ì¬ ì„œë²„ì˜ ì¬ì‹œì‘ í›„ ì „ì²´í™”ë©´ + ìƒˆì¸í„°í˜ì´ìŠ¤ ì‚¬ìš©ì ëˆ„ì ìˆ˜
+
+
+	//-------------------------------
+	// í”„ë¦¬ë¯¸ì—„ ì‹œê°„ëŒ€ 
 	//-------------------------------
 	_SYSTEMTIME sTime;
-	_SYSTEMTIME	sLastNewsTime;			// ¸¶Áö¸·À¸·Î ´º½º¸¦ ¾ò¾î¿Â ½Ã°£. 	
+	_SYSTEMTIME	sLastNewsTime;			// ë§ˆì§€ë§‰ìœ¼ë¡œ ë‰´ìŠ¤ë¥¼ ì–»ì–´ì˜¨ ì‹œê°„. 	
 
 	//---------------------------------
-	// DB ¸Å´ÏÀú¿ÍÀÇ ¸¶Áö¸· ±³½Å ½Ã°¢. 
+	// DB ë§¤ë‹ˆì €ì™€ì˜ ë§ˆì§€ë§‰ êµì‹  ì‹œê°. 
 	//---------------------------------
 	DWORD dwLastDBClock;
 
 	//--------------------------------
-	// ¿©°¢ ÁÖ½Ä ÁÖ¹® ¿äÃ». 
+	// ì—¬ê° ì£¼ì‹ ì£¼ë¬¸ ìš”ì²­. 
 	//--------------------------------
 	DWORD dwLastStockOrderClock;
 	SI32 siLastStockOrderIndex;
 
 	//--------------------------------
-	// DBÁö¿¬½Ã°£. 
+	// DBì§€ì—°ì‹œê°„. 
 	//--------------------------------
 	DWORD dwDBLatency;
 
 	//--------------------------------
-	// ÅëÈ­·® 
+	// í†µí™”ëŸ‰ 
 	//--------------------------------
 	cltCurrencyInfo clCurrencyInfo;
 
 	//--------------------------------
-	// °ÔÀÓ ¼­¹ö Åë°è. 
+	// ê²Œì„ ì„œë²„ í†µê³„. 
 	//--------------------------------
 	cltStatisticsManager * pclStatisticsManager;
 
@@ -863,7 +863,7 @@ public:
 	CRITICAL_SECTION					cs_refresh;
 
 	//-----------------------------------
-	// ÆÄ¶ó¸ŞÅ¸·Î »ç¿ëµÉ Ä³¸¯ÅÍ ¸®½ºÆ®µé. 
+	// íŒŒë¼ë©”íƒ€ë¡œ ì‚¬ìš©ë  ìºë¦­í„° ë¦¬ìŠ¤íŠ¸ë“¤. 
 	//-----------------------------------
 	SI32	siParaCharListIndex;
 #ifdef _SAFE_MEMORY
@@ -873,7 +873,7 @@ public:
 #endif
 
 	//-----------------------------------
-	// ÇÏÀ§ ¸¶À» °³¼ö
+	// í•˜ìœ„ ë§ˆì„ ê°œìˆ˜
 	//-----------------------------------
 #ifdef _SAFE_MEMORY
 	NSafeTArray<SI32, MAX_VILLAGE_NUMBER>	siSlaveVillageNum;
@@ -882,33 +882,33 @@ public:
 #endif
 
 	//-----------------------------------
-	// Æ¯º°ÇÑ ³¯ ¿©ºÎ. 
+	// íŠ¹ë³„í•œ ë‚  ì—¬ë¶€. 
 	//-----------------------------------
 	bool bDoubleBonusDaySwitch;
 
-	bool bSpecailDay1Switch;			// ÇöÃæÀÏ. 
-	bool bSpecailDay2Switch;			// ±¤º¹Àı. 
-	bool bSpecailDay3Switch;			// ±¹±ºÀÇ³¯ . 
-	bool bSpecailDay4Switch;			// ±ºÁÖ¿ÀÇÂ±â³äÀÏ
-	bool bSpecailDay5Switch;			// Å©¸®½º¸¶½º  
-	bool bSpecailDay6Switch;			// 3.1Àı
-	bool bSpecailDay7switch;			// Ãæ¹«°ø Åº½ÅÀÏ
-	bool bSpecailDay8switch;			// ¾î¸°ÀÌ³¯
-	bool bSpecailDay9switch;			// ¹Ù´ÙÀÇ ³¯
+	bool bSpecailDay1Switch;			// í˜„ì¶©ì¼. 
+	bool bSpecailDay2Switch;			// ê´‘ë³µì ˆ. 
+	bool bSpecailDay3Switch;			// êµ­êµ°ì˜ë‚  . 
+	bool bSpecailDay4Switch;			// êµ°ì£¼ì˜¤í”ˆê¸°ë…ì¼
+	bool bSpecailDay5Switch;			// í¬ë¦¬ìŠ¤ë§ˆìŠ¤  
+	bool bSpecailDay6Switch;			// 3.1ì ˆ
+	bool bSpecailDay7switch;			// ì¶©ë¬´ê³µ íƒ„ì‹ ì¼
+	bool bSpecailDay8switch;			// ì–´ë¦°ì´ë‚ 
+	bool bSpecailDay9switch;			// ë°”ë‹¤ì˜ ë‚ 
 
-	bool bInstanceGate;					// ÀÎ½ºÅÏ½º ´øÀü ÀÔ±¸ µé¾î°¡³Ä?
+	bool bInstanceGate;					// ì¸ìŠ¤í„´ìŠ¤ ë˜ì „ ì…êµ¬ ë“¤ì–´ê°€ëƒ?
 
 	bool bRouletteGame;
 
-	bool bAutoPayDividend;				// ÀÚµ¿ ¹è´ç ¸·±â(¿î¿µÀÚ ¸í·É¾î·Î)
+	bool bAutoPayDividend;				// ìë™ ë°°ë‹¹ ë§‰ê¸°(ìš´ì˜ì ëª…ë ¹ì–´ë¡œ)
 
 	bool bTradeServer;
 	bool bForceStopTradeProcess;
 
 	bool bForceStopVillageWarProcess;	//
 
-	SI16 siTradeServerStartTime; // ¹«¿ª °¡´É ½Ã°£ ½ÃÀÛ ½Ã°£
-	SI16 siTradeServerEndTime; // ¹«¿ª °¡´É ½Ã°£ ³¡³ª´Â ½Ã°£
+	SI16 siTradeServerStartTime; // ë¬´ì—­ ê°€ëŠ¥ ì‹œê°„ ì‹œì‘ ì‹œê°„
+	SI16 siTradeServerEndTime; // ë¬´ì—­ ê°€ëŠ¥ ì‹œê°„ ëë‚˜ëŠ” ì‹œê°„
 
 	SI16 siLimitMaxUserNumber;
 
@@ -926,87 +926,87 @@ public:
 	SI32					siGunDamageRate;
 	SI32					siStaffDamageRate;
 	SI32					siPKMapExpRate;
-	//±æµåÀü °¡´É¿©ºÎ
+	//ê¸¸ë“œì „ ê°€ëŠ¥ì—¬ë¶€
 	bool					bGuildWar;	
-	// ÆÄ»ê ÁøÇà ¿©ºÎ
+	// íŒŒì‚° ì§„í–‰ ì—¬ë¶€
 	bool					bBankruptcy;
 	SI32					siStartBankruptDateVary;
 
-	NDate					clAttendEventStart;		//Ãâ¼®Ã¼Å© ÀÌº¥Æ® ½ÃÀÛÀÏ
-	NDate					clAttendEventEnd;		//Ãâ¼®Ã¼Å© ÀÌº¥Æ® ¿Ï·áÀÏ
-	SI32					siAttendCheckMinute;	//Ãâ¼®Ã¼Å© ½Ã°£..( Á¢¼ÓÈÄ xºĞ)
+	NDate					clAttendEventStart;		//ì¶œì„ì²´í¬ ì´ë²¤íŠ¸ ì‹œì‘ì¼
+	NDate					clAttendEventEnd;		//ì¶œì„ì²´í¬ ì´ë²¤íŠ¸ ì™„ë£Œì¼
+	SI32					siAttendCheckMinute;	//ì¶œì„ì²´í¬ ì‹œê°„..( ì ‘ì†í›„ xë¶„)
 
 	SI32					siItemmallRPRate;
 
-	bool					bNoChargeGetItemFromNPC;	// Å¬¶ó¶ó¸¦ ÅëÇÑ ¹°Ç° È¸¼ö ¼ö¼ö·á ¾øÀ½
+	bool					bNoChargeGetItemFromNPC;	// í´ë¼ë¼ë¥¼ í†µí•œ ë¬¼í’ˆ íšŒìˆ˜ ìˆ˜ìˆ˜ë£Œ ì—†ìŒ
 
 	CKingGuriEvent*			pclKingGuriEventManager;
 	CGoonzuKingGuriEvent*	pclGoonzuKingGuriEventManager;
 	CEmpireManager*			pclEmpireManager;
 
-	// ½Å°íµÈ ¸ÅÅ©·Î À¯Àú °ü¸®
+	// ì‹ ê³ ëœ ë§¤í¬ë¡œ ìœ ì € ê´€ë¦¬
 	cltMacroReportedMgr*	m_pclMacroReportedMgr;
 	cltGZFtpMgr*			m_pclGZFtpMgr;
 
-	// Å¸ÀÌ¸Ó
-	NUpdateTimer			m_clUpdateTimer_Minute;		// 1ºĞ Å¸ÀÌ¸Ó
+	// íƒ€ì´ë¨¸
+	NUpdateTimer			m_clUpdateTimer_Minute;		// 1ë¶„ íƒ€ì´ë¨¸
 
-	CSantaRaccoon*			pclSantaRaccoon;			//[Ãß°¡ : È²Áø¼º 2007. 11. 29 »êÅ¸¶óÄï ÀÌº¥Æ®.]
+	CSantaRaccoon*			pclSantaRaccoon;			//[ì¶”ê°€ : í™©ì§„ì„± 2007. 11. 29 ì‚°íƒ€ë¼ì¿¤ ì´ë²¤íŠ¸.]
 
-	//KHY - 0115 ¹ß·»Å¸ÀÎµ¥ÀÌ ÀÌº¥Æ®.
-	NDate					clValentineEventStart;		//¹ß·»Å¸ÀÎµ¥ÀÌ ½ÃÀÛÀÏ
-	NDate					clValentineEventEnd;			//¹ß·»Å¸ÀÎµ¥ÀÌ ¿Ï·áÀÏ
-	SI32						siValentineFarm;				//¹ß·»Å¸ÀÎµ¥ÀÌ  - ³óÀå ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
-	SI32						siValentineMine;				//¹ß·»Å¸ÀÎµ¥ÀÌ  - ±¤»ê ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
-	SI32						siValentineFish;				//¹ß·»Å¸ÀÎµ¥ÀÌ  - ³¬½Ã ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
-	SI32						siValentineAttack;			//¹ß·»Å¸ÀÎµ¥ÀÌ  - »ç³É ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
-	SI32						siValentineItem;				//¹ß·»Å¸ÀÎµ¥ÀÌ  - Á¦Á¶ ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
+	//KHY - 0115 ë°œë Œíƒ€ì¸ë°ì´ ì´ë²¤íŠ¸.
+	NDate					clValentineEventStart;		//ë°œë Œíƒ€ì¸ë°ì´ ì‹œì‘ì¼
+	NDate					clValentineEventEnd;			//ë°œë Œíƒ€ì¸ë°ì´ ì™„ë£Œì¼
+	SI32						siValentineFarm;				//ë°œë Œíƒ€ì¸ë°ì´  - ë†ì¥ ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
+	SI32						siValentineMine;				//ë°œë Œíƒ€ì¸ë°ì´  - ê´‘ì‚° ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
+	SI32						siValentineFish;				//ë°œë Œíƒ€ì¸ë°ì´  - ë‚šì‹œ ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
+	SI32						siValentineAttack;			//ë°œë Œíƒ€ì¸ë°ì´  - ì‚¬ëƒ¥ ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
+	SI32						siValentineItem;				//ë°œë Œíƒ€ì¸ë°ì´  - ì œì¡° ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
 
-	//KHY - 0218 È­ÀÌÆ®µ¥ÀÌ ÀÌº¥Æ®.
-	NDate				clWhiteEventStart;		//È­ÀÌÆ®µ¥ÀÌ ½ÃÀÛÀÏ
-	NDate				clWhiteEventEnd;			//È­ÀÌÆ®µ¥ÀÌ ¿Ï·áÀÏ
-	SI32						siWhiteFarm;				//È­ÀÌÆ®µ¥ÀÌ - ³óÀå ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
-	SI32						siWhiteMine;				//È­ÀÌÆ®µ¥ÀÌ - ±¤»ê ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
-	SI32						siWhiteFish;				//È­ÀÌÆ®µ¥ÀÌ  - ³¬½Ã ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
-	SI32						siWhiteAttack;			//È­ÀÌÆ®µ¥ÀÌ - »ç³É ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
-	SI32						siWhiteItem;				//È­ÀÌÆ®µ¥ÀÌ - Á¦Á¶ ¿¡¼­ÀÇ ¾ÆÀÌÅÛ È¹µæ È®·ü.
+	//KHY - 0218 í™”ì´íŠ¸ë°ì´ ì´ë²¤íŠ¸.
+	NDate				clWhiteEventStart;		//í™”ì´íŠ¸ë°ì´ ì‹œì‘ì¼
+	NDate				clWhiteEventEnd;			//í™”ì´íŠ¸ë°ì´ ì™„ë£Œì¼
+	SI32						siWhiteFarm;				//í™”ì´íŠ¸ë°ì´ - ë†ì¥ ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
+	SI32						siWhiteMine;				//í™”ì´íŠ¸ë°ì´ - ê´‘ì‚° ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
+	SI32						siWhiteFish;				//í™”ì´íŠ¸ë°ì´  - ë‚šì‹œ ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
+	SI32						siWhiteAttack;			//í™”ì´íŠ¸ë°ì´ - ì‚¬ëƒ¥ ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
+	SI32						siWhiteItem;				//í™”ì´íŠ¸ë°ì´ - ì œì¡° ì—ì„œì˜ ì•„ì´í…œ íšë“ í™•ë¥ .
 
-	//KHY - 0530 ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ.
-	GMONEY					gForeignMerchantBuyLimit;	// ¸í³ª¶ó »óÀÎ 1ÀÏ ±¸¸Å Á¦ÇÑ ±İ¾×
-	GMONEY					gForeignMerchantNowMoney;	// ¸í³ª¶ó »óÀÎ 1ÀÏ ±¸¸Å ±İ¾×ÀÇ ÃÑÇÕ.
-	SI16					siYesterday;					// ³¯Â¥ ºñ±³¿ë º¯¼ö.
+	//KHY - 0530 ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œ.
+	GMONEY					gForeignMerchantBuyLimit;	// ëª…ë‚˜ë¼ ìƒì¸ 1ì¼ êµ¬ë§¤ ì œí•œ ê¸ˆì•¡
+	GMONEY					gForeignMerchantNowMoney;	// ëª…ë‚˜ë¼ ìƒì¸ 1ì¼ êµ¬ë§¤ ê¸ˆì•¡ì˜ ì´í•©.
+	SI16					siYesterday;					// ë‚ ì§œ ë¹„êµìš© ë³€ìˆ˜.
 
-	SI32					siNDEScrollRate;			// ¼­¹ö ÀÌº¥Æ® NDE ºÎÀû µå¶ø È®·ü
+	SI32					siNDEScrollRate;			// ì„œë²„ ì´ë²¤íŠ¸ NDE ë¶€ì  ë“œë í™•ë¥ 
 
-	float					fForeignMerchantPercentUP	;	// ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ±İ¾× Áõ°¡À²
-	float					fForeignMerchantPercentDOWN	;	// ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ±İ¾× °¨¼ÒÀ²
+	float					fForeignMerchantPercentUP	;	// ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œê¸ˆì•¡ ì¦ê°€ìœ¨
+	float					fForeignMerchantPercentDOWN	;	// ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œê¸ˆì•¡ ê°ì†Œìœ¨
 
-	// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
+	// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
 	SI32					siMarketMoneyItemAutoBuyDelayTime;
 	GMONEY					siMarketMoneyItemMaxpriceNow;
 
 	//-------------------------------------
-	// º¸»ó¾ÆÀÌÅÛ Áö±Ş°ü·Ã
+	// ë³´ìƒì•„ì´í…œ ì§€ê¸‰ê´€ë ¨
 	//-------------------------------------
 	cltRewardMgr*			pclRewardMgr;
 
 	//-------------------------------------
-	// ¹Ú½º ¾ÆÀÌÅÛ °ü·Ã
+	// ë°•ìŠ¤ ì•„ì´í…œ ê´€ë ¨
 	//-------------------------------------
 	cltNewSelectBoxMgr*		pclNewSelectBoxMgr;
 	//cltElixirManager*		m_pclElixirManager;
 
-	bool				bMakeTreasureEventNPC	;// º¸¹°Ã£±â ÀÌº¥Æ® ³°Àº ¼è¹¶Ä¡ µéÀ» ¼¼¿ü´ÂÁö ¾Æ´ÑÁö ¼­¹ö¿¡¼­ µü ÇÑ¹ø¸¸ ¼¼¿î´Ù.
-	bool				bReadTreasureEvent_Resource	;// º¸¹°Ã£±â ÀÌº¥Æ® °ü·Ã ¸®¼Ò½º¸¦ ÀĞ´Â´Ù.
-	// npc°¡ »ç¶óÁú¶§¸¶´Ù ±â·ÏÇÏ´Â  Á¤º¸
-	clTreasureEvent_Npc_KillCounnt		pclTreasureEvent_Npc_KillCounnt[ MAX_TREASUREEVENT_USEMAP_NUM ];	// º¸¹°Ã£±â ¸Êº°·Î NPC°¡ »ç¶óÁø È½¼ö
+	bool				bMakeTreasureEventNPC	;// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸ ë‚¡ì€ ì‡ ë­‰ì¹˜ ë“¤ì„ ì„¸ì› ëŠ”ì§€ ì•„ë‹Œì§€ ì„œë²„ì—ì„œ ë”± í•œë²ˆë§Œ ì„¸ìš´ë‹¤.
+	bool				bReadTreasureEvent_Resource	;// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸ ê´€ë ¨ ë¦¬ì†ŒìŠ¤ë¥¼ ì½ëŠ”ë‹¤.
+	// npcê°€ ì‚¬ë¼ì§ˆë•Œë§ˆë‹¤ ê¸°ë¡í•˜ëŠ”  ì •ë³´
+	clTreasureEvent_Npc_KillCounnt		pclTreasureEvent_Npc_KillCounnt[ MAX_TREASUREEVENT_USEMAP_NUM ];	// ë³´ë¬¼ì°¾ê¸° ë§µë³„ë¡œ NPCê°€ ì‚¬ë¼ì§„ íšŸìˆ˜
 	cltTreasure_MapInfo					pclTreasureMapInfo[MAX_TREASUREEVENT_USEMAP_NUM]	;
-	// »ç¿ëÇÒ X,YÁÂÇ¥ ¸ğÀ½ ¸Êº°·Î »ı¼ºÇÒ¶§¸¶´Ù Áö¿ì°í ¾µ°Å´Ù. °è¼Ó °¡Áö°í ÀÖ´Â°Ô ¾Æ´Ï°í °¡Áö°íÀÖ´Â ½½·Ôµµ ÀÎ½ºÅÏ½º·Î »ç¿ëÇÔ
+	// ì‚¬ìš©í•  X,Yì¢Œí‘œ ëª¨ìŒ ë§µë³„ë¡œ ìƒì„±í• ë•Œë§ˆë‹¤ ì§€ìš°ê³  ì“¸ê±°ë‹¤. ê³„ì† ê°€ì§€ê³  ìˆëŠ”ê²Œ ì•„ë‹ˆê³  ê°€ì§€ê³ ìˆëŠ” ìŠ¬ë¡¯ë„ ì¸ìŠ¤í„´ìŠ¤ë¡œ ì‚¬ìš©í•¨
 	SI32								pclTreasureMapUseRoc[MAX_TREASUREEVENT_POSITION_NUM]	;			
 
-	bool	bGachaLock	;					// °¡Â÷ »ç¿ë ºÒ°¡´É , °¡´ÉÀ» ¼ÂÆÃ ÃÊ±â°ªÀº true
-	SI32	siGMChangeGachaRareUnique	;	// GMÀÌ ¼³Á¤ÇÑ °¡Â÷À¯´ÏÅ© GMÀÌ ¼³Á¤ ÇÏ¸é ÀÌ°É·Î¸¸ ¼³Á¤ µÈ´Ù .½Ã°£ÀÌ Áö³ªµµ º¯°æÀÌ¾ÈµÊ . 
-	bool	bGachaRareitemStartSet	;		// °¡Ã­ ·¹¾î ¾ÆÀÌÅÛ ¼­¹ö Ã³À½ ¿­¶§ ÇÑ¹ø ¼ÂÇÑ´Ù .
+	bool	bGachaLock	;					// ê°€ì°¨ ì‚¬ìš© ë¶ˆê°€ëŠ¥ , ê°€ëŠ¥ì„ ì…‹íŒ… ì´ˆê¸°ê°’ì€ true
+	SI32	siGMChangeGachaRareUnique	;	// GMì´ ì„¤ì •í•œ ê°€ì°¨ìœ ë‹ˆí¬ GMì´ ì„¤ì • í•˜ë©´ ì´ê±¸ë¡œë§Œ ì„¤ì • ëœë‹¤ .ì‹œê°„ì´ ì§€ë‚˜ë„ ë³€ê²½ì´ì•ˆë¨ . 
+	bool	bGachaRareitemStartSet	;		// ê°€ì±  ë ˆì–´ ì•„ì´í…œ ì„œë²„ ì²˜ìŒ ì—´ë•Œ í•œë²ˆ ì…‹í•œë‹¤ .
 
 #ifdef _SAFE_MEMORY
 	NSafeTArray<SI16, DBCONNECTION_NUMBER>	siCompleteDBInit;
@@ -1019,33 +1019,33 @@ public:
 	BOOL bSetTopLevelVillage;
 
 
-	// Ä£±¸ - Ä£±¸ ¿äÃ»ÇÑ »ç¶÷ÀÌ °ÔÀÓÀ» Á¾·áÇÑ µÚ¿¡ ¼ö¶ô¹öÆ°ÀÌ ´­·¯Áø °æ¿ì¿¡ »ç¿ëÇÒ °èÁ¤ ID°¡ µé¾î°¥ ¹öÆÛ
+	// ì¹œêµ¬ - ì¹œêµ¬ ìš”ì²­í•œ ì‚¬ëŒì´ ê²Œì„ì„ ì¢…ë£Œí•œ ë’¤ì— ìˆ˜ë½ë²„íŠ¼ì´ ëˆŒëŸ¬ì§„ ê²½ìš°ì— ì‚¬ìš©í•  ê³„ì • IDê°€ ë“¤ì–´ê°ˆ ë²„í¼
 	TCHAR m_szFriendAccountID[MAX_PLAYER_NAME];
 
 #ifdef _SAFE_MEMORY
 	NSafeTArray<SystemBuyItem, MAX_SYSTEMBUYTEM_NUM>	stSystemBuyItem;
 #else
-	SystemBuyItem		stSystemBuyItem[MAX_SYSTEMBUYTEM_NUM]; // KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
+	SystemBuyItem		stSystemBuyItem[MAX_SYSTEMBUYTEM_NUM]; // KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
 #endif
 
-	SI64	siTotalMoney;				// ÃÑÅëÈ­·® - ÇÏ·ç¿¡ ÇÑ¹ø¾¿ °»½ÅµÈ´Ù.
+	SI64	siTotalMoney;				// ì´í†µí™”ëŸ‰ - í•˜ë£¨ì— í•œë²ˆì”© ê°±ì‹ ëœë‹¤.
 
 	//-------------------------------------
-	// ¹èÆ²·Î¾â
+	// ë°°í‹€ë¡œì–„
 	//-------------------------------------
 	CBattleRoyalMgr*				m_pclBattleRoyalMgr;
 	
-	// ¾ÕÀ¸·Î ±âºÎ ÀÌº¥Æ® ±âº»Á¤º¸(±âºÎ¸¦´çÇÏ´Â NPC, ±âºÎ ¾ÆÀÌÅÛ, °³¼ö )´Â cltContributionEvent_Common ¿©±â¼­ °ü¸®.
+	// ì•ìœ¼ë¡œ ê¸°ë¶€ ì´ë²¤íŠ¸ ê¸°ë³¸ì •ë³´(ê¸°ë¶€ë¥¼ë‹¹í•˜ëŠ” NPC, ê¸°ë¶€ ì•„ì´í…œ, ê°œìˆ˜ )ëŠ” cltContributionEvent_Common ì—¬ê¸°ì„œ ê´€ë¦¬.
 	cltContributionEvent_Common		m_clContributionEvent_Common;
 	
-	// ÀÚÀÌ¾ğÆ® ¶óÄï ºÎÈ° ÀÌº¥Æ®(±âºÎ ÀÌº¥Æ®). (cltContributionEvent_Common »ó¼Ó)
+	// ìì´ì–¸íŠ¸ ë¼ì¿¤ ë¶€í™œ ì´ë²¤íŠ¸(ê¸°ë¶€ ì´ë²¤íŠ¸). (cltContributionEvent_Common ìƒì†)
 	cltGiantRaccoonResurrectEvent*	m_pclGiantRaccoonResurrectEvent;
 
 	CPartyQuestMgr_Server*			m_pPartyQuestMgr;
 
 protected:
 	//----------------------------------
-	// ÈïºÎ¹Ú Äù½ºÆ® ¿Ï·áÀÚ ¹öÆÛ. 
+	// í¥ë¶€ë°• í€˜ìŠ¤íŠ¸ ì™„ë£Œì ë²„í¼. 
 	//----------------------------------
 	SI32 siSpecialQuestBonusBufferIndex;
 #ifdef _SAFE_MEMORY
@@ -1055,7 +1055,7 @@ protected:
 #endif
 
 	//----------------------------------
-	// Ä³½Ã Áö±Ş °ü·Ã ¹öÆÛ.
+	// ìºì‹œ ì§€ê¸‰ ê´€ë ¨ ë²„í¼.
 	//----------------------------------
 #ifdef _SAFE_MEMORY
 	NSafeTArray<cltPushCash, MAX_PUSH_CASH_LIST_NUMBER>	PushCashList;
@@ -1065,7 +1065,7 @@ protected:
 	SI32 PushCashListIndex;
 
 	//-------------------------------------
-	// ´º½º Ãâ·Â ¹öÆÛ
+	// ë‰´ìŠ¤ ì¶œë ¥ ë²„í¼
 	//-------------------------------------
 	SI32 siSpecialNewsBufferIndex;
 	SI32 siSpecialNewsSendIndex;
@@ -1081,7 +1081,7 @@ protected:
 #endif
 
 	//-------------------------------------
-	// ÇÁ·Î¼¼½º Ã¼Å© °ü·Ã
+	// í”„ë¡œì„¸ìŠ¤ ì²´í¬ ê´€ë ¨
 	//-------------------------------------
 	cltCheckProcessManager*		pclCheckProcessManager;
 
@@ -1089,7 +1089,7 @@ protected:
 
 	CGawiBawiBoMgr_Server*		m_pGawiBawiBoMgr;
 
-	cltSummonTransformManager*	m_pclSummonTransformManager;		//[Áø¼º] ¼ÒÈ¯¼ö º¯½Å ¸Ş´ÏÁ®.		
+	cltSummonTransformManager*	m_pclSummonTransformManager;		//[ì§„ì„±] ì†Œí™˜ìˆ˜ ë³€ì‹  ë©”ë‹ˆì ¸.		
 
 public:
 	cltSummonTransformManager*			GetSummonTransformManager( void ) { return m_pclSummonTransformManager; }
@@ -1101,9 +1101,9 @@ public:
 	~cltServer();
 
 	//------------------------------
-	// Ãâ·Â 
+	// ì¶œë ¥ 
 	//------------------------------
-	void  DrawServerInfo(HDC hdc);  // ±×¸®±â °ü·Ã ºÎºĞ 
+	void  DrawServerInfo(HDC hdc);  // ê·¸ë¦¬ê¸° ê´€ë ¨ ë¶€ë¶„ 
 
 	UI32  m_lastFrame;
 	UI32  m_currentFrame;
@@ -1117,11 +1117,11 @@ public:
 	BYTE				m_bufComp[ sizeof(cltMsg) ];
 	BYTE				m_encBuf[ sizeof(cltMsg) ];
 
-	// °Ç¹° Á¤º¸ °»½Å 
+	// ê±´ë¬¼ ì •ë³´ ê°±ì‹  
 	void UpdateStrInfoToClient( SI32 id, SI32 strType );
 
 	//----------------------------------------
-	// ÃÊ±âÈ­. 
+	// ì´ˆê¸°í™”. 
 	//----------------------------------------
 	void Init(){};
 	void Create();
@@ -1130,12 +1130,12 @@ public:
 	void RestartTradeServer();
 
 	//----------------------------------------
-	// ±æµåÀüÀï
+	// ê¸¸ë“œì „ìŸ
 	//----------------------------------------
 	SI32 GetGuildWarBattleIndex( SI32 siGuildUnitIndex );
 
 	//--------------------------------------------
-	// ¼­¹ö 
+	// ì„œë²„ 
 	// Server.cpp
 	//--------------------------------------------
 	// APEX-
@@ -1149,7 +1149,7 @@ public:
 	NUpdateTimer					m_kHanRTA_Timer;
 #endif // USE_HANRTA
 
-	// Áß±¹RTA - USE_CNRTA
+	// ì¤‘êµ­RTA - USE_CNRTA
 #ifdef USE_CNRTA
 	//#ifdef _SERVER
 	NUpdateTimer					m_kCNRTA_Timer;
@@ -1184,35 +1184,35 @@ public:
 
 	NUpdateTimer					m_kUpdateTimer_GameGuard;
 	
-	// [¿µÈÆ] Auto Unblock °ü·Ã Å¸ÀÌ¸Ó(¼­¹ö ±âµ¿ÈÄ 5ºĞÀÌ Áö³ª¸é ÀÛµ¿, 1¹ø¸¸ ÀÛµ¿µÊ) - 2008.02.21
+	// [ì˜í›ˆ] Auto Unblock ê´€ë ¨ íƒ€ì´ë¨¸(ì„œë²„ ê¸°ë™í›„ 5ë¶„ì´ ì§€ë‚˜ë©´ ì‘ë™, 1ë²ˆë§Œ ì‘ë™ë¨) - 2008.02.21
 	NUpdateTimer					m_kUpdateTimer_AutoUnblock;
 
-	// [¼º¿õ] 1ºĞ¸¶´Ù È£ÃâÇØ¼­ ¸®±×ÀüÀ» ¹ß»ıÇÑ´Ù.
+	// [ì„±ì›…] 1ë¶„ë§ˆë‹¤ í˜¸ì¶œí•´ì„œ ë¦¬ê·¸ì „ì„ ë°œìƒí•œë‹¤.
 	NUpdateTimer					m_kUpdateTimer_PVP_League	;
 
-	// [¼º¿õ] ±æµå »ç³ÉÅÍ ±æµåÀüÀ» ½ÃÀÛ ÇÑ´Ù.
+	// [ì„±ì›…] ê¸¸ë“œ ì‚¬ëƒ¥í„° ê¸¸ë“œì „ì„ ì‹œì‘ í•œë‹¤.
 	NUpdateTimer					m_kUpdateTimer_GuildHuntMapWar	;
 
-	// [¼º¿õ] 10ºĞ¸¶´Ù È£ÃâÇØ¼­ »ç¶óÁø npc ¼ıÀÚ¸¸Å­ »ı¼º ÇÑ´Ù
-	NUpdateTimer					m_kUpdateTimer_TreasureEvent_Respon_Npc	;// º¸¹°Ã£±â ÀÌº¥Æ®
+	// [ì„±ì›…] 10ë¶„ë§ˆë‹¤ í˜¸ì¶œí•´ì„œ ì‚¬ë¼ì§„ npc ìˆ«ìë§Œí¼ ìƒì„± í•œë‹¤
+	NUpdateTimer					m_kUpdateTimer_TreasureEvent_Respon_Npc	;// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸
 
-	// [ ¼º¿õ  ]	1ºĞ¸¶´Ù È£Ãâ ÇÑ´Ù. ³¯Â¥¸¦ Ã¼Å©ÇØ¼­ °¡Ã­ ·¹¾î ¾ÆÀÌÅÛ À¯´ÏÅ©¸¦ ¼³Á¤ ÇÑ´Ù.
+	// [ ì„±ì›…  ]	1ë¶„ë§ˆë‹¤ í˜¸ì¶œ í•œë‹¤. ë‚ ì§œë¥¼ ì²´í¬í•´ì„œ ê°€ì±  ë ˆì–´ ì•„ì´í…œ ìœ ë‹ˆí¬ë¥¼ ì„¤ì • í•œë‹¤.
 	NUpdateTimer					m_kUpdateTimer_GachaRareItmeUnique_Timer;
 	
-	// [¼º¿õ] ¶óÄï ÇÇÇÏ±â ÀÌº¥Æ® 
-	NUpdateTimer					m_kUpdateTimer_RacoonDodgeEvent; // ¶óÄï ÇÇÇÏ±â ÀÌº¥Æ® //Switch_10MonthEvent_RacoonDodge
+	// [ì„±ì›…] ë¼ì¿¤ í”¼í•˜ê¸° ì´ë²¤íŠ¸ 
+	NUpdateTimer					m_kUpdateTimer_RacoonDodgeEvent; // ë¼ì¿¤ í”¼í•˜ê¸° ì´ë²¤íŠ¸ //Switch_10MonthEvent_RacoonDodge
 
-	// ÇÁ·ĞÆ®¿¡ Àü´ŞÇÒ ¼­¹ö Á¤º¸ 
+	// í”„ë¡ íŠ¸ì— ì „ë‹¬í•  ì„œë²„ ì •ë³´ 
 	GAMESERVER_GAMESERVERINFO	m_gameserverinfo;
 	BOOL						m_bGameserverinfo;
 
 	void LoadAutoUnblockFromFile(OUT bool *bAutoUnblockMode, OUT SI32 *siGameVersion);
 	void SaveAutoUnblockToFile(IN bool bAutoUnblockMode, IN SI32 siGameVersion );
 
-	// [¿µÈÆ] ÃÊº¸ÀÚ ¸¶À» - ¾ÓÄ«¶õ : °øÀÛÀ» ¸¶À»ÀÇ ¿µÁÖ·Î ¸¸µé¾îÁÖ´Â ÇÔ¼ö
+	// [ì˜í›ˆ] ì´ˆë³´ì ë§ˆì„ - ì•™ì¹´ë€ : ê³µì‘ì„ ë§ˆì„ì˜ ì˜ì£¼ë¡œ ë§Œë“¤ì–´ì£¼ëŠ” í•¨ìˆ˜
 	void BegnnerVillage_SetVillageChief( SI32 siPersonID );
 	
-	// [Áø¼º] ¹ß·»Å¸ÀÎ µ¥ÀÌ NPC(Ä«·»µğÇÇ) °ü¸® ÇÔ¼ö.
+	// [ì§„ì„±] ë°œë Œíƒ€ì¸ ë°ì´ NPC(ì¹´ë Œë””í”¼) ê´€ë¦¬ í•¨ìˆ˜.
 	void ValentineDayNpc( void );
 
 
@@ -1224,7 +1224,7 @@ public:
 			return NULL;
 	}
 
-	//°¢°¢ÀÇ ¸Ş½ÃÁö Ã³¸® ÇÔ¼öµé. 
+	//ê°ê°ì˜ ë©”ì‹œì§€ ì²˜ë¦¬ í•¨ìˆ˜ë“¤. 
 
 	// APEX-
 	void DoMsg_GAMEMSG_REQUEST_APEXDATA(cltMsg* pclMsg, SI32 id);
@@ -1242,33 +1242,33 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_PERSONNAME_FROMPERSONID(cltMsg* pclMsg,SI32 id);
 
 	// Server-Person.cpp
-	// Äù½ºÆ® ¼öÇà¿¡ ´ëÇÑ ¿äÃ». 
+	// í€˜ìŠ¤íŠ¸ ìˆ˜í–‰ì— ëŒ€í•œ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_SETQUESTGOING(cltMsg* pclMsg, SI32 id);
-	// Äù½ºÆ® Ãë¼Ò¿¡ ´ëÇÑ ¿äÃ». 
+	// í€˜ìŠ¤íŠ¸ ì·¨ì†Œì— ëŒ€í•œ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_CANCELQUEST(cltMsg* pclMsg, SI32 id);
-	// Äù½ºÆ® »óÅÂ Åëº¸. 
+	// í€˜ìŠ¤íŠ¸ ìƒíƒœ í†µë³´. 
 	void DoMsg_GAMEMSG_REQUEST_QUESTSTATUS(cltMsg* pclMsg, SI32 id);
 
-	// ÀÌº¥Æ® °á°ú¸¦ ¿äÃ»ÇÑ´Ù.
+	// ì´ë²¤íŠ¸ ê²°ê³¼ë¥¼ ìš”ì²­í•œë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_PRIZE_GAMEEVENT(cltMsg* pclMsg,SI32 id);
-	// ÇĞ±³ ÀÌº¥Æ®
+	// í•™êµ ì´ë²¤íŠ¸
 	void DoMsg_GAMEMSG_REQUEST_SETSCHOOLEVENT(cltMsg* pclMsg , SI32 id) ;
-	// Á¶¼±ÀÇ ¹İ°İ ÀÌº¥Æ®
+	// ì¡°ì„ ì˜ ë°˜ê²© ì´ë²¤íŠ¸
 	//void DoMsg_GAMEMSG_REQUEST_COUNTATTACK_INFO(cltMsg* pclMsg , SI32 id);
-	// ÇöÀç Ãµ±º ÀÌº¥Æ®
+	// í˜„ì¬ ì²œêµ° ì´ë²¤íŠ¸
 	void DoMsg_GAMEMSG_REQUEST_EVENTNPC(cltMsg* pclMsg , SI32 id);
-	// Ä³¸¯ÅÍ ÀÎ»ç¸»
+	// ìºë¦­í„° ì¸ì‚¬ë§
 	void DoMsg_GAMEMSG_REQUEST_SETGREETING(cltMsg* pclMsg , SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GETGREETING(cltMsg* pclMsg , SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_SITDOWN(cltMsg* pclMsg , SI32 id);
 
-	// È¨ÆäÀÌÁö ¼ÂÆÃ.
+	// í™ˆí˜ì´ì§€ ì…‹íŒ….
 	void DoMsg_GAMEMSG_REQUEST_GET_HOMEPAGE_URL(cltMsg* pclMsg , SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_SET_HOMEPAGE_URL(cltMsg* pclMsg , SI32 id);
 
 
-	// ºÎÈ°ÇÒ °ÍÀÎÁö ¹®ÀÇ¿¡ ´ëÇÑ ÀÀ´ä
+	// ë¶€í™œí•  ê²ƒì¸ì§€ ë¬¸ì˜ì— ëŒ€í•œ ì‘ë‹µ
 	void DoMsg_GAMEMSG_REQUEST_REVIVE(cltMsg* pclMsg , SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_RESURRECTION(cltMsg* pclMsg, SI32 id);
 
@@ -1276,75 +1276,75 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_SET_WEAPONSKILL(cltMsg* pclMsg,SI32 id);
 
 
-	void DoMsg_GAMEMSG_REQUEST_MYPUCHIKOMIURL(cltMsg* pclMsg, SI32 id);	// ÀÚ½ÅÀÇ ÇªÄ¡ÄÚ¹Ì ¿­±â
+	void DoMsg_GAMEMSG_REQUEST_MYPUCHIKOMIURL(cltMsg* pclMsg, SI32 id);	// ìì‹ ì˜ í‘¸ì¹˜ì½”ë¯¸ ì—´ê¸°
 	
 	void DoMsg_GAMEMSG_REQUEST_USERPUCHIKOMIURL( cltMsg* pclMsg, SI32 id);
 
-	// º¸¹°Ã£±â ÀÌº¥Æ® - ¿ÀÄ«¶ó 10°³¸¦ ¾²°í ¹öÇÁ¹ŞÀ»·¡?
+	// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸ - ì˜¤ì¹´ë¼ 10ê°œë¥¼ ì“°ê³  ë²„í”„ë°›ì„ë˜?
 	void DoMsg_GAMEMSG_REQUEST_TREASUREEVENT_USEOKARA(cltMsg* pclMsg , SI32 id);
 
 	//-------------------------------------------------
-	// ±Ó¼Ó¸»
+	// ê·“ì†ë§
 	//-------------------------------------------------
 	// Server-System.cpp
-	// ±Ó¼Ó¸» ½ÃÀÛ.
+	// ê·“ì†ë§ ì‹œì‘.
 	void DoMsg_GAMEMSG_REQUEST_WHISPERCHAT_CREATE(cltMsg* pclMsg, SI32 id);
-	// ±Ó¼Ó¸» ÃÊ´ë.
+	// ê·“ì†ë§ ì´ˆëŒ€.
 	void DoMsg_GAMEMSG_REQUEST_WHISPERCHAT_INVITE(cltMsg* pclMsg, SI32 id);
-	// ÇöÀç ±Ó¼Ó¸» ´ë»óµéÀÇ ¸®½ºÆ® °¡Á®¿Å
+	// í˜„ì¬ ê·“ì†ë§ ëŒ€ìƒë“¤ì˜ ë¦¬ìŠ¤íŠ¸ ê°€ì ¸ì˜®
 	void DoMsg_GAMEMSG_REQUEST_WHISPERCHAT_USERLIST(cltMsg* pclMsg, SI32 id);
-	// ±Ó¼Ó¸» ³ª°¨.
+	// ê·“ì†ë§ ë‚˜ê°.
 	void DoMsg_GAMEMSG_REQUEST_WHISPERCHAT_OUT(cltMsg* pclMsg, SI32 id);
 
 
-	// PersonÀÇ ±â¼ú Á¡¼ö¸¦ º¹±¸ÇØÁØ´Ù
+	// Personì˜ ê¸°ìˆ  ì ìˆ˜ë¥¼ ë³µêµ¬í•´ì¤€ë‹¤
 	void DoMsg_GAMEMSG_REQUEST_DECREASESKILLBONUS(cltMsg* pclMsg, SI32 id);
-	// ¸» Ç®¾îÁÖ±â. 
+	// ë§ í’€ì–´ì£¼ê¸°. 
 	void DoMsg_GAMEMSG_REQUEST_HORSEFREE(cltMsg* pclMsg, SI32 id);
-	//KHY - 1001 - ±â½Âµ¿¹° 5¸¶¸® º¸À¯ ¼öÁ¤.// ¸»¹Ù²Û´Ù.
+	//KHY - 1001 - ê¸°ìŠ¹ë™ë¬¼ 5ë§ˆë¦¬ ë³´ìœ  ìˆ˜ì •.// ë§ë°”ê¾¼ë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_CHANGEHORSE(cltMsg* pclMsg, SI32 id);
-	// À¯Àú ¾ÆÀÌµğ ¿äÃ»( ¹Ì´Ï È¨ÆäÀÌÁö¸¦ ¶çÀ§±â À§ÇØ¼­.)
+	// ìœ ì € ì•„ì´ë”” ìš”ì²­( ë¯¸ë‹ˆ í™ˆí˜ì´ì§€ë¥¼ ë„ìœ„ê¸° ìœ„í•´ì„œ.)
 	void DoMsg_GAMEMSG_REQUEST_USERID(cltMsg* pclMsg, SI32 id);
-	// °ÔÀÓ ÇÃ·¹ÀÌ ½Ã°£ ¿äÃ». 
+	// ê²Œì„ í”Œë ˆì´ ì‹œê°„ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_PLAYTIME(cltMsg* pclMsg, SI32 id);
-	// Ä³¸¯ÅÍÀÇ Ãß°¡Á¤º¸¸¦ ¿äÃ» 
+	// ìºë¦­í„°ì˜ ì¶”ê°€ì •ë³´ë¥¼ ìš”ì²­ 
 	void DoMsg_GAMEMSG_REQUEST_ADDINFO(cltMsg* pclMsg, SI32 id);
-	// Ä³¸¯ÅÍÀÇ ÇöÀç ¸¶¹ıÀ» ¹Ù²Ù¾ú´Ù.
+	// ìºë¦­í„°ì˜ í˜„ì¬ ë§ˆë²•ì„ ë°”ê¾¸ì—ˆë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_CHANGEMAGIC(cltMsg* pclMsg, SI32 id);
 
 
-	// NPC À§Ä¡ ¿äÃ». 
+	// NPC ìœ„ì¹˜ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_NPCPOS(cltMsg* pclMsg, SI32 id);	
-	// Å¬¶óÀÌ¾ğÆ®ÀÇ ÇÏÆ®ºñÆ® ¿äÃ». 
+	// í´ë¼ì´ì–¸íŠ¸ì˜ í•˜íŠ¸ë¹„íŠ¸ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_HEARTBEAT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_CHAT(cltMsg* pclMsg, SI32 id);
-	// ±Ó¸» Àü¼Û. (CharUnique)
+	// ê·“ë§ ì „ì†¡. (CharUnique)
 	void DoMsg_GAMEMSG_REQUEST_SECRETCHAT(cltMsg* pclMsg, SI32 id);
-	// ±Ó¸» Ã¤³Î ÀÛ¼º ¿äÃ»(PersonID)
+	// ê·“ë§ ì±„ë„ ì‘ì„± ìš”ì²­(PersonID)
 	void DoMsg_GAMEMSG_REQUEST_MAKESECRETCHATCHANNEL(cltMsg* pclMsg, SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_ACCEPTSECRETCHATCHANNEL(cltMsg* pclMsg, SI32 id);
 
-	// ¸Ó¸´¸» Á¤º¸¸¦ ¿äÃ»ÇÑ´Ù. 
+	// ë¨¸ë¦¿ë§ ì •ë³´ë¥¼ ìš”ì²­í•œë‹¤. 
 	void DoMsg_GAMEMSG_REQUEST_HEADCHAT(cltMsg* pclMsg, SI32 id);
-	// Áú¹® ¸®½ºÆ® ¿äÃ» 
+	// ì§ˆë¬¸ ë¦¬ìŠ¤íŠ¸ ìš”ì²­ 
 	void DoMsg_GAMEMSG_REQUEST_ASKLIST(cltMsg* pclMsg, SI32 id);
-	// Áú¹® »èÁ¦ ¿äÃ» 
+	// ì§ˆë¬¸ ì‚­ì œ ìš”ì²­ 
 	void DoMsg_GAMEMSG_REQUEST_DELASK(cltMsg* pclMsg, SI32 id);
-	// ÀåÀÎ ¸í´Ü ¿äÃ». 
+	// ì¥ì¸ ëª…ë‹¨ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_SKILLMASTERLIST(cltMsg* pclMsg, SI32 id);
-	// ÀåÀÎ µî·Ï/ÇØÁö ¿äÃ». 
+	// ì¥ì¸ ë“±ë¡/í•´ì§€ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_REGISTMASTER(cltMsg* pclMsg, SI32 id);
-	// °ÔÀÓ Á¾·á Èñ¸Á Åëº¸. 
+	// ê²Œì„ ì¢…ë£Œ í¬ë§ í†µë³´. 
 	void DoMsg_GAMEMSG_REQUEST_HOPETOQUIT(cltMsg* pclMsg, SI32 id);
-	// ÇÁ·ĞÆ®·Î µÇµ¹¾Æ°¡±â Åëº¸
+	// í”„ë¡ íŠ¸ë¡œ ë˜ëŒì•„ê°€ê¸° í†µë³´
 	void DoMsg_GAMEMSG_REQUEST_HOPETOFRONT(cltMsg* pclMsg,SI32 id);
-	// ÇØ´ç ¸¶À»·Î Warp¸¦ Èñ¸ÁÇÔ 
+	// í•´ë‹¹ ë§ˆì„ë¡œ Warpë¥¼ í¬ë§í•¨ 
 	void DoMsg_GAMEMSG_REQUEST_WARPVILLAGE(cltMsg* pclMsg, SI32 id);
-	// ÁÖ¹ÎÀÌ ÀÚ±â ¸¶À»·Î Warp¸¦ Èñ¸ÁÇÔ 
+	// ì£¼ë¯¼ì´ ìê¸° ë§ˆì„ë¡œ Warpë¥¼ í¬ë§í•¨ 
 	void DoMsg_GAMEMSG_REQUEST_RESIDENTWARPVILLAGE(cltMsg* pclMsg, SI32 id);
 
-	// À°Á¶ ÆÇ¼­ 
+	// ìœ¡ì¡° íŒì„œ 
 	void DoMsg_GAMEMSG_REQUEST_GETBYUNGZOINFO(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GETGONGZOINFO(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GETHYUNGZOINFO(cltMsg* pclMsg, SI32 id);
@@ -1381,26 +1381,26 @@ public:
 
 	void DoMsg_GAMEMSG_REQUEST_GOONZU_SETMINISTER(cltMsg* pclMsg,SI32 id);
 
-	// ±ºÁÖ°¡ ÅğÃâ ¸¶À» ¼³Á¤
+	// êµ°ì£¼ê°€ í‡´ì¶œ ë§ˆì„ ì„¤ì •
 	void DoMsg_GAMEMSG_REQUEST_GOONZU_SETLIQUIDATION(cltMsg* pclMsg,SI32 id);
 
-	// ±ºÁÖ°¡ º¸³Ê½º Å¸ÀÓÀ» ¼³Á¤
+	// êµ°ì£¼ê°€ ë³´ë„ˆìŠ¤ íƒ€ì„ì„ ì„¤ì •
 	void DoMsg_GAMEMSG_REQUEST_GOONZU_GETBONUSTIME(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GOONZU_SETBONUSTIME(cltMsg* pclMsg,SI32 id);
 
-	// È¯°æ ¼³Á¤
+	// í™˜ê²½ ì„¤ì •
 	void DoMsg_GAMEMSG_REQUEST_WHISPERCHAT_REJECT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_REJECT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_PARTYINVITE_REJECT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_FRIENDADD_REJECT(cltMsg* pclMsg, SI32 id);
 
-	// ÄÉ¸¯ÅÍ ¿É¼Ç¼ÂÆÃ
+	// ì¼€ë¦­í„° ì˜µì…˜ì…‹íŒ…
 	void DoMsg_GAMEMSG_REQUEST_CHAR_OPTION(cltMsg* pclMsg, SI32 id);
 	
-	// ½ºÅ×ÀÌÅÍ½º ÃÊ±âÈ­ ¿äÃ» - »óÅÂÃÊ±âÈ­ÀÌ¿ë±Ç »ç¿ë
+	// ìŠ¤í…Œì´í„°ìŠ¤ ì´ˆê¸°í™” ìš”ì²­ - ìƒíƒœì´ˆê¸°í™”ì´ìš©ê¶Œ ì‚¬ìš©
 	void DoMsg_GAMEMSG_REQUEST_INITSTATUS(cltMsg* pclMsg, SI32 id);
 
-	// ÀÌ¸§ÀÇ º¯°æÀ» ¿äÃ»ÇÑ´Ù.
+	// ì´ë¦„ì˜ ë³€ê²½ì„ ìš”ì²­í•œë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_CHANGENAME(cltMsg* pclMsg, SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_HUNTMAPWARP(cltMsg* pclMsg,SI32 id);
@@ -1409,28 +1409,28 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_PARTYWARP(cltMsg* pclMsg,SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_PVPMAPWARP(cltMsg* pclMsg,SI32 id);
-	// 30ÀÌÇÏ À¯ÀúµéÀ» Áü²Û¿Ö±¸ ¸¶À»·Î º¸³½´Ù
+	// 30ì´í•˜ ìœ ì €ë“¤ì„ ì§ê¾¼ì™œêµ¬ ë§ˆì„ë¡œ ë³´ë‚¸ë‹¤
 	void DoMsg_GAMEMSG_REQUEST_WARJOIN(cltMsg* pclMsg,SI32 id);
 
-	// ¿î¿µÀÚ°¡ »ç¿ëÀÚÀÇ ·Î±×¸¦ ¿äÃ»ÇÑ´Ù.
+	// ìš´ì˜ìê°€ ì‚¬ìš©ìì˜ ë¡œê·¸ë¥¼ ìš”ì²­í•œë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_PERSONAL_LOG(cltMsg* pclMsg, SI32 id);
 
 	// Server-LogIn.cpp
 	void DoMsg_GAMEMSG_REQUEST_MAKENEWCHAR(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_LOGIN(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_DELUSERCHAR(cltMsg* pclMsg, SI32 id);
-	void DoMsg_GAMEMSG_REQUEST_PREDELUSERCHAR(cltMsg* pclMsg, SI32 id);//ÄÉ¸¯ÅÍ»èÁ¦À¯¿¹±â°£[¼º¿õ]
+	void DoMsg_GAMEMSG_REQUEST_PREDELUSERCHAR(cltMsg* pclMsg, SI32 id);//ì¼€ë¦­í„°ì‚­ì œìœ ì˜ˆê¸°ê°„[ì„±ì›…]
 	void DoMsg_GAMEMSG_REQUEST_SELECTCHAR(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_HANAUTH_LOGIN(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_TAIWAN_LOGIN(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_HANAUTH_GAMERUNAUTH(cltMsg* pclMsg, SI32 id);
 	
-	// Å¬¶óÀÌ¾ğÆ®°¡ ÁØºñµÇ¾ú´Ù. 
+	// í´ë¼ì´ì–¸íŠ¸ê°€ ì¤€ë¹„ë˜ì—ˆë‹¤. 
 	void DoMsg_GAMEMSG_REQUEST_READY(cltMsg* pclMsg, SI32 id);
 
 
 	// Server-Item.cpp
-	// ¾ÆÀÌÅÛÀ» ¹Ù´Ú¿¡ ¶³¾î¶ß¸°´Ù. 
+	// ì•„ì´í…œì„ ë°”ë‹¥ì— ë–¨ì–´ëœ¨ë¦°ë‹¤. 
 	void DropItem(SI32 mapindex, SI32 x, SI32 y, cltItem* pclitem, SI32 droppersonid);
 
 	void DoMsg_GAMEMSG_REQUEST_ITEMMOVE(cltMsg* pclMsg, SI32 id);
@@ -1439,10 +1439,10 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_USEITEM(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_ITEMSPLIT(cltMsg* pclMsg, SI32 id);
 
-	// ±Í¼Ó¾ÆÀÌÅÛÀ» ÆÄ±«ÇÒ°ÍÀ» ¿äÃ»
+	// ê·€ì†ì•„ì´í…œì„ íŒŒê´´í• ê²ƒì„ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_BELONGITEM_DESTROY(cltMsg* pclMsg, SI32 id);
 
-	// ¾ÆÀÌÅÛºĞÇØ °ü·Ã ¿äÃ»
+	// ì•„ì´í…œë¶„í•´ ê´€ë ¨ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_DISASSEMBLEITEM(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_DISASSEMBLEITEM_LIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_DISASSEMBLEITEM_RECIEVE(cltMsg* pclMsg, SI32 id);
@@ -1452,66 +1452,66 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_ENCHANT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_INVPICKUP(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_MAKEITEMSWITCH(cltMsg* pclMsg, SI32 id);
-	// ÀÎº¥¿¡¼­ ¾ÆÀÌÅÛÀ» ¸¸µé °ÍÀ» ¿äÃ». 
+	// ì¸ë²¤ì—ì„œ ì•„ì´í…œì„ ë§Œë“¤ ê²ƒì„ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_MAKEITEMINV(cltMsg* pclMsg, SI32 id);	
 	void DoMsg_GAMEMSG_REQUEST_ENCHANTITEMINV(cltMsg* pclMsg, SI32 id);
 
-	// ¾ÆÀÌÅÛ ±â°£¿¬Àå ¿äÃ».
+	// ì•„ì´í…œ ê¸°ê°„ì—°ì¥ ìš”ì²­.
 	void DoMsg_GAMEMSG_REQUEST_ENCHANT_USEDAYPLUS(cltMsg* pclMsg, SI32 id);
 
-	// ¾ÆÀÌÅÛ ¼Ó¼º º¯°æ ¿äÃ»
+	// ì•„ì´í…œ ì†ì„± ë³€ê²½ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_CHANGEENCHANT(cltMsg* pclMsg, SI32 id);
 
-	// »ç¶÷¿¡°Ô¼­ ¼ÒÈ¯¼ö·Î ¾ÆÀÌÅÛ ÀÌµ¿ ¿äÃ»
+	// ì‚¬ëŒì—ê²Œì„œ ì†Œí™˜ìˆ˜ë¡œ ì•„ì´í…œ ì´ë™ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_SUMMONPUSHITEM(cltMsg* pclMsg, SI32 id);
-	// ¼ÒÈ¯¼ö¿¡¼­ »ç¶÷¿¡°Ô·Î ¾ÆÀÌÅÛ ÀÌµ¿¿äÃ»
+	// ì†Œí™˜ìˆ˜ì—ì„œ ì‚¬ëŒì—ê²Œë¡œ ì•„ì´í…œ ì´ë™ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_SUMMONPOPITEM(cltMsg* pclMsg, SI32 id);
 
-	// NPC¼ö¸® ¿äÃ». 
+	// NPCìˆ˜ë¦¬ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_NPCREPAIR(cltMsg* pclMsg, SI32 id);
-	// NPC¼ö¸® °¡°İ ¿äÃ». 
+	// NPCìˆ˜ë¦¬ ê°€ê²© ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_NPCREPAIRPRICE(cltMsg* pclMsg, SI32 id);
-	// WEAPON 1,2 Activateº¯°æ 
+	// WEAPON 1,2 Activateë³€ê²½ 
 	void DoMsg_GAMEMSG_REQUEST_EXCHANGEWEAPON(cltMsg* pclMsg, SI32 id);
 
-	// ¿¬±İ¼ú»ç·ÎºÎÅÍ ¾ÆÀÌÅÛ º¯°æÀ» ¿äÃ»
+	// ì—°ê¸ˆìˆ ì‚¬ë¡œë¶€í„° ì•„ì´í…œ ë³€ê²½ì„ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_INV_ChangItemFromNPC(cltMsg* pclMsg,SI32 id);
 
-	// ¹ĞºÀÇØÁ¦ ¿äÃ»
+	// ë°€ë´‰í•´ì œ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_INV_CANCELLATIONSEALINGUP(cltMsg* pclMsg,SI32 id);
 
-	// ¾ÆÀÌÅÛ Á¦Á¶Ã¢
+	// ì•„ì´í…œ ì œì¡°ì°½
 	void DoMsg_GAMEMSG_REQUEST_MAKEITEMINVINDEX(cltMsg* pclMsg,SI32 id);
 
-	// ÀÎÃ¦Æ®Ã¢ 
+	// ì¸ì±ˆíŠ¸ì°½ 
 	void DoMsg_GAMEMSG_REQUEST_ENCHANTITEMINVINDEX(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_ENCHANTITEMSTARTOREND(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_ENCHANTOTHERSHOW(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_ENCHANTOTHERPRICE(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_ENCHANTITEMSWITCH(cltMsg* pclMsg,SI32 id);
 
-	// clothes 1,2 Activateº¯°æ 
+	// clothes 1,2 Activateë³€ê²½ 
 	void DoMsg_GAMEMSG_REQUEST_EXCHANGECLOTHES(cltMsg* pclMsg, SI32 id);
 
 
-	// ¾ÆÀÌÅÛ ¾÷±×·¹ÀÌµå( ÀÏ¹İ -> È£Ç° -> ¸íÇ° -> ½Å±â ) - È¤ºÎ¸® ¿µ°¨ ÀÌ¿ë±ÇÀ» »ç¿ëÇØ¼­
+	// ì•„ì´í…œ ì—…ê·¸ë ˆì´ë“œ( ì¼ë°˜ -> í˜¸í’ˆ -> ëª…í’ˆ -> ì‹ ê¸° ) - í˜¹ë¶€ë¦¬ ì˜ê° ì´ìš©ê¶Œì„ ì‚¬ìš©í•´ì„œ
 	void DoMsg_GAMEMSG_REQUEST_UPGRADEITEM(cltMsg* pclMsg, SI32 id);
-	// ¾ÆÀÌÅÛ ¼º´É ¾÷±×·¹ÀÌµå( È¤ºÎ¸® ¿µ°¨ )
+	// ì•„ì´í…œ ì„±ëŠ¥ ì—…ê·¸ë ˆì´ë“œ( í˜¹ë¶€ë¦¬ ì˜ê° )
 	void DoMsg_GAMEMSG_REQUEST_PERFORMANCEUPGRADEITEM(cltMsg* pclMsg, SI32 id);
 
-	// ¹Ì´Ï °ÔÀÓ : ¸ó½ºÅÍ ÁÖ½ÄÈ¸»ç¸¦ ½ÃÀÛÇÑ´Ù.
+	// ë¯¸ë‹ˆ ê²Œì„ : ëª¬ìŠ¤í„° ì£¼ì‹íšŒì‚¬ë¥¼ ì‹œì‘í•œë‹¤.
 //	void DoMsg_GAMEMSG_REQUEST_MONSTERCORP_START(cltMsg* pclMsg,SI32 id);
 
-	// ¹Ì´Ï °ÔÀÓ : ¸ó½ºÅÍ ÁÖ½ÄÈ¸»ç Á¡¼ö
+	// ë¯¸ë‹ˆ ê²Œì„ : ëª¬ìŠ¤í„° ì£¼ì‹íšŒì‚¬ ì ìˆ˜
 	void DoMsg_GAMEMSG_REQUEST_MONSTERCORP_SCORE(cltMsg* pclMsg,SI32 id);
 
-	// ¹Ì´Ï °ÔÀÓ : ¸ó½ºÅÍ ÁÖ½ÄÈ¸»ç ÄŞº¸Á¤º¸
+	// ë¯¸ë‹ˆ ê²Œì„ : ëª¬ìŠ¤í„° ì£¼ì‹íšŒì‚¬ ì½¤ë³´ì •ë³´
 	void DoMsg_GAMEMSG_REQUEST_MONSTERCORP_COMBOINFO(cltMsg* pclMsg,SI32 id);
 
-	// ¹Ì´Ï °ÔÀÓ : ¹Ú´ë¹Ú º£ÆÃ Á¤º¸
+	// ë¯¸ë‹ˆ ê²Œì„ : ë°•ëŒ€ë°• ë² íŒ… ì •ë³´
 	void DoMsg_GAMEMSG_REQUEST_ROULETTEGAME_INFO(cltMsg* pclMsg,SI32 id);
 
-	// ¹Ì´Ï °ÔÀÓ : ¹Ú´ë¹Ú ÁßÁö
+	// ë¯¸ë‹ˆ ê²Œì„ : ë°•ëŒ€ë°• ì¤‘ì§€
 	void DoMsg_GAMEMSG_REQUEST_ROULETTEGAME_STOP(cltMsg* pclMsg,SI32 id);
 
 	//Server-Structure.cpp
@@ -1519,51 +1519,51 @@ public:
 
 	void DoMsg_GAMEMSG_REQUEST_CHIEFINFO(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_STRINFO(cltMsg* pclMsg, SI32 id);
-	// ¸¶À» »ó¼¼ Á¤º¸Áß¿¡¼­ Æ¯Á¤ °Ç¹°ÀÇ Á¤º¸¸¦ ¿äÃ»
+	// ë§ˆì„ ìƒì„¸ ì •ë³´ì¤‘ì—ì„œ íŠ¹ì • ê±´ë¬¼ì˜ ì •ë³´ë¥¼ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_VILLAGEINFOSTRINFO(cltMsg* pclMsg, SI32 id);
-	// ¸¶À» ¸¶Å©¸¦ ¼³Á¤ÇÑ´Ù
+	// ë§ˆì„ ë§ˆí¬ë¥¼ ì„¤ì •í•œë‹¤
 	void DoMsg_GAMEMSG_REQUEST_SETVILLAGEMARK(cltMsg* pclMsg, SI32 id);
-	// ¸¶À» Áöµµ¸¦ ¼³Á¤ÇÑ´Ù
+	// ë§ˆì„ ì§€ë„ë¥¼ ì„¤ì •í•œë‹¤
 	void DoMsg_GAMEMSG_REQUEST_SETVILLAGEMAP(cltMsg* pclMsg, SI32 id);
-	// ¼¼±İ ³³ºÎ ³»¿ª ¿äÃ» 
+	// ì„¸ê¸ˆ ë‚©ë¶€ ë‚´ì—­ ìš”ì²­ 
 	void DoMsg_GAMEMSG_REQUEST_GETTAXLIST(cltMsg* pclMsg, SI32 id);
-	// ¼¼±İ ¼³Á¤
+	// ì„¸ê¸ˆ ì„¤ì •
 	void DoMsg_GAMEMSG_REQUEST_SETTAX(cltMsg* pclMsg, SI32 id);
-	// ¼¼±İ ³³ºÎ
+	// ì„¸ê¸ˆ ë‚©ë¶€
 	void DoMsg_GAMEMSG_REQUEST_PAYTAX(cltMsg* pclMsg, SI32 id);
 
-	// ¹è´ç ³»¿ª ¸®½ºÆ® ¿äÃ» 
+	// ë°°ë‹¹ ë‚´ì—­ ë¦¬ìŠ¤íŠ¸ ìš”ì²­ 
 	void DoMsg_GAMEMSG_REQUEST_GETDIVIDENDLIST( cltMsg *pclMsg, SI32 id );
 
-	// ¹è´ç ÇÏ±â ¿äÃ» 
+	// ë°°ë‹¹ í•˜ê¸° ìš”ì²­ 
 	void DoMsg_GAMEMSG_REQUEST_PAYDIVIDEND( cltMsg *pclMsg, SI32 id );
 
-	// ¸¶À» ÁÖ¹Î ¹è´ç
+	// ë§ˆì„ ì£¼ë¯¼ ë°°ë‹¹
 	void DoMsg_GAMEMSG_REQUEST_RESIDENTSHARE( cltMsg *pclMsg, SI32 id );
 
-	// ¸¶À» ÁÖ¹Î(NPC) °í¿ë ¿äÃ»
+	// ë§ˆì„ ì£¼ë¯¼(NPC) ê³ ìš© ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_HIRENPC( cltMsg *pclMsg, SI32 id );
 
-	// ¸¶À» ÁÖ¹Î(NPC) ±Ş¿© Á¤º¸ ¿äÃ»
+	// ë§ˆì„ ì£¼ë¯¼(NPC) ê¸‰ì—¬ ì •ë³´ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_NPCPAYMENT( cltMsg *pclMsg, SI32 id );
 
 
-	void DoMsg_GAMEMSG_REQUEST_GETNPCLIST( cltMsg *pclMsg, SI32 id );			// ¸¶À» ÁÖ¹Î(NPC) ¸®½ºÆ® ¿äÃ» 
+	void DoMsg_GAMEMSG_REQUEST_GETNPCLIST( cltMsg *pclMsg, SI32 id );			// ë§ˆì„ ì£¼ë¯¼(NPC) ë¦¬ìŠ¤íŠ¸ ìš”ì²­ 
 
-	void DoMsg_GAMEMSG_REQUEST_APPLYRESIDENT( cltMsg *pclMsg, SI32 id );		// ÁÖ¹Î µî·Ï ½ÅÃ» 
-	void DoMsg_GAMEMSG_REQUEST_APPLYRESIDENT2( cltMsg *pclMsg, SI32 id );		// [Áø¼º] ½º½Â, Á¦ÀÚ. ´©±º°¡ÀÇ ÃÊ´ë·Î ÀÎÇÑ ÁÖ¹Îµî·Ï ½ÅÃ».
-	void DoMsg_GAMEMSG_REQUEST_CANCELRESIDENT( cltMsg *pclMsg, SI32 id );		// ÁÖ¹Î µî·Ï Ãë¼Ò 
-	void DoMsg_GAMEMSG_REQUEST_BERESIDENT( cltMsg *pclMsg, SI32 id );			// ÁÖ¹Î µî·Ï ½ÅÃ» Çã°¡
-	void DoMsg_GAMEMSG_REQUEST_RESIDENTAPPLYERLIST( cltMsg *pclMsg, SI32 id );	// ÁÖ¹Î ½ÅÃ»ÀÚ ¸®½ºÆ® ¿äÃ» 
-	void DoMsg_GAMEMSG_REQUEST_RESIDENTLIST( cltMsg *pclMsg, SI32 id );			// ÁÖ¹Î ¸®½ºÆ® ¿äÃ» 
-	void DoMsg_GAMEMSG_REQUEST_RESIDENTINFO( cltMsg *pclMsg, SI32 id );			// ÁÖ¹Î Á¤º¸ ¿äÃ» 
-	void DoMsg_GAMEMSG_REQUEST_SETRESIDENTSCORE( cltMsg *pclMsg, SI32 id );		// ÁÖ¹Î Á¡¼ö ºÎ¿© 
+	void DoMsg_GAMEMSG_REQUEST_APPLYRESIDENT( cltMsg *pclMsg, SI32 id );		// ì£¼ë¯¼ ë“±ë¡ ì‹ ì²­ 
+	void DoMsg_GAMEMSG_REQUEST_APPLYRESIDENT2( cltMsg *pclMsg, SI32 id );		// [ì§„ì„±] ìŠ¤ìŠ¹, ì œì. ëˆ„êµ°ê°€ì˜ ì´ˆëŒ€ë¡œ ì¸í•œ ì£¼ë¯¼ë“±ë¡ ì‹ ì²­.
+	void DoMsg_GAMEMSG_REQUEST_CANCELRESIDENT( cltMsg *pclMsg, SI32 id );		// ì£¼ë¯¼ ë“±ë¡ ì·¨ì†Œ 
+	void DoMsg_GAMEMSG_REQUEST_BERESIDENT( cltMsg *pclMsg, SI32 id );			// ì£¼ë¯¼ ë“±ë¡ ì‹ ì²­ í—ˆê°€
+	void DoMsg_GAMEMSG_REQUEST_RESIDENTAPPLYERLIST( cltMsg *pclMsg, SI32 id );	// ì£¼ë¯¼ ì‹ ì²­ì ë¦¬ìŠ¤íŠ¸ ìš”ì²­ 
+	void DoMsg_GAMEMSG_REQUEST_RESIDENTLIST( cltMsg *pclMsg, SI32 id );			// ì£¼ë¯¼ ë¦¬ìŠ¤íŠ¸ ìš”ì²­ 
+	void DoMsg_GAMEMSG_REQUEST_RESIDENTINFO( cltMsg *pclMsg, SI32 id );			// ì£¼ë¯¼ ì •ë³´ ìš”ì²­ 
+	void DoMsg_GAMEMSG_REQUEST_SETRESIDENTSCORE( cltMsg *pclMsg, SI32 id );		// ì£¼ë¯¼ ì ìˆ˜ ë¶€ì—¬ 
 
-	void DoMsg_GAMEMSG_REQUEST_SETSTRUCTUREMESSAGE( cltMsg *pclMsg, SI32 id );	// ¾È³»¹® ¼³Á¤ 
+	void DoMsg_GAMEMSG_REQUEST_SETSTRUCTUREMESSAGE( cltMsg *pclMsg, SI32 id );	// ì•ˆë‚´ë¬¸ ì„¤ì • 
 
 	void DoMsg_GAMEMSG_REQUEST_VILLAGEBOARD(cltMsg *pclMsg, SI32 id );
 
-	// ¼±ÀüÆ÷°í 
+	// ì„ ì „í¬ê³  
 	void DoMsg_GAMEMSG_REQUEST_DECLAREWAR( cltMsg *pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_CANCELDECLAREWAR( cltMsg *pclMsg, SI32 id );
 
@@ -1582,11 +1582,11 @@ public:
 	// Server-Bank.cpp
 	void DoMsg_GAMEMSG_REQUEST_INPUTTOBANK(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_OUTPUTFROMBANK(cltMsg* pclMsg, SI32 id);
-	void DoMsg_GAMEMSG_REQUEST_OUTPUTFROMBANKALLMONEY(cltMsg* pclMsg, SI32 id);	// ¼ÒÁö±İ ¸ğµÎ Ãâ±İ(¼ö¼ö·á Á¦¿Ü)
+	void DoMsg_GAMEMSG_REQUEST_OUTPUTFROMBANKALLMONEY(cltMsg* pclMsg, SI32 id);	// ì†Œì§€ê¸ˆ ëª¨ë‘ ì¶œê¸ˆ(ìˆ˜ìˆ˜ë£Œ ì œì™¸)
 	void DoMsg_GAMEMSG_REQUEST_SETBANKFEE(cltMsg* pclMsg, SI32 id);
-	void DoMsg_GAMEMSG_REQUEST_CREATEBANKACCOUNT(cltMsg* pclMsg, SI32 id);		// °èÁÂ¸¦ °³¼³ÇÏ¶ó´Â ¿äÃ».
-	void DoMsg_GAMEMSG_REQUEST_CLOSEBANKACCOUNT(cltMsg* pclMsg, SI32 id);		// °èÁÂ¸¦ ÇØÁöÇÏ¶ó´Â ¿äÃ».
-	void DoMsg_GAMEMSG_REQUEST_INPUTTOBANKALLMONEY(cltMsg* pclMsg, SI32 id);	// ¼ÒÁö±İ ¸ğµÎ ÀÔ±İ 
+	void DoMsg_GAMEMSG_REQUEST_CREATEBANKACCOUNT(cltMsg* pclMsg, SI32 id);		// ê³„ì¢Œë¥¼ ê°œì„¤í•˜ë¼ëŠ” ìš”ì²­.
+	void DoMsg_GAMEMSG_REQUEST_CLOSEBANKACCOUNT(cltMsg* pclMsg, SI32 id);		// ê³„ì¢Œë¥¼ í•´ì§€í•˜ë¼ëŠ” ìš”ì²­.
+	void DoMsg_GAMEMSG_REQUEST_INPUTTOBANKALLMONEY(cltMsg* pclMsg, SI32 id);	// ì†Œì§€ê¸ˆ ëª¨ë‘ ì…ê¸ˆ 
 
 	// Server-Stock.cpp
 	void DoMsg_GAMEMSG_REQUEST_BUYSTOCK(cltMsg* pclMsg, SI32 id);
@@ -1596,7 +1596,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_SETSTOCKFEE(cltMsg* pclMsg, SI32 id);
 
 
-	// ÁõÀÚ ÁÖ½Ä °æ¸Å 
+	// ì¦ì ì£¼ì‹ ê²½ë§¤ 
 	void DoMsg_GAMEMSG_REQUEST_STOCKBIDVILLAGELIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_STOCKBIDDERLIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_BIDSTOCK(cltMsg* pclMsg, SI32 id);
@@ -1605,7 +1605,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_BUYBIDSTOCK(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_MYSTOCKINFO(cltMsg* pclMsg, SI32 id);
 
-	// ÁÖ½Ä °ø¸ğ	
+	// ì£¼ì‹ ê³µëª¨	
 	void DoMsg_GAMEMSG_REQUEST_STOCKDISTRIBUTIONORDER(cltMsg* pclMsg, SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_GETBEGINNERVILLAGESTOCK(cltMsg* pclMsg, SI32 id);
@@ -1634,7 +1634,7 @@ public:
 
 	void DoMsg_GAMEMSG_REQUEST_POSTOFFICE_GETRECORD(cltMsg* pclMsg, SI32 id);
 
-	//[Áø¼º] ¿ìÃ¼±¹¿¡¼­ ´ÜÃ¼ ¸Ş½ÃÁö º¸³»±â. => 2008-8-4
+	//[ì§„ì„±] ìš°ì²´êµ­ì—ì„œ ë‹¨ì²´ ë©”ì‹œì§€ ë³´ë‚´ê¸°. => 2008-8-4
 	void DoMsg_GAMEMSG_REQUEST_POSTOFFICE_SENDITEM_GROUP(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_POSTOFFICE_SENDMONEY_GROUP(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_POSTOFFICE_SENDMSG_GROUP(cltMsg* pclMsg, SI32 id);
@@ -1642,7 +1642,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_CHAR_NAME_CHECK(cltMsg* pclMsg, SI32 id);
 
 	//-------------------------------------
-	// ½ÃÀü ¿¬Àå ÇÏÁö ¸ø ÇÑ À¯ÀúÀÇ ¾ÆÀÌÅÛ Ã£±â
+	// ì‹œì „ ì—°ì¥ í•˜ì§€ ëª» í•œ ìœ ì €ì˜ ì•„ì´í…œ ì°¾ê¸°
 	//-------------------------------------	
 	void DoMsg_GAMEMSG_REQUEST_GET_SAVEUSERITEM(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GET_SAVEUSERITEMLIST(cltMsg* pclMsg, SI32 id);
@@ -1651,7 +1651,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_MARKETCONDITIONS(cltMsg* pclMsg, SI32 id);
 
 
-	// »çº¹½Ã 
+	// ì‚¬ë³µì‹œ 
 	void DoMsg_GAMEMSG_REQUEST_HORSEMARKET_MYACCOUNT(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_HORSEMARKET_OUTHORSE(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_HORSEMARKET_ORDERLIST(cltMsg* pclMsg, SI32 id );
@@ -1660,7 +1660,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_HORSEMARKET_SETFEE(cltMsg* pclMsg, SI32 id );
 
 
-	// °Å°£
+	// ê±°ê°„
 	void DoMsg_GAMEMSG_REQUEST_REALESTATEMARKET_MYORDER(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_REALESTATEMARKET_CANCELORDER(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_REALESTATEMARKET_ORDERLIST(cltMsg* pclMsg, SI32 id );
@@ -1669,7 +1669,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_REALESTATEMARKET_SETFEE(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_REALESTATEMARKET_DETAILINFO(cltMsg* pclMsg, SI32 id );
 
-	// Àå¿¹¿ø
+	// ì¥ì˜ˆì›
 	void DoMsg_GAMEMSG_REQUEST_SUMMONMARKET_MYORDER(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_SUMMONMARKET_CANCELORDER(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_SUMMONMARKET_ORDERLIST(cltMsg* pclMsg, SI32 id );
@@ -1678,7 +1678,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_SUMMONMARKET_SETFEE(cltMsg* pclMsg, SI32 id );
 
 
-	// ³óÀå
+	// ë†ì¥
 	void DoMsg_GAMEMSG_REQUEST_LAND_CHANGECONTRACT(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_LAND_UNITLIST(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_LAND_UNITDETAIL(cltMsg* pclMsg, SI32 id );
@@ -1688,7 +1688,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_LAND_DELAPPLYER(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_LAND_RENT(cltMsg* pclMsg, SI32 id );
 
-	// ³»ÀÚ½Ã 
+	// ë‚´ìì‹œ 
 	void DoMsg_GAMEMSG_REQUEST_FEAST_RESERVE( cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_FEAST_ADDPRESENTLIST( cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_FEAST_DELPRESENTLIST( cltMsg* pclMsg, SI32 id );
@@ -1702,20 +1702,20 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_FEAST_USEEFFECT( cltMsg* pclMsg, SI32 id );
 	//#endif
 	
-	//[Áø¼º] ÆÄÆ¼È¦. 
-	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_TOTAL_INFO( cltMsg* pclMsg, SI32 id );						// ÆÄÆ¼Àå ÀüÃ¼ Á¤º¸.
-	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_ADD_PRESENT( cltMsg* pclMsg, SI32 id );					// ¿¹¾àµÈ ÆÄÆ¼Àå¿¡ ¼±¹° Ãß°¡.
-	void DoMsg_GAMEMSG_REQUEST_GAMEMSG_REQUEST_PARTYHALL_RESERVATION( cltMsg* pclMsg, SI32 id );	// ÆÄÆ¼Àå ¿¹¾à ½ÅÃ».
-	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_ENTRANCE_APPLICATION( cltMsg* pclMsg, SI32 id );			// ÀÔÀå ½ÅÃ».
-	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_GET_COSTUME( cltMsg* pclMsg, SI32 id );					// ¿Ê ¾ò±â.	=> 2008. 3. 12
-	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_ENTRANCE_APPLICATION_LIST( cltMsg* pclMsg, SI32 id );		// ÀÔÀå ½ÅÃ»ÀÚ  ¸®½ºÆ®.
-	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_ADD_DECORATION( cltMsg* pclMsg, SI32 id );					// Àå½ÄÇ° Ãß°¡.
-	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_GIVEITEM( cltMsg* pclMsg, SI32 id );						// ¼±¹° ÁÖ±â.
+	//[ì§„ì„±] íŒŒí‹°í™€. 
+	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_TOTAL_INFO( cltMsg* pclMsg, SI32 id );						// íŒŒí‹°ì¥ ì „ì²´ ì •ë³´.
+	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_ADD_PRESENT( cltMsg* pclMsg, SI32 id );					// ì˜ˆì•½ëœ íŒŒí‹°ì¥ì— ì„ ë¬¼ ì¶”ê°€.
+	void DoMsg_GAMEMSG_REQUEST_GAMEMSG_REQUEST_PARTYHALL_RESERVATION( cltMsg* pclMsg, SI32 id );	// íŒŒí‹°ì¥ ì˜ˆì•½ ì‹ ì²­.
+	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_ENTRANCE_APPLICATION( cltMsg* pclMsg, SI32 id );			// ì…ì¥ ì‹ ì²­.
+	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_GET_COSTUME( cltMsg* pclMsg, SI32 id );					// ì˜· ì–»ê¸°.	=> 2008. 3. 12
+	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_ENTRANCE_APPLICATION_LIST( cltMsg* pclMsg, SI32 id );		// ì…ì¥ ì‹ ì²­ì  ë¦¬ìŠ¤íŠ¸.
+	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_ADD_DECORATION( cltMsg* pclMsg, SI32 id );					// ì¥ì‹í’ˆ ì¶”ê°€.
+	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_GIVEITEM( cltMsg* pclMsg, SI32 id );						// ì„ ë¬¼ ì£¼ê¸°.
 	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_EXIT( cltMsg* pclMsg, SI32 id );								
-	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_INVITATION( cltMsg* pclMsg, SI32 id );						// ÆÄÆ¼Àå ÃÊ´ë.		
-	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_USEEFFECT( cltMsg* pclMsg, SI32 id );						// ÆÄÆ¼Àå ÆøÁ×.		
+	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_INVITATION( cltMsg* pclMsg, SI32 id );						// íŒŒí‹°ì¥ ì´ˆëŒ€.		
+	void DoMsg_GAMEMSG_REQUEST_PARTYHALL_USEEFFECT( cltMsg* pclMsg, SI32 id );						// íŒŒí‹°ì¥ í­ì£½.		
 
-	// ºñº¯»ç
+	// ë¹„ë³€ì‚¬
 	void DoMsg_GAMEMSG_REQUEST_SUMMONHEROMARKET_MYORDER(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_SUMMONHEROMARKET_CANCELORDER(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_SUMMONHEROMARKET_ORDERLIST(cltMsg* pclMsg, SI32 id );
@@ -1723,7 +1723,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_SUMMONHEROMARKET_BUY(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_SUMMONHEROMARKET_SETFEE(cltMsg* pclMsg, SI32 id );
 
-	// ±¤»ê
+	// ê´‘ì‚°
 	void DoMsg_GAMEMSG_REQUEST_MINE_CHANGECONTRACT(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_MINE_UNITLIST(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_MINE_UNITDETAIL(cltMsg* pclMsg, SI32 id );
@@ -1771,58 +1771,58 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_HOUSEUNITLIST_DETAIL(cltMsg* pclMsg, SI32 id);	
 	void DoMsg_GAMEMSG_REQUEST_HOUSEAPPLYERLIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_HOUSERENTAPPLY(cltMsg* pclMsg, SI32 id);
-	//½ÃÀü»ç¿ë ÇØ¾à
+	//ì‹œì „ì‚¬ìš© í•´ì•½
 
 	void DoMsg_GAMEMSG_REQUEST_HOUSECANCELLATIONPENALTYMONEY(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_HOUSECANCELLATION(cltMsg* pclMsg, SI32 id);
-	// Æ¯Á¤ ¸¶À»¿¡¼­ÀÇ ÀÓÂ÷ ½ÅÃ»À» Ãë¼ÒÇÑ´Ù. 
+	// íŠ¹ì • ë§ˆì„ì—ì„œì˜ ì„ì°¨ ì‹ ì²­ì„ ì·¨ì†Œí•œë‹¤. 
 	void DoMsg_GAMEMSG_REQUEST_HOUSERENTAPPLYCANCEL(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_HOUSERENT(cltMsg* pclMsg, SI32 id);
-	// ÀÎº¥¿¡¼­ Ã¢°í·Î ¾ÆÀÌÅÛÀ» ÀÌµ¿. 
+	// ì¸ë²¤ì—ì„œ ì°½ê³ ë¡œ ì•„ì´í…œì„ ì´ë™. 
 	void DoMsg_GAMEMSG_REQUEST_MOVEITEMINVTOSTG(cltMsg* pclMsg, SI32 id);
-	// Ã¢°í¿¡¼­ ÀÎº¥À¸·Î ÀÌÅÛÀ» ÀÌµ¿. 
+	// ì°½ê³ ì—ì„œ ì¸ë²¤ìœ¼ë¡œ ì´í…œì„ ì´ë™. 
 	void DoMsg_GAMEMSG_REQUEST_MOVEITEMSTGTOINV(cltMsg* pclMsg, SI32 id);
-	// Ã¢°íÁ¤º¸¸¦ ¿äÃ». 
+	// ì°½ê³ ì •ë³´ë¥¼ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_STGINFO(cltMsg* pclMsg, SI32 id);
-	// Ã¢°í¿¡¼­ ¾ÆÀÌÅÛÀ» ¸¸µé °ÍÀ» ¿äÃ». 
+	// ì°½ê³ ì—ì„œ ì•„ì´í…œì„ ë§Œë“¤ ê²ƒì„ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_MAKEITEM(cltMsg* pclMsg, SI32 id);
-	// ½ÃÀü ÀÓÂ÷ Èñ¸ÁÀÚ ¸í´ÜÀ» »èÁ¦ÇÑ´Ù. 
+	// ì‹œì „ ì„ì°¨ í¬ë§ì ëª…ë‹¨ì„ ì‚­ì œí•œë‹¤. 
 	void DoMsg_GAMEMSG_REQUEST_DELHOUSEAPPLYER(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_HOUSEUNITSTABLECREATE(cltMsg* pclMsg, SI32 id);
-	// ½ÃÀü¿¡ ¸»À» ³Ö¾î ´Ş¶ó°í ¿äÃ»
+	// ì‹œì „ì— ë§ì„ ë„£ì–´ ë‹¬ë¼ê³  ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_HOUSEUNITHORSEIN(cltMsg* pclMsg, SI32 id);
-	// ½ÃÀü¿¡¼­ ¸»À» ²¨³» ´Ş¶ó°í ¿äÃ»
+	// ì‹œì „ì—ì„œ ë§ì„ êº¼ë‚´ ë‹¬ë¼ê³  ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_HOUSEUNITHORSEOUT(cltMsg* pclMsg, SI32 id);	
-	// ½ÃÀü¿¡¼­ °í¹°»óÀ» »ı¼ºÇÏ¶ó°í ¿äÃ»
+	// ì‹œì „ì—ì„œ ê³ ë¬¼ìƒì„ ìƒì„±í•˜ë¼ê³  ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_HOUSEUNITUSEDGOODSBUILDINGCREATE(cltMsg* pclMsg, SI32 id);
-	// °í¹°¿¡¼­ ¾ÆÀÌÅÛÀ» »Ì¾Æ³¾¶§ ³ª¿Ã ¾ÆÀÌÅÛ Á¤º¸
+	// ê³ ë¬¼ì—ì„œ ì•„ì´í…œì„ ë½‘ì•„ë‚¼ë•Œ ë‚˜ì˜¬ ì•„ì´í…œ ì •ë³´
 	void DoMsg_GAMEMSG_REQUEST_HOUSEUNITMAKEITEMFROMUSEDGOODSINFO(cltMsg* pclMsg, SI32 id);
-	// °í¹°¿¡¼­ ¾ÆÀÌÅÛÀ» »Ì¾Æ³»¶ó°í ¿äÃ»
+	// ê³ ë¬¼ì—ì„œ ì•„ì´í…œì„ ë½‘ì•„ë‚´ë¼ê³  ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_HOUSEUNITMAKEITEMFROMUSEDGOODS(cltMsg* pclMsg, SI32 id);
-	// Ã¢°í ÀÌ¸§ º¯°æ
+	// ì°½ê³  ì´ë¦„ ë³€ê²½
 	void DoMsg_GAMEMSG_REQUEST_HOUSEUNITNAMECHANGE(cltMsg* pclMsg, SI32 id);
-	// Ã¢°í ¾ÆÀÌÅÛ Á¤¸®
+	// ì°½ê³  ì•„ì´í…œ ì •ë¦¬
 	void DoMsg_GAMEMSG_REQUEST_HOUSEITEMARRANGEMENT(cltMsg* pclMsg, SI32 id);
 
 	//-------------------------------------------------------------
-	// ³ó¾÷, ¼ö»ê¾÷, Ãà»ê¾÷ µîÀÇ »ı»ê °æÁ¦ °ü·Ã
+	// ë†ì—…, ìˆ˜ì‚°ì—…, ì¶•ì‚°ì—… ë“±ì˜ ìƒì‚° ê²½ì œ ê´€ë ¨
 
 	//-------------------------------------------------------------
-	// °øÅë
+	// ê³µí†µ
 	// Server-Agriculture.cpp
-	// ÀÚµ¿ »ı»ê
+	// ìë™ ìƒì‚°
 	void DoMsg_GAMEMSG_REQUEST_AGRICULTUREAUTOGAIN(cltMsg* pclMsg, SI32 id);
 
 
 	//-------------------------------------------------------------
-	// ³ó°æ
+	// ë†ê²½
 	// Server-Farming.cpp
 	//-------------------------------------------------------------
 	void DoMsg_GAMEMSG_REQUEST_FARMINGSTART(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_FARMINGPAYRENTFEE(cltMsg* pclMsg, SI32 id);
 
 	//-------------------------------------------------------------
-	// ±¤¾÷
+	// ê´‘ì—…
 	// Server-Mining.cpp
 	//-------------------------------------------------------------
 	void DoMsg_GAMEMSG_REQUEST_MININGSTART(cltMsg* pclMsg, SI32 id);
@@ -1831,7 +1831,7 @@ public:
 
 
 	// Server-RealEstate.cpp
-	// ºÎµ¿»ê °è¾à ¿¬Àå ¿äÃ». 
+	// ë¶€ë™ì‚° ê³„ì•½ ì—°ì¥ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_EXTENDCONTRACT(cltMsg* pclMsg, SI32 id);
 
 
@@ -1842,65 +1842,65 @@ public:
 
 	void DoMsg_GAMEMSG_REQUEST_INVESTMENTGETINFO(cltMsg* pclMsg, SI32 id);
 
-	// 1:1 °Å·¡ ¿äÃ»
+	// 1:1 ê±°ë˜ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_ACCEPT(cltMsg* pclMsg,SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE(cltMsg* pclMsg, SI32 id);
-	// °Å·¡ Ãë¼Ò.
+	// ê±°ë˜ ì·¨ì†Œ.
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_CANCEL(cltMsg* pclMsg, SI32 id);	
-	// °Å·¡ ¸ñ·Ï¿¡ ¾ÆÀÌÅÛ Ãß°¡ ¿äÃ»
+	// ê±°ë˜ ëª©ë¡ì— ì•„ì´í…œ ì¶”ê°€ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_ADDITEM(cltMsg* pclMsg, SI32 id);
-	// °Å·¡ ¸ñ·Ï¿¡¼­ »èÁ¦ ¿äÃ»
+	// ê±°ë˜ ëª©ë¡ì—ì„œ ì‚­ì œ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_DELLIST(cltMsg* pclMsg, SI32 id);	
-	// °Å·¡ ¸ñ·Ï¿¡¼­ ¾ÆÀÌÅÛ »èÁ¦ ¿äÃ»
+	// ê±°ë˜ ëª©ë¡ì—ì„œ ì•„ì´í…œ ì‚­ì œ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_DELITEM(cltMsg* pclMsg, SI32 id);	
-	// °¡°İ °Å·¡
+	// ê°€ê²© ê±°ë˜
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_ADDPRICE( cltMsg* pclMsg, SI32 id );
-	// ÁÖ½Ä °Å·¡
+	// ì£¼ì‹ ê±°ë˜
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_ADDSTOCK( cltMsg* pclMsg, SI32 id );
-	// ½ÃÀü °Å·¡
+	// ì‹œì „ ê±°ë˜
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_ADDHOUSEUNIT( cltMsg* pclMsg, SI32 id );
-	// ¸» °Å·¡
+	// ë§ ê±°ë˜
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_ADDHORSE( cltMsg* pclMsg, SI32 id );
-	// °³ÀÎ °Å·¡¿¡¼­ ³» ¸ñ·ÏÀ» ¼ö¶ô 
+	// ê°œì¸ ê±°ë˜ì—ì„œ ë‚´ ëª©ë¡ì„ ìˆ˜ë½ 
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_MYACCEPT(cltMsg* pclMsg, SI32 id);
-	// °³ÀÎ °Å·¡¿¡¼­ ³» ¸ñ·ÏÀ» Ãë¼Ò
+	// ê°œì¸ ê±°ë˜ì—ì„œ ë‚´ ëª©ë¡ì„ ì·¨ì†Œ
 	void DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_MYCANCEL(cltMsg* pclMsg, SI32 id);
 
 
 
 
 	//------------------------------------------------------------
-	// ÆÄÆ¼	
-	// ÆÄÆ¼ »ı¼º
+	// íŒŒí‹°	
+	// íŒŒí‹° ìƒì„±
 	//void DoMsg_GAMEMSG_REQUEST_PARTY_CREATE( cltMsg* pclMsg, SI32 id );
-	// ÆÄÆ¼ ÃÊ´ë( ÆÄÆ¼ »ı¼ºÀÌ ¾ÈµÈ »óÈ²¿¡¼­¸¸ °¡´É )
+	// íŒŒí‹° ì´ˆëŒ€( íŒŒí‹° ìƒì„±ì´ ì•ˆëœ ìƒí™©ì—ì„œë§Œ ê°€ëŠ¥ )
 	void DoMsg_GAMEMSG_REQUEST_PARTY_CREATEINVITE( cltMsg* pclMsg, SI32 id );
-	// ÆÄÆ¼ ÃÊ´ë »ı¼º¿¡ ÀÀÇÒ¶§( ÆÄÆ¼ »ı¼ºÀÌ ¾ÈµÈ »óÈ²¿¡¼­¸¸ °¡´É )
+	// íŒŒí‹° ì´ˆëŒ€ ìƒì„±ì— ì‘í• ë•Œ( íŒŒí‹° ìƒì„±ì´ ì•ˆëœ ìƒí™©ì—ì„œë§Œ ê°€ëŠ¥ )
 	void DoMsg_GAMEMSG_REQUEST_PARTY_CREATEJOIN( cltMsg* pclMsg, SI32 id );
-	// ÆÄÆ¼ ÃÊ´ë
+	// íŒŒí‹° ì´ˆëŒ€
 	void DoMsg_GAMEMSG_REQUEST_PARTY_INVITE( cltMsg* pclMsg, SI32 id );
-	// ÆÄÆ¼ ÃÊ´ë °ÅÀı
+	// íŒŒí‹° ì´ˆëŒ€ ê±°ì ˆ
 	void DoMsg_GAMEMSG_REQUEST_PARTY_INVITEREJECT( cltMsg* pclMsg, SI32 id );
-	// ÆÄÆ¼ Âü¿©
+	// íŒŒí‹° ì°¸ì—¬
 	void DoMsg_GAMEMSG_REQUEST_PARTY_JOIN( cltMsg* pclMsg, SI32 id );
-	// ÆÄÆ¼ Å»Åğ
+	// íŒŒí‹° íƒˆí‡´
 	void DoMsg_GAMEMSG_REQUEST_PARTY_LEAVE( cltMsg* pclMsg, SI32 id );
-	// ÆÄÆ¼ °­Á¦ÅğÀå
+	// íŒŒí‹° ê°•ì œí‡´ì¥
 	void DoMsg_GAMEMSG_REQUEST_PARTY_FORCELEAVE( cltMsg* pclMsg, SI32 id );
-	// ÆÄÆ¼ À¯Àú ¸®½ºÆ® ¿äÃ»
+	// íŒŒí‹° ìœ ì € ë¦¬ìŠ¤íŠ¸ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_PARTY_ALLUSERLIST( cltMsg* pclMsg, SI32 id );	
-	// ÆÄÆ¼ ¾ÆÀÌÅÛ È¹µæ ¹æ½Ä º¯°æ
+	// íŒŒí‹° ì•„ì´í…œ íšë“ ë°©ì‹ ë³€ê²½
 	void DoMsg_GAMEMSG_REQUEST_PARTY_CHANGEITEMGETPATTERN( cltMsg* pclMsg, SI32 id);
 
-	// [Áö¿¬] ÆÄÆ¼¸ÅÄªÀ¸·Î Ãß°¡µÈ ¸Ş¼¼Áö Ã³¸® ÇÔ¼öµé
+	// [ì§€ì—°] íŒŒí‹°ë§¤ì¹­ìœ¼ë¡œ ì¶”ê°€ëœ ë©”ì„¸ì§€ ì²˜ë¦¬ í•¨ìˆ˜ë“¤
 	void DoMsg_GAMEMSG_REQUEST_PARTY_WANTJOIN( cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_PARTY_WANTJOINRESULT( cltMsg* pclMsg, SI32 id );
 	//------------------------------------------------------------
 
 
 	//------------------------------------------------------------
-	// Ä£±¸
+	// ì¹œêµ¬
 	void DoMsg_GAMEMSG_REQUEST_FRIENDADD( cltMsg* pclMsg, SI32 id );	
 	void DoMsg_GAMEMSG_REQUEST_FRIENDDEL( cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_FRIENDADDACCEPT( cltMsg* pclMsg, SI32 id );
@@ -1914,24 +1914,24 @@ public:
 
 
 	//------------------------------------------------------------
-	// ÅõÇ¥
+	// íˆ¬í‘œ
 	void DoMsg_GAMEMSG_REQUEST_VOTEKINGSELECTION( cltMsg* pclMsg, SI32 id );
-	// [¿µÈÆ] ¼±°Å½Ã½ºÅÛ : À¯¼¼È°µ¿ ½ÃÀÛ
+	// [ì˜í›ˆ] ì„ ê±°ì‹œìŠ¤í…œ : ìœ ì„¸í™œë™ ì‹œì‘
 	void DoMsg_GAMEMSG_REQUEST_STARTELECTIONSTUMP( cltMsg* pclMsg, SI32 id );
-	// [¿µÈÆ] ¼±°Å½Ã½ºÅÛ : À¯¼¼È°µ¿ Á¾·á
+	// [ì˜í›ˆ] ì„ ê±°ì‹œìŠ¤í…œ : ìœ ì„¸í™œë™ ì¢…ë£Œ
 	void DoMsg_GAMEMSG_REQUEST_ENDELECTIONSTUMP( cltMsg* pclMsg, SI32 id );
-	// [¿µÈÆ] ¼±°Å½Ã½ºÅÛ : ÄÉ¸¯ÅÍ Á¤º¸°¡ ÃÊ±âÈ­ µÇ¼­ À¯¼¼ Á¤º¸¸¦ ´Ù½Ã º¸³»´Ş¶ó°í ¿äÃ»
+	// [ì˜í›ˆ] ì„ ê±°ì‹œìŠ¤í…œ : ì¼€ë¦­í„° ì •ë³´ê°€ ì´ˆê¸°í™” ë˜ì„œ ìœ ì„¸ ì •ë³´ë¥¼ ë‹¤ì‹œ ë³´ë‚´ë‹¬ë¼ê³  ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_ELECTIONSTUMP( cltMsg* pclMsg, SI32 id );
-	// [¿µÈÆ] ¼±°Å½Ã½ºÅÛ : ±ºÁÖ ÅõÇ¥¼Ò Áö¿ªÀ¸·Î ÀÌµ¿ÇÏ¶ó
+	// [ì˜í›ˆ] ì„ ê±°ì‹œìŠ¤í…œ : êµ°ì£¼ íˆ¬í‘œì†Œ ì§€ì—­ìœ¼ë¡œ ì´ë™í•˜ë¼
 	void DoMsg_GAMEMSG_REQUEST_WARPTOPOLLMAP( cltMsg* pclMsg, SI32 id );
-	// [¿µÈÆ] ¼±°Å½Ã½ºÅÛ : ±ºÁÖ ÅõÇ¥Ã¢À» ¿­¾î¶ó
+	// [ì˜í›ˆ] ì„ ê±°ì‹œìŠ¤í…œ : êµ°ì£¼ íˆ¬í‘œì°½ì„ ì—´ì–´ë¼
 	void DoMsg_GAMEMSG_REQUEST_VOTEKINGAVAILABLE( cltMsg* pclMsg, SI32 id );
-	// [¿µÈÆ] ¼±¼­½Ã½ºÅÛ : °³Ç¥ ½ÃÀÛ Á¤º¸¸¦ ¿äÃ»
+	// [ì˜í›ˆ] ì„ ì„œì‹œìŠ¤í…œ : ê°œí‘œ ì‹œì‘ ì •ë³´ë¥¼ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_STARTVOTESTATUS( cltMsg* pclMsg, SI32 id );
 	//------------------------------------------------------------
 
 	//------------------------------------------------------------
-	// Daily Äù½ºÆ®
+	// Daily í€˜ìŠ¤íŠ¸
 	void DoMsg_GAMEMSG_REQUEST_DAILYQUESTLIST( cltMsg* pclMsg, SI32 id );	
 	void DoMsg_GAMEMSG_REQUEST_DailyQuestSelect( cltMsg* pclMsg, SI32 id );	
 	void DoMsg_GAMEMSG_REQUEST_DailyQuestSituation( cltMsg* pclMsg, SI32 id );	
@@ -1939,14 +1939,14 @@ public:
 	//------------------------------------------------------------
 
 	//------------------------------------------------------------
-	// Dail Äù½ºÆ®2
+	// Dail í€˜ìŠ¤íŠ¸2
 	void DoMsg_GAMEMSG_REQUEST_DAILYQUEST2LIST( cltMsg* pclMsg, SI32 id );	
 	void DoMsg_GAMEMSG_REQUEST_DailyQuest2Select( cltMsg* pclMsg, SI32 id );	
 	void DoMsg_GAMEMSG_REQUEST_DailyQuest2Situation( cltMsg* pclMsg, SI32 id );	
 	void DoMsg_GAMEMSG_REQUEST_DailyQuest2End( cltMsg* pclMsg, SI32 id );	
 	//------------------------------------------------------------
 	//------------------------------------------------------------
-	// Dail Äù½ºÆ®3
+	// Dail í€˜ìŠ¤íŠ¸3
 	void DoMsg_GAMEMSG_REQUEST_DAILYQUEST3LIST( cltMsg* pclMsg, SI32 id );	
 	void DoMsg_GAMEMSG_REQUEST_DailyQuest3Select( cltMsg* pclMsg, SI32 id );	
 	void DoMsg_GAMEMSG_REQUEST_DailyQuest3Situation( cltMsg* pclMsg, SI32 id );	
@@ -1977,7 +1977,7 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_PRESENT_ANSWER(cltMsg* pclMsg, SI32 id);
 
 	//---------------------------------------
-	// °³ÀÎ »óÁ¡ 
+	// ê°œì¸ ìƒì  
 	//---------------------------------------
 	void DoMsg_GAMEMSG_REQUEST_PERSONALSHOPBANNER(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_PERSONALSHOPDATA(cltMsg* pclMsg, SI32 id);
@@ -1989,12 +1989,12 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_SELLPERSONALSHOP(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_SEARCHPERSONALSHOPITEM(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_MAKEPERSONALSHOP(cltMsg* pclMsg, SI32 id);
-	void DoMsg_GAMEMSG_REQUEST_MAKEPERSONALSHOP_MANUFACTUER(cltMsg* pclMsg, SI32 id);	// Á¦Á¶ÀÇ·Ú ÀÎÅÍÆäÀÌ½º °³¼± 
+	void DoMsg_GAMEMSG_REQUEST_MAKEPERSONALSHOP_MANUFACTUER(cltMsg* pclMsg, SI32 id);	// ì œì¡°ì˜ë¢° ì¸í„°í˜ì´ìŠ¤ ê°œì„  
 	
 	//---------------------------------------
 
 	//---------------------------------------
-	// ¼ÒÈ¯¼ö 
+	// ì†Œí™˜ìˆ˜ 
 	//---------------------------------------
 	void DoMsg_GAMEMSG_REQUEST_SUMMONFREE(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_SUMMONNAMECHANGE(cltMsg* pclMsg, SI32 id);
@@ -2006,61 +2006,61 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_SUMMONSCROLL(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_SUMMON_STATUSINIT(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_SUMMON_SETAUTOHEAL(cltMsg* pclMsg,SI32 id);
-	void DoMsg_GAMEMSG_REQUEST_SUMMONUSETON(cltMsg* pclMsg, SI32 id);// ¼ÒÈ¯¼ö¿¡ ¹«±â ÀåÂø¼®À» ¹Ú´Â´Ù,.
-	void DoMsg_GAMEMSG_REQUEST_SUMMONSLOTIN(cltMsg* pclMsg, SI32 id);// Base¿¡ ÀÖ´Â ¼ÒÈ¯¼ö¸¦ SlotÀ¸·Î³Ö´Â´Ù.
-	void DoMsg_GAMEMSG_REQUEST_SUMMONSLOTOUT(cltMsg* pclMsg, SI32 id);//¼ÒÈ¯¼ö¸¦ Slot¿¡¼­ •û³½´Ù.
+	void DoMsg_GAMEMSG_REQUEST_SUMMONUSETON(cltMsg* pclMsg, SI32 id);// ì†Œí™˜ìˆ˜ì— ë¬´ê¸° ì¥ì°©ì„ì„ ë°•ëŠ”ë‹¤,.
+	void DoMsg_GAMEMSG_REQUEST_SUMMONSLOTIN(cltMsg* pclMsg, SI32 id);// Baseì— ìˆëŠ” ì†Œí™˜ìˆ˜ë¥¼ Slotìœ¼ë¡œë„£ëŠ”ë‹¤.
+	void DoMsg_GAMEMSG_REQUEST_SUMMONSLOTOUT(cltMsg* pclMsg, SI32 id);//ì†Œí™˜ìˆ˜ë¥¼ Slotì—ì„œ ëº´ë‚¸ë‹¤.
 
-	void DoMsg_GAMEMSG_REQUEST_SUMMON_TRANSFORM(cltMsg* pclMsg, SI32 id); //[Áø¼º] ¼ÒÈ¯¼ö º¯½Å.
+	void DoMsg_GAMEMSG_REQUEST_SUMMON_TRANSFORM(cltMsg* pclMsg, SI32 id); //[ì§„ì„±] ì†Œí™˜ìˆ˜ ë³€ì‹ .
 	//---------------------------------------
 
-	// ÃßÃµÀÎ µî·Ï
+	// ì¶”ì²œì¸ ë“±ë¡
 	void DoMsg_GAMEMSG_REQUEST_RECOMMENDPERSON( cltMsg* pclMsg, SI32 id );
 
-	// ÀÚ¸· Á¾·ù º¯°æ
+	// ìë§‰ ì¢…ë¥˜ ë³€ê²½
 	void DoMsg_GAMEMSG_REQUEST_CAPTIONKINDCHANGE( cltMsg* pclMsg, SI32 id );
 
-	// À¯Àú¿Í ¿Ü±¹ »óÀÎ( Ã», ÀÏº» ) NPC ¿ÍÀÇ ¹°Ç° ÆÇ¸Å ÀÛ¾÷
+	// ìœ ì €ì™€ ì™¸êµ­ ìƒì¸( ì²­, ì¼ë³¸ ) NPC ì™€ì˜ ë¬¼í’ˆ íŒë§¤ ì‘ì—…
 	void DoMsg_GAMEMSG_REQUEST_SELLTOFOREIGNMERCHANT(cltMsg* pclMsg, SI32 id);
-	// À¯Àú°¡ ±³¿ª »óÀÎ NPC °¡ ±¸¸ÅÁßÀÎ ¾ÆÀÌÅÛÀÌ ¹«¾ùÀÎÁö ¿äÃ»
+	// ìœ ì €ê°€ êµì—­ ìƒì¸ NPC ê°€ êµ¬ë§¤ì¤‘ì¸ ì•„ì´í…œì´ ë¬´ì—‡ì¸ì§€ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_FOREIGNMERCHANTNPCBUYINFO(cltMsg* pclMsg, SI32 id);
-	// À¯Àú°¡ ±³¿ª »óÀÎ NPC °¡ ±¸¸Å ÁßÀÎ Ä³½¬ ¾ÆÀÌÅÛÀÌ ¹«¾ùÀÎÁö ¿äÃ»( Á¾·ùº°·Î )
+	// ìœ ì €ê°€ êµì—­ ìƒì¸ NPC ê°€ êµ¬ë§¤ ì¤‘ì¸ ìºì‰¬ ì•„ì´í…œì´ ë¬´ì—‡ì¸ì§€ ìš”ì²­( ì¢…ë¥˜ë³„ë¡œ )
 	void DoMsg_GAMEMSG_REQUEST_FOREIGNMERCHANTBUYCASHITEMINFO(cltMsg* pclMsg, SI32 id);
-	// À¯Àú°¡ ±³¿ª »óÀÎ¿¡°Ô Ä³½¬ ¾ÆÀÌÅÛ ÆÇ¸Å
+	// ìœ ì €ê°€ êµì—­ ìƒì¸ì—ê²Œ ìºì‰¬ ì•„ì´í…œ íŒë§¤
 	void DoMsg_GAMEMSG_REQUEST_FOREIGNMERCHANTBUYCASHITEM(cltMsg* pclMsg, SI32 id);
-	// À¯Àú°¡ NPC ¿¡°Ô¼­ ÀÚ½ÅÀÇ ÃßÃµÆ÷ÀÎÆ®¸¦ ¾Ë¾Æ¿È
+	// ìœ ì €ê°€ NPC ì—ê²Œì„œ ìì‹ ì˜ ì¶”ì²œí¬ì¸íŠ¸ë¥¼ ì•Œì•„ì˜´
 	void DoMsg_GAMEMSG_REQUEST_GETRECOMMANDPOINT(cltMsg* pclMsg, SI32 id);
-	// À¯Àú°¡ NPC¿¡°Ô¼­ ÃßÃµÆ÷ÀÎÆ®·Î ¾ÆÀÌÅÛÀ» ±¸ÀÔÇÔ.
+	// ìœ ì €ê°€ NPCì—ê²Œì„œ ì¶”ì²œí¬ì¸íŠ¸ë¡œ ì•„ì´í…œì„ êµ¬ì…í•¨.
 	void DoMsg_GAMEMSG_REQUEST_BUYRECOMMANDPRODUCT(cltMsg* pclMsg, SI32 id);
-	// À¯Àú¸¦ ÃßÃµÀÎÀ¸·Î µî·ÏÇÑ Ä³¸¯ÅÍµéÀÇ ¸ñ·ÏÀ» ¾ò¾î¿È
+	// ìœ ì €ë¥¼ ì¶”ì²œì¸ìœ¼ë¡œ ë“±ë¡í•œ ìºë¦­í„°ë“¤ì˜ ëª©ë¡ì„ ì–»ì–´ì˜´
 	void DoMsg_GAMEMSG_REQUEST_RECOMMANDPOINTLIST(cltMsg* pclMsg, SI32 id);
-	// À¯Àú°¡ NPC¸¦ ÅëÇØ ¾ÆÀÌÅÛ Á¦ÀÛ
+	// ìœ ì €ê°€ NPCë¥¼ í†µí•´ ì•„ì´í…œ ì œì‘
 	void DoMsg_GAMEMSG_REQUEST_MANUFACTURENPC( cltMsg* pclMsg, SI32 id );
-	// ÃÊº¸ÀÚ ¹«±â ¹Ş±â
+	// ì´ˆë³´ì ë¬´ê¸° ë°›ê¸°
 	void DoMsg_GAMEMSG_REQUEST_RECEIVEBEGINNERITEM( cltMsg* pclMsg, SI32 id );
 
-	// À¯Àú°¡ ¿Ü±¹»óÀÎ¿¡ ¹°Ç° ÆÇ¸ÅÇÏ±â Àü¿¡ ±â°£¿¡ µû¸¥ Á¤º¸ ¿äÃ»
+	// ìœ ì €ê°€ ì™¸êµ­ìƒì¸ì— ë¬¼í’ˆ íŒë§¤í•˜ê¸° ì „ì— ê¸°ê°„ì— ë”°ë¥¸ ì •ë³´ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_PRESELLTOFOREIGNMERCHANT(cltMsg* pclMsg, SI32 id);
 
-	// ¹«¿ª »óÀÎÀÌ ÇöÀç ±¸ÀÔÇÏ´Â Á¤º¸¸¦ ¿äÃ»
+	// ë¬´ì—­ ìƒì¸ì´ í˜„ì¬ êµ¬ì…í•˜ëŠ” ì •ë³´ë¥¼ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_TRADEMERCHANTBUYINFO(cltMsg* pclMsg, SI32 id);
-	// ¹«¿ª »óÀÎ¿¡°Ô À¯Àú°¡ Ç°À» ÆÇ¸Å
+	// ë¬´ì—­ ìƒì¸ì—ê²Œ ìœ ì €ê°€ í’ˆì„ íŒë§¤
 	void DoMsg_GAMEMSG_REQUEST_TRADEMERCHANTBUYITEMFROMPERSON(cltMsg* pclMsg, SI32 id);
-	// »óÀÎÀÌ ¸»À» ±¸ÀÔÇÏ´Â Á¤º¸ ¿äÃ»
+	// ìƒì¸ì´ ë§ì„ êµ¬ì…í•˜ëŠ” ì •ë³´ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_TRADEMERCHANTHORSEBUYINFO(cltMsg* pclMsg, SI32 id);
-	// »óÀÎÀÌ ¸»À» ±¸ÀÔ
+	// ìƒì¸ì´ ë§ì„ êµ¬ì…
 	void DoMsg_GAMEMSG_REQUEST_TRADEMERCHANTBUYHORSEFROMPERSON(cltMsg* pclMsg, SI32 id);
-	// »óÀÎÀÌ ¹°°ÇÀ» ±¸ÀÔÇÏ´Â Á¤º¸¸¦ ¿äÃ»
+	// ìƒì¸ì´ ë¬¼ê±´ì„ êµ¬ì…í•˜ëŠ” ì •ë³´ë¥¼ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_TRADEMERCHANTBUYITEMINFO(cltMsg* pclMsg, SI32 id);
-	// »óÀÎÀÌ ¹°°ÇÀ» ±¸ÀÔ
+	// ìƒì¸ì´ ë¬¼ê±´ì„ êµ¬ì…
 	void DoMsg_GAMEMSG_REQUEST_TRADEMERCHANTBUYITEM(cltMsg* pclMsg, SI32 id);
-	// »óÀÎÀÌ ¼ÒÈ¯¼ö »ç´Â Á¤º¸ ¿äÃ»
+	// ìƒì¸ì´ ì†Œí™˜ìˆ˜ ì‚¬ëŠ” ì •ë³´ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_TRADEMERCHANTBUYSUMMONINFO(cltMsg* pclMsg,SI32 id);
-	// »óÀÎÀÌ ¼ÒÈ¯¼ö¸¦ ±¸ÀÔ
+	// ìƒì¸ì´ ì†Œí™˜ìˆ˜ë¥¼ êµ¬ì…
 	void DoMsg_GAMEMSG_REQUEST_SUMMONTRADE(cltMsg* pclMsg,SI32 id);
-	// ¼ÒÈ¯¼ö¸¦ Ä³¸¯ÅÍ·Î ¼±ÅÃ
+	// ì†Œí™˜ìˆ˜ë¥¼ ìºë¦­í„°ë¡œ ì„ íƒ
 	void DoMsg_GAMEMSG_REQUEST_SELECT_SUMMONCHAR(cltMsg* pclMsg,SI32 id);
 
-	//¸ÅÅ©·Î
+	//ë§¤í¬ë¡œ
 	void DoMsg_GAMEMSG_RESPONSE_RECORD_ACTION( cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_RECORD_ACTION_FINISHED( cltMsg* pclMsg, SI32 id );
 
@@ -2077,19 +2077,19 @@ public:
 	void DoMsg_BILLMSG_RESPONSE_ENCRYPTIDPW_GACHA(sPacketHeader* pPacket);
 
 	//Server-Horse.cpp
-	// ¸»À» Å¸¶ó´Â ¿äÃ»¿¡ ´ëÇÑ Ã³¸®. 
+	// ë§ì„ íƒ€ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì²˜ë¦¬. 
 	void DoMsg_GAMEMSG_REQUEST_RIDEHORSE(cltMsg* pclMsg, SI32 id);
-	// ¸»¿¡¼­ ³»¸®¶ó´Â ¿äÃ»¿¡ ´ëÇÑ Ã³¸®
+	// ë§ì—ì„œ ë‚´ë¦¬ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì²˜ë¦¬
 	void DoMsg_GAMEMSG_REQUEST_UNRIDEHORSE(cltMsg* pclMsg, SI32 id);
-	// ¸» ÀÌ¸§ º¯°æ
+	// ë§ ì´ë¦„ ë³€ê²½
 	void DoMsg_GAMEMSG_REQUEST_HORSENAMECHANGE(cltMsg* pclMsg, SI32 id);
-	// ¸»»óÅÂÃÊ±âÈ­ÀÌ¿ë±ÇÀ¸·Î ÃÊ±âÈ­ ½ÃÅ²´Ù.
+	// ë§ìƒíƒœì´ˆê¸°í™”ì´ìš©ê¶Œìœ¼ë¡œ ì´ˆê¸°í™” ì‹œí‚¨ë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_HORSEINIT(cltMsg* pclMsg, SI32 id);
-	// º¸³Ê½º·Î ¸» ´É·ÂÄ¡¸¦ ¿Ã¸°´Ù.
+	// ë³´ë„ˆìŠ¤ë¡œ ë§ ëŠ¥ë ¥ì¹˜ë¥¼ ì˜¬ë¦°ë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_USEHORSE_BONUS(cltMsg* pclMsg, SI32 id);
-	// ¸»ÀÇ Ç°Á¾À» º¯°æÇÑ´Ù.
+	// ë§ì˜ í’ˆì¢…ì„ ë³€ê²½í•œë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_CHANGE_HORSETYPE(cltMsg* pclMsg,SI32 id);
-	// ¸»´É·ÂÇâ»óÀÌ¿ë±ÇÀ» ÀÌ¿ëÇØ¼­ ´É·Â Çâ»óÀ» ½ÃÅ²´Ù.
+	// ë§ëŠ¥ë ¥í–¥ìƒì´ìš©ê¶Œì„ ì´ìš©í•´ì„œ ëŠ¥ë ¥ í–¥ìƒì„ ì‹œí‚¨ë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_HORSE_ADDSTATUS(cltMsg* pclMsg,SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_BLACKARMYAPPLY(cltMsg* pclMsg,SI32 id);
@@ -2097,9 +2097,9 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_BLACKARMY_WARPTOGATE(cltMsg* pclMsg,SI32 id);
 
 	//--------------------------------------
-	// ¼ö·ÆÀå 
+	// ìˆ˜ë µì¥ 
 	//--------------------------------------
-	// ¼ö·ÆÀå¿¡ µé¾î°£´Ù. 
+	// ìˆ˜ë µì¥ì— ë“¤ì–´ê°„ë‹¤. 
 	void DoMsg_GAMEMSG_REQUEST_ENTERHUNT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_HUNTMONSTERFIELDLISTADD(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_HUNTMONSTERFIELDLISTDEL(cltMsg* pclMsg, SI32 id);
@@ -2107,15 +2107,15 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_HUNTMONSTEROUT(cltMsg* pclMsg, SI32 id);
 
 	//---------------------------------------
-	// ¸¶À» »ó¼¼ Á¤º¸. 
+	// ë§ˆì„ ìƒì„¸ ì •ë³´. 
 	//---------------------------------------
-	// ¸¶À» »ó¼¼ Á¤º¸ ¿äÃ» . 
+	// ë§ˆì„ ìƒì„¸ ì •ë³´ ìš”ì²­ . 
 	void DoMsg_GAMEMSG_REQUEST_VILLAGEDETAILINFO(cltMsg* pclMsg, SI32 id);
 
 
 
 	//---------------------------------------
-	// ÁÖÁÖ ÃÑÈ¸
+	// ì£¼ì£¼ ì´íšŒ
 	//---------------------------------------
 	void DoMsg_GAMEMSG_REQUEST_GENERALMEETING_INFO(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GENERALMEETING_SUGGEST(cltMsg* pclMsg, SI32 id);
@@ -2130,13 +2130,13 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_GENERALMEETING_CHATOUT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GENERALMEETING_CHAT(cltMsg* pclMsg, SI32 id);
 
-	// ±¹°¡ Á¤º¸ °ü·Ã
+	// êµ­ê°€ ì •ë³´ ê´€ë ¨
 	void DoMsg_GAMEMSG_REQUEST_SETCOUNTRYINFO( cltMsg *pclMsg,SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_SETSHOWCOUNTRY( cltMsg *pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_USERLISTBYCOUNTRY( cltMsg *pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_ADDCHINESEUSER( cltMsg *pclMsg, SI32 id);
 
-	// ÀÚ½ÅÀÇ ÇªÄ¡ÄÚ¹Ì º¸±â °ü·Ã
+	// ìì‹ ì˜ í‘¸ì¹˜ì½”ë¯¸ ë³´ê¸° ê´€ë ¨
 	void DoMsg_GAMEMSG_REQUEST_SETSHOWPUCHIKOMI( cltMsg *pclMsg, SI32 id );
 
 	// Server-WorldMoney.cp
@@ -2155,12 +2155,12 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_TRADESERVER_GET_SAVEDACU_LIST(cltMsg*pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_TRADESERVER_GET_WITHDRAW_ACU(cltMsg*pclMsg,SI32 id);
 
-	// WorldPassport( ¹«¿ª ¿©±Ç )
+	// WorldPassport( ë¬´ì—­ ì—¬ê¶Œ )
 	void DoMsg_GAMEMSG_REQUEST_WORLDPASSPORT_SET(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_WORLDPASSPORT_EXTEND(cltMsg* pclMsg, SI32 id);
 
 
-	// 20¹Ì¸¸ ·¹º§ À¯Àú ¿äÃ»
+	// 20ë¯¸ë§Œ ë ˆë²¨ ìœ ì € ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_LOWLEVELLIST( cltMsg*pclMsg,SI32 id );
 
 	void DoMsg_GAMEMSG_REQUEST_SETEMOTICON( cltMsg* pclMsg, SI32 id );
@@ -2193,27 +2193,27 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_GUILDWAR_APPLYTOENEMY(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GUILDWAR_CONFIRMAPPLY(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GUILDWAR_RECOMMANDLIST(cltMsg* pclMsg, SI32 id);
-	void DoMsg_GAMEMSG_REQUEST_GUILD_NOTCONNECTMASTER_CHANGEMASTER(cltMsg* pclMsg, SI32 id);	// ÇÑ´ŞÀÌ»ó ±æµåÀåÀÌ Á¢¼Ó ¾ÈÇßÀ»¶§ ±æµåÀåÀ§ÀÓ
-	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_MAPREGISTER(cltMsg* pclMsg, SI32 id);	// ±æµå »ç³ÉÅÍ µµÀü ¸Êµî·Ï 
-	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_WARREGISTER(cltMsg* pclMsg, SI32 id);	// ±æµå »ç³ÉÅÍ ±æµåÀü ½ÅÃ»
-	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_REQUEST(cltMsg* pclMsg, SI32 id);	// ±æµå »ç³ÉÅÍ Request¿¡ ´ëÇÑ ´ë´ä
-	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_TOP10(cltMsg* pclMsg, SI32 id);		// °¢ ¸Ê¸¶´Ù º¸¿©ÁÙ top 10	
-	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_SERVERTIME(cltMsg* pclMsg, SI32 id);	// ±æµå »ç³ÉÅÍ µµÀü Á¤È®ÇÑ ¼­¹ö½Ã°£À» ¹Ş¾Æ ¿Â´Ù.
-	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_HAVEMAP(cltMsg* pclMsg, SI32 id);	// ±æµå »ç³ÉÅÍ¸¦ ½ÅÃ» Çß´ÂÁö¾Ë¾Æ¿Í
-		// °¡Â÷
+	void DoMsg_GAMEMSG_REQUEST_GUILD_NOTCONNECTMASTER_CHANGEMASTER(cltMsg* pclMsg, SI32 id);	// í•œë‹¬ì´ìƒ ê¸¸ë“œì¥ì´ ì ‘ì† ì•ˆí–ˆì„ë•Œ ê¸¸ë“œì¥ìœ„ì„
+	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_MAPREGISTER(cltMsg* pclMsg, SI32 id);	// ê¸¸ë“œ ì‚¬ëƒ¥í„° ë„ì „ ë§µë“±ë¡ 
+	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_WARREGISTER(cltMsg* pclMsg, SI32 id);	// ê¸¸ë“œ ì‚¬ëƒ¥í„° ê¸¸ë“œì „ ì‹ ì²­
+	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_REQUEST(cltMsg* pclMsg, SI32 id);	// ê¸¸ë“œ ì‚¬ëƒ¥í„° Requestì— ëŒ€í•œ ëŒ€ë‹µ
+	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_TOP10(cltMsg* pclMsg, SI32 id);		// ê° ë§µë§ˆë‹¤ ë³´ì—¬ì¤„ top 10	
+	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_SERVERTIME(cltMsg* pclMsg, SI32 id);	// ê¸¸ë“œ ì‚¬ëƒ¥í„° ë„ì „ ì •í™•í•œ ì„œë²„ì‹œê°„ì„ ë°›ì•„ ì˜¨ë‹¤.
+	void DoMsg_GAMEMSG_REQUEST_GUILDHUNTMAPWAR_HAVEMAP(cltMsg* pclMsg, SI32 id);	// ê¸¸ë“œ ì‚¬ëƒ¥í„°ë¥¼ ì‹ ì²­ í–ˆëŠ”ì§€ì•Œì•„ì™€
+		// ê°€ì°¨
 	void DoMsg_GAMEMSG_REQUEST_GACHAPRODUCT_LIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GACHABUY(cltMsg* pclMsg, SI32 id);
 
-	// °¡Â÷2
+	// ê°€ì°¨2
 	void DoMsg_GAMEMSG_REQUEST_GACHA2PRODUCT_LIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_GACHA2BUY(cltMsg* pclMsg, SI32 id);
 
-	// ÀÌ¿ù °¡Â÷
+	// ì´ì›” ê°€ì°¨
 	void DoMsg_GAMEMSG_REQUEST_CARRYOVER_GACHA_LIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_CARRYOVER_SELECTPRODUCT_LIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_CARRYOVER_GACHABUY(cltMsg* pclMsg, SI32 id);
 
-	// ¸ğÈÄ¸ğÈÄ ÀÌº¥Æ®
+	// ëª¨í›„ëª¨í›„ ì´ë²¤íŠ¸
 	void DoMsg_GAMEMSG_REQUEST_MOFUMOFUEVENT_RESERVE(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_MOFUMOFUEVENT_RESERVELIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_MOFUMOFUEVENT_ENTERFIELD(cltMsg* pclMsg, SI32 id);
@@ -2221,7 +2221,7 @@ public:
 
 	void DoMsg_GAMEMSG_REQUEST_NAMINGQUEST_START(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_SETPERSONCURRENTNAMING(cltMsg* pclMsg, SI32 id);
-	//KHY - 0822 - ÇØÇÇºó Äù½ºÆ® Ãß°¡.
+	//KHY - 0822 - í•´í”¼ë¹ˆ í€˜ìŠ¤íŠ¸ ì¶”ê°€.
 	void DoMsg_GAMEMSG_REQUEST_HAPPYBEANQUEST_START(cltMsg* clMsg, SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_SYSTEMREWARDLIST(cltMsg* pclMsg, SI32 id);
@@ -2229,10 +2229,10 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_ATTEND(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_ATTENDREWARDITEM(cltMsg* pclMsg, SI32 id );
 
-	//KHY - 0910 - Å¬¶óÀÌ¾ğÆ®·Î Ä³¸¯ÅÍÇüÅÂÀÇ ¸®ÅÏ°ªÀ» º¸³½´Ù.
+	//KHY - 0910 - í´ë¼ì´ì–¸íŠ¸ë¡œ ìºë¦­í„°í˜•íƒœì˜ ë¦¬í„´ê°’ì„ ë³´ë‚¸ë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_CHARSERVERRTN(cltMsg* pclMsg, SI32 id );
 	
-	// Á¦±¹
+	// ì œêµ­
 	void DoMsg_GAMEMSG_REQUEST_CREATEEMPIRE(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_DESTROYEMPIRE(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_INVITEEMPIRE(cltMsg* pclMsg, SI32 id );
@@ -2241,46 +2241,46 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_EMPIREINFO(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_SETEMPIREMONEY(cltMsg* pclMsg, SI32 id );
 
-	//[Ãß°¡ : È²Áø¼º 2007. 12. 3 => Å¬¶óÀÌ¾ğÆ®¿¡¼­ ¼­¹ö·Î ¿ÀÅäÇÁ·Î±×·¥ »ç¿ëÀü´Ş.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 12. 3 => í´ë¼ì´ì–¸íŠ¸ì—ì„œ ì„œë²„ë¡œ ì˜¤í† í”„ë¡œê·¸ë¨ ì‚¬ìš©ì „ë‹¬.]
 	void DoMsg_GAMEMSG_REQUEST_AUTOMACRO_ON(cltMsg* pclMsg, SI32 id );
 	
-	//[Ãß°¡ : È²Áø¼º 2007. 12. 11 => ½Å³â ÀÌº¥Æ° ¹öÆ°¸¦ Å¬¶óÀÌ¾ğÆ®¿¡¼­ ¼±ÅÃ ÇßÀ½. C->S]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2007. 12. 11 => ì‹ ë…„ ì´ë²¤íŠ¼ ë²„íŠ¼ë¥¼ í´ë¼ì´ì–¸íŠ¸ì—ì„œ ì„ íƒ í–ˆìŒ. C->S]
 	void DoMsg_GAMEMSG_REQUEST_NEWYEAR_CLICK(cltMsg* pclMsg, SI32 id );
 
 	void DoMsg_GAMEMSG_REQUEST_MISSIONQUEST_START(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_MISSIONQUEST_ACCEPT(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_MISSIONQUEST_CANCEL(cltMsg* pclMsg, SI32 id );
 	
-	// [¼º¿õ] º¸¹°Ã£±â ÀÌº¥Æ®
+	// [ì„±ì›…] ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸
 	void DoMsg_GAMEMSG_REQUEST_TREASUREEVENT_KILLNPC(cltMsg* pclMsg, SI32 id );
 	
-	//KHY - 1220 - º¯½Å½Ã½ºÅÛ.
+	//KHY - 1220 - ë³€ì‹ ì‹œìŠ¤í…œ.
 	void DoMsg_GAMEMSG_REQUEST_TRANSFORM(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_TRANSFORM_END(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_TRANSFORM_USEITEM(cltMsg* pclMsg,SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_OILLING_USEITEM(cltMsg* pclMsg,SI32 id);	
-	//[Ãß°¡ : È²Áø¼º 2008. 1. 9 => ÀÎ½ºÅÏÆ®´øÁ¯.]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 9 => ì¸ìŠ¤í„´íŠ¸ë˜ì ¼.]
 	void DoMsg_GAMEMSG_REQUEST_INSTANTSDUNGEON_STATUS(cltMsg* pclMsg,SI32 id);
 
-	//¸í¿¹ÀÇ Àü´ç ¸®½ºÆ® - 2008.01.08 ¼Õ¼º¿õ
+	//ëª…ì˜ˆì˜ ì „ë‹¹ ë¦¬ìŠ¤íŠ¸ - 2008.01.08 ì†ì„±ì›…
 	void DoMsg_GAMEMSG_REQUEST_HOFLIST(cltMsg* pclMsg,SI32 id);
 
-	//·©Å· ¸®½ºÆ® - 2008.01.08 ¼Õ¼º¿õ
+	//ë­í‚¹ ë¦¬ìŠ¤íŠ¸ - 2008.01.08 ì†ì„±ì›…
 	void DoMsg_GAMEMSG_REQUEST_RAKINGLIST(cltMsg* pclMsg,SI32 id);
 
 //******************************************************************************************
-//[Ãß°¡ : È²Áø¼º 2008. 1. 29 =>  °ø°£ »óÀÚ ¸Ş½ÃÁö Ã³¸®. C->S]
+//[ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 29 =>  ê³µê°„ ìƒì ë©”ì‹œì§€ ì²˜ë¦¬. C->S]
 	
 	void DoMsg_GAMEMSG_REQUEST_SPACE_BOX_LIST(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_TRESURE_BOX_LIST(cltMsg* pclMsg,SI32 id);
 
-	void DoMsg_GAMEMSG_REQUEST_KEEP_SPACE_BOX_MOVE_ITEM(cltMsg* pclMsg,SI32 id);		//[Ãß°¡ : È²Áø¼º 2008. 1. 30 => °ø°£ »óÀÚ ÀúÀå. C->S]
-	void DoMsg_GAMEMSG_REQUEST_RECOVERY_SPACE_BOX_MOVE_ITEM(cltMsg* pclMsg,SI32 id);	//[Ãß°¡ : È²Áø¼º 2008. 1. 30 => °ø°£ »óÀÚ È¸¼ö. C->S]
+	void DoMsg_GAMEMSG_REQUEST_KEEP_SPACE_BOX_MOVE_ITEM(cltMsg* pclMsg,SI32 id);		//[ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 30 => ê³µê°„ ìƒì ì €ì¥. C->S]
+	void DoMsg_GAMEMSG_REQUEST_RECOVERY_SPACE_BOX_MOVE_ITEM(cltMsg* pclMsg,SI32 id);	//[ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 30 => ê³µê°„ ìƒì íšŒìˆ˜. C->S]
 
 //******************************************************************************************
 	//--------------------------------------------------------------
-	// Ãß°¡ : È²Áø¼º 2008. 2. 28 => ¾ÆÆ¼ÆåÆ® °ü·Ã ¸Ş½ÃÁö. C -> S
+	// ì¶”ê°€ : í™©ì§„ì„± 2008. 2. 28 => ì•„í‹°í™íŠ¸ ê´€ë ¨ ë©”ì‹œì§€. C -> S
 	//--------------------------------------------------------------
 	void DoMsg_GAMEMSG_REQUEST_ARTIFACT_MIXTURE(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_ARTIFACT_REMOVE(cltMsg* pclMsg,SI32 id);
@@ -2290,36 +2290,36 @@ public:
 	
 //******************************************************************************************
 
-	// [¿µÈÆ] CRC Ã¼Å© ¿äÃ» - 2008.02.29
+	// [ì˜í›ˆ] CRC ì²´í¬ ìš”ì²­ - 2008.02.29
 	void DoMsg_GAMEMSG_REQUEST_FILECRCCHECK(cltMsg* pclMsg,SI32 id);
-	// [¿µÈÆ] ÇØÀû¼± : ÀÎ´ø ÀÔÀå °¡´ÉÇÑÁö ¹°¾îº½
+	// [ì˜í›ˆ] í•´ì ì„  : ì¸ë˜ ì…ì¥ ê°€ëŠ¥í•œì§€ ë¬¼ì–´ë´„
 	void DoMsg_GAMEMSG_REQUEST_PIRATESHIP_ENTERFIELD(cltMsg* pclMsg,SI32 id);
-	//KHY - 1113 - Å©¸®½º¸¶½º ÀÌº¥Æ® - »ç³ÉÅÍ ºĞ¸® ÀÔÀå.
+	//KHY - 1113 - í¬ë¦¬ìŠ¤ë§ˆìŠ¤ ì´ë²¤íŠ¸ - ì‚¬ëƒ¥í„° ë¶„ë¦¬ ì…ì¥.
 	void DoMsg_GAMEMSG_REQUEST_CHRISTMASEVET_ENTERFIELD(cltMsg* pclMsg,SI32 id);
-	// PCK : 08.06.04 : ³ó°æÁ¾·á½Ã¿¡ Á¾·á½Ã°£ ±â·Ï
+	// PCK : 08.06.04 : ë†ê²½ì¢…ë£Œì‹œì— ì¢…ë£Œì‹œê°„ ê¸°ë¡
 	void DoMsg_GAMEMSG_REQUEST_FARMINGENDTIME(cltMsg* pclMsg, SI32 id);
 
-	// [Áø¼º] ¿µ¿õÀÇ µ¿»ó ÀÌº¥Æ® ¹öÇÁ·ê·¿ µ¹¸±¶§ »ç¿ëÇÏ´Â ÆĞÅ¶. => 2008-6-10
+	// [ì§„ì„±] ì˜ì›…ì˜ ë™ìƒ ì´ë²¤íŠ¸ ë²„í”„ë£°ë › ëŒë¦´ë•Œ ì‚¬ìš©í•˜ëŠ” íŒ¨í‚·. => 2008-6-10
 	void DoMsg_GAMEMSG_REQUEST_BUFF_ROULETTE(cltMsg* pclMsg, SI32 id);
 
 	void DoMsg_GAMEMSG_REQUEST_BALANCECURRENCY_BUFF(cltMsg* pclMsg, SI32 id);
 	
-	// [Áø¼º] ¼­¹ö ÀÌº¥Æ® ·©Å· Á¤º¸ ¿äÃ». => 2008-6-20
+	// [ì§„ì„±] ì„œë²„ ì´ë²¤íŠ¸ ë­í‚¹ ì •ë³´ ìš”ì²­. => 2008-6-20
 	void DoMsg_GAMEMSG_REQUEST_SERVER_EVENT_RANK_INFO(cltMsg* pclMsg, SI32 id);
 
-	// [Áø¼º] ¼­¹ö ÀÌº¥Æ® º¸³Ê½º ½ºÅ×ÀÌÁö ÀÌµ¿ ¿äÃ». => 2008-6-24
+	// [ì§„ì„±] ì„œë²„ ì´ë²¤íŠ¸ ë³´ë„ˆìŠ¤ ìŠ¤í…Œì´ì§€ ì´ë™ ìš”ì²­. => 2008-6-24
 	void DoMsg_GAMEMSG_REQUEST_SERVER_EVENT_BONUS_STAGE(cltMsg* pclMsg, SI32 id);
-	// [¿µÈÆ] ¼­¹ö ÀÌº¥Æ® Äù½ºÆ® ½ÃÀÛ Á¤º¸ ¿äÃ»
+	// [ì˜í›ˆ] ì„œë²„ ì´ë²¤íŠ¸ í€˜ìŠ¤íŠ¸ ì‹œì‘ ì •ë³´ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_SERVER_EVENT_QUEST_START(cltMsg* pclMsg, SI32 id);
-	// [¿µÈÆ] ¼­¹ö ÀÌº¥Æ® ÀÎ´ø ·Îºñ ÀÔÀå ¿äÃ»
+	// [ì˜í›ˆ] ì„œë²„ ì´ë²¤íŠ¸ ì¸ë˜ ë¡œë¹„ ì…ì¥ ìš”ì²­
 	void DoMsg_GAMEMSG_REQUEST_SERVER_EVENT_LOBBY_ENTERFIELD(cltMsg* pclMsg, SI32 id);
-	// [Ãá±â] ¼ÒÈ¯¼ö ½ºÅÂ¹Ì³Ê ÃæÀü
+	// [ì¶˜ê¸°] ì†Œí™˜ìˆ˜ ìŠ¤íƒœë¯¸ë„ˆ ì¶©ì „
 	void DoMsg_GAMEMSG_REQUEST_SUMMON_SPTCHARGE(cltMsg* pclMsg, SI32 id);
-	// [¿µÈÆ] ¸ÖÆ¼ Å¬¶óÀÌ¾ğÆ® °¹¼ö º¸³¿
+	// [ì˜í›ˆ] ë©€í‹° í´ë¼ì´ì–¸íŠ¸ ê°¯ìˆ˜ ë³´ëƒ„
 	void DoMsg_GAMEMSG_REQUEST_CHECKPROCESS(cltMsg* pclMsg,SI32 id);
 
 	//---------------------------------
-	//[Áø¼º] È£¹Ú»óÀÚ. => 2008-9-16
+	//[ì§„ì„±] í˜¸ë°•ìƒì. => 2008-9-16
 	//---------------------------------
 	void DoMsg_GAMEMSG_REQUEST_AMBER_BOX_SELECT_ITEM_ADD(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_AMBER_BOX_SELECT_ITEM_GET(cltMsg* pclMsg,SI32 id);
@@ -2351,25 +2351,25 @@ public:
 	// PVP_League
 	void DoMsg_GAMEMSG_REQUEST_PVP_LEAGUE(cltMsg* pclMsg, SI32 id);
 
-	// ½Å³â¿î¼¼ ·ê·¿
+	// ì‹ ë…„ìš´ì„¸ ë£°ë ›
 	void DoMsg_GAMEMSG_REQUEST_DIVINATION_ROULETTE(cltMsg* pclMsg,SI32 id);
 
-	//[Áø¼º] ¿¤¸¯¼­.
+	//[ì§„ì„±] ì—˜ë¦­ì„œ.
 	void DoMsg_GAMEMSG_REQUEST_ELIXIR_NPC_ITEM_TYPE_LIST_GET(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_ELIXIR_NPC_CHANGE_ITEM(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_ELIXIR_SET(cltMsg* pclMsg, SI32 id);
 
-	// [¼º¿õ] ¹ß·»Å¸ÀÎ µ¥ÀÌ ¼Ö·Î³Ä Ä¿ÇÃÀÌ³Ä´Â Áú¹®¿¡ ´ëÇÑ ´äº¯
+	// [ì„±ì›…] ë°œë Œíƒ€ì¸ ë°ì´ ì†”ë¡œëƒ ì»¤í”Œì´ëƒëŠ” ì§ˆë¬¸ì— ëŒ€í•œ ë‹µë³€
 	void DoMsg_GAMEMSG_REQUEST_VALENTINEWAR_REQUEST(cltMsg* pclMsg, SI32 id);
-	// [ ¼º¿õ] ¹ß·»Å¸ÀÎµ¥ÀÌÀÇ Á¤º¸¸¦ ¾÷µ¥ÀÌÆ® ÇÑ´Ù.
+	// [ ì„±ì›…] ë°œë Œíƒ€ì¸ë°ì´ì˜ ì •ë³´ë¥¼ ì—…ë°ì´íŠ¸ í•œë‹¤.
 	void DoMsg_GAMEMSG_REQUEST_VALENTINEWAR_INFOGET(cltMsg* pclMsg, SI32 id);
 
-	// [¿µÈÆ] »õ·Î¿î ¼±ÅÃ»óÀÚ »óÀÚ ¾ÆÀÌÅÛ
+	// [ì˜í›ˆ] ìƒˆë¡œìš´ ì„ íƒìƒì ìƒì ì•„ì´í…œ
 	void DoMsg_GAMEMSG_REQUEST_NEWSELECTBOX_SELECT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_NEWSELECTBOX_GETITEM(cltMsg* pclMsg, SI32 id);
 
 	//=============================================================================================
-	// [Áø¼º] ÅëÇÕ¸¶ÄÏ.
+	// [ì§„ì„±] í†µí•©ë§ˆì¼“.
 	//---------------------------------------------------------------------------------------------
 	void DoMsg_GAMEMSG_REQUEST_NEWMARKETACCOUNT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_NEWMARKETITEMLIST(cltMsg* pclMsg, SI32 id);
@@ -2381,123 +2381,123 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_PERSONNAME_SERIALID(cltMsg* pclMsg,SI32 id);
 	
 	//=============================================================================================
-	// [Áø¼º] ÇÁ·Î¸ğÅÍ.
+	// [ì§„ì„±] í”„ë¡œëª¨í„°.
 	//---------------------------------------------------------------------------------------------
 	void DoMsg_GAMEMSG_REQUEST_PROMOTER_INFO_TOTAL_GET(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_PROMOTER_INFO_GET(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_PROMOTER_URL_GET(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_PROMOTERNPC_GIVE_ITEM_GET(cltMsg* pclMsg, SI32 id );
 
-	// [¿µÈÆ] °áÈ¥ ½Ã½ºÅÛ
-	void DoMsg_GAMEMSG_REQUEST_PROPOSE_QUESTION(cltMsg* pclMsg, SI32 id );				// ÇÁ·ÎÆ÷Áî Áú¹®
-	void DoMsg_GAMEMSG_REQUEST_PROPOSE_ANSWER(cltMsg* pclMsg, SI32 id );				// ÇÁ·ÎÆ÷Áî ´äº¯
-	void DoMsg_GAMEMSG_REQUEST_WEDDINGANNIVERSARY_ITEMGET(cltMsg* pclMsg, SI32 id );	// °áÈ¥ ±â³äÀÏ ¾ÆÀÌÅÛ ¹Ş±â ¿äÃ»
+	// [ì˜í›ˆ] ê²°í˜¼ ì‹œìŠ¤í…œ
+	void DoMsg_GAMEMSG_REQUEST_PROPOSE_QUESTION(cltMsg* pclMsg, SI32 id );				// í”„ë¡œí¬ì¦ˆ ì§ˆë¬¸
+	void DoMsg_GAMEMSG_REQUEST_PROPOSE_ANSWER(cltMsg* pclMsg, SI32 id );				// í”„ë¡œí¬ì¦ˆ ë‹µë³€
+	void DoMsg_GAMEMSG_REQUEST_WEDDINGANNIVERSARY_ITEMGET(cltMsg* pclMsg, SI32 id );	// ê²°í˜¼ ê¸°ë…ì¼ ì•„ì´í…œ ë°›ê¸° ìš”ì²­
 
-	void DoMsg_GAMEMSG_REQUEST_WEDDING_RESERVE(cltMsg* pclMsg, SI32 id );				// °áÈ¥ ¿¹¾à ÇÏ±â
-	void DoMsg_GAMEMSG_REQUEST_WEDDING_SIMPLELIST_GET(cltMsg* pclMsg, SI32 id );		// °áÈ¥ °£´Ü ¿¹¾à ¸®½ºÆ® ¹Ş±â
-	void DoMsg_GAMEMSG_REQUEST_WEDDING_QUESTION_ANSWER(cltMsg* pclMsg, SI32 id );		// °áÈ¥ °ü·Ã Áú¹®¿¡ ´ëÇÑ ´ë´ä
-	void DoMsg_GAMEMSG_REQUEST_WEDDING_LIST_GET(cltMsg* pclMsg, SI32 id );				// °áÈ¥ ¿¹¾à ¸®½ºÆ® ¹Ş±â
-	void DoMsg_GAMEMSG_REQUEST_WEDDING_HALL_ENTER(cltMsg* pclMsg, SI32 id );			// °áÈ¥½ÄÀå µé¾î°¡±â
-	void DoMsg_GAMEMSG_REQUEST_WEDDING_RESERVE_CANCEL(cltMsg* pclMsg, SI32 id );		// °áÈ¥ ¿¹¾à Ãë¼ÒÇÏ±â
-	void DoMsg_GAMEMSG_REQUEST_MARRIAGEMATE_WARP(cltMsg* pclMsg, SI32 id );				// ¹è¿ìÀÚ¿¡°Ô ¿öÇÁÇÏ±â
+	void DoMsg_GAMEMSG_REQUEST_WEDDING_RESERVE(cltMsg* pclMsg, SI32 id );				// ê²°í˜¼ ì˜ˆì•½ í•˜ê¸°
+	void DoMsg_GAMEMSG_REQUEST_WEDDING_SIMPLELIST_GET(cltMsg* pclMsg, SI32 id );		// ê²°í˜¼ ê°„ë‹¨ ì˜ˆì•½ ë¦¬ìŠ¤íŠ¸ ë°›ê¸°
+	void DoMsg_GAMEMSG_REQUEST_WEDDING_QUESTION_ANSWER(cltMsg* pclMsg, SI32 id );		// ê²°í˜¼ ê´€ë ¨ ì§ˆë¬¸ì— ëŒ€í•œ ëŒ€ë‹µ
+	void DoMsg_GAMEMSG_REQUEST_WEDDING_LIST_GET(cltMsg* pclMsg, SI32 id );				// ê²°í˜¼ ì˜ˆì•½ ë¦¬ìŠ¤íŠ¸ ë°›ê¸°
+	void DoMsg_GAMEMSG_REQUEST_WEDDING_HALL_ENTER(cltMsg* pclMsg, SI32 id );			// ê²°í˜¼ì‹ì¥ ë“¤ì–´ê°€ê¸°
+	void DoMsg_GAMEMSG_REQUEST_WEDDING_RESERVE_CANCEL(cltMsg* pclMsg, SI32 id );		// ê²°í˜¼ ì˜ˆì•½ ì·¨ì†Œí•˜ê¸°
+	void DoMsg_GAMEMSG_REQUEST_MARRIAGEMATE_WARP(cltMsg* pclMsg, SI32 id );				// ë°°ìš°ìì—ê²Œ ì›Œí”„í•˜ê¸°
 
-	void DoMsg_GAMEMSG_REQUEST_BALANCECANUSECURRENCY(cltMsg* pclMsg, SI32 id );			// [Á¾È£] »ç¿ë °¡´É ÅëÈ­·® ¿ä±¸
+	void DoMsg_GAMEMSG_REQUEST_BALANCECANUSECURRENCY(cltMsg* pclMsg, SI32 id );			// [ì¢…í˜¸] ì‚¬ìš© ê°€ëŠ¥ í†µí™”ëŸ‰ ìš”êµ¬
 
-	// [¼º¿õ]°¡Á· ½Ã½ºÅÛ
-	void DoMsg_GAMEMSG_REQUEST_FAMILY_REQUEST_ADD_FAMILY(cltMsg* pclMsg, SI32 id );		// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - ÀÚ³à µî·Ï ¿äÃ»
-	void DoMsg_GAMEMSG_REQUEST_FAMILY_ADD_FAMILY(cltMsg* pclMsg, SI32 id );				// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - ÀÚ³à µî·Ï
-	void DoMsg_GAMEMSG_REQUEST_FAMILY_DEL_CHILDREN(cltMsg* pclMsg, SI32 id );			// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - ÀÚ³à »èÁ¦ 
-	void DoMsg_GAMEMSG_REQUEST_FAMILY_WARP(cltMsg* pclMsg, SI32 id );						// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - Å¸°Ù °¡Á·À¸·Î ¿öÇÁ 
-	void DoMsg_GAMEMSG_REQUEST_FAMILY_PLUS_FAMILYEFFECT(cltMsg* pclMsg, SI32 id );			// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - ÀÚ³à »èÁ¦ 
-	void DoMsg_GAMEMSG_REQUEST_FAMILY_CHAT(cltMsg* pclMsg, SI32 id );						// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - Å¸°Ù °¡Á·À¸·Î ¿öÇÁ 
+	// [ì„±ì›…]ê°€ì¡± ì‹œìŠ¤í…œ
+	void DoMsg_GAMEMSG_REQUEST_FAMILY_REQUEST_ADD_FAMILY(cltMsg* pclMsg, SI32 id );		// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - ìë…€ ë“±ë¡ ìš”ì²­
+	void DoMsg_GAMEMSG_REQUEST_FAMILY_ADD_FAMILY(cltMsg* pclMsg, SI32 id );				// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - ìë…€ ë“±ë¡
+	void DoMsg_GAMEMSG_REQUEST_FAMILY_DEL_CHILDREN(cltMsg* pclMsg, SI32 id );			// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - ìë…€ ì‚­ì œ 
+	void DoMsg_GAMEMSG_REQUEST_FAMILY_WARP(cltMsg* pclMsg, SI32 id );						// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - íƒ€ê²Ÿ ê°€ì¡±ìœ¼ë¡œ ì›Œí”„ 
+	void DoMsg_GAMEMSG_REQUEST_FAMILY_PLUS_FAMILYEFFECT(cltMsg* pclMsg, SI32 id );			// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - ìë…€ ì‚­ì œ 
+	void DoMsg_GAMEMSG_REQUEST_FAMILY_CHAT(cltMsg* pclMsg, SI32 id );						// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - íƒ€ê²Ÿ ê°€ì¡±ìœ¼ë¡œ ì›Œí”„ 
 
-	// [¿µÈÆ] ¼öÈ£Á¤·É
-	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_STATUSINOUT(cltMsg* pclMsg, SI32 id );						// [¿µÈÆ] ¼öÈ£Á¤·É : ¼ÒÈ¯/ÇØÀç
-	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_CHANGENAME(cltMsg* pclMsg, SI32 id );						// [¿µÈÆ] ¼öÈ£Á¤·É : ÀÌ¸§º¯°æ
-	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_DEAD(cltMsg* pclMsg, SI32 id );							// [¿µÈÆ] ¼öÈ£Á¤·É : Á×À½/Ç®¾îÁÖ±â
+	// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹
+	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_STATUSINOUT(cltMsg* pclMsg, SI32 id );						// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹ : ì†Œí™˜/í•´ì¬
+	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_CHANGENAME(cltMsg* pclMsg, SI32 id );						// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹ : ì´ë¦„ë³€ê²½
+	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_DEAD(cltMsg* pclMsg, SI32 id );							// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹ : ì£½ìŒ/í’€ì–´ì£¼ê¸°
 
-	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_HOUSE_CHANGE(cltMsg* pclMsg, SI32 id );					// [¿µÈÆ] Ä³¸¯ÅÍ¿¡ ÀÖ´Â ¼öÈ£Á¤·É°ú º¸°ü¼Ò¿¡ ÀÖ´Â ¼öÈ£Á¤·ÉÀ» ¸Â¹Ù²Û´Ù
-	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_HOUSE_CREATE(cltMsg* pclMsg, SI32 id );					// [¿µÈÆ] ¼öÈ£Á¤·Éº¸°ü¼Ò °¹¼ö ´Ã¸²
+	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_HOUSE_CHANGE(cltMsg* pclMsg, SI32 id );					// [ì˜í›ˆ] ìºë¦­í„°ì— ìˆëŠ” ìˆ˜í˜¸ì •ë ¹ê³¼ ë³´ê´€ì†Œì— ìˆëŠ” ìˆ˜í˜¸ì •ë ¹ì„ ë§ë°”ê¾¼ë‹¤
+	void DoMsg_GAMEMSG_REQUEST_SOULGUARD_HOUSE_CREATE(cltMsg* pclMsg, SI32 id );					// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹ë³´ê´€ì†Œ ê°¯ìˆ˜ ëŠ˜ë¦¼
 
-	// [ ¼º¿õ ] ¶óÄï ÇÇÇÏ±âÀÌº¥Æ®
+	// [ ì„±ì›… ] ë¼ì¿¤ í”¼í•˜ê¸°ì´ë²¤íŠ¸
 	//Switch_10MonthEvent_RacoonDodge
-	void DoMsg_GAMEMSG_REQUEST_RACOONDODGEEVENTRESERVATION(cltMsg* pclMsg, SI32 id );				// [¼º¿õ] ¶óÄï ÇÇÇÏ±â ÀÌº¥Æ® ¿¹¾à ½ÅÃ» 
-	void DoMsg_GAMEMSG_REQUEST_RACOONDODGE_EVENT_REQUEST_PLAYEVENT(cltMsg* pclMsg, SI32 id );		// [¼º¿õ] ¶óÄï ÇÇÇÏ±â Âü¿© ¼ö¶ô
-	void DoMsg_GAMEMSG_REQUEST_RACOONDODGE_EVENT_OVER5SECOND_START(cltMsg* pclMsg, SI32 id );		// [¼º¿õ] ¶óÄï ÇÇÇÏ±â ÀÌº¥Æ® 5ÃÊ Ä«¿îÆ®´Ù¿î Á¾·á ½ÃÀÛ
-	void DoMsg_GAMEMSG_REQUEST_RACOONDODGE_EVENT_GET_RESERVE_LIST(cltMsg* pclMsg, SI32 id );		// [¼º¿õ] ¶óÄï ÇÇÇÏ±â ÀÌº¥Æ® 5ÃÊ Ä«¿îÆ®´Ù¿î Á¾·á ½ÃÀÛ
+	void DoMsg_GAMEMSG_REQUEST_RACOONDODGEEVENTRESERVATION(cltMsg* pclMsg, SI32 id );				// [ì„±ì›…] ë¼ì¿¤ í”¼í•˜ê¸° ì´ë²¤íŠ¸ ì˜ˆì•½ ì‹ ì²­ 
+	void DoMsg_GAMEMSG_REQUEST_RACOONDODGE_EVENT_REQUEST_PLAYEVENT(cltMsg* pclMsg, SI32 id );		// [ì„±ì›…] ë¼ì¿¤ í”¼í•˜ê¸° ì°¸ì—¬ ìˆ˜ë½
+	void DoMsg_GAMEMSG_REQUEST_RACOONDODGE_EVENT_OVER5SECOND_START(cltMsg* pclMsg, SI32 id );		// [ì„±ì›…] ë¼ì¿¤ í”¼í•˜ê¸° ì´ë²¤íŠ¸ 5ì´ˆ ì¹´ìš´íŠ¸ë‹¤ìš´ ì¢…ë£Œ ì‹œì‘
+	void DoMsg_GAMEMSG_REQUEST_RACOONDODGE_EVENT_GET_RESERVE_LIST(cltMsg* pclMsg, SI32 id );		// [ì„±ì›…] ë¼ì¿¤ í”¼í•˜ê¸° ì´ë²¤íŠ¸ 5ì´ˆ ì¹´ìš´íŠ¸ë‹¤ìš´ ì¢…ë£Œ ì‹œì‘
 
-	void DoMsg_GAMEMSG_REQUEST_PROMOTER_WARP(cltMsg* pclMsg, SI32 id);								// [Áø¼º] ÇÁ·Î¸ğÅÍ°¡ »õ³»±â Ä³¸¯¿¡°Ô ¿öÇÁ.
-	// [ ±âÇü ] ÈŞ¸é °èÁ¤ ½Ã½ºÅÛ
-	void DoMsg_GAMEMSG_REQUEST_DORMANCY_TAKEOUTEQUIPITEMINBOX(cltMsg* pclMsg, SI32 id );			// [±âÇü] ÈŞ¸é °èÁ¤ ½Ã½ºÅÛ
-	void DoMsg_GAMEMSG_REQUEST_DORMANCY_BUYPOINTITEM(cltMsg* pclMsg, SI32 id );						// [±âÇü] ÈŞ¸é °èÁ¤ ½Ã½ºÅÛ
+	void DoMsg_GAMEMSG_REQUEST_PROMOTER_WARP(cltMsg* pclMsg, SI32 id);								// [ì§„ì„±] í”„ë¡œëª¨í„°ê°€ ìƒˆë‚´ê¸° ìºë¦­ì—ê²Œ ì›Œí”„.
+	// [ ê¸°í˜• ] íœ´ë©´ ê³„ì • ì‹œìŠ¤í…œ
+	void DoMsg_GAMEMSG_REQUEST_DORMANCY_TAKEOUTEQUIPITEMINBOX(cltMsg* pclMsg, SI32 id );			// [ê¸°í˜•] íœ´ë©´ ê³„ì • ì‹œìŠ¤í…œ
+	void DoMsg_GAMEMSG_REQUEST_DORMANCY_BUYPOINTITEM(cltMsg* pclMsg, SI32 id );						// [ê¸°í˜•] íœ´ë©´ ê³„ì • ì‹œìŠ¤í…œ
 
-	//  [8/12/2009 Á¾È£_GAWIBAWIBO]	
+	//  [8/12/2009 ì¢…í˜¸_GAWIBAWIBO]	
 	void DoMsg_GAMEMSG_REQUEST_GAWIBAWIBO_CHARGED_MONEY(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_GAWIBAWIBO_CALCULATE_RESULT(cltMsg* pclMsg, SI32 id );
 	//void DoMsg_GAMEMSG_REQUEST_GAWIBAWIBO_COUNT(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_GAWIBAWIBO_REWARD(cltMsg* pclMsg, SI32 id);
 	
 
-	// [Áö¿¬] º¹ºÒº¹
-	void DoMsg_GAMEMSG_REQUEST_BBB_CHECK_PlAY_CONDITION(cltMsg* pclMsg, SI32 id);			// [Áö¿¬] °ÔÀÓ Âü¿© ¿©ºÎ Ã¼Å©
-	void DoMsg_GAMEMSG_REQUEST_BBB_WAITLIST_ANSWER(cltMsg* pclMsg, SI32 id);				// [Áö¿¬] º¹ºÒº¹ ´ë±âÀÚ¸®½ºÆ® ¼ö¶ô
-	void DoMsg_GAMEMSG_REQUEST_BBB_WAITLIST_CANCEL(cltMsg* pclMsg, SI32 id);				// [Áö¿¬] ´ë±â ¸®½ºÆ® Ãë¼Ò ¿äÃ» (Å¬¶ó->¼­¹ö)
-	void DoMsg_GAMEMSG_REQUEST_BBB_WARPMAPANSWER(cltMsg* pclMsg, SI32 id);					// [Áö¿¬] 1¼øÀ§ ´ë±âÀÚÀÇ "¿öÇÁÇÒ·¡¿ä?"¿¡ ´ëÇÑ ÀÀ´ä (Å¬¶ó->¼­¹ö)
-	void DoMsg_GAMEMSG_REQUEST_BBB_ALREADYRESERVED(cltMsg* pclMsg, SI32 id);				// [Áö¿¬] ÀÌ¹Ì ¿¹¾àÁßÀÎÁö ¹°¾î
+	// [ì§€ì—°] ë³µë¶ˆë³µ
+	void DoMsg_GAMEMSG_REQUEST_BBB_CHECK_PlAY_CONDITION(cltMsg* pclMsg, SI32 id);			// [ì§€ì—°] ê²Œì„ ì°¸ì—¬ ì—¬ë¶€ ì²´í¬
+	void DoMsg_GAMEMSG_REQUEST_BBB_WAITLIST_ANSWER(cltMsg* pclMsg, SI32 id);				// [ì§€ì—°] ë³µë¶ˆë³µ ëŒ€ê¸°ìë¦¬ìŠ¤íŠ¸ ìˆ˜ë½
+	void DoMsg_GAMEMSG_REQUEST_BBB_WAITLIST_CANCEL(cltMsg* pclMsg, SI32 id);				// [ì§€ì—°] ëŒ€ê¸° ë¦¬ìŠ¤íŠ¸ ì·¨ì†Œ ìš”ì²­ (í´ë¼->ì„œë²„)
+	void DoMsg_GAMEMSG_REQUEST_BBB_WARPMAPANSWER(cltMsg* pclMsg, SI32 id);					// [ì§€ì—°] 1ìˆœìœ„ ëŒ€ê¸°ìì˜ "ì›Œí”„í• ë˜ìš”?"ì— ëŒ€í•œ ì‘ë‹µ (í´ë¼->ì„œë²„)
+	void DoMsg_GAMEMSG_REQUEST_BBB_ALREADYRESERVED(cltMsg* pclMsg, SI32 id);				// [ì§€ì—°] ì´ë¯¸ ì˜ˆì•½ì¤‘ì¸ì§€ ë¬¼ì–´
 
-	// [Áö¿¬] 2010½Å³âÀÌº¥Æ®
-	void DoMsg_GAMEMSG_REQUEST_2010NEWYEAREVENT_QUESTCANCEL(cltMsg* pclMsg, SI32 id);		// [Áö¿¬] Äù °ÅÀı ¸Ş¼¼ÁöÃ³¸®
+	// [ì§€ì—°] 2010ì‹ ë…„ì´ë²¤íŠ¸
+	void DoMsg_GAMEMSG_REQUEST_2010NEWYEAREVENT_QUESTCANCEL(cltMsg* pclMsg, SI32 id);		// [ì§€ì—°] í€˜ ê±°ì ˆ ë©”ì„¸ì§€ì²˜ë¦¬
 
 	void DoMsg_GAMEMSG_REQUEST_NEWNPCREPAIR(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_NEWITEMREPAIR(cltMsg* pclMsg, SI32 id );
 	void DoMsg_GAMEMSG_REQUEST_NEWITEMREPAIRREQUESTINFO(cltMsg* pclMsg, SI32 id );
 
-	void DoMsg_GAMEMSG_REQUEST_FESTIVAL_EVENT_ENTERFIELD_EVENTAREA(cltMsg* pclMsg, SI32 id );		// [±âÇü] ÃàÁ¦ ÀÌº¥Æ® Áö¿ªÀ¸·Î ÀÌµ¿ ¿äÃ»
+	void DoMsg_GAMEMSG_REQUEST_FESTIVAL_EVENT_ENTERFIELD_EVENTAREA(cltMsg* pclMsg, SI32 id );		// [ê¸°í˜•] ì¶•ì œ ì´ë²¤íŠ¸ ì§€ì—­ìœ¼ë¡œ ì´ë™ ìš”ì²­
 
-	void DoMsg_GAMEMSG_REQUEST_HALLOWEENSPIRITBOX_OK(cltMsg* pclMsg, SI32 id );		// [Á¾È£] ÇÒ·ÎÀ© ½ºÇÇ¸´ ¹Ú½º
+	void DoMsg_GAMEMSG_REQUEST_HALLOWEENSPIRITBOX_OK(cltMsg* pclMsg, SI32 id );		// [ì¢…í˜¸] í• ë¡œìœˆ ìŠ¤í”¼ë¦¿ ë°•ìŠ¤
 
-	void DoMsg_GAMEMSG_REQUEST_MONSTERCREATE(cltMsg* pclMsg, SI32 id);				// [Ãá±â] ¸ó½ºÅÍ »ı¼º¿äÃ»
+	void DoMsg_GAMEMSG_REQUEST_MONSTERCREATE(cltMsg* pclMsg, SI32 id);				// [ì¶˜ê¸°] ëª¬ìŠ¤í„° ìƒì„±ìš”ì²­
 
-	void DoMsg_GAMEMSG_REQUEST_PERSONSLOTNUMCHANGE(cltMsg* pclMsg, SI32 id);		// [¿µÈÆ] Ä³¸¯ÅÍ º¸°ü¼Ò¿¡¼­ °¡Á®¿Â´Ù
+	void DoMsg_GAMEMSG_REQUEST_PERSONSLOTNUMCHANGE(cltMsg* pclMsg, SI32 id);		// [ì˜í›ˆ] ìºë¦­í„° ë³´ê´€ì†Œì—ì„œ ê°€ì ¸ì˜¨ë‹¤
 	
-	void DoMsg_GAMEMSG_REQUEST_EQUIPMENTCREATE(cltMsg* pclMsg, SI32 id);			// [Ãá±â] Àåºñ »ı¼º¿äÃ»
+	void DoMsg_GAMEMSG_REQUEST_EQUIPMENTCREATE(cltMsg* pclMsg, SI32 id);			// [ì¶˜ê¸°] ì¥ë¹„ ìƒì„±ìš”ì²­
 
 	void DoMsg_GAMEMSG_REQUEST_SKILLBOOK_BUYITEM(cltMsg* pclMsg, SI32 id);			// []
 	void DoMsg_GAMEMSG_REQUEST_SKILLBOOK_SUBMAGIC_DEL(cltMsg* pclMsg, SI32 id);		//
 
 	//-------------------------------------------------------------------------------------------------------------------
-	//[¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ
+	//[ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½
 	//-------------------------------------------------------------------------------------------------------------------
-	void DoMsg_GAMEMSG_REQUEST_RACCOONEVENT_TOGOONZU(cltMsg* pclMsg, SI32 id);		//[¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ
-	void DoMsg_GAMEMSG_REQUEST_GOONZURACCOONEVENT_SETINFO(cltMsg* pclMsg, SI32 id);		//[¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ
+	void DoMsg_GAMEMSG_REQUEST_RACCOONEVENT_TOGOONZU(cltMsg* pclMsg, SI32 id);		//[ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½
+	void DoMsg_GAMEMSG_REQUEST_GOONZURACCOONEVENT_SETINFO(cltMsg* pclMsg, SI32 id);		//[ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½
 
 	//=============================================================================================
-	// [±âÇü] ¹èÆ²·Î¾â
+	// [ê¸°í˜•] ë°°í‹€ë¡œì–„
 	//---------------------------------------------------------------------------------------------
-	void DoMsg_GAMEMSG_REQUEST_BATTLEROYAL_REMAINEDTIME(cltMsg* pclMsg, SI32 id);	// [±âÇü] °æ±â ½ÃÀÛ ÇÏ±â ±îÁö ³²Àº ½Ã°£ 
-	void DoMsg_GAMEMSG_REQUEST_BATTLEROYAL_MOVETOSTADIUM(cltMsg* pclMsg, SI32 id);	// [±âÇü] °æ±âÀåÀ¸·Î ÀÌµ¿ 
+	void DoMsg_GAMEMSG_REQUEST_BATTLEROYAL_REMAINEDTIME(cltMsg* pclMsg, SI32 id);	// [ê¸°í˜•] ê²½ê¸° ì‹œì‘ í•˜ê¸° ê¹Œì§€ ë‚¨ì€ ì‹œê°„ 
+	void DoMsg_GAMEMSG_REQUEST_BATTLEROYAL_MOVETOSTADIUM(cltMsg* pclMsg, SI32 id);	// [ê¸°í˜•] ê²½ê¸°ì¥ìœ¼ë¡œ ì´ë™ 
 
 	//=============================================================================================
-	// [±âÇü] ¹ß·»Å¸ÀÎÀÌº¥Æ®
+	// [ê¸°í˜•] ë°œë Œíƒ€ì¸ì´ë²¤íŠ¸
 	//---------------------------------------------------------------------------------------------
-	void DoMsg_GAMEMSG_REQUEST_VALENTINEEVENT_GIVE_PRESENT_TONPC(cltMsg* pclMsg, SI32 id);	// [±âÇü] NPC¿¡°Ô ¼±¹° ÁÖ±â
-	void DoMsg_GAMEMSG_REQUEST_VALENTINEEVENT_ISHOLDING(cltMsg* pclMsg, SI32 id);	// [±âÇü] ÀÌº¥Æ® ÁßÀÎÁö
+	void DoMsg_GAMEMSG_REQUEST_VALENTINEEVENT_GIVE_PRESENT_TONPC(cltMsg* pclMsg, SI32 id);	// [ê¸°í˜•] NPCì—ê²Œ ì„ ë¬¼ ì£¼ê¸°
+	void DoMsg_GAMEMSG_REQUEST_VALENTINEEVENT_ISHOLDING(cltMsg* pclMsg, SI32 id);	// [ê¸°í˜•] ì´ë²¤íŠ¸ ì¤‘ì¸ì§€
 
 	//---------------------------------------------------------------------------------------------
-	// [ Áö¿¬] ÃÊº¸ÀÚ ÆÄÆ¼ Äù½ºÆ® ½Ã½ºÅÛ (ÆÄÆ¼¸ÅÄª)
-	void DoMsg_GAMEMSG_REQUEST_PARTYMATCHING_LEVEL(cltMsg* pclMsg, SI32 id);		// [Áö¿¬] ·¹º§¼±ÅÃÃ¢ - ¼öÇà °¡´É ·¹º§ Ã¼Å© ¿äÃ».
-	void DoMsg_GAMEMSG_REQUEST_APPYLYTOPARTYJOIN( cltMsg* pclMsg, SI32 id);			// [Áö¿¬] ÆÄÆ¼Á¶È¸Ã¢ - ÆÄÆ¼ °¡ÀÔ ½ÅÃ» ¿äÃ».	
-	void DoMsg_GAMEMSG_REQUEST_CREATEMYPARTY( cltMsg* pclMsg, SI32 id);				// [Áö¿¬] ÆÄÆ¼Á¶È¸Ã¢ - ³» ÆÄÆ¼ ¸¸µé±â ¿äÃ».
-	void DoMsg_GAMEMSG_REQUEST_CREATECOMPLETEPARTY( cltMsg* pclMsg, SI32 id);		// [Áö¿¬] ÆÄÆ¼¸¸µé±âÃ¢ - ÇÊ¿äÁ¶°Ç ÀÔ·Â ÈÄ ÆÄÆ¼ ¸¸µé°Ú´Ù°í ¿äÃ».
-	void DoMsg_GAMEMSG_REQUEST_REMOVEPARTYMATCHING( cltMsg* pclMsg, SI32 id );		// [Áö¿¬] ÆÄÆ¼Á¶È¸Ã¢ - ³»°¡ µî·ÏÇÑ ÆÄÆ¼¸ÅÄª »èÁ¦
-	void DoMsg_GAMEMSG_REQUEST_GETPARTYMEMBERNAMELIST( cltMsg* pclMsg, SI32 id );	// [Áö¿¬] ÆÄÆ¼Á¶È¸Ã¢ - ¼±ÅÃÇÑ ÆÄÆ¼¸ÅÄªÀÇ ÆÄÆ¼¿ø ÀÌ¸§ Á¤º¸ ¿äÃ»
+	// [ ì§€ì—°] ì´ˆë³´ì íŒŒí‹° í€˜ìŠ¤íŠ¸ ì‹œìŠ¤í…œ (íŒŒí‹°ë§¤ì¹­)
+	void DoMsg_GAMEMSG_REQUEST_PARTYMATCHING_LEVEL(cltMsg* pclMsg, SI32 id);		// [ì§€ì—°] ë ˆë²¨ì„ íƒì°½ - ìˆ˜í–‰ ê°€ëŠ¥ ë ˆë²¨ ì²´í¬ ìš”ì²­.
+	void DoMsg_GAMEMSG_REQUEST_APPYLYTOPARTYJOIN( cltMsg* pclMsg, SI32 id);			// [ì§€ì—°] íŒŒí‹°ì¡°íšŒì°½ - íŒŒí‹° ê°€ì… ì‹ ì²­ ìš”ì²­.	
+	void DoMsg_GAMEMSG_REQUEST_CREATEMYPARTY( cltMsg* pclMsg, SI32 id);				// [ì§€ì—°] íŒŒí‹°ì¡°íšŒì°½ - ë‚´ íŒŒí‹° ë§Œë“¤ê¸° ìš”ì²­.
+	void DoMsg_GAMEMSG_REQUEST_CREATECOMPLETEPARTY( cltMsg* pclMsg, SI32 id);		// [ì§€ì—°] íŒŒí‹°ë§Œë“¤ê¸°ì°½ - í•„ìš”ì¡°ê±´ ì…ë ¥ í›„ íŒŒí‹° ë§Œë“¤ê² ë‹¤ê³  ìš”ì²­.
+	void DoMsg_GAMEMSG_REQUEST_REMOVEPARTYMATCHING( cltMsg* pclMsg, SI32 id );		// [ì§€ì—°] íŒŒí‹°ì¡°íšŒì°½ - ë‚´ê°€ ë“±ë¡í•œ íŒŒí‹°ë§¤ì¹­ ì‚­ì œ
+	void DoMsg_GAMEMSG_REQUEST_GETPARTYMEMBERNAMELIST( cltMsg* pclMsg, SI32 id );	// [ì§€ì—°] íŒŒí‹°ì¡°íšŒì°½ - ì„ íƒí•œ íŒŒí‹°ë§¤ì¹­ì˜ íŒŒí‹°ì› ì´ë¦„ ì •ë³´ ìš”ì²­
 
 
 
-	void DoMsg_GAMEMSG_REQUEST_PARTY_QUEST_CHECKSTART( cltMsg* pclMsg, SI32 id);	// [Á¾È£] ÆÄÆ¼Äù½ºÆ® ½ÃÀÛ½Ã Á¶°Ç Ã¼Å©	
-	void DoMsg_GAMEMSG_REQUEST_PARTY_QUEST_START( cltMsg* pclMsg, SI32 id);			// [Á¾È£] ÆÄÆ¼Äù½ºÆ® ½ÃÀÛ
+	void DoMsg_GAMEMSG_REQUEST_PARTY_QUEST_CHECKSTART( cltMsg* pclMsg, SI32 id);	// [ì¢…í˜¸] íŒŒí‹°í€˜ìŠ¤íŠ¸ ì‹œì‘ì‹œ ì¡°ê±´ ì²´í¬	
+	void DoMsg_GAMEMSG_REQUEST_PARTY_QUEST_START( cltMsg* pclMsg, SI32 id);			// [ì¢…í˜¸] íŒŒí‹°í€˜ìŠ¤íŠ¸ ì‹œì‘
 
-	//[Áø¼º] ±âºÎ Á¤º¸ ¾ò±â.
+	//[ì§„ì„±] ê¸°ë¶€ ì •ë³´ ì–»ê¸°.
 	void DoMsg_GAMEMSG_REQUEST_CONTRIBUTION_ITEM_LIST(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_CONTRIBUTION_ITEM_INPUT(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_CONTRIBUTION_MAKE_NPC(cltMsg* pclMsg, SI32 id);
@@ -2507,13 +2507,13 @@ public:
 
 	void DoMsg_GAMEMSG_REQUEST_SEARCHMANUFACTURE(cltMsg* pclMsg, SI32 id);
 
-	void DoMsg_GAMEMSG_REQUEST_GORACCOONWORLD(cltMsg* pclMsg, SI32 id);		//[¼º¿õ] ¶óÄï¿ùµå·Î ÀÌµ¿ ÇÏ±â 
-	// [¼º¿õ] ·¹º§ º¸»ó »óÀÚ¿¡¼­ ¾ÆÀÌÅÛÀ» ÁØ´Ù 
-	void DoMsg_GAMEMSG_REQUEST_OPEN_LEVEL_LIMIT_BOX(cltMsg* pclMsg,SI32 id);	//[¼º¿õ] ·¹º§ Á¦ÇÑ »óÀÚ ¿ÀÇÂ 
+	void DoMsg_GAMEMSG_REQUEST_GORACCOONWORLD(cltMsg* pclMsg, SI32 id);		//[ì„±ì›…] ë¼ì¿¤ì›”ë“œë¡œ ì´ë™ í•˜ê¸° 
+	// [ì„±ì›…] ë ˆë²¨ ë³´ìƒ ìƒìì—ì„œ ì•„ì´í…œì„ ì¤€ë‹¤ 
+	void DoMsg_GAMEMSG_REQUEST_OPEN_LEVEL_LIMIT_BOX(cltMsg* pclMsg,SI32 id);	//[ì„±ì›…] ë ˆë²¨ ì œí•œ ìƒì ì˜¤í”ˆ 
 
-	void DoMsg_GAMEMSG_REQUEST_JustItemUse(cltMsg* pclMsg,SI32 id);	//[¼º¿õ] // Á×¾ú´ø ¸»´ø ¾î¶²»óÈ²ÀÌ´ø ¾ÆÀÌÅÛÀ» ÁÙÀÎ´Ù
+	void DoMsg_GAMEMSG_REQUEST_JustItemUse(cltMsg* pclMsg,SI32 id);	//[ì„±ì›…] // ì£½ì—ˆë˜ ë§ë˜ ì–´ë–¤ìƒí™©ì´ë˜ ì•„ì´í…œì„ ì¤„ì¸ë‹¤
 
-	//[Áø¼º] ¹ß·»Å¸ÀÎ µ¥ÀÌ °ú±İ ¾ÆÀÌÅÛ.
+	//[ì§„ì„±] ë°œë Œíƒ€ì¸ ë°ì´ ê³¼ê¸ˆ ì•„ì´í…œ.
 	void DoMsg_GAMEMSG_REQUEST_VALENTINEDAY_ITEM_PACKING(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_VALENTINEDAY_BUY_ITEM(cltMsg* pclMsg,SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_VALENTINEDAY_CONFESSION_QUESTION(cltMsg* pclMsg,SI32 id);
@@ -2564,15 +2564,15 @@ public:
 
 	//Server-DB.cpp
 
-	// °ÔÀÓ ½Ã°£À» ¾ò¾î¿Â´Ù. 
-	// °ÔÀÓ ½Ã°£À» ¾ò¾î¿À±â Àü±îÁö´Â ¼­¹ö´Â µ¿ÀÛÇÏÁö ¾Ê´Â´Ù. 
+	// ê²Œì„ ì‹œê°„ì„ ì–»ì–´ì˜¨ë‹¤. 
+	// ê²Œì„ ì‹œê°„ì„ ì–»ì–´ì˜¤ê¸° ì „ê¹Œì§€ëŠ” ì„œë²„ëŠ” ë™ì‘í•˜ì§€ ì•ŠëŠ”ë‹¤. 
 	bool RequestGameTimeFromDB();
 
-	// °¢ ÁöµµÀ¸ Å¸ÀÔÀ» ºÒ·¯¿Â´Ù. 
+	// ê° ì§€ë„ìœ¼ íƒ€ì…ì„ ë¶ˆëŸ¬ì˜¨ë‹¤. 
 	bool RequestMapTypeFromDB();
 
 
-	// ¼­¹öÀÇ ÃÖÃÊ ÀÛµ¿½Ã DB·ÎºÎÅÍ °ªÀ» ¾ò¾î¿Â´Ù. 
+	// ì„œë²„ì˜ ìµœì´ˆ ì‘ë™ì‹œ DBë¡œë¶€í„° ê°’ì„ ì–»ì–´ì˜¨ë‹¤. 
 	bool InitializeDB1();
 	bool InitializeDB2();
 	void DoDBMsg( sPacketHeader* pPacket );
@@ -2580,151 +2580,151 @@ public:
 	void DoLogMsg( sPacketHeader* pPacket );
 
 	// Person
-	// ½º½Â µî·Ï ½ÅÃ» ¿äÃ». 
+	// ìŠ¤ìŠ¹ ë“±ë¡ ì‹ ì²­ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_APPLYFATHER(cltMsg* pclMsg, SI32 id);
-	// ½º½Â µî·Ï ½ÅÃ»ÀÚ ¸í´Ü ¿äÃ». 
+	// ìŠ¤ìŠ¹ ë“±ë¡ ì‹ ì²­ì ëª…ë‹¨ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_FATHERAPPLYERLIST(cltMsg* pclMsg, SI32 id);
-	// Á¦ÀÚ ¸®½ºÆ® ¿äÃ» 
+	// ì œì ë¦¬ìŠ¤íŠ¸ ìš”ì²­ 
 	void DoMsg_GAMEMSG_REQUEST_UPDATECHILDLIST(cltMsg* pclMsg, SI32 id);	
-	// ½º½ÂÀÌ Á¦ÀÚ¸¦ Â¥¸¥´Ù
+	// ìŠ¤ìŠ¹ì´ ì œìë¥¼ ì§œë¥¸ë‹¤
 	void DoMsg_GAMEMSG_REQUEST_RENOUNCEPUPIL(cltMsg* pclMsg, SI32 id);	
-	// IP¸¦ º¸³»ÁÙ °ÍÀ» ¿äÃ» 
+	// IPë¥¼ ë³´ë‚´ì¤„ ê²ƒì„ ìš”ì²­ 
 	void DoMsg_GAMEMSG_REQUEST_PERSON_IP(cltMsg* pclMsg, SI32 id);
-	// Ä³¸¯ÅÍÀÇ »óÅÂ º¯°æ ¿äÃ»À» Ã³¸®ÇÑ´Ù. 
+	// ìºë¦­í„°ì˜ ìƒíƒœ ë³€ê²½ ìš”ì²­ì„ ì²˜ë¦¬í•œë‹¤. 
 	void DoMsg_GAMEMSG_REQUEST_CHANGESTATUSINFO(cltMsg* pclMsg, SI32 id);
 
 
-	// ½º½Â ¼³Á¤/ÇØÁ¦ 
+	// ìŠ¤ìŠ¹ ì„¤ì •/í•´ì œ 
 	void DoMsg_DBMSG_RESPONSE_SETFATHER(sPacketHeader* pPacket);
-	// Person °£´Ü Á¤º¸ ¿äÃ». 
+	// Person ê°„ë‹¨ ì •ë³´ ìš”ì²­. 
 	void DoMsg_DBMSG_RESPONSE_PERSONSIMPLEINFO(sPacketHeader* pPacket);
-	// Á¦ÀÚ ¾ç¼º ¼º°ø¼ö Áõ°¡  Åëº¸. 
+	// ì œì ì–‘ì„± ì„±ê³µìˆ˜ ì¦ê°€  í†µë³´. 
 	void DoMsg_DBMSG_RESPONSE_INCREASECHILDNUMBER(sPacketHeader* pPacket);
-	// Á¦ÀÚ ¸®½ºÆ® Åëº¸. 
+	// ì œì ë¦¬ìŠ¤íŠ¸ í†µë³´. 
 	void DoMsg_DBMSG_RESPONSE_GETCHILDLIST(sPacketHeader* pPacket);	
-	// ½ºÅ×ÀÌÅÍ½º ÃÊ±âÈ­ 
+	// ìŠ¤í…Œì´í„°ìŠ¤ ì´ˆê¸°í™” 
 	void DoMsg_DBMSG_RESPONSE_INITSTATUS(sPacketHeader* pPacket);
-	// ÀÌ¸§ º¯°æ
+	// ì´ë¦„ ë³€ê²½
 	void DoMsg_DBMSG_RESPONSE_CHANGENAME(sPacketHeader* pPacket);
-	// Á¾·ù º¯°æ
+	// ì¢…ë¥˜ ë³€ê²½
 	void DoMsg_DBMSG_RESPONSE_CHANGE_CHARKIND(sPacketHeader* pPacket);
 
-	// Çö±İ¾×ÀÌ º¯°æµÈ´Ù. 
+	// í˜„ê¸ˆì•¡ì´ ë³€ê²½ëœë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_CHANGEMONEY(sPacketHeader* pPacket);
-	// ÄÉ¸¯ÅÍ °ÔÀÓ¿É¼ÇÀ» ¼ÂÆÃ ÇÑ´Ù.
+	// ì¼€ë¦­í„° ê²Œì„ì˜µì…˜ì„ ì…‹íŒ… í•œë‹¤.
 	void DoMsg_DBMSG_RESPONSE_CHAR_OPTION(sPacketHeader* pPacket);
-	// ÄÉ¸¯ÅÍ °ÔÀÓ¿É¼ÇÀ» °¡Áö°í¿Â´Ù
+	// ì¼€ë¦­í„° ê²Œì„ì˜µì…˜ì„ ê°€ì§€ê³ ì˜¨ë‹¤
 	void DoMsg_DBMSG_RESPONSE_CHAR_GET_OPTION(sPacketHeader* pPacket);	
-	// °æÇèÄ¡°¡  º¯°æµÈ´Ù. 
+	// ê²½í—˜ì¹˜ê°€  ë³€ê²½ëœë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_CHANGEEXP(sPacketHeader* pPacket);	
-	// ¸í¼º °æÇèÄ¡°¡ º¯°æµÈ´Ù.
+	// ëª…ì„± ê²½í—˜ì¹˜ê°€ ë³€ê²½ëœë‹¤.
 	void DoMsg_DBMSG_RESPONSE_CHANGEFAMEEXP(sPacketHeader* pPacket);	
-	// µ·À» ¿Å±ä´Ù.
+	// ëˆì„ ì˜®ê¸´ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_MOVEMONEY(sPacketHeader* pPacket);	
-	// Äù½ºÆ® ÀúÀå. 
+	// í€˜ìŠ¤íŠ¸ ì €ì¥. 
 	void DoMsg_DBMSG_RESPONSE_SETQUESTINFO(sPacketHeader* pPacket);
-	// Äù½ºÆ® ÀúÀå. 
+	// í€˜ìŠ¤íŠ¸ ì €ì¥. 
 	void DoMsg_DBMSG_RESPONSE_SETSPECIALQUESTINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SETPERSONNAMINGINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SETPERSONCURRENTNAMING(sPacketHeader* pPacket);
 
-	//KHY - 0822 - ÇØÇÇºó Äù½ºÆ® Ãß°¡. Äù½ºÆ® Á¤º¸ ÀúÀå ¹× ½ÃÀÛ Á¤º¸¸¦ ¾ò¾î ¿Â´Ù.
+	//KHY - 0822 - í•´í”¼ë¹ˆ í€˜ìŠ¤íŠ¸ ì¶”ê°€. í€˜ìŠ¤íŠ¸ ì •ë³´ ì €ì¥ ë° ì‹œì‘ ì •ë³´ë¥¼ ì–»ì–´ ì˜¨ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_GETHAPPYBEANQUESTINFO(sPacketHeader* pPacket);
 
-	//KHY - 0906 - °ÔÀÓ¹æ ÀÌº¥Æ® ÄíÆù.
+	//KHY - 0906 - ê²Œì„ë°© ì´ë²¤íŠ¸ ì¿ í°.
 	void DoMsg_DBMSG_RESPONSE_GETEVENTCOUPONINFO(sPacketHeader* pPacket);
-	////¿Á¼ÇÀÌº¥Æ® [2007.09.10 ¼Õ¼º¿õ]
+	////ì˜¥ì…˜ì´ë²¤íŠ¸ [2007.09.10 ì†ì„±ì›…]
 	//void DoMsg_DBMSG_RESPONSE_GETAUCTIONEVENTCOUPONINFO(sPacketHeader* pPacket);
 
-	// À§Ä¡, »ı¸í·Â, ¸¶¹ı·Â Á¤º¸ ÀúÀå
+	// ìœ„ì¹˜, ìƒëª…ë ¥, ë§ˆë²•ë ¥ ì •ë³´ ì €ì¥
 	void DoMsg_DBMSG_RESPONSE_SETPOSLIFEMANA(sPacketHeader* pPacket);
-	// °Ç°­ Á¤º¸ ÀúÀå. 
+	// ê±´ê°• ì •ë³´ ì €ì¥. 
 	void DoMsg_DBMSG_RESPONSE_SETHEALTH(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_PERSONLISTINFOGET(sPacketHeader* pPacket);
-	// »õ·Î¿î PersonÀÌ ¸¸µé¾îÁ³À½À» ¾Ë·ÁÁÖ´Â ¸Ş½ÃÁö ÇÁ·Î½ÃÁ®.
+	// ìƒˆë¡œìš´ Personì´ ë§Œë“¤ì–´ì¡ŒìŒì„ ì•Œë ¤ì£¼ëŠ” ë©”ì‹œì§€ í”„ë¡œì‹œì ¸.
 	void DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOCREATE(sPacketHeader* pPacket);
-	// »ç¿ëÀÚ°¡ PersonÀ» ¼±ÅÃÇßÀ»¶§ DB·Î PersonÀÇ ÀüÃ¼ Á¤º¸¸¦ ¿äÃ»ÇÏ´Âµ¥ ÀÌ¶§ ¼ö·ÉÇÑ ÀüÃ¼ Á¤º¸¸¦ Ã³¸®ÇÏ´Â ÇÔ¼ö. 
+	// ì‚¬ìš©ìê°€ Personì„ ì„ íƒí–ˆì„ë•Œ DBë¡œ Personì˜ ì „ì²´ ì •ë³´ë¥¼ ìš”ì²­í•˜ëŠ”ë° ì´ë•Œ ìˆ˜ë ¹í•œ ì „ì²´ ì •ë³´ë¥¼ ì²˜ë¦¬í•˜ëŠ” í•¨ìˆ˜. 
 	void DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pPacket);
 
-	//cyj »ç¿ëÀÚÀÇ ¾ÆÀÌÅÛ Á¤º¸ ¹Ş¾Æ¿À´Â ÇÔ¼ö
+	//cyj ì‚¬ìš©ìì˜ ì•„ì´í…œ ì •ë³´ ë°›ì•„ì˜¤ëŠ” í•¨ìˆ˜
 	void DoMsg_DBMSG_RESPONSE_PERSONITEMINFOGET(sPacketHeader* pPacket);
 
-	//cyj ¾ÆÀÌÅÛÀÇ Á¦ÀÛÀÚ ¸íÀ» ¹Ş¾Æ¿À´Â ÇÔ¼ö
+	//cyj ì•„ì´í…œì˜ ì œì‘ì ëª…ì„ ë°›ì•„ì˜¤ëŠ” í•¨ìˆ˜
 	void DoMsg_DBMSG_RESPONSE_ITEMMAKERNAME(sPacketHeader* pPacket);
 
-	// ¿µÁø - ÃßÃµÀÎ Æ÷ÀÎÆ®°¡ ¾÷µ¥ÀÌÆ® µÇ¾úÀ½À» ¾Ë¸².
+	// ì˜ì§„ - ì¶”ì²œì¸ í¬ì¸íŠ¸ê°€ ì—…ë°ì´íŠ¸ ë˜ì—ˆìŒì„ ì•Œë¦¼.
 	void DOMSG_DBMSG_RESPONSE_CHANGERECOMMENDPOINT(sPacketHeader* pPacket);
-	// ¿µÁø - ÃßÃµÀÎ Æ÷ÀÎÆ®¸¦ ¹Ş¾Æ¿È.
+	// ì˜ì§„ - ì¶”ì²œì¸ í¬ì¸íŠ¸ë¥¼ ë°›ì•„ì˜´.
 	void DoMsg_DBMSG_RESPONSE_GETRECOMMANDPOINT(sPacketHeader* pPacket);
 
-	// ¿µÁø - ±â°£¿¬Àå ¾ÆÀÌÅÛÀ» »ç¿ëÇßÀ½
+	// ì˜ì§„ - ê¸°ê°„ì—°ì¥ ì•„ì´í…œì„ ì‚¬ìš©í–ˆìŒ
 	void DoMsg_DBMSG_RESPONSE_ENCHANT_USEDAYPLUS(sPacketHeader* pPacket);
 
-	// [¿µÈÆ] ¾ÆÀÌÅÛ ÀÎÃ¾Æ® ¼Ó¼º º¯°æ - 2008.02.20
+	// [ì˜í›ˆ] ì•„ì´í…œ ì¸ì²¸íŠ¸ ì†ì„± ë³€ê²½ - 2008.02.20
 	void DoMsg_DBMSG_RESPONSE_CHANGEENCHANT(sPacketHeader* pPacket);
 
-	// Person»èÁ¦ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// Personì‚­ì œ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_PERSONTOTALINFODELETE(sPacketHeader* pPacket);
-	// Person»èÁ¦ ¿äÃ»´ë±â¿¡ ´ëÇÑ ÀÀ´ä. 
+	// Personì‚­ì œ ìš”ì²­ëŒ€ê¸°ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOPREDELETE(sPacketHeader* pPacket);
-	// Person Á¤º¸ ÀúÀå¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. (º°´Ù¸¥ Á¶Ä¡¸¦ ÃëÇÒ °ÍÀÌ ¾ø´Ù.)
+	// Person ì •ë³´ ì €ì¥ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. (ë³„ë‹¤ë¥¸ ì¡°ì¹˜ë¥¼ ì·¨í•  ê²ƒì´ ì—†ë‹¤.)
 	void DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOSET(sPacketHeader* pPacket);
-	// PersonÀÇ ÁÖ½Ä °èÁÂ Á¤º¸ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// Personì˜ ì£¼ì‹ ê³„ì¢Œ ì •ë³´ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_PERSONSTOCKACCOUNTGET(sPacketHeader* pPacket);
-	// PersonÀÇ ½ºÅ³ ·¹º§À» ³ôÀÎ´Ù. 
+	// Personì˜ ìŠ¤í‚¬ ë ˆë²¨ì„ ë†’ì¸ë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_INCREASESKILL(sPacketHeader* pPacket);
-	// PersonÀÇ ½ºÅ³ ·¹º§À» ³·Ãá´Ù.
+	// Personì˜ ìŠ¤í‚¬ ë ˆë²¨ì„ ë‚®ì¶˜ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_DECREASESKILL(sPacketHeader* pPacket);
-	// PersonÀÇ ÀüÅõÇâ»ó¼ú ½ºÅ³ ·¹º§À» ¿Ã¸°´Ù.
+	// Personì˜ ì „íˆ¬í–¥ìƒìˆ  ìŠ¤í‚¬ ë ˆë²¨ì„ ì˜¬ë¦°ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_SET_WEAPONSKILL(sPacketHeader* pPacket);
-	// PersonÀÇ ½ºÅ³°æÇèÄ¡¸¦ ¼³Á¤ÇÑ´Ù.
+	// Personì˜ ìŠ¤í‚¬ê²½í—˜ì¹˜ë¥¼ ì„¤ì •í•œë‹¤.
 	void DoMsg_DBMSG_RESPONSE_SETSKILLEXP(sPacketHeader* pPacket);
-	// ¿î¿µÀÚ ¸í·É¾î·Î PersonÀÇ ½ºÅ³À» ³ôÀÎ´Ù.
+	// ìš´ì˜ì ëª…ë ¹ì–´ë¡œ Personì˜ ìŠ¤í‚¬ì„ ë†’ì¸ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_INCREASEMASTERSKILL(sPacketHeader* pPacket);
-	// PersonÀÇ ·¹º§ Á¤º¸¸¦ ¼³Á¤ÇÑ´Ù. 
+	// Personì˜ ë ˆë²¨ ì •ë³´ë¥¼ ì„¤ì •í•œë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_SETLEVELINFO(sPacketHeader* pPacket);
-	// PersonÀÇ ±ºÁÖ °èÁ¤À» ¹Ş¾Æ¿Å
+	// Personì˜ êµ°ì£¼ ê³„ì •ì„ ë°›ì•„ì˜®
 	void DoMsg_DBMSG_RESPONSE_USERID(sPacketHeader* pPacket);	
-	// ÇĞ±³µî·Ï  ¿äÃ». 
+	// í•™êµë“±ë¡  ìš”ì²­. 
 	//	void DoMsg_GAMEMSG_REQUEST_SETSCHOOL(cltMsg* pclMsg, SI32 id);	
-	// ½º½Â µî·Ï  ¿äÃ». 
+	// ìŠ¤ìŠ¹ ë“±ë¡  ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_SETFATHER(cltMsg* pclMsg, SI32 id);
-	// Á¢¼ÓÁßÀÎ ÇĞ±³ »ç¿ëÀÚ ¼ö¿äÃ». 
+	// ì ‘ì†ì¤‘ì¸ í•™êµ ì‚¬ìš©ì ìˆ˜ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_SCHOOLUSERNUM(cltMsg* pclMsg, SI32 id);
-	// °³ÀÎ »ó¼¼ Á¤º¸ ¿äÃ». 
+	// ê°œì¸ ìƒì„¸ ì •ë³´ ìš”ì²­. 
 	void DoMsg_GAMEMSG_REQUEST_PERSONPRIVATEINFO(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_REQUEST_PERSONPRIVATEINFOBYPERSONID(cltMsg* pclMsg, SI32 id);
-	// ÃßÃµÀÎ µî·Ï
+	// ì¶”ì²œì¸ ë“±ë¡
 	void DoMsg_DBMSG_RESPONSE_RECOMMENDPERSON(sPacketHeader* pPacket);
-	// ¸» ¼³Á¤ 
+	// ë§ ì„¤ì • 
 	void DoMsg_DBMSG_RESPONSE_SETHORSE(sPacketHeader* pPacket);
-	// ¸» Å¸°í ³»¸®±â  ¼³Á¤ 
+	// ë§ íƒ€ê³  ë‚´ë¦¬ê¸°  ì„¤ì • 
 	void DoMsg_DBMSG_RESPONSE_SETRIDEHORSE(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SETAUTOFOOD(sPacketHeader* pPacket);
 
-	// ¸» ½Ã¼¼ ¼³Á¤
+	// ë§ ì‹œì„¸ ì„¤ì •
 	void DoMsg_DBMSG_RESPONSE_SETCURRENTHORSEPRICE(sPacketHeader* pPacket);
-	// ¸» ½Ã¼¼ ¾ò¾î¿Å
+	// ë§ ì‹œì„¸ ì–»ì–´ì˜®
 	void DoMsg_DBMSG_RESPONSE_GETCURRENTHORSEPRICE(sPacketHeader* pPacket);
-	// ¸» ÀÌ¸§ º¯°æ
+	// ë§ ì´ë¦„ ë³€ê²½
 	void DoMsg_DBMSG_RESPONSE_HORSENAMECHANGE(sPacketHeader* pPacket);
-	// °³ÀÎ ¹üÁË ±â·Ï ÀúÀå 
+	// ê°œì¸ ë²”ì£„ ê¸°ë¡ ì €ì¥ 
 	void DoMsg_DBMSG_RESPONSE_GUILTYINFORECORD(sPacketHeader* pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_PRIZE_GAMEEVENT(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_COUNTATTACK_INFO(sPacketHeader* pPacket);
-	// Ä³¸¯ÅÍ ÀÎ»ç¸»
+	// ìºë¦­í„° ì¸ì‚¬ë§
 	void DoMsg_DBMSG_RESPONSE_SETGREETING(sPacketHeader* pPacket);
 
 	// Server&DB-Letter.cpp
-	// ÂÊÁö¸¦ ÀúÀåÇÑ´Ù. 
+	// ìª½ì§€ë¥¼ ì €ì¥í•œë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_PUSHLETTER(sPacketHeader* pPacket);
-	// ÂÊÁö¸¦ ²¨³½´Ù.
+	// ìª½ì§€ë¥¼ êº¼ë‚¸ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_POPLETTER(sPacketHeader* pPacket);
 
-	// ÂÊÁö¸¦ ÀúÀåÇÑ´Ù. 
+	// ìª½ì§€ë¥¼ ì €ì¥í•œë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_PUSHACCOUNTLETTER(sPacketHeader* pPacket);
-	// ÂÊÁö¸¦ ²¨³½´Ù.
+	// ìª½ì§€ë¥¼ êº¼ë‚¸ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_POPACCOUNTLETTER(sPacketHeader* pPacket);
 
 	//Server&DB-Structure.cpp
@@ -2738,29 +2738,29 @@ public:
 	void DoMsg_DBMSG_RESPONSE_CHANGESTRBASEMONEY(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SETSTRREPAIRAMOUNT(sPacketHeader* pPacket);
 
-	// °Ç¹° Á¤º¸¸¦ ¼³Á¤ÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ê±´ë¬¼ ì •ë³´ë¥¼ ì„¤ì •í•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_SETSTRINFO(sPacketHeader* pPacket);
-	// °Ç¹° Á¤º¸¸¦ ¾ò¾î¿À¶ó´Â  ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ê±´ë¬¼ ì •ë³´ë¥¼ ì–»ì–´ì˜¤ë¼ëŠ”  ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_GETSTRINFO(sPacketHeader* pPacket);
-	// °Ç¹° Çà¼öÁ¤º¸¸¦ ¾ò¾î¿Â´Ù.
+	// ê±´ë¬¼ í–‰ìˆ˜ì •ë³´ë¥¼ ì–»ì–´ì˜¨ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_CHIEFINFO(sPacketHeader* pPacket);
 
-	// °Ç¹° ¼¼±İ ¼³Á¤ ÀÀ´ä
+	// ê±´ë¬¼ ì„¸ê¸ˆ ì„¤ì • ì‘ë‹µ
 	void DoMsg_DBMSG_RESPONSE_SETTAX( sPacketHeader* pPacket );
 
-	// °Ç¹° ¼¼±İ ³³ºÎ ÇÏ±â ÀÀ´ä 
+	// ê±´ë¬¼ ì„¸ê¸ˆ ë‚©ë¶€ í•˜ê¸° ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_PAYTAX( sPacketHeader* pPacket );
 
-	// ¹è´ç ÀÀ´ä 
+	// ë°°ë‹¹ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_PAYDIVIDEND( sPacketHeader* pPacket );
 
-	// ÀÚµ¿¹è´ç ÀÀ´ä 
+	// ìë™ë°°ë‹¹ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_AUTOPAYDIVIDEND( sPacketHeader* pPacket );
 
-	// ¼ö¼ö·á ³³ºÎ¿¡ ´ëÇÑ ÀÀ´ä
+	// ìˆ˜ìˆ˜ë£Œ ë‚©ë¶€ì— ëŒ€í•œ ì‘ë‹µ
 	void DoMsg_DBMSG_RESPONSE_PAYFEE( sPacketHeader* pPacket );
 
-	// ¸¶À» NPC °í¿ë ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä
+	// ë§ˆì„ NPC ê³ ìš© ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ
 	void DoMsg_DBMSG_RESPONSE_HIRENPC( sPacketHeader* pPacket );
 
 	void DoMsg_DBMSG_RESPONSE_BUILDSTRUCTURE( sPacketHeader *pPacket );
@@ -2770,34 +2770,34 @@ public:
 	void DoMsg_DBMSG_RESPONSE_MANYRESIDENTOUT( sPacketHeader *pPacket );
 
 	// Server&DB-Bank.cpp
-	// ÀüÀå¿¡ µ·À» ÀÔ±İÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì „ì¥ì— ëˆì„ ì…ê¸ˆí•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_INPUTMONEYTOBANK(sPacketHeader* pPacket);
-	// ÀüÀå¿¡¼­ µ·À» Ãâ±İÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì „ì¥ì—ì„œ ëˆì„ ì¶œê¸ˆí•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_OUTPUTMONEYFROMBANK(sPacketHeader* pPacket);
-	// ÀüÀå ¼ö¼ö·á Á¤º¸¸¦ ¼³Á¤ÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì „ì¥ ìˆ˜ìˆ˜ë£Œ ì •ë³´ë¥¼ ì„¤ì •í•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_SETBANKFEE(sPacketHeader* pPacket);
-	// °èÁÂ¸¦ °³¼³ÇÒ °Í. 
+	// ê³„ì¢Œë¥¼ ê°œì„¤í•  ê²ƒ. 
 	void DoMsg_DBMSG_RESPONSE_CREATEBANKACCOUNT(sPacketHeader* pPacket);
-	// °èÁÂ¸¦ ÇØÁöÇÒ °Í. 
+	// ê³„ì¢Œë¥¼ í•´ì§€í•  ê²ƒ. 
 	void DoMsg_DBMSG_RESPONSE_CLOSEBANKACCOUNT(sPacketHeader* pPacket);
 
 
 	// Server&DB-Stock.cpp
-	// ÁÖ½Ä ÁÖ¹®À» DB·Î ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì£¼ì‹ ì£¼ë¬¸ì„ DBë¡œ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_GETMANYSTOCKORDER(sPacketHeader* pPacket);
-	// ÁÖ½Ä °Å·¡ÀÇ °á°ú¸¦ ¾ò¾î¿Â °ÍÀ» Ã³¸®ÇÑ´Ù. 
+	// ì£¼ì‹ ê±°ë˜ì˜ ê²°ê³¼ë¥¼ ì–»ì–´ì˜¨ ê²ƒì„ ì²˜ë¦¬í•œë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_TRADESTOCK(sPacketHeader* pPacket);
-	// ÁÖ¹® Á¤º¸¸¦ DB¿¡ Ãß°¡ÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´äÀ» Ã³¸®ÇÑ´Ù.
+	// ì£¼ë¬¸ ì •ë³´ë¥¼ DBì— ì¶”ê°€í•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µì„ ì²˜ë¦¬í•œë‹¤.
 	void DoMsg_DBMSG_RESPONSE_ORDERSTOCK(sPacketHeader* pPacket);
-	// ÁÖ½Ä ÁÖ¹®À» Ãë¼ÒÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä
+	// ì£¼ì‹ ì£¼ë¬¸ì„ ì·¨ì†Œí•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ
 	void DoMsg_DBMSG_RESPONSE_CANCELSTOCKORDER(sPacketHeader* pPacket);
-	// ÁÖ½Ä °¡°İ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì£¼ì‹ ê°€ê²© ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MANYSTOCKPRICE(sPacketHeader* pPacket);
-	// ÁÖ½Ä °Å·¡ ¼ö¼ö·á Á¤º¸¸¦ ¼³Á¤ÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì£¼ì‹ ê±°ë˜ ìˆ˜ìˆ˜ë£Œ ì •ë³´ë¥¼ ì„¤ì •í•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_SETSTOCKFEE(sPacketHeader* pPacket);
-	// ÁõÀÚ ÁÖ½Ä»ç±â 
+	// ì¦ì ì£¼ì‹ì‚¬ê¸° 
 	void DoMsg_DBMSG_RESPONSE_BUYBIDSTOCK(sPacketHeader* pPacket);
-	// ³» ÁÖ½Ä ¾÷µ«
+	// ë‚´ ì£¼ì‹ ì—…ëƒ
 	void DoMsg_DBMSG_RESPONSE_MYSTOCKINFO(sPacketHeader* pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_GETSTOCKBIDVILLAGELIST(sPacketHeader* pPacket);
@@ -2815,12 +2815,12 @@ public:
 	*/
 
 	//#if defined(_CITYHALL_BANKRUPTCY)
-	void DoMsg_DBMSG_RESPONSE_RETURNSTOCKBIDVILLAGE(sPacketHeader* pPacket);	// ¸¶À» ÆÄ»ê½Ã ÁõÀÚ ÀÔÂû º¸»ó
+	void DoMsg_DBMSG_RESPONSE_RETURNSTOCKBIDVILLAGE(sPacketHeader* pPacket);	// ë§ˆì„ íŒŒì‚°ì‹œ ì¦ì ì…ì°° ë³´ìƒ
 
-	void DoMsg_DBMSG_RESPONSE_NOTIFY_CITYHALL_BANKRUPTCY(sPacketHeader* pPacket);	// ¸¶À» ÆÄ»ê½Ã Æ¯Á¤ ÁÖÁÖ¿¡°Ô letter·Î ¾Ë¸² Ã³¸®
+	void DoMsg_DBMSG_RESPONSE_NOTIFY_CITYHALL_BANKRUPTCY(sPacketHeader* pPacket);	// ë§ˆì„ íŒŒì‚°ì‹œ íŠ¹ì • ì£¼ì£¼ì—ê²Œ letterë¡œ ì•Œë¦¼ ì²˜ë¦¬
 	//#endif
 
-	// »çº¹½Ã
+	// ì‚¬ë³µì‹œ
 	void DoMsg_DBMSG_RESPONSE_HORSEMARKET_GETMANYORDER(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_HORSEMARKET_ORDERSELL(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_HORSEMARKET_MYACCOUNT(sPacketHeader* pPacket);
@@ -2830,7 +2830,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_REDUCEHORSEORDERPRICE(sPacketHeader* pPacket);
 
 
-	// °Å°£
+	// ê±°ê°„
 	void DoMsg_DBMSG_RESPONSE_REALESTATEMARKET_GETMANYORDER(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_REALESTATEMARKET_ORDERSELL(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_REALESTATEMARKET_MYORDER(sPacketHeader* pPacket);
@@ -2842,7 +2842,7 @@ public:
 
 
 
-	// Àå¿¹¿ø
+	// ì¥ì˜ˆì›
 	void DoMsg_DBMSG_RESPONSE_SUMMONMARKET_GETMANYORDER(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SUMMONMARKET_ORDERSELL(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SUMMONMARKET_MYORDER(sPacketHeader* pPacket);
@@ -2852,7 +2852,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_REDUCESUMMONORDERPRICE(sPacketHeader* pPacket);
 
 
-	// ºñº¯»ç
+	// ë¹„ë³€ì‚¬
 	void DoMsg_DBMSG_RESPONSE_SUMMONHEROMARKET_GETMANYORDER(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SUMMONHEROMARKET_ORDERSELL(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SUMMONHEROMARKET_MYORDER(sPacketHeader* pPacket);
@@ -2863,7 +2863,7 @@ public:
 
 
 
-	// ³óÀå
+	// ë†ì¥
 	void DoMsg_DBMSG_RESPONSE_MANYLANDUNIT(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_LAND_CHANGECONTRACT(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_LAND_RENTAPPLY(sPacketHeader* pPacket);
@@ -2874,7 +2874,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_LAND_PAYRENTFEE(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_LAND_RECALL(sPacketHeader* pPacket);
 
-	// ³óÀå
+	// ë†ì¥
 	void DoMsg_DBMSG_RESPONSE_MANYMINEUNIT(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_MINE_CHANGECONTRACT(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_MINE_RENTAPPLY(sPacketHeader* pPacket);
@@ -2886,7 +2886,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_MINE_RECALL(sPacketHeader* pPacket);
 
 
-	// ³»ÀÚ½Ã
+	// ë‚´ìì‹œ
 	void DoMsg_DBMSG_RESPONSE_FEAST_RESERVE(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_FEAST_OPEN(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_FEAST_CLOSE(sPacketHeader* pPacket);
@@ -2900,18 +2900,18 @@ public:
 	//#if defined(_LEON_FEAST_EFFECT)
 	void DoMsg_DBMSG_RESPONSE_FEAST_USEEFFECT(sPacketHeader* pPacket);
 	//#endif
-	//[Áø¼º] ÆÄÆ¼È¦.
-	void DoMsg_DBMSG_RESPONSE_PARTYHALL_CLOSE(sPacketHeader* pPacket);						// ÆÄÆ¼Àå Á¾·á. 
-	void DoMsg_DBMSG_RESPONSE_PARTYHALL_ADD_PRESENT(sPacketHeader* pPacket);				// ÆÄÆ¼Àå ¼±¹° Ãß°¡.
-	void DoMsg_DBMSG_RESPONSE_PARTYHALL_RESERVATION(sPacketHeader* pPacket);				// ÆÄÆ¼Àå ¿¹¾à.
-	void DoMsg_DBMSG_RESPONSE_PARTYHALL_ADD_DECORATION(sPacketHeader* pPacket);				// Àå½Ä¹° Ãß°¡.
-	void DoMsg_DBMSG_RESPONSE_PARTYHALL_RESERVELIST(sPacketHeader* pPacket);				// ÆÄÆ¼È¦ ¿¹¾à Á¤º¸ ¸®½ºÆ®.
-	void DoMsg_DBMSG_RESPONSE_PARTYHALL_DECORATION_LIST(sPacketHeader* pPacket);			// ÆÄÆ¼È¦ Àå½Ä¹° ¸®½ºÆ®.
-	void DoMsg_DBMSG_RESPONSE_PARTYHALL_GIVEITEM(sPacketHeader* pPacket);					// ÆÄÆ¼È¦ Àå½Ä¹° ¸®½ºÆ®.
+	//[ì§„ì„±] íŒŒí‹°í™€.
+	void DoMsg_DBMSG_RESPONSE_PARTYHALL_CLOSE(sPacketHeader* pPacket);						// íŒŒí‹°ì¥ ì¢…ë£Œ. 
+	void DoMsg_DBMSG_RESPONSE_PARTYHALL_ADD_PRESENT(sPacketHeader* pPacket);				// íŒŒí‹°ì¥ ì„ ë¬¼ ì¶”ê°€.
+	void DoMsg_DBMSG_RESPONSE_PARTYHALL_RESERVATION(sPacketHeader* pPacket);				// íŒŒí‹°ì¥ ì˜ˆì•½.
+	void DoMsg_DBMSG_RESPONSE_PARTYHALL_ADD_DECORATION(sPacketHeader* pPacket);				// ì¥ì‹ë¬¼ ì¶”ê°€.
+	void DoMsg_DBMSG_RESPONSE_PARTYHALL_RESERVELIST(sPacketHeader* pPacket);				// íŒŒí‹°í™€ ì˜ˆì•½ ì •ë³´ ë¦¬ìŠ¤íŠ¸.
+	void DoMsg_DBMSG_RESPONSE_PARTYHALL_DECORATION_LIST(sPacketHeader* pPacket);			// íŒŒí‹°í™€ ì¥ì‹ë¬¼ ë¦¬ìŠ¤íŠ¸.
+	void DoMsg_DBMSG_RESPONSE_PARTYHALL_GIVEITEM(sPacketHeader* pPacket);					// íŒŒí‹°í™€ ì¥ì‹ë¬¼ ë¦¬ìŠ¤íŠ¸.
 	
 	
 
-	// ¿ìÃ¼±¹ 
+	// ìš°ì²´êµ­ 
 	void DoMsg_DBMSG_RESPONSE_POSTOFFICE_MASTERSENDITEM(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_POSTOFFICE_SENDITEM(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_POSTOFFICE_SENDMONEY(sPacketHeader* pPacket);
@@ -2928,87 +2928,87 @@ public:
 
 	void DoMsg_DBMSG_RESPONSE_POSTOFFICE_GETRECORD(sPacketHeader* pPacket);
 
-	void DoMsg_DBMSG_RESPONSE_CHAR_NAME_CHECK(sPacketHeader* pPacket);		//[Áø¼º] À¯ÀúÀÌ¸§À¸·Î DB¿¡¼­ Á¸Àç¿©ºÎ¿Í personID ¾ò±â => 2008-8-4
-	void DoMsg_DBMSG_RESPONSE_FRIEND_INFO(sPacketHeader* pPacket);			//[Áø¼º] Ä£±¸ Á¤º¸ ¾ò±â. => 2008-8-6
-	void DoMsg_DBMSG_RESPONSE_GUILD_INFO(sPacketHeader* pPacket);			//[Áø¼º] ±æµå Á¤º¸ ¾ò±â. => 2008-8-6
-	void DoMsg_DBMSG_RESPONSE_VILLAGE_RESIDENT_INFO(sPacketHeader* pPacket);//[Áø¼º] ÁÖ¹Î Á¤º¸ ¾ò±â. => 2008-8-6
+	void DoMsg_DBMSG_RESPONSE_CHAR_NAME_CHECK(sPacketHeader* pPacket);		//[ì§„ì„±] ìœ ì €ì´ë¦„ìœ¼ë¡œ DBì—ì„œ ì¡´ì¬ì—¬ë¶€ì™€ personID ì–»ê¸° => 2008-8-4
+	void DoMsg_DBMSG_RESPONSE_FRIEND_INFO(sPacketHeader* pPacket);			//[ì§„ì„±] ì¹œêµ¬ ì •ë³´ ì–»ê¸°. => 2008-8-6
+	void DoMsg_DBMSG_RESPONSE_GUILD_INFO(sPacketHeader* pPacket);			//[ì§„ì„±] ê¸¸ë“œ ì •ë³´ ì–»ê¸°. => 2008-8-6
+	void DoMsg_DBMSG_RESPONSE_VILLAGE_RESIDENT_INFO(sPacketHeader* pPacket);//[ì§„ì„±] ì£¼ë¯¼ ì •ë³´ ì–»ê¸°. => 2008-8-6
 
 	//-------------------------------------
-	// ½ÃÀü ¿¬Àå ÇÏÁö ¸ø ÇÑ À¯ÀúÀÇ ¾ÆÀÌÅÛ Ã£±â
+	// ì‹œì „ ì—°ì¥ í•˜ì§€ ëª» í•œ ìœ ì €ì˜ ì•„ì´í…œ ì°¾ê¸°
 	//-------------------------------------	
 	void DoMsg_DBMSG_RESPONSE_GET_SAVEUSERITEM(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_GET_SAVEUSERITEMLIST(sPacketHeader* pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_GET_SAVEUSERHORSE(sPacketHeader* pPacket);
 
-	// ¼ÒÈ¯¼ö 
-	void DoMsg_DBMSG_RESPONSE_SETSUMMON(sPacketHeader* pPacket);	// ¼ÒÈ¯¼ö ¼³Á¤ 
-	void DoMsg_DBMSG_RESPONSE_SUMMONREVIVE(sPacketHeader* pPacket);	// ¼ÒÈ¯¼ö ºÎÈ° 
-	void DoMsg_DBMSG_RESPONSE_SUMMONEVOLVE(sPacketHeader* pPacket);	// ¼ÒÈ¯¼ö ÁøÈ­ 
-	void DoMsg_DBMSG_RESPONSE_SUMMONSCROLL(sPacketHeader* pPacket);	// ¼ÒÈ¯¼ö °­È­ 
-	void DoMsg_DBMSG_RESPONSE_SUMMON_STATUSINIT(sPacketHeader* pPacket); // ¼ÒÈ¯¼ö »óÅÂ ÃÊ±âÈ­
-	void DoMsg_DBMSG_RESPONSE_SUMMON_SETAUTOHEAL(sPacketHeader* pPacket); // ¼ÒÈ¯¼ö ÀÚµ¿ È¸º¹ ¼³Á¤
-	void DoMsg_DBMSG_RESPONSE_SUMMONTRADE(sPacketHeader* pPacket); // ¼ÒÈ¯¼ö NPC¿¡°Ô ÆÈ±â ÀÀ´ä
-	void DoMsg_DBMSG_RESPONSE_SUMMON_SLOTIN(sPacketHeader* pPacket); // ¼ÒÈ¯¼ö¸¦ BAse¿¡¼­ Slot¿¡ ³Ö´Â´Ù.
-	void DoMsg_DBMSG_RESPONSE_SUMMON_SLOTOUT(sPacketHeader* pPacket); // SlotÀÇ ¼ÒÈ¯¼ö¸¦ »©³½´Ù,.
+	// ì†Œí™˜ìˆ˜ 
+	void DoMsg_DBMSG_RESPONSE_SETSUMMON(sPacketHeader* pPacket);	// ì†Œí™˜ìˆ˜ ì„¤ì • 
+	void DoMsg_DBMSG_RESPONSE_SUMMONREVIVE(sPacketHeader* pPacket);	// ì†Œí™˜ìˆ˜ ë¶€í™œ 
+	void DoMsg_DBMSG_RESPONSE_SUMMONEVOLVE(sPacketHeader* pPacket);	// ì†Œí™˜ìˆ˜ ì§„í™” 
+	void DoMsg_DBMSG_RESPONSE_SUMMONSCROLL(sPacketHeader* pPacket);	// ì†Œí™˜ìˆ˜ ê°•í™” 
+	void DoMsg_DBMSG_RESPONSE_SUMMON_STATUSINIT(sPacketHeader* pPacket); // ì†Œí™˜ìˆ˜ ìƒíƒœ ì´ˆê¸°í™”
+	void DoMsg_DBMSG_RESPONSE_SUMMON_SETAUTOHEAL(sPacketHeader* pPacket); // ì†Œí™˜ìˆ˜ ìë™ íšŒë³µ ì„¤ì •
+	void DoMsg_DBMSG_RESPONSE_SUMMONTRADE(sPacketHeader* pPacket); // ì†Œí™˜ìˆ˜ NPCì—ê²Œ íŒ”ê¸° ì‘ë‹µ
+	void DoMsg_DBMSG_RESPONSE_SUMMON_SLOTIN(sPacketHeader* pPacket); // ì†Œí™˜ìˆ˜ë¥¼ BAseì—ì„œ Slotì— ë„£ëŠ”ë‹¤.
+	void DoMsg_DBMSG_RESPONSE_SUMMON_SLOTOUT(sPacketHeader* pPacket); // Slotì˜ ì†Œí™˜ìˆ˜ë¥¼ ë¹¼ë‚¸ë‹¤,.
 	
 	
 
 	// Server&DB-Item.cpp
-	// ÀÎº¥¿¡¼­ ¾ÆÀÌÅÛÀ» »ı»êÇÏ¶ó´Â ¿äÃ»¿¡ ÀÀ´ä. 
+	// ì¸ë²¤ì—ì„œ ì•„ì´í…œì„ ìƒì‚°í•˜ë¼ëŠ” ìš”ì²­ì— ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MAKEITEMINV(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_ENCHANTITEMINV(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛÀ» PersonÀÇ ItemPos·Î ³ÖÀ¸¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œì„ Personì˜ ItemPosë¡œ ë„£ìœ¼ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_INPUTITEMTOPERSON(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛÀ» PersonÀÇ ItemPos¿¡¼­ »©¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œì„ Personì˜ ItemPosì—ì„œ ë¹¼ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_OUTPUTITEMFROMPERSON(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛÀ» PersonÀÇ ÇÑ À§Ä¡¿¡¼­ ´Ù¸¥ À§Ä¡·Î ÀÌµ¿ÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œì„ Personì˜ í•œ ìœ„ì¹˜ì—ì„œ ë‹¤ë¥¸ ìœ„ì¹˜ë¡œ ì´ë™í•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MOVEITEM(sPacketHeader* pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_CHANGEITEM(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛÀ» Person¿¡¼­ ´Ù¸¥ Person¿¡°Ô ¿Å±â¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œì„ Personì—ì„œ ë‹¤ë¥¸ Personì—ê²Œ ì˜®ê¸°ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MOVEITEMPERSON(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛÀ» »ç¿ëÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œì„ ì‚¬ìš©í•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_USEITEM(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛ ³»±¸µµ ¼Ò¸ğ¿¡ ´ëÇÑ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œ ë‚´êµ¬ë„ ì†Œëª¨ì— ëŒ€í•œ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_WASTEDURABILITY(sPacketHeader* pPacket);	
-	// ¾ÆÀÌÅÛ ¼ö¸®¿¡ ´ëÇÑ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œ ìˆ˜ë¦¬ì— ëŒ€í•œ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_INVREPAIR(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛÀ» ¹ö¸°´Ù. 
+	// ì•„ì´í…œì„ ë²„ë¦°ë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_DROPITEM(sPacketHeader* pPacket);
-	// ºÎÀû ºÎÂø. . 
+	// ë¶€ì  ë¶€ì°©. . 
 	void DoMsg_DBMSG_RESPONSE_ENCHANT(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛ ¼³Á¤. (´Ù¸ñÀû) 
+	// ì•„ì´í…œ ì„¤ì •. (ë‹¤ëª©ì ) 
 	void DoMsg_DBMSG_RESPONSE_SETITEM(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛ ¾÷±×·¹ÀÌµå ( ÀÏ¹İ -> È£Ç° -> ¸íÇ° -> ½Å±â ) - È¤ºÎ¸® ¿µ°¨ ÀÌ¿ë±ÇÀ» »ç¿ëÇØ¼­.
+	// ì•„ì´í…œ ì—…ê·¸ë ˆì´ë“œ ( ì¼ë°˜ -> í˜¸í’ˆ -> ëª…í’ˆ -> ì‹ ê¸° ) - í˜¹ë¶€ë¦¬ ì˜ê° ì´ìš©ê¶Œì„ ì‚¬ìš©í•´ì„œ.
 	void DoMsg_DBMSG_RESPONSE_UPGRADEITEM(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛ ¼º´É Çâ»ó ( ¾ÆÀÌÅÛÀÇ ¼º´ÉÀ» Çâ»ó ½ÃÅ²´Ù. ³»±¸´Â ±ğÀÌ¸é¼­, Á¦Á¶ ºÎÀûÀ» »ç¿ëÇÏ¸é¼­.. )
+	// ì•„ì´í…œ ì„±ëŠ¥ í–¥ìƒ ( ì•„ì´í…œì˜ ì„±ëŠ¥ì„ í–¥ìƒ ì‹œí‚¨ë‹¤. ë‚´êµ¬ëŠ” ê¹ì´ë©´ì„œ, ì œì¡° ë¶€ì ì„ ì‚¬ìš©í•˜ë©´ì„œ.. )
 	void DoMsg_DBMSG_RESPONSE_PERFORMANCEUPGRADEITEM(sPacketHeader* pPacket);
 
-	void DOMSG_DBMSG_RESPONSE_STARTPERSONALSHOP(sPacketHeader* pPacket);	// °³ÀÎ»óÁ¡À» ½ÃÀÛÇÑ´Ù.
-	void DOMSG_DBMSG_RESPONSE_PERSONALSHOPBUYITEM(sPacketHeader* pPacket);	// °³ÀÎ»óÁ¡¿¡¼­ ¹°Ç°À» ±¸¸ÅÇÑ´Ù.
-	void DOMSG_DBMSG_RESPONSE_PERSONALSHOPSELLITEM(sPacketHeader* pPacket);	// °³ÀÎ»óÁ¡¿¡ ¹°Ç°À» ÆÇ¸ÅÇÑ´Ù.
+	void DOMSG_DBMSG_RESPONSE_STARTPERSONALSHOP(sPacketHeader* pPacket);	// ê°œì¸ìƒì ì„ ì‹œì‘í•œë‹¤.
+	void DOMSG_DBMSG_RESPONSE_PERSONALSHOPBUYITEM(sPacketHeader* pPacket);	// ê°œì¸ìƒì ì—ì„œ ë¬¼í’ˆì„ êµ¬ë§¤í•œë‹¤.
+	void DOMSG_DBMSG_RESPONSE_PERSONALSHOPSELLITEM(sPacketHeader* pPacket);	// ê°œì¸ìƒì ì— ë¬¼í’ˆì„ íŒë§¤í•œë‹¤.
 
-	// ±â°£Á¦ ¾ÆÀÌÅÛ »èÁ¦
+	// ê¸°ê°„ì œ ì•„ì´í…œ ì‚­ì œ
 	//	void DoMsg_DBMSG_RESPONSE_DELETE_LIMITDATEITEM(sPacketHeader* pPacket);
 	//	void DoMsg_DBMSG_RESPONSE_GETLIMITUSEITEM(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SETPREMIUM(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_EXCHANGEITEM(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_OPENTREASUREBOX(sPacketHeader* pPacket);
 
-	//[Áø¼º] °ø°£»óÀÚ¿Í º¸¹°»óÀÚ ±â°£Á¦ ¾ÆÀÌÅÛ »èÁ¦.
+	//[ì§„ì„±] ê³µê°„ìƒìì™€ ë³´ë¬¼ìƒì ê¸°ê°„ì œ ì•„ì´í…œ ì‚­ì œ.
 	void DoMsg_DBMSG_RESPONSE_USE_SPACEBOX_ITEM(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_USE_TREASURE_ITEM(sPacketHeader* pPacket);
 
-	// [¿µÈÆ] ¼ÒÈ¯¼ö ÀåºñÂø¿ë : »ç¶÷¿¡¼­ ¼ÒÈ¯¼ö·Î ÀÌµ¿ÇÑ ¾ÆÀÌÅÛ °á°ú
+	// [ì˜í›ˆ] ì†Œí™˜ìˆ˜ ì¥ë¹„ì°©ìš© : ì‚¬ëŒì—ì„œ ì†Œí™˜ìˆ˜ë¡œ ì´ë™í•œ ì•„ì´í…œ ê²°ê³¼
 	void DoMsg_DBMSG_RESPONSE_SUMMONPUSHITEM(sPacketHeader* pPacket);
-	// [¿µÈÆ] ¼ÒÈ¯¼ö ÀåºñÂø¿ë : ¼ÒÈ¯¼ö¿¡¼­ »ç¶÷¿¡°Ô·Î ÀÌµ¿ÇÑ ¾ÆÀÌÅÛ °á°ú
+	// [ì˜í›ˆ] ì†Œí™˜ìˆ˜ ì¥ë¹„ì°©ìš© : ì†Œí™˜ìˆ˜ì—ì„œ ì‚¬ëŒì—ê²Œë¡œ ì´ë™í•œ ì•„ì´í…œ ê²°ê³¼
 	void DoMsg_DBMSG_RESPONSE_SUMMONPOPITEM(sPacketHeader* pPacket);
-	// [¿µÈÆ] ¼ÒÈ¯¼ö ÀåºñÂø¿ë : ¼ÒÈ¯¼ö ¾ÆÀÌÅÛÀÇ »óÅÂ°¡ º¯°æµÇ¾ú´Ù
+	// [ì˜í›ˆ] ì†Œí™˜ìˆ˜ ì¥ë¹„ì°©ìš© : ì†Œí™˜ìˆ˜ ì•„ì´í…œì˜ ìƒíƒœê°€ ë³€ê²½ë˜ì—ˆë‹¤
 	void DoMsg_DBMSG_RESPONSE_SUMMONITEM_STATUSCHANGE(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_REPAIRITEM(sPacketHeader* pPacket);
 
-	// ¼ö·ÆÀå ( Server&DB-Hunt.cpp )
+	// ìˆ˜ë µì¥ ( Server&DB-Hunt.cpp )
 	void DoMsg_DBMSG_RESPONSE_HUNTMONSTERFIELDLISTADD(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_HUNTMONSTERFIELDLISTDEL(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_HUNTSTORAGEMONSTERIN(sPacketHeader* pPacket);
@@ -3021,7 +3021,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_HUNTLEFTMONSTERSTGIN(sPacketHeader* pPacket);
 
 
-	// Ä£±¸( Server&DB-Friend.cpp )
+	// ì¹œêµ¬( Server&DB-Friend.cpp )
 	void DoMsg_DBMSG_RESPONSE_FRIENDADD(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_FRIENDDEL(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_FRIENDADDLIST(sPacketHeader* pPacket);
@@ -3032,7 +3032,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_FRIENDCHANGEGROUPNAME(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_FRIENDALLLIST(sPacketHeader* pPacket);
 
-	// ÅõÇ¥( Server&DB-Vote.cpp )	
+	// íˆ¬í‘œ( Server&DB-Vote.cpp )	
 	void DoMsg_DBMSG_RESPONSE_VOTEINIT(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_VOTEKINGSELECTION(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_VOTEKINGAGGREGATE(sPacketHeader* pPacket);
@@ -3044,83 +3044,83 @@ public:
 
 
 	// Server&DB-Market.cpp
-	// °´ÁÖ ÁÖ¹®À» DB·Î ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ê°ì£¼ ì£¼ë¬¸ì„ DBë¡œ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_GETMANYMARKETORDER(sPacketHeader* pPacket);
-	// ÁÖ¹® Á¤º¸¸¦ DB¿¡ Ãß°¡ÇÏ¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´äÀ» Ã³¸®ÇÑ´Ù.
+	// ì£¼ë¬¸ ì •ë³´ë¥¼ DBì— ì¶”ê°€í•˜ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µì„ ì²˜ë¦¬í•œë‹¤.
 	void DoMsg_DBMSG_RESPONSE_ORDERMARKET(sPacketHeader* pPacket);
-	// ÁÖ¹® °¡°İ ÀÎÇÏ ¿äÃ» ÀÀ´ä. 
+	// ì£¼ë¬¸ ê°€ê²© ì¸í•˜ ìš”ì²­ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_REDUCEORDERPRICE(sPacketHeader* pPacket);
-	// °´ÁÖ °Å·¡ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ê°ì£¼ ê±°ë˜ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_TRADEMARKET(sPacketHeader* pPacket);
-	// °´ÁÖ °èÁÂ Á¤º¸ ¿äÃ»¿¡  ´ëÇÑ ÀÀ´ä. 
+	// ê°ì£¼ ê³„ì¢Œ ì •ë³´ ìš”ì²­ì—  ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MARKETACCOUNT(sPacketHeader* pPacket);
-	// °´ÁÖ Ã¢°í¿¡¼­ ¾ÆÀÌÅÛÀ» ²¨³»¿À¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ê°ì£¼ ì°½ê³ ì—ì„œ ì•„ì´í…œì„ êº¼ë‚´ì˜¤ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_GETITEMFROMMARKET(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛ °¡°İ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œ ê°€ê²© ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MANYITEMPRICE(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛ °¡°İ ÀúÀå. 
+	// ì•„ì´í…œ ê°€ê²© ì €ì¥. 
 	void DoMsg_DBMSG_RESPONSE_SETITEMPRICE(sPacketHeader* pPacket);
-	// °Å·¡ ¼ö¼ö·á ¼³Á¤ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä 
+	// ê±°ë˜ ìˆ˜ìˆ˜ë£Œ ì„¤ì • ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_SETMARKETFEE(sPacketHeader* pPacket);
 
 
 	// Server&DB-Cityhall.cpp
-	// ¸¶À» ÅõÀÚÀÚ¸®½ºÆ®¸¦ ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ë§ˆì„ íˆ¬ììë¦¬ìŠ¤íŠ¸ë¥¼ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_INVESTLIST(sPacketHeader* pPacket);
-	// ÀÔÈÄº¸ ÇÒ °ÍÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì…í›„ë³´ í•  ê²ƒì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_CANDIDATE(sPacketHeader* pPacket);
-	// ÀÔÈÄº¸ Ãë¼ÒÇÒ °ÍÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì…í›„ë³´ ì·¨ì†Œí•  ê²ƒì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_CANCELCANDIDATE(sPacketHeader* pPacket);
-	// ÀÔÈÄº¸ÀÚ°¡ Æ¯Á¤ ½ÅºĞÀÌ µÇµµ·Ï ÇÒ °ÍÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì…í›„ë³´ìê°€ íŠ¹ì • ì‹ ë¶„ì´ ë˜ë„ë¡ í•  ê²ƒì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_BERANK(sPacketHeader* pPacket);
-	// Æ¯Á¤ PersonÀÇ ½ÅºĞ Á¤º¸¸¦ ¾ò¾î¿À¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// íŠ¹ì • Personì˜ ì‹ ë¶„ ì •ë³´ë¥¼ ì–»ì–´ì˜¤ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_RANKINFO(sPacketHeader* pPacket);
-	// ÀÔÈÄº¸ÀÚ ¸í´ÜÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì…í›„ë³´ì ëª…ë‹¨ì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MANYCANDIDATEINFO(sPacketHeader* pPacket);
-	// ÈÄº¸ÀÚ ¸í´ÜÀ» »èÁ¦ÇÒ °ÍÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// í›„ë³´ì ëª…ë‹¨ì„ ì‚­ì œí•  ê²ƒì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_DELCANDIDATE(sPacketHeader* pPacket);
-	// ½ÅºĞÁ÷¿¡¼­ »çÀÓÇÑ´Ù´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì‹ ë¶„ì§ì—ì„œ ì‚¬ì„í•œë‹¤ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_RESIGN(sPacketHeader* pPacket);
-	// ½ÅºĞÁ¤º¸ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì‹ ë¶„ì •ë³´ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MANYRANK(sPacketHeader* pPacket);
-	// ½ÅºĞÁ¤º¸ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì‹ ë¶„ì •ë³´ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_GET_SYSTEMBUYITEMNOWMONEY(sPacketHeader* pPacket);
 
 
 	void DoMsg_DBMSG_RESPONSE_PROFITTOCAPITALFUND(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_CHANGECITYHALLPROFITMONEY(sPacketHeader* pPacket);
 
-	// ±âºÎÇÏ±â
+	// ê¸°ë¶€í•˜ê¸°
 	void DoMsg_DBMSG_RESPONSE_DONATEVILLAGEMONEY(sPacketHeader* pPacket);
-	// ±âºÎÀÚ ¸ñ·Ïº¸±â
+	// ê¸°ë¶€ì ëª©ë¡ë³´ê¸°
 	void DoMsg_DBMSG_RESPONSE_DONATEMEMBERLIST(sPacketHeader* pPacket);
 
-	// ¸¸µé±â ÀÌº¥Æ® Àç·á ³Ö±â
+	// ë§Œë“¤ê¸° ì´ë²¤íŠ¸ ì¬ë£Œ ë„£ê¸°
 	void DoMsg_DBMSG_RESPONSE_EVENT_INSERTMATERIAL(sPacketHeader* pPacket);
-	// ¸¸µé±â ÀÌº¥Æ® Àç·á ÇöÀç Á¤º¸
+	// ë§Œë“¤ê¸° ì´ë²¤íŠ¸ ì¬ë£Œ í˜„ì¬ ì •ë³´
 	void DoMsg_DBMSG_RESPONSE_EVENT_MATERIALLIST(sPacketHeader* pPacket);
-	// ¸¸µé±â ÀÌº¥Æ® ¿Ï¼º Ã³¸®
+	// ë§Œë“¤ê¸° ì´ë²¤íŠ¸ ì™„ì„± ì²˜ë¦¬
 	void DoMsg_DBMSG_RESPONSE_EVENT_MATERIALCOMPLETE(sPacketHeader* pPacket);
 
-	// ÁÖ¹Î µî·Ï ½ÅÃ»¿¡ ´ëÇÑ ÀÀ´ä 
+	// ì£¼ë¯¼ ë“±ë¡ ì‹ ì²­ì— ëŒ€í•œ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_APPLYRESIDENT(sPacketHeader* pPacket);
 
-	// ÁÖ¹Î µî·Ï ½ÅÃ»ÀÚ ¸®½ºÆ® ÀÀ´ä 
+	// ì£¼ë¯¼ ë“±ë¡ ì‹ ì²­ì ë¦¬ìŠ¤íŠ¸ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_GETRESIDENTAPPLYERLIST(sPacketHeader* pPacket);
 
-	// ÁÖ¹Î ¸®½ºÆ® ÀÀ´ä 
+	// ì£¼ë¯¼ ë¦¬ìŠ¤íŠ¸ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_GETRESIDENTLIST(sPacketHeader* pPacket);
 
-	// ÁÖ¹Î µî·Ï Çã°¡ ÀÀ´ä 
+	// ì£¼ë¯¼ ë“±ë¡ í—ˆê°€ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_BERESIDENT(sPacketHeader* pPacket);
 
-	// ÁÖ¹Î µî·Ï ½ÅÃ» Ãë¼Ò ¹× ÁÖ¹Î µî·Ï ÇØÁö ÀÀ´ä 
+	// ì£¼ë¯¼ ë“±ë¡ ì‹ ì²­ ì·¨ì†Œ ë° ì£¼ë¯¼ ë“±ë¡ í•´ì§€ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_CANCELRESIDENT(sPacketHeader* pPacket);
 
-	// ÁÖ¹Î »ó¼¼ Á¤º¸ ÀÀ´ä 
+	// ì£¼ë¯¼ ìƒì„¸ ì •ë³´ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_GETRESIDENTINFO(sPacketHeader* pPacket);
 
-	// ÁÖ¹Î Á¡¼ö ºÎ¿© ÀÀ´ä 
+	// ì£¼ë¯¼ ì ìˆ˜ ë¶€ì—¬ ì‘ë‹µ 
 	void DoMsg_DBMSG_RESPONSE_SETRESIDENTSCORE(sPacketHeader* pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_RESIDENTSHARE( sPacketHeader* pPacket );
@@ -3128,50 +3128,50 @@ public:
 	void DoMsg_DBMSG_RESPONSE_SETVILLAGEMARK( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_SETVILLAGEMAP( sPacketHeader* pPacket );
 
-	// ÀÎ½ºÅÏ½º ´øÀü ÀÌÀÍ±İ
+	// ì¸ìŠ¤í„´ìŠ¤ ë˜ì „ ì´ìµê¸ˆ
 	void DoMsg_DBMSG_RESPONSE_SETINSTANCEPROFIT_VILLAGE(sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_CHANGE_INSTANCEPROFIT(sPacketHeader* pPacket );
 
 	// Server&DB-House.cpp
-	// ½ÃÀü °è¾à Á¶°ÇÀ» ¼³Á¤ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì‹œì „ ê³„ì•½ ì¡°ê±´ì„ ì„¤ì •í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_CHANGEHOUSECONTRACT(sPacketHeader* pPacket);
-	// ´ÜÀ§ ½ÃÀü Á¤º¸¸¦ ¾ò¾î¿Ã °ÍÀ» ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ë‹¨ìœ„ ì‹œì „ ì •ë³´ë¥¼ ì–»ì–´ì˜¬ ê²ƒì„ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MANYHOUSEUNIT(sPacketHeader* pPacket);
-	// ÀÓÂ÷ Èñ¸ÁÀÚ ¸í´Ü ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì„ì°¨ í¬ë§ì ëª…ë‹¨ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_GETHOUSEAPPLYERLIST(sPacketHeader* pPacket);
-	// ÀÓÂ÷ ½ÅÃ»À» Á¦ÃâÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä.
+	// ì„ì°¨ ì‹ ì²­ì„ ì œì¶œí•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ.
 	void DoMsg_DBMSG_RESPONSE_HOUSERENTAPPLY(sPacketHeader* pPacket);
-	// ÀÓÂ÷ ½ÅÃ» Ãë¼Ò ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä.
+	// ì„ì°¨ ì‹ ì²­ ì·¨ì†Œ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ.
 	void DoMsg_DBMSG_RESPONSE_HOUSERENTAPPLYCANCEL(sPacketHeader* pPacket);
-	// ÀÓ´ë Çã°¡¸¦ Á¦ÃâÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä.
+	// ì„ëŒ€ í—ˆê°€ë¥¼ ì œì¶œí•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ.
 	void DoMsg_DBMSG_RESPONSE_HOUSERENT(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛÀ» ÀÎº¥¿¡¼­ Ã¢°í·Î ¿Å±â´Â°Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œì„ ì¸ë²¤ì—ì„œ ì°½ê³ ë¡œ ì˜®ê¸°ëŠ”ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MOVEITEMINVTOSTG(sPacketHeader* pPacket);
-	// ¾ÆÀÌÅÛÀ» Ã¢°í¿¡¼­ ÀÎº¥À¸·Î ¿Å±â´Â°Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì•„ì´í…œì„ ì°½ê³ ì—ì„œ ì¸ë²¤ìœ¼ë¡œ ì˜®ê¸°ëŠ”ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_MOVEITEMSTGTOINV(sPacketHeader* pPacket);
-	// Ã¢°íÀÇ Æ¯Á¤ À§Ä¡¿¡ ÀÖ´Â ¾ÆÀÌÅÛ Á¤º¸¸¦ ¿äÃ»ÇÑ °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// ì°½ê³ ì˜ íŠ¹ì • ìœ„ì¹˜ì— ìˆëŠ” ì•„ì´í…œ ì •ë³´ë¥¼ ìš”ì²­í•œ ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_GETHOUSESTGPOS(sPacketHeader* pPacket);
-	// ÀÓÂ÷ Èñ¸ÁÀÚ¸¦ ¸ğµÎ »èÁ¦ÇÑ´Ù. 
+	// ì„ì°¨ í¬ë§ìë¥¼ ëª¨ë‘ ì‚­ì œí•œë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_DELHOUSEAPPLYER(sPacketHeader* pPacket);
-	// ÀÓ´ë·á¸¦ ÁöºÒÇÑ´Ù. 
+	// ì„ëŒ€ë£Œë¥¼ ì§€ë¶ˆí•œë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_PAYRENTFEE(sPacketHeader* pPacket);
-	// ½ÃÀüÀ» È¸¼öÇÑ´Ù 
+	// ì‹œì „ì„ íšŒìˆ˜í•œë‹¤ 
 	void DoMsg_DBMSG_RESPONSE_RECALLHOUSE(sPacketHeader* pPacket);
-	// ½ÃÀü¿¡ ¸¶±¸°£ »ı¼º
+	// ì‹œì „ì— ë§ˆêµ¬ê°„ ìƒì„±
 	void DoMsg_DBMSG_RESPONSE_HOUSEUNITSTABLECREATE(sPacketHeader* pPacket);
-	// ½ÃÀü¿¡ ¸»À» ³Ö´Â´Ù.
+	// ì‹œì „ì— ë§ì„ ë„£ëŠ”ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_HOUSEUNITHORSEIN(sPacketHeader* pPacket);
-	// ½ÃÀü¿¡¼­ ¸»À» »«´Ù.
+	// ì‹œì „ì—ì„œ ë§ì„ ëº€ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_HOUSEUNITHORSEOUT(sPacketHeader* pPacket);
-	// ½ÃÀü¿¡ ¸» Á¤º¸¸¦ ¾÷µ¥ÀÌÆ® ÇÑ´Ù.
+	// ì‹œì „ì— ë§ ì •ë³´ë¥¼ ì—…ë°ì´íŠ¸ í•œë‹¤.
 	void DoMsg_DBMSG_RESPONSE_HOUSEUNITHORSEINFOSET(sPacketHeader* pPacket);
-	// ½ÃÀü¿¡ ÀÖ´Â ¸»ÀÌ ¸ÔÀÌ¸¦ ¸Ô´Â´Ù.
+	// ì‹œì „ì— ìˆëŠ” ë§ì´ ë¨¹ì´ë¥¼ ë¨¹ëŠ”ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_HOUSEUNITHORSEEATFOOD(sPacketHeader* pPacket);
-	// ½ÃÀü¿¡ °í¹°»ó »ı¼º
+	// ì‹œì „ì— ê³ ë¬¼ìƒ ìƒì„±
 	void DoMsg_DBMSG_RESPONSE_HOUSEUNITUSEDGOODSBUILDINGCREATE(sPacketHeader* pPacket);
-	// °í¹°¿¡¼­ ¾ÆÀÌÅÛ »Ì¾Æ³¿
+	// ê³ ë¬¼ì—ì„œ ì•„ì´í…œ ë½‘ì•„ëƒ„
 	void DoMsg_DBMSG_RESPONSE_HOUSEUNITMAKEITEMFROMUSEDGOODS(sPacketHeader* pPacket);
-	// Ã¢°í ÀÌ¸§ º¯°æ
+	// ì°½ê³  ì´ë¦„ ë³€ê²½
 	void DoMsg_DBMSG_RESPONSE_CHANGEHOUSEUNITNAME(sPacketHeader* pPacket);
 
 	//----------------------------------------------------------------------
@@ -3183,7 +3183,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_NEWSCHATADDMISSION(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_NOLIMITTICKET_WARP(sPacketHeader* pPacket);
 	
-	// ¸ñÇ¥ Áö¿ª À¸·Î ¹Ù·Î ÀÌµ¿ ÇÑ´Ù 
+	// ëª©í‘œ ì§€ì—­ ìœ¼ë¡œ ë°”ë¡œ ì´ë™ í•œë‹¤ 
 	void DoMsg_DBMSG_RESPONSE_WARP_TARGETWORLD(sPacketHeader* pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_GET_SEL_PGLIST(sPacketHeader* pPacket);
@@ -3198,7 +3198,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_ITEMMALL_GIFTITEM_FORXNOTI(sPacketHeader* pPacket);
 	//void DoMsg_DBMSG_RESPONSE_GET_PRESENT_ITEMDATA(sPacketHeader* pPacket);
 	//--------------------------------------------------------------------
-	// »ı»ê, Server&DB-Agriculture.cpp
+	// ìƒì‚°, Server&DB-Agriculture.cpp
 	//--------------------------------------------------------------------
 	void DoMsg_DBMSG_RESPONSE_AGRICULTUREGETPRODUCTS(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_AGRICULTUREPAYMONEYFORRENTLAND(sPacketHeader* pPacket);
@@ -3206,7 +3206,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_EXPIREDAGRICULTERLEASE(sPacketHeader* pPacket);
 
 	//--------------------------------------------------------------------
-	// ³¬½Ã, Server&DB-Fishing.cpp
+	// ë‚šì‹œ, Server&DB-Fishing.cpp
 	//--------------------------------------------------------------------
 	void DoMsg_DBMSG_RESPONSE_FISHINGDECREASETOOLDURABILITY(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_FISHINGGETMARINEPRODUCTS(sPacketHeader* pPacket);
@@ -3215,18 +3215,18 @@ public:
 
 
 	// Server&DB-NPC.cpp
-	// NPC¿¡°Ô ÆÇ¸ÅÇÒ °ÍÀ» ¿äÃ»ÇÏ´Â °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// NPCì—ê²Œ íŒë§¤í•  ê²ƒì„ ìš”ì²­í•˜ëŠ” ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_SELLNPC(sPacketHeader* pPacket);
-	// NPC¿¡°Ô¼­ ±¸ÀÔÇÒ °ÍÀ» ¿äÃ»ÇÏ´Â °Í¿¡ ´ëÇÑ ÀÀ´ä. 
+	// NPCì—ê²Œì„œ êµ¬ì…í•  ê²ƒì„ ìš”ì²­í•˜ëŠ” ê²ƒì— ëŒ€í•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_BUYNPC(sPacketHeader* pPacket);
 
 	// Server&DB-Village.cpp
-	// ¸¶À» °Ç¹° Á¤º¸ ¿äÃ». 
+	// ë§ˆì„ ê±´ë¬¼ ì •ë³´ ìš”ì²­. 
 	void DoMsg_DBMSG_RESPONSE_GETSTRUCTUREINFO(sPacketHeader* pPacket);
 
 
 	//-----------------------------------------------------------
-	// ¸¶À» Á¤º¸  ( ¼±ÀüÆ÷°í ¸¶À», 
+	// ë§ˆì„ ì •ë³´  ( ì„ ì „í¬ê³  ë§ˆì„, 
 	//-----------------------------------------------------------
 	void DoMsg_DBMSG_RESPONSE_GETVILLAGEINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_DECLAREWAR( sPacketHeader* pPacket );
@@ -3247,7 +3247,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_SETVILLAGEWAR_RESULT(sPacketHeader* pPacket);
 
 	//-----------------------------------------------------------
-	// ÁÖÁÖÃÑÈ¸
+	// ì£¼ì£¼ì´íšŒ
 	//-----------------------------------------------------------
 	void DoMsg_DBMSG_RESPONSE_GENERALMEETING_INFO( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_CHIEF( sPacketHeader* pPacket );
@@ -3257,10 +3257,10 @@ public:
 
 	void DoMsg_DBMSG_RESPONSE_GENERALMEETING_SETVOTERSTATE( sPacketHeader* pPacket );
 
-	void DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_ON_OFF( sPacketHeader* pPacket );		//[Ãß°¡ : È²Áø¼º 2008. 2. 21 => ÁÖÁÖÃÑÈ¸ ¹ßµ¿ ¼³Á¤ ¸¶À» °ü·Ã Ã³¸®ÇÔ¼ö DB->S ]
-	void DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_ON_OFF_LIST( sPacketHeader* pPacket );	//[Ãß°¡ : È²Áø¼º 2008. 4. 11 => ÁÖÁÖÃÑÈ¸ ¹ßµ¿ ¼³Á¤ ¸®½ºÆ® ¾ò±â DB->S ]
+	void DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_ON_OFF( sPacketHeader* pPacket );		//[ì¶”ê°€ : í™©ì§„ì„± 2008. 2. 21 => ì£¼ì£¼ì´íšŒ ë°œë™ ì„¤ì • ë§ˆì„ ê´€ë ¨ ì²˜ë¦¬í•¨ìˆ˜ DB->S ]
+	void DoMsg_DBMSG_RESPONSE_GENERALMEETING_SUGGEST_ON_OFF_LIST( sPacketHeader* pPacket );	//[ì¶”ê°€ : í™©ì§„ì„± 2008. 4. 11 => ì£¼ì£¼ì´íšŒ ë°œë™ ì„¤ì • ë¦¬ìŠ¤íŠ¸ ì–»ê¸° DB->S ]
 	//-----------------------------------------------------------
-	// ÁÖ½Ä °ø¸ğ
+	// ì£¼ì‹ ê³µëª¨
 	//-----------------------------------------------------------
 	void DoMsg_DBMSG_RESPONSE_GETSTOCKOFFERINGINFO( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_SETSTOCKOFFERING( sPacketHeader* pPacket );
@@ -3276,30 +3276,30 @@ public:
 
 	//#if defined(_CITYHALL_BANKRUPTCY)
 	//-----------------------------------------------------------
-	// »ó´Ü ÆÄ»ê °ü·Ã
+	// ìƒë‹¨ íŒŒì‚° ê´€ë ¨
 	//-----------------------------------------------------------
 	void DoMsg_DBMSG_RESPONSE_CITYHALL_STATE_CHANGED( sPacketHeader* pPacket );
 
-	////¸¶À»ÀÌ ÆÄ»êÇÏ¿© ÃÊ±âÈ­ ÇÑ´Ù.
-	//// ÆÄ»ê ÈÄ ¸¶À» ¿©·¯ Á¤º¸ ÃÊ±âÈ­´Â ¼­¹ö Á¡°Ë½Ã ¼öÀÛ¾÷À¸·Î ÇÑ´Ù.
+	////ë§ˆì„ì´ íŒŒì‚°í•˜ì—¬ ì´ˆê¸°í™” í•œë‹¤.
+	//// íŒŒì‚° í›„ ë§ˆì„ ì—¬ëŸ¬ ì •ë³´ ì´ˆê¸°í™”ëŠ” ì„œë²„ ì ê²€ì‹œ ìˆ˜ì‘ì—…ìœ¼ë¡œ í•œë‹¤.
 	//void DoMsg_DBMSG_RESPONSE_VILLAGE_INITIALIZATION( sPacketHeader* pPacket );
 	//#endif
 
 	// Server&DB-RealEstate.cpp
-	// ºÎµ¿»ê °è¾àÀ» ¿¬ÀåÇÑ´Ù. 
+	// ë¶€ë™ì‚° ê³„ì•½ì„ ì—°ì¥í•œë‹¤. 
 	void DoMsg_DBMSG_RESPONSE_EXTENDCONTRACT(sPacketHeader* pPacket);
 
 	//---------------------------------------------
 	// Server&DB-System.cpp
 	//---------------------------------------------
-	// °ÔÀÓ½ÃÀÛ¿¡ ´ëÇÑ Á¤º¸¸¦ ¾ò¾î¿Â´Ù.
+	// ê²Œì„ì‹œì‘ì— ëŒ€í•œ ì •ë³´ë¥¼ ì–»ì–´ì˜¨ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_STARTGAME(sPacketHeader* pPacket);
-	// ½Ã°£À» ¾ò¾î¿À¶ó´Â ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä
+	// ì‹œê°„ì„ ì–»ì–´ì˜¤ë¼ëŠ” ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ
 	void DoMsg_DBMSG_RESPONSE_GETTIME(sPacketHeader* pPacket);
-	// ½Ã°£À» ÀúÀåÇÏ¶ó´Â  ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä
+	// ì‹œê°„ì„ ì €ì¥í•˜ë¼ëŠ”  ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ
 	void DoMsg_DBMSG_RESPONSE_SETTIME(sPacketHeader* pPacket);
 
-	// Æ¯Á¤ ·¹º§ ¹üÀ§ »ç¿ëÀÚ¿¡°Ô ¿ªÂüÀ¸·Î ¹°Ç° º¸³»±â
+	// íŠ¹ì • ë ˆë²¨ ë²”ìœ„ ì‚¬ìš©ìì—ê²Œ ì—­ì°¸ìœ¼ë¡œ ë¬¼í’ˆ ë³´ë‚´ê¸°
 	void DoMsg_DBMSG_RESPONSE_MASTERGIVEITEM(sPacketHeader *pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_GIVEITEM(sPacketHeader *pPacket);
@@ -3314,7 +3314,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_WENNYOLDMAN_MOVEITEMSTGTOINV(sPacketHeader *pPacket);
 	void DoMsg_DBMSG_RESPONSE_WENNYOLDMAN_INVENTORYLIST(sPacketHeader *pPacket);
 
-	// À°Á¶ 
+	// ìœ¡ì¡° 
 	void DoMsg_DBMSG_RESPONSE_GETBYUNGZOINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_GETGONGZOINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_GETHYUNGZOINFO(sPacketHeader* pPacket);
@@ -3334,16 +3334,16 @@ public:
 
 	void DoMsg_DBMSG_RESPONSE_SETGOONZUFINANCES(sPacketHeader* pPacket);
 
-	void DoMsg_DBMSG_RESPONSE_GETANGELAPPLYERLIST(sPacketHeader* pPacket); // ¼öÈ£Ãµ»ç ½ÅÃ»ÀÚ ¸ñ·Ï
-	void DoMsg_DBMSG_RESPONSE_GETANGELLIST(sPacketHeader* pPacket); // ¼öÈ£Ãµ»ç ¸ñ·Ï
-	void DoMsg_DBMSG_RESPONSE_SETANGELAPPLYER(sPacketHeader* pPacket); // ¼öÈ£Ãµ»ç ½ÅÃ»
-	void DoMsg_DBMSG_RESPONSE_SETANGEL(sPacketHeader* pPacket); // ¼öÈ£Ãµ»ç ÀÓ¸í
+	void DoMsg_DBMSG_RESPONSE_GETANGELAPPLYERLIST(sPacketHeader* pPacket); // ìˆ˜í˜¸ì²œì‚¬ ì‹ ì²­ì ëª©ë¡
+	void DoMsg_DBMSG_RESPONSE_GETANGELLIST(sPacketHeader* pPacket); // ìˆ˜í˜¸ì²œì‚¬ ëª©ë¡
+	void DoMsg_DBMSG_RESPONSE_SETANGELAPPLYER(sPacketHeader* pPacket); // ìˆ˜í˜¸ì²œì‚¬ ì‹ ì²­
+	void DoMsg_DBMSG_RESPONSE_SETANGEL(sPacketHeader* pPacket); // ìˆ˜í˜¸ì²œì‚¬ ì„ëª…
 
-	void DoMsg_DBMSG_RESPONSE_GETPOLICELIST(sPacketHeader* pPacket);	// Æ÷±³ ¸ñ·Ï
-	void DoMsg_DBMSG_RESPONSE_SETPOLICE(sPacketHeader* pPacket);		// Æ÷±³ ÀÓ¸í
+	void DoMsg_DBMSG_RESPONSE_GETPOLICELIST(sPacketHeader* pPacket);	// í¬êµ ëª©ë¡
+	void DoMsg_DBMSG_RESPONSE_SETPOLICE(sPacketHeader* pPacket);		// í¬êµ ì„ëª…
 
-	void DoMsg_DBMSG_RESPONSE_GETCRIMINALLIST(sPacketHeader* pPacket);	// ÇöÇà¹ü ¸ñ·Ï
-	void DoMsg_DBMSG_RESPONSE_SETCRIMINAL(sPacketHeader* pPacket);		// ÇöÇà¹ü °í¹ß
+	void DoMsg_DBMSG_RESPONSE_GETCRIMINALLIST(sPacketHeader* pPacket);	// í˜„í–‰ë²” ëª©ë¡
+	void DoMsg_DBMSG_RESPONSE_SETCRIMINAL(sPacketHeader* pPacket);		// í˜„í–‰ë²” ê³ ë°œ
 
 	void DoMsg_DBMSG_RESPONSE_GETCHANGEDNAME(sPacketHeader* pPacket);
 
@@ -3353,11 +3353,11 @@ public:
 	void DoMsg_DBMSG_RESPONSE_GETWARRANKINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SETWARRANKINFO(sPacketHeader* pPacket);
 
-	// »ç¿ëÀÚ ·Î±×ÀÎ Çã¿ë/Á¦ÇÑ ÀÀ´ä. 
+	// ì‚¬ìš©ì ë¡œê·¸ì¸ í—ˆìš©/ì œí•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_BLOCK(sPacketHeader* pPacket);
-	// Æ¯Á¤ »ç¿ëÀÚ ·Î±×ÀÎ Çã¿ë/Á¦ÇÑ ÀÀ´ä. 
+	// íŠ¹ì • ì‚¬ìš©ì ë¡œê·¸ì¸ í—ˆìš©/ì œí•œ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_BLOCKUSER(sPacketHeader* pPacket);
-	// »ç¿ëÀÚ °£´Ü Á¤º¸ ÀÀ´ä. 
+	// ì‚¬ìš©ì ê°„ë‹¨ ì •ë³´ ì‘ë‹µ. 
 	void DoMsg_DBMSG_RESPONSE_USERCHARINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_USERCHARITEMINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_USERCHARITEMINFO2(sPacketHeader* pPacket);
@@ -3366,53 +3366,53 @@ public:
 	void DoMsg_DBMSG_RESPONSE_ACCOUNTINFOFORHANXNOTI(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_CHARINFOFORHANXNOTI(sPacketHeader* pPacket);
 	
-	// ¸ÊÅ¸ÀÔ Åëº¸. 
+	// ë§µíƒ€ì… í†µë³´. 
 	void DoMsg_DBMSG_RESPONSE_MAPTYPEINFO(sPacketHeader* pPacket);
-	// ¸¶À» ÀÌµ¿ Çã°¡ Åëº¸ 
+	// ë§ˆì„ ì´ë™ í—ˆê°€ í†µë³´ 
 	void DoMsg_DBMSG_RESPONSE_WARPVILLAGE(sPacketHeader* pPacket);
-	// Æ¯Á¤ »ç¿ëÀÚ¸¦ °¨¿ÁÀ¸·Î º¸³½´Ù
+	// íŠ¹ì • ì‚¬ìš©ìë¥¼ ê°ì˜¥ìœ¼ë¡œ ë³´ë‚¸ë‹¤
 	void DoMsg_DBMSG_RESPONSE_PRISONUSER(sPacketHeader* pPacket);
 
-	// °³ÀÎ °Å·¡ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä.
+	// ê°œì¸ ê±°ë˜ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ.
 	void DoMsg_DBMSG_RESPONSE_PRIVATETRADE(sPacketHeader* pPacket);
 
-	// ¿î¿µÀÚ°¡ »ç¿ëÀÚÀÇ ·Î±×¸¦ ¿äÃ»ÇÑ´Ù.
+	// ìš´ì˜ìê°€ ì‚¬ìš©ìì˜ ë¡œê·¸ë¥¼ ìš”ì²­í•œë‹¤.
 	void DoMsg_DBLOGMSG_RESPONSE_PERSONAL_LOG(sPacketHeader* pPacket);
 
-	// ¿î¿µÀÚ°¡ 6Á¶ ¹× ±ºÁÖ¸¦ ÀÓ¸íÇß´Ù.
+	// ìš´ì˜ìê°€ 6ì¡° ë° êµ°ì£¼ë¥¼ ì„ëª…í–ˆë‹¤.
 	void DoMsg_DBMSG_RESPONSE_SETMINISTER(sPacketHeader* pPacket);
 
-	// ±ºÁÖ°¡ ÅğÃâ ¸¶À»À» ¼³Á¤Çß´Ù.
+	// êµ°ì£¼ê°€ í‡´ì¶œ ë§ˆì„ì„ ì„¤ì •í–ˆë‹¤.
 	void DoMsg_DBMSG_RESPONSE_SETLIQUIDATION(sPacketHeader* pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_SETBONUSTIME(sPacketHeader* pPacket);
 
-	// °¡Â÷ »óÇ° ±¸¸Å
+	// ê°€ì°¨ ìƒí’ˆ êµ¬ë§¤
 
 	void DoMsg_DBMSG_RESPONSE_GACHABUY(sPacketHeader* pPacket);
 
 
 	// Server&DB-NPC.cpp
-	// ±³¿ª »óÀÎ NPC ÀÇ Á¤º¸¸¦ DB¿¡ ÀúÀåÇÑ´Ù.
+	// êµì—­ ìƒì¸ NPC ì˜ ì •ë³´ë¥¼ DBì— ì €ì¥í•œë‹¤.
 	void DoMsg_DBMSG_RESPONSE_SETFOREIGNMERCHANTNPCINFO( sPacketHeader* pPacket );
-	// ±³¿ª »óÀÎ NPC ÀÇ Á¤º¸¸¦ DB·Î ºÎÅÍ ¹Ş¾Æ¿Â´Ù.
+	// êµì—­ ìƒì¸ NPC ì˜ ì •ë³´ë¥¼ DBë¡œ ë¶€í„° ë°›ì•„ì˜¨ë‹¤.
 	void DoMsg_DBMSG_RESPONSE_GETFOREIGNMERCHANTNPCINFO( sPacketHeader* pPacket );
-	// ±³¿ª »óÀÎ NPC °¡ Ä³½¬ ¾ÆÀÌÅÛ ±¸ÀÔ
+	// êµì—­ ìƒì¸ NPC ê°€ ìºì‰¬ ì•„ì´í…œ êµ¬ì…
 	void DoMsg_DBMSG_RESPONSE_FOREIGNMERCHANTBUYCASHITEM( sPacketHeader* pPacket );
-	// ÃßÃµ Æ÷ÀÎÆ®·Î ¾ÆÀÌÅÛ ±¸ÀÔ
+	// ì¶”ì²œ í¬ì¸íŠ¸ë¡œ ì•„ì´í…œ êµ¬ì…
 	void DoMsg_DBMSG_RESPONSE_BUYRECOMMANDPRODUCT(sPacketHeader* pPacket );
-	// ÀÚ½ÅÀ» ÃßÃµÀÎÀ¸·Î µî·ÏÇÑ »ç¶÷µéÀÇ ¸ñ·ÏÀ» °¡Á®¿È
+	// ìì‹ ì„ ì¶”ì²œì¸ìœ¼ë¡œ ë“±ë¡í•œ ì‚¬ëŒë“¤ì˜ ëª©ë¡ì„ ê°€ì ¸ì˜´
 	void DoMsg_DBMSG_RESPONSE_RECOMMANDPOINTLIST(sPacketHeader* pPacket );
-	// ¸¶À» ÆÄ»êÀ» ½ÃÀÛÇÑ´Ù.
+	// ë§ˆì„ íŒŒì‚°ì„ ì‹œì‘í•œë‹¤.
 	void DoMsg_DBMSG_RESPONSE_VILLAGEBANKRUPTCY(sPacketHeader* pPacket );
 
 
 	// Server&DB-TradeMerchant.cpp
-	// ¹«¿ª »óÀÎ NCP ÀÇ ±âº» Á¤º¸¸¦ DB¿¡ ÀúÀåÇÑ´Ù.
+	// ë¬´ì—­ ìƒì¸ NCP ì˜ ê¸°ë³¸ ì •ë³´ë¥¼ DBì— ì €ì¥í•œë‹¤.
 	void DoMsg_DBMSG_RESPONSE_TRADEMERCHANTSET( sPacketHeader* pPacket );
-	// ¹«¿ª »óÀÎ¿¡°Ô ¾ÆÀÌÅÛÀ» ÆÇ¸ÅÇÑ´Ù. ( ¹«¿ª »óÀÎ ÀÔÀå¿¡¼­´Â ±¸ÀÔ )
+	// ë¬´ì—­ ìƒì¸ì—ê²Œ ì•„ì´í…œì„ íŒë§¤í•œë‹¤. ( ë¬´ì—­ ìƒì¸ ì…ì¥ì—ì„œëŠ” êµ¬ì… )
 	void DoMsg_DBMSG_RESPONSE_TRADEMERCHANTBUYITEMFROMPERSON( sPacketHeader* pPacket );
-	// ¹«¿ª »óÀÎÀÌ ¸»À» ±¸ÀÔÇÑ´Ù.
+	// ë¬´ì—­ ìƒì¸ì´ ë§ì„ êµ¬ì…í•œë‹¤.
 	void DoMsg_DBMSG_RESPONSE_TRADEMERCHANTBUYHORSEFROMPERSON( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_TRADEMERCHANTBUYITEM( sPacketHeader* pPacket );
 
@@ -3441,50 +3441,50 @@ public:
 	void DoMsg_DBMSG_RESPONSE_WORLDPASSPORT_SET(sPacketHeader*pPacket);
 	void DoMsg_DBMSG_RESPONSE_WORLDPASSPORT_EXTEND(sPacketHeader*pPacket);
 
-	// ±¹°¡ Á¤º¸ ÀÔ·Â
+	// êµ­ê°€ ì •ë³´ ì…ë ¥
 	void DoMsg_DBMSG_RESPONSE_SETCOUNTRY( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_SETSHOWCOUNTRY( sPacketHeader* pPacket );
 	
-	// ÇªÄ¡ÄÚ¹Ì º¸¿©ÁÖ±â ¾Èº¸¿©ÁÖ±â
+	// í‘¸ì¹˜ì½”ë¯¸ ë³´ì—¬ì£¼ê¸° ì•ˆë³´ì—¬ì£¼ê¸°
 	void DoMsg_DBMSG_RESPONSE_SETSHOWPUCHIKOMI( sPacketHeader* pPacket );
 
-	//fp Áõ°¡ ¿î¿µÀÚ ¸í·É¾î
+	//fp ì¦ê°€ ìš´ì˜ì ëª…ë ¹ì–´
 	void DoMsg_DBMSG_RESPONSE_GIVEFP( sPacketHeader* pPacket);
 
-	// ¹öÇÁ Ãß°¡/»èÁ¦
+	// ë²„í”„ ì¶”ê°€/ì‚­ì œ
 	void DoMsg_DBMSG_RESPONSE_ADDBUF( sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_DELETEBUF( sPacketHeader* pPacket);
 
-	// ½º½Â Á¡¼ö ¾÷µ¥ÀÌÆ®
+	// ìŠ¤ìŠ¹ ì ìˆ˜ ì—…ë°ì´íŠ¸
 	void DoMsg_DBMSG_RESPONSE_SETTEACHERPOINT( sPacketHeader* pPacket);
-	// ½º½Â Á¡¼ö·Î ¾ÆÀÌÅÛ ¾ò±â
+	// ìŠ¤ìŠ¹ ì ìˆ˜ë¡œ ì•„ì´í…œ ì–»ê¸°
 	void DoMsg_DBMSG_RESPONSE_GETITEM_FROM_TEACHERPOINT( sPacketHeader* pPacket);
-	// ½º½ÂÀÌ Á¦ÀÚ¿ÍÀÇ °ü°è¸¦ ²÷´Â´Ù
+	// ìŠ¤ìŠ¹ì´ ì œìì™€ì˜ ê´€ê³„ë¥¼ ëŠëŠ”ë‹¤
 	void DoMsg_DBMSG_RESPONSE_RENOUNCEPUPIL( sPacketHeader* pPacket);
-	// Á¦ÀÚ°¡ ½º½Â·¹º§À» Ãß¿ùÇß´Â°¡?
+	// ì œìê°€ ìŠ¤ìŠ¹ë ˆë²¨ì„ ì¶”ì›”í–ˆëŠ”ê°€?
 	void DoMsg_DBMSG_RESPONSE_OVERTAKETEACHERLEVEL( sPacketHeader* pPacket);
 
-	// PVP°á°ú
+	// PVPê²°ê³¼
 	void DoMsg_DBMSG_RESPONSE_PVPRESULT( sPacketHeader* pPacket);
 	
-	// Åë°è ÃÊ±âÈ­
+	// í†µê³„ ì´ˆê¸°í™”
 	void DoMsg_DBMSG_RESPONSE_INITSTATISTICS( sPacketHeader* pPacket );
 
-	// ¸ğÈÄ¸ğÈÄ ÀÌº¥Æ®
+	// ëª¨í›„ëª¨í›„ ì´ë²¤íŠ¸
 	void DoMsg_DBMSG_RESPONSE_MOFUMOFUEVENT_RESERVE( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_MOFUMOFUEVENT_RESERVELIST( sPacketHeader* pPacket );
 
-	// º¸»óNPC
+	// ë³´ìƒNPC
 	void DoMsg_DBMSG_RESPONSE_SYSTEMREWARDLIST( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_RECIEVESYSTEMREWARD( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_GIVESYSTEMREWARD( sPacketHeader* pPacket );
 
-	// Ãâ¼®Ã¼Å©
+	// ì¶œì„ì²´í¬
 	void DoMsg_DBMSG_RESPONSE_ATTEND( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_SETATTEND( sPacketHeader* pPacket );
 
-	//KHY - 1220 - ½Ã°£Á¾·®Á¦
-	//KHY - 1220 - º¯½Å½Ã½ºÅÛ.
+	//KHY - 1220 - ì‹œê°„ì¢…ëŸ‰ì œ
+	//KHY - 1220 - ë³€ì‹ ì‹œìŠ¤í…œ.
 	void DoMsg_DBMSG_RESPONSE_TRANSFORM_ADDCHAR( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_TIMEMETERRATE_ADDTIME( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_TIMEMETERRATE_USETIME( sPacketHeader* pPacket );	
@@ -3492,7 +3492,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_SET_HOMEPAGE_URL( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_GET_HOMEPAGE_URL( sPacketHeader* pPacket );	
 
-	// Á¦±¹
+	// ì œêµ­
 	void DoMsg_DBMSG_RESPONSE_CREATEEMPIRE( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_DESTROYEMPIRE( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_JOINEEMPIRE( sPacketHeader* pPacket );
@@ -3500,7 +3500,7 @@ public:
 	void DoMsg_DBMSG_RESPONSE_ALLEMPIREINFO( sPacketHeader* pPacket );
 	void DoMsg_DBMSG_RESPONSE_SETEMPIREMONEY( sPacketHeader* pPacket );
 
-	////GMTOOL[¼Õ¼º¿õ]
+	////GMTOOL[ì†ì„±ì›…]
 	void DoMsg_DBMSG_RESPONSE_GMTOOL_CHARBASICINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_GMTOOL_ANIMALINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_GMTOOL_INVENTORYINFO(sPacketHeader* pPacket);
@@ -3508,29 +3508,29 @@ public:
 	void DoMsg_DBMSG_RESPONSE_GMTOOL_SKILLINFO(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_GMTOOL_REALESTATEINFO(sPacketHeader* pPacket);
 
-	// [Ãß°¡ : È²Áø¼º 2007. 12. 7 ¿ÀÅäÇÁ·Î±×·¥ ¸Ş½ÃÁö Ã³¸® DB -> S]
+	// [ì¶”ê°€ : í™©ì§„ì„± 2007. 12. 7 ì˜¤í† í”„ë¡œê·¸ë¨ ë©”ì‹œì§€ ì²˜ë¦¬ DB -> S]
 	void DoMsg_DBMSG_RESPONSE_AUTOMACRO(sPacketHeader* pPacket);
 	
-	//¸í¿¹ÀÇ Àü´ç ¸®½ºÆ®
+	//ëª…ì˜ˆì˜ ì „ë‹¹ ë¦¬ìŠ¤íŠ¸
 	void DoMsg_DBMSG_RESPONSE_HOFLIST(sPacketHeader* pPacket);
-	//·©Å· ¸®½ºÆ® 
+	//ë­í‚¹ ë¦¬ìŠ¤íŠ¸ 
 	void DoMsg_DBMSG_RESPONSE_RANKINGLIST(sPacketHeader* pPacket);
 
 	//******************************************************************************************
 	
-	//[Ãß°¡ : È²Áø¼º 2008. 1. 30 => °ø°£ »óÀÚ(º¸¹°)¿¡ ÀúÀå. DB->S]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 30 => ê³µê°„ ìƒì(ë³´ë¬¼)ì— ì €ì¥. DB->S]
 	void DoMsg_DBMSG_RESPONSE_KEEP_SPACE_BOX_MOVE_ITEM(sPacketHeader* pPacket);
 	
-	//[Ãß°¡ : È²Áø¼º 2008. 1. 30 => °ø°£ »óÀÚ(º¸¹°)¿¡ È¸¼ö.DB->S]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 30 => ê³µê°„ ìƒì(ë³´ë¬¼)ì— íšŒìˆ˜.DB->S]
 	void DoMsg_DBMSG_RESPONSE_RECOVERY_SPACE_BOX_MOVE_ITEM(sPacketHeader* pPacket);
 
-	//[Ãß°¡ : È²Áø¼º 2008. 1. 30 => °ø°£ »óÀÚ¿¡ ¾ÆÀÌÅÛ ¸®½ºÆ®. DB->S]
+	//[ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 30 => ê³µê°„ ìƒìì— ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸. DB->S]
 	void DoMsg_DBMSG_RESPONSE_SPACE_BOX_ITEM_LIST(sPacketHeader* pPacket);
 	
 	//******************************************************************************************
 
 	//------------------------------------------------------------------------
-	//	[Ãß°¡ : È²Áø¼º 2008. 2. 28 => ¾ÆÆ¼ÆåÆ® DB ¸Ş½ÃÁö Ã³¸® ÇÔ¼ö.]
+	//	[ì¶”ê°€ : í™©ì§„ì„± 2008. 2. 28 => ì•„í‹°í™íŠ¸ DB ë©”ì‹œì§€ ì²˜ë¦¬ í•¨ìˆ˜.]
 	//------------------------------------------------------------------------
 	void DoMsg_DBMSG_RESPONSE_ARTIFACT_INVENTORYLIST(sPacketHeader* pPacket); 
 	void DoMsg_DBMSG_RESPONSE_ARTIFACT_SAVEINVENTORY(sPacketHeader* pPacket); 
@@ -3551,91 +3551,91 @@ public:
 	void DoMsg_DBMSG_RESPONSE_DAILYQUEST3DEL( sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_DAILYQUEST3CHANGE( sPacketHeader* pPacket);
 
-	//KHY - 0530 ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ.
+	//KHY - 0530 ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œ.
 	void DoMsg_DBMSG_RESPONSE_GET_FOREIGNMERCHANTBUYLIMIT( sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_GET_FOREIGNMERCHANTNOWMONEY( sPacketHeader* pPacket);
 	
-	//[Áø¼º] ¼­¹ö ÀÌº¥Æ® ¸Ş½ÃÁö Ã³¸® (DB->S) => 2008-6-20
+	//[ì§„ì„±] ì„œë²„ ì´ë²¤íŠ¸ ë©”ì‹œì§€ ì²˜ë¦¬ (DB->S) => 2008-6-20
 	void DoMsg_DBMSG_RESPONSE_SERVER_EVENT_RANK_INFO(sPacketHeader *pPacket);
 	void DoMsg_DBMSG_RESPONSE_SERVER_EVENT_SERVER_INFO(sPacketHeader *pPacket);
 	void DoMsg_DBMSG_RESPONSE_SERVER_EVENT_DAILY_SERVER_INFO(sPacketHeader *pPacket);
 	void DoMsg_DBMSG_RESPONSE_SERVER_EVENT_PERSONAL_INFO(sPacketHeader *pPacket);
 	void DoMsg_DBMSG_RESPONSE_SERVER_EVENT_SERVER_BUF_KIND(sPacketHeader *pPacket);
 
-	// [¿µÈÆ] ¼­¹öÀÌº¥Æ® °ü·Ã
+	// [ì˜í›ˆ] ì„œë²„ì´ë²¤íŠ¸ ê´€ë ¨
 	void DoMsg_DBMSG_RESPONSE_SERVER_EVENT_QUEST_INFO_SET(sPacketHeader *pPacket);
 	void DoMsg_DBMSG_RESPONSE_SERVER_EVENT_QUEST_INFO_GET(sPacketHeader *pPacket);
 	void DoMsg_DBMSG_RESPONSE_SERVER_EVENT_PERSON_SCORE_GET(sPacketHeader *pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_SUMMONUSESTON(sPacketHeader *pPacket);
 	
-	// PCK : ½ºÆó¼È Äù½ºÆ® ¿Ï·á (·Î±×¿ë)
+	// PCK : ìŠ¤íì…œ í€˜ìŠ¤íŠ¸ ì™„ë£Œ (ë¡œê·¸ìš©)
 	void DoMsg_DBMSG_RESPONSE_SETSPECIALQUESTCHANGE(sPacketHeader* pPacket);
 	
-	// PCK : ³×ÀÌ¹Ö Äù½ºÆ® ¿Ï·á (·Î±×¿ë)
+	// PCK : ë„¤ì´ë° í€˜ìŠ¤íŠ¸ ì™„ë£Œ (ë¡œê·¸ìš©)
 	void DoMsg_DBMSG_RESPONSE_SETNAMINGQUESTINFO(sPacketHeader* pPacket);
 
-	// PCK : »ó´Ü ÀÔÃâ±İ ³»¿ª (·Î±×¿ë)
+	// PCK : ìƒë‹¨ ì…ì¶œê¸ˆ ë‚´ì—­ (ë¡œê·¸ìš©)
 	void DoMsg_DBMSG_RESPONSE_CITYHALL_SETINOUTMONEY(sPacketHeader* pPacket);
 
-	// PCK : ¸¶À»ÁÖ¹Î¿¡°Ô ¾ÆÀÌÅÛ Áö±Ş (·Î±×¿ë)
+	// PCK : ë§ˆì„ì£¼ë¯¼ì—ê²Œ ì•„ì´í…œ ì§€ê¸‰ (ë¡œê·¸ìš©)
 	void DoMsg_DBMSG_RESPONSE_GIVEVILLAGEITEM(sPacketHeader* pPacket);
 
-	// PCK : Ä³¸¯ÅÍ º¸³Ê½º ¼öÄ¡ »óÅÂº¯°æ (·Î±×¿ë)
+	// PCK : ìºë¦­í„° ë³´ë„ˆìŠ¤ ìˆ˜ì¹˜ ìƒíƒœë³€ê²½ (ë¡œê·¸ìš©)
 	void DoMsg_DBMSG_RESPONSE_SETBONUSINFO(sPacketHeader* pPacket);
 
-	//[Áø¼º] È£¹Ú»óÀÚ => 2008-9-16
+	//[ì§„ì„±] í˜¸ë°•ìƒì => 2008-9-16
 	void DoMsg_DBMSG_RESPONSE_AMBER_BOX_SELECT_ITEM_LIST(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_AMBER_BOX_SELECT_ITEM_GET(sPacketHeader* pPacket);
 
-	// PCK : ¸¶À» °¡ÀÔÈÄ ÇÃ·¹ÀÌ½Ã°£ º¸±â (·Î±×¿ë)
+	// PCK : ë§ˆì„ ê°€ì…í›„ í”Œë ˆì´ì‹œê°„ ë³´ê¸° (ë¡œê·¸ìš©)
 	void DoMsg_DBMSG_RESPONSE_VILLAGEJOINPLAYTIME(sPacketHeader* pPacket);
 
-	// PCK : ¸¶À» °¡ÀÔÈÄ ·¹º§¾÷ È½¼ö (·Î±×¿ë)
+	// PCK : ë§ˆì„ ê°€ì…í›„ ë ˆë²¨ì—… íšŸìˆ˜ (ë¡œê·¸ìš©)
 	void DoMsg_DBMSG_RESPONSE_VILLAGEJOINLEVELUP(sPacketHeader* pPacket);
 
-	// PCK : ¸¶À» °¡ÀÔÈÄ ¾ÆÀÌÅÛ Á¦Á¶ °æÇèÄ¡ (·Î±×¿ë)
+	// PCK : ë§ˆì„ ê°€ì…í›„ ì•„ì´í…œ ì œì¡° ê²½í—˜ì¹˜ (ë¡œê·¸ìš©)
 	void DoMsg_DBMSG_RESPONSE_VILLAGEJOINMAKEITEM(sPacketHeader* pPacket);
 
-	// [¿µÈÆ] PVP ¹«ÇÑ´ëÀü Á¤º¸ ¿äÃ» ÀÀ´ä
+	// [ì˜í›ˆ] PVP ë¬´í•œëŒ€ì „ ì •ë³´ ìš”ì²­ ì‘ë‹µ
 	void DoMsg_DBMSG_RESPONSE_PVP_LEAGUE_INFOGET(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_PVP_LEAGUE_UI_INFOGET(sPacketHeader* pPacket);
 
-	// [¼º¿õ] PVP ¹«ÇÑ´ëÀü END ±â·Ï ÀÀ´ä
+	// [ì„±ì›…] PVP ë¬´í•œëŒ€ì „ END ê¸°ë¡ ì‘ë‹µ
 	void DoMsg_DBMSG_RESPONSE_PVP_LEAGUE_BATTLE_END( sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_PVP_LEAGUE_BATTLE_CHANGEGRADE( sPacketHeader* pPacket);
 	
 
-	//[Áø¼º] µµ¿ì¹Ì
+	//[ì§„ì„±] ë„ìš°ë¯¸
 	void DoMsg_DBMSG_RESPONSE_QUESTION_DAILY_COUNT_DEL(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_QUESTION_DAILY_COUNT_SET(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_QUESTION_DAILY_COUNT_GET(sPacketHeader* pPacket);
 
-	//[°­Çü] Ã¤ÆÃºí·Ï
+	//[ê°•í˜•] ì±„íŒ…ë¸”ë¡
 	void DoMsg_DBMSG_RESPONSE_SETMUTETIME(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_GETMUTETIME(sPacketHeader* pPacket);
 
-	// [¼º¿õ] ¹ß·»Å¸ÀÎ µ¥ÀÌ
+	// [ì„±ì›…] ë°œë Œíƒ€ì¸ ë°ì´
 	void DoMsg_DBMSG_RESPONSE_VALENTINEWAR_INFO_GET(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_VALENTINEWAR_REQUEST(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_VALENTINEWAR_GET_PRIZE(sPacketHeader* pPacket);
 	
-	//[Áø¼º] ¿¤¸¯¼­. 
+	//[ì§„ì„±] ì—˜ë¦­ì„œ. 
 	void DoMsg_DBMSG_RESPONSE_ELIXIR_SET(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_ELIXIR_GET(sPacketHeader* pPacket);
 
-	//[Áø¼º] ÇÁ·Î¸ğÅÍ.
+	//[ì§„ì„±] í”„ë¡œëª¨í„°.
 	void DoMsg_DBMSG_RESPONSE_PROMOTER_INFO_GET(sPacketHeader* pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_SETBALANCECANUSECURRENCY(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_GETBALANCECANUSECURRENCY(sPacketHeader* pPacket);
 	
 
-	// [¿µÈÆ] »õ·Î¿î ¼±ÅÃ»óÀÚ ¾ÆÀÌÅÛ ¹Ş±â
+	// [ì˜í›ˆ] ìƒˆë¡œìš´ ì„ íƒìƒì ì•„ì´í…œ ë°›ê¸°
 	void DoMsg_DBMSG_RESPONSE_NEWSELECTBOX_ITEM_GET(sPacketHeader* pPacket);
 
 	//=============================================================================================
-	// [Áø¼º] ÅëÇÕ¸¶ÄÏ.
+	// [ì§„ì„±] í†µí•©ë§ˆì¼“.
 	//---------------------------------------------------------------------------------------------
 	void DoMsg_DBMSG_RESPONSE_NEWORDERMARKET(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_NEWTRADEMARKET(sPacketHeader* pPacket);
@@ -3646,67 +3646,67 @@ public:
 	void DoMsg_DBMSG_RESPONSE_NEWMARKETRESULT(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_NEWMARKET_SETITEMPRICE(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_NEWMARKET_INCREASEBANKMONEY(sPacketHeader* pPacket);
-	void DoMsg_DBMSG_RESPONSE_MANYITEMNEWPRICE(sPacketHeader* pPacket);					// ¾ÆÀÌÅÛ °¡°İ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä. 
-	void DoMsg_DBMSG_RESPONSE_MANYITEMNEWPRICE_COMPLETED(sPacketHeader* pPacket);		// ¾ÆÀÌÅÛ °¡°İ ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä ¿Ï·á 
-	void DoMsg_DBMSG_RESPONSE_SETITEMNEWPRICE(sPacketHeader* pPacket);					// ¾ÆÀÌÅÛ °¡°İ ÀúÀå. 
-	void DoMsg_DBMSG_RESPONSE_NEWMARKETREDUCEPRICENOTICE(sPacketHeader* pPacket);		// ¾ÆÀÌÅÛ °¡°İ ÇÏ¶ôÁ¤º¸ ¿äÃ» 
+	void DoMsg_DBMSG_RESPONSE_MANYITEMNEWPRICE(sPacketHeader* pPacket);					// ì•„ì´í…œ ê°€ê²© ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ. 
+	void DoMsg_DBMSG_RESPONSE_MANYITEMNEWPRICE_COMPLETED(sPacketHeader* pPacket);		// ì•„ì´í…œ ê°€ê²© ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ ì™„ë£Œ 
+	void DoMsg_DBMSG_RESPONSE_SETITEMNEWPRICE(sPacketHeader* pPacket);					// ì•„ì´í…œ ê°€ê²© ì €ì¥. 
+	void DoMsg_DBMSG_RESPONSE_NEWMARKETREDUCEPRICENOTICE(sPacketHeader* pPacket);		// ì•„ì´í…œ ê°€ê²© í•˜ë½ì •ë³´ ìš”ì²­ 
 	
-	void DoMsg_DBMSG_RESPONSE_ITEMMAKERNAMENEW(sPacketHeader* pPacket);					// ¾ÆÀÌÅÛ ½Ã¸®¾ó ¹øÈ£·Î Á¦Á¶ÀÚ ¾ò±â. 
+	void DoMsg_DBMSG_RESPONSE_ITEMMAKERNAMENEW(sPacketHeader* pPacket);					// ì•„ì´í…œ ì‹œë¦¬ì–¼ ë²ˆí˜¸ë¡œ ì œì¡°ì ì–»ê¸°. 
 
-	void DoMsg_DBMSG_RESPONSE_CELLULAR_PHONE_AUTH(sPacketHeader* pPacket);				// [Áø¼º] ÇÚµåÆù ÀÎÁõ ¿©ºÎ.
+	void DoMsg_DBMSG_RESPONSE_CELLULAR_PHONE_AUTH(sPacketHeader* pPacket);				// [ì§„ì„±] í•¸ë“œí° ì¸ì¦ ì—¬ë¶€.
 	
-	// [¿µÈÆ] °áÈ¥ ½Ã½ºÅÛ
-	void DoMsg_DBMSG_DBMSG_RESPONSE_SET_MARRY(sPacketHeader* pPacket);					//[¿µÈÆ] °áÈ¥À» Çß´Ù
-	void DoMsg_DBMSG_RESPONSE_GET_MARRY_INFO(sPacketHeader* pPacket);					//[¿µÈÆ] °áÈ¥Á¤º¸¸¦ ¾ò´Â´Ù
-	void DoMsg_DBMSG_RESPONSE_MARRY_ITEMGET_SET(sPacketHeader* pPacket);				//[¿µÈÆ] °áÈ¥ ±â³äÀÏ ¾ÆÀÌÅÛ¹Ş±â Á¤º¸¸¦ ¼ÂÆÃ
-	void DoMsg_DBMSG_RESPONSE_MARRY_LOVE_SET(sPacketHeader* pPacket);					//[¿µÈÆ] °áÈ¥ ¾ÖÁ¤µµ °ü·Ã ¼ÂÆÃ
+	// [ì˜í›ˆ] ê²°í˜¼ ì‹œìŠ¤í…œ
+	void DoMsg_DBMSG_DBMSG_RESPONSE_SET_MARRY(sPacketHeader* pPacket);					//[ì˜í›ˆ] ê²°í˜¼ì„ í–ˆë‹¤
+	void DoMsg_DBMSG_RESPONSE_GET_MARRY_INFO(sPacketHeader* pPacket);					//[ì˜í›ˆ] ê²°í˜¼ì •ë³´ë¥¼ ì–»ëŠ”ë‹¤
+	void DoMsg_DBMSG_RESPONSE_MARRY_ITEMGET_SET(sPacketHeader* pPacket);				//[ì˜í›ˆ] ê²°í˜¼ ê¸°ë…ì¼ ì•„ì´í…œë°›ê¸° ì •ë³´ë¥¼ ì…‹íŒ…
+	void DoMsg_DBMSG_RESPONSE_MARRY_LOVE_SET(sPacketHeader* pPacket);					//[ì˜í›ˆ] ê²°í˜¼ ì• ì •ë„ ê´€ë ¨ ì…‹íŒ…
 	
-	void DoMsg_DBMSG_RESPONSE_WEDDING_RESERVE_LIST_GET(sPacketHeader* pPacket);			//[¿µÈÆ] °áÈ¥½Ä ¸ñ·Ï ¹Ş±â
-	void DoMsg_DBMSG_RESPONSE_WEDDING_RESERVE(sPacketHeader* pPacket);					//[¿µÈÆ] °áÈ¥½Ä ¿¹¾à ÇÏ±â
-	void DoMsg_DBMSG_RESPONSE_WEDDING_RESERVE_CANCEL(sPacketHeader* pPacket);			//[¿µÈÆ] °áÈ¥½Ä ¿¹¾à Ãë¼Ò
+	void DoMsg_DBMSG_RESPONSE_WEDDING_RESERVE_LIST_GET(sPacketHeader* pPacket);			//[ì˜í›ˆ] ê²°í˜¼ì‹ ëª©ë¡ ë°›ê¸°
+	void DoMsg_DBMSG_RESPONSE_WEDDING_RESERVE(sPacketHeader* pPacket);					//[ì˜í›ˆ] ê²°í˜¼ì‹ ì˜ˆì•½ í•˜ê¸°
+	void DoMsg_DBMSG_RESPONSE_WEDDING_RESERVE_CANCEL(sPacketHeader* pPacket);			//[ì˜í›ˆ] ê²°í˜¼ì‹ ì˜ˆì•½ ì·¨ì†Œ
 
-	// [¼º¿õ]°¡Á· ½Ã½ºÅÛ
-	void DoMsg_DBMSG_RESPONSE_GET_FAMILYINFO(sPacketHeader* pPacket);					// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - °¡Á· Á¤º¸¸¦ ¾ò´Â´Ù
-	void DoMsg_DBMSG_RESPONSE_FAMILY_ADD_CHILDREN(sPacketHeader* pPacket);				// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - ÀÚ½Ä Ãß°¡
-	void DoMsg_DBMSG_RESPONSE_FAMILY_DEL_CHILDREN(sPacketHeader* pPacket);				// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - ÀÚ½Ä »èÁ¦
-	void DoMsg_DBMSG_RESPONSE_FAMILY_PLUS_ADD_DATE(sPacketHeader* pPacket);				// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - °¡Á·È¿°ú¿¬Àå
-	void DoMsg_DBMSG_RESPONSE_FAMILY__SET_COOKIE_EFFECT(sPacketHeader* pPacket);		// [¼º¿õ] °¡Á· ½Ã½ºÅÛ - ÄíÅ° »ç¿ë
+	// [ì„±ì›…]ê°€ì¡± ì‹œìŠ¤í…œ
+	void DoMsg_DBMSG_RESPONSE_GET_FAMILYINFO(sPacketHeader* pPacket);					// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - ê°€ì¡± ì •ë³´ë¥¼ ì–»ëŠ”ë‹¤
+	void DoMsg_DBMSG_RESPONSE_FAMILY_ADD_CHILDREN(sPacketHeader* pPacket);				// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - ìì‹ ì¶”ê°€
+	void DoMsg_DBMSG_RESPONSE_FAMILY_DEL_CHILDREN(sPacketHeader* pPacket);				// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - ìì‹ ì‚­ì œ
+	void DoMsg_DBMSG_RESPONSE_FAMILY_PLUS_ADD_DATE(sPacketHeader* pPacket);				// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - ê°€ì¡±íš¨ê³¼ì—°ì¥
+	void DoMsg_DBMSG_RESPONSE_FAMILY__SET_COOKIE_EFFECT(sPacketHeader* pPacket);		// [ì„±ì›…] ê°€ì¡± ì‹œìŠ¤í…œ - ì¿ í‚¤ ì‚¬ìš©
 
-	// [¿µÈÆ] ¼öÈ£Á¤·É
-	void DoMsg_DBMSG_RESPONSE_SOULGUARD_CREATE(sPacketHeader* pPacket);					// [¿µÈÆ] ¼öÈ£Á¤·É »ı¼º
-	void DoMsg_DBMSG_RESPONSE_SOULGUARD_GET(sPacketHeader* pPacket);					// [¿µÈÆ] Ä³¸¯ÅÍ°¡ °®°íÀÖ´Â ¼öÈ£Á¤·É °¡Á®¿À±â
-	void DoMsg_DBMSG_RESPONSE_SOULGUARD_FELLOWSHIP_SET(sPacketHeader* pPacket);			// [¿µÈÆ] Ä³¸¯ÅÍ°¡ °®°íÀÖ´Â ¼öÈ£Á¤·É Ä£È­µµ ¼³Á¤
-	void DoMsg_DBMSG_RESPONSE_SOULGUARD_CHANGE_NAME(sPacketHeader* pPacket);			// [¿µÈÆ] Ä³¸¯ÅÍ°¡ °®°íÀÖ´Â ¼öÈ£Á¤·É ÀÌ¸§ º¯°æ
-	void DoMsg_DBMSG_RESPONSE_SOULGUARD_DEAD(sPacketHeader* pPacket);					// [¿µÈÆ] Ä³¸¯ÅÍ°¡ °®°íÀÖ´Â ¼öÈ£Á¤·É Á×À½
+	// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹
+	void DoMsg_DBMSG_RESPONSE_SOULGUARD_CREATE(sPacketHeader* pPacket);					// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹ ìƒì„±
+	void DoMsg_DBMSG_RESPONSE_SOULGUARD_GET(sPacketHeader* pPacket);					// [ì˜í›ˆ] ìºë¦­í„°ê°€ ê°–ê³ ìˆëŠ” ìˆ˜í˜¸ì •ë ¹ ê°€ì ¸ì˜¤ê¸°
+	void DoMsg_DBMSG_RESPONSE_SOULGUARD_FELLOWSHIP_SET(sPacketHeader* pPacket);			// [ì˜í›ˆ] ìºë¦­í„°ê°€ ê°–ê³ ìˆëŠ” ìˆ˜í˜¸ì •ë ¹ ì¹œí™”ë„ ì„¤ì •
+	void DoMsg_DBMSG_RESPONSE_SOULGUARD_CHANGE_NAME(sPacketHeader* pPacket);			// [ì˜í›ˆ] ìºë¦­í„°ê°€ ê°–ê³ ìˆëŠ” ìˆ˜í˜¸ì •ë ¹ ì´ë¦„ ë³€ê²½
+	void DoMsg_DBMSG_RESPONSE_SOULGUARD_DEAD(sPacketHeader* pPacket);					// [ì˜í›ˆ] ìºë¦­í„°ê°€ ê°–ê³ ìˆëŠ” ìˆ˜í˜¸ì •ë ¹ ì£½ìŒ
 
-	void DoMsg_DBMSG_RESPONSE_SOULGUARD_HOUSE_GET(sPacketHeader* pPacket);				// [¿µÈÆ] ¼öÈ£Á¤·É º¸°ü¼Ò Á¤º¸ ¾ò¾î¿À±â
-	void DoMsg_DBMSG_RESPONSE_SOULGUARD_HOUSE_CHANGE(sPacketHeader* pPacket);			// [¿µÈÆ] º¸°ü¼Ò¿¡ ÀÖ´Â ¼öÈ£Á¤·É°ú Ä³¸¯ÅÍ¿¡ ÀÖ´Â ¼öÈ£Á¤·ÉÀ» ¸Â±³È¯ÇÔ
-	void DoMsg_DBMSG_RESPONSE_SOULGUARD_HOUSE_CREATE(sPacketHeader* pPacket);			// [¿µÈÆ] ¼öÈ£Á¤·É º¸°ü¼Ò¿¡ ½½·Ô °¹¼ö¸¦ ´Ã¸²
+	void DoMsg_DBMSG_RESPONSE_SOULGUARD_HOUSE_GET(sPacketHeader* pPacket);				// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹ ë³´ê´€ì†Œ ì •ë³´ ì–»ì–´ì˜¤ê¸°
+	void DoMsg_DBMSG_RESPONSE_SOULGUARD_HOUSE_CHANGE(sPacketHeader* pPacket);			// [ì˜í›ˆ] ë³´ê´€ì†Œì— ìˆëŠ” ìˆ˜í˜¸ì •ë ¹ê³¼ ìºë¦­í„°ì— ìˆëŠ” ìˆ˜í˜¸ì •ë ¹ì„ ë§êµí™˜í•¨
+	void DoMsg_DBMSG_RESPONSE_SOULGUARD_HOUSE_CREATE(sPacketHeader* pPacket);			// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹ ë³´ê´€ì†Œì— ìŠ¬ë¡¯ ê°¯ìˆ˜ë¥¼ ëŠ˜ë¦¼
 			
-	// [±âÇü] ÈŞ¸é °èÁ¤ ½Ã½ºÅÛ 
-	void DoMsg_DBMSG_RESPONSE_DORMANCY_POINTITEM_BUY(sPacketHeader* pPacket);			// [±âÇü] Æ÷ÀÎÆ®·Î ¾ÆÀÌÅÛ ±¸ÀÔ
-	void DoMsg_DBMSG_RESPONSE_DORMANCY_POINTINFO_SET(sPacketHeader* pPacket);			// [±âÇü] Æ÷ÀÎÆ® °ü·Ã Á¤º¸ ÀúÀå
-	void DoMsg_DBMSG_RESPONSE_DORMANCY_STATE_CHANGE(sPacketHeader* pPacket);			// [±âÇü] ÈŞ¸é °èÁ¤ »óÅÂ º¯°æ
+	// [ê¸°í˜•] íœ´ë©´ ê³„ì • ì‹œìŠ¤í…œ 
+	void DoMsg_DBMSG_RESPONSE_DORMANCY_POINTITEM_BUY(sPacketHeader* pPacket);			// [ê¸°í˜•] í¬ì¸íŠ¸ë¡œ ì•„ì´í…œ êµ¬ì…
+	void DoMsg_DBMSG_RESPONSE_DORMANCY_POINTINFO_SET(sPacketHeader* pPacket);			// [ê¸°í˜•] í¬ì¸íŠ¸ ê´€ë ¨ ì •ë³´ ì €ì¥
+	void DoMsg_DBMSG_RESPONSE_DORMANCY_STATE_CHANGE(sPacketHeader* pPacket);			// [ê¸°í˜•] íœ´ë©´ ê³„ì • ìƒíƒœ ë³€ê²½
 
-	// [¿µÈÆ] Ä³¸¯ÅÍ º¸°ü¼Ò
-	void DoMsg_DBMSG_RESPONSE_PERSONSLOTNUMCHANGE(sPacketHeader* pPacket);				// [¿µÈÆ] Ä³¸¯ÅÍ º¸°ü¼Ò¿¡¼­ Ä³¸¯ÅÍ °¡Á®¿À±â °á°ú
+	// [ì˜í›ˆ] ìºë¦­í„° ë³´ê´€ì†Œ
+	void DoMsg_DBMSG_RESPONSE_PERSONSLOTNUMCHANGE(sPacketHeader* pPacket);				// [ì˜í›ˆ] ìºë¦­í„° ë³´ê´€ì†Œì—ì„œ ìºë¦­í„° ê°€ì ¸ì˜¤ê¸° ê²°ê³¼
 
-	// [¼º¿õ] ¶óÄïÀÌº¥Æ® ±ºÁÖ ÀÌº¥Æ®·Î º¯°æ
-	void DoMsg_DBMSG_RESPONSE_GOONZURACCOONEVENT_SETINFO(sPacketHeader* pPacket);				// [¼º¿õ] ¶óÄïÀÌº¥Æ® ÀúÀå 
-	void DoMsg_DBMSG_RESPONSE_GOONZURACCOONEVENT_GETINFO(sPacketHeader* pPacket);				// [¼º¿õ] ¶óÄïÀÌº¥Æ® ³»¿ëÀ» ¹Ş¾Æ ¿Â´Ù 
+	// [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ êµ°ì£¼ ì´ë²¤íŠ¸ë¡œ ë³€ê²½
+	void DoMsg_DBMSG_RESPONSE_GOONZURACCOONEVENT_SETINFO(sPacketHeader* pPacket);				// [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ ì €ì¥ 
+	void DoMsg_DBMSG_RESPONSE_GOONZURACCOONEVENT_GETINFO(sPacketHeader* pPacket);				// [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ ë‚´ìš©ì„ ë°›ì•„ ì˜¨ë‹¤ 
 	
-	// [Áø¼º] ½ºÅ³ºÏ.
+	// [ì§„ì„±] ìŠ¤í‚¬ë¶.
 	void DoMsg_DBMSG_RESPONSE_SKILLBOOK_MAGICINFO_GET(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SKILLBOOK_MAGIC_ADD(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SKILLBOOK_MAGIC_DEL(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SKILLBOOK_SUBMAGIC_ADD(sPacketHeader* pPacket);
 	void DoMsg_DBMSG_RESPONSE_SKILLBOOK_SUBMAGIC_DEL(sPacketHeader* pPacket);
 
-	// [Áö¿¬] º¹ºÒº¹
-	void DoMsg_DBMSG_RESPONSE_BBB_SET_REWARDMONEY(sPacketHeader* pPacket);				// [Áö¿¬] º¹ºÒº¹ - º¸»ó ´©Àû ±İ¾× ¿äÃ»¿¡ ´ëÇÑ ÀÀ´ä.
+	// [ì§€ì—°] ë³µë¶ˆë³µ
+	void DoMsg_DBMSG_RESPONSE_BBB_SET_REWARDMONEY(sPacketHeader* pPacket);				// [ì§€ì—°] ë³µë¶ˆë³µ - ë³´ìƒ ëˆ„ì  ê¸ˆì•¡ ìš”ì²­ì— ëŒ€í•œ ì‘ë‹µ.
 	void DoMsg_DBMSG_RESPONSE_BBB_GET_REWARD_MONEY(sPacketHeader* pPacket);				// 
 
-	// [Áö¿¬] ±ºÁÖµ¥ÀÌ¹Ì¼Ç : ¹Ì¼Ç ºÎ¿© ¿©ºÎ¿¡ ´ëÇÑ µğºñÀÇ ÀÀ´ä
+	// [ì§€ì—°] êµ°ì£¼ë°ì´ë¯¸ì…˜ : ë¯¸ì…˜ ë¶€ì—¬ ì—¬ë¶€ì— ëŒ€í•œ ë””ë¹„ì˜ ì‘ë‹µ
 	void DoMsg_DBMSG_RESPONSE_GOONZUDAYMISSIONINFO_GET(sPacketHeader* pPacket);
 
 	void DoMsg_DBMSG_RESPONSE_CONTRIBUTION_ITEM_LIST_INPUT(sPacketHeader* pPacket);		// 
@@ -3718,42 +3718,42 @@ public:
 
 	//=============================================================================================
 	//#############################################################################################
-	// µğºñ ÆĞÅ¶ Ã³¸®ÇÔ¼ö ¿©±â±îÁö
+	// ë””ë¹„ íŒ¨í‚· ì²˜ë¦¬í•¨ìˆ˜ ì—¬ê¸°ê¹Œì§€
 	//#############################################################################################
 	//=============================================================================================
 
 	
 	
-	// ¹öÆÛ¿¡ ÀÖ´Â ´º½º Á¤º¸¸¦ º¸³½´Ù.
+	// ë²„í¼ì— ìˆëŠ” ë‰´ìŠ¤ ì •ë³´ë¥¼ ë³´ë‚¸ë‹¤.
 	bool PopSpecialNews();
 
 	BOOL InBufferMessageOperation(cltMsg* pclMsg, SI32 id);
 
 	SHORT GameAction();
-	// ¼­¹öÀÇ ¾×¼Ç. 
+	// ì„œë²„ì˜ ì•¡ì…˜. 
 	BOOL ServerAction();
 
-	// Å¬¶óÀÌ¾ğÆ®·Î ¼­¹öÀÇ ÀÀ´ä°ªÀ» º¸³½´Ù. 
+	// í´ë¼ì´ì–¸íŠ¸ë¡œ ì„œë²„ì˜ ì‘ë‹µê°’ì„ ë³´ë‚¸ë‹¤. 
 	void SendServerResponseMsg(SI16 receiver, UI16 returnval, SI16 para1, SI16 para2, SI16 charunique);
-	//KHY - 0910 - Å¬¶óÀÌ¾ğÆ®·Î Ä³¸¯ÅÍÇüÅÂÀÇ ¸®ÅÏ°ªÀ» º¸³½´Ù.
+	//KHY - 0910 - í´ë¼ì´ì–¸íŠ¸ë¡œ ìºë¦­í„°í˜•íƒœì˜ ë¦¬í„´ê°’ì„ ë³´ë‚¸ë‹¤.
 	void SendServerResponseCharMsg(SI16 receiver, UI16 returnval, TCHAR* para1, TCHAR* para2, SI16 charunique);
-	//¼º¿õ Å¬¶óÀÌ¾ğÆ®·Î Ä³¸¯ÅÍÇüÅÂÀÇ ¸®ÅÏ°ªÀ» º¸³½´Ù.2->3°³
+	//ì„±ì›… í´ë¼ì´ì–¸íŠ¸ë¡œ ìºë¦­í„°í˜•íƒœì˜ ë¦¬í„´ê°’ì„ ë³´ë‚¸ë‹¤.2->3ê°œ
 	void SendServerResponseCharMsg2(SI16 receiver, UI16 returnval, TCHAR* para1, TCHAR* para2, TCHAR* para3, SI16 charunique);
 
 	//-------------------------------------------
 	// NPC
 	//---------------------------------------------
 
-	// NPC¸¦ ¸¸µé°í ¾ÆÀÌÅÛµµ ÁØ´Ù. 
+	// NPCë¥¼ ë§Œë“¤ê³  ì•„ì´í…œë„ ì¤€ë‹¤. 
 	SI32 SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidentity, SI32 level, SI32 life, SI32 x, SI32 y, SI32 mapindex, SI32 itemmode, cltInnerStatusInfo *pInnerStatusInfo, cltOrderDataInfo*pOrder= NULL, cltGMCommandKindInfo* pGMCommandKindinfo = NULL);
 
-	// // ¼­¹öÀÎ °æ¿ì NPC¸¦ ¹èÄ¡ÇÑ´Ù. 
+	// // ì„œë²„ì¸ ê²½ìš° NPCë¥¼ ë°°ì¹˜í•œë‹¤. 
 	BOOL PutNPC();
 
-	// NPCGroup¹üÀ§ ¾È¿¡ ÀÖ´Â°¡ ?
+	// NPCGroupë²”ìœ„ ì•ˆì— ìˆëŠ”ê°€ ?
 	bool IsInNPCGroup(SI32 npcgroup, SI32 mapindex, SI32 x, SI32 y);
 
-	// NPCGroup ÀÇ Æ÷ÀÎÅÍ¸¦ ¾ò¾î¿Â´Ù. 
+	// NPCGroup ì˜ í¬ì¸í„°ë¥¼ ì–»ì–´ì˜¨ë‹¤. 
 	cltNPCGroup* GetNPCGroupPointer(SI32 npcgroup);
 
 
@@ -3761,7 +3761,7 @@ public:
 	//----------------------------------------------
 	// MyDPID
 	//----------------------------------------------
-	BOOL IsUser(DPNID dpid){return FALSE;}
+	//BOOL IsUser(DPNID dpid){return FALSE;}
 
 	//----------------------------------------
 	// Char Information Update
@@ -3770,65 +3770,65 @@ public:
 
 
 	//-----------------------------------------------
-	// ¿î¿µÀÚ ¸í·É °ü·Ã 
+	// ìš´ì˜ì ëª…ë ¹ ê´€ë ¨ 
 	//-----------------------------------------------
-	// ¿î¿µÀÚ ¸í·ÉÀ» Ã³¸®ÇÑ´Ù. 
+	// ìš´ì˜ì ëª…ë ¹ì„ ì²˜ë¦¬í•œë‹¤. 
 	BOOL OperateGameMasterOrder(TCHAR* pstring, SI32 id);
 
 
 	//-----------------------------------------------
-	// ¾ÆÀÌÅÛ ±â°£ °ü·Ã
+	// ì•„ì´í…œ ê¸°ê°„ ê´€ë ¨
 	//-----------------------------------------------
-	// ¾ÆÀÌÅÛ ±â°£ °ü·Ã Ã³¸®
-	BOOL GetItemUseAbleDay(cltItem* clItem, SI32 * outUseAbleDay); // »ç¿ë±â°£ÀÌ Áö³­ ¾ÆÀÌÅÛÀÌ¸é ÂüÀ» ¹İÈ¯
+	// ì•„ì´í…œ ê¸°ê°„ ê´€ë ¨ ì²˜ë¦¬
+	BOOL GetItemUseAbleDay(cltItem* clItem, SI32 * outUseAbleDay); // ì‚¬ìš©ê¸°ê°„ì´ ì§€ë‚œ ì•„ì´í…œì´ë©´ ì°¸ì„ ë°˜í™˜
 
 	//-----------------------------------------------
-	// ¾ÆÀÌÅÛ ÀÌµ¿ °ü·Ã
+	// ì•„ì´í…œ ì´ë™ ê´€ë ¨
 	//-----------------------------------------------
-	// ÁßÃ¸°¡´ÉÇÑ ¾ÆÀÌÅÛ ÀÌµ¿½Ã °¹¼ö °è»ê
+	// ì¤‘ì²©ê°€ëŠ¥í•œ ì•„ì´í…œ ì´ë™ì‹œ ê°¯ìˆ˜ ê³„ì‚°
 	BOOL DistributePileMoveItem(SI32 charid, cltItem clFrom, UI16 uiFrom, cltItem clTo, UI16 uiTo);
 
 	//-----------------------------------------------
-	// °ø°İ°ü·Ã 
+	// ê³µê²©ê´€ë ¨ 
 	//-----------------------------------------------
-	// °ø°İÀÇ ¿©·¯ ¼Ó¼ºÀ» °í·ÁÇÏ¿© ÀûÀÇ Ã¼·ÂÀ» ÀúÇÏ½ÃÅ²´Ù. 
-	// ÆÄ¶ó¸ŞÅ¸ ¼³¸í:
-	// myid      : °ø°İÀ» ½ÃµµÇÏ´Â Ä³¸¯ÅÍÀÇ ¾ÆÀÌµğ 
-	// attackatb : °ø°İ¼Ó¼º(main.h¿¡ Á¤ÀÇ )
-	// range     : ÇÇÇØ ¹üÀ§, ÀÏ¹İÀûÀ¸·Î 1( 1ÀÌ¸é -1 ~ +1)
-	// power     : °ø°İ·Â 
-	// attackid  : Æ¯º°È÷ ¸ÂÃß°í ½ÍÀº Ä³¸¯ÅÍÀÇ ¾ÆÀÌµğ 
-	// dx, dy    : Å¸°İÀ» ÁÙ ¸ñÀûÁöÀÇ ÁÂÇ¥ 
+	// ê³µê²©ì˜ ì—¬ëŸ¬ ì†ì„±ì„ ê³ ë ¤í•˜ì—¬ ì ì˜ ì²´ë ¥ì„ ì €í•˜ì‹œí‚¨ë‹¤. 
+	// íŒŒë¼ë©”íƒ€ ì„¤ëª…:
+	// myid      : ê³µê²©ì„ ì‹œë„í•˜ëŠ” ìºë¦­í„°ì˜ ì•„ì´ë”” 
+	// attackatb : ê³µê²©ì†ì„±(main.hì— ì •ì˜ )
+	// range     : í”¼í•´ ë²”ìœ„, ì¼ë°˜ì ìœ¼ë¡œ 1( 1ì´ë©´ -1 ~ +1)
+	// power     : ê³µê²©ë ¥ 
+	// attackid  : íŠ¹ë³„íˆ ë§ì¶”ê³  ì‹¶ì€ ìºë¦­í„°ì˜ ì•„ì´ë”” 
+	// dx, dy    : íƒ€ê²©ì„ ì¤„ ëª©ì ì§€ì˜ ì¢Œí‘œ 
 
-	// ¸®ÅÏ°ª   
-	//  0 -> Ç×»ó 0À» ¸®ÅÏ 
+	// ë¦¬í„´ê°’   
+	//  0 -> í•­ìƒ 0ì„ ë¦¬í„´ 
 	BOOL HitOperation(SI32 myid, cltAttackDamageInfo* pcldamageinfo, SHORT range, const cltAttackTarget* pcltarget, cltMapCommon* pclMap);
 
-	// °ø°İ¼Ó¼º, °ø°İ·Â, °ø°İ´ë»óÀ» °í·ÁÇÏ¿© ½ÇÁ¦ ÇÇÇØ¸¦ °è»êÇÑ´Ù. 
-	// PCK : specialattackswitch¸¦  bool¿¡¼­ typeÀ¸·Î º¯°æÇÑ´Ù. (0 : ÀÏ¹İ°ø°İ, 1 : Ä¡¸íÅ¸, 2 : Ãß°¡Å¸(¼ö¹Ú¹öÇÁ) 
+	// ê³µê²©ì†ì„±, ê³µê²©ë ¥, ê³µê²©ëŒ€ìƒì„ ê³ ë ¤í•˜ì—¬ ì‹¤ì œ í”¼í•´ë¥¼ ê³„ì‚°í•œë‹¤. 
+	// PCK : specialattackswitchë¥¼  boolì—ì„œ typeìœ¼ë¡œ ë³€ê²½í•œë‹¤. (0 : ì¼ë°˜ê³µê²©, 1 : ì¹˜ëª…íƒ€, 2 : ì¶”ê°€íƒ€(ìˆ˜ë°•ë²„í”„) 
 	bool GetDamage(cltAttackDamageInfo* pcldamageinfo, SI32 myid, SI32 attackid, UI08 specialattackswitch, cltAttackDamageInfo* pclreturndamageinfo);
 
-	//ÀÎÃ¦Æ® by tae-yang
+	//ì¸ì±ˆíŠ¸ by tae-yang
 	SI32 GetEnchantDefen(SI32 AttackType, SI32 defenid);
 
 	//===============================================================================
-	// Àû¿¡°Ô ½ÇÁ¦·Î µ¥¹ÌÁö¸¦ ÀÔÈù´Ù.
-	// specialattackswitch : ÇÊ»ì±â·Î ÀÛµ¿ ¿©ºÎ.
-	// PCK : specialattackswitch¸¦  bool¿¡¼­ typeÀ¸·Î º¯°æÇÑ´Ù. (0 : ÀÏ¹İ°ø°İ, 1 : Ä¡¸íÅ¸, 2 : Ãß°¡Å¸(¼ö¹Ú¹öÇÁ)
+	// ì ì—ê²Œ ì‹¤ì œë¡œ ë°ë¯¸ì§€ë¥¼ ì…íŒë‹¤.
+	// specialattackswitch : í•„ì‚´ê¸°ë¡œ ì‘ë™ ì—¬ë¶€.
+	// PCK : specialattackswitchë¥¼  boolì—ì„œ typeìœ¼ë¡œ ë³€ê²½í•œë‹¤. (0 : ì¼ë°˜ê³µê²©, 1 : ì¹˜ëª…íƒ€, 2 : ì¶”ê°€íƒ€(ìˆ˜ë°•ë²„í”„)
 	BOOL Hit(SI32 myid, SI32 enemyid, cltAttackDamageInfo* pcldamageinfo, UI08 specialattackswitch);
 	//===============================================================================
-	// ¹°¸®ÀûÀÎ Å¸°İ½Ã ºÎ°¡ ´É·ÂÀ» Àû¿ë½ÃÅ²´Ù.
+	// ë¬¼ë¦¬ì ì¸ íƒ€ê²©ì‹œ ë¶€ê°€ ëŠ¥ë ¥ì„ ì ìš©ì‹œí‚¨ë‹¤.
 	BOOL AddScrollMagicOperate(SI32 myid, SI32 enemyid, cltAttackDamageInfo* pcldamageinfo);
-	// Ä³¸¯ÅÍÀÇ STATUS¸¦ º¯°æÇÏ´Â MAGIC OPERATE 
+	// ìºë¦­í„°ì˜ STATUSë¥¼ ë³€ê²½í•˜ëŠ” MAGIC OPERATE 
 	BOOL ChangeStatusMagicOperate(SI32 myid, SI32 enemyid, cltAttackDamageInfo* pcldamageinfo);
-	// PASSIVE MAGICÀ» Àû¿ë½ÃÅ²´Ù. 
+	// PASSIVE MAGICì„ ì ìš©ì‹œí‚¨ë‹¤. 
 	BOOL PassiveMagicOperate(SI32 myid, SI32 enemyid, cltAttackDamageInfo* pcldamageinfo);
 	//===============================================================================
-	// myid°¡ enemyid¸¦ °ø°İÇßÀ» ¶§ÀÇ °æÇèÄ¡¸¦ ¾ò¾î¿Â´Ù. 	
+	// myidê°€ enemyidë¥¼ ê³µê²©í–ˆì„ ë•Œì˜ ê²½í—˜ì¹˜ë¥¼ ì–»ì–´ì˜¨ë‹¤. 	
 	SI32 GetExp(SI16 myid, SI16 enemyid, SI16 damage);
 
 	//===============================================================================
-	// HIT ÇÔ¼ö³» ½ºÆä¼È Ã³¸® ÇÔ¼öµé
+	// HIT í•¨ìˆ˜ë‚´ ìŠ¤í˜ì…œ ì²˜ë¦¬ í•¨ìˆ˜ë“¤
 	void SpecialDamage( SI32 myid, SI32 enemyid, SI32* psiRealDamage, SI32* psiDisplayDamage );
 	void DeadChar_PC( SI32 myid, SI32 enemyid );
 	void DeadChar_NPC( SI32 myid, SI32 enemyid );
@@ -3840,28 +3840,28 @@ public:
 	bool GiveBigItem_New( SI32 myid, SI32 enemyid );
 	//===============================================================================
 
-	// ¸¶¹ı¿¡ ÀÇÇÑ Ä³¸¯ÅÍÀÇ Á¶Ä¡ °è»ê. 
+	// ë§ˆë²•ì— ì˜í•œ ìºë¦­í„°ì˜ ì¡°ì¹˜ ê³„ì‚°. 
 	void MagicPopAction();
 
 	//---------------------------------------------
 	// DB
-	// DB¿Í °ü·ÃµÈ ÇÔ¼öµé Á¤¸®. 
+	// DBì™€ ê´€ë ¨ëœ í•¨ìˆ˜ë“¤ ì •ë¦¬. 
 	//---------------------------------------------
 
 	//---------------------------------------------------------------------
-	// cltRankÁ¤º¸¸¦ DB·Î ÀúÀåÇÑ´Ù. 
+	// cltRankì •ë³´ë¥¼ DBë¡œ ì €ì¥í•œë‹¤. 
 	//---------------------------------------------------------------------
 	SI32 LoadDB_cltRank(SI32 sipersonid, cltSimpleRank* pclrank);
 	SI32 DelDB_cltRank(SI32 sipersonid);
 
 	//-----------------------------
-	// ³×Æ®¿öÅ© °ü·Ã.  
+	// ë„¤íŠ¸ì›Œí¬ ê´€ë ¨.  
 	//----------------------------
 	void InitNetwork();
-	// Agent¿¡¼­ ¹ŞÀº Á¤º¸¸¦ Åä´ë·Î ¼­¹öµé°úÀÇ ¿¬°áÀ» ¼³Á¤ÇÑ´Ù.
+	// Agentì—ì„œ ë°›ì€ ì •ë³´ë¥¼ í† ëŒ€ë¡œ ì„œë²„ë“¤ê³¼ì˜ ì—°ê²°ì„ ì„¤ì •í•œë‹¤.
 	void SetOtherServer(TCHAR* frontip, SI32 frontport, TCHAR* authip, SI32 authport, TCHAR* dbip, SI32 dbport, SI32 clientlistenport);
 
-	// ¼¼¼ÇÄ³¸¯ÅÍ¸¦ pclCM°ú ¿¬°áÇÑ´Ù. 
+	// ì„¸ì…˜ìºë¦­í„°ë¥¼ pclCMê³¼ ì—°ê²°í•œë‹¤. 
 	void  SetSessionChar();
 	bool StartNetwork();
 
@@ -3870,16 +3870,16 @@ public:
 
 	bool SendDBMsg(SI32 siselect, sPacketHeader *pPacket);
 
-	// Å¬¶óÀÌ¾ğÆ®¿¡°Ô ÂÊÁö¸¦ º¸³»ÁØ´Ù. 
+	// í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ìª½ì§€ë¥¼ ë³´ë‚´ì¤€ë‹¤. 
 	SI32 SendLetterMsg(SI32 personid, cltLetterHeader* pclheader);
 
-	// Æ¯Á¤ À¯ÀúÀÇ °èÁ¤À¸·Î ÂÊÁö¸¦ º¸³»ÁØ´Ù.
+	// íŠ¹ì • ìœ ì €ì˜ ê³„ì •ìœ¼ë¡œ ìª½ì§€ë¥¼ ë³´ë‚´ì¤€ë‹¤.
 	SI32 SendAccountLetterMsg(TCHAR* AccountID, cltLetterHeader* pclheader);
 
-	// ÀüÃ¼ À¯Àú¿¡°Ô ¾Ë¸² ¸Ş½ÃÁö¸¦ º¸³½´Ù. 
+	// ì „ì²´ ìœ ì €ì—ê²Œ ì•Œë¦¼ ë©”ì‹œì§€ë¥¼ ë³´ë‚¸ë‹¤. 
 	bool SendNoticeMsg(SI16 villageunique, SI16 villagerunique, SI16 charunique, TCHAR* msg);
 
-	// Æ¯Á¤ »ç¿ëÀÚ¿¡°Ô ¾Ë¸² ¸Ş½ÃÁö¸¦ º¸³½´Ù. 
+	// íŠ¹ì • ì‚¬ìš©ìì—ê²Œ ì•Œë¦¼ ë©”ì‹œì§€ë¥¼ ë³´ë‚¸ë‹¤. 
 	bool SendNoticePersonMsg(SI16 charunique, TCHAR* msg, TCHAR* header= NULL);
 
 	//
@@ -3889,16 +3889,16 @@ public:
 	void SetVillageLevel();
 	void GetSlaveVillageNum();
 
-	// MD5·Î º¯È¯ÇÒ¼ö ÀÖ´Â °ªÀ¸·Î º¯È¯ÇÑ´Ù
+	// MD5ë¡œ ë³€í™˜í• ìˆ˜ ìˆëŠ” ê°’ìœ¼ë¡œ ë³€í™˜í•œë‹¤
 
 	//------------------------------------
-	// ½Ã°£ 
+	// ì‹œê°„ 
 	//------------------------------------
-	// DB¿¡ ½Ã°£À» ÀúÀåÇÑ´Ù. 
+	// DBì— ì‹œê°„ì„ ì €ì¥í•œë‹¤. 
 	void UpdateDBTime(cltDate* pcldate);
 
 	//----------------------------
-	// NPC°í¿ëÇÏ±â. 
+	// NPCê³ ìš©í•˜ê¸°. 
 	//----------------------------
 	bool Hire(SI32 kind, SI32 slot, SI32 villageunique, bool mode);
 
@@ -3909,54 +3909,54 @@ public:
 	void SendPostOfficeItemToPerson( SI32 personid, cltItem *pclItem, TCHAR *szMsg, GMONEY money = 0 );
 
 	//--------------------------------------------
-	// ¼ö¸® ÇÔ¼ö. 
+	// ìˆ˜ë¦¬ í•¨ìˆ˜. 
 	//--------------------------------------------
 	bool Repair(SI32 mastercharunique, SI32 clientcharunique, SI32 clientitempos, cltItem* pclitem, GMONEY repairmoney, SI32* preturnval);
 
 	cltStrInfo* GetStrInfo( SI32 villageUnique, SI32 strType );
 
-	// È£À§º´À» ¸¸µç´Ù. 
+	// í˜¸ìœ„ë³‘ì„ ë§Œë“ ë‹¤. 
 	SI32 MakeGuardChar(SI32 kind, SI16 homevillage, SI32 mapindex, SI32 x, SI32 y, cltOrderDataInfo* pclorder, cltEnemyTypeInfo* pclenemytype);
 
-	// myid°¡  enemyid¸¦ °ø°İÇßÀ»¶§ÀÇ °æÇèÄ¡ Á¶Ä¡. 
+	// myidê°€  enemyidë¥¼ ê³µê²©í–ˆì„ë•Œì˜ ê²½í—˜ì¹˜ ì¡°ì¹˜. 
 	SI32 ExpOperate(SI32 myid, SI32 enemyid, cltAttackDamageInfo* pcldamageinfo);
 	
-	// ExpOperateÇÔ¼ö¿¡¼­ Ä³¸¯ÅÍ °æÇèÄ¡¸¦ Á¦¿ÜÇÏ°í ½ºÅ³°æÇèÄ¡ ºÎºĞ¸¸ ÁÙ¼ö ÀÖµµ·Ï »õ·Î ¸¸µê
+	// ExpOperateí•¨ìˆ˜ì—ì„œ ìºë¦­í„° ê²½í—˜ì¹˜ë¥¼ ì œì™¸í•˜ê³  ìŠ¤í‚¬ê²½í—˜ì¹˜ ë¶€ë¶„ë§Œ ì¤„ìˆ˜ ìˆë„ë¡ ìƒˆë¡œ ë§Œë“¦
 	SI32 ExpSkillOperate( SI32 siMyID, SI32 siEnemyID, cltAttackDamageInfo* pclDamageInfo );
-	// °æÇèÄ¡ Á¶Ä¡½Ã ¼ÒÈ¯¼ö¿Í ³»°¡ ³ª´©¾î °®µµ·Ï ÇÑ´Ù.
+	// ê²½í—˜ì¹˜ ì¡°ì¹˜ì‹œ ì†Œí™˜ìˆ˜ì™€ ë‚´ê°€ ë‚˜ëˆ„ì–´ ê°–ë„ë¡ í•œë‹¤.
 	void IncreaseBothExp(SI32 siID, SI32 siExp);
 
-	//myid°¡ enemyid¸¦ Á×¿©¼­ ¾ò°Ô µÇ´Â Àü¸®Ç° Ã³¸®. 
+	//myidê°€ enemyidë¥¼ ì£½ì—¬ì„œ ì–»ê²Œ ë˜ëŠ” ì „ë¦¬í’ˆ ì²˜ë¦¬. 
 	void PartyWarItemOperate(SI32 myid, SI32 enemyid,CPartyObj* pPartyObj );
 	void WarItemOperate(SI32 myid, SI32 enemyid);
 
-	// DBÁ¤º¸ ÃÊ±âÈ­ ¿Ï·á ¿©ºÎ
+	// DBì •ë³´ ì´ˆê¸°í™” ì™„ë£Œ ì—¬ë¶€
 	BOOL bCompleteDBInitAll;
 	//BOOL bCompleteDBInit[ DBCONNECTION_NUMBER ];
 
-	// ÀÌº¥Æ® ¼³Á¤/ÇØÁ¦ 
+	// ì´ë²¤íŠ¸ ì„¤ì •/í•´ì œ 
 	void SetEvent(SI32 index, bool bmode);
 
-	// pc¹æ ÀÌº¥Æ®
+	// pcë°© ì´ë²¤íŠ¸
 	void PCRoomEventAction();
 
-	// ¸íÇ°ÀÌ Á¦ÀÛµÇ¾úÀ½À» ÀüÃ¼ »ç¿ëÀÚ¿¡°Ô ¾Ë¸°´Ù. 
-	// bselfswitch : »ç¿ëÀÚ°¡ Á÷Á¢ Á¦ÀÛ È¤Àº È¤ºÎ¸® ¿µ°¨ÀÌ Á¦ÀÛ. 
+	// ëª…í’ˆì´ ì œì‘ë˜ì—ˆìŒì„ ì „ì²´ ì‚¬ìš©ìì—ê²Œ ì•Œë¦°ë‹¤. 
+	// bselfswitch : ì‚¬ìš©ìê°€ ì§ì ‘ ì œì‘ í˜¹ì€ í˜¹ë¶€ë¦¬ ì˜ê°ì´ ì œì‘. 
 	void SendRareItemMade(SI32 id, cltItem* pclitem, SI32 bselfswitch);
 
-	// ¼­¹öÀÇ Á¾ÇÕ Á¤º¸¸¦ Å¬¶óÀÌ¾ğÆ®¿¡°Ô º¸³½´Ù. 
+	// ì„œë²„ì˜ ì¢…í•© ì •ë³´ë¥¼ í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ë³´ë‚¸ë‹¤. 
 	void SendServerInfo(SI32 id);
 
-	// ÇöÀç ¼­¹öÀÇ Á¤º¸¸¦ È¹µæÇÑ´Ù. 
+	// í˜„ì¬ ì„œë²„ì˜ ì •ë³´ë¥¼ íšë“í•œë‹¤. 
 	void GetServerInfo();	
 
-	// KHY - 0901 -  °ú±İ ¾ÆÀÌÅÛ ÀÚµ¿±¸¸Å ¼³Á¤.
+	// KHY - 0901 -  ê³¼ê¸ˆ ì•„ì´í…œ ìë™êµ¬ë§¤ ì„¤ì •.
 	void GetServerSystemBuy();	
 
-	// ÇÑ°ÔÀÓ ¼­ºñ½º¿ë Á¤º¸¸¦ È¹µæÇÑ´Ù.
+	// í•œê²Œì„ ì„œë¹„ìŠ¤ìš© ì •ë³´ë¥¼ íšë“í•œë‹¤.
 	void GetHanGameInfo();	
 
-	// ÀÎº¥¿¡¼­ ¹°Ç°À» ¸¸µéµµ·Ï ÇÏ´Â ÇÔ¼ö. 
+	// ì¸ë²¤ì—ì„œ ë¬¼í’ˆì„ ë§Œë“¤ë„ë¡ í•˜ëŠ” í•¨ìˆ˜. 
 	void MakeItemProcess(SI32 id, cltGameMsgRequest_MakeItemInv* pclinfo);
 
 	SI32 CalcExp_MakeItem( cltCharServer* pclchar, SI32 skillunique, SI32 siItemUnique, SI32 siNum, SI64 siPrice );
@@ -3977,40 +3977,40 @@ public:
 	BOOL m_bToSendServerInfoToFront;
 	void SendServerInfoToFront();
 
-	// °´ÁÖ¿¡¼­ ¹°Ç° ±¸ÀÔ¿¡ ´ëÇÑ Ã³¸®¸¦ ÇÑ´Ù. 
+	// ê°ì£¼ì—ì„œ ë¬¼í’ˆ êµ¬ì…ì— ëŒ€í•œ ì²˜ë¦¬ë¥¼ í•œë‹¤. 
 	void MarketBuyAction(SI16 id, SI16 villageunique, cltTradeOrder* pclOrder, SI16 siReason);
 
-	// Æ¯Á¤ Ä³¸¯ÅÍ¿¡°Ô ¹°Ç°À» ÁÖ´Â Ã³¸®¸¦ ÇÑ´Ù. 
+	// íŠ¹ì • ìºë¦­í„°ì—ê²Œ ë¬¼í’ˆì„ ì£¼ëŠ” ì²˜ë¦¬ë¥¼ í•œë‹¤. 
 	void InputItem(cltCharServer* pclchar, cltItem* pclitem, SI32 inputitemreason);
 
-	// ÈïºÎ¹ÚÄù½ºÆ® º¸³Ê½º Å¸ÀÓ ´ë»óÀÚ¸¦ ±¸ÇÑ´Ù. 
+	// í¥ë¶€ë°•í€˜ìŠ¤íŠ¸ ë³´ë„ˆìŠ¤ íƒ€ì„ ëŒ€ìƒìë¥¼ êµ¬í•œë‹¤. 
 	SI32 PopSpecialQuestBonus();
-	// ÈïºÎ¹ÚÄù½ºÆ® º¸³Ê½º Å¸ÀÓ ´ë»óÀÚ¸¦ ¹öÆÛ¿¡ ³Ö´Â´Ù. 
+	// í¥ë¶€ë°•í€˜ìŠ¤íŠ¸ ë³´ë„ˆìŠ¤ íƒ€ì„ ëŒ€ìƒìë¥¼ ë²„í¼ì— ë„£ëŠ”ë‹¤. 
 	bool PushSpecialQuestBonus(SI32 personid);
 
-	// ´º½º Á¤º¸¸¦ ¹öÆÛ¿¡ ³Ö´Â´Ù.
+	// ë‰´ìŠ¤ ì •ë³´ë¥¼ ë²„í¼ì— ë„£ëŠ”ë‹¤.
 	bool PushSpecialNews(TCHAR * szTitle,TCHAR * szName, TCHAR * szURL, SI32 NewsKind = CAPTIONKIND_NEWS , SI32 SendKind = CAPTIONKIND_NEWS );
 
-	// ·£´ıÇÏ°Ô À¯Àú 1¸íÀ» »Ì´Â´Ù.
+	// ëœë¤í•˜ê²Œ ìœ ì € 1ëª…ì„ ë½‘ëŠ”ë‹¤.
 	SI32 GetRandomID();
 
 	//---------------------------------------------------
 	// Server-BonusTime.cpp
 	//---------------------------------------------------
-	// ÀüÅõ º¸³Ê½º Å¸ÀÓ ¾×¼Ç.
+	// ì „íˆ¬ ë³´ë„ˆìŠ¤ íƒ€ì„ ì•¡ì…˜.
 	void BattleBonusTimeAction();
 
-	// Á¦Á¶ º¸³Ê½º Å¸ÀÓ 
+	// ì œì¡° ë³´ë„ˆìŠ¤ íƒ€ì„ 
 	void MakeBonusTimeAction();
 
-	// ÈïºÎ¹Ú ÀÌº¥Æ® Ã³¸®.
+	// í¥ë¶€ë°• ì´ë²¤íŠ¸ ì²˜ë¦¬.
 	void SpecialQuestAction();
 
-	//KHY - 0115 ¹ß·»Å¸ÀÎµ¥ÀÌ ÀÌº¥Æ®.
+	//KHY - 0115 ë°œë Œíƒ€ì¸ë°ì´ ì´ë²¤íŠ¸.
 	void ValentineEventGiveItemAction();
 
 
-	//KHY - 0218 È­ÀÌÆ®µ¥ÀÌ ÀÌº¥Æ®.
+	//KHY - 0218 í™”ì´íŠ¸ë°ì´ ì´ë²¤íŠ¸.
 	void WhiteEventGiveItemAction();
 
 	bool PushCash(SI16 charunique, SI32 personid, TCHAR* szaccountid, GMONEY money, SI32 reason, SI32 day = 3 );
@@ -4027,16 +4027,16 @@ public:
 	void SendLog_MofuMofuEvent_Start(SI32 villageunique);
 	void SendLog_SetHappyBeanClearInfo(cltCharServer* pclchar, SI32 siQuestType, SI32 siQuestState);
 
-	//KHY - 0906 - °ÔÀÓ¹æ ÀÌº¥Æ® ÄíÆù.
+	//KHY - 0906 - ê²Œì„ë°© ì´ë²¤íŠ¸ ì¿ í°.
 	void SendLog_SetEventCouponInfo(cltCharServer* pclchar, SI32 siEventType, SI32 siPara);
-	//LEEKH - 2007.10.29 - ÇÔ¼ö Ãß°¡
+	//LEEKH - 2007.10.29 - í•¨ìˆ˜ ì¶”ê°€
 	void SendLog_SetEventCouponInfo(TCHAR* pszAccountID, TCHAR* pszCharName, SI32 siPersonID, SI32 siEventType, SI32 siPara);
 	
-	////¿Á¼ÇÀÌº¥Æ® [2007.09.10 ¼Õ¼º¿õ]
+	////ì˜¥ì…˜ì´ë²¤íŠ¸ [2007.09.10 ì†ì„±ì›…]
 	//void SendLog_SetAUCTIONEventCouponInfo(cltCharServer* pclchar, SI32 siEventType);
 
 
-	// by LEEKH - 2007.08.21 - »õ·Î¿î ·Î±× ½Ã½ºÅÛ
+	// by LEEKH - 2007.08.21 - ìƒˆë¡œìš´ ë¡œê·¸ ì‹œìŠ¤í…œ
 	void SendLog_WriteLogToDB(	SI16 siCommandType, SI16 siCommandIndex, UI08 uiReason, cltCharServer* pclchar, cltSummon* pclSummon, SI32 siTargetPersonID, GMONEY money, GMONEY moneysum, 
 								cltItem* pclItem, SI32 siHaveItemCount, SI32 siMonKind, SI16 siNpcKind, SI32 siVillageUnique, SI32 siRPPoint, SI32 siFameExp,
 								SI64 siParam1, SI64 siParam2, SI64 siParam3, SI64 siParam4, SI64 siParam5, TCHAR* pszCharParam1, TCHAR* pszCharParam2);
@@ -4047,11 +4047,11 @@ public:
 
 	bool HireEventNPC(SI32 kind, SI32 villageunique, UI16 siSlot, bool mode);
 
-	// ¼­¹ö ´Ù¿î °ËÁõÀ» À§ÇØ À§Ä¡ º¯°æ
+	// ì„œë²„ ë‹¤ìš´ ê²€ì¦ì„ ìœ„í•´ ìœ„ì¹˜ ë³€ê²½
 	////======================================================
-	//// ¸Ş½ÃÁö¸Ê
+	//// ë©”ì‹œì§€ë§µ
 	////======================================================
-	//// ¼­¹ö¸Ş½ÃÁö Ã³¸® ÇÔ¼öÆ÷ÀÎÅÍ
+	//// ì„œë²„ë©”ì‹œì§€ ì²˜ë¦¬ í•¨ìˆ˜í¬ì¸í„°
 	//class stServerMsgPtr
 	//{
 	//public:
@@ -4062,7 +4062,7 @@ public:
 	//void	ServerMsgNullFunc(cltMsg* pclMsg, SI32 id);
 	//void	RegisterServerMsgMap();
 
-	//// DB¸Ş½ÃÁö Ã³¸® ÇÔ¼öÆ÷ÀÎÅÍ
+	//// DBë©”ì‹œì§€ ì²˜ë¦¬ í•¨ìˆ˜í¬ì¸í„°
 	//class stDBMsgPtr
 	//{
 	//public:
@@ -4086,45 +4086,45 @@ public:
 
 	void	NewYearEffect(void);
 
-	//KHY - 0530 ¸í³ª¶ó »óÀÎ ±¸¸ÅÁ¦ÇÑ.
+	//KHY - 0530 ëª…ë‚˜ë¼ ìƒì¸ êµ¬ë§¤ì œí•œ.
 	bool CanChargingBuyLimit( );
 	bool CanChargingSystemBuyItemLimit( );
 	void SystemMarketSell( void );
 	
-	// ¸ÅÀÏ Á¤°¢ ´Ï ¹ß·»Å¸ÀÎµ¥ÀÌ ¼Ö·Î³Ä? ¶ó°í ¹¯´Â´Ù.
+	// ë§¤ì¼ ì •ê° ë‹ˆ ë°œë Œíƒ€ì¸ë°ì´ ì†”ë¡œëƒ? ë¼ê³  ë¬»ëŠ”ë‹¤.
 	void	SetValentineDayOnTime(void);
-	// ¸ÅÀÏ 12½Ã Á¤°¢¿¡ µî±Şº¯È­¸¦ ºê·Îµå ÄÉ½ºÆÃ ÇÑ´Ù.
+	// ë§¤ì¼ 12ì‹œ ì •ê°ì— ë“±ê¸‰ë³€í™”ë¥¼ ë¸Œë¡œë“œ ì¼€ìŠ¤íŒ… í•œë‹¤.
 	void	ChangePvPWarGradeInfo(void);
 	
-	bool	IsUseFourLeaf( SI32 siItemUnique, cltCharServer* pclchar );	// ÇöÀç »ç¿ë°¡´ÉÇÑ ³×ÀÙÅ©·Î¹Ù ÀÎ°¡?
+	bool	IsUseFourLeaf( SI32 siItemUnique, cltCharServer* pclchar );	// í˜„ì¬ ì‚¬ìš©ê°€ëŠ¥í•œ ë„¤ìí¬ë¡œë°” ì¸ê°€?
 
 	NTCHARString<4> GetTradeServer_ServerNation( SI32 ServiceArea );
 	SI16	GetTradeServer_CharNation( cltCharServer* pclchar );
 
-	// 12½Ã°¡ µÇ¸é ÇÏ·çµ¿¾ÈÀÇ ±æµå Àü½Î¿î Àû±æµå Á¤º¸ ÃÊ±âÈ­.
+	// 12ì‹œê°€ ë˜ë©´ í•˜ë£¨ë™ì•ˆì˜ ê¸¸ë“œ ì „ì‹¸ìš´ ì ê¸¸ë“œ ì •ë³´ ì´ˆê¸°í™”.
 	void InitHuntMapWarEnemy();
 
-	// º¸¹°Ã£±â ÀÌº¥Æ® 
-	void Read_TreasureEvent_Map_Info()	;		// ¸Ê Á¤º¸¸¦ ÀĞ¾î ¿Â´Ù.// ¸ÊÀÎµ¦½º º°·Î ÃÖ´ëÇÑ ¸¸µé npc ¼ıÀÚ.
-	void Write_Kill_NPC_Num( SI32 mapindex )	;	// Á×Àº npc ±â·Ï
-	void Respon_TreasureEvent_Npc()	;			// Á×Àº npc ¸¸Å­ ´Ù½Ã ÀÌº¥Æ® npc »ı¼º	
-	void Read_TreasureEvent_MapInfo_TheQ()	;	// ¸Ê ÁÂÇ¥ Á¤º¸¸¦ ÀĞ¾î ¿Â´Ù.
-	SI32 MakeMapRocSlot( SI32 siMapindexSlot , SI32 MakeNpcNum )	;					//  ·£´ı ÁÂÇ¥Áß »ç¿ëÇÒ ÁÂÇ¥ ¸¸ ¸¸µé¾î ³½´Ù .
+	// ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸ 
+	void Read_TreasureEvent_Map_Info()	;		// ë§µ ì •ë³´ë¥¼ ì½ì–´ ì˜¨ë‹¤.// ë§µì¸ë±ìŠ¤ ë³„ë¡œ ìµœëŒ€í•œ ë§Œë“¤ npc ìˆ«ì.
+	void Write_Kill_NPC_Num( SI32 mapindex )	;	// ì£½ì€ npc ê¸°ë¡
+	void Respon_TreasureEvent_Npc()	;			// ì£½ì€ npc ë§Œí¼ ë‹¤ì‹œ ì´ë²¤íŠ¸ npc ìƒì„±	
+	void Read_TreasureEvent_MapInfo_TheQ()	;	// ë§µ ì¢Œí‘œ ì •ë³´ë¥¼ ì½ì–´ ì˜¨ë‹¤.
+	SI32 MakeMapRocSlot( SI32 siMapindexSlot , SI32 MakeNpcNum )	;					//  ëœë¤ ì¢Œí‘œì¤‘ ì‚¬ìš©í•  ì¢Œí‘œ ë§Œ ë§Œë“¤ì–´ ë‚¸ë‹¤ .
 
-	// °¡Á· 
-	void AddFamily( SI32 siParent_PersonID, SI32 siChildren_PersonID,SYSTEMTIME stFamilyEffectTime)	;	// °¡Á· ±¸¼º¿øÀ» Ãß°¡ ÇÑ´Ù.
-	void DelFamily( SI32 siDelTargetPersonID )	;	// °¡Á· ±¸¼º¿øÀ» »èÁ¦ ÇÑ´Ù.
-	void UpdateFamily( CFamily* pclPamily,SI32 siPersonID )	;//  ¹ŞÀº personIDÀÇ ÄÉ¸¯ÅÍÀÇ °¡Á· Á¤º¸·Î °¡Á·µéÀÇ °¡Á·Á¤º¸µéÀ» ¾÷µ¥ÀÌÆ® ÇØÁØ´Ù
+	// ê°€ì¡± 
+	void AddFamily( SI32 siParent_PersonID, SI32 siChildren_PersonID,SYSTEMTIME stFamilyEffectTime)	;	// ê°€ì¡± êµ¬ì„±ì›ì„ ì¶”ê°€ í•œë‹¤.
+	void DelFamily( SI32 siDelTargetPersonID )	;	// ê°€ì¡± êµ¬ì„±ì›ì„ ì‚­ì œ í•œë‹¤.
+	void UpdateFamily( CFamily* pclPamily,SI32 siPersonID )	;//  ë°›ì€ personIDì˜ ì¼€ë¦­í„°ì˜ ê°€ì¡± ì •ë³´ë¡œ ê°€ì¡±ë“¤ì˜ ê°€ì¡±ì •ë³´ë“¤ì„ ì—…ë°ì´íŠ¸ í•´ì¤€ë‹¤
 
-	void SetGachaRareItem_Time()	;	//ÇØ´ç ±â°£¿¡ µû¶ó °¡Â÷ ÃÖ°í »óÇ°À¯´ÏÅ©¸¦ º¯°æ ÇÑ´Ù. 
+	void SetGachaRareItem_Time()	;	//í•´ë‹¹ ê¸°ê°„ì— ë”°ë¼ ê°€ì°¨ ìµœê³  ìƒí’ˆìœ ë‹ˆí¬ë¥¼ ë³€ê²½ í•œë‹¤. 
 
 	void AddMagicAction( SI32 _siID, SI32 _siTargetID, SI32 _siMagicKind, SI32 siDamage );
 	void SubMagicAction( SI32 _siID, SI32 _siTargetID, SI32 _siParentMagicKind, SI32 siDamage );
 
-	// Ã¢°í
+	// ì°½ê³ 
 	BOOL MOVEITEMINVTOSTG(SI32 siCharId, SI32 siVillageUnique, SI32 siHouseIndex, SI32 siItemPos, cltItem* pclInvenItem, bool bNoMoveNewPos = false);
 
-	// [Áö¿¬] ±ºÁÖµ¥ÀÌ¹Ì¼Ç : µğºñ¿¡ ÀúÀåµÇ¾î ÀÖ´Â ±ºÁÖµ¥ÀÌ ¹Ì¼Ç ¼öÇà³»¿ªÀ» ÃÊ±âÈ­ ÇÏµµ·Ï ÇÏ´Â ÇÔ¼ö
+	// [ì§€ì—°] êµ°ì£¼ë°ì´ë¯¸ì…˜ : ë””ë¹„ì— ì €ì¥ë˜ì–´ ìˆëŠ” êµ°ì£¼ë°ì´ ë¯¸ì…˜ ìˆ˜í–‰ë‚´ì—­ì„ ì´ˆê¸°í™” í•˜ë„ë¡ í•˜ëŠ” í•¨ìˆ˜
 	void GoonzuDayMissionInfo_Reset();
 };
 #endif

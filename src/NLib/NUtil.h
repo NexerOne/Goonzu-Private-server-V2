@@ -41,7 +41,7 @@ inline SI32		NLibStrLen( const TCHAR* pString )							{	return (SI32)_tcslen( pS
 inline SI32		NLibStrCmp( const TCHAR* pString1, const TCHAR* pString2 )	{	return _tcscmp( pString1, pString2 );	}
 
 inline TCHAR*		NLibStrCpy( TCHAR* pDest, const TCHAR* pSrc )				{	return _tcscpy( pDest, pSrc );			}
-inline TCHAR*		NLibStrrChr( const TCHAR* pString, SI32 c )					{	return _tcsrchr( pString, c );			}
+inline TCHAR*		NLibStrrChr( const TCHAR* pString, SI32 c )					{	return const_cast<TCHAR*>(_tcsrchr( pString, c ));			}
 inline TCHAR*		NLibStrCat( TCHAR* pDest, const TCHAR* pSrc )				{	return _tcscat( pDest, pSrc );			}
 
 inline FILE*  		NLibFOpen(const TCHAR *file, const TCHAR *mode)				{	return _tfopen(file, mode);			}

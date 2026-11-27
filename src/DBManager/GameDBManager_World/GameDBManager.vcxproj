@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{8E7BC088-B6BF-5C5A-A5C5-765D6DE2FCDA}</ProjectGuid>
+    <RootNamespace>GameDBManager</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(SolutionDir)..\runtime\GameDBManager\</OutDir>
+    <IntDir>$(SolutionDir)..\build\$(ProjectName)\$(Configuration)\obj\</IntDir>
+    <TargetName>GameDBManager</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)..\runtime\GameDBManager\</OutDir>
+    <IntDir>$(SolutionDir)..\build\$(ProjectName)\$(Configuration)\obj\</IntDir>
+    <TargetName>GameDBManager</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_DBMANAGER;USE_MINIDUMP;_ENGLISH;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>../../NLib;../../GoonZuWorld/Common;../../GoonZuWorld/CommonLogic;../../GoonZuWorld/Lib;../../GoonZuWorld/Lib/Graphic;../../NetworkLib/ITZNetLib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+      <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ws2_32.lib;odbc32.lib;odbccp32.lib;Dbghelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_DBMANAGER;USE_MINIDUMP;_ENGLISH;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>../../NLib;../../GoonZuWorld/Common;../../GoonZuWorld/CommonLogic;../../GoonZuWorld/Lib;../../GoonZuWorld/Lib/Graphic;../../NetworkLib/ITZNetLib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+      <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>ws2_32.lib;odbc32.lib;odbccp32.lib;Dbghelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="DBGameProtocol.cpp" />
+    <ClCompile Include="DBGameProtocol2.cpp" />
+    <ClCompile Include="DBLogProcess.cpp" />
+    <ClCompile Include="DBLogProtocol.cpp" />
+    <ClCompile Include="DBMsg2News.cpp" />
+    <ClCompile Include="DBMsgAssistFunction.cpp" />
+    <ClCompile Include="DBMsgAutoMacro.cpp" />
+    <ClCompile Include="DBMsgBank.cpp" />
+    <ClCompile Include="DBMsgCityhall.cpp" />
+    <ClCompile Include="DBMsgDormancy.cpp" />
+    <ClCompile Include="DBMsgEmpire.cpp" />
+    <ClCompile Include="DBMsgFamily.cpp" />
+    <ClCompile Include="DBMsgFeast.cpp" />
+    <ClCompile Include="DBMsgFriend.cpp" />
+    <ClCompile Include="DBMsgGacha.cpp" />
+    <ClCompile Include="DBMsgGeneralMeeting.cpp" />
+    <ClCompile Include="DBMsgGuild.cpp" />
+    <ClCompile Include="DBMsgGuilty.cpp" />
+    <ClCompile Include="DBMsgHealth.cpp" />
+    <ClCompile Include="DBMsgHorse.cpp" />
+    <ClCompile Include="DBMsgHorseMarket.cpp" />
+    <ClCompile Include="DBMsgHouse.cpp" />
+    <ClCompile Include="DBMsgHouseHorse.cpp" />
+    <ClCompile Include="DBMsgHouseShipyard.cpp" />
+    <ClCompile Include="DBMsgHunt.cpp" />
+    <ClCompile Include="DBMsgImportantParameta.cpp" />
+    <ClCompile Include="DBMsgIPGClient.cpp" />
+    <ClCompile Include="DBMsgItemMall.cpp" />
+    <ClCompile Include="DBMsgLand.cpp" />
+    <ClCompile Include="DBMsgLetter.cpp" />
+    <ClCompile Include="DBMsgLog.cpp" />
+    <ClCompile Include="DBMsgMarket.cpp" />
+    <ClCompile Include="DBMsgMine.cpp" />
+    <ClCompile Include="DBMsgMinister.cpp" />
+    <ClCompile Include="DBMsgMofuMofuEvent.cpp" />
+    <ClCompile Include="DBMsgNPC.cpp" />
+    <ClCompile Include="DBMsgPerson.cpp" />
+    <ClCompile Include="DBMsgPersonItem.cpp" />
+    <ClCompile Include="DBMsgPort.cpp" />
+    <ClCompile Include="DBMsgPostOffice.cpp" />
+    <ClCompile Include="DBMsgPVP_League.cpp" />
+    <ClCompile Include="DBMsgQuest.cpp" />
+    <ClCompile Include="DBMsgRank.cpp" />
+    <ClCompile Include="DBMsgRealEstate.cpp" />
+    <ClCompile Include="DBMsgShip.cpp" />
+    <ClCompile Include="DBMsgShipMarket.cpp" />
+    <ClCompile Include="DBMsgSkill.cpp" />
+    <ClCompile Include="DBMsgSoulGuard.cpp" />
+    <ClCompile Include="DBMsgStock.cpp" />
+    <ClCompile Include="DBMsgStructure.cpp" />
+    <ClCompile Include="DBMsgSummon.cpp" />
+    <ClCompile Include="DBMsgSummonHeroMarket.cpp" />
+    <ClCompile Include="DBMsgSummonMarket.cpp" />
+    <ClCompile Include="DBMsgSystem.cpp" />
+    <ClCompile Include="DBMsgTax.cpp" />
+    <ClCompile Include="DBMsgTradeServer.cpp" />
+    <ClCompile Include="DBMsgVillage.cpp" />
+    <ClCompile Include="DBMsgWedding.cpp" />
+    <ClCompile Include="DBMsgWorldMoney.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\common\Family\Family.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\ITZEncrypt.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZListen.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZNetIOCP.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZNetworkThread.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZPerson.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZQList.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZRecvBuffer.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZSendBuffer.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZServer.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZSession.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZSessionManager.cpp" />
+    <ClCompile Include="..\..\NetworkLib\itznetlib\ITZWinApp.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\NLZF.cpp" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf_c.c" />
+    <ClCompile Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf_d.c" />
+    <ClCompile Include="..\..\RichODBC\ODBC\RichODBC.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\common\Item\ItemCommon\ItemUnit.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\Lib\commonutil.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\Lib\EtcTool\EtcTool.cpp" />
+    <ClCompile Include="AgentProcess.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\Server\Minister\MinisterBase.cpp" />
+    <ClCompile Include="DBGameLogProtocol.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\CommonLogic\CityHall\GeneralMeeting.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\CommonLogic\TextMgr\TextMgr.cpp" />
+    <ClCompile Include="..\..\NLib\NDataLoader.cpp" />
+    <ClCompile Include="..\..\NLib\NDataTypes.cpp" />
+    <ClCompile Include="..\..\NLib\NDate.cpp" />
+    <ClCompile Include="..\..\NLib\NDIB.cpp" />
+    <ClCompile Include="..\..\NLib\NDraw.cpp" />
+    <ClCompile Include="..\..\NLib\NDraw_PutSpr16T.cpp" />
+    <ClCompile Include="..\..\NLib\NFile.cpp" />
+    <ClCompile Include="..\..\NLib\NMsgShareBuffer.cpp" />
+    <ClCompile Include="..\..\NLib\NSpr.cpp" />
+    <ClCompile Include="..\..\NLib\NTCHARString.cpp" />
+    <ClCompile Include="..\..\NLib\NTextManager.cpp" />
+    <ClCompile Include="..\..\NLib\NTimer.cpp" />
+    <ClCompile Include="..\..\NLib\NUtil.cpp" />
+    <ClCompile Include="..\..\NLib\TSpr.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\common\Common.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\common\PersonInfo.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\common\SystemReward\SystemReward.cpp" />
+    <ClCompile Include="BillInterfaces.cpp" />
+    <ClCompile Include="BillComponent\Bill.cpp" />
+    <ClCompile Include="BillComponent\BillSocket.cpp" />
+    <ClCompile Include="BillComponent\SyncSocket.cpp" />
+    <ClCompile Include="..\..\RichODBC\DBGW\DBGW.cpp" />
+    <ClCompile Include="HanGameBillingProcess\NHanGameBillingProcess.cpp" />
+    <ClCompile Include="HanGameBillingProcess\NHannEverBillingProcess.cpp" />
+    <ClCompile Include="HanGameBillingProcess\NIJJIBillingProcess.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\GMSystem\GMSectionData.cpp" />
+    <ClCompile Include="BillManager_Germany.cpp" />
+    <ClCompile Include="BillSocket_Germany.cpp" />
+    <ClCompile Include="..\..\GoonZuWorld\CommonLogic\DormancyAccountSystem\DormancyInfo.cpp" />
+    <ClCompile Include="BillManager_nDoors_Korea.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="DBGameProtocol.h" />
+    <ClInclude Include="DBGameProtocol2.h" />
+    <ClInclude Include="DBLogMsg.h" />
+    <ClInclude Include="DBLogProcess.h" />
+    <ClInclude Include="DBLogProtocol.h" />
+    <ClInclude Include="..\..\GoonZuWorld\common\Family\Family.h" />
+    <ClInclude Include="GameDB.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\itzbase.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\ITZEncrypt.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZList.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZListen.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZNetIOCP.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZNetwork.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZNetworkThread.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZObject.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZPerson.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZQList.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZQueue.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZRecvBuffer.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZSendBuffer.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZServer.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZSession.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZSessionFactory.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZSessionManager.h" />
+    <ClInclude Include="..\..\NetworkLib\itznetlib\ITZWinApp.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\NLZF.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\libLZF\lzf.h" />
+    <ClInclude Include="..\..\NetworkLib\ITZNetLib\libLZF\lzfP.h" />
+    <ClInclude Include="DBMsg-Bank.h" />
+    <ClInclude Include="DBMsg-Cityhall.h" />
+    <ClInclude Include="DBMsg-DailyQuest.h" />
+    <ClInclude Include="DBMsg-Dormancy.h" />
+    <ClInclude Include="DBMsg-Family.h" />
+    <ClInclude Include="DBMsg-Fishing.h" />
+    <ClInclude Include="DBMsg-ForeignMerchantNPC.h" />
+    <ClInclude Include="DBMsg-Friend.h" />
+    <ClInclude Include="DBMsg-Gacha.h" />
+    <ClInclude Include="DBMsg-Guild.h" />
+    <ClInclude Include="DBMsg-HorseMarket.h" />
+    <ClInclude Include="DBMsg-House.h" />
+    <ClInclude Include="DBMsg-Hunt.h" />
+    <ClInclude Include="DBMsg-IPGClient.h" />
+    <ClInclude Include="DBMsg-Item.h" />
+    <ClInclude Include="DBMsg-ItemMall.h" />
+    <ClInclude Include="DBMsg-Log.h" />
+    <ClInclude Include="DBMsg-Market.h" />
+    <ClInclude Include="DBMsg-MofuMofuEvent.h" />
+    <ClInclude Include="DBMsg-Person.h" />
+    <ClInclude Include="DBMsg-PersonalShop.h" />
+    <ClInclude Include="DBMsg-PostOffice.h" />
+    <ClInclude Include="DBMsg-PVP_League.h" />
+    <ClInclude Include="DBMsg-RealEstateMarket.h" />
+    <ClInclude Include="DBMsg-SoulGuard.h" />
+    <ClInclude Include="DBMsg-Stock.h" />
+    <ClInclude Include="DBMsg-Structure.h" />
+    <ClInclude Include="DBMsg-Summon.h" />
+    <ClInclude Include="DBMsg-SummonMarket.h" />
+    <ClInclude Include="DBMsg-System.h" />
+    <ClInclude Include="DBMsg-Vote.h" />
+    <ClInclude Include="DBMsg-Web.h" />
+    <ClInclude Include="DBMsg-Wedding.h" />
+    <ClInclude Include="DBMsg-WorldMoney.h" />
+    <ClInclude Include="DBMsg.h" />
+    <ClInclude Include="..\..\RichODBC\ODBC\RichODBC.h" />
+    <ClInclude Include="..\..\GoonZuWorld\common\Item\ItemCommon\cltItem.h" />
+    <ClInclude Include="..\..\GoonZuWorld\common\Item\ItemCommon\ItemCommon.h" />
+    <ClInclude Include="..\..\GoonZuWorld\common\Item\ItemCommon\ItemUnit.h" />
+    <ClInclude Include="..\..\GoonZuWorld\common\Item\ItemCommon\NPCItem.h" />
+    <ClInclude Include="..\..\GoonZuWorld\Lib\commonutil.h" />
+    <ClInclude Include="..\..\GoonZuWorld\Lib\EtcTool\EtcTool.h" />
+    <ClInclude Include="AgentProcess.h" />
+    <ClInclude Include="..\..\AdminSystem\MasterServer\MasterMsg.h" />
+    <ClInclude Include="..\..\GoonZuWorld\Server\Minister\MinisterBase.h" />
+    <ClInclude Include="DBGameLogMsg.h" />
+    <ClInclude Include="DBGameLogProtocol.h" />
+    <ClInclude Include="..\..\GoonZuWorld\CommonLogic\CityHall\GeneralMeeting.h" />
+    <ClInclude Include="..\..\GoonZuWorld\CommonLogic\TextMgr\TextMgr.h" />
+    <ClInclude Include="..\..\NLib\NArray.h" />
+    <ClInclude Include="..\..\NLib\NDataLoader.h" />
+    <ClInclude Include="..\..\NLib\NDataTypes.h" />
+    <ClInclude Include="..\..\NLib\NDate.h" />
+    <ClInclude Include="..\..\NLib\NDIB.h" />
+    <ClInclude Include="..\..\NLib\NDraw.h" />
+    <ClInclude Include="..\..\NLib\NFile.h" />
+    <ClInclude Include="..\..\NLib\NHashTable.h" />
+    <ClInclude Include="..\..\NLib\NHashTableString.h" />
+    <ClInclude Include="..\..\NLib\NList.h" />
+    <ClInclude Include="..\..\NLib\NMap.h" />
+    <ClInclude Include="..\..\NLib\NMsgShareBuffer.h" />
+    <ClInclude Include="..\..\NLib\NSpr.h" />
+    <ClInclude Include="..\..\NLib\NTCHARString.h" />
+    <ClInclude Include="..\..\NLib\NTextManager.h" />
+    <ClInclude Include="..\..\NLib\NTimer.h" />
+    <ClInclude Include="..\..\NLib\NUtil.h" />
+    <ClInclude Include="..\..\NLib\TSpr.h" />
+    <ClInclude Include="BillInterfaces.h" />
+    <ClInclude Include="BillComponent\Bill.h" />
+    <ClInclude Include="BillComponent\BillSocket.h" />
+    <ClInclude Include="BillComponent\CashHeader.h" />
+    <ClInclude Include="BillComponent\SyncSocket.h" />
+    <ClInclude Include="..\..\RichODBC\DBGW\DBGW.h" />
+    <ClInclude Include="HanGameBillingProcess\include\HannEverBillForSvr.h" />
+    <ClInclude Include="HanGameBillingProcess\NHanGameBillingProcess.h" />
+    <ClInclude Include="HanGameBillingProcess\NHannEverBillingProcess.h" />
+    <ClInclude Include="HanGameBillingProcess\NIJJIBillingProcess.h" />
+    <ClInclude Include="..\..\GoonZuWorld\GMSystem\GMSectionData.h" />
+    <ClInclude Include="NHNChinaBilling\NHNChinaBilling.h" />
+    <ClInclude Include="NHNChinaBilling\NHNChinaUtil.h" />
+    <ClInclude Include="BillManager_Germany.h" />
+    <ClInclude Include="BillSocket_Germany.h" />
+    <ClInclude Include="..\..\GoonZuWorld\CommonLogic\DormancyAccountSystem\DormancyInfo.h" />
+    <ClInclude Include="BillManager_nDoors_Korea.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\NLib\NTech\Src_NkCore\NkCommon\NkCommon.vcxproj">
+      <Project>{4F37D343-F6D3-59C1-A808-B5E5A883664E}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

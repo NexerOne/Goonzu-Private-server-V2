@@ -41,7 +41,7 @@
 #include "../lib/WebHTML/WebHTML.h"
 
 extern cltCommonLogic* pclClient;
-extern gsiResolution;
+extern SI32 gsiResolution;
 extern DWORD dwQuitTimer;
 
 void CN3DCharDraw::Draw()

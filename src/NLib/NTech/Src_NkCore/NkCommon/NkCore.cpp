@@ -81,7 +81,7 @@ NkCore::Shutdown()
 	ms_pkCore = NULL;
 }
 
-inline NkCore& NkCore::Get()
+NkCore& NkCore::Get()
 {
 	if( NULL==ms_pkCore )
 	{

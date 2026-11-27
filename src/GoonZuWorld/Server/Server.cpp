@@ -4030,7 +4030,7 @@ BOOL cltServer::ServerAction()
 		//-------------------------------------
 		// 각 마을의 현재 사용자 수를 집계한다. 
 		//-------------------------------------
-		static dwLastVillageUserNumClock = 0;
+		static DWORD dwLastVillageUserNumClock = 0;
 		if(TABS(CurrentClock - dwLastVillageUserNumClock) > 10000)
 		{
 			dwLastVillageUserNumClock = CurrentClock;

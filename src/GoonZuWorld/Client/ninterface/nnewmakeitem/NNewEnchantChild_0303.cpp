@@ -374,7 +374,7 @@ void CNNewEnchantChild::OriginalListViewMsgProc( CListView* pListView, SI16 Item
 	CListView* m_pInventoryListView = ((CNNewInventory*) pclclient->m_pDialog[ NNEWINVENTORY_DLG])->m_pInventoryListView;
 	SI16 m_siCurrentInventoryIndex =((CNNewInventory*) pclclient->m_pDialog[ NNEWINVENTORY_DLG])->m_siCurrentInventoryIndex;
 
-	static TempCounter =0 ;
+	static int TempCounter =0 ;
 
 	switch( nEvent )
 	{

@@ -24,7 +24,7 @@
 
 extern cltCommonLogic* pclClient;
 extern DWORD dwQuitTimer;
-extern gsiResolution;
+extern SI32 gsiResolution;
 
 CNExitConfirmDlg::CNExitConfirmDlg() : CDialogController()
 {

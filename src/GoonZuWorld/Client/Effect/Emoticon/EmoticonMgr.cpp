@@ -30,7 +30,7 @@ void CEmoticonInfo::Destroy()
 {
 }
 
-inline SI16 CEmoticonInfo::GetAniStepNumber(const SI16 index ) const 
+SI16 CEmoticonInfo::GetAniStepNumber(const SI16 index ) const 
 {
 	return m_siAniStepNumber[index];
 }
@@ -40,7 +40,7 @@ inline SI16 CEmoticonInfo::GetLastAniDelay(const SI16 index) const
     return m_siLastAniDelay[index];    
 }
 
-inline SI16 CEmoticonInfo::GetStartFrame(const SI16 index ) const 
+SI16 CEmoticonInfo::GetStartFrame(const SI16 index ) const 
 {
 	return m_siStartFrame[index];
 }

@@ -821,7 +821,7 @@ void CNEquipWindow::EquipmentListViewMsgProc( CListView* pListView, SI16 ItemPos
 	//	if( m_pInventoryListView == NULL )
 	//		return;
 
-	static TempCounter =0 ;
+	static int TempCounter =0 ;
 
 	switch( nEvent )
 	{

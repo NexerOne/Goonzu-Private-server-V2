@@ -30,9 +30,9 @@ NNewMarketUserBuyDlgSub::NNewMarketUserBuyDlgSub()
 {
 	m_siImageIndex			 = -1;
 	m_siImageType			 = -1;
-	m_siRequestPage			 =  1;	// Ã³À½ 1ÆäÀÌÁö·Î ½ÃÀÛ.
+	m_siRequestPage			 =  1;	// ì²˜ìŒ 1í˜ì´ì§€ë¡œ ì‹œì‘.
 	m_siRequestItemUnique	 =  0;
-	m_siSelectOrderIndex	 = -1;	// ¼±ÅÃµÈ ÁÖ¹® Á¤º¸ÀÇ ÀÎµ¦½º.
+	m_siSelectOrderIndex	 = -1;	// ì„ íƒëœ ì£¼ë¬¸ ì •ë³´ì˜ ì¸ë±ìŠ¤.
 	m_bActionRequestItemList = false;
 }
 
@@ -62,7 +62,7 @@ void NNewMarketUserBuyDlgSub::Init( void )
 
 	m_InterfaceFactory.GetEdit(NMARKET_SUB_EDIT_INPUT)->Show(false);
 
-	// ÀÌÀü Ã¢¿¡¼­ »ç¿ëÇÏ´ø°Å¶ó ¾Èº¸ÀÌ°Ô.
+	// ì´ì „ ì°½ì—ì„œ ì‚¬ìš©í•˜ë˜ê±°ë¼ ì•ˆë³´ì´ê²Œ.
 	m_InterfaceFactory.GetCheckBox(NMARKET_SUB_CHECK_PRICECOND)->Show(false);
 	m_InterfaceFactory.GetCheckBox(NMARKET_SUB_STATIC_PRICECOND)->Show(false);
 	m_InterfaceFactory.GetCheckBox(NMARKET_SUB_EDIT_PRICECOND)->Show(false);
@@ -72,13 +72,13 @@ void NNewMarketUserBuyDlgSub::Init( void )
 	m_InterfaceFactory.GetList(NMARKET_SUB_LISTBOX_INPUT_LIST)->Refresh(); 
 	m_InterfaceFactory.GetList(NMARKET_SUB_LISTBOX_INPUT_LIST)->Show(false);
 	
-	m_InterfaceFactory.GetEdit(NMARKET_SUB_EDIT_AMOUNT)->SetNumberMode(true);//[±è¿µÈÆ Ãß°¡:2007.11.21-½ÃÀå¿¡¼­ ¹°°Ç»ì¶§ ¼ıÀÚ¸¸ ÀÔ·ÂµÇµµ·Ï Ãß°¡]
+	m_InterfaceFactory.GetEdit(NMARKET_SUB_EDIT_AMOUNT)->SetNumberMode(true);//[ê¹€ì˜í›ˆ ì¶”ê°€:2007.11.21-ì‹œì¥ì—ì„œ ë¬¼ê±´ì‚´ë•Œ ìˆ«ìë§Œ ì…ë ¥ë˜ë„ë¡ ì¶”ê°€]
 	m_InterfaceFactory.GetEdit(NMARKET_SUB_EDIT_EXPLAINCHAR)->SetChangeTextDrawMode(true);
 	m_InterfaceFactory.GetEdit(NMARKET_SUB_EDIT_PRICECOND)->Show(false);
 
 	m_InterfaceFactory.GetStatic(NMARKET_SUB_STATIC_PRICECOND)->Show(false);
 
-	// ÁÖ¹® ¸®½ºÆ® 
+	// ì£¼ë¬¸ ë¦¬ìŠ¤íŠ¸ 
 	CList *pList = m_InterfaceFactory.GetList(NMARKET_SUB_LIST_ORDERLIST);
 
 	pList->SetBorder(true);
@@ -93,7 +93,7 @@ void NNewMarketUserBuyDlgSub::Init( void )
 	pList->SetColumn( 2,  60, pText );
 	pList->Refresh();
 
-	// ¾ÆÀÌÅÛ Å¸ÀÔ ¸®½ºÆ®.
+	// ì•„ì´í…œ íƒ€ì… ë¦¬ìŠ¤íŠ¸.
 	ShowItemTypeListInCombo();
 }
 
@@ -216,7 +216,7 @@ void CALLBACK NNewMarketUserBuyDlgSub::CallBackDialogNNewMarketUseBuyDlgSub( UIN
 					cltItem clitem;
 					clitem.Set(&clNewTradeOrder[index].clItemData);
 
-					// ÇØ´ç ¾ÆÀÌÅÛ Á¤º¸¸¦ Ç¥½ÃÇÑ´Ù. 
+					// í•´ë‹¹ ì•„ì´í…œ ì •ë³´ë¥¼ í‘œì‹œí•œë‹¤. 
 					ShowItemExpalan( clitem.siUnique, clNewTradeOrder[index].siServerUnique );
 					
 					m_InterfaceFactory.GetEdit(NMARKET_SUB_EDIT_AMOUNT)->SetText( SI32ToString(clitem.siItemNum) );
@@ -272,7 +272,7 @@ void CALLBACK NNewMarketUserBuyDlgSub::CallBackDialogNNewMarketUseBuyDlgSub( UIN
 						
 						SI32 siItemUnique = pclClient->pclItemManager->FindUniqueFromName( pCombo->GetText( siIndex ) );
 						
-						// ÀÌ¹Ì ¿äÃ»À» Çß´ø ¾ÆÀÌÅÛÀÌ¸é ´Ù½Ã ¿äÃ»ÇÏÁö ¾Ê´Â´Ù.
+						// ì´ë¯¸ ìš”ì²­ì„ í–ˆë˜ ì•„ì´í…œì´ë©´ ë‹¤ì‹œ ìš”ì²­í•˜ì§€ ì•ŠëŠ”ë‹¤.
 						if( m_siRequestItemUnique == siItemUnique ) return;
 						
 						if( siItemUnique )
@@ -280,7 +280,7 @@ void CALLBACK NNewMarketUserBuyDlgSub::CallBackDialogNNewMarketUseBuyDlgSub( UIN
 
 						if( m_InterfaceFactory.GetButton(NMARKET_SUB_BUTTON_REFRESH)->IsEnable() )
 						{
-							m_siRequestPage = 1; // »õ·Î¿î ¾ÆÀÌÅÛÀÇ ¸®½ºÆ®¸¦ ¿äÃ»ÇÏ¹Ç·Î 1ÆäÀÌÁö ºÎÅÍ.
+							m_siRequestPage = 1; // ìƒˆë¡œìš´ ì•„ì´í…œì˜ ë¦¬ìŠ¤íŠ¸ë¥¼ ìš”ì²­í•˜ë¯€ë¡œ 1í˜ì´ì§€ ë¶€í„°.
 							RequestNewMarketOrderList( siItemUnique );
 						}
 						else
@@ -319,13 +319,13 @@ void CALLBACK NNewMarketUserBuyDlgSub::CallBackDialogNNewMarketUseBuyDlgSub( UIN
 			int siSelectItemIndex = pList->GetSelectedIndex();
 
 			//-----------------------------------
-			// ¾ÆÀÌÅÛÀÇ Á¾·ù¸¦ ÆÄ¾ÇÇÑ´Ù. 
+			// ì•„ì´í…œì˜ ì¢…ë¥˜ë¥¼ íŒŒì•…í•œë‹¤. 
 			//-----------------------------------
 			if( siSelectItemIndex < 0 || siSelectItemIndex >= MAX_NEWMARKET_ITEMLIST ) 
 				return;
 
 			//-----------------------------------
-			// ±¸ÀÔÇÏ°íÀÚ ÇÏ´Â °³¼ö¸¦ ÆÄ¾ÇÇÑ´Ù.
+			// êµ¬ì…í•˜ê³ ì í•˜ëŠ” ê°œìˆ˜ë¥¼ íŒŒì•…í•œë‹¤.
 			//-----------------------------------
 			SI32 buynum = atoi( m_InterfaceFactory.GetEdit( NMARKET_SUB_EDIT_AMOUNT )->GetText() );
 			if(buynum <= 0)
@@ -339,12 +339,12 @@ void CALLBACK NNewMarketUserBuyDlgSub::CallBackDialogNNewMarketUseBuyDlgSub( UIN
 			}
 
 			//-----------------------------------
-			// ÁÖ¹®À» ³Ö´Â´Ù. 
+			// ì£¼ë¬¸ì„ ë„£ëŠ”ë‹¤. 
 			//-----------------------------------
-			//PersonID¸¦ 0À¸·Î º¸³»¸é ¼­¹ö¿¡¼­ ÀûÀıÇÑ °ªÀ¸·Î ´ëÀÔÇÑ´Ù.
+			//PersonIDë¥¼ 0ìœ¼ë¡œ ë³´ë‚´ë©´ ì„œë²„ì—ì„œ ì ì ˆí•œ ê°’ìœ¼ë¡œ ëŒ€ì…í•œë‹¤.
 			cltNewTradeOrder clOrder;
 			clOrder.Set(&clNewTradeOrder[siSelectItemIndex]);
-			clOrder.siAmount = buynum;	// °³¼ö¸¦  Á¶ÀıÇÑ´Ù. 
+			clOrder.siAmount = buynum;	// ê°œìˆ˜ë¥¼  ì¡°ì ˆí•œë‹¤. 
 
 			cltMsg clMsg(GAMEMSG_REQUEST_NEWBUYITEM, sizeof(cltNewTradeOrder), (BYTE*)&clOrder);
 			pclClient->pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
@@ -445,7 +445,7 @@ void NNewMarketUserBuyDlgSub::Action()
 
 			SI32 siItemUnique = pclClient->pclItemManager->FindUniqueFromName( pCombo->GetText( siIndex ) );
 
-			// ÀÌ¹Ì ¿äÃ»À» Çß´ø ¾ÆÀÌÅÛÀÌ¸é ´Ù½Ã ¿äÃ»ÇÏÁö ¾Ê´Â´Ù.
+			// ì´ë¯¸ ìš”ì²­ì„ í–ˆë˜ ì•„ì´í…œì´ë©´ ë‹¤ì‹œ ìš”ì²­í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			if( m_siRequestItemUnique == siItemUnique ) return;
 
 			if( siItemUnique )
@@ -453,7 +453,7 @@ void NNewMarketUserBuyDlgSub::Action()
 
 			ShowItemExpalan( siItemUnique ); 
 
-			m_siRequestPage = 1; // »õ·Î¿î ¾ÆÀÌÅÛÀÇ ¸®½ºÆ®¸¦ ¿äÃ»ÇÏ¹Ç·Î 1ÆäÀÌÁö ºÎÅÍ.
+			m_siRequestPage = 1; // ìƒˆë¡œìš´ ì•„ì´í…œì˜ ë¦¬ìŠ¤íŠ¸ë¥¼ ìš”ì²­í•˜ë¯€ë¡œ 1í˜ì´ì§€ ë¶€í„°.
 			RequestNewMarketOrderList( siItemUnique );
 			m_bActionRequestItemList = false;
 		}
@@ -465,16 +465,16 @@ BOOL NNewMarketUserBuyDlgSub::ShowItemTypeListInCombo( void )
 	cltItemManagerClient* pclitemmanager = (cltItemManagerClient*)pclClient->pclItemManager;
 	if( NULL == pclitemmanager ) return FALSE;
 
-	// ¾ÆÀÌÅÛ Á¾·ù¸¦ º¸¿©ÁØ´Ù. 
+	// ì•„ì´í…œ ì¢…ë¥˜ë¥¼ ë³´ì—¬ì¤€ë‹¤. 
 	stComboBoxItemData	itemdata;
 
-	// ÄŞº¸ ¹Ú½º¸¦ Áö¿î´Ù.
+	// ì½¤ë³´ ë°•ìŠ¤ë¥¼ ì§€ìš´ë‹¤.
 	CComboBox* pComboItemType = m_InterfaceFactory.GetComboBox(NMARKET_SUB_COMBO_ITEMTYPE);
 	pComboItemType->Clear();
 
 	cltItemTypeInfo* pinfo = NULL;
 
-	// ÄŞº¸ ¹Ú½º¿¡ ¾ÆÀÌÅÛÀÇ Á¾·ù¸¦ ¼³Á¤ÇÑ´Ù. 
+	// ì½¤ë³´ ë°•ìŠ¤ì— ì•„ì´í…œì˜ ì¢…ë¥˜ë¥¼ ì„¤ì •í•œë‹¤. 
 	for( int i = 0; i < MAX_ITEMTYPE_NUMBER; i++ )
 	{	
 		pinfo = pclitemmanager->pclItemTypeInfo[i];
@@ -482,7 +482,7 @@ BOOL NNewMarketUserBuyDlgSub::ShowItemTypeListInCombo( void )
 
 		if(pinfo->IsAtb(ITEMATB_NOTRADE))	continue;
 
-		// ÄŞº¸¸®½ºÆ®¿¡¼­ ¼û±â´Â ¼Ó¼ºÀÌ ÀÖ´Ù¸é
+		// ì½¤ë³´ë¦¬ìŠ¤íŠ¸ì—ì„œ ìˆ¨ê¸°ëŠ” ì†ì„±ì´ ìˆë‹¤ë©´
 		if( pinfo->IsAtb(ITEMATB_HIDECOMBOLIST) ) continue;
 
 		itemdata.Init();
@@ -498,13 +498,13 @@ BOOL NNewMarketUserBuyDlgSub::ShowItemTypeListInCombo( void )
 
 BOOL NNewMarketUserBuyDlgSub::ShowItemListInCombo( CComboBox *pCombo, SI32 itemtypeunique )
 {
-	pCombo->Clear();	// ÄŞº¸ ¹Ú½º¸¦ Áö¿î´Ù.
+	pCombo->Clear();	// ì½¤ë³´ ë°•ìŠ¤ë¥¼ ì§€ìš´ë‹¤.
 
 	cltItemManagerClient*	pclitemmanager	= (cltItemManagerClient*)pclClient->pclItemManager;
 	cltItemInfo*			pinfo			= NULL;
 	stComboBoxItemData		stItemData;
 
-	// ÄŞº¸ ¹Ú½º¿¡ ¾ÆÀÌÅÛÀÇ Á¾·ù¸¦ ¼³Á¤ÇÑ´Ù. 
+	// ì½¤ë³´ ë°•ìŠ¤ì— ì•„ì´í…œì˜ ì¢…ë¥˜ë¥¼ ì„¤ì •í•œë‹¤. 
 	for( SI32 i = 0; i < MAX_ITEMINFO_NUMBER; i++ )
 	{	
 		pinfo = pclitemmanager->pclItemInfo[i];
@@ -561,7 +561,7 @@ void NNewMarketUserBuyDlgSub::InputAction(void)
 	TCHAR*					ItemName	   = m_InterfaceFactory.GetEdit(NMARKET_SUB_EDIT_INPUT)->GetText();	
 	CList*					pListItem	   = m_InterfaceFactory.GetList(NMARKET_SUB_LISTBOX_INPUT_LIST); //(CComboBox*)m_pControlMap[ COMBO_ITEMTYPE ];
 	CComboBox*				pComboItem	   = m_InterfaceFactory.GetComboBox(NMARKET_SUB_COMBO_ITEM); //(CComboBox*)m_pControlMap[ COMBO_ITEMTYPE ];
-	TCHAR*					FindItemName   = NULL;
+	const TCHAR*			FindItemName   = NULL;
     cltItemManagerClient*	pclitemmanager = (cltItemManagerClient*)pclClient->pclItemManager;
 	SI32					CurStringLenth = 0;
 	stComboBoxItemData		itemdata;
@@ -596,13 +596,13 @@ void NNewMarketUserBuyDlgSub::InputAction(void)
 
 
 	pListItem->Clear(); 
-	// ÄŞº¸ ¹Ú½º¸¦ Áö¿î´Ù.
+	// ì½¤ë³´ ë°•ìŠ¤ë¥¼ ì§€ìš´ë‹¤.
 	pComboItem->Clear();
 
 	SI32 TextOneSize = GetTextOneSize();
 	if(0 == TextOneSize)	return;
 
-	// ÄŞº¸ ¹Ú½º¿¡ ¾ÆÀÌÅÛÀÇ Á¾·ù¸¦ ¼³Á¤ÇÑ´Ù. 
+	// ì½¤ë³´ ë°•ìŠ¤ì— ì•„ì´í…œì˜ ì¢…ë¥˜ë¥¼ ì„¤ì •í•œë‹¤. 
 	for(SI32 Count = 0; Count < MAX_ITEMINFO_NUMBER; Count++ )
 	{	
 		cltItemInfo* pinfo = pclitemmanager->pclItemInfo[Count];
@@ -647,7 +647,7 @@ void NNewMarketUserBuyDlgSub::InputAction(void)
 
 	if(0 < pListItem->GetListNum())
 	{
-		// ¸®½ºÆ® Á¤º¸¸¦ º¸ÀÎ´Ù.
+		// ë¦¬ìŠ¤íŠ¸ ì •ë³´ë¥¼ ë³´ì¸ë‹¤.
 		pListItem->Show(true);	
 	}	 
 	else
@@ -693,7 +693,7 @@ void NNewMarketUserBuyDlgSub::RefreshItemExpalan( void )
 	memset(strText, 0 , sizeof(strText));
 	memset(tmpText, 0, sizeof(tmpText));
 
-	//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡	 - °áÁ¤Ã¼ÀÇ °æ¿ì ¿ÏÀüÈ÷ ¿¹¿ÜÃ³¸® ÇØÁØ´Ù.
+	//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€	 - ê²°ì •ì²´ì˜ ê²½ìš° ì™„ì „íˆ ì˜ˆì™¸ì²˜ë¦¬ í•´ì¤€ë‹¤.
 	SI32 itemtypeC = pclClient->pclItemManager->pclItemInfo[ref]->siType;
 	if(itemtypeC ==ITEMTYPE_CRYSTAL)
 	{
@@ -712,13 +712,13 @@ void NNewMarketUserBuyDlgSub::RefreshItemExpalan( void )
 	kTmp = strText;
 
 	SI32 siFind1, siFind2, siFind3;
-	// Ã¹ÁÙÀº ¾ÆÀÌÅÛ ÀÌ¸§À¸·Î »©¹ö¸°´Ù
+	// ì²«ì¤„ì€ ì•„ì´í…œ ì´ë¦„ìœ¼ë¡œ ë¹¼ë²„ë¦°ë‹¤
 	siFind1 = kTmp.Find( "\r" );
 	kName   = kTmp.SubStr( 0, siFind1 );
 	
-	// µÑÂ°ÁÙÀº ¾ÆÀÌÅÛ Å¸ÀÔ
+	// ë‘˜ì§¸ì¤„ì€ ì•„ì´í…œ íƒ€ì…
 	siFind2 = kTmp.Find( "\r", siFind1 + 1 );
-	siFind2 = siFind2 +1; // Àâ´ÙÇÑ ¹®ÀÚ ¹ö¸².
+	siFind2 = siFind2 +1; // ì¡ë‹¤í•œ ë¬¸ì ë²„ë¦¼.
 
 	siFind3 = kTmp.Find( "\r", kTmp.Length() - 2 );
 	
@@ -727,7 +727,7 @@ void NNewMarketUserBuyDlgSub::RefreshItemExpalan( void )
 
 	if( _siServerUnique )
 	{
-		// ¼­¹ö ÀÌ¸§.
+		// ì„œë²„ ì´ë¦„.
 		TCHAR tmpbuf[32] = "";
 		StringCchPrintf( tmpbuf, sizeof(tmpbuf), TEXT("\r\n%s: %s\r"), GetTxtFromMgr(1131), ((cltClient*)pclClient)->GetServerNameFromUnique( _siServerUnique ) );
 		StringCchCat( kExplain, sizeof(kExplain), tmpbuf ); 
@@ -753,7 +753,7 @@ void NNewMarketUserBuyDlgSub::ShowItemExpalan( SI32 _siItemUnique, SI32 _siServe
 	memset(strText, 0 , sizeof(strText));
 	memset(tmpText, 0, sizeof(tmpText));
 
-	//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡	 - °áÁ¤Ã¼ÀÇ °æ¿ì ¿ÏÀüÈ÷ ¿¹¿ÜÃ³¸® ÇØÁØ´Ù.
+	//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€	 - ê²°ì •ì²´ì˜ ê²½ìš° ì™„ì „íˆ ì˜ˆì™¸ì²˜ë¦¬ í•´ì¤€ë‹¤.
 	SI32 itemtypeC = pclClient->pclItemManager->pclItemInfo[ref]->siType;
 	if(itemtypeC ==ITEMTYPE_CRYSTAL)
 	{
@@ -761,7 +761,7 @@ void NNewMarketUserBuyDlgSub::ShowItemExpalan( SI32 _siItemUnique, SI32 _siServe
 	}
 	else
 	{
-		// ÁÖ¹® ¸®½ºÆ®¸¦ ¼±ÅÃÇß´Ù¸é.
+		// ì£¼ë¬¸ ë¦¬ìŠ¤íŠ¸ë¥¼ ì„ íƒí–ˆë‹¤ë©´.
 		if( -1 < m_siSelectOrderIndex )
 		{
 			cltItem clitem;
@@ -784,13 +784,13 @@ void NNewMarketUserBuyDlgSub::ShowItemExpalan( SI32 _siItemUnique, SI32 _siServe
 	kTmp = strText;
 
 	SI32 siFind1, siFind2, siFind3;
-	// Ã¹ÁÙÀº ¾ÆÀÌÅÛ ÀÌ¸§À¸·Î »©¹ö¸°´Ù
+	// ì²«ì¤„ì€ ì•„ì´í…œ ì´ë¦„ìœ¼ë¡œ ë¹¼ë²„ë¦°ë‹¤
 	siFind1 = kTmp.Find( "\r" );
 	kName   = kTmp.SubStr( 0, siFind1 );
 	
-	// µÑÂ°ÁÙÀº ¾ÆÀÌÅÛ Å¸ÀÔ
+	// ë‘˜ì§¸ì¤„ì€ ì•„ì´í…œ íƒ€ì…
 	siFind2 = kTmp.Find( "\r", siFind1 + 1 );
-	siFind2 = siFind2 +1; // Àâ´ÙÇÑ ¹®ÀÚ ¹ö¸².
+	siFind2 = siFind2 +1; // ì¡ë‹¤í•œ ë¬¸ì ë²„ë¦¼.
  
 	siFind3 = kTmp.Find( "\r", kTmp.Length() - 2 );
 	 
@@ -799,7 +799,7 @@ void NNewMarketUserBuyDlgSub::ShowItemExpalan( SI32 _siItemUnique, SI32 _siServe
 
 	if( -1 < m_siSelectOrderIndex )
 	{
-		// ¼­¹ö ÀÌ¸§.
+		// ì„œë²„ ì´ë¦„.
 		TCHAR tmpbuf[32] = "";
 		if( '\n' == kExplain[kExplain.Length()-1] || 0 == kExplain.Length())
 		{
@@ -821,7 +821,7 @@ void NNewMarketUserBuyDlgSub::ShowItemExpalan( SI32 _siItemUnique, SI32 _siServe
 
 void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 {
-	// ¾ÆÀÌÅÛÀÇ ÀåÂø Á¶°Ç°ú ÀÚ½ÅÀÇ ´É·ÂÄ¡¸¦ ºñ±³ÇÏ¿© Ç¥½ÃÇØ ÁØ´Ù.
+	// ì•„ì´í…œì˜ ì¥ì°© ì¡°ê±´ê³¼ ìì‹ ì˜ ëŠ¥ë ¥ì¹˜ë¥¼ ë¹„êµí•˜ì—¬ í‘œì‹œí•´ ì¤€ë‹¤.
 
 	TCHAR strText[1024] = {'\0', };
 	TCHAR strBuf[256]   = {'\0', };
@@ -836,7 +836,7 @@ void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 	{
 		TCHAR*	pText = GetTxtFromMgr(649);
 
-		// ·¹º§ Á¦ÇÑ Á¶°Ç¿¡ ¸ÂÁö ¾Ê´Â´Ù¸é ºÓÀº »öÄÚµå¸¦ ºÙÀÓ
+		// ë ˆë²¨ ì œí•œ ì¡°ê±´ì— ë§ì§€ ì•ŠëŠ”ë‹¤ë©´ ë¶‰ì€ ìƒ‰ì½”ë“œë¥¼ ë¶™ì„
 		StringCchPrintf(strBuf, sizeof(strBuf), pText, pclCI->clIP.GetLevel() );
 
 		if(pclClient->pclItemManager->pclItemInfo[ref]->clCondition.siLevel > pclCI->clIP.GetLevel())
@@ -856,7 +856,7 @@ void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 	{
 		TCHAR*	pText = GetTxtFromMgr(655);
 
-		// Èû Á¦ÇÑ Á¶°Ç¿¡ ¸ÂÁö ¾Ê´Â´Ù¸é ºÓÀº »öÄÚµå¸¦ ºÙÀÓ
+		// í˜ ì œí•œ ì¡°ê±´ì— ë§ì§€ ì•ŠëŠ”ë‹¤ë©´ ë¶‰ì€ ìƒ‰ì½”ë“œë¥¼ ë¶™ì„
 		StringCchPrintf(strBuf, sizeof(strBuf), pText, pclPB->clTotalBA.GetStr() );
 
 
@@ -877,7 +877,7 @@ void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 	{
 		TCHAR*	pText = GetTxtFromMgr(6301);
 
-		// ¹ÎÃ¸ Á¦ÇÑ Á¶°Ç¿¡ ¸ÂÁö ¾Ê´Â´Ù¸é ºÓÀº »öÄÚµå¸¦ ºÙÀÓ
+		// ë¯¼ì²© ì œí•œ ì¡°ê±´ì— ë§ì§€ ì•ŠëŠ”ë‹¤ë©´ ë¶‰ì€ ìƒ‰ì½”ë“œë¥¼ ë¶™ì„
 		StringCchPrintf(strBuf, sizeof(strBuf), pText, pclPB->clTotalBA.GetDex() );
 
 
@@ -898,7 +898,7 @@ void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 	{
 		TCHAR*	pText = GetTxtFromMgr(653);
 
-		// ¸¶·Â Á¦ÇÑ Á¶°Ç¿¡ ¸ÂÁö ¾Ê´Â´Ù¸é ºÓÀº »öÄÚµå¸¦ ºÙÀÓ
+		// ë§ˆë ¥ ì œí•œ ì¡°ê±´ì— ë§ì§€ ì•ŠëŠ”ë‹¤ë©´ ë¶‰ì€ ìƒ‰ì½”ë“œë¥¼ ë¶™ì„
 		StringCchPrintf(strBuf, sizeof(strBuf), pText, pclPB->clTotalBA.GetMag());
 
 
@@ -919,7 +919,7 @@ void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 	{
 		TCHAR*	pText = GetTxtFromMgr(6302);
 
-		// Ã¼·Â Á¦ÇÑ Á¶°Ç¿¡ ¸ÂÁö ¾Ê´Â´Ù¸é ºÓÀº »öÄÚµå¸¦ ºÙÀÓ
+		// ì²´ë ¥ ì œí•œ ì¡°ê±´ì— ë§ì§€ ì•ŠëŠ”ë‹¤ë©´ ë¶‰ì€ ìƒ‰ì½”ë“œë¥¼ ë¶™ì„
 		StringCchPrintf(strBuf, sizeof(strBuf), pText, pclPB->clTotalBA.GetVit() );
 
 
@@ -953,7 +953,7 @@ void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 			pText		= GetTxtFromMgr(6303);
 		}
 
-		// ¼ÕÀçÁÖ Á¦ÇÑ Á¶°Ç¿¡ ¸ÂÁö ¾Ê´Â´Ù¸é ºÓÀº »öÄÚµå¸¦ ºÙÀÓ
+		// ì†ì¬ì£¼ ì œí•œ ì¡°ê±´ì— ë§ì§€ ì•ŠëŠ”ë‹¤ë©´ ë¶‰ì€ ìƒ‰ì½”ë“œë¥¼ ë¶™ì„
 		StringCchPrintf( strBuf, 256, pText, siHndOrLuk );
 
 
@@ -970,7 +970,7 @@ void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 		}
 	}
 
-	// ½ºÅ³ Á¶°Ç¿¡ µû¶ó ½ºÅ³·¹º§ Ç¥½Ã
+	// ìŠ¤í‚¬ ì¡°ê±´ì— ë”°ë¼ ìŠ¤í‚¬ë ˆë²¨ í‘œì‹œ
 
 	SI32 skill = 0;
 
@@ -993,7 +993,7 @@ void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 		{
 			SI32 totalskilllevel = pclCI->clCharSkill.GetTotalSkillLevel(skill,0,0,&pclCI->clCharItem.clItem[0]); 
 
-			// ½ºÅ³ ºÎÁ·
+			// ìŠ¤í‚¬ ë¶€ì¡±
 			if(pclClient->pclItemManager->pclItemInfo[ref]->clCondition.siSkillPoint > totalskilllevel)
 			{
 				StringCchPrintf(strBuf, sizeof(strBuf),TEXT("<C08>%s: %d</C>\r\n") , SkillName, totalskilllevel );
@@ -1007,7 +1007,7 @@ void NNewMarketUserBuyDlgSub::ShowMyCharInfo( SI32 _siItemUnique )
 		StringCchCat( strText , sizeof(strText), strBuf );
 	}
 
-	// µ¿¾ç°è, ¼­¾ç°è Ã¼Å©
+	// ë™ì–‘ê³„, ì„œì–‘ê³„ ì²´í¬
 	if(pclClient->pclItemManager->pclItemInfo[ref]->IsItemInfoAtb(CANUSEITEM_TYPE_EAST | CANUSEITEM_TYPE_WEST ) )
 	{
 		TCHAR *  pText = GetTxtFromMgr(6304);
@@ -1071,7 +1071,7 @@ void NNewMarketUserBuyDlgSub::SetProductListFromUnique( SI32 _siItemunique )
 
 	if( _siItemunique <= 0 ) return;
 
-	// ÄŞº¸ ¹Ú½º ¼¼ÆÃ
+	// ì½¤ë³´ ë°•ìŠ¤ ì„¸íŒ…
 	SI32	siItemType = 0;
 	TCHAR*  pTypeName  = NULL;
 
@@ -1105,12 +1105,12 @@ void NNewMarketUserBuyDlgSub::RequestNewMarketOrderList( SI32 itemunique )
 {
 	if( itemunique <= 0 )	return;
 
-	m_siRequestItemUnique = itemunique;	// ÇöÁ¦ ¿äÃ»ÇÏ´Â ¾ÆÀÌÅÛÀÇ À¯´ÏÅ© ÀúÀå. 
+	m_siRequestItemUnique = itemunique;	// í˜„ì œ ìš”ì²­í•˜ëŠ” ì•„ì´í…œì˜ ìœ ë‹ˆí¬ ì €ì¥. 
 
 	if( 1 > m_siRequestPage || m_siRequestPage > m_siMaxPage )	
 		m_siRequestPage = 1;
 			
-	// ¼­¹ö¿¡ Æ¯Á¤ ¾ÆÀÌÅÛ(unique)ÀÇ ÁÖ¹®¸®½ºÆ®¸¦ º¸³¾ °ÍÀ» ¿ä±¸ÇÑ´Ù.
+	// ì„œë²„ì— íŠ¹ì • ì•„ì´í…œ(unique)ì˜ ì£¼ë¬¸ë¦¬ìŠ¤íŠ¸ë¥¼ ë³´ë‚¼ ê²ƒì„ ìš”êµ¬í•œë‹¤.
 	cltGameMsgRequest_NewMarketItemList clinfo( itemunique, m_siRequestPage, cltGameMsgRequest_NewMarketItemList::TYPE_NORMAL_LIST );
 	cltMsg clMsg(GAMEMSG_REQUEST_NEWMARKETITEMLIST, sizeof(clinfo), (BYTE*)&clinfo);
 	pclClient->pclCM->CR[1]->SendNetMsg((sPacketHeader*)&clMsg);
@@ -1126,7 +1126,7 @@ void NNewMarketUserBuyDlgSub::RequestNewMarketOrderListRefresh( void )
 	if( 1 > m_siRequestPage || m_siRequestPage > m_siMaxPage )	
 		m_siRequestPage = 1;
 
-	// ¼­¹ö¿¡ Æ¯Á¤ ¾ÆÀÌÅÛ(unique)ÀÇ ÁÖ¹®¸®½ºÆ®¸¦ º¸³¾ °ÍÀ» ¿ä±¸ÇÑ´Ù.
+	// ì„œë²„ì— íŠ¹ì • ì•„ì´í…œ(unique)ì˜ ì£¼ë¬¸ë¦¬ìŠ¤íŠ¸ë¥¼ ë³´ë‚¼ ê²ƒì„ ìš”êµ¬í•œë‹¤.
 	cltGameMsgRequest_NewMarketItemList clinfo( m_siRequestItemUnique, m_siRequestPage, cltGameMsgRequest_NewMarketItemList::TYPE_NORMAL_LIST );
 	cltMsg clMsg(GAMEMSG_REQUEST_NEWMARKETITEMLIST, sizeof(clinfo), (BYTE*)&clinfo);
 	pclClient->pclCM->CR[1]->SendNetMsg((sPacketHeader*)&clMsg);
@@ -1141,10 +1141,10 @@ void NNewMarketUserBuyDlgSub::SetItemList( cltGameMsgResponse_NewMarketItemList*
 {
 	m_InterfaceFactory.GetButton(NMARKET_SUB_BUTTON_REFRESH)->Enable( true );
 
-	// ÃÖ´ë ÆäÀÌÁö ¼ö ÀúÀå.
+	// ìµœëŒ€ í˜ì´ì§€ ìˆ˜ ì €ì¥.
 	SetPage( pNewMarketItemList->siMaxPage );
 
-	// ÁÖ¹® ¸®½ºÆ® 
+	// ì£¼ë¬¸ ë¦¬ìŠ¤íŠ¸ 
 	CList *pList = m_InterfaceFactory.GetList( NMARKET_SUB_LIST_ORDERLIST );
 	stListBoxItemData itemdata;
 	
@@ -1240,7 +1240,7 @@ bool NNewMarketUserBuyDlgSub::IsCheckItem( cltItem* _pclItem )
 		{
 			for(SI32 Count = 0; Count < _pclItem->GetUseCrystalNum(); ++Count)
 			{
-				// ½½·Ô¿¡ °áÁ¤Ã¼°¡ ¹ÚÈù °æ¿ì.
+				// ìŠ¬ë¡¯ì— ê²°ì •ì²´ê°€ ë°•íŒ ê²½ìš°.
 				if(0 <_pclItem->cltItemCrytal[Count].GetCrystalType())
 				{
 					return true;
@@ -1255,7 +1255,7 @@ bool NNewMarketUserBuyDlgSub::IsCheckItem( cltItem* _pclItem )
 		{
 			for(SI32 Count = 0; Count < _pclItem->GetUseCrystalNum(); ++Count)
 			{
-				// ½½·Ô¿¡ °áÁ¤Ã¼°¡ ¹ÚÈù °æ¿ì.
+				// ìŠ¬ë¡¯ì— ê²°ì •ì²´ê°€ ë°•íŒ ê²½ìš°.
 				if(0 <_pclItem->cltItemCrytal[Count].GetCrystalType())
 				{
 					++CrystalCount;

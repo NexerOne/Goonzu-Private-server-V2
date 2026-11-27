@@ -15,7 +15,7 @@
 #include "../Client/ninterface/NInstantDungeonDlg/InstantDungeonRunInfoDlg.h"
 #include "../Client/MarkManager/MarkManager.h"
 
-#include "list.h"
+//#include "list.h"
 
 extern cltCommonLogic* pclClient;
 
@@ -24,27 +24,27 @@ InstanstDungeonRunInfoDlg::InstanstDungeonRunInfoDlg()
 {
 	if ( false == m_Spr[DRAW_MODE_GUILDMAP_TIME].LoadTSprFromFile("gimg/DungeonTime.SPR") )
 	{
-		MsgBox("ÆÄÀÏ¿­±â ½ÇÆĞ", "DungeonTime.SPR");
+		MsgBox("íŒŒì¼ì—´ê¸° ì‹¤íŒ¨", "DungeonTime.SPR");
 	}
 	if ( false == m_Spr[DRAW_MODE_GUILDMAP_SCORE].LoadTSprFromFile("gimg/Score.SPR") )
 	{
-		MsgBox("ÆÄÀÏ¿­±â ½ÇÆĞ", "Score.SPR");
+		MsgBox("íŒŒì¼ì—´ê¸° ì‹¤íŒ¨", "Score.SPR");
 	}
 	if ( false == m_Spr[DRAW_MODE_GUILDMAP_BEST_MARK].LoadTSprFromFile("gimg/BestScore.SPR") )
 	{
-		MsgBox("ÆÄÀÏ¿­±â ½ÇÆĞ", "BestScore.SPR");
+		MsgBox("íŒŒì¼ì—´ê¸° ì‹¤íŒ¨", "BestScore.SPR");
 	}
 	if ( false == m_Spr[DRAW_MODE_PARTYMAP_BOARD].LoadTSprFromFile("gimg/skullboard.SPR") )
 	{
-		MsgBox("ÆÄÀÏ¿­±â ½ÇÆĞ", "skullboard.SPR");
+		MsgBox("íŒŒì¼ì—´ê¸° ì‹¤íŒ¨", "skullboard.SPR");
 	}
 	if ( false == m_Spr[DRAW_MODE_PARTYMAP_TIME].LoadTSprFromFile("gimg/piratetimenum.SPR") )
 	{
-		MsgBox("ÆÄÀÏ¿­±â ½ÇÆĞ", "piratetimenum.SPR");
+		MsgBox("íŒŒì¼ì—´ê¸° ì‹¤íŒ¨", "piratetimenum.SPR");
 	}
 	if ( false == m_Spr[DRAW_MODE_PARTYMAP_KILLCOUNT].LoadTSprFromFile("gimg/piratekillunm.SPR") )
 	{
-		MsgBox("ÆÄÀÏ¿­±â ½ÇÆĞ", "piratekillunm.SPR");
+		MsgBox("íŒŒì¼ì—´ê¸° ì‹¤íŒ¨", "piratekillunm.SPR");
 	}
 
 	m_dwTime			= (30 * 60 * 1000);
@@ -79,7 +79,7 @@ void InstanstDungeonRunInfoDlg::Create()
 	file.CreatePopupDialog( this, NINSTANST_DUNGEON_RUN_INFO_DLG, TEXT("dialog_DungeonRunInfo"), StaticInstanstDungeonRunInfoDlgProc);
 
 
-	// ÀÌ°ÍÀº º¸¿©ÁÖ´Â Ã¢ÀÎµ¥ ¿ä°Í¶«½Ã ¹è°æÀÌ Å¬¸¯ÀÌ ¾ÈµÇ¸é ÀÌ»óÇÏ´Ï±î.
+	// ì´ê²ƒì€ ë³´ì—¬ì£¼ëŠ” ì°½ì¸ë° ìš”ê²ƒë•œì‹œ ë°°ê²½ì´ í´ë¦­ì´ ì•ˆë˜ë©´ ì´ìƒí•˜ë‹ˆê¹Œ.
 	SetHeight(0);
 	SetWidth(0);
 
@@ -172,7 +172,7 @@ void InstanstDungeonRunInfoDlg::DrawSpr( SI32 _ScreenX, SI32 _ScreenY, SI32 _Fig
 				SI16 Num = 0;
 				int  i   = 0;
 				
-				// ÃÊ.
+				// ì´ˆ.
 				Num     = Second % 10;
 				Second /= 10;
 				GP.PutSpr(&m_Spr[_SprType], _ScreenX, _ScreenY, Num);
@@ -185,7 +185,7 @@ void InstanstDungeonRunInfoDlg::DrawSpr( SI32 _ScreenX, SI32 _ScreenY, SI32 _Fig
 				SI16 Space = 72;
 				GP.PutSpr(&m_Spr[_SprType], _ScreenX - (Space), _ScreenY, SEMICOLON); ++i;
 
-				// ºĞ.
+				// ë¶„.
 				Num     = Minute%10;
 				Minute /= 10;
 				GP.PutSpr(&m_Spr[_SprType], _ScreenX - Space - 38, _ScreenY, Num);
@@ -225,7 +225,7 @@ void InstanstDungeonRunInfoDlg::DrawSpr( SI32 _ScreenX, SI32 _ScreenY, SI32 _Fig
 
 		case DRAW_MODE_GUILDMAP_SCORE:
 			{
-				// Á¡¼ö Ç¥½Ã.
+				// ì ìˆ˜ í‘œì‹œ.
 				if(0 == _Figure)
 				{
 					GP.PutSpr(&m_Spr[_SprType], _ScreenX, _ScreenY, 0);
@@ -272,7 +272,7 @@ void InstanstDungeonRunInfoDlg::DrawSpr( SI32 _ScreenX, SI32 _ScreenY, SI32 _Fig
 				SI16 Space	= 30;
 				int  i		= 0;
 
-				// ÃÊ.
+				// ì´ˆ.
 				Num     = Second % 10;
 				Second /= 10;
 				GP.PutSpr(&m_Spr[_SprType], _ScreenX, _ScreenY, Num);
@@ -281,7 +281,7 @@ void InstanstDungeonRunInfoDlg::DrawSpr( SI32 _ScreenX, SI32 _ScreenY, SI32 _Fig
 				Second /= 10;
 				GP.PutSpr(&m_Spr[_SprType], _ScreenX - 14, _ScreenY, Num);
 
-				// ºĞ.
+				// ë¶„.
 				Num     = Minute%10;
 				Minute /= 10;
 				GP.PutSpr(&m_Spr[_SprType], _ScreenX - Space - 20, _ScreenY, Num);
@@ -296,7 +296,7 @@ void InstanstDungeonRunInfoDlg::DrawSpr( SI32 _ScreenX, SI32 _ScreenY, SI32 _Fig
 
 		case DRAW_MODE_PARTYMAP_KILLCOUNT:
 			{
-				// Á¡¼ö Ç¥½Ã.
+				// ì ìˆ˜ í‘œì‹œ.
 				if(0 == _Figure)
 				{
 					GP.PutSpr(&m_Spr[_SprType], _ScreenX, _ScreenY, 0);
@@ -324,7 +324,7 @@ void InstanstDungeonRunInfoDlg::Init(cltGameMsgResponse_cInstantsDungeonRunInfo*
 	{
 		case INSTANCEMAP_TYPE_GUILD:
 			{
-				// ÀÎ´ø Á¾·á ½Ã Á¤º¸¸¦ º¸·ÁÁÜ.
+				// ì¸ë˜ ì¢…ë£Œ ì‹œ ì •ë³´ë¥¼ ë³´ë ¤ì¤Œ.
 				if( _RunInfo->siMode == DUNGEONRUN_END )
 				{	
 					cltClient* pclclient = (cltClient *)pclClient;
@@ -362,13 +362,13 @@ void InstanstDungeonRunInfoDlg::Init(cltGameMsgResponse_cInstantsDungeonRunInfo*
 							m_dwTime		= (INSTANCEMAP_PIRATESHIP_MAX_TIME) - _RunInfo->dwTime;
 							m_siMapType		= _RunInfo->siMapType;
 
-							m_siBestScore	= 0; // ÆÄÆ¼¸Ê¿¡¼­´Â BestScore°¡ º¸³Ê½º ½Ã°£ÀÌ´Ù
+							m_siBestScore	= 0; // íŒŒí‹°ë§µì—ì„œëŠ” BestScoreê°€ ë³´ë„ˆìŠ¤ ì‹œê°„ì´ë‹¤
 						}
 						break;
 
 					case DUNGEONRUN_UPDATE:
 						{
-							// º¸³Ê½º ½Ã°£
+							// ë³´ë„ˆìŠ¤ ì‹œê°„
 							if ( m_siBestScore < _RunInfo->siBestScore )
 							{
 								m_dwTime		+= ( (INSTANCEMAP_PIRATESHIP_BONUSTIME) * (_RunInfo->siBestScore-m_siBestScore) );
@@ -378,7 +378,7 @@ void InstanstDungeonRunInfoDlg::Init(cltGameMsgResponse_cInstantsDungeonRunInfo*
 						break;
 				}
 				
-				// ÇöÀç ¸ó½ºÅÍ Ä«¿îÅÍ
+				// í˜„ì¬ ëª¬ìŠ¤í„° ì¹´ìš´í„°
 				m_siScore = _RunInfo->siScore;
 
 			}

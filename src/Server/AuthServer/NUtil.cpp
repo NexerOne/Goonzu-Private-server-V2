@@ -1,5 +1,5 @@
 //-----------------------------------------------------------------------------
-// 2005/11/19 ÀÌÁ¦¿Ï
+// 2005/11/19 ì´ì œì™„
 //-----------------------------------------------------------------------------
 #include "NUtil.h"
 
@@ -30,9 +30,9 @@ inline SI32		HQStriCmp(const TCHAR* pString1, const TCHAR* pString2 )	{	return _
 inline SI32		HQStrtoL( const TCHAR* pStart, TCHAR** pEnd, SI32 siBase )	{	return _tcstoul( pStart, pEnd, siBase );	}
 inline SI32		HQStrnCmp( const TCHAR* pA, const TCHAR* pB, SI32 siCount)	{	return _tcsncmp( pA, pB, siCount );			}
 inline SI32		HQStrniCmp(const TCHAR* pA, const TCHAR* pB, SI32 siCount)	{	return _tcsnicmp( pA, pB, siCount );		}
-inline TCHAR*	HQStrStr( const TCHAR* pString, const TCHAR* pFind )		{	return _tcsstr( pString, pFind );			}
-inline TCHAR*	HQStrChr( const TCHAR* pString, SI32 c )					{	return _tcschr( pString, c );				}
-inline TCHAR*	HQStrrChr( const TCHAR* pString, SI32 c )					{	return _tcsrchr( pString, c );				}
+inline TCHAR*	HQStrStr( const TCHAR* pString, const TCHAR* pFind )		{	return const_cast<TCHAR*>(_tcsstr( pString, pFind ));			}
+inline TCHAR*	HQStrChr( const TCHAR* pString, SI32 c )					{	return const_cast<TCHAR*>(_tcschr( pString, c ));				}
+inline TCHAR*	HQStrrChr( const TCHAR* pString, SI32 c )					{	return const_cast<TCHAR*>(_tcsrchr( pString, c ));				}
 inline TCHAR*	HQStrCat( TCHAR* pDest, const TCHAR* pSrc )					{	return _tcscat( pDest, pSrc );				}
 inline TCHAR*	HQStrnCat(TCHAR* pDest, const TCHAR* pSrc, SI32 siCount)	{	return _tcsncat(pDest, pSrc , siCount);		}
 inline TCHAR*	HQStrCpy( TCHAR* pDest, const TCHAR* pSrc )					{	return _tcscpy( pDest, pSrc );				}
@@ -53,7 +53,7 @@ inline void		HQMemZero( void* pDest, SI32 siCount )							{	memset( pDest, 0,	 s
 //! @date   2006-3-30
 //! @param  X   X
 //! @return X
-//! @brief  Áö¿ø Æ÷¸Ë - %s(TCHAR*), %c(TCHAR), %d(SI32), %f(FLOAT), %I64d(SI64), %x(DWORD)
+//! @brief  ì§€ì› í¬ë§· - %s(TCHAR*), %c(TCHAR), %d(SI32), %f(FLOAT), %I64d(SI64), %x(DWORD)
 //=============================================================================
 SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 {
@@ -76,12 +76,12 @@ SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 
 	TCHAR*	pszStoped = NULL;
 
-	// ÀüÃ¼ º¹»ç - HQStrTok() ÇÔ¼öÀÇ ±â´É¶§¹®¿¡ ÀüÃ¼¸¦ º¹»çÇØ¼­ »ç¿ë
+	// ì „ì²´ ë³µì‚¬ - HQStrTok() í•¨ìˆ˜ì˜ ê¸°ëŠ¥ë•Œë¬¸ì— ì „ì²´ë¥¼ ë³µì‚¬í•´ì„œ ì‚¬ìš©
 	HQStrnCpy(szBuffer, pszStream, HQ_BUFFER_LINE);
 	SI32	siBufferLength = HQStrLen(szBuffer);
 	if (siBufferLength == 0)				return siCount;
 
-	// °ø¹é Áö¿ì±â - µÚ¿¡¼­ ºÎÅÍ ÁøÇà
+	// ê³µë°± ì§€ìš°ê¸° - ë’¤ì—ì„œ ë¶€í„° ì§„í–‰
 	siPtr = siBufferLength-1;
 	while (siPtr >= 0)
 	{
@@ -92,32 +92,32 @@ SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 		siPtr--;
 	}
 
-	// Ã¹¹øÂ° ÅäÅ« ¾ò±â
+	// ì²«ë²ˆì§¸ í† í° ì–»ê¸°
 	pszToken = HQStrTok(szBuffer, szDivider);
 	if (pszToken == NULL)		return siCount;
 
 	siPtr = 0;
-	// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+	// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 	while (HQIsSpace(pszFormat[siPtr]))
 	{
 		siPtr++;
 		if (pszFormat[siPtr] == NULL)		return siCount;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® ½ÃÀÛ
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì‹œì‘
 	va_list arglist;
 	va_start(arglist, pszFormat);
 
 	while(pszFormat[siPtr] != NULL)
 	{
-		// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+		// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 		while (HQIsSpace(pszFormat[siPtr]))
 		{
 			siPtr++;
 			if (pszFormat[siPtr] == NULL)		break;
 		}
 
-		// Å¸ÀÔÀº "%"°¡ ¸ÕÀú ³ª¿Â´Ù.
+		// íƒ€ì…ì€ "%"ê°€ ë¨¼ì € ë‚˜ì˜¨ë‹¤.
 		if (pszFormat[siPtr] == TEXT('%'))
 		{
 			siPtr++;
@@ -187,12 +187,12 @@ SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 		else
 			break;
 
-		// ´ÙÀ½ ÅäÅ« ÁøÇà
+		// ë‹¤ìŒ í† í° ì§„í–‰
 		pszToken = HQStrTok(NULL, szDivider);
 		if (pszToken == NULL)	break;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® Á¾·á
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì¢…ë£Œ
 	va_end(arglist);
 	return siCount;
 }
@@ -203,20 +203,20 @@ SI32 HQDivideByTab( const TCHAR* pszStream, TCHAR* pszFormat, ...)
 //! @date   2006-5-19
 //! @param  X   X
 //! @return X
-//! @brief  Áö¿ø Æ÷¸Ë - %s(TCHAR*), %c(TCHAR), %d(SI32), %f(FLOAT), %I64d(SI64), %x(DWORD)
+//! @brief  ì§€ì› í¬ë§· - %s(TCHAR*), %c(TCHAR), %d(SI32), %f(FLOAT), %I64d(SI64), %x(DWORD)
 //=============================================================================
 SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszFormat, ...)
 {
-	// º¸¾ÈÄÚµå
+	// ë³´ì•ˆì½”ë“œ
 	if (pszDivider == NULL)							return 0;
 	if (pszStream == NULL)							return 0;
 	if (pszFormat == NULL)							return 0;
-	// HQStrnCpy »ç¿ë½Ã ¸Ş¸ğ¸®¿µ¿ªÀ» ³Ñ´Â°É ¹æÁöÇÏ±â À§ÇØ ¼ıÀÚ¸¦ ÁÙÀÓ
+	// HQStrnCpy ì‚¬ìš©ì‹œ ë©”ëª¨ë¦¬ì˜ì—­ì„ ë„˜ëŠ”ê±¸ ë°©ì§€í•˜ê¸° ìœ„í•´ ìˆ«ìë¥¼ ì¤„ì„
 	if (HQStrLen(pszStream) > HQ_BUFFER_LINE - 10)	return 0;
 
-	// ¹öÆÛ      ... 10240
+	// ë²„í¼      ... 10240
 	TCHAR				szBuffer[HQ_BUFFER_LINE];
-	// ÅäÅ« ÇÑ°³ ... 2048
+	// í† í° í•œê°œ ... 2048
 	TCHAR				szToken[HQ_STRING_MAX_DATA];
 
 	SI32	siCount = 0;
@@ -238,7 +238,7 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 	SI32	siBufferLength = HQStrLen(pszStream);
 	if (siBufferLength == 0)				return siCount;
 
-	// °ø¹é Áö¿ì±â - µÚ¿¡¼­ ºÎÅÍ ÁøÇà
+	// ê³µë°± ì§€ìš°ê¸° - ë’¤ì—ì„œ ë¶€í„° ì§„í–‰
 	siPtr = siBufferLength-1;
 	while (siPtr >= 0)
 	{
@@ -252,7 +252,7 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 		siPtr--;
 	}
 
-	// Ã¹¹øÂ° ÅäÅ« ¾ò±â
+	// ì²«ë²ˆì§¸ í† í° ì–»ê¸°
 	siStart = 0;
 	TCHAR* pszFind = HQStrStr(&szBuffer[siStart], pszDivider);
 	if (pszFind == NULL)		return siCount;
@@ -261,33 +261,33 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 	HQMemZero(szToken, sizeof(szToken));
 	if (siLength > 0)
 	{
-		if (siLength >= HQ_STRING_MAX_DATA)			return 0;		// º¸¾ÈÄÚµå
+		if (siLength >= HQ_STRING_MAX_DATA)			return 0;		// ë³´ì•ˆì½”ë“œ
 		HQStrnCpy(szToken, &szBuffer[siStart], siLength + 1);		
 	}
 	siStart = siEnd + 1;
 
 	siPtr = 0;
-	// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+	// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 	while (HQIsSpace(pszFormat[siPtr]))
 	{
 		siPtr++;
 		if (pszFormat[siPtr] == NULL)		return siCount;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® ½ÃÀÛ
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì‹œì‘
 	va_list arglist;
 	va_start(arglist, pszFormat);
 
 	while(pszFormat[siPtr] != NULL)
 	{
-		// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+		// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 		while (HQIsSpace(pszFormat[siPtr]))
 		{
 			siPtr++;
 			if (pszFormat[siPtr] == NULL)		break;
 		}
 
-		// Å¸ÀÔÀº "%"°¡ ¸ÕÀú ³ª¿Â´Ù.
+		// íƒ€ì…ì€ "%"ê°€ ë¨¼ì € ë‚˜ì˜¨ë‹¤.
 		if (pszFormat[siPtr] == TEXT('%'))
 		{
 			siPtr++;
@@ -375,7 +375,7 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 		else
 			break;
 
-		// ´ÙÀ½ ÅäÅ« ÁøÇà
+		// ë‹¤ìŒ í† í° ì§„í–‰
 		if (siStart > siBufferLength)				break;
 		TCHAR* pszFind = HQStrStr(&szBuffer[siStart], pszDivider);
 		if (pszFind == NULL)
@@ -391,14 +391,14 @@ SI32 HQDivideBy( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszForm
 		HQMemZero(szToken, sizeof(szToken));
 		if (siLength > 0)
 		{
-			if (siLength >= HQ_STRING_MAX_DATA)				break;										// º¸¾ÈÄÚµå
-			if (siStart + siLength + 1 > HQ_BUFFER_LINE)	siLength = HQ_BUFFER_LINE - siStart - 1;	// º¸¾ÈÄÚµå
+			if (siLength >= HQ_STRING_MAX_DATA)				break;										// ë³´ì•ˆì½”ë“œ
+			if (siStart + siLength + 1 > HQ_BUFFER_LINE)	siLength = HQ_BUFFER_LINE - siStart - 1;	// ë³´ì•ˆì½”ë“œ
 			HQStrnCpy(szToken, &szBuffer[siStart], siLength + 1);
 		}
 		siStart = siEnd + 1;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® Á¾·á
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì¢…ë£Œ
 	va_end(arglist);
 	return siCount;
 }
@@ -427,12 +427,12 @@ SI32 HQDivideBy2( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszFor
 
 	TCHAR*	pszStoped = NULL;
 
-	// ÀüÃ¼ º¹»ç - HQStrTok() ÇÔ¼öÀÇ ±â´É¶§¹®¿¡ ÀüÃ¼¸¦ º¹»çÇØ¼­ »ç¿ë
+	// ì „ì²´ ë³µì‚¬ - HQStrTok() í•¨ìˆ˜ì˜ ê¸°ëŠ¥ë•Œë¬¸ì— ì „ì²´ë¥¼ ë³µì‚¬í•´ì„œ ì‚¬ìš©
 	HQStrnCpy(szBuffer, pszStream, HQ_BUFFER_LINE);
 	SI32	siBufferLength = HQStrLen(szBuffer);
 	if (siBufferLength == 0)				return siCount;
 
-	// °ø¹é Áö¿ì±â - µÚ¿¡¼­ ºÎÅÍ ÁøÇà
+	// ê³µë°± ì§€ìš°ê¸° - ë’¤ì—ì„œ ë¶€í„° ì§„í–‰
 	siPtr = siBufferLength-1;
 	while (siPtr >= 0)
 	{
@@ -443,32 +443,32 @@ SI32 HQDivideBy2( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszFor
 		siPtr--;
 	}
 
-	// Ã¹¹øÂ° ÅäÅ« ¾ò±â
+	// ì²«ë²ˆì§¸ í† í° ì–»ê¸°
 	pszToken = HQStrTok(szBuffer, szDivider);
 	if (pszToken == NULL)		return siCount;
 
 	siPtr = 0;
-	// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+	// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 	while (HQIsSpace(pszFormat[siPtr]))
 	{
 		siPtr++;
 		if (pszFormat[siPtr] == NULL)		return siCount;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® ½ÃÀÛ
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì‹œì‘
 	va_list arglist;
 	va_start(arglist, pszFormat);
 
 	while(pszFormat[siPtr] != NULL)
 	{
-		// °ø¹é °Ç³Ê¶Ù±â - Æ÷¸Ë¹®ÀÚ¿­
+		// ê³µë°± ê±´ë„ˆë›°ê¸° - í¬ë§·ë¬¸ìì—´
 		while (HQIsSpace(pszFormat[siPtr]))
 		{
 			siPtr++;
 			if (pszFormat[siPtr] == NULL)		break;
 		}
 
-		// Å¸ÀÔÀº "%"°¡ ¸ÕÀú ³ª¿Â´Ù.
+		// íƒ€ì…ì€ "%"ê°€ ë¨¼ì € ë‚˜ì˜¨ë‹¤.
 		if (pszFormat[siPtr] == TEXT('%'))
 		{
 			siPtr++;
@@ -538,12 +538,12 @@ SI32 HQDivideBy2( const TCHAR* pszDivider, const TCHAR* pszStream, TCHAR* pszFor
 		else
 			break;
 
-		// ´ÙÀ½ ÅäÅ« ÁøÇà
+		// ë‹¤ìŒ í† í° ì§„í–‰
 		pszToken = HQStrTok(NULL, szDivider);
 		if (pszToken == NULL)	break;
 	}
 
-	// ÆÄ¶ó¹ÌÅÍ ¸®½ºÆ® Á¾·á
+	// íŒŒë¼ë¯¸í„° ë¦¬ìŠ¤íŠ¸ ì¢…ë£Œ
 	va_end(arglist);
 	return siCount;
 }

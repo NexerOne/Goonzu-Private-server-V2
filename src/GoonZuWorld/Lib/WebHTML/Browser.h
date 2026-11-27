@@ -55,7 +55,7 @@ public:
 	//...// IOleInPlaceSite methods
 	//...// IOleControlSite methods
 	//...// DWebBrowserEvents
-	STDMETHODCALLTYPE Invoke
+	HRESULT STDMETHODCALLTYPE Invoke
 		(
 		DWebBrowserEvents2 * This,
 		/* [in] */ DISPID dispIdMember,

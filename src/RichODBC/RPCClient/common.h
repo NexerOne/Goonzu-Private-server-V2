@@ -1,6 +1,6 @@
 /**
  *  @file
- *  @brief °øÅë Çì´õ
+ *  @brief ê³µí†µ í—¤ë”
  *  @author mtorange
  *  @version $Revision: 1822 $
  *
@@ -55,12 +55,15 @@ namespace nano {
 	#endif
 
 	#define __NANO_OS_WIN32__  		1
+	typedef long					ssize_t;
+	typedef long					suseconds_t;
+#if defined(_MSC_VER) && (_MSC_VER >= 1600)
+	#include <stdint.h>
+#else
 	#define INT32_MAX				INT_MAX
 	#define INT32_MIN				INT_MIN
 	#define INT64_MAX				LONG_MAX
 	#define INT64_MIN				LONG_MIN
-	typedef long					ssize_t;
-	typedef long					suseconds_t;
 	typedef __int8					int8_t;
 	typedef __int16					int16_t;
 	typedef __int32					int32_t;
@@ -69,11 +72,12 @@ namespace nano {
 	typedef unsigned __int16		uint16_t;
 	typedef unsigned __int32		uint32_t;
 	typedef unsigned __int64		uint64_t;
+#endif
 	typedef unsigned int			socklen_t;
 	#define __attribute__(x)
 	#define __NANO_CPU_32BIT__ 1
 	#define __NANO_ENDIAN_LITTLE__ 1
-	// À©µµÀÇ °æ¿ì ¾Æ·¡ÀÇ Á¤º¸¸¦ °¡Á®¿À´Â ¹æ¹ıÀÌ ³­ÇØÇØ¼­ 0À¸·Î Á¤ÀÇ
+	// ìœˆë„ì˜ ê²½ìš° ì•„ë˜ì˜ ì •ë³´ë¥¼ ê°€ì ¸ì˜¤ëŠ” ë°©ë²•ì´ ë‚œí•´í•´ì„œ 0ìœ¼ë¡œ ì •ì˜
 	#define _NANO_REV_ 0
 	#define _NANO_BUILD_ 0
 
@@ -85,7 +89,7 @@ namespace nano {
 #if (__GNUC__ >= 3 && __GNUC_MINOR__ >= 4)
 template <bool> struct __compile_time_assertion_failure_3E10BA06B262E296F23297A77FBE1BB0;
 template <> struct __compile_time_assertion_failure_3E10BA06B262E296F23297A77FBE1BB0 <true> { enum {dummy = 1}; };
-//! compile time assert.  ÀÏ¹İ assert´Â runtime¿¡ checkÇÏÁö¸¸ ÀÌ°ÍÀº compile time¿¡ Ã¼Å©¸¦ ÇÑ´Ù.
+//! compile time assert.  ì¼ë°˜ assertëŠ” runtimeì— checkí•˜ì§€ë§Œ ì´ê²ƒì€ compile timeì— ì²´í¬ë¥¼ í•œë‹¤.
 #define nano_ct_assert(x)  enum { dummy = sizeof(__compile_time_assertion_failure_3E10BA06B262E296F23297A77FBE1BB0< (bool)(x) >) }
 #else
 #define nano_ct_assert(x) /* empty */
@@ -102,12 +106,12 @@ template <> struct __compile_time_assertion_failure_3E10BA06B262E296F23297A77FBE
 		#define nano_assert(x) assert(x)
 	# endif
 #else
-	//! nano¿¡¼­ »ç¿ëÇÏ´Â assert ÇÔ¼ö. configure¿¡ µû¶ó assert±â´ÉÀ» ÄÑ°í ²ô°í ÇÒ¼ö ÀÖ´Ù.
+	//! nanoì—ì„œ ì‚¬ìš©í•˜ëŠ” assert í•¨ìˆ˜. configureì— ë”°ë¼ assertê¸°ëŠ¥ì„ ì¼œê³  ë„ê³  í• ìˆ˜ ìˆë‹¤.
 	#define nano_assert(x) ((void)0)
 #endif /* __NANO_ASSERT__ */
 
 #ifndef interface
-//! interface type Á¤ÀÇ
+//! interface type ì •ì˜
 //#define interface struct
 #endif /* interface */
 
@@ -186,7 +190,7 @@ class AllocCounter: public AtomicCounter
 #endif
 
 /**
- * @brief ±âº» ¸Ş¸ğ¸® ÇÒ´ç Å¬·¡½º
+ * @brief ê¸°ë³¸ ë©”ëª¨ë¦¬ í• ë‹¹ í´ë˜ìŠ¤
  */
 class DefaultAllocator
 {
@@ -233,7 +237,7 @@ class DefaultAllocator
 
 #if 0
 /**
- * @brief µÑ Áß¿¡¼­ ÀÛÀº °ªÀ» ¸®ÅÏÇÑ´Ù.
+ * @brief ë‘˜ ì¤‘ì—ì„œ ì‘ì€ ê°’ì„ ë¦¬í„´í•œë‹¤.
  */
 template <typename T>
 const T &min(const T &a, const T &b)
@@ -242,7 +246,7 @@ const T &min(const T &a, const T &b)
 }
 
 /**
- * @brief µÑ Áß¿¡¼­ Å« °ªÀ» ¸®ÅÏÇÑ´Ù.
+ * @brief ë‘˜ ì¤‘ì—ì„œ í° ê°’ì„ ë¦¬í„´í•œë‹¤.
  */
 template <typename T>
 const T &max(const T &a, const T &b)
@@ -252,7 +256,7 @@ const T &max(const T &a, const T &b)
 #endif
 
 /**
- * @brief µÎ°³ÀÇ ½ÖÀ¸·Î ÀÌ·ç¾îÁö´Â µ¥ÀÌÅÍ Å¸ÀÔ
+ * @brief ë‘ê°œì˜ ìŒìœ¼ë¡œ ì´ë£¨ì–´ì§€ëŠ” ë°ì´í„° íƒ€ì…
  */
 template <typename FIRST, typename SECOND>
 struct Pair
@@ -266,7 +270,7 @@ struct Pair
 };
 
 /**
- * @brief Å©±â¸¦ °®´Â µ¥ÀÌÅÍ Å¸ÀÔ
+ * @brief í¬ê¸°ë¥¼ ê°–ëŠ” ë°ì´í„° íƒ€ì…
  */
 template <typename T>
 struct BasicData
@@ -283,10 +287,10 @@ struct BasicData
 };
 
 /**
- * @brief µÎ °ªÁß ÀÛÀº °ª ¾ò±â
- * @param a ºñ±³ ´ë»ó
- * @param b ºñ±³ ´ë»ó
- * @return µÎ °ªÁß ÀÛÀº °ª
+ * @brief ë‘ ê°’ì¤‘ ì‘ì€ ê°’ ì–»ê¸°
+ * @param a ë¹„êµ ëŒ€ìƒ
+ * @param b ë¹„êµ ëŒ€ìƒ
+ * @return ë‘ ê°’ì¤‘ ì‘ì€ ê°’
  */
 template<typename T>
 const T &Min(const T &a, const T &b)
@@ -295,11 +299,11 @@ const T &Min(const T &a, const T &b)
 }
 
 /**
- * @brief ¼¼ °ªÁß °¡Àå ÀÛÀº °ª ¾ò±â
- * @param a ºñ±³ ´ë»ó
- * @param b ºñ±³ ´ë»ó
- * @param c ºñ±³ ´ë»ó
- * @return ¼¼ °ªÁß °¡Àå ÀÛÀº °ª
+ * @brief ì„¸ ê°’ì¤‘ ê°€ì¥ ì‘ì€ ê°’ ì–»ê¸°
+ * @param a ë¹„êµ ëŒ€ìƒ
+ * @param b ë¹„êµ ëŒ€ìƒ
+ * @param c ë¹„êµ ëŒ€ìƒ
+ * @return ì„¸ ê°’ì¤‘ ê°€ì¥ ì‘ì€ ê°’
  */
 template<typename T>
 const T &Min(const T &a, const T &b, const T &c)
@@ -308,10 +312,10 @@ const T &Min(const T &a, const T &b, const T &c)
 }
 
 /**
- * @brief µÎ °ªÁß Å« °ª ¾ò±â
- * @param a ºñ±³ ´ë»ó
- * @param b ºñ±³ ´ë»ó
- * @return µÎ °ªÁß Å« °ª
+ * @brief ë‘ ê°’ì¤‘ í° ê°’ ì–»ê¸°
+ * @param a ë¹„êµ ëŒ€ìƒ
+ * @param b ë¹„êµ ëŒ€ìƒ
+ * @return ë‘ ê°’ì¤‘ í° ê°’
  */
 template<typename T>
 const T &Max(const T &a, const T &b)
@@ -320,11 +324,11 @@ const T &Max(const T &a, const T &b)
 }
 
 /**
- * @brief ¼¼ °ªÁß °¡Àå Å« °ª ¾ò±â
- * @param a ºñ±³ ´ë»ó
- * @param b ºñ±³ ´ë»ó
- * @param c ºñ±³ ´ë»ó
- * @return ¼¼ °ªÁß °¡Àå Å« °ª
+ * @brief ì„¸ ê°’ì¤‘ ê°€ì¥ í° ê°’ ì–»ê¸°
+ * @param a ë¹„êµ ëŒ€ìƒ
+ * @param b ë¹„êµ ëŒ€ìƒ
+ * @param c ë¹„êµ ëŒ€ìƒ
+ * @return ì„¸ ê°’ì¤‘ ê°€ì¥ í° ê°’
  */
 template<typename T>
 const T &Max(const T &a, const T &b, const T &c)

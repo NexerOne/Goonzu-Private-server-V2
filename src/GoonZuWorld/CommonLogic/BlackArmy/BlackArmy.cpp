@@ -1,5 +1,5 @@
 //---------------------------------
-// 2004/2/18 ±èÅÂ°ï
+// 2004/2/18 ê¹€íƒœê³¤
 //---------------------------------
 
 #include "BlackArmy.h"
@@ -237,13 +237,13 @@ cltBlackArmyManager::cltBlackArmyManager()
 	bApplySwitch = false;
 	bAutoBlackWarSwitch = false;
 	
-	//siTotalUnitNum= 0;		// ÀüÃ¼ º´»ç¼ö. 
-	//siTotalCurUnitNum = 0;		// ÇöÀç º´»ç¼ö. 
+	//siTotalUnitNum= 0;		// ì „ì²´ ë³‘ì‚¬ìˆ˜. 
+	//siTotalCurUnitNum = 0;		// í˜„ì¬ ë³‘ì‚¬ìˆ˜. 
 
 	siSettingMonNum = 0;
 
-	siUnitKind = 0;				// À¯´ÏÆ®´Â ¸î Á¾ÀÌ ÀÖ´Â°¡?
-	uiLeftTime = 0;				// ³²Àº ½Ã°£. (ms) 
+	siUnitKind = 0;				// ìœ ë‹ˆíŠ¸ëŠ” ëª‡ ì¢…ì´ ìˆëŠ”ê°€?
+	uiLeftTime = 0;				// ë‚¨ì€ ì‹œê°„. (ms) 
 	dwWarStartClock = 0;
 
 	bDrawSwitch = false;
@@ -263,7 +263,7 @@ void cltBlackArmyManager::Init()
 
 void cltBlackArmyManager::LoadWarInfoFile()
 {
-	// º´·Â µ¥ÀÌÅÍ ÃÊ±âÈ­
+	// ë³‘ë ¥ ë°ì´í„° ì´ˆê¸°í™”
 	siUnitKind	= 0;
 
 	NDataLoader	dataloader;
@@ -298,7 +298,7 @@ void cltBlackArmyManager::LoadWarInfoFile()
 		{
 			if(siUnitKind >= MAX_BLACKARMY_UNITKIND)	{	MsgBox("fdj82jfd", "dsif83jf");		continue;	}
 
-			// º¸½º´Â Ãß°¡ÇÏÁö ¾Ê´Â´Ù.
+			// ë³´ìŠ¤ëŠ” ì¶”ê°€í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			if( strncmp(charname, "KIND_BLACKBOSS", strlen("KIND_BLACKBOSS")) == 0 )			continue;
 
 			SI32 kind = pclClient->pclKindInfoSet->FindKindFromCode(charname);
@@ -326,7 +326,7 @@ void cltBlackArmyManager::LoadWarInfoFile()
 		{
 			if(BossKind >= MAX_BLACKARMY_UNITKIND)	{	MsgBox("fdj82jfd", "dsif83jf");		continue;	}
 
-			// º¸½º¸¸ Ãß°¡ÇÑ´Ù.
+			// ë³´ìŠ¤ë§Œ ì¶”ê°€í•œë‹¤.
 			if( strncmp(charname, "KIND_BLACKBOSS", strlen("KIND_BLACKBOSS")) != 0 )			continue;
 
 			SI32 kind = pclClient->pclKindInfoSet->FindKindFromCode(charname);
@@ -372,10 +372,10 @@ void cltBlackArmyManager::JoinWarMap(SI16 ApplyIndex)
     pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
 //	SI32 max_warmap_usernum = MAX_BLACKARMY_MAP_PERSON_CNT;
 
-	// ÆÄÆ¼¿øÀº ¿©±â¼­ Ã³¸®ÇÏÁö ¾Ê´Â´Ù.
+	// íŒŒí‹°ì›ì€ ì—¬ê¸°ì„œ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	if( pclchar->siPartyIndex > 0 )								return;
 
-	// ¸Ê¿¡ ÇÒ´çÇÑ´Ù.
+	// ë§µì— í• ë‹¹í•œë‹¤.
 //    for (i = 0; i < MAX_BLACKARMY_MAP_CNT; i++)
 	i = siNextJoinMap;
 	SI32 siCheckMapCount = 0;
@@ -396,18 +396,18 @@ void cltBlackArmyManager::JoinWarMap(SI16 ApplyIndex)
 					clApplyList.clApplyPersonList[ApplyIndex].siWarMapUnique = clWarMap[i].siMapIndex;
 					clApplyList.clApplyPersonList[ApplyIndex].bWarMapAlloc = true;
 
-					// 5ÀÇ ¹è¼ö¸¸Å­ À¯Àú¸¦ Ã¤¿ì°í ´ÙÀ½ ¸ÊÀ¸·Î ÁøÇàÇÑ´Ù.
+					// 5ì˜ ë°°ìˆ˜ë§Œí¼ ìœ ì €ë¥¼ ì±„ìš°ê³  ë‹¤ìŒ ë§µìœ¼ë¡œ ì§„í–‰í•œë‹¤.
 					if( clWarMap[i].siPersonIndex % 5 == 0)				siNextJoinMap = (i+1) % MAX_BLACKARMY_MAP_CNT;
 				}
 				break;
 			}
 		}
-		i = (i+1) % MAX_BLACKARMY_MAP_CNT;		// ´ÙÀ½¸Ê Ã¼Å©
-		siCheckMapCount++;						// Ã¼Å© ¸Ê °³¼ö
+		i = (i+1) % MAX_BLACKARMY_MAP_CNT;		// ë‹¤ìŒë§µ ì²´í¬
+		siCheckMapCount++;						// ì²´í¬ ë§µ ê°œìˆ˜
 	}
 }
 
-// ÆÄÆ¼ ´ÜÀ§ ÀÎ¿ø ÇÒ´ç
+// íŒŒí‹° ë‹¨ìœ„ ì¸ì› í• ë‹¹
 void cltBlackArmyManager::JoinWarMapWithParty(SI16 ApplyIndex)
 {
 	SI32 totalPartyMembers = 0; 
@@ -419,11 +419,11 @@ void cltBlackArmyManager::JoinWarMapWithParty(SI16 ApplyIndex)
 
 	cltBlackArmyApplyPerson clPerson = clApplyList.clApplyPersonList[ApplyIndex];
 
-	// ÀÌ¹Ì ¸Ê¿¡ ÇÒ´ç¹ŞÀº À¯Àú´Â Ã³¸®ÇÏÁö ¾Ê´Â´Ù.
+	// ì´ë¯¸ ë§µì— í• ë‹¹ë°›ì€ ìœ ì €ëŠ” ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	if (clPerson.bWarMapAlloc)									return;
 	if (clPerson.clApplyPerson.GetPersonID() <= 0)				return;
 
-	// Á¢¼Ó ÇÏÁö ¾Ê´Â À¯Àú´Â Á¦¿Ü
+	// ì ‘ì† í•˜ì§€ ì•ŠëŠ” ìœ ì €ëŠ” ì œì™¸
 	id = pclClient->pclCM->GetIDFromPersonID(clPerson.clApplyPerson.GetPersonID());
 	if (id <= 0 || pclClient->pclCM->IsValidID(id) == false)	return;
 	pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
@@ -433,11 +433,11 @@ void cltBlackArmyManager::JoinWarMapWithParty(SI16 ApplyIndex)
 	SI32 PartyApplyIndex[MAX_PARTY_USER_NUM];
 	for (i = 0; i < MAX_PARTY_USER_NUM; i++)	{	PartyApplyIndex[i] = -1;	}
 
-	// ÆÄÆ¼¿øÀÌ ¾Æ´Ñ À¯Àú´Â Ã³¸®ÇÏÁö ¾Ê´Â´Ù.
+	// íŒŒí‹°ì›ì´ ì•„ë‹Œ ìœ ì €ëŠ” ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	partyindex = pclchar->siPartyIndex;
 	if( partyindex <= 0 )										return;
 
-	// ½ÅÃ»ÀÎ¿øÁß¿¡ ÆÄÆ¼ÀÎ¿øÀ» Ã£´Â´Ù.
+	// ì‹ ì²­ì¸ì›ì¤‘ì— íŒŒí‹°ì¸ì›ì„ ì°¾ëŠ”ë‹¤.
 	for (i = 0; i < clApplyList.siPersonIndex; i++)
 	{
 		id = pclClient->pclCM->GetIDFromPersonID(clApplyList.clApplyPersonList[i].clApplyPerson.GetPersonID());
@@ -452,7 +452,7 @@ void cltBlackArmyManager::JoinWarMapWithParty(SI16 ApplyIndex)
 		}
 	}
 
-	// ¸Ê¿¡ ÇÒ´çÇÑ´Ù.
+	// ë§µì— í• ë‹¹í•œë‹¤.
 	//for (i = 0; i < MAX_BLACKARMY_MAP_CNT; i++)
 	i = siNextJoinMap;
 	SI32 siCheckMapCount = 0;
@@ -479,42 +479,42 @@ void cltBlackArmyManager::JoinWarMapWithParty(SI16 ApplyIndex)
 					}
 				}
 			}
-			// ´ÙÀ½ ¸ÊÀ¸·Î ÁøÇà
+			// ë‹¤ìŒ ë§µìœ¼ë¡œ ì§„í–‰
 			siNextJoinMap = (i+1) % MAX_BLACKARMY_MAP_CNT;
 			break;
 		}
-		i = (i+1) % MAX_BLACKARMY_MAP_CNT;		// ´ÙÀ½¸Ê Ã¼Å©
-		siCheckMapCount++;						// Ã¼Å© ¸Ê °³¼ö
+		i = (i+1) % MAX_BLACKARMY_MAP_CNT;		// ë‹¤ìŒë§µ ì²´í¬
+		siCheckMapCount++;						// ì²´í¬ ë§µ ê°œìˆ˜
 	}
 }
 
-// ÀüÀïÀ» ±âÈ¹ÇÑ´Ù. 
+// ì „ìŸì„ ê¸°íší•œë‹¤. 
 bool cltBlackArmyManager::MakeWar(DWORD clock)
 {
-	// ÀüÀïÁßÀÌ¶ó¸é, ½ÃÀÛÇÒ ¼ö ¾ø´Ù.
+	// ì „ìŸì¤‘ì´ë¼ë©´, ì‹œì‘í•  ìˆ˜ ì—†ë‹¤.
 	if (bWarSwitch)			return false;
 
-	// ÀüÀï¿¡ Âü¿©ÇÒ º´»ç¼ö¿Í º´Á¾À» ¼³Á¤ÇÑ´Ù 
+	// ì „ìŸì— ì°¸ì—¬í•  ë³‘ì‚¬ìˆ˜ì™€ ë³‘ì¢…ì„ ì„¤ì •í•œë‹¤ 
 	SI32 i;
 
-	// º´Á¶ ¼³Á¤Á¤º¸ °¡Á®¿À±â
+	// ë³‘ì¡° ì„¤ì •ì •ë³´ ê°€ì ¸ì˜¤ê¸°
 	cltServer* pclserver = (cltServer*)pclClient;
 	CMinisterByungzo* pclminister = (CMinisterByungzo*)pclserver->pclMinisterMgr->GetMinister(MINISTER_BYUNGZO);
 
-	// ¼³Á¤µÈ º´·ÂÀÇ ¼ö
+	// ì„¤ì •ëœ ë³‘ë ¥ì˜ ìˆ˜
 	siSettingMonNum = pclminister->m_siBlackArmyNum;
 
-	// º´·ÂÀÇ ¼ö °ªÀ» À¯È¿ÇÑ °ªÀ¸·Î º¯°æ
+	// ë³‘ë ¥ì˜ ìˆ˜ ê°’ì„ ìœ íš¨í•œ ê°’ìœ¼ë¡œ ë³€ê²½
 	if (siSettingMonNum < 100 && siSettingMonNum > 600)		{	siSettingMonNum = 100;	}
 
-	// º´·Â µ¥ÀÌÅÍ ÃÊ±âÈ­
+	// ë³‘ë ¥ ë°ì´í„° ì´ˆê¸°í™”
 /*	siUnitKind	= 0;
 	siTotalUnitNum	= 0;
 
-	// ÆÄÀÏ µ¥ÀÌÅÍ ÀúÀå °ø°£
+	// íŒŒì¼ ë°ì´í„° ì €ì¥ ê³µê°„
 	cltBlackArmyUnit oneMapUnit[MAX_BLACKARMY_UNITKIND];
 
-	// º´·Â ¼³Á¤ ÆÄÀÏ ·Îµù
+	// ë³‘ë ¥ ì„¤ì • íŒŒì¼ ë¡œë”©
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
@@ -551,7 +551,7 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 				continue;
 			}
 
-			// º¸½º´Â Ãß°¡ÇÏÁö ¾Ê´Â´Ù.
+			// ë³´ìŠ¤ëŠ” ì¶”ê°€í•˜ì§€ ì•ŠëŠ”ë‹¤.
 			//if( strncmp(charname, "KIND_BLACKBOSS", strlen("KIND_BLACKBOSS")) == 0 )		continue;
 
 			SI32 kind = pclClient->pclKindInfoSet->FindKindFromCode(charname);
@@ -568,45 +568,45 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 		}
 	}*/
 
-	// º´·Â Á¤º¸ Àß¸øµÊ
+	// ë³‘ë ¥ ì •ë³´ ì˜ëª»ë¨
 	if (siUnitKind <= 0)		return false;
 
 //	siTotalUnitNum = 0;
 
-	// ÈæÀÇ ±º´Ü ÀÌº¥Æ® ¹èÆ² ÇÊµå ¸Ê Á¤º¸ ÃÊ±âÈ­
+	// í‘ì˜ êµ°ë‹¨ ì´ë²¤íŠ¸ ë°°í‹€ í•„ë“œ ë§µ ì •ë³´ ì´ˆê¸°í™”
 	SI32 j;
 	for (i = 0; i < MAX_BLACKARMY_MAP_CNT; i++)
 	{
 		clWarMap[i].Init();
-		clWarMap[i].siMapUnitNum = siSettingMonNum;		// º´Á¶°¡ ¼³Á¤ÇÑ ¸ó½ºÅÍ ¼öÄ¡
+		clWarMap[i].siMapUnitNum = siSettingMonNum;		// ë³‘ì¡°ê°€ ì„¤ì •í•œ ëª¬ìŠ¤í„° ìˆ˜ì¹˜
 		
 		for (j = 0; j < MAX_BLACKARMY_UNITKIND; j++)
 			clWarMap[i].clBlackArmyUnit[j].Set(&oneMapUnit[j]);
 
 		//siTotalUnitNum += clWarMap[i].siMapUnitNum;
 
-		clWarMap[i].siMapIndex = BLACKARMY_MAP_STARTINDEX + i;		// ÇÊµå¸Ê ¼³Á¤
-		clWarMap[i].siGateUnique = BLACKARMY_GATEUNIQUE_START + i;	// ÇÊµå¸Ê ¼³Á¤
+		clWarMap[i].siMapIndex = BLACKARMY_MAP_STARTINDEX + i;		// í•„ë“œë§µ ì„¤ì •
+		clWarMap[i].siGateUnique = BLACKARMY_GATEUNIQUE_START + i;	// í•„ë“œë§µ ì„¤ì •
 
 		clWarMap[i].bWarDoing = true;
 		clWarMap[i].bBossMaked = false;
 	}
 
-	// ¸ğµç À¯ÀúµéÀÇ ÀüÀï Á¤º¸¸¦ ÃÊ±âÈ­ÇÑ´Ù.
+	// ëª¨ë“  ìœ ì €ë“¤ì˜ ì „ìŸ ì •ë³´ë¥¼ ì´ˆê¸°í™”í•œë‹¤.
 	pclClient->pclCM->DeleteAllWarKill();
 
-	// ÀüÀï ½ÃÀÛ - ÀüÀïÀº 30ºĞ µ¿¾È ÁøÇàµÈ´Ù.
+	// ì „ìŸ ì‹œì‘ - ì „ìŸì€ 30ë¶„ ë™ì•ˆ ì§„í–‰ëœë‹¤.
 	bWarSwitch			= true;
-	uiLeftTime			= 1800000 ;// 30ºĞ. 
+	uiLeftTime			= 1800000 ;// 30ë¶„. 
 	dwWarStartClock		= clock;
 
-	// Âü°¡ ½ÅÃ» ¸¶°¨
+	// ì°¸ê°€ ì‹ ì²­ ë§ˆê°
 	bApplySwitch = false;
 
 	SI32 id = 0;
 
 	siNextJoinMap = 0;
-	// ÀüÀï¸Ê¿¡ À¯Àú ºĞ¹è - 1. ÆÄÆ¼À¯Àú
+	// ì „ìŸë§µì— ìœ ì € ë¶„ë°° - 1. íŒŒí‹°ìœ ì €
 	for (i = 0; i < clApplyList.siPersonIndex; i++)
 	{
 		id = pclClient->pclCM->GetIDFromPersonID(clApplyList.clApplyPersonList[i].clApplyPerson.GetPersonID());
@@ -620,7 +620,7 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 	}
 
     siNextJoinMap = 0;
-	// ÀüÀï¸Ê¿¡ À¯Àú ºĞ¹è - 2. °³ÀÎÀ¯Àú
+	// ì „ìŸë§µì— ìœ ì € ë¶„ë°° - 2. ê°œì¸ìœ ì €
 	for (i = 0; i < clApplyList.siPersonIndex; i++)
 	{
 		id = pclClient->pclCM->GetIDFromPersonID(clApplyList.clApplyPersonList[i].clApplyPerson.GetPersonID());
@@ -633,16 +633,16 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 		}
 	}
 
-	// ÀüÀï¸ÊÀ» ºÎ¿©¹ŞÁö ¸øÇÑ ½ÅÃ»ÀÚ Ã³¸® ¹× ·Î±× Àü¼Û
+	// ì „ìŸë§µì„ ë¶€ì—¬ë°›ì§€ ëª»í•œ ì‹ ì²­ì ì²˜ë¦¬ ë° ë¡œê·¸ ì „ì†¡
 	for (i = 0; i < clApplyList.siPersonIndex; i++)
 	{
 		if (clApplyList.clApplyPersonList[i].bWarMapAlloc == false)
 		{
-			// ¹èÁ¤µÇÁö ¾ÊÀº ½ÅÃ»ÀÚ¿¡°Ô ¸Ş¼¼Áö º¸³»°í, Âü°¡ºñ µ¹·ÁÁÖµµ·Ï 
+			// ë°°ì •ë˜ì§€ ì•Šì€ ì‹ ì²­ìì—ê²Œ ë©”ì„¸ì§€ ë³´ë‚´ê³ , ì°¸ê°€ë¹„ ëŒë ¤ì£¼ë„ë¡ 
 			id = pclClient->pclCM->GetIDFromPersonID(clApplyList.clApplyPersonList[i].clApplyPerson.GetPersonID());
 			if (id > 0 && pclClient->pclCM->IsValidID(id))
 			{
-				// °ÔÀÓÀ» ÇÏ°í ÀÖ´Â À¯Àú
+				// ê²Œì„ì„ í•˜ê³  ìˆëŠ” ìœ ì €
 				((cltServer*)pclClient)->SendServerResponseMsg(0, SRVAL_BLACKARMY_FAILALLOC, 0, 0, id);
 
 				cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
@@ -654,7 +654,7 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 			}
 			else
 			{
-				// °ÔÀÓÀ» ÇÏ°í ÀÖ´Â ¾ÊÀº À¯Àú
+				// ê²Œì„ì„ í•˜ê³  ìˆëŠ” ì•Šì€ ìœ ì €
 				sDBRequest_ChangeMoney clMsg(0, clApplyList.clApplyPersonList[i].clApplyPerson.GetPersonID(), CHANGE_MONEY_REASON_BLACKARMYAPPLY, BLACKARMY_APPLY_MONEY );
 				pclClient->SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
 
@@ -662,11 +662,11 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 			}
 		}
 
-		// ¸Ê ÇÒ´ç Á¤º¸¸¦ ·Î±×·Î Àü¼Û
-		// param1 = Âü°¡ÀÚ ¹øÈ£
-		// param2 = Âü°¡ÀÚ PersonID
-		// param3 = Âü°¡ ¸Ê ÀÎµ¦½º
-		// param4 = ¸Ê ÇÒ´ç ¿©ºÎ
+		// ë§µ í• ë‹¹ ì •ë³´ë¥¼ ë¡œê·¸ë¡œ ì „ì†¡
+		// param1 = ì°¸ê°€ì ë²ˆí˜¸
+		// param2 = ì°¸ê°€ì PersonID
+		// param3 = ì°¸ê°€ ë§µ ì¸ë±ìŠ¤
+		// param4 = ë§µ í• ë‹¹ ì—¬ë¶€
 		cltCharServer* pclchar = pclClient->pclCM->GetCharServer(id);
 		((cltServer*)pclClient)->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_BLACKARMY, LOGCOMMAND_INDEX_BLACKARMY_APPLYMAP, 0, pclchar, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 								i, clApplyList.clApplyPersonList[i].clApplyPerson.GetPersonID(), clApplyList.clApplyPersonList[i].siWarMapUnique, clApplyList.clApplyPersonList[i].bWarMapAlloc, 0,
@@ -676,14 +676,14 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 /*	for (i = 0; i < MAX_BLACKARMY_MAP_CNT; i++)
 	{
 		//--------------------------------
-		// º´»çµéÀ» ¹èÄ¡ÇÑ´Ù. 
+		// ë³‘ì‚¬ë“¤ì„ ë°°ì¹˜í•œë‹¤. 
 		//--------------------------------
 		while(clWarMap[i].siMapMadeNum < siSettingMonNum) 
 		{
 			SI32 j = rand() % siUnitKind;
 			SI32 kind = clWarMap[i].clBlackArmyUnit[ j ].siKind;
 
-			// ºí·¢º¸½º´Â ¸ÊÀÇ ¸÷ÀÌ ¹İ¼ö·Î ÁÙ¾úÀ» °æ¿ì ÃâÇö
+			// ë¸”ë™ë³´ìŠ¤ëŠ” ë§µì˜ ëª¹ì´ ë°˜ìˆ˜ë¡œ ì¤„ì—ˆì„ ê²½ìš° ì¶œí˜„
 			if (kind == pclClient->GetUniqueFromHash(TEXT("KIND_BLACKBOSS")) )
 				continue; 
 
@@ -697,7 +697,7 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 			tempx = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetXsize();
 			tempy = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetYsize();
 
-			// ¸ó½ºÅÍ¸¦ ¹èÄ¡ÇÒ ÀûÀıÇÑ °÷À» Ã£´Â´Ù. 
+			// ëª¬ìŠ¤í„°ë¥¼ ë°°ì¹˜í•  ì ì ˆí•œ ê³³ì„ ì°¾ëŠ”ë‹¤. 
 			if(pclClient->pclMapManager->pclMapArray[mapindex]->FindEmptyAreaForCharLocate(kind, tempx, tempy, 10, &x, &y, true) == false)
 			{
 				continue;
@@ -722,27 +722,27 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 			}
 		}
 
-		// Ã¹¹øÂ° ´Ü°è ¸ó½ºÅÍ »ı¼º
+		// ì²«ë²ˆì§¸ ë‹¨ê³„ ëª¬ìŠ¤í„° ìƒì„±
 		clWarMap[i].siWarStep = 1;
 	}*/
 
-	// ÀüÀïÀÌ ½ÃÀÛµÇ¸é ½ÅÃ»Àº Áß´ÜÇÑ´Ù.
+	// ì „ìŸì´ ì‹œì‘ë˜ë©´ ì‹ ì²­ì€ ì¤‘ë‹¨í•œë‹¤.
 
 	//--------------------------------------------------
-	// ¸ğµç Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô ÀüÀïÀÌ ½ÃÀÛµÇ¾úÀ½À» ¾Ë¸°´Ù. 
+	// ëª¨ë“  í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œ ì „ìŸì´ ì‹œì‘ë˜ì—ˆìŒì„ ì•Œë¦°ë‹¤. 
 	//--------------------------------------------------
 	for (i = 0; i < MAX_BLACKARMY_MAP_CNT; i++)
 	{
-		// ·Î±×±â·Ï
-		// param1 = ¸Ê ±â·Ï À§Ä¡
-		// param2 = ÀüÀï ¸Ê ÀÎµ¦½º
-		// param3 = ÀüÀï ¸Ê¿¡ ÇÒ´çµÈ Ä³¸¯ÅÍ ¼ö
+		// ë¡œê·¸ê¸°ë¡
+		// param1 = ë§µ ê¸°ë¡ ìœ„ì¹˜
+		// param2 = ì „ìŸ ë§µ ì¸ë±ìŠ¤
+		// param3 = ì „ìŸ ë§µì— í• ë‹¹ëœ ìºë¦­í„° ìˆ˜
 		pclserver->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_BLACKARMY, LOGCOMMAND_INDEX_BLACKARMY_START, 0, NULL, NULL, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 
 										i, clWarMap[i].siMapIndex, clWarMap[i].siPersonIndex, 0, 0, NULL, NULL);
 		SendWarMsg(WAR_CMD_BREAK, i);
 	}
 
-	// ÀüÀïÀ» ¹ß¹ß ½ÃÅ²´Ù. 
+	// ì „ìŸì„ ë°œë°œ ì‹œí‚¨ë‹¤. 
 	return true;
 }
 
@@ -752,9 +752,9 @@ void cltBlackArmyManager::Action()
 	cltServer* pclserver = (cltServer*)pclClient;
 
 	//------------------------------------------------------------------------------------------
-	// MVP À¯Àú Ã³¸®
-	list<cltMVPEffectList>::iterator itor = NULL;
-	list<cltMVPEffectList>::iterator deleteitor = NULL;
+	// MVP ìœ ì € ì²˜ë¦¬
+	list<cltMVPEffectList>::iterator itor;
+	list<cltMVPEffectList>::iterator deleteitor = listMvpEffect.end();
 
 	for (itor = listMvpEffect.begin(); itor != listMvpEffect.end(); itor++)
 	{
@@ -766,7 +766,7 @@ void cltBlackArmyManager::Action()
 			{
 				cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[mvpperson.siID];
 
-				// Å¬¶óÀÌ¾ğÆ®·Î MVP ÀÌÆåÆ® »Ñ·ÁÁØ´Ù.
+				// í´ë¼ì´ì–¸íŠ¸ë¡œ MVP ì´í™íŠ¸ ë¿Œë ¤ì¤€ë‹¤.
 				cltGameMsgResponse_BlackArmy_MVPEffect clinfo(pclchar->GetCharUnique());
 				cltMsg clMsg(GAMEMSG_RESPONSE_BLACKARMY_MVPEFFECT, sizeof(clinfo), (BYTE*)&clinfo);
 				pclchar->SendNeighbourMsg(&clMsg, true);
@@ -776,17 +776,17 @@ void cltBlackArmyManager::Action()
 		}
 
 	}
-	if (deleteitor != NULL)
+	if (deleteitor != listMvpEffect.end())
 	{
 		listMvpEffect.erase(deleteitor);
 	}
 	//------------------------------------------------------------------------------------------
 
 	//------------------------------------------------------------------------------------------
-	// ½ÅÃ» & ÀüÀï ½ÃÀÛ Ã³¸®
+	// ì‹ ì²­ & ì „ìŸ ì‹œì‘ ì²˜ë¦¬
 	if (pclserver->pclMinisterMgr)
 	{
-		// º´Á¶ÆÇ¼­(Ã»·æ°ü) ¼³Á¤¿¡ µû¶ó ÀüÀï½Ç½Ã
+		// ë³‘ì¡°íŒì„œ(ì²­ë£¡ê´€) ì„¤ì •ì— ë”°ë¼ ì „ìŸì‹¤ì‹œ
 		CMinisterByungzo *pclminister = (CMinisterByungzo*)pclserver->pclMinisterMgr->GetMinister(MINISTER_BYUNGZO);
 		if (pclminister)
 		{
@@ -794,7 +794,7 @@ void cltBlackArmyManager::Action()
 			{
 				_SYSTEMTIME startTime = pclClient->GetTimeFromsMinute( (UI32) pclminister->m_siWarStartTime );
 
-				// ¼³Á¤µÈ ½Ã°£ºÎÅÍ ½ÅÃ»°³½Ã
+				// ì„¤ì •ëœ ì‹œê°„ë¶€í„° ì‹ ì²­ê°œì‹œ
 				if (startTime.wYear == pclserver->sTime.wYear &&
 					startTime.wMonth == pclserver->sTime.wMonth &&
 					startTime.wDay == pclserver->sTime.wDay &&
@@ -803,7 +803,7 @@ void cltBlackArmyManager::Action()
 					bApplySwitch = true;
 				}
 
-				// ½ÅÃ»¹ŞÀºÈÄ 59ºĞ ÈÄ¿¡ ÀüÀï°³½Ã ¤Ñ.¤Ñ;;
+				// ì‹ ì²­ë°›ì€í›„ 59ë¶„ í›„ì— ì „ìŸê°œì‹œ ã…¡.ã…¡;;
 				if ( bApplySwitch == true && bAutoBlackWarSwitch == false )
 				{
 					if (startTime.wYear == pclserver->sTime.wYear &&
@@ -824,11 +824,11 @@ void cltBlackArmyManager::Action()
 	//------------------------------------------------------------------------------------------
 
 	//------------------------------------------------------------------------------------------
-	// ÀüÀï°úÁ¤ Ã³¸®
+	// ì „ìŸê³¼ì • ì²˜ë¦¬
 	if(bWarSwitch == false)					return ;
 		
 	//--------------------------------------
-	// ÀÏÁ¤½Ã°£¸¶´Ù º´»çµéÀÇ »óÈ²À» Ã¼Å©ÇÑ´Ù. 
+	// ì¼ì •ì‹œê°„ë§ˆë‹¤ ë³‘ì‚¬ë“¤ì˜ ìƒí™©ì„ ì²´í¬í•œë‹¤. 
 	//---------------------------------------
 	static DWORD dwLastWarCheckClock = 0;
 	SI32 cmd = 0;
@@ -837,7 +837,7 @@ void cltBlackArmyManager::Action()
 		dwLastWarCheckClock = pclClient->CurrentClock;
 
 		//---------------------------
-		// ³²Àº ½Ã°£À» È®ÀÎÇÑ´Ù. 
+		// ë‚¨ì€ ì‹œê°„ì„ í™•ì¸í•œë‹¤. 
 		//---------------------------
 		DWORD lastclock = TABS(pclClient->CurrentClock - dwWarStartClock);
 		dwWarStartClock	= pclClient->CurrentClock;
@@ -860,7 +860,7 @@ void cltBlackArmyManager::Action()
 			return;
 		}
 
-		// ¸ğµç ÀüÀïÀÌ ³¡³µ´ÂÁö È®ÀÎÇÑ´Ù.
+		// ëª¨ë“  ì „ìŸì´ ëë‚¬ëŠ”ì§€ í™•ì¸í•œë‹¤.
 		bool bAllWarEnd = true;
 		for (i = 0; i < MAX_BLACKARMY_MAP_CNT; i++)
 		{
@@ -868,7 +868,7 @@ void cltBlackArmyManager::Action()
 				bAllWarEnd = false;
 		}
 
-		// ¸ğµç ÀüÀïÀÌ ³¡³µ´Ù¸é, ¸¶¹«¸®¸¦ ÇÑ´Ù.
+		// ëª¨ë“  ì „ìŸì´ ëë‚¬ë‹¤ë©´, ë§ˆë¬´ë¦¬ë¥¼ í•œë‹¤.
 		if (bAllWarEnd == true)
 		{
 			AllWarEnd();
@@ -878,11 +878,11 @@ void cltBlackArmyManager::Action()
 		//siTotalCurUnitNum = 0;
         for (i = 0; i < MAX_BLACKARMY_MAP_CNT; i++)
 		{
-			if( clWarMap[i].bWarDoing == false )		continue;		// ÀüÀïÁßÀÎ ¸ÊÀÌ ¾Æ´Ï´Ù.
+			if( clWarMap[i].bWarDoing == false )		continue;		// ì „ìŸì¤‘ì¸ ë§µì´ ì•„ë‹ˆë‹¤.
 
 			if( clWarMap[i].siMapMadeNum >= clWarMap[i].siMapUnitNum )
 			{
-				// ¸ğµç º´»ç°¡ ´Ù ¸¸µé¾î Á³´Ù. - º¸½º ¼ÒÈ¯
+				// ëª¨ë“  ë³‘ì‚¬ê°€ ë‹¤ ë§Œë“¤ì–´ ì¡Œë‹¤. - ë³´ìŠ¤ ì†Œí™˜
 				if( clWarMap[i].siMapCurUnitNum <= MAX_BLACKARMY_MAP_REGEN_CNT &&
 					clWarMap[i].bBossMaked == false )
 				{
@@ -898,7 +898,7 @@ void cltBlackArmyManager::Action()
 							unitindex = j;
 					}
 
-					// º¸½º ¼ÒÈ¯
+					// ë³´ìŠ¤ ì†Œí™˜
 					if (unitindex == -1 || clWarMap[i].clBlackArmyUnit[unitindex].siMadeNum >= clWarMap[i].clBlackArmyUnit[unitindex].siNum)
 						continue;
 
@@ -907,7 +907,7 @@ void cltBlackArmyManager::Action()
 					tempx = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetXsize();
 					tempy = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetYsize();
 
-					// ¸ó½ºÅÍ¸¦ ¹èÄ¡ÇÒ ÀûÀıÇÑ °÷À» Ã£´Â´Ù. 
+					// ëª¬ìŠ¤í„°ë¥¼ ë°°ì¹˜í•  ì ì ˆí•œ ê³³ì„ ì°¾ëŠ”ë‹¤. 
 					if(pclClient->pclMapManager->pclMapArray[mapindex]->FindEmptyAreaForCharLocate(pclClient->GetUniqueFromHash(TEXT("KIND_BLACKBOSS")), tempx, tempy, 10, &x, &y, true) == false)
 					{
 						continue;
@@ -916,7 +916,7 @@ void cltBlackArmyManager::Action()
 					cltInnerStatusInfo clinnerstatus;
 					clinnerstatus.clEnemyType.Set(ENEMYTYPE_ALLPC, 0);
 
-					// º¸½º¿Í °°Àº À§Ä¡¿¡ º¸µğ°¡µå¸¦ ¼¼¿î´Ù.
+					// ë³´ìŠ¤ì™€ ê°™ì€ ìœ„ì¹˜ì— ë³´ë””ê°€ë“œë¥¼ ì„¸ìš´ë‹¤.
 					SI32 id;
 					for (SI32 k = 0; k < BLACKARMY_BOSS_BODYGUARD; k++)
 					{
@@ -946,15 +946,15 @@ void cltBlackArmyManager::Action()
 						cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
 						pclchar->clIdentity.MakeBlackArmy(IDENTITY_BLACKARMY, i, clWarMap[i].siMapIndex);
 
-						// param1 = ¸Ê °ü¸® ÀÎµ¦½º
-						// param2 = ¸Ê ÀÎµ¦½º
+						// param1 = ë§µ ê´€ë¦¬ ì¸ë±ìŠ¤
+						// param2 = ë§µ ì¸ë±ìŠ¤
 						((cltServer*)pclClient)->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_BLACKARMY, LOGCOMMAND_INDEX_BLACKARMY_BOSS, 0, NULL, NULL, 0, 0, 0, 0, 0, pclClient->GetUniqueFromHash(TEXT("KIND_BLACKBOSS")), 0, 0, 0, 0,
 													i, clWarMap[i].siMapIndex, 0, 0, 0, NULL, NULL);
 
-						// º¸½º°¡ »ı¼ºµÊ.
+						// ë³´ìŠ¤ê°€ ìƒì„±ë¨.
 						clWarMap[i].bBossMaked = true;
 
-						// º¸½ºÃâÇö½Ã ¸Ş¼¼Áö »Ñ·ÁÁÜ
+						// ë³´ìŠ¤ì¶œí˜„ì‹œ ë©”ì„¸ì§€ ë¿Œë ¤ì¤Œ
 						for (j = 0; j < clWarMap[i].siPersonIndex; j++)
 						{
 							SI32 userid = pclClient->pclCM->GetIDFromPersonID(clWarMap[i].clWarPersonList[j].clApplyPerson.GetPersonID());
@@ -975,10 +975,10 @@ void cltBlackArmyManager::Action()
 			}
 			else
 			{
-				// ¾ÆÁ÷ ¸¸µé º´»ç°¡ ³²¾Ò´Ù.
+				// ì•„ì§ ë§Œë“¤ ë³‘ì‚¬ê°€ ë‚¨ì•˜ë‹¤.
 				if( clWarMap[i].siMapCurUnitNum <= MAX_BLACKARMY_MAP_REGEN_CNT )
 				{
-					// ÃÖ´ë ¸Ê¿¡ Á¸ÀçÇÒ ¼ö ÀÖ´Â º´»ç±îÁö¸¸ »ı¼ºÇÑ´Ù.
+					// ìµœëŒ€ ë§µì— ì¡´ì¬í•  ìˆ˜ ìˆëŠ” ë³‘ì‚¬ê¹Œì§€ë§Œ ìƒì„±í•œë‹¤.
 					while( clWarMap[i].siMapCurUnitNum < MAX_BLACKARMY_MAP_ARMY_CNT &&
 						   clWarMap[i].siMapMadeNum < clWarMap[i].siMapUnitNum)
 					{
@@ -994,7 +994,7 @@ void cltBlackArmyManager::Action()
 						tempx = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetXsize();
 						tempy = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetYsize();
 
-						// ¸ó½ºÅÍ¸¦ ¹èÄ¡ÇÒ ÀûÀıÇÑ °÷À» Ã£´Â´Ù. 
+						// ëª¬ìŠ¤í„°ë¥¼ ë°°ì¹˜í•  ì ì ˆí•œ ê³³ì„ ì°¾ëŠ”ë‹¤. 
 						if(pclClient->pclMapManager->pclMapArray[mapindex]->FindEmptyAreaForCharLocate(kind, tempx, tempy, 10, &x, &y, true) == false)
 						{
 							continue;
@@ -1022,9 +1022,9 @@ void cltBlackArmyManager::Action()
 				}
 			}
 /*			//--------------------------------
-			// ³ª¸ÓÁö º´»ç ¹èÄ¡
+			// ë‚˜ë¨¸ì§€ ë³‘ì‚¬ ë°°ì¹˜
 			//--------------------------------
-			// BlackBoss ÃâÇö Á¶°Ç
+			// BlackBoss ì¶œí˜„ ì¡°ê±´
 			if (clWarMap[i].siMapCurUnitNum <= siSettingMonNum / 10 && clWarMap[i].siWarStep > 2)
 			{
 				SI32 unitindex = -1;
@@ -1047,7 +1047,7 @@ void cltBlackArmyManager::Action()
 				tempx = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetXsize();
 				tempy = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetYsize();
 
-				// ¸ó½ºÅÍ¸¦ ¹èÄ¡ÇÒ ÀûÀıÇÑ °÷À» Ã£´Â´Ù. 
+				// ëª¬ìŠ¤í„°ë¥¼ ë°°ì¹˜í•  ì ì ˆí•œ ê³³ì„ ì°¾ëŠ”ë‹¤. 
 				if(pclClient->pclMapManager->pclMapArray[mapindex]->FindEmptyAreaForCharLocate(pclClient->GetUniqueFromHash(TEXT("KIND_BLACKBOSS")), tempx, tempy, 10, &x, &y, true) == false)
 				{
 					continue;
@@ -1087,7 +1087,7 @@ void cltBlackArmyManager::Action()
 					cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
 					pclchar->clIdentity.MakeBlackArmy(IDENTITY_BLACKARMY, i, clWarMap[i].siMapIndex);
 
-					// º¸½ºÃâÇö½Ã ¸Ş¼¼Áö »Ñ·ÁÁÜ
+					// ë³´ìŠ¤ì¶œí˜„ì‹œ ë©”ì„¸ì§€ ë¿Œë ¤ì¤Œ
 					for (j = 0; j < clWarMap[i].siPersonIndex; j++)
 					{
 						SI32 userid = pclClient->pclCM->GetIDFromPersonID(clWarMap[i].clWarPersonList[j].clApplyPerson.GetPersonID());
@@ -1106,17 +1106,17 @@ void cltBlackArmyManager::Action()
 					}
 				}
 			}
-			// siSettingMonNum / 20 ÀÌÇÏ·Î Àû ³²À¸¸é ÀûÁõ¿ø
+			// siSettingMonNum / 20 ì´í•˜ë¡œ ì  ë‚¨ìœ¼ë©´ ì ì¦ì›
 			else if(clWarMap[i].bWarDoing == true && clWarMap[i].siMapCurUnitNum < siSettingMonNum / 20)
 			{
 				SI32 rejenMonsterCnt;
 
-				// µÎ¹øÂ° ´Ü°è¿¡¼­´Â siSettingMonNum / 3 * 2 ¸¸Å­
+				// ë‘ë²ˆì§¸ ë‹¨ê³„ì—ì„œëŠ” siSettingMonNum / 3 * 2 ë§Œí¼
 				if (clWarMap[i].siWarStep == 1)
 				{
 					rejenMonsterCnt = siSettingMonNum / 3 * 2;
 				}
-				// ¸¶Áö¸·¿¡´Â ³ª¸ÓÁö ¸ğµÎ
+				// ë§ˆì§€ë§‰ì—ëŠ” ë‚˜ë¨¸ì§€ ëª¨ë‘
 				else
 				{
 					rejenMonsterCnt = siSettingMonNum;
@@ -1129,7 +1129,7 @@ void cltBlackArmyManager::Action()
 					SI32 j = rand() % siUnitKind;
 					SI32 kind = clWarMap[i].clBlackArmyUnit[ j ].siKind;
 
-					// ºí·¢º¸½º´Â ¸ÊÀÇ ¸÷ÀÌ 50À¸·Î ÁÙ¾úÀ» °æ¿ì ÃâÇö
+					// ë¸”ë™ë³´ìŠ¤ëŠ” ë§µì˜ ëª¹ì´ 50ìœ¼ë¡œ ì¤„ì—ˆì„ ê²½ìš° ì¶œí˜„
 					if (kind == pclClient->GetUniqueFromHash(TEXT("KIND_BLACKBOSS")))
 						continue;
 
@@ -1143,7 +1143,7 @@ void cltBlackArmyManager::Action()
 					tempx = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetXsize();
 					tempy = 1 + rand() % pclClient->pclMapManager->pclMapArray[mapindex]->GetYsize();
 
-					// ¸ó½ºÅÍ¸¦ ¹èÄ¡ÇÒ ÀûÀıÇÑ °÷À» Ã£´Â´Ù. 
+					// ëª¬ìŠ¤í„°ë¥¼ ë°°ì¹˜í•  ì ì ˆí•œ ê³³ì„ ì°¾ëŠ”ë‹¤. 
 					if(pclClient->pclMapManager->pclMapArray[mapindex]->FindEmptyAreaForCharLocate(kind, tempx, tempy, 10, &x, &y, true) == false)
 					{
 						continue;
@@ -1179,7 +1179,7 @@ void cltBlackArmyManager::Action()
 
 				}
 				
-				// ÀûÁõ¿ø½Ã ¸Ş¼¼Áö »Ñ·ÁÁÜ
+				// ì ì¦ì›ì‹œ ë©”ì„¸ì§€ ë¿Œë ¤ì¤Œ
 				if (clWarMap[i].siWarStep <= 2)
 				{
 					for (SI32 j = 0; j < clWarMap[i].siPersonIndex; j++)
@@ -1210,7 +1210,7 @@ void cltBlackArmyManager::Action()
 
 		for (i = 0; i < MAX_BLACKARMY_MAP_CNT; i++)
 		{
-			//ÀüÀïÀÌ ½Â¸®ÇÏ°Å³ª ½Ã°£ÀÌ Áö³µÀ»¶§¸¸ ³¡³ªµµ·Ï º¯°æ
+			//ì „ìŸì´ ìŠ¹ë¦¬í•˜ê±°ë‚˜ ì‹œê°„ì´ ì§€ë‚¬ì„ë•Œë§Œ ëë‚˜ë„ë¡ ë³€ê²½
 			if(clWarMap[i].siWarcmd == WAR_CMD_WIN)
 			{
 				WarEnd(i);
@@ -1271,7 +1271,7 @@ void cltBlackArmyManager::AllWarEnd()
 		{
 			SI32 siID = 0;
 
-			// ÀüÀï ³¡³µÀ¸´Ï ÀüÀï¼³Á¤Ä«¿îÆ® Áõ°¡, ÀüÀï½ÃÀÛ½Ã°£ ÃÊ±âÈ­
+			// ì „ìŸ ëë‚¬ìœ¼ë‹ˆ ì „ìŸì„¤ì •ì¹´ìš´íŠ¸ ì¦ê°€, ì „ìŸì‹œì‘ì‹œê°„ ì´ˆê¸°í™”
 			pclminister->m_siSetWarCount++;
 			pclminister->m_siWarStartTime = 0;
 
@@ -1301,7 +1301,7 @@ void cltBlackArmyManager::WarEnd(SI32 warmapindex)
 	}
 
 	//----------------------------------
-	// ÀüÀï º´»çµéÀÇ ÀüÀï ¸ñÇ¥¸¦ ¾ø¾Ø´Ù.
+	// ì „ìŸ ë³‘ì‚¬ë“¤ì˜ ì „ìŸ ëª©í‘œë¥¼ ì—†ì•¤ë‹¤.
 	//----------------------------------
 	
 	SI32 index = 0;
@@ -1316,7 +1316,7 @@ void cltBlackArmyManager::WarEnd(SI32 warmapindex)
 			{
 				if (pclchar->clIdentity.clBlackArmyInfo.siWarMapIndex == warmapindex)
 				{
-					// ¼¿ ³»¿¡¼­ÀÇ Á¤º¸¸¦ »èÁ¦ÇÑ´Ù. 
+					// ì…€ ë‚´ì—ì„œì˜ ì •ë³´ë¥¼ ì‚­ì œí•œë‹¤. 
 					pclClient->pclCM->CR[id]->DeleteInCell();
 					if(pclClient->pclCM->DeleteChar( id ) == TRUE)
 					{
@@ -1328,7 +1328,7 @@ void cltBlackArmyManager::WarEnd(SI32 warmapindex)
 	}
 
 	//----------------------------------
-	// Àü°øÀÌ ³ôÀº »óÀ§ MAX_WARRANK_PERSON_PER_MAP ¸íÀ» ¼ÒÆ®ÇÑ´Ù. 
+	// ì „ê³µì´ ë†’ì€ ìƒìœ„ MAX_WARRANK_PERSON_PER_MAP ëª…ì„ ì†ŒíŠ¸í•œë‹¤. 
 	//----------------------------------
 	SI32 siWarSortRecordChar[MAX_WARRANK_PERSON_PER_MAP];
 	ZeroMemory(siWarSortRecordChar, sizeof(SI32) * MAX_WARRANK_PERSON_PER_MAP);
@@ -1375,7 +1375,7 @@ void cltBlackArmyManager::WarEnd(SI32 warmapindex)
 	for (i = 0; i < clWarMap[warmapindex].siPersonIndex; i++)
 	{
 		id = pclClient->pclCM->GetIDFromPersonID(clWarMap[warmapindex].clWarPersonList[i].clApplyPerson.GetPersonID());
-		// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+		// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 		if (id > 0 && pclClient->pclCM->IsValidID(id))
 		{
 			if(pclClient->pclCM->CR[id]->IsValidConnection() == true)
@@ -1394,7 +1394,7 @@ void cltBlackArmyManager::WarEnd(SI32 warmapindex)
 					if (clWarMap[warmapindex].siWarcmd == WAR_CMD_WIN)
 					{
 						//---------------------------------------------
-						// ÀÌ±ä¸ÊÀÇ »ç¿ëÀÚµé¿¡°Ô Àü¸®Ç°À» Áö±Ş
+						// ì´ê¸´ë§µì˜ ì‚¬ìš©ìë“¤ì—ê²Œ ì „ë¦¬í’ˆì„ ì§€ê¸‰
 						//---------------------------------------------
 						GMONEY money = pclchar->siWarEnemyKillNumber * 50; 
 						SI32 personalfameexp = 0;
@@ -1434,7 +1434,7 @@ void cltBlackArmyManager::WarEnd(SI32 warmapindex)
 							break;
 						}
 
-						// ÇÇ·Î¹æÁö ½Ã½ºÅÛ Àû¿ë
+						// í”¼ë¡œë°©ì§€ ì‹œìŠ¤í…œ ì ìš©
 						rewarditemnum = pclchar->CalcTiredPoint( rewarditemnum );
 						money = pclchar->CalcTiredPoint( money );
 
@@ -1446,7 +1446,7 @@ void cltBlackArmyManager::WarEnd(SI32 warmapindex)
 							}
 						}
 
-						// Å¬¶óÀÌ¾ğÆ®¿¡°Ô µ·°ú °æÇèÄ¡¸¦ ¹Ş¾ÒÀ½À» Åëº¸ÇÑ´Ù. 
+						// í´ë¼ì´ì–¸íŠ¸ì—ê²Œ ëˆê³¼ ê²½í—˜ì¹˜ë¥¼ ë°›ì•˜ìŒì„ í†µë³´í•œë‹¤. 
 						cltGameMsgResponse_WinWarPrize clinfo(-1, money, 0, 0, 0, rewarditemunique, rewarditemnum);
 						cltMsg clMsg(GAMEMSG_RESPONSE_WINWARPRIZE, sizeof(clinfo), (BYTE*)&clinfo);
 						pclchar->SendNetMsg((sPacketHeader*)&clMsg);
@@ -1456,7 +1456,7 @@ void cltBlackArmyManager::WarEnd(SI32 warmapindex)
 
 						((cltServer*)pclClient)->pclAddMoneyStatistics->Add(ADDMONEY_STATISTIC_EVENT, money);
 
-						// ÅëÈ­·® Áı°èÇÑ´Ù. 
+						// í†µí™”ëŸ‰ ì§‘ê³„í•œë‹¤. 
 						cltServer* pclserver = (cltServer*)pclClient;
 						cltMoney clmoney;
 						clmoney.Set(money);
@@ -1491,7 +1491,7 @@ void cltBlackArmyManager::WarEnd(SI32 warmapindex)
 			{
 				if(pclClient->pclCM->CR[id]->IsValidConnection() == true)
 				{
-					// ÀÌÆåÆ® »Ñ·ÁÁÙ Ä³¸¯id ÀúÀå
+					// ì´í™íŠ¸ ë¿Œë ¤ì¤„ ìºë¦­id ì €ì¥
 					cltMVPEffectList mvpperson(pclClient->CurrentClock, id);
 
                     listMvpEffect.push_back(mvpperson);
@@ -1527,7 +1527,7 @@ void cltBlackArmyManager::SendWarMsg(SI32 cmd, SI32 warmapindex)
 	SI32 i;
     
 	//----------------------------------
-	// Àü°øÀÌ ³ôÀº »óÀ§ MAX_WARRANK_PERSON_PER_MAP¸íÀ» ¼ÒÆ®ÇÑ´Ù. 
+	// ì „ê³µì´ ë†’ì€ ìƒìœ„ MAX_WARRANK_PERSON_PER_MAPëª…ì„ ì†ŒíŠ¸í•œë‹¤. 
 	//----------------------------------
 	SI32 siWarSortRecordChar[MAX_WARRANK_PERSON_PER_MAP];
 	TCHAR szWarSortCharName[MAX_WARRANK_PERSON_PER_MAP][MAX_PLAYER_NAME];
@@ -1569,7 +1569,7 @@ void cltBlackArmyManager::SendWarMsg(SI32 cmd, SI32 warmapindex)
 
 		if (id > 0 && pclClient->pclCM->IsValidID(id))
 		{
-			// »ç¿ëÀÚÀÎ ÄÄ¿¡°Ô¸¸ Àü´ŞÇÑ´Ù. 
+			// ì‚¬ìš©ìì¸ ì»´ì—ê²Œë§Œ ì „ë‹¬í•œë‹¤. 
 			if(pclClient->pclCM->CR[id]->IsValidConnection() == true)
 			{
 				cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
@@ -1585,7 +1585,7 @@ void cltBlackArmyManager::SendWarMsg(SI32 cmd, SI32 warmapindex)
 
 				if (cmd == WAR_CMD_BREAK)
 				{
-					// [¿µÈÆ] °³ÀÎ»óÁ¡À» °³¼³ÇÑ »óÅÂ¿¡¼­´Â ¸Ş½ÃÁö¸¦ º¸³»Áö ¾ÊÀ½
+					// [ì˜í›ˆ] ê°œì¸ìƒì ì„ ê°œì„¤í•œ ìƒíƒœì—ì„œëŠ” ë©”ì‹œì§€ë¥¼ ë³´ë‚´ì§€ ì•ŠìŒ
 					if ( ( true == pclClient->pclCM->CR[id]->bPersonalShopSwitch )
 						|| ( true == pclClient->pclCM->CR[id]->bPremiumPersonalShop )
 					)
@@ -1638,7 +1638,7 @@ void cltBlackArmyManager::SetDraw(SI32 cmd)
 	dwDrawStartClock = pclClient->CurrentClock;
 }
 
-// ÀüÈ²À» Ç¥½ÃÇÑ´Ù. 
+// ì „í™©ì„ í‘œì‹œí•œë‹¤. 
 void cltBlackArmyManager::Draw(LPDIRECTDRAWSURFACE7 lpsurface, SI32 rx, SI32 ry)
 {
 	if(bDrawSwitch == false)return ;

@@ -10,7 +10,7 @@
 
 extern cltCommonLogic*		pclClient;
 
-const siImageCount[MARK_FILE_NUM] = { 256, 256, 95 };
+const SI32 siImageCount[MARK_FILE_NUM] = { 256, 256, 95 };
 
 class cltMarkManager
 {

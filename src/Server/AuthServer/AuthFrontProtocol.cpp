@@ -25,13 +25,13 @@
 	// - NHN ASM -
 #endif //USE_HANAUTH
 
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 #ifdef USE_PORTEAUTH
 	#include "./Porte/PorteAuthForSvr.h"	
 	using namespace Porte::PorteAuthSystem;
 #endif // USE_PORTEAUTH
 
-//KHY - 0218 - Áß±¹ NHN ÇÇ·Îµµ ¸ğµâ Àû¿ë - ÀÎÁõ¸ğµâÀÌ Àû¿ëµÇ¾î¾ß¸¸ ÇÑ´Ù.
+//KHY - 0218 - ì¤‘êµ­ NHN í”¼ë¡œë„ ëª¨ë“ˆ ì ìš© - ì¸ì¦ëª¨ë“ˆì´ ì ìš©ë˜ì–´ì•¼ë§Œ í•œë‹¤.
 #ifdef USE_HANANTITOXIC
 	#include "./HanAntiToxic/HanAntiToxic.h"
 
@@ -43,9 +43,11 @@
 extern CLogPrint			g_CLogPrint;
 extern BOOL					g_bRun;
 
+#ifdef USE_JAPAN_AUTH
 #include "./JapanAuth/JapanAuth.h"
 
 int CALLBACK JapanAuthCallBackFunc(AuthInfo info, int nRet);
+#endif
 
 AuthFrontProtocol::AuthFrontProtocol()
 {
@@ -54,7 +56,9 @@ AuthFrontProtocol::AuthFrontProtocol()
 
 AuthFrontProtocol::~AuthFrontProtocol()
 {
+#ifdef USE_JAPAN_AUTH
 	JapanAuthShutdown();
+#endif
 }
 
 void AuthFrontProtocol::Init(UI16 usFrontServerListenPort)
@@ -67,7 +71,9 @@ void AuthFrontProtocol::Init(UI16 usFrontServerListenPort)
 
 	SetFPS( 200 );
 
+#ifdef USE_JAPAN_AUTH
 	JapanAuthInit(20, JapanAuthCallBackFunc);
+#endif
 }
 
 
@@ -83,12 +89,12 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 	for( int i = 0; i < count; ++i ) {
 
-		// ¹öÆÛ¿¡¼­ ÆĞÅ¶À» ÇÏ³ª ²¨³»¿Â´Ù 
+		// ë²„í¼ì—ì„œ íŒ¨í‚·ì„ í•˜ë‚˜ êº¼ë‚´ì˜¨ë‹¤ 
 		sPacketHeader *pPacket = (sPacketHeader *)( pSession->GetRecvBuffer()->GetFirstPacket() );
 																								
-		if( pPacket == NULL ) return;										// ÆĞÅ¶ÀÌ ¾øÀ¸¸é ³ª°£´Ù
+		if( pPacket == NULL ) return;										// íŒ¨í‚·ì´ ì—†ìœ¼ë©´ ë‚˜ê°„ë‹¤
 		
-		// ÆĞÅ¶ Ä¿¸Çµå¿¡ µû¸¥ Ã³¸®
+		// íŒ¨í‚· ì»¤ë§¨ë“œì— ë”°ë¥¸ ì²˜ë¦¬
 		switch( pPacket->usCmd ) {
 
 		case AUTHMSG_REQUEST_FRONTAUTH:
@@ -96,10 +102,10 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 				printf( "Request user auth from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_FrontAuth	*pRecvMsg = (sRequest_FrontAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_IDNumGet	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -129,15 +135,15 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 			}
 			break;
 
-		case AUTHMSG_REQUEST_KOREA_FRONTAUTH:		// [Á¾È£_NHN->NDOORS] Korea ÀÎÁõ
+		case AUTHMSG_REQUEST_KOREA_FRONTAUTH:		// [ì¢…í˜¸_NHN->NDOORS] Korea ì¸ì¦
 			{
 
 				printf( "Request user auth from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_FrontAuth	*pRecvMsg = (sRequest_FrontAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_IDNumGet	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -167,16 +173,16 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 			}
 			break;
 //---------------------------------------------------------
-//KHY - 0617 - ÀÏº» Ã¤³Î¸µ Ãß°¡.
+//KHY - 0617 - ì¼ë³¸ ì±„ë„ë§ ì¶”ê°€.
 		case AUTHMSG_REQUEST_HANGAMEJP_FRONTAUTH:
 			{
 
 				printf( "Request user auth from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_HANGAMEJP_FrontAuth	*pRecvMsg = (sRequest_HANGAMEJP_FrontAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_IDNumGet	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -209,32 +215,36 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 			{
 				printf( "Request user auth from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_GAMANIAJP_FrontAuth	*pRecvMsg = (sRequest_GAMANIAJP_FrontAuth *)pPacket;
 
-				// -  °¨¸¶´Ï¾Æ´Â ÀÎÁõÀ» º¸³¾¶§, @GA¸¦ »©°í º¸³½´Ù. 
+				// -  ê°ë§ˆë‹ˆì•„ëŠ” ì¸ì¦ì„ ë³´ë‚¼ë•Œ, @GAë¥¼ ë¹¼ê³  ë³´ë‚¸ë‹¤. 
 				TCHAR	GA_userid[ 20 ] = {'0',};
 
-				// @ÆÛºí¸®¼Å ¸¦ »©´Â ÇÔ¼ö.
+				// @í¼ë¸”ë¦¬ì…” ë¥¼ ë¹¼ëŠ” í•¨ìˆ˜.
 				DeltPublisherID(pRecvMsg->userid ,GA_userid);
 				
 				//int ret  = HttpsPostAuth(GA_userid , pRecvMsg->userpw); 
+#ifdef USE_JAPAN_AUTH
 				AuthInfo info;
 				info.Set(GA_userid, pRecvMsg->userpw, pRecvMsg->userIP, pRecvMsg->macaddress);
 				info.m_usPacketUnique	= pRecvMsg->usPacketUnique;
 				info.m_usFrontCharID	= pRecvMsg->usFrontCharID;
 
-				int ret = JapanAuth_GamaniaAuth(info);	// °¨¸¶´Ï¾Æ´Â ÀÚÃ¼ ÀÎÁõÀÌ ÇÊ¿äÇÏ´Ù.
+				int ret = JapanAuth_GamaniaAuth(info);	// ê°ë§ˆë‹ˆì•„ëŠ” ìì²´ ì¸ì¦ì´ í•„ìš”í•˜ë‹¤.
+#else
+				int ret = 0;
+#endif
 
-				if( ret == 0)	// ÀÎÁõ ¸ğµâ¿¡¼­ ½ÇÆĞ!
+				if( ret == 0)	// ì¸ì¦ ëª¨ë“ˆì—ì„œ ì‹¤íŒ¨!
 				{
-					// FrontServer·Î ÀÎÁõ ½ÇÆĞ Àü¼Û
+					// FrontServerë¡œ ì¸ì¦ ì‹¤íŒ¨ ì „ì†¡
 					sResponse_FrontAuth	sendMsg;
 
 					sendMsg.packetHeader.usSize = sizeof( sendMsg );
 					sendMsg.packetHeader.usCmd = AUTHMSG_RESPONSE_FRONTAUTH;
 
-					// GAMANIAJP ÀÎÁõ½ÇÆĞ
+					// GAMANIAJP ì¸ì¦ì‹¤íŒ¨
 					sendMsg.usResult = 14;
 
 					sendMsg.usPacketUnique = pRecvMsg->usPacketUnique;
@@ -260,7 +270,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED) 
 						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
 
-					// ·Î±× Ãâ·Â
+					// ë¡œê·¸ ì¶œë ¥
 					g_CLogPrint.WriteFileLog("GAMANIAJP_Error.txt", __FILE__, __LINE__, "[FRONTAUTH] GAMANIAJPAuthForServer() Error - UserID : [%s], ErrorCode : [%d]", pRecvMsg->userid, ret);
 
 				}
@@ -273,26 +283,30 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 				printf( "Request user auth from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_GAMEPOTJP_FrontAuth	*pRecvMsg = (sRequest_GAMEPOTJP_FrontAuth *)pPacket;
 
 				//int ret = SoapAuth(pRecvMsg->userid , pRecvMsg->userpw ,pRecvMsg->userIP ); 
+#ifdef USE_JAPAN_AUTH
 				AuthInfo info;
 				info.Set(pRecvMsg->userid, pRecvMsg->userpw, pRecvMsg->userIP, pRecvMsg->macaddress);
 				info.m_usPacketUnique	= pRecvMsg->usPacketUnique;
 				info.m_usFrontCharID	= pRecvMsg->usFrontCharID;
 
 				int ret = JapanAuth_GamepotAuth(info);
+#else
+				int ret = 0;
+#endif
 
-				if(ret == 0) // ÀÎÁõ¸ğµâ¿¡¼­ ½ÇÆĞ ÇßÀ½!!// °ÔÀÓÆÌÀº ÀÚÃ¼ ÀÎÁõÀÌ ÇÊ¿äÇÏ´Ù.
+				if(ret == 0) // ì¸ì¦ëª¨ë“ˆì—ì„œ ì‹¤íŒ¨ í–ˆìŒ!!// ê²Œì„íŒŸì€ ìì²´ ì¸ì¦ì´ í•„ìš”í•˜ë‹¤.
 				{
-					// FrontServer·Î ÀÎÁõ ½ÇÆĞ Àü¼Û
+					// FrontServerë¡œ ì¸ì¦ ì‹¤íŒ¨ ì „ì†¡
 					sResponse_FrontAuth	sendMsg;
 
 					sendMsg.packetHeader.usSize = sizeof( sendMsg );
 					sendMsg.packetHeader.usCmd = AUTHMSG_RESPONSE_FRONTAUTH;
 
-					// GamePot ÀÎÁõ½ÇÆĞ
+					// GamePot ì¸ì¦ì‹¤íŒ¨
 					sendMsg.usResult = 15;
 
 					sendMsg.usPacketUnique = pRecvMsg->usPacketUnique;
@@ -318,7 +332,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED) 
 						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
 
-					// ·Î±× Ãâ·Â
+					// ë¡œê·¸ ì¶œë ¥
 					g_CLogPrint.WriteFileLog("GAMANIAJP_Error.txt", __FILE__, __LINE__, "[FRONTAUTH] GAMEPOTJPAuthForServer() Error - UserID : [%s], ErrorCode : [%d]", pRecvMsg->userid, ret);
 
 				}
@@ -330,10 +344,10 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 				printf( "Request user auth from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_NDEJP_FrontAuth	*pRecvMsg = (sRequest_NDEJP_FrontAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_IDNumGet	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -362,16 +376,16 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 			}
 			break;
-		case AUTHMSG_REQUEST_NEXONJP_FRONTAUTH:  // ³Ø½¼ Àº ¾ÆÁ÷ ¾Ë ¼ö ¾ø´Ù.
+		case AUTHMSG_REQUEST_NEXONJP_FRONTAUTH:  // ë„¥ìŠ¨ ì€ ì•„ì§ ì•Œ ìˆ˜ ì—†ë‹¤.
 			{
 
 				printf( "Request user auth from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_NEXONJP_FrontAuth	*pRecvMsg = (sRequest_NEXONJP_FrontAuth *)pPacket;
 
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ» -
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­ -
 				sDBRequest_IDNumGet	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -381,7 +395,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 				sendMsg.usFrontCharID = pRecvMsg->usFrontCharID;
 
 
-				// ³Ø½¼Àº  ID¿¡ µé¾îÀÖ´Â Á¤º¸¿¡ ´ëÇÑ ÆÄ½ÌÀÌ ÇÊ¿äÇÏ´Ù.
+				// ë„¥ìŠ¨ì€  IDì— ë“¤ì–´ìˆëŠ” ì •ë³´ì— ëŒ€í•œ íŒŒì‹±ì´ í•„ìš”í•˜ë‹¤.
 				NexonjpIDDataDivision(pRecvMsg, &sendMsg);
 
 				//memcpy( sendMsg.userid, pRecvMsg->userid, 20 );
@@ -411,16 +425,16 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 		case AUTHMSG_REQUEST_HANAUTH_FRONTAUTH:
 			{
 #ifdef USE_HANAUTH
-				// È­¸é¿¡ ·Î±× Ãâ·Â
+				// í™”ë©´ì— ë¡œê·¸ ì¶œë ¥
 				printf( "[HANAUTH] Request user HanAuth from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_HanAuth_FrontAuth	*pRecvMsg = (sRequest_HanAuth_FrontAuth *)pPacket;
-				// HanAuth ÀÎÁõ°úÁ¤À» °ÅÄ£´Ù.
+				// HanAuth ì¸ì¦ê³¼ì •ì„ ê±°ì¹œë‹¤.
 				char szOutBuf[ SIZE_OUTBUFFER ] = {0x00};
 				int ret = HanAuthForSvr( pRecvMsg->userid, pRecvMsg->authstring, szOutBuf, SIZE_OUTBUFFER, pRecvMsg->userIP );
 
-				// ·Î±× Ãâ·Â
+				// ë¡œê·¸ ì¶œë ¥
 				g_CLogPrint.WriteFileLog("HanAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], OutBuf : [%s]", pRecvMsg->userid, szOutBuf);
 
 				if( ret == 0 )
@@ -439,7 +453,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 					if(siSex >= 0 && siAge > 0 && siAge < 200)
                         SSNCreate(siAge, siSex, szSSN, sizeof(szSSN));
 
-					// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+					// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 					sDBRequest_IDNumGet	sendMsg;
 
 					sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -456,19 +470,19 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 					g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-					// È­¸é¿¡ ·Î±× Ãâ·Â
+					// í™”ë©´ì— ë¡œê·¸ ì¶œë ¥
 					printf( "[HANAUTH] ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
 				}
-				// HanAuth ÀÎÁõ ÇÔ¼ö ½ÇÆĞ
+				// HanAuth ì¸ì¦ í•¨ìˆ˜ ì‹¤íŒ¨
 				else
 				{
-					// FrontServer·Î ÀÎÁõ ½ÇÆĞ Àü¼Û
+					// FrontServerë¡œ ì¸ì¦ ì‹¤íŒ¨ ì „ì†¡
 					sResponse_FrontAuth	sendMsg;
 
 					sendMsg.packetHeader.usSize = sizeof( sendMsg );
 					sendMsg.packetHeader.usCmd = AUTHMSG_RESPONSE_FRONTAUTH;
 
-					// ÇÑ°ÔÀÓ ÀÎÁõ½ÇÆĞ
+					// í•œê²Œì„ ì¸ì¦ì‹¤íŒ¨
 					sendMsg.usResult = 12;
 
 					sendMsg.usPacketUnique = pRecvMsg->usPacketUnique;
@@ -494,10 +508,10 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED) 
 						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
 
-					// ·Î±× Ãâ·Â
+					// ë¡œê·¸ ì¶œë ¥
 					g_CLogPrint.WriteFileLog("HanAuth_Error.txt", __FILE__, __LINE__, "[FRONTAUTH] HanAuthForServer() Error - UserID : [%s], ErrorCode : [%d]", pRecvMsg->userid, ret);
 
-					// ÇÁ·Î±×·¥ °­Á¦ Á¾·á
+					// í”„ë¡œê·¸ë¨ ê°•ì œ ì¢…ë£Œ
 					if( ret == HAN_AUTHSVR_DLL_UNEXPECTED)
 					{
 						g_bRun = FALSE;
@@ -511,19 +525,19 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 //---------------------------------------------------------
 		case AUTHMSG_REQUEST_PORTEAUTH_FRONTAUTH:
 			{
-//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 #ifdef USE_PORTEAUTH
 
-				// È­¸é¿¡ ·Î±× Ãâ·Â
+				// í™”ë©´ì— ë¡œê·¸ ì¶œë ¥
 				printf( "[PORTEAUTH] Request user PorteAuth from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_PorteAuth_FrontAuth	*pRecvMsg = (sRequest_PorteAuth_FrontAuth *)pPacket;
-				// HanAuth ÀÎÁõ°úÁ¤À» °ÅÄ£´Ù.
+				// HanAuth ì¸ì¦ê³¼ì •ì„ ê±°ì¹œë‹¤.
 				char szOutBuf[ SIZE_USERINFORMATION ] = {0x00};
 				int ret = PubCheckAuth( pRecvMsg->userid, pRecvMsg->authstring, pRecvMsg->userIP, szOutBuf, sizeof(szOutBuf) );
 
-				// ·Î±× Ãâ·Â
+				// ë¡œê·¸ ì¶œë ¥
 				g_CLogPrint.WriteFileLog("PorteAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], OutBuf : [%s]", pRecvMsg->userid, szOutBuf);
 
 				if( ret == 0 )
@@ -548,9 +562,9 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 						g_CLogPrint.WriteFileLog("PorteAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], AGE : [%s]", pRecvMsg->userid, szAge);
 					}
 
-//KHY - 0218 - Áß±¹ NHN ÇÇ·Îµµ ¸ğµâ Àû¿ë
+//KHY - 0218 - ì¤‘êµ­ NHN í”¼ë¡œë„ ëª¨ë“ˆ ì ìš©
 #ifdef USE_HANANTITOXIC
-					// Áßµ¶¹æÁö ¸ğµâ¿ë, SID ( ½ÅºĞÁõ ¹øÈ£)¸¦ ¹Ş´Â´Ù. 
+					// ì¤‘ë…ë°©ì§€ ëª¨ë“ˆìš©, SID ( ì‹ ë¶„ì¦ ë²ˆí˜¸)ë¥¼ ë°›ëŠ”ë‹¤. 
 					GetValueret  = PubGetValue(szOutBuf,"SID",szSIDval, sizeof(szSIDval));
 					if(GetValueret ==0)
 					{						
@@ -558,7 +572,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 						g_CLogPrint.WriteFileLog("PorteAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], SID : [%s]", pRecvMsg->userid, szSIDval);
 					}
 
-					// Áßµ¶¹æÁö ¸ğµâ¿ë, TIRED Àû¿ë ¿©ºÎ¸¦ ÆÇ´ÜÇÑ´Ù.
+					// ì¤‘ë…ë°©ì§€ ëª¨ë“ˆìš©, TIRED ì ìš© ì—¬ë¶€ë¥¼ íŒë‹¨í•œë‹¤.
 					g_Tired = FALSE;	
 
 					GetValueret  = PubGetValue(szOutBuf,"TIRED",szTIREDval, sizeof(szTIREDval));
@@ -572,7 +586,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 						g_CLogPrint.WriteFileLog("PorteAuth.txt", __FILE__, __LINE__, "[FRONTAUTH] UserID : [%s], szTIREDval : [%c]", pRecvMsg->userid, szTIREDval[0]);
 					}
 #endif
-					// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+					// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 					sDBRequest_IDNumGet	sendMsg;
 
 					sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -588,19 +602,19 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 					g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-					// È­¸é¿¡ ·Î±× Ãâ·Â
+					// í™”ë©´ì— ë¡œê·¸ ì¶œë ¥
 					printf( "[PORTEAUTH] ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
 				}
-				// HanAuth ÀÎÁõ ÇÔ¼ö ½ÇÆĞ
+				// HanAuth ì¸ì¦ í•¨ìˆ˜ ì‹¤íŒ¨
 				else
 				{
-					// FrontServer·Î ÀÎÁõ ½ÇÆĞ Àü¼Û
+					// FrontServerë¡œ ì¸ì¦ ì‹¤íŒ¨ ì „ì†¡
 					sResponse_FrontAuth	sendMsg;
 
 					sendMsg.packetHeader.usSize = sizeof( sendMsg );
 					sendMsg.packetHeader.usCmd = AUTHMSG_RESPONSE_FRONTAUTH;
 
-					// ÇÑ°ÔÀÓ ÀÎÁõ½ÇÆĞ
+					// í•œê²Œì„ ì¸ì¦ì‹¤íŒ¨
 					sendMsg.usResult = 20;
 
 					sendMsg.usPacketUnique = pRecvMsg->usPacketUnique;
@@ -626,10 +640,10 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED) 
 						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
 
-					// ·Î±× Ãâ·Â
+					// ë¡œê·¸ ì¶œë ¥
 					g_CLogPrint.WriteFileLog("PorteAuth_Error.txt", __FILE__, __LINE__, "[FRONTAUTH] AUTHMSG_REQUEST_PORTEAUTH_FRONTAUTH() Error - UserID : [%s], ErrorCode : [%d]", pRecvMsg->userid, ret);
 
-					// ÇÁ·Î±×·¥ °­Á¦ Á¾·á
+					// í”„ë¡œê·¸ë¨ ê°•ì œ ì¢…ë£Œ
 					/*if( ret == HAN_AUTHSVR_DLL_UNEXPECTED)
 					{
 						g_bRun = FALSE;
@@ -645,10 +659,10 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 #ifdef _TAIWAN
 				printf( "Request user auth (TAIWAN) from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_Taiwan_FrontAuth	*pRecvMsg = (sRequest_Taiwan_FrontAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_IDNumGet	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -678,15 +692,15 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 			}
 			break;
 			
-		// PCK : IOVATION ÀÎÁõ ¿äÃ» (2009.02.03)
+		// PCK : IOVATION ì¸ì¦ ìš”ì²­ (2009.02.03)
 		case AUTHMSG_REQUEST_ENGLISH_FRONTAUTH:
 			{
 				printf( "Request user auth (IOVATION) from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_English_FrontAuth	*pRecvMsg = (sRequest_English_FrontAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_English_IDNumGet	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_ENGLISH_IDNUMGET;
@@ -694,7 +708,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 				sendMsg.usPacketUnique = pRecvMsg->usPacketUnique;
 				sendMsg.usFrontCharID = pRecvMsg->usFrontCharID;
-				sendMsg.accountstatus = 200;	// 200 => ±Û·Î¹ú¿¡¼­ º¸³¿À» AccountDBManager¿¡ ¾Ë¸².
+				sendMsg.accountstatus = 200;	// 200 => ê¸€ë¡œë²Œì—ì„œ ë³´ëƒ„ì„ AccountDBManagerì— ì•Œë¦¼.
 				
 				memcpy( sendMsg.userid, pRecvMsg->userid, 20 );
 				sendMsg.userid[ 19 ] = NULL;
@@ -722,9 +736,10 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 			{
 				printf( "Request user auth (USA) from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_USA_FrontAuth	*pRecvMsg = (sRequest_USA_FrontAuth*)pPacket;
 
+#ifdef USE_JAPAN_AUTH
 				AuthInfo info;
 				info.Init();
 				
@@ -733,17 +748,20 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 				info.m_usFrontCharID	= pRecvMsg->usFrontCharID;
 
 				int ret = USAAuth_NHNAuth( info );	
+#else
+				int ret = 0;
+#endif
 
-				// ÀÎÁõ ¸ğµâ¿¡¼­ ½ÇÆĞ!
+				// ì¸ì¦ ëª¨ë“ˆì—ì„œ ì‹¤íŒ¨!
 				if( ret == 0 )	
 				{
-					// FrontServer·Î ÀÎÁõ ½ÇÆĞ Àü¼Û
+					// FrontServerë¡œ ì¸ì¦ ì‹¤íŒ¨ ì „ì†¡
 					sResponse_FrontAuth	sendMsg;
 
 					sendMsg.packetHeader.usSize = sizeof( sendMsg );
 					sendMsg.packetHeader.usCmd  = AUTHMSG_RESPONSE_FRONTAUTH;
 
-					// USA ÀÎÁõ½ÇÆĞ
+					// USA ì¸ì¦ì‹¤íŒ¨
 					sendMsg.usResult		  		= 30;
 					sendMsg.usPacketUnique    		= pRecvMsg->usPacketUnique;
 					sendMsg.usFrontCharID     		= pRecvMsg->usFrontCharID;
@@ -763,7 +781,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 					if( pSession && pSession->GetState() == SESSION_STATE_ESTABLISHED) 
 						pSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );	
 
-					// ·Î±× Ãâ·Â
+					// ë¡œê·¸ ì¶œë ¥
 					g_CLogPrint.WriteFileLog("USA_Error.txt", __FILE__, __LINE__, "[FRONTAUTH] USAAuthForServer() Error - Auth String : [%s], ErrorCode : [%d]", pRecvMsg->authstring, ret);
 				}
 			}
@@ -773,10 +791,10 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 			{
 				printf( "Request user auth(Europe) from FrontServer\n" );
 
-				// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+				// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 				sRequest_EUROPE_FrontAuth *pRecvMsg = (sRequest_EUROPE_FrontAuth *)pPacket;
 
-				// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+				// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 				sDBRequest_IDNumGet	sendMsg;
 
 				sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -853,14 +871,14 @@ void AuthFrontProtocol::Update()
 
 }
 
-// ¼ø¼ö ¾ÆÀÌµğ¸¸À» ÆÄ½ÌÇÏ´Â ÇÔ¼ö.
+// ìˆœìˆ˜ ì•„ì´ë””ë§Œì„ íŒŒì‹±í•˜ëŠ” í•¨ìˆ˜.
 void DeltPublisherID(TCHAR * Input_userid ,TCHAR * Output_userid)
 {
 	SI16 idSize = strlen(Input_userid);
 
 	for(SI16 i =0;i < idSize; i++)
 	{
-		// "@" ¹®ÀÚ ÀÌÀüÀÇ ¹®ÀÚ¸¸À» ¸®ÅÏÇÑ´Ù.
+		// "@" ë¬¸ì ì´ì „ì˜ ë¬¸ìë§Œì„ ë¦¬í„´í•œë‹¤.
 		if(Input_userid[i] == '@')
 		{
 			strncpy(Output_userid,Input_userid, i );
@@ -869,6 +887,7 @@ void DeltPublisherID(TCHAR * Input_userid ,TCHAR * Output_userid)
 	}	
 }
 
+#ifdef USE_JAPAN_AUTH
 int CALLBACK JapanAuthCallBackFunc(AuthInfo info, int nRet)
 {
 	switch(info.m_nAuthType)
@@ -877,7 +896,7 @@ int CALLBACK JapanAuthCallBackFunc(AuthInfo info, int nRet)
 		{
 			if( 0 != nRet ) return 0;
 
-			// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+			// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 			sDBRequest_IDNumGet	sendMsg;
 
 			sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -909,7 +928,7 @@ int CALLBACK JapanAuthCallBackFunc(AuthInfo info, int nRet)
 		{
 			if( 0 != nRet ) return 0;
 
-			// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+			// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 			sDBRequest_IDNumGet	sendMsg;
 
 			sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -940,7 +959,7 @@ int CALLBACK JapanAuthCallBackFunc(AuthInfo info, int nRet)
 		break;
 	case AUTH_TYPE_USA:
 		{
-			// AccountDBManager·Î ÀÎÁõ ¿äÃ»
+			// AccountDBManagerë¡œ ì¸ì¦ ìš”ì²­
 			sDBRequest_IDNumGet	sendMsg;
 
 			sendMsg.packetHeader.usCmd = DBMSG_REQUEST_IDNUMGET;
@@ -948,7 +967,7 @@ int CALLBACK JapanAuthCallBackFunc(AuthInfo info, int nRet)
 
 			sendMsg.usPacketUnique	= info.m_usPacketUnique;
 			sendMsg.usFrontCharID	= info.m_usFrontCharID;
-			sendMsg.accountstatus   = 100;							// 100 => USA ¿¡¼­ º¸³¿À» AccountDBManager¿¡ ¾Ë¸².
+			sendMsg.accountstatus   = 100;							// 100 => USA ì—ì„œ ë³´ëƒ„ì„ AccountDBManagerì— ì•Œë¦¼.
 		
 			printf( "USA AUTH STRING:%s\n", info.m_Authstring );	
 
@@ -969,11 +988,12 @@ int CALLBACK JapanAuthCallBackFunc(AuthInfo info, int nRet)
 
 	return 0;
 }
+#endif // USE_JAPAN_AUTH
 
 
 //---------------------------------------------------------
-//KHY - 0617 - ÀÏº» Ã¤³Î¸µ Ãß°¡. - °¨¸¶´Ï¾Æ¿ë ÀÎÁõ ÇÔ¼ö.
-/*int HttpsPostAuth(TCHAR *pszID, TCHAR *pszPW)	// For °¨¸¶´Ï¾Æ
+//KHY - 0617 - ì¼ë³¸ ì±„ë„ë§ ì¶”ê°€. - ê°ë§ˆë‹ˆì•„ìš© ì¸ì¦ í•¨ìˆ˜.
+/*int HttpsPostAuth(TCHAR *pszID, TCHAR *pszPW)	// For ê°ë§ˆë‹ˆì•„
 {
 	if(pszID == NULL || pszPW == NULL)			return -1;
 
@@ -1136,7 +1156,7 @@ BOOL HTTPHangameRTA(int Count)	// For HangameJP
 	return bResult;
 }
 
-//KHY - 0617 - ÀÏº» Ã¤³Î¸µ Ãß°¡. - °ÔÀÓÆÌ¿ë ÀÎÁõ ÇÔ¼ö.
+//KHY - 0617 - ì¼ë³¸ ì±„ë„ë§ ì¶”ê°€. - ê²Œì„íŒŸìš© ì¸ì¦ í•¨ìˆ˜.
 int SoapAuth(TCHAR *pszID, TCHAR *pszPW ,  TCHAR *puserIP)	// For GamePot
 {
 	HRESULT	hr;
@@ -1156,7 +1176,7 @@ int GamePotAuth(char* pszID, char* pszPW, char* pszIP)
 {
 	if(pszID == NULL || pszPW == NULL || pszIP == NULL)		return -1;
 
-	int				bRet = -1; // ½ÇÆĞ 
+	int				bRet = -1; // ì‹¤íŒ¨ 
 	HRESULT			hr;
 	TCHAR			szMethodName[] = "GameLogin";
 	LPOLESTR		fszMemberFunc = new OLECHAR[strlen(szMethodName) + 1];
@@ -1245,15 +1265,15 @@ int GamePotAuth(char* pszID, char* pszPW, char* pszIP)
 			{
 				if( returnval.boolVal == VARIANT_TRUE )
 				{
-					// ÀÎÁõ ¼º°ø
+					// ì¸ì¦ ì„±ê³µ
 					if( wcscmp(bstrParam_ERRNO, L"0") == 0 )
 					{
-						bRet = 0; //¼º°ø 
+						bRet = 0; //ì„±ê³µ 
 					}
 				}
 				else
 				{
-					// ÀÎÁõ ½ÇÆĞ
+					// ì¸ì¦ ì‹¤íŒ¨
 					if( wcscmp(bstrParam_ERRNO, L"1") == 0 )
 					{
 						bRet = 1;  					
@@ -1366,11 +1386,11 @@ bool GamePotReport(int nCount)
 }
 */
 
-// ÁÖ¹Îµî·Ï¹øÈ£ (SSN)À» À¯Àú°¡ ÀÔ·ÂÇÑ ³ªÀÌ¿Í ¼ºº°À» ÀÌ¿ëÇØ¼­ »ı¼ºÇÑ´Ù.
-// siAge     [input]  : ³ªÀÌ
-// siSex     [input]  : 0(³²ÀÚ), 1(¿©ÀÚ)
-// pszRet    [output] : ÁÖ¹Î¹øÈ£
-// uiRetSize [input]  : pszRetÀÇ ±æÀÌ
+// ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸ (SSN)ì„ ìœ ì €ê°€ ì…ë ¥í•œ ë‚˜ì´ì™€ ì„±ë³„ì„ ì´ìš©í•´ì„œ ìƒì„±í•œë‹¤.
+// siAge     [input]  : ë‚˜ì´
+// siSex     [input]  : 0(ë‚¨ì), 1(ì—¬ì)
+// pszRet    [output] : ì£¼ë¯¼ë²ˆí˜¸
+// uiRetSize [input]  : pszRetì˜ ê¸¸ì´
 bool SSNCreate(SI08 siAge, SI08 siSex, TCHAR* pszRet, UI32 uiRetSize)
 {
 	SI16 siBirthYear;
@@ -1379,42 +1399,42 @@ bool SSNCreate(SI08 siAge, SI08 siSex, TCHAR* pszRet, UI32 uiRetSize)
 
 	if(pszRet == NULL)			return false;
 
-	// ÇöÀçÀÇ ³âµµ¸¦ ±¸ÇÑ´Ù. (ÀÏ´Ü Å×½ºÆ®¸¦ À§ÇØ¼­ 2008À» ÀÓÀÇ·Î Áı¾î³Ö´Â´Ù.)
+	// í˜„ì¬ì˜ ë…„ë„ë¥¼ êµ¬í•œë‹¤. (ì¼ë‹¨ í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ì„œ 2008ì„ ì„ì˜ë¡œ ì§‘ì–´ë„£ëŠ”ë‹¤.)
 	SYSTEMTIME stTime;
 	GetLocalTime(&stTime);
 	SI16 siCurrentYear = stTime.wYear;
 
-	// Ãâ»ı³âµµ¸¦ ±¸ÇÏ±â À§ÇØ¼­ ÇöÀç ³âµµ¿¡¼­ ÀÚ±â³ªÀÌ¸¦ »«ÈÄ¿¡ 1À» ´õÇÑ´Ù.
-	// ÇÑ±¹ÀÇ °æ¿ì ÅÂ¾î³ªÀÚ¸¶ÀÚ 1»ì·Î Ãë±ŞÇÏ±â ¶§¹®¿¡ ¸¶Áö¸·¿¡ 1À» ´õÇØ¾ß ÇÑ´Ù.
+	// ì¶œìƒë…„ë„ë¥¼ êµ¬í•˜ê¸° ìœ„í•´ì„œ í˜„ì¬ ë…„ë„ì—ì„œ ìê¸°ë‚˜ì´ë¥¼ ëº€í›„ì— 1ì„ ë”í•œë‹¤.
+	// í•œêµ­ì˜ ê²½ìš° íƒœì–´ë‚˜ìë§ˆì 1ì‚´ë¡œ ì·¨ê¸‰í•˜ê¸° ë•Œë¬¸ì— ë§ˆì§€ë§‰ì— 1ì„ ë”í•´ì•¼ í•œë‹¤.
 	siBirthYear = siCurrentYear - siAge + 1;
 
-	// Ãâ»ı³âµµ¸¦ ¹®ÀÚ¿­·Î º¯È¯ÇÑ´Ù.
+	// ì¶œìƒë…„ë„ë¥¼ ë¬¸ìì—´ë¡œ ë³€í™˜í•œë‹¤.
 	StringCchPrintf(szBirthYear, sizeof(szBirthYear), "%d", siBirthYear);
 
-	// Ãâ»ı³âµµÀÇ µÚÀÇ 2ÀÚ¸®¸¦ ÁÖ¹Îµî·Ï¹øÈ£¿¡ Áı¾î³Ö´Â´Ù.
+	// ì¶œìƒë…„ë„ì˜ ë’¤ì˜ 2ìë¦¬ë¥¼ ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸ì— ì§‘ì–´ë„£ëŠ”ë‹¤.
 	_tcsncpy(szSSN, &szBirthYear[2], 2);
 
-	// ³ª¸ÓÁö ¿ù, ÀÏÀº '0101'·Î Ã¤¿ö³Ö´Â´Ù.
+	// ë‚˜ë¨¸ì§€ ì›”, ì¼ì€ '0101'ë¡œ ì±„ì›Œë„£ëŠ”ë‹¤.
 	_tcscat(szSSN, TEXT("0101"));
 
-	// µÚÀÇ Ã¹¹øÂ° ÀÚ¸®´Â ¼ºº°±¸ºĞÀ¸·Î Ã¤¿ö³Ö´Â´Ù.
-	if(siBirthYear >= 1900 && siBirthYear <= 1999)	// 1900³â´ë»ı ÀÌ¸é
+	// ë’¤ì˜ ì²«ë²ˆì§¸ ìë¦¬ëŠ” ì„±ë³„êµ¬ë¶„ìœ¼ë¡œ ì±„ì›Œë„£ëŠ”ë‹¤.
+	if(siBirthYear >= 1900 && siBirthYear <= 1999)	// 1900ë…„ëŒ€ìƒ ì´ë©´
 	{
-		if	   (siSex == 0)		   {	_tcscat(szSSN, TEXT("1"));	}		// ³²ÀÚ¸é 1
-		else if(siSex == 1)		   {	_tcscat(szSSN, TEXT("2"));	}		// ¿©ÀÚ¸é 2
+		if	   (siSex == 0)		   {	_tcscat(szSSN, TEXT("1"));	}		// ë‚¨ìë©´ 1
+		else if(siSex == 1)		   {	_tcscat(szSSN, TEXT("2"));	}		// ì—¬ìë©´ 2
 	}
-	else if(siBirthYear >= 2000)	// 2000³â´ë»ı ÀÌ¸é
+	else if(siBirthYear >= 2000)	// 2000ë…„ëŒ€ìƒ ì´ë©´
 	{
-		if	   (siSex == 0)		   {	_tcscat(szSSN, TEXT("3"));	}		// ³²ÀÚ¸é 3
-		else if(siSex == 1)		   {	_tcscat(szSSN, TEXT("4"));	}		// ¿©ÀÚ¸é 4
+		if	   (siSex == 0)		   {	_tcscat(szSSN, TEXT("3"));	}		// ë‚¨ìë©´ 3
+		else if(siSex == 1)		   {	_tcscat(szSSN, TEXT("4"));	}		// ì—¬ìë©´ 4
 	}
-	else if(siBirthYear <= 1899)	// 1800³â´ë ÀÌÀü»ı ÀÌ¸é
+	else if(siBirthYear <= 1899)	// 1800ë…„ëŒ€ ì´ì „ìƒ ì´ë©´
 	{
-		if	   (siSex == 0)		   {	_tcscat(szSSN, TEXT("9"));	}		// ³²ÀÚ¸é 9
-		else if(siSex == 1)		   {	_tcscat(szSSN, TEXT("0"));	}		// ¿©ÀÚ¸é 0
+		if	   (siSex == 0)		   {	_tcscat(szSSN, TEXT("9"));	}		// ë‚¨ìë©´ 9
+		else if(siSex == 1)		   {	_tcscat(szSSN, TEXT("0"));	}		// ì—¬ìë©´ 0
 	}
 
-	// ³ª¸ÓÁö 6ÀÚ¸®´Â '000000'·Î Ã¤¿ö³Ö´Â´Ù.
+	// ë‚˜ë¨¸ì§€ 6ìë¦¬ëŠ” '000000'ë¡œ ì±„ì›Œë„£ëŠ”ë‹¤.
 	_tcscat(szSSN, TEXT("000000"));
 
 	_tcsncpy(pszRet, szSSN, uiRetSize);
@@ -1422,7 +1442,7 @@ bool SSNCreate(SI08 siAge, SI08 siSex, TCHAR* pszRet, UI32 uiRetSize)
 	return true;
 }
 
-// ÀÏº» ³Ø½¼ ¿ë ÆÄ½Ì ÇÔ¼ö.
+// ì¼ë³¸ ë„¥ìŠ¨ ìš© íŒŒì‹± í•¨ìˆ˜.
 void NexonjpIDDataDivision(sRequest_NEXONJP_FrontAuth *FfrontAuth , sDBRequest_IDNumGet *FsendMsg)
 {
 	char temTotalChar[512] = { '\0', };
@@ -1450,12 +1470,12 @@ void NexonjpIDDataDivision(sRequest_NEXONJP_FrontAuth *FfrontAuth , sDBRequest_I
 	//printf( " 0 -1 temTotalChar: %s\n", temTotalChar);
 
 
-	// 1Â÷ "&"´ÜÀ§·Î ²÷´Â´Ù. 
+	// 1ì°¨ "&"ë‹¨ìœ„ë¡œ ëŠëŠ”ë‹¤. 
 	HQDivideBy2(szDivider1,temTotalChar,"%s %s %s %s %s",temuserid,temrequestTime,temmkey1,temmkey2,temmkey);
 
 	//printf( " 1- [%s] [%s] [%s] [%s] [%s] \n",temuserid,temrequestTime,temmkey1,temmkey2,temmkey);
 
-	// 2Â÷ °¢°¢ "=" ´ÜÀ§·Î ²÷¾î¼­ ÀúÀå.
+	// 2ì°¨ ê°ê° "=" ë‹¨ìœ„ë¡œ ëŠì–´ì„œ ì €ì¥.
 	HQDivideBy2(szDivider2,temuserid,"%s %s",imsiChar,tem2userid);
 	HQDivideBy2(szDivider2,temrequestTime,"%s %s",imsiChar,tem2requestTime);	
 	HQDivideBy2(szDivider2,temmkey1,"%s %s",imsiChar,tem2mkey1);
@@ -1464,7 +1484,7 @@ void NexonjpIDDataDivision(sRequest_NEXONJP_FrontAuth *FfrontAuth , sDBRequest_I
 
 	//printf( " 2- [%s] [%s] [%s] [%s] [%s] \n",tem2userid,tem2requestTime,tem2mkey1,tem2mkey2,tem2mkey);
 
-	// ÆÄ½ÌµÈ °ªÀ» Àü´ŞÇÑ´Ù.
+	// íŒŒì‹±ëœ ê°’ì„ ì „ë‹¬í•œë‹¤.
 	memcpy(FsendMsg->userid,tem2userid,sizeof(tem2userid));
 	memcpy(FsendMsg->requestTime,tem2requestTime,sizeof(tem2requestTime));
 	memcpy(FsendMsg->mkey1,tem2mkey1,sizeof(tem2mkey1));

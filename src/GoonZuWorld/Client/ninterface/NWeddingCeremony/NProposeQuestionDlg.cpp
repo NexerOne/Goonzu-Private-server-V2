@@ -28,7 +28,7 @@ void CNProposeQuestionDlg::Init( )
 
 void CNProposeQuestionDlg::Create()
 {
-	//-- ÀÌ¹Ì »ý¼ºµÇ¾ú´Ù¸é ¸®ÅÏ
+	//-- ì´ë¯¸ ìƒì„±ë˜ì—ˆë‹¤ë©´ ë¦¬í„´
 	if ( IsCreate() == true )
 	{
 		DeleteDialog();
@@ -45,7 +45,7 @@ void CNProposeQuestionDlg::Create()
 	file.CreateControl( m_InterfaceFactory.CreateUserInterface(EDIT,	PROPOSE_QUESTION_DLG_EDITBOX_NAME,			this), PROPOSE_QUESTION_DLG_EDITBOX_NAME,		TEXT("editbox_name") );
 	file.CreateControl( m_InterfaceFactory.CreateUserInterface(EDIT,	PROPOSE_QUESTION_DLG_EDITBOX_MESSAGE,		this), PROPOSE_QUESTION_DLG_EDITBOX_MESSAGE,	TEXT("editbox_message") );
 
-	// ±ÛÀÚ ¼ö Á¦ÇÑ
+	// ê¸€ìž ìˆ˜ ì œí•œ
 	CEdit* pclName = m_InterfaceFactory.GetEdit( PROPOSE_QUESTION_DLG_EDITBOX_NAME );
 	if ( pclName )
 	{
@@ -58,7 +58,7 @@ void CNProposeQuestionDlg::Create()
 		pclMessage->SetMaxEditTextLength( Const_Max_Propose_Message-1 );
 	}
 
-	// ½ÇÇàµÇ±âÀü ±âº»ÀûÀ¸·Î ÀÖ¾î¾ßÇÒ Á¶°ÇµéÀ» °Ë»çÇÑ´Ù
+	// ì‹¤í–‰ë˜ê¸°ì „ ê¸°ë³¸ì ìœ¼ë¡œ ìžˆì–´ì•¼í•  ì¡°ê±´ë“¤ì„ ê²€ì‚¬í•œë‹¤
 	if ( FALSE == CheckCondition() )
 	{
 		DeleteDialog();
@@ -101,7 +101,7 @@ void CNProposeQuestionDlg::OnButtonClickPropose( void )
 		return;
 	}
 
-	// ±âº» Á¶°Ç °Ë»ç
+	// ê¸°ë³¸ ì¡°ê±´ ê²€ì‚¬
 	if ( FALSE == CheckCondition() )
 	{
 		return;
@@ -115,7 +115,7 @@ void CNProposeQuestionDlg::OnButtonClickPropose( void )
 
 	NTCHARString32 strCharName = pclCharName->GetText();
 	
-	// Ä³¸¯ÅÍ ÀÌ¸§À» ÀûÁö ¾Ê¾Ò´Ù¸é
+	// ìºë¦­í„° ì´ë¦„ì„ ì ì§€ ì•Šì•˜ë‹¤ë©´
 	if ( 0 >= strCharName.Length() )
 	{
 		NTCHARString64	strTitle( GetTxtFromMgr(422) );
@@ -133,7 +133,7 @@ void CNProposeQuestionDlg::OnButtonClickPropose( void )
 
 	NTCHARString256 strMessage = pclMessage->GetText();
 	
-	// ÀüÇÒ ¸Þ½ÃÁö°¡ ¾ø´Ù¸é
+	// ì „í•  ë©”ì‹œì§€ê°€ ì—†ë‹¤ë©´
 	if ( 0 >= strMessage.Length() )
 	{
 		NTCHARString64	strTitle( GetTxtFromMgr(422) );
@@ -143,14 +143,14 @@ void CNProposeQuestionDlg::OnButtonClickPropose( void )
 		return;
 	}
 
-	// Ã»È¥ Áú¹®
+	// ì²­í˜¼ ì§ˆë¬¸
 	cltGameRequest_Propose_Question clInfo( strCharName, strMessage );
 	cltMsg clMsg( GAMEMSG_REQUEST_PROPOSE_QUESTION, sizeof(clInfo), (BYTE*)&clInfo );
 	pclclient->SendMsgToServer( (sPacketHeader*)&clMsg );
 
 }
 
-CNProposeQuestionDlg::CheckCondition( void )
+BOOL CNProposeQuestionDlg::CheckCondition( void )
 {
 	cltClient* pclclient = (cltClient*)pclClient;
 	if ( NULL == pclclient )
@@ -164,7 +164,7 @@ CNProposeQuestionDlg::CheckCondition( void )
 		return FALSE;
 	}
 
-	// °áÈ¥ °¡´É ·¹º§ÀÌ ¾Æ´Ï¶ó¸é
+	// ê²°í˜¼ ê°€ëŠ¥ ë ˆë²¨ì´ ì•„ë‹ˆë¼ë©´
 	if ( Const_Marriage_Min_Level > pclchar->pclCI->clIP.GetLevel() )
 	{
 		NTCHARString64	strTitle( GetTxtFromMgr(422) );
@@ -176,7 +176,7 @@ CNProposeQuestionDlg::CheckCondition( void )
 		return FALSE;
 	}
 
-	// ³»°¡ ÀÌ¹Ì °áÈ¥À» Çß´Ù¸é
+	// ë‚´ê°€ ì´ë¯¸ ê²°í˜¼ì„ í–ˆë‹¤ë©´
 	if ( TRUE == pclchar->IsMarried() )
 	{
 		NTCHARString64	strTitle( GetTxtFromMgr(422) );
@@ -186,7 +186,7 @@ CNProposeQuestionDlg::CheckCondition( void )
 		return FALSE;
 	}
 
-	// °¡Á· ÀÌ¿ë±ÇÀÌ ¾ø´Ù
+	// ê°€ì¡± ì´ìš©ê¶Œì´ ì—†ë‹¤
 	if ( 0 >= pclchar->pclCI->clCharItem.GetItemNum(Const_Family_Item_Unique) )
 	{
 		TCHAR* pszItemName = (TCHAR*)pclclient->pclItemManager->GetName( Const_Family_Item_Unique );

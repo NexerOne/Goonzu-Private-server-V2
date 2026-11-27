@@ -6,7 +6,7 @@
 
 extern cltCommonLogic* pclClient;
 
-extern	int 				MouseMode;							// ¸¶¿ì½º°¡ Ã³ÇÑ »óÅÂ¸¦ ÀúÀå 
+extern	int 				MouseMode;							// ë§ˆìš°ìŠ¤ê°€ ì²˜í•œ ìƒíƒœë¥¼ ì €ì¥ 
 extern	int 				ShiftKeyPressSwitch;
 extern	SHORT 				GameMouseX, GameMouseY;
 extern	int 				ControlKeyPressSwitch;
@@ -14,11 +14,11 @@ extern	int 				ControlKeyPressSwitch;
 
 SHORT	MouseHotSpotX, MouseHotSpotY;
 
-SHORT	MouseType;       // ¸¶¿ì½º°¡ ¾î¶² À¯ÇüÀÇ °ÍÀÎ°¡?
+SHORT	MouseType;       // ë§ˆìš°ìŠ¤ê°€ ì–´ë–¤ ìœ í˜•ì˜ ê²ƒì¸ê°€?
 SHORT	MouseFont;
 SHORT	MouseStep=1;
 
-static showcursor = 0;
+static int showcursor = 0;
 
 
 void SetMouse(SHORT mousemode)
@@ -261,7 +261,7 @@ void ShowHardwareCursor(BOOL mode)
 {
 	if(pclClient == NULL)return ;
 	
-	//cyj GetWindowModeSwitch() »ç¿ëµÇÁö ¾ÊÀ½
+	//cyj GetWindowModeSwitch() ì‚¬ìš©ë˜ì§€ ì•ŠìŒ
 	//if(pclClient->GetWindowModeSwitch() == FALSE)
 		return ;
 
@@ -287,7 +287,7 @@ void ShowHardwareCursor(BOOL mode)
 void DetermineShowCursor(DWORD nhittest)
 {
 
-	/*cyj »ç¿ëµÇÁö ¾ÊÀ½
+	/*cyj ì‚¬ìš©ë˜ì§€ ì•ŠìŒ
 	if(pclClient->GetWindowModeSwitch() == TRUE)
 	{
 		switch(nhittest)
@@ -330,7 +330,7 @@ struct SVKEY
 
 
 ///////////////////////////////////////////////////////////////////////////////
-//	KeyboardÀÇ »óÅÂ¸¦ ¾ò´Â´Ù. (CDXÂü°íÇÔ)
+//	Keyboardì˜ ìƒíƒœë¥¼ ì–»ëŠ”ë‹¤. (CDXì°¸ê³ í•¨)
 ///////////////////////////////////////////////////////////////////////////////
 void ScanVKey()
 {
@@ -374,7 +374,7 @@ void ScanVKey()
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-//	Virtual KeyÀÇ »óÅÂ¸¦ ¾ò¾î¿Â´Ù.
+//	Virtual Keyì˜ ìƒíƒœë¥¼ ì–»ì–´ì˜¨ë‹¤.
 ///////////////////////////////////////////////////////////////////////////////
 void SetVKeyState(int VirtKey)
 {
@@ -384,7 +384,7 @@ void SetVKeyState(int VirtKey)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-//	Virtual KeyÀÇ »óÅÂ¸¦ ¾ò¾î¿Â´Ù.
+//	Virtual Keyì˜ ìƒíƒœë¥¼ ì–»ì–´ì˜¨ë‹¤.
 ///////////////////////////////////////////////////////////////////////////////
 int GetVKeyState(int VirtKey)
 {
@@ -394,7 +394,7 @@ int GetVKeyState(int VirtKey)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-//	´­¸° ½Ã°£À» ¾ò¾î¿Â´Ù.
+//	ëˆŒë¦° ì‹œê°„ì„ ì–»ì–´ì˜¨ë‹¤.
 ///////////////////////////////////////////////////////////////////////////////
 DWORD GetVKeyPressTime(int VirtKey)
 {
@@ -404,7 +404,7 @@ DWORD GetVKeyPressTime(int VirtKey)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-//	°¡Àå ÃÖ±Ù¿¡ ´­·ÁÁø Å°
+//	ê°€ì¥ ìµœê·¼ì— ëˆŒë ¤ì§„ í‚¤
 ///////////////////////////////////////////////////////////////////////////////
 BYTE GetRecentVKey(int fClear)
 {
@@ -416,7 +416,7 @@ BYTE GetRecentVKey(int fClear)
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-//	MouseÀÇ À§Ä¡¸¦ ¾ò¾îÁØ´Ù.
+//	Mouseì˜ ìœ„ì¹˜ë¥¼ ì–»ì–´ì¤€ë‹¤.
 ///////////////////////////////////////////////////////////////////////////////
 void GetMousePos(HWND hwnd, LPPOINT lpPoint)
 {

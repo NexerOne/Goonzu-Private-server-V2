@@ -17,7 +17,7 @@
 #include "../../CommonLogic/MsgType-Person.h"
 #include "../Client/NInterface/NSelectChar/NSelectChar.h"
 extern cltCommonLogic* pclClient;
-extern gsiResolution;
+extern SI32 gsiResolution;
 
 CNDeleteCharDlg::CNDeleteCharDlg() : CDialogController()
 {

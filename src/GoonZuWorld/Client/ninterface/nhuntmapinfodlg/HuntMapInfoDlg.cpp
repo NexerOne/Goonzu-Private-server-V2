@@ -90,12 +90,12 @@ CNHuntMapInfoDlg::CNHuntMapInfoDlg() : CDialogController()
 
 	m_pButton = NULL;
 	m_pEdit = NULL;
-	// °Ë»ö±â´É
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	m_timerCount = 0;
 	m_pListBox_AutoMake=NULL;
 	m_pEdit_Name=NULL;
 	m_pButton_Accept=NULL;
-	m_pStatic_Back	= NULL;//¹é±×¶ó¿îµå
+	m_pStatic_Back	= NULL;//ë°±ê·¸ë¼ìš´ë“œ
 }
 
 CNHuntMapInfoDlg::~CNHuntMapInfoDlg()
@@ -139,7 +139,7 @@ CNHuntMapInfoDlg::~CNHuntMapInfoDlg()
 		delete m_pEdit;
 		m_pEdit = NULL;
 	}
-	// °Ë»ö±â´É
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	if(m_pListBox_AutoMake)
 		delete m_pListBox_AutoMake;
 	if(m_pEdit_Name)
@@ -147,12 +147,12 @@ CNHuntMapInfoDlg::~CNHuntMapInfoDlg()
 	if(m_pButton_Accept)
 		delete m_pButton_Accept;
 	if(m_pStatic_Back)
-		delete m_pStatic_Back;// ¹é±×¶ó¿îµå
-	// °Ë»ö±â´É
+		delete m_pStatic_Back;// ë°±ê·¸ë¼ìš´ë“œ
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	m_pListBox_AutoMake=NULL;
 	m_pEdit_Name=NULL;
 	m_pButton_Accept = NULL;
-	m_pStatic_Back = NULL; // ¹é±×¶ó¿îµå
+	m_pStatic_Back = NULL; // ë°±ê·¸ë¼ìš´ë“œ
 
 	GP.FreeSpr(m_SprGate);
 	GP.FreeSpr(m_SprMap);
@@ -172,17 +172,17 @@ void CNHuntMapInfoDlg::Create(CControllerMgr * pParent)
 	}
 	file.CreateChildDialog( this, NHUNTMAPINFO_DLG,TEXT("dialog_HuntmapInfo"),StaticCallBackDialogNHuntMapInfoDlg,pParent);
 
-	// °Ë»ö±â´É
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	m_pListBox_AutoMake = new CList(this);
 	m_pEdit_Name=new CEdit(this);
 	m_pButton_Accept = new CButton(this);
-	m_pStatic_Back = new CStatic( this );	// ¹é±×¶ó¿îµå
+	m_pStatic_Back = new CStatic( this );	// ë°±ê·¸ë¼ìš´ë“œ
 	if(pclClient->IsCountrySwitch(Switch_FindInfo)) {
-	// °Ë»ö±â´É
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	file.CreateControl( m_pEdit_Name, NITEMINFO_EDIT_NAME, TEXT("editbox_name") );
 	file.CreateControl( m_pListBox_AutoMake, NITEMINFO_LISTBOX_AUTOBOX , TEXT("listbox_automake") );
 	file.CreateControl( m_pButton_Accept, NITEMINFO_BUTTON_ACCEPT, TEXT("button_accept") );
-	file.CreateControl( m_pStatic_Back, NITEMINFO_DIALOG_CSTATICBACK,   TEXT("statictext_Back")); // ¹é±×¶ó¿îµå 
+	file.CreateControl( m_pStatic_Back, NITEMINFO_DIALOG_CSTATICBACK,   TEXT("statictext_Back")); // ë°±ê·¸ë¼ìš´ë“œ 
 	//---------------------------------------------------------------------------------------------------------
 	}
 	//CDialogController::Create( NHUNTMAPINFO_DLG, CONTROLLER_KIND_POPUPDIALOG, NULL, StaticCallBackDialogNHuntMapInfoDlg, pText, TEXT("NInterface/Interface/Interface_20X20_00_109.Spr"), 9, true, 9, 80, 135, 380, 495, true, false, true );
@@ -255,7 +255,7 @@ void CNHuntMapInfoDlg::Create(CControllerMgr * pParent)
 //	m_pComboBox->Create( NHUNTMAPINFO_DIALOG_TYPE_COMBOBOX, TEXT("NInterface/Common/Common_4X17_00_103.Spr"), 0, true, 3, 120, 25, 200, 17, 200, 367, 350 );
 	file.CreateControl( m_pComboBox, NHUNTMAPINFO_DIALOG_TYPE_COMBOBOX, TEXT("combobox_NONAME1"));
 
-	// ÆÄÀÏ¿¡¼­ »ç³ÉÅÍ Á¤º¸ ºÒ·¯¿À´Â ÇÔ¼ö·Î ´ëÃ¼
+	// íŒŒì¼ì—ì„œ ì‚¬ëƒ¥í„° ì •ë³´ ë¶ˆëŸ¬ì˜¤ëŠ” í•¨ìˆ˜ë¡œ ëŒ€ì²´
 	AddHuntmaps();
 
 	m_pComboBox->SetCursel(0);
@@ -266,8 +266,8 @@ void CNHuntMapInfoDlg::Create(CControllerMgr * pParent)
 	m_siSelectMapIndex = 0;
 	ShowMapInfo(m_pList[1]->GetText(m_siSelectMapIndex, 0));
 
-	// ´ÙÀÌ¾ó·Î±× ÃÊ±â°ª ¼ÂÆÃ
-	// °Ë»ö±â´É
+	// ë‹¤ì´ì–¼ë¡œê·¸ ì´ˆê¸°ê°’ ì…‹íŒ…
+	// ê²€ìƒ‰ê¸°ëŠ¥
 	m_pEdit_Name->Refresh();
 	m_pButton_Accept->Refresh();
 	m_pListBox_AutoMake->SetColumn(0,1,NULL);
@@ -318,7 +318,7 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 					m_pList[1]->Clear();
 					ShowListLow(m_siSelectGateIndex, m_pComboBox->GetText(m_siSelectGateIndex));
 
-					// À§Ä¡ ¹× ¸ó½ºÅÍ Á¤º¸ ÃÊ±âÈ­
+					// ìœ„ì¹˜ ë° ëª¬ìŠ¤í„° ì •ë³´ ì´ˆê¸°í™”
 					m_pEdit->SetText("");
 					m_pList[0]->Clear();
 					m_pList[0]->Refresh();
@@ -346,7 +346,7 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 					{
 						break;
 					}
-					/////// ¸ó½ºÅÍ¿Í npc¸¦ ±¸ºÐÇÑ´Ù.
+					/////// ëª¬ìŠ¤í„°ì™€ npcë¥¼ êµ¬ë¶„í•œë‹¤.
 					
 					bool bIsMonster = true;
 
@@ -396,7 +396,7 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 			}
 		}
 		break;
-	case NHUNTMAPINFO_DIALOG_LIST2:	// »ç³ÉÅÍ ÀÌ¸§
+	case NHUNTMAPINFO_DIALOG_LIST2:	// ì‚¬ëƒ¥í„° ì´ë¦„
 		{
 			switch( nEvent )
 			{
@@ -423,13 +423,13 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 					if ( m_pComboBox->GetSelectedIndex() < 0)		return;
 					if ( m_siSelectMapIndex < 0 )					return;
 
-					// pk »ç³ÉÅÍ´Â ÀÌµ¿ ºÒ°¡´É
+					// pk ì‚¬ëƒ¥í„°ëŠ” ì´ë™ ë¶ˆê°€ëŠ¥
 					if(pclClient->IsCountrySwitch( Switch_PKHuntMap_Change_Info ))
 					{
 						if(pclClient->pclMapManager->IsPkMap(m_siSelectMapIndex) == true )	return;
 					}
 
-					// ¿öÇÁ ÇÒ ¼ö ¾ø´Â »óÈ²ÀÌ´Ù.
+					// ì›Œí”„ í•  ìˆ˜ ì—†ëŠ” ìƒí™©ì´ë‹¤.
 					if( pclclient->pclCM->CR[1]->CanWarpFrom() == false )	return;
 
 					TCHAR buffer[256] = TEXT("") ;
@@ -437,7 +437,7 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 					bool bInMap = false;
 					TCHAR* szSelectMapName = NULL;
 
-					// ¼±ÅÃµÈ ¸®½ºÆ® ¾ÆÀÌÅÛ ÀÎµ¦½º¸¦ ¾ò¾î¿Â´Ù.
+					// ì„ íƒëœ ë¦¬ìŠ¤íŠ¸ ì•„ì´í…œ ì¸ë±ìŠ¤ë¥¼ ì–»ì–´ì˜¨ë‹¤.
 					SI16 siSelectedListIndex = -1;
 
 					if(pclClient->IsCountrySwitch( Switch_WarpInHuntMap ))
@@ -454,20 +454,20 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 						bInMap = false;
 
 						TCHAR *pszMapName = m_pList[1]->GetText(0, 0);
-						if(pszMapName == NULL)		break;	// case ¹® Å»Ãâ
+						if(pszMapName == NULL)		break;	// case ë¬¸ íƒˆì¶œ
 
 						mapindex = pclclient->pclMapManager->GetMapIndexFromName(pszMapName);
-						// pk »ç³ÉÅÍ´Â ÀÌµ¿ ºÒ°¡´É
+						// pk ì‚¬ëƒ¥í„°ëŠ” ì´ë™ ë¶ˆê°€ëŠ¥
 						if(pclClient->IsCountrySwitch( Switch_PKHuntMap_Change_Info ))
 						{
-							if(pclClient->pclMapManager->IsPkMap(mapindex) == true )	break;	// case ¹® Å»Ãâ
+							if(pclClient->pclMapManager->IsPkMap(mapindex) == true )	break;	// case ë¬¸ íƒˆì¶œ
 						}
 						mapindex = pclClient->pclMapManager->GetParentMap( mapindex );
-						if(mapindex < 0)			break;	// case ¹® Å»Ãâ
-						// pk »ç³ÉÅÍ´Â ÀÌµ¿ ºÒ°¡´É
+						if(mapindex < 0)			break;	// case ë¬¸ íƒˆì¶œ
+						// pk ì‚¬ëƒ¥í„°ëŠ” ì´ë™ ë¶ˆê°€ëŠ¥
 						if(pclClient->IsCountrySwitch( Switch_PKHuntMap_Change_Info ))
 						{
-							if(pclClient->pclMapManager->IsPkMap(mapindex) == true )	break;	// case ¹® Å»Ãâ
+							if(pclClient->pclMapManager->IsPkMap(mapindex) == true )	break;	// case ë¬¸ íƒˆì¶œ
 						}
 
 						szSelectMapName = m_pComboBox->GetText( m_pComboBox->GetSelectedIndex() );
@@ -477,7 +477,7 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 						bInMap = true;
 						mapindex = pclclient->pclMapManager->GetMapIndexFromName(m_pList[1]->GetText(m_siSelectMapIndex, 0));
 
-						// pk »ç³ÉÅÍ´Â ÀÌµ¿ ºÒ°¡´É
+						// pk ì‚¬ëƒ¥í„°ëŠ” ì´ë™ ë¶ˆê°€ëŠ¥
 						if(pclClient->IsCountrySwitch( Switch_PKHuntMap_Change_Info ))
 						{
 							if(pclClient->pclMapManager->IsPkMap(mapindex) == true )	return;
@@ -487,7 +487,7 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 					}
 
 					if ( mapindex <= 0 || mapindex > MAX_MAP_NUMBER ) return;
-					// pk »ç³ÉÅÍ´Â ÀÌµ¿ ºÒ°¡´É
+					// pk ì‚¬ëƒ¥í„°ëŠ” ì´ë™ ë¶ˆê°€ëŠ¥
 					if(pclClient->IsCountrySwitch( Switch_PKHuntMap_Change_Info ))
 					{
 						if(pclClient->pclMapManager->IsPkMap(mapindex) == true )	return;
@@ -497,10 +497,10 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 					TCHAR* pTitle = NULL ;
 					TCHAR* PText = NULL;
 
-					// ¹«·áÀÌµ¿ Ã¼Å©
+					// ë¬´ë£Œì´ë™ ì²´í¬
 					if( pclClient->pclCM->CR[1]->CanFreeWarp( mapindex ) == false )
 					{
-						SI32 itemunique = ITEMUNIQUE(24000);  // ¼ø°£ÀÌµ¿ÀÌ¿ë±Ç   14005 -> 24000
+						SI32 itemunique = ITEMUNIQUE(24000);  // ìˆœê°„ì´ë™ì´ìš©ê¶Œ   14005 -> 24000
 						if ( pclclient->pclCM->CR[1]->pclCI->clCharItem.GetItemNum(itemunique) <= 0 )
 						{
 							pText= GetTxtFromMgr(3756);
@@ -516,7 +516,7 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 					}
 					else
 					{
-						// ¹«·áÀÌµ¿
+						// ë¬´ë£Œì´ë™
 						pTitle = GetTxtFromMgr(3189);
 						pText = GetTxtFromMgr(3760);
 
@@ -549,7 +549,7 @@ void CALLBACK CNHuntMapInfoDlg::CallBackDialogNHuntMapInfoDlg( UINT nEvent, int 
 			}
 		}
 		break;
-		//Ã£±â ±â´É
+		//ì°¾ê¸° ê¸°ëŠ¥
 	case NITEMINFO_EDIT_NAME:
 		{
 			switch(nEvent) 
@@ -619,7 +619,7 @@ void CNHuntMapInfoDlg::Show()
 }
 
 void CNHuntMapInfoDlg::Action()
-{	// ÀÚµ¿¿Ï¼º
+{	// ìžë™ì™„ì„±
 	if( false == IsShow() )	return;
 	if( m_timerCount >= LEAST_COMMON_MULTILPLE + 1 )
 		m_timerCount = 1;
@@ -643,7 +643,7 @@ void CNHuntMapInfoDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 		{
 			GP.PutSpr(&m_SprGate, ScreenRX + GetX() + 10 , ScreenRY + GetY() + 195, m_siSelectGateIndex);
 		}
-		//±âº» 195
+		//ê¸°ë³¸ 195
 	}
 	else if(1 == m_siSprMode)
 	{
@@ -656,7 +656,7 @@ void CNHuntMapInfoDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 		else{
 			GP.PutSpr(&m_SprMap, ScreenRX + GetX() + 10 , ScreenRY + GetY() + 195, m_siMapIndex);
 		}
-		//±âº» 195
+		//ê¸°ë³¸ 195
 	}
 
 }
@@ -731,7 +731,7 @@ void CNHuntMapInfoDlg::ShowMapInfo(TCHAR * szMapName)
 	cltClient *pclclient = (cltClient*)pclClient;
 	cltNPCManagerClient* pclnpcmanager = (cltNPCManagerClient*)pclClient->pclNPCManager;
 
-	// ÇØ´ç¸Ê¿¡ ³ª¿À´Â NPCÁ¤º¸
+	// í•´ë‹¹ë§µì— ë‚˜ì˜¤ëŠ” NPCì •ë³´
 	SI32 siKind[MAX_MAP_NPCNUMBER] ;
 	SI32 siKindLevel[MAX_MAP_NPCNUMBER] ;
 
@@ -831,7 +831,7 @@ void CNHuntMapInfoDlg::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI1
 			}
 			if ( RetValue )
 			{
-				//KHY - 0703 - °ÔÀÓ ¸Ó´Ï·Î ±ÍÈ¯ÇÏ±â.Å¬·¹½º ¼öÁ¤.
+				//KHY - 0703 - ê²Œìž„ ë¨¸ë‹ˆë¡œ ê·€í™˜í•˜ê¸°.í´ë ˆìŠ¤ ìˆ˜ì •.
 				SI32 siDataPtr = 0;
 				SI32 siMapIndex = *(SI32*)&pData[siDataPtr];		siDataPtr+= sizeof(siMapIndex);
 				bool bInMap		= *(bool*)&pData[siDataPtr];		siDataPtr+= sizeof(bInMap);
@@ -850,7 +850,7 @@ void CNHuntMapInfoDlg::AddHuntmaps()
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0810 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0810 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( TEXT("Data/HuntmapInfo.txt") );
@@ -920,7 +920,7 @@ void CNHuntMapInfoDlg::ShowMapInfoFromOtherInfo(TCHAR * szMapName)
 void CNHuntMapInfoDlg:: FindHuntMap(TCHAR * szMapName)
 {
 	if(szMapName == NULL)			return;
-	//ÀÎµ¦½º¸¦ °¡Áö°í ¿Â´Ù.
+	//ì¸ë±ìŠ¤ë¥¼ ê°€ì§€ê³  ì˜¨ë‹¤.
 	m_siSelectGateIndex = m_pComboBox->FindIndexFromText(szMapName);
 	if(m_siSelectGateIndex < 0)	return;
 	m_pComboBox->SetCursel(m_siSelectGateIndex);
@@ -928,7 +928,7 @@ void CNHuntMapInfoDlg:: FindHuntMap(TCHAR * szMapName)
 
 void CNHuntMapInfoDlg :: Find(TCHAR* pItemname)
 {
-	if ( strlen(pItemname) == 0) return;// ºó¹®ÀÚ¿­ÀÏ °æ¿ì´Â ¸®ÅÏ
+	if ( strlen(pItemname) == 0) return;// ë¹ˆë¬¸ìžì—´ì¼ ê²½ìš°ëŠ” ë¦¬í„´
 	Show();
 	FindHuntMap(pItemname);
 	m_pEdit_Name->Clear();
@@ -955,14 +955,14 @@ void CNHuntMapInfoDlg ::Update(){
 		m_LastInput = kInputText;
 		return;
 	}
-	// °°Àº ³»¿ëÀº Ã³¸®ÇÏÁö ¾Ê´Â´Ù.
+	// ê°™ì€ ë‚´ìš©ì€ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤.
 	if (m_LastInput == kInputText)		return;
 	m_pListBox_AutoMake->Clear();
 	//---------------------------------------------------------------
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0810 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0810 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile( TEXT("Data/HuntmapInfo.txt") );
@@ -998,7 +998,7 @@ void CNHuntMapInfoDlg ::Update(){
 			{
 				if (pclClient->pclHashTableString->Find(mapunique, imapunique))
 				{
-					TCHAR* findname = _tcsstr(GetTxtFromMgr(ptextnum), kInputText);
+					const TCHAR* findname = _tcsstr(GetTxtFromMgr(ptextnum), kInputText);
 					if(findname)		AddListItem(GetTxtFromMgr(ptextnum));
 
 

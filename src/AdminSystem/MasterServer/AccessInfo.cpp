@@ -24,7 +24,7 @@ BOOL	CAccessInfo::ReadFromFile()
 
 	while( TRUE ) {
 
-		if(in.getline(szBuffer,ConstBufferSize) == NULL)
+		if(!in.getline(szBuffer,ConstBufferSize))
 			break;
 	
 		if(!_tcscmp(szBuffer,TEXT("[MoniterClient]")))

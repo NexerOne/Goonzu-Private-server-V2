@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{4F37D343-F6D3-59C1-A808-B5E5A883664E}</ProjectGuid>
+    <RootNamespace>NkCommon</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>..\..\sdk\nkcore\lib\debug\</OutDir>
+    <IntDir>$(SolutionDir)..\build\$(ProjectName)\$(Configuration)\obj\</IntDir>
+    <TargetName>NkCommon</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>..\..\sdk\nkcore\lib\release\</OutDir>
+    <IntDir>$(SolutionDir)..\build\$(ProjectName)\$(Configuration)\obj\</IntDir>
+    <TargetName>NkCommon</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+      <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+    </ClCompile>
+    <Lib>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+      <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+    </ClCompile>
+    <Lib>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="NkMsgQueue.cpp" />
+    <ClCompile Include="NkCommonPCH.cpp" />
+    <ClCompile Include="NkConsoleOutput.cpp" />
+    <ClCompile Include="NkCore.cpp" />
+    <ClCompile Include="NkTimer.cpp" />
+    <ClCompile Include="NkRTTI.cpp" />
+    <ClCompile Include="NkMemory.cpp" />
+    <ClCompile Include="NkMemoryManager.cpp" />
+    <ClCompile Include="NkMemoryTracker.cpp" />
+    <ClCompile Include="NkStdAllocator.cpp" />
+    <ClCompile Include="NkFile.cpp" />
+    <ClCompile Include="NkFileManager.cpp" />
+    <ClCompile Include="NkGlobalStringTable.cpp" />
+    <ClCompile Include="NkHandleStringA.cpp" />
+    <ClCompile Include="NkHandleStringW.cpp" />
+    <ClCompile Include="NkStringA.cpp" />
+    <ClCompile Include="NkStringConv.cpp" />
+    <ClCompile Include="NkStringW.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NkAlgorithm.h" />
+    <ClInclude Include="NkDeque.h" />
+    <ClInclude Include="NkDeque.inl" />
+    <ClInclude Include="NkHashMap.h" />
+    <ClInclude Include="NkHashMap.inl" />
+    <ClInclude Include="NkList.h" />
+    <ClInclude Include="NkList.inl" />
+    <ClInclude Include="NkMsg.h" />
+    <ClInclude Include="NkMsgQueue.h" />
+    <ClInclude Include="NkMultiMap.h" />
+    <ClInclude Include="NkMultiMap.inl" />
+    <ClInclude Include="NkPool.h" />
+    <ClInclude Include="NkPtrList.h" />
+    <ClInclude Include="NkQueue.h" />
+    <ClInclude Include="NkQueue.inl" />
+    <ClInclude Include="NkQueueMT.h" />
+    <ClInclude Include="NkQueueMT.inl" />
+    <ClInclude Include="NkRBTree.h" />
+    <ClInclude Include="NkRbTreeMap.h" />
+    <ClInclude Include="NkRbTreeMap.inl" />
+    <ClInclude Include="NkRbTreeSet.h" />
+    <ClInclude Include="NkRbTreeSet.inl" />
+    <ClInclude Include="NkSimpleList.h" />
+    <ClInclude Include="NkStack.h" />
+    <ClInclude Include="NkStack.inl" />
+    <ClInclude Include="NkStackMT.h" />
+    <ClInclude Include="NkStackMT.inl" />
+    <ClInclude Include="NkStdList.h" />
+    <ClInclude Include="NkStdMap.h" />
+    <ClInclude Include="NkVector.h" />
+    <ClInclude Include="NkVector.inl" />
+    <ClInclude Include="NkCommonPCH.h" />
+    <ClInclude Include="NkConsoleOutput.h" />
+    <ClInclude Include="NkCore.h" />
+    <ClInclude Include="NkCoreLibType.h" />
+    <ClInclude Include="NkCriticalSection.h" />
+    <ClInclude Include="NkDebug.h" />
+    <ClInclude Include="NkMacroUtil.h" />
+    <ClInclude Include="NkRTLib.h" />
+    <ClInclude Include="NkTimer.h" />
+    <ClInclude Include="NkTimer.inl" />
+    <ClInclude Include="NkTypeDef.h" />
+    <ClInclude Include="NkRTTI.h" />
+    <ClInclude Include="NkRTTI.inl" />
+    <ClInclude Include="NkAllocator.h" />
+    <ClInclude Include="NkMemory.h" />
+    <ClInclude Include="NkMemoryManager.h" />
+    <ClInclude Include="NkMemoryTracker.h" />
+    <ClInclude Include="NkPointer.h" />
+    <ClInclude Include="NkStdAllocator.h" />
+    <ClInclude Include="NkFile.h" />
+    <ClInclude Include="NkFileManager.h" />
+    <ClInclude Include="NkChars.h" />
+    <ClInclude Include="NkCharsA.inl" />
+    <ClInclude Include="NkCharsW.inl" />
+    <ClInclude Include="NkGlobalStringTable.h" />
+    <ClInclude Include="NkGlobalStringTable.inl" />
+    <ClInclude Include="NkHandleString.h" />
+    <ClInclude Include="NkHandleStringA.inl" />
+    <ClInclude Include="NkHandleStringW.inl" />
+    <ClInclude Include="NkString.h" />
+    <ClInclude Include="NkStringA.inl" />
+    <ClInclude Include="NkStringConv.h" />
+    <ClInclude Include="NkStringHashMap.h" />
+    <ClInclude Include="NkStringMap.h" />
+    <ClInclude Include="NkStringRef.h" />
+    <ClInclude Include="NkStringW.inl" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

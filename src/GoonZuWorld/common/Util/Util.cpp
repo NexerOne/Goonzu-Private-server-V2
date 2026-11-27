@@ -8,7 +8,7 @@
 #include "..\Map\Map.h"
 #include "Util.h"
 
-extern inline BOOL IsDBCS( char ch1 );
+#include "../../Client/InterfaceMgr/ControllerBaseDefinition.h"
 
 extern cltCommonLogic* pclClient;
 

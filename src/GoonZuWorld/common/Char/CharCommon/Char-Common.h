@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/7/4 ±èÅÂ°ï
+// 2003/7/4 ê¹€íƒœê³¤
 //---------------------------------
 #ifndef _CHARCOMMON_H
 #define _CHARCOMMON_H
@@ -8,7 +8,7 @@
 
 #include <windows.h>
 #include <windowsx.h>
-#include <Dplay8.h>
+//#include <Dplay8.h>
 #include <directives.h>
 #include "../../Char\CharAni\CharAni.h"
 #include "../../Char\parametaBox\ParametaBox.h"
@@ -37,12 +37,12 @@
 #include "../../Char\CharManager\CharManager.h"
 
 
-// ³×Æ®¿öÅ©¿ë Çì´õ. 
+// ë„¤íŠ¸ì›Œí¬ìš© í—¤ë”. 
 #include "..\..\NetworkLib\ITZNetLib\ITZNetworkThread.h"
 #include "..\..\NetworkLib\ITZNetLib\ITZPerson.h"
 #include "..\..\NetworkLib\ITZNetLib\ITZListen.h"
 
-// Á¶ÇÕÇü Ä³¸¯ÅÍ¿ë Çì´õ. 
+// ì¡°í•©í˜• ìºë¦­í„°ìš© í—¤ë”. 
 #include "../../Char\CCD\BaseDefinition.h"
 #include "../../Char\CCD\XSPRMgr.h"
 #include "../../Char\CCD\CharacterDrawing.h"
@@ -51,34 +51,34 @@
 #include "../../../CommonLogic/MagicMgr/MagicBaseInfo.h"
 
 #include "../../../common/Family/Marriage.h"
-#include "../../../common/Family/Family.h"	//°¡Á·Á¤º¸
+#include "../../../common/Family/Family.h"	//ê°€ì¡±ì •ë³´
 
 #include "../../../common/SoulGuard/SoulGuard.h"
 
-//½Ã°£ºñ±³¸¦À§ÇØ¼­ Ãß°¡. »èÁ¦¿¹Á¤À» À§ÇØ Ãß°¡
+//ì‹œê°„ë¹„êµë¥¼ìœ„í•´ì„œ ì¶”ê°€. ì‚­ì œì˜ˆì •ì„ ìœ„í•´ ì¶”ê°€
 #include "../NLib/NUtil.h"
 #include "../../../../NLib/NTech/sdk/nkcore/Include/NkList.h"
 
 //----------------------------
-// Ä³¸¯ÅÍ ÀÌµ¿ ¸®ÅÏ°ª. 
+// ìºë¦­í„° ì´ë™ ë¦¬í„´ê°’. 
 //----------------------------
 #define MOVERTNVAL_MOVING    0    // Moving
 #define MOVERTNVAL_MOVEDONE  1    // Move Done
 #define MOVERTNVAL_HALFDONE  2    // arrive Middle Point  
 
 //----------------------------
-// ¾ÆÀÌÅÛÀ» »ç¿ëÀÚ¿¡°Ô ÁÖ´Â ¸ðµå. 
+// ì•„ì´í…œì„ ì‚¬ìš©ìžì—ê²Œ ì£¼ëŠ” ëª¨ë“œ. 
 //----------------------------
-#define GIVEITEM_MODE_PERSON		1	// Æ¯Á¤ »ç¿ëÀÚ 1ÀÎ¿¡°Ô¸¸ ÁØ´Ù. 
-#define GIVEITEM_MODE_ADULT			2	// ·¹º§ FATHER_LEVELÀÌ»ó »ç¿ëÀÚ¿¡°Ô¸¸ ÁØ´Ù.
-#define GIVEITEM_MODE_ALL			3	// ¸ðµç »ç¿ëÀÚ¿¡°Ô ÁØ´Ù. 
-#define GIVEITEM_MODE_PCROOM		4	// pc¹æ¿¡¼­ Á¢¼ÓÇÑ »ç¿ëÀÚ¿¡°Ô ¾ÆÀÌÅÛÀ» Áö±ÞÇÑ´Ù.
-#define GIVEITEM_MODE_MINLEVEL		5	// ÇØ´ç ·¹º§ ÀÌ»óÀÇ À¯Àú¿¡°Ô¸¸ ¾ÆÀÌÅÛ Áö±Þ.
-#define GIVEITEM_MODE_VILLAGER		6	// ¸¶À» ÁÖ¹Î¿¡°Ô Áö±Þ
-#define GIVEITEM_MODE_SEQGMCOMMAND	7	// [Ãá±â] /seq ¸í·É¾î¸¦ »ç¿ëÇØ¼­ Áö±Þ
+#define GIVEITEM_MODE_PERSON		1	// íŠ¹ì • ì‚¬ìš©ìž 1ì¸ì—ê²Œë§Œ ì¤€ë‹¤. 
+#define GIVEITEM_MODE_ADULT			2	// ë ˆë²¨ FATHER_LEVELì´ìƒ ì‚¬ìš©ìžì—ê²Œë§Œ ì¤€ë‹¤.
+#define GIVEITEM_MODE_ALL			3	// ëª¨ë“  ì‚¬ìš©ìžì—ê²Œ ì¤€ë‹¤. 
+#define GIVEITEM_MODE_PCROOM		4	// pcë°©ì—ì„œ ì ‘ì†í•œ ì‚¬ìš©ìžì—ê²Œ ì•„ì´í…œì„ ì§€ê¸‰í•œë‹¤.
+#define GIVEITEM_MODE_MINLEVEL		5	// í•´ë‹¹ ë ˆë²¨ ì´ìƒì˜ ìœ ì €ì—ê²Œë§Œ ì•„ì´í…œ ì§€ê¸‰.
+#define GIVEITEM_MODE_VILLAGER		6	// ë§ˆì„ ì£¼ë¯¼ì—ê²Œ ì§€ê¸‰
+#define GIVEITEM_MODE_SEQGMCOMMAND	7	// [ì¶˜ê¸°] /seq ëª…ë ¹ì–´ë¥¼ ì‚¬ìš©í•´ì„œ ì§€ê¸‰
 
 //----------------------------
-// ¾ÆÀÌÅÛÀ» »ç¿ëÀÚ¿¡°Ô ÁÙ¶§ °á°ú ¸®ÅÏ
+// ì•„ì´í…œì„ ì‚¬ìš©ìžì—ê²Œ ì¤„ë•Œ ê²°ê³¼ ë¦¬í„´
 //----------------------------
 #define GIVEITEM_RESULT_SUCCESS	1
 #define GIVEITEM_RESULT_NOINVEN	2
@@ -86,42 +86,42 @@
 #define MAX_FLY_VIBRATE     8
 
 #ifdef _CHINA
-	#define CANFARM_LEVEL			30	// ³ó°æ °¡´É ·¹º§
-	#define CANMINE_LEVEL			30	// Ã¤±¤ °¡´É ·¹º§
+	#define CANFARM_LEVEL			30	// ë†ê²½ ê°€ëŠ¥ ë ˆë²¨
+	#define CANMINE_LEVEL			30	// ì±„ê´‘ ê°€ëŠ¥ ë ˆë²¨
 #else
-	#define CANFARM_LEVEL			20	// ³ó°æ °¡´É ·¹º§
-	#define CANMINE_LEVEL			20	// Ã¤±¤ °¡´É ·¹º§
+	#define CANFARM_LEVEL			20	// ë†ê²½ ê°€ëŠ¥ ë ˆë²¨
+	#define CANMINE_LEVEL			20	// ì±„ê´‘ ê°€ëŠ¥ ë ˆë²¨
 #endif
 
 
 //--------------------------------------
-// ³ó»ç ½ÇÆÐ »çÀ¯ 
+// ë†ì‚¬ ì‹¤íŒ¨ ì‚¬ìœ  
 //--------------------------------------
-#define CANFARM_ERROR_NOSKILL		1		// ³ó°æ¼ú ºÎÁ·. 
-#define CANFARM_ERROR_NOTOOL		2		// ³ó±â±¸ ¾øÀ½. 
-#define CANFARM_ERORR_NORENT		3		// ÀÓÂ÷ÇÑ ³ó°æÁö ¾÷À½. 
-#define CANFARM_ERORR_HAVEDISEASE	4		// Áúº´¿¡ °É¸²
-#define CANFARM_ERORR_CANNOTLEVEL	5		// ·¹º§ÀÌ ¾ÈµÊ
-#define CANFARM_ERORR_RENTING		6		// ÀÌ¹Ì ´Ù¸¥°÷¿¡¼­ ÀÓ´ëÁßÀÌ¶ó¼­ ÀÓ´ë·á ´Ù½Ã ³¾ ÇÊ¿ä¾øÀ½.
+#define CANFARM_ERROR_NOSKILL		1		// ë†ê²½ìˆ  ë¶€ì¡±. 
+#define CANFARM_ERROR_NOTOOL		2		// ë†ê¸°êµ¬ ì—†ìŒ. 
+#define CANFARM_ERORR_NORENT		3		// ìž„ì°¨í•œ ë†ê²½ì§€ ì—…ìŒ. 
+#define CANFARM_ERORR_HAVEDISEASE	4		// ì§ˆë³‘ì— ê±¸ë¦¼
+#define CANFARM_ERORR_CANNOTLEVEL	5		// ë ˆë²¨ì´ ì•ˆë¨
+#define CANFARM_ERORR_RENTING		6		// ì´ë¯¸ ë‹¤ë¥¸ê³³ì—ì„œ ìž„ëŒ€ì¤‘ì´ë¼ì„œ ìž„ëŒ€ë£Œ ë‹¤ì‹œ ë‚¼ í•„ìš”ì—†ìŒ.
 
-#define CANMINE_ERROR_NOSKILL		1		// Ã¤±¼¼ú ºÎÁ·. 
-#define CANMINE_ERROR_NOTOOL		2		// Ã¤±¼ ±â±¸ ¾øÀ½. 
-#define CANMINE_ERORR_NORENT		3		// ÀÓÂ÷ÇÑ Ã¤±¼Áö ¾÷À½. 
-#define CANMINE_ERORR_HAVEDISEASE	4		// Áúº´¿¡ °É¸²
-#define CANMINE_ERORR_CANNOTLEVEL	5		// ·¹º§ÀÌ ¾ÈµÊ
-#define	CANMINE_ERORR_RENTING		6		// ÀÌ¹Ì ´Ù¸¥°÷¿¡¼­ ÀÓ´ëÁßÀÌ¶ó¼­ ÀÓ´ë·á ´Ù½Ã ³¾ ÇÊ¿ä¾øÀ½.
+#define CANMINE_ERROR_NOSKILL		1		// ì±„êµ´ìˆ  ë¶€ì¡±. 
+#define CANMINE_ERROR_NOTOOL		2		// ì±„êµ´ ê¸°êµ¬ ì—†ìŒ. 
+#define CANMINE_ERORR_NORENT		3		// ìž„ì°¨í•œ ì±„êµ´ì§€ ì—…ìŒ. 
+#define CANMINE_ERORR_HAVEDISEASE	4		// ì§ˆë³‘ì— ê±¸ë¦¼
+#define CANMINE_ERORR_CANNOTLEVEL	5		// ë ˆë²¨ì´ ì•ˆë¨
+#define	CANMINE_ERORR_RENTING		6		// ì´ë¯¸ ë‹¤ë¥¸ê³³ì—ì„œ ìž„ëŒ€ì¤‘ì´ë¼ì„œ ìž„ëŒ€ë£Œ ë‹¤ì‹œ ë‚¼ í•„ìš”ì—†ìŒ.
 
 
-#define MAX_CANADDINV_CHECK_NUM		10		// ¿©·¯ Á¾·ù ¾ÆÀÌÅÛÀÌ ÇÑ¹ø¿¡ ÀÎº¥¿¡ µé¾î°¥¼ö ÀÖÀ»Áö Ã¼Å©ÇÒ¶§ ÃÖ´ë°¡Áþ¼ö
+#define MAX_CANADDINV_CHECK_NUM		10		// ì—¬ëŸ¬ ì¢…ë¥˜ ì•„ì´í…œì´ í•œë²ˆì— ì¸ë²¤ì— ë“¤ì–´ê°ˆìˆ˜ ìžˆì„ì§€ ì²´í¬í• ë•Œ ìµœëŒ€ê°€ì§“ìˆ˜
 
-#define SUMMON_TAKEOUT_DELAY		20		// ¼ÒÈ¯¼ö Àç¼ÒÈ¯±îÁö ´ë±â ½Ã°£(´ÜÀ§: ºÐ)
+#define SUMMON_TAKEOUT_DELAY		20		// ì†Œí™˜ìˆ˜ ìž¬ì†Œí™˜ê¹Œì§€ ëŒ€ê¸° ì‹œê°„(ë‹¨ìœ„: ë¶„)
 
 #define INCREASEMOVESPEED_DELAY		600000
 #define INCREASEMOVESPEED_POWER		4
 //-----------------------------------------
-// ·¹º§¾÷ Äù½ºÆ®¸¦ ÁÙ ·¹º§ 
+// ë ˆë²¨ì—… í€˜ìŠ¤íŠ¸ë¥¼ ì¤„ ë ˆë²¨ 
 //-----------------------------------------
-#define  BASIC_QUEST_LEVEL_OVER100	20	// Å×½ºÆ®¸¦ À§ÇØ 20À¸·Î ÇÑ´Ù.
+#define  BASIC_QUEST_LEVEL_OVER100	20	// í…ŒìŠ¤íŠ¸ë¥¼ ìœ„í•´ 20ìœ¼ë¡œ í•œë‹¤.
 class cltCharManager;
 class cltIDManager;
 class cltMapCommon;
@@ -162,7 +162,7 @@ class cltMapManager;
 
 
 //--------------------------------------------
-// Ä³¸¯ÅÍÀÇ ÇàÀ§ ´Ü°è 
+// ìºë¦­í„°ì˜ í–‰ìœ„ ë‹¨ê³„ 
 //--------------------------------------------
 #define CHARWORKSTEP_DECIDELENGTH		 	1	
 #define CHARWORKSTEP_ACTION        			2
@@ -171,63 +171,63 @@ class cltMapManager;
 
 
 //-------------------------------------------
-// Ä³¸¯ÅÍÀÇ ¾ÆÀÌÅÛ »ç¿ë½Ã ¿À·ù ¸Þ½ÃÁö. 
+// ìºë¦­í„°ì˜ ì•„ì´í…œ ì‚¬ìš©ì‹œ ì˜¤ë¥˜ ë©”ì‹œì§€. 
 //-------------------------------------------
 enum CANUSEITEM_ERROR
 {
-	CANUSEITEM_ERROR_INVALID			= 0,			// ¿øÀÎ ºÒ¸í.
-	CANUSEITEM_ERROR_DEADCHAR,							//01 ¾ÆÀÌÅÛ »ç¿ëÀÚ°¡ Á×¾ú´Ù. 
-	CANUSEITEM_ERROR_NOSKILLPOINT,						//02 ±â¼ú Á¡¼ö°¡ ÀüÇô ¾ø¾î »ç¿ëºÒ°¡ 
-	CANUSEITEM_ERROR_NOTFITCOND,						//03 »ç¿ëÁ¶°ÇÀ» ÃæÁ·½ÃÅ°Áö ¸øÇÔ. 
-	CANUSEITEM_ERROR_ALREADYMAXSKILL,					//04 ÀÌ¹Ì ÃÖ°í ¼öÁØÀ¸·Î ±â¼úÀ» Çâ»ó ½ÃÄ×´Ù. 
-	CANUSEITEM_ERROR_NEEDPARENTSKILL,					//05 ºÎ¸ð±â¼ú ÇÊ¿ä. 
-	CANUSEITEM_ERROR_LIMITSKILLLEVEL,					//06 ±â¼ú »ó½Â Á¦ÇÑ. 
-	CANUSEITEM_ERROR_NOUSEABLE,							//07 »ç¿ë¼Ó¼ºÀÌ ¾Æ´Ï´Ù. 
-	CANUSEITEM_ERROR_NOHORSE,							//08 ¸»ÀÌ ¾Æ´Ï¶ó »ç¿ëÇÒ ¼ö ¾ø´Ù. 
-	CANUSEITEM_ERROR_NEEDLEVEL,							//09 »ç¿ë·¹º§¿¡ µµ´ÞÇÏÁö ¸øÇÏ¿©»ç¿ëÇÒ¼ö¾ø´Ù.
-	CANUSEITEM_ERROR_NOMORE,							//10 ÀÌ¹Ì °®°í ÀÖ¾î »ç¿ëÀ» ÇÒ ¼ö ¾ø´Ù.
-	CANUSEITEM_ERROR_SUMMON_NOMORE,						//11 ¼ÒÈ¯¼ö ÃÖ´ë °¹¼ö µµ´Þ 
-	CANUSEITEM_ERROR_NOPROPERFISHAREA,					//12 ÁÖÀ§¿¡ ¹°ÀÌ ¾ø¾î¼­ ³¬½Ã¸¦ ÇÒ¼ö ¾ø´Ù.
-	CANUSEITEM_ERROR_NOCOUNTRY,							//13 °°Àº ±¹°¡°¡ ¾Æ´Ï´Ù.
-	CANUSEITEM_ERROR_NOMOREUSE,							//14 ´õÀÌ»óÀº ¸ø »ç¿ëÇÑ´Ù.
-	CANUSEITEM_ERROR_NOMORE_DIGEST,						//15 ¹è°¡ ºÎ¸¥ »óÅÂ°¡ ¾Æ´Ï¶ó ´õÀÌ»óÀº ¼³»çÁ¦¸¦ »ç¿ë ¸øÇÑ´Ù.
-	CANUSEITEM_ERROR_NOMORE_DESEASE,					//16 ¸¸´É¾àÀº Áúº´»óÅÂ ¶§¸¸ »ç¿ë °¡´ÉÇÏ´Ù.
-	CANUSEITEM_ERROR_NOUSE_THISPLACE,					//17 ÇØ´çÀå¼Ò¿¡¼­´Â »ç¿ë ºÒ°¡
-	CANUSEITEM_ERROR_OVERMAXHORSE,						//18 ÃÖ´ë°ªÀÌ»óÀÇ ¸»À» »ç¿ëÇÒ¼ö´Â ¾ø´Ù.
-	CANUSEITEM_ERROR_RIDEHORSEUSEITEM,					//19 ¸»¿¡ ¿Ã¶óÅº »óÅÂ¿¡¼­ ¾ÆÀÌÅÛÀ» »ç¿ëÇß´Ù.
-	CANUSEITEM_ERROR_CANTOVERSLOT,						//20 ´õÀÌ»ó ½½·ÔÀÌ ¾ø¾î¼­ ¼ÒÈ¯ÇÒ ¼ö ¾ø´Ù.
-	CANUSEITEM_ERROR_TICKETOVERDATE,					//21 »ç¿ë±ÇÀÇ ±â°£ÀÌ ´Ù µÇ¾ú´Ù.
-	CANUSEITEM_ERROR_BEFOREUSE_SAMEITEM,				//22 ÇÁ¸®¹Ì¾ö ÆÄÃ÷Áß ÀÌ¹Ì °°Àº ÆÄÃ÷¸¦ »ç¿ëÁßÀÌ´Ù.
-	CANUSEITEM_ERROR_CANNOTUSETYPEGORSE_SAMEITEM,		//23 ÇÁ¸®¹Ì¾ö ÆÄÃ÷Áß ÀÌ¹Ì °°Àº ÆÄÃ÷¸¦ »ç¿ëÁßÀÌ´Ù.
-	CANUSEITEM_ERROR_CANNOTUSEPREMIUMITEM,				//24 ÇÁ¸®¹Ì¾ö ÆÄÃ÷³ª ºÎ½ºÅÍÇÊÀ» »ç¿ë ÇÏ¸é ÇÑÁ¾·ù´Â »ç¿ëÀÌ ºÒ°¡´É ÇÏ´Ù.
-	CANUSEITEM_ERROR_NOTMARRIED,						//25 °áÈ¥ÇÏÁö ¾Ê¾Ò´Ù
-	CANUSEITEM_ERROR_CANNOT_SAMEMAP,					//26 °°Àº ¸Ê»ó¿¡ ÀÖÁö ¾Ê´Ù
-	CANUSEITEM_ERROR_ALREADY_MAX_LOVELEVEL,				//27 ÀÌ¹Ì ÃÖ°í ¾ÖÁ¤µµÀÌ´Ù
-	CANUSEITEM_ERROR_CAN_NOT_USETIME,					//28 ¾ÆÁ÷ »ç¿ëÇÒ¼öÀÖ´Â ½Ã°£ÀÌ ¾Æ´Ï´Ù
-	CANUSEITEM_ERROR_CAN_NOT_FAMILY,					//29 °¡Á·°ü°è°¡ ¾ø´Ù.
-	CANUSEITEM_ERROR_NOT_ENOUGH_GET_TREASUR,			//30 º¸¹°Ã£±â ÀÌº¥Æ®¸¦ ¹ÞÀ» Á¶°ÇÀÌ ¾ÈµÈ´Ù.-¸Þ¸®¿¤ Äù½ºÆ®¸¦ ³¡³»¾ß º¸¹°Ã£±â¸¦ ÇÒ¼ö ÀÖ´Ù.-
-	CANUSEITEM_ERROR_SOULGUARD_NOMORE,					//31 ´õÀÌ»ó ¼öÈ£Á¤·ÉÀ» °®À» ¼ö ¾øÀ½
-	CANUSEITEM_ERROR_CANNOT_USE_COOKIE_NO_OVER_TIME,	//32 ¾ÆÁ÷ ÄíÅ°¸¦ ¾µ Å¸ÀÌ¹ÖÀÌ ¾ÈµÆ´Ù
-	CANUSEITEM_ERROR_SKILL_BOOK,						//33 ½ºÅ³ºÏ.
-	CANUSEITEM_ERROR_SKILL_BOOK_SUB_MAGIC_FULL,			//34 ½ºÅ³ºÏ º¸Á¶ ¸¶¹ý 3°³ ÀÌ»ó ½ÀµæÀÌ ºÒ°¡.
-	CANUSEITEM_ERROR_BATTLEROYALMAP							    //35 ¹èÆ²·Î¾â ¸Ê Áö¿ª
+	CANUSEITEM_ERROR_INVALID			= 0,			// ì›ì¸ ë¶ˆëª….
+	CANUSEITEM_ERROR_DEADCHAR,							//01 ì•„ì´í…œ ì‚¬ìš©ìžê°€ ì£½ì—ˆë‹¤. 
+	CANUSEITEM_ERROR_NOSKILLPOINT,						//02 ê¸°ìˆ  ì ìˆ˜ê°€ ì „í˜€ ì—†ì–´ ì‚¬ìš©ë¶ˆê°€ 
+	CANUSEITEM_ERROR_NOTFITCOND,						//03 ì‚¬ìš©ì¡°ê±´ì„ ì¶©ì¡±ì‹œí‚¤ì§€ ëª»í•¨. 
+	CANUSEITEM_ERROR_ALREADYMAXSKILL,					//04 ì´ë¯¸ ìµœê³  ìˆ˜ì¤€ìœ¼ë¡œ ê¸°ìˆ ì„ í–¥ìƒ ì‹œì¼°ë‹¤. 
+	CANUSEITEM_ERROR_NEEDPARENTSKILL,					//05 ë¶€ëª¨ê¸°ìˆ  í•„ìš”. 
+	CANUSEITEM_ERROR_LIMITSKILLLEVEL,					//06 ê¸°ìˆ  ìƒìŠ¹ ì œí•œ. 
+	CANUSEITEM_ERROR_NOUSEABLE,							//07 ì‚¬ìš©ì†ì„±ì´ ì•„ë‹ˆë‹¤. 
+	CANUSEITEM_ERROR_NOHORSE,							//08 ë§ì´ ì•„ë‹ˆë¼ ì‚¬ìš©í•  ìˆ˜ ì—†ë‹¤. 
+	CANUSEITEM_ERROR_NEEDLEVEL,							//09 ì‚¬ìš©ë ˆë²¨ì— ë„ë‹¬í•˜ì§€ ëª»í•˜ì—¬ì‚¬ìš©í• ìˆ˜ì—†ë‹¤.
+	CANUSEITEM_ERROR_NOMORE,							//10 ì´ë¯¸ ê°–ê³  ìžˆì–´ ì‚¬ìš©ì„ í•  ìˆ˜ ì—†ë‹¤.
+	CANUSEITEM_ERROR_SUMMON_NOMORE,						//11 ì†Œí™˜ìˆ˜ ìµœëŒ€ ê°¯ìˆ˜ ë„ë‹¬ 
+	CANUSEITEM_ERROR_NOPROPERFISHAREA,					//12 ì£¼ìœ„ì— ë¬¼ì´ ì—†ì–´ì„œ ë‚šì‹œë¥¼ í• ìˆ˜ ì—†ë‹¤.
+	CANUSEITEM_ERROR_NOCOUNTRY,							//13 ê°™ì€ êµ­ê°€ê°€ ì•„ë‹ˆë‹¤.
+	CANUSEITEM_ERROR_NOMOREUSE,							//14 ë”ì´ìƒì€ ëª» ì‚¬ìš©í•œë‹¤.
+	CANUSEITEM_ERROR_NOMORE_DIGEST,						//15 ë°°ê°€ ë¶€ë¥¸ ìƒíƒœê°€ ì•„ë‹ˆë¼ ë”ì´ìƒì€ ì„¤ì‚¬ì œë¥¼ ì‚¬ìš© ëª»í•œë‹¤.
+	CANUSEITEM_ERROR_NOMORE_DESEASE,					//16 ë§ŒëŠ¥ì•½ì€ ì§ˆë³‘ìƒíƒœ ë•Œë§Œ ì‚¬ìš© ê°€ëŠ¥í•˜ë‹¤.
+	CANUSEITEM_ERROR_NOUSE_THISPLACE,					//17 í•´ë‹¹ìž¥ì†Œì—ì„œëŠ” ì‚¬ìš© ë¶ˆê°€
+	CANUSEITEM_ERROR_OVERMAXHORSE,						//18 ìµœëŒ€ê°’ì´ìƒì˜ ë§ì„ ì‚¬ìš©í• ìˆ˜ëŠ” ì—†ë‹¤.
+	CANUSEITEM_ERROR_RIDEHORSEUSEITEM,					//19 ë§ì— ì˜¬ë¼íƒ„ ìƒíƒœì—ì„œ ì•„ì´í…œì„ ì‚¬ìš©í–ˆë‹¤.
+	CANUSEITEM_ERROR_CANTOVERSLOT,						//20 ë”ì´ìƒ ìŠ¬ë¡¯ì´ ì—†ì–´ì„œ ì†Œí™˜í•  ìˆ˜ ì—†ë‹¤.
+	CANUSEITEM_ERROR_TICKETOVERDATE,					//21 ì‚¬ìš©ê¶Œì˜ ê¸°ê°„ì´ ë‹¤ ë˜ì—ˆë‹¤.
+	CANUSEITEM_ERROR_BEFOREUSE_SAMEITEM,				//22 í”„ë¦¬ë¯¸ì—„ íŒŒì¸ ì¤‘ ì´ë¯¸ ê°™ì€ íŒŒì¸ ë¥¼ ì‚¬ìš©ì¤‘ì´ë‹¤.
+	CANUSEITEM_ERROR_CANNOTUSETYPEGORSE_SAMEITEM,		//23 í”„ë¦¬ë¯¸ì—„ íŒŒì¸ ì¤‘ ì´ë¯¸ ê°™ì€ íŒŒì¸ ë¥¼ ì‚¬ìš©ì¤‘ì´ë‹¤.
+	CANUSEITEM_ERROR_CANNOTUSEPREMIUMITEM,				//24 í”„ë¦¬ë¯¸ì—„ íŒŒì¸ ë‚˜ ë¶€ìŠ¤í„°í•„ì„ ì‚¬ìš© í•˜ë©´ í•œì¢…ë¥˜ëŠ” ì‚¬ìš©ì´ ë¶ˆê°€ëŠ¥ í•˜ë‹¤.
+	CANUSEITEM_ERROR_NOTMARRIED,						//25 ê²°í˜¼í•˜ì§€ ì•Šì•˜ë‹¤
+	CANUSEITEM_ERROR_CANNOT_SAMEMAP,					//26 ê°™ì€ ë§µìƒì— ìžˆì§€ ì•Šë‹¤
+	CANUSEITEM_ERROR_ALREADY_MAX_LOVELEVEL,				//27 ì´ë¯¸ ìµœê³  ì• ì •ë„ì´ë‹¤
+	CANUSEITEM_ERROR_CAN_NOT_USETIME,					//28 ì•„ì§ ì‚¬ìš©í• ìˆ˜ìžˆëŠ” ì‹œê°„ì´ ì•„ë‹ˆë‹¤
+	CANUSEITEM_ERROR_CAN_NOT_FAMILY,					//29 ê°€ì¡±ê´€ê³„ê°€ ì—†ë‹¤.
+	CANUSEITEM_ERROR_NOT_ENOUGH_GET_TREASUR,			//30 ë³´ë¬¼ì°¾ê¸° ì´ë²¤íŠ¸ë¥¼ ë°›ì„ ì¡°ê±´ì´ ì•ˆëœë‹¤.-ë©”ë¦¬ì—˜ í€˜ìŠ¤íŠ¸ë¥¼ ëë‚´ì•¼ ë³´ë¬¼ì°¾ê¸°ë¥¼ í• ìˆ˜ ìžˆë‹¤.-
+	CANUSEITEM_ERROR_SOULGUARD_NOMORE,					//31 ë”ì´ìƒ ìˆ˜í˜¸ì •ë ¹ì„ ê°–ì„ ìˆ˜ ì—†ìŒ
+	CANUSEITEM_ERROR_CANNOT_USE_COOKIE_NO_OVER_TIME,	//32 ì•„ì§ ì¿ í‚¤ë¥¼ ì“¸ íƒ€ì´ë°ì´ ì•ˆëë‹¤
+	CANUSEITEM_ERROR_SKILL_BOOK,						//33 ìŠ¤í‚¬ë¶.
+	CANUSEITEM_ERROR_SKILL_BOOK_SUB_MAGIC_FULL,			//34 ìŠ¤í‚¬ë¶ ë³´ì¡° ë§ˆë²• 3ê°œ ì´ìƒ ìŠµë“ì´ ë¶ˆê°€.
+	CANUSEITEM_ERROR_BATTLEROYALMAP							    //35 ë°°í‹€ë¡œì–„ ë§µ ì§€ì—­
 };
 
 
 
-#define BASIC_PLAYERMASTER_LEVEL			90	// ÇÃ·¹ÀÌ¾î ¿î¿µÀÚ ±âº» ·¹º§
-#define BASIC_GAMEMASTER_LEVEL				100	// ¿î¿µÀÚ ±âº» ·¹º§
+#define BASIC_PLAYERMASTER_LEVEL			90	// í”Œë ˆì´ì–´ ìš´ì˜ìž ê¸°ë³¸ ë ˆë²¨
+#define BASIC_GAMEMASTER_LEVEL				100	// ìš´ì˜ìž ê¸°ë³¸ ë ˆë²¨
 
-#define CHAR_ACTION_INTERVAL_FRAME			6	// Ä³¸¯ÅÍ ÇàÀ§°¡ ÀÌ·ç¾îÁö´Â ÇÁ·¹ÀÓ ´ÜÀ§.
+#define CHAR_ACTION_INTERVAL_FRAME			6	// ìºë¦­í„° í–‰ìœ„ê°€ ì´ë£¨ì–´ì§€ëŠ” í”„ë ˆìž„ ë‹¨ìœ„.
 
 //-------------------------------------------
-// Ä³¸¯ÅÍÀÇ ¸¶¹ý »ç¿ë½Ã ¿À·ù ¸Þ½ÃÁö. 
+// ìºë¦­í„°ì˜ ë§ˆë²• ì‚¬ìš©ì‹œ ì˜¤ë¥˜ ë©”ì‹œì§€. 
 //-------------------------------------------
 #define	CANUSEMAGIC_ERROR_INVALID			0		// 
-#define	CANUSEMAGIC_ERROR_NEEDMANA			1		// ¸¶¹ý ºÎÁ· 
-#define	CANUSEMAGIC_ERROR_FARDISTANCE		2		// MAX Distance¸¦ ³Ñ¾î¼¹´Ù.
-#define	CANUSEMAGIC_ERROR_NEEDTIMEDELAY		3		// ¸¶¹ý Delay ½Ã°£ÀÌ ÇÊ¿äÇÏ´Ù.
-#define CANUSEMAGIC_ERROR_NOTENOUGHSKILL	4		// ±â¼ú·¹º§ÀÌ ºÎÁ·ÇÏ¿© »ç¿ë ºÒ°¡. 
+#define	CANUSEMAGIC_ERROR_NEEDMANA			1		// ë§ˆë²• ë¶€ì¡± 
+#define	CANUSEMAGIC_ERROR_FARDISTANCE		2		// MAX Distanceë¥¼ ë„˜ì–´ì„°ë‹¤.
+#define	CANUSEMAGIC_ERROR_NEEDTIMEDELAY		3		// ë§ˆë²• Delay ì‹œê°„ì´ í•„ìš”í•˜ë‹¤.
+#define CANUSEMAGIC_ERROR_NOTENOUGHSKILL	4		// ê¸°ìˆ ë ˆë²¨ì´ ë¶€ì¡±í•˜ì—¬ ì‚¬ìš© ë¶ˆê°€. 
 
 enum {	CAPTIONKIND_NEWSCHAT, 
 		CAPTIONKIND_STOCK,
@@ -240,26 +240,26 @@ enum {	CAPTIONKIND_NEWSCHAT,
 
 
 #define MAX_SHOP_ITEM_NUMBER				5
-#define MAX_SHOP_MAKEITEM_NUMBER			1		// MAX_SHOP_ITEM_NUMBER 5 º¸´Ù ÀÛ°Å³ª °°¾Æ¾ßÇÑ´Ù.
-#define MAX_SHOP_TITLE_LENGTH				21		// »óÁ¡ Å¸ÀÌÆ²ÀÇ ÃÖ´ë ±ÛÀÚ Å©±â
+#define MAX_SHOP_MAKEITEM_NUMBER			1		// MAX_SHOP_ITEM_NUMBER 5 ë³´ë‹¤ ìž‘ê±°ë‚˜ ê°™ì•„ì•¼í•œë‹¤.
+#define MAX_SHOP_TITLE_LENGTH				21		// ìƒì  íƒ€ì´í‹€ì˜ ìµœëŒ€ ê¸€ìž í¬ê¸°
 
 //---------------------------------
-// °³ÀÎ»óÁ¡ 
+// ê°œì¸ìƒì  
 //---------------------------------
-#define PSHOP_MODE_NONE						0		// »óÁ¡ ¸ðµå°¡ ¾ø´Ù.						
-#define PSHOP_MODE_BUY						1		// »óÁ¡ ¸ðµå »ç±â 
-#define PSHOP_MODE_SELL						2		// »óÁ¡ ¸ðµå ÆÈ±â 
-#define PSHOP_MODE_MAKEITEM					3		// »óÁ¡ ¸ðµå ¾ÆÀÌÅÛ Á¦Á¶ÀÇ·Ú	-	Á¦Á¶¸¦ ÀÇ·Ú ÇÏ±â¸¦ ¿øÇÏ´Â ¸ðµå 
-#define PSHOP_MODE_MAKEITEM_WANT			4		// »óÁ¡ ¸ðµå ¾ÆÀÌÅÛ Á¦Á¶ÀÇ·Ú	-	Á¦Á¶¸¦ ÇÏ±â¸¦ ¿øÇÏ´Â ¸ðµå 
+#define PSHOP_MODE_NONE						0		// ìƒì  ëª¨ë“œê°€ ì—†ë‹¤.						
+#define PSHOP_MODE_BUY						1		// ìƒì  ëª¨ë“œ ì‚¬ê¸° 
+#define PSHOP_MODE_SELL						2		// ìƒì  ëª¨ë“œ íŒ”ê¸° 
+#define PSHOP_MODE_MAKEITEM					3		// ìƒì  ëª¨ë“œ ì•„ì´í…œ ì œì¡°ì˜ë¢°	-	ì œì¡°ë¥¼ ì˜ë¢° í•˜ê¸°ë¥¼ ì›í•˜ëŠ” ëª¨ë“œ 
+#define PSHOP_MODE_MAKEITEM_WANT			4		// ìƒì  ëª¨ë“œ ì•„ì´í…œ ì œì¡°ì˜ë¢°	-	ì œì¡°ë¥¼ í•˜ê¸°ë¥¼ ì›í•˜ëŠ” ëª¨ë“œ 
 
-#define	SUMMON_DECREASESTAMINA_AMT			10		// ¼ÒÈ¯¼öÀÇ ±âº» ½ºÅÂ¹Ì³Ê ¼Ò¸ð·®( 1ºÐ´ç)
-#define	MAX_SUMMON_TRANSFORM_TIME			600		// [Áø¼º] ¼ÒÈ¯¼ö º¯½Å ½ºÅ×¹Ì³Ê ÃÖ´ë 600 (60ºÐ) 
-#define	SUMMON_POSSIBLE_TRANSFORM_TIME		10		// [Áø¼º] ¼ÒÈ¯¼ö º¯½Å ½ºÅ×¹Ì³Ê ÃÖ´ë  10 ( 1ºÐ) 
+#define	SUMMON_DECREASESTAMINA_AMT			10		// ì†Œí™˜ìˆ˜ì˜ ê¸°ë³¸ ìŠ¤íƒœë¯¸ë„ˆ ì†Œëª¨ëŸ‰( 1ë¶„ë‹¹)
+#define	MAX_SUMMON_TRANSFORM_TIME			600		// [ì§„ì„±] ì†Œí™˜ìˆ˜ ë³€ì‹  ìŠ¤í…Œë¯¸ë„ˆ ìµœëŒ€ 600 (60ë¶„) 
+#define	SUMMON_POSSIBLE_TRANSFORM_TIME		10		// [ì§„ì„±] ì†Œí™˜ìˆ˜ ë³€ì‹  ìŠ¤í…Œë¯¸ë„ˆ ìµœëŒ€  10 ( 1ë¶„) 
 
 
 
 //--------------------------------
-// Á¦Á¶µ¿ÀÛ
+// ì œì¡°ë™ìž‘
 //--------------------------------
 
 #define MAKE_ANI_ARMOR	1
@@ -269,17 +269,17 @@ enum {	CAPTIONKIND_NEWSCHAT,
 #define ENCHANT_ANI_WEPONE 101
 #define ENCHANT_ANI_ARMOR 102
 
-//KHY - 1014 - ¹æ¼® Ãß°¡.
+//KHY - 1014 - ë°©ì„ ì¶”ê°€.
 #define MAX_CUSHION_NUM 5
 
-//[Áø¼º] ÇÏ·çµ¿¾È Áú¹®ÇÒ ¼ö ÀÖ´Â È½¼ö.
+//[ì§„ì„±] í•˜ë£¨ë™ì•ˆ ì§ˆë¬¸í•  ìˆ˜ ìžˆëŠ” íšŸìˆ˜.
 #define MAX_DAILY_QUESTION_NUM 5
 
 #define MAX_EXPLAIN_LENTH	1024
 
 
 //---------------------------------
-// °³ÀÎ»óÁ¡ 
+// ê°œì¸ìƒì  
 //---------------------------------
 class  cltShopTradeData
 {
@@ -299,13 +299,13 @@ public:
 	GMONEY			m_siPrice[ MAX_SHOP_ITEM_NUMBER ];
 	GMONEY			m_siCurrentPrice[ MAX_SHOP_ITEM_NUMBER ];
 #endif
-	SI16			m_siHandPoint;	// Á¦Á¶ ÀÎÅÍÆäÀÌ½º °³¼± ÀÌÈÄ¿¡´Â Çà¿îÀ» »ç¿ë
+	SI16			m_siHandPoint;	// ì œì¡° ì¸í„°íŽ˜ì´ìŠ¤ ê°œì„  ì´í›„ì—ëŠ” í–‰ìš´ì„ ì‚¬ìš©
 	SI16			m_siSkillLevel;
 	TCHAR			m_szShopTitle[MAX_SHOP_TITLE_LENGTH];
 	bool			m_bPremium;
 	
-	cltItem			m_clSpacialItem;									//[Áø¼º] ¹ÐºÀ ÇÁ¸®¹Ì¾ö »óÁ¡ ÀÌ¿ë±Ç ¾ÆÀÌÅÛÀÌ µî·ÏµÈ´Ù.
-	SI16			m_siSelectedSpacialInventoryPos;					//[Áø¼º] À§Ä¡µµ µî·ÏµÈ´Ù.
+	cltItem			m_clSpacialItem;									//[ì§„ì„±] ë°€ë´‰ í”„ë¦¬ë¯¸ì—„ ìƒì  ì´ìš©ê¶Œ ì•„ì´í…œì´ ë“±ë¡ëœë‹¤.
+	SI16			m_siSelectedSpacialInventoryPos;					//[ì§„ì„±] ìœ„ì¹˜ë„ ë“±ë¡ëœë‹¤.
 
 	cltShopTradeData();
 
@@ -317,7 +317,7 @@ public:
 };
 
 //---------------------------------
-// °³ÀÎ»óÁ¡ ¹è³Ê 
+// ê°œì¸ìƒì  ë°°ë„ˆ 
 //---------------------------------
 class  cltShopBannerData
 {
@@ -344,7 +344,7 @@ public:
 };
 
 //---------------------------------
-// ¼ö¸®ÀÇ·Ú
+// ìˆ˜ë¦¬ì˜ë¢°
 //---------------------------------
 class  cltShopRepairData
 {
@@ -368,7 +368,7 @@ public:
 };
 
 //---------------------------------
-// °³ÀÎ»óÁ¡ °Ë»ö Á¤º¸ 
+// ê°œì¸ìƒì  ê²€ìƒ‰ ì •ë³´ 
 //---------------------------------
 #define MAX_SEARCHSHOP_ITEM_NUMBER			50
 
@@ -418,7 +418,7 @@ public:
 };
 
 //---------------------------------
-// ÇÇ°Ý Á¤º¸. 
+// í”¼ê²© ì •ë³´. 
 //---------------------------------
 class cltBeHitInfo{
 public:
@@ -433,35 +433,35 @@ public:
 
 class cltJim{
 public:
-	SI32	siJimHostCharUnique;		// ÂòÇÑ ÁÖÃ¼ Ä³¸¯ÅÍ. 
-	SI32	siJimSlaveCharUnique;		// Âò´çÇÑ Ä³¸¯ÅÍ. 
-	DWORD	dwJimFrame;					// Âò´çÇÑ ÇÁ·¹ÀÓ. 
-	DWORD	dwNewJimFrame;				// ½Å±Ô·Î Âò´çÇÑ ÇÁ·¹ÀÓ. 
+	SI32	siJimHostCharUnique;		// ì°œí•œ ì£¼ì²´ ìºë¦­í„°. 
+	SI32	siJimSlaveCharUnique;		// ì°œë‹¹í•œ ìºë¦­í„°. 
+	DWORD	dwJimFrame;					// ì°œë‹¹í•œ í”„ë ˆìž„. 
+	DWORD	dwNewJimFrame;				// ì‹ ê·œë¡œ ì°œë‹¹í•œ í”„ë ˆìž„. 
 
 	cltJim();
 	void Init();
 
-	bool SetJim(SI32 slavecharunique);	// ÂòÇÏ´Ù. 
-	bool SetBeJimed(SI32 hostcharunique, DWORD frame);		// Âò µÇ´Ù. 
+	bool SetJim(SI32 slavecharunique);	// ì°œí•˜ë‹¤. 
+	bool SetBeJimed(SI32 hostcharunique, DWORD frame);		// ì°œ ë˜ë‹¤. 
 };
 
 
-// »ç¿ëÀÚÀÇ ·Î±×ÀÎ½Ã ¼­¹ö°¡ Å¬¶óÀÌ¾ðÆ®·Î º¸³»´Â Ä³¸¯ÅÍÀÇ Á¤º¸¸¦ ´ãÀ» Å¬·¡½º
-// ¿ø·¡ ¾Æ·¡¿¡ ÀÖ´Â cltUserCharInfo ¸¦ »ç¿ëÇÏ¸é °¡Àå ÁÁ°ÚÁö¸¸ cltPersonInfo ÀÇ ¿ë·®ÀÌ 
-// ³Ê¹« Å©°í Ä³¸¯ÅÍ ¼±ÅÃ È­¸é¿¡¼­ ±»ÀÌ ÇÊ¿ä¾ø´Â Á¤º¸±îÁöµµ Æ÷ÇÔÇÏ°í ÀÖÀ¸¹Ç·Î º°µµÀÇ Å¬·¡½º¸¦ 
-// ¸¸µé¾ú´Ù. 
+// ì‚¬ìš©ìžì˜ ë¡œê·¸ì¸ì‹œ ì„œë²„ê°€ í´ë¼ì´ì–¸íŠ¸ë¡œ ë³´ë‚´ëŠ” ìºë¦­í„°ì˜ ì •ë³´ë¥¼ ë‹´ì„ í´ëž˜ìŠ¤
+// ì›ëž˜ ì•„ëž˜ì— ìžˆëŠ” cltUserCharInfo ë¥¼ ì‚¬ìš©í•˜ë©´ ê°€ìž¥ ì¢‹ê² ì§€ë§Œ cltPersonInfo ì˜ ìš©ëŸ‰ì´ 
+// ë„ˆë¬´ í¬ê³  ìºë¦­í„° ì„ íƒ í™”ë©´ì—ì„œ êµ³ì´ í•„ìš”ì—†ëŠ” ì •ë³´ê¹Œì§€ë„ í¬í•¨í•˜ê³  ìžˆìœ¼ë¯€ë¡œ ë³„ë„ì˜ í´ëž˜ìŠ¤ë¥¼ 
+// ë§Œë“¤ì—ˆë‹¤. 
 class cltCharListInfo{
 public:
-	cltPBasicInfo			clBI;			// Ä³¸¯ÅÍÀÇ °¡Àå ±âº»ÀÌ µÇ´Â Á¤º¸. 
-	cltPIPInfo				clIP;			// ÇÙ½ÉÀûÀÎ Á¤º¸. 	
+	cltPBasicInfo			clBI;			// ìºë¦­í„°ì˜ ê°€ìž¥ ê¸°ë³¸ì´ ë˜ëŠ” ì •ë³´. 
+	cltPIPInfo				clIP;			// í•µì‹¬ì ì¸ ì •ë³´. 	
 	/*
 #ifdef _SAFE_MEMORY
 	NSafeTArray<cltItem, MAX_SHAPE_ITEM>		clCharItem;
 #else
-	cltItem					clCharItem[MAX_SHAPE_ITEM];		// ¾ÆÀÌÅÛ º¸À¯ µî°ú °ü·ÃµÈ Á¤º¸.
+	cltItem					clCharItem[MAX_SHAPE_ITEM];		// ì•„ì´í…œ ë³´ìœ  ë“±ê³¼ ê´€ë ¨ëœ ì •ë³´.
 #endif
 	*/
-	SYSTEMTIME				DelCharTime;	// ÄÉ¸¯ÅÍ»èÁ¦À¯¿¹±â°£À» À§ÇØ Ãß°¡ÇÑ ½Ã½ºÅÛ½Ã°£
+	SYSTEMTIME				DelCharTime;	// ì¼€ë¦­í„°ì‚­ì œìœ ì˜ˆê¸°ê°„ì„ ìœ„í•´ ì¶”ê°€í•œ ì‹œìŠ¤í…œì‹œê°„
 	
 public:	
 
@@ -472,7 +472,7 @@ public:
 
 
 //-----------------------------------
-// ¼ÒÈ¯¼öÀÇ »óÅÂ 
+// ì†Œí™˜ìˆ˜ì˜ ìƒíƒœ 
 //-----------------------------------
 #define SUMMON_STATUS_TAKEOUT		1
 #define SUMMON_STATUS_TAKEIN		2
@@ -485,16 +485,16 @@ public:
 #define SUMMON_IDENTITY_ITEMMALL	1
 
 
-#define LIMIT_LEVEL_HATCH_DOLL		20		// LevelÀÌ 20ÀÌ µÇ¾î¾ß ¼ÒÈ¯¼ö »ç¿ëÇÒ¼ö ÀÖ´Ù.	
-#define HATCH_SUMMON_PERCENT		60		// 10% È®·ü 
-#define BASICTICKET_SUMMON_RANK_EVOLVE	7	// 6 ´Ü°è ±îÁö´Â ±âº» Æ¼ÄÏÀ¸·Î ÁøÈ­°¡ µÈ´Ù.
-#define LIMIT_SUMMON_RANK_EVOLVE		1000	// ¼ÒÈ¯¼ö ÁøÈ­ Á¦ÇÑ ·¹º§ (Á¦ÇÑÀÌ ¾ø´Ù°í ºÁ¾ßÁö )
-#define LIMIT_SUMMON_ADD_SCROLL_PERCENT	300	// ¼ÒÈ¯¼ö ½ºÅ©·Ñ °­È­ PERCENT (1000 ºÐÀ²)
+#define LIMIT_LEVEL_HATCH_DOLL		20		// Levelì´ 20ì´ ë˜ì–´ì•¼ ì†Œí™˜ìˆ˜ ì‚¬ìš©í• ìˆ˜ ìžˆë‹¤.	
+#define HATCH_SUMMON_PERCENT		60		// 10% í™•ë¥  
+#define BASICTICKET_SUMMON_RANK_EVOLVE	7	// 6 ë‹¨ê³„ ê¹Œì§€ëŠ” ê¸°ë³¸ í‹°ì¼“ìœ¼ë¡œ ì§„í™”ê°€ ëœë‹¤.
+#define LIMIT_SUMMON_RANK_EVOLVE		1000	// ì†Œí™˜ìˆ˜ ì§„í™” ì œí•œ ë ˆë²¨ (ì œí•œì´ ì—†ë‹¤ê³  ë´ì•¼ì§€ )
+#define LIMIT_SUMMON_ADD_SCROLL_PERCENT	300	// ì†Œí™˜ìˆ˜ ìŠ¤í¬ë¡¤ ê°•í™” PERCENT (1000 ë¶„ìœ¨)
 
 inline SI32 GetSummonTicketNum(SI32 SummonRank)
 {
 
-	if( SummonRank < BASICTICKET_SUMMON_RANK_EVOLVE )	// 6µî±Þ ¹Ì¸¸ÀÏ¶§´Â ÁøÈ­ÀÌ¿ë±Ç 1ÀåÀ¸·Î ÃæºÐÇÏ´Ù.
+	if( SummonRank < BASICTICKET_SUMMON_RANK_EVOLVE )	// 6ë“±ê¸‰ ë¯¸ë§Œì¼ë•ŒëŠ” ì§„í™”ì´ìš©ê¶Œ 1ìž¥ìœ¼ë¡œ ì¶©ë¶„í•˜ë‹¤.
 	{
 		return 10 ;
 	}
@@ -512,20 +512,20 @@ inline SI32 GetSummonTicketNum(SI32 SummonRank)
 		return 100 ;
 	}
 	else if ( SummonRank >= 39 )
-		return min(50, siTicketNum);	// Ãàµ¹ °¹¼ö °ø½Ä	
+		return min(50, siTicketNum);	// ì¶•ëŒ ê°¯ìˆ˜ ê³µì‹	
 
-	return min(40, siTicketNum);		// Ãàµ¹ °¹¼ö °ø½Ä	
+	return min(40, siTicketNum);		// ì¶•ëŒ ê°¯ìˆ˜ ê³µì‹	
 }
 
-// ÇöÀç 6´Ü°è ¹Ì¸¸ÀÎ ¼ÒÈ¯¼ö ÀÏ°æ¿ì Æ¼ÄÏÀ¸·Î ÁøÈ­ ½ÃÅ²´Ù.
+// í˜„ìž¬ 6ë‹¨ê³„ ë¯¸ë§Œì¸ ì†Œí™˜ìˆ˜ ì¼ê²½ìš° í‹°ì¼“ìœ¼ë¡œ ì§„í™” ì‹œí‚¨ë‹¤.
 inline SI32 GetSummonTicketUnique(SI32 SummonRank)
 {
-	if( SummonRank < BASICTICKET_SUMMON_RANK_EVOLVE )	// 6µî±Þ ¹Ì¸¸ÀÏ¶§´Â ÁøÈ­ÀÌ¿ë±Ç 1ÀåÀ¸·Î ÃæºÐÇÏ´Ù.
+	if( SummonRank < BASICTICKET_SUMMON_RANK_EVOLVE )	// 6ë“±ê¸‰ ë¯¸ë§Œì¼ë•ŒëŠ” ì§„í™”ì´ìš©ê¶Œ 1ìž¥ìœ¼ë¡œ ì¶©ë¶„í•˜ë‹¤.
 	{
 		return ITEMUNIQUE(24015);
 	}
 
-	return ITEMUNIQUE(5370);		// Ãàµ¹ °¹¼ö °ø½Ä	
+	return ITEMUNIQUE(5370);		// ì¶•ëŒ ê°¯ìˆ˜ ê³µì‹	
 }
 
 //inline SI32 GetSummonTicketNum(SI32 SummonRank)
@@ -534,62 +534,62 @@ inline SI32 GetSummonTicketUnique(SI32 SummonRank)
 //	siTicketNum = SummonRank/8 + 1;
 //
 //	if ( SummonRank >= 39 )
-//		return min(5, siTicketNum);					// ÁøÈ­ÀÌ¿ë±Ç °¹¼ö °ø½Ä	
+//		return min(5, siTicketNum);					// ì§„í™”ì´ìš©ê¶Œ ê°¯ìˆ˜ ê³µì‹	
 //
-//	return min(4, siTicketNum);					// ÁøÈ­ÀÌ¿ë±Ç °¹¼ö °ø½Ä	
+//	return min(4, siTicketNum);					// ì§„í™”ì´ìš©ê¶Œ ê°¯ìˆ˜ ê³µì‹	
 //}
 
 
 
 
 //-------------------------------------------
-// Ä³¸¯ÅÍ°¡ ÀÌµ¿ÇÏ°Ô µÇ´Â °æ·Î.
+// ìºë¦­í„°ê°€ ì´ë™í•˜ê²Œ ë˜ëŠ” ê²½ë¡œ.
 //-------------------------------------------
 #define MAX_CHAR_MOVE_POINT 10
 class cltMovePointList{
 public:
-	SI32	siPointNum;					// °æ·ÎÀÇ °³¼ö. 
+	SI32	siPointNum;					// ê²½ë¡œì˜ ê°œìˆ˜. 
 #ifdef _SAFE_MEMORY
 	NSafeTArray<cltPos, MAX_CHAR_MOVE_POINT>	clPos;
 #else
-	cltPos	clPos[MAX_CHAR_MOVE_POINT];	// ½ÇÁ¦ ÀÌµ¿ °æ·Î. 
+	cltPos	clPos[MAX_CHAR_MOVE_POINT];	// ì‹¤ì œ ì´ë™ ê²½ë¡œ. 
 #endif
 
 	cltMovePointList();
 	void Init();
 	bool AddPos(SI32 six, SI32 siy);
-	bool IsArrive(SI32 six, SI32 siy);		// Ã¹¹øÂ° ÁöÁ¡¿¡ µµÂøÇß´Â°¡?
+	bool IsArrive(SI32 six, SI32 siy);		// ì²«ë²ˆì§¸ ì§€ì ì— ë„ì°©í–ˆëŠ”ê°€?
 
-	// Ã¹¹øÂ° °æÀ¯Áö µµÂøÃ³¸®.
+	// ì²«ë²ˆì§¸ ê²½ìœ ì§€ ë„ì°©ì²˜ë¦¬.
 	void Arrive();
 };
 
 //------------------------------------------
-// Ä³¸¯ÅÍ ÀÌµ¿ °ü·Ã Á¤º¸. 
+// ìºë¦­í„° ì´ë™ ê´€ë ¨ ì •ë³´. 
 //------------------------------------------
 class cltCharMoveInfo{
 public:
-	SI32			siDX, siDY;			// ¸ñÀûÁö 
-	SI32			siMovePercent;		// ÀÌµ¿ %
-	SI32			siSparePercent;		// ÀÚÅõ¸® %
-	SI32 			siNX, siNY;			// Ä³¸¯ÅÍÀÇ ´ÙÀ½ À§Ä¡ 
-	SI32			siStepWidth;        // ÀÌµ¿ ´ÜÀ§
+	SI32			siDX, siDY;			// ëª©ì ì§€ 
+	SI32			siMovePercent;		// ì´ë™ %
+	SI32			siSparePercent;		// ìžíˆ¬ë¦¬ %
+	SI32 			siNX, siNY;			// ìºë¦­í„°ì˜ ë‹¤ìŒ ìœ„ì¹˜ 
+	SI32			siStepWidth;        // ì´ë™ ë‹¨ìœ„
 
-	DWORD			dwLastMoveClock;	// ¸¶Áö¸·À¸·Î ÀÌµ¿Á¶Ä¡ÇÑ ½Ã°£. 	
+	DWORD			dwLastMoveClock;	// ë§ˆì§€ë§‰ìœ¼ë¡œ ì´ë™ì¡°ì¹˜í•œ ì‹œê°„. 	
 
 
 	cltCharMoveInfo();
 	void Init();
 	
-	SI32 IncMovePercent(SI32 movespeed);		// ÀÌµ¿ %¸¦ Áõ°¡½ÃÅ²´Ù. 
+	SI32 IncMovePercent(SI32 movespeed);		// ì´ë™ %ë¥¼ ì¦ê°€ì‹œí‚¨ë‹¤. 
 };
 
 
 
 class cltCharCommonSimpleVary{
 public:
-	bool	bForceparametaBoxActionSwitch;					// ParametaBoxActionÀ» °­Á¦·Î ¼öÇàÇÏ°Ô ÇÏ´Â º¯¼ö. 
-	DWORD	dwLastCheckParametaBoxActionClock;				// ParametaBoxActionÀ» ¸¶Áö¸·À¸·Î ¼öÇàÇÑ ½Ã°£. 
+	bool	bForceparametaBoxActionSwitch;					// ParametaBoxActionì„ ê°•ì œë¡œ ìˆ˜í–‰í•˜ê²Œ í•˜ëŠ” ë³€ìˆ˜. 
+	DWORD	dwLastCheckParametaBoxActionClock;				// ParametaBoxActionì„ ë§ˆì§€ë§‰ìœ¼ë¡œ ìˆ˜í–‰í•œ ì‹œê°„. 
 
 	cltCharCommonSimpleVary();
 };
@@ -633,30 +633,30 @@ public:
 class cltFairyInfo
 {
 public:
-	// ¸» ÀúÀå¼Ò 3°³
+	// ë§ ì €ìž¥ì†Œ 3ê°œ
 	cltFairyStoreInfo	clFairyHorseStore[3];
 
-	// ¾ÆÀÌÅÛ ÀúÀå¼Ò 3°³
+	// ì•„ì´í…œ ì €ìž¥ì†Œ 3ê°œ
 	cltFairyStoreInfo	clFairyItemStore[3];
 
-	// DB¿¡¼­ ¹Þ¾Æ¼­ ÀúÀåÇÏ°í ÀÖ´Â ÇöÀç ÀúÀå¼Ò
+	// DBì—ì„œ ë°›ì•„ì„œ ì €ìž¥í•˜ê³  ìžˆëŠ” í˜„ìž¬ ì €ìž¥ì†Œ
 	SI16			siCurFairyHorseStore;
 	SI16			siCurFairyItemStore;
 
-	// ¸» 5°³
+	// ë§ 5ê°œ
 	cltHorse		clFairyHorse[5];
 
-	// ¾ÆÀÌÅÛ 30°³
+	// ì•„ì´í…œ 30ê°œ
 	cltItem			clFairyItems[30];
 };
 
-//[Áø¼º] ½ºÅ³ºÏÀ¸·Î È¹µæÇÑ ¸¶¹ý
+//[ì§„ì„±] ìŠ¤í‚¬ë¶ìœ¼ë¡œ íšë“í•œ ë§ˆë²•
 class cltSkillBookMagic
 {
 public:
 	enum 
 	{
-		LIMIT_DAY = 12,	// ¸¶¹ý »ç¿ë °¡´Â ½Ã°£.(ÀÏ)
+		LIMIT_DAY = 12,	// ë§ˆë²• ì‚¬ìš© ê°€ëŠ” ì‹œê°„.(ì¼)
 	};
 
 
@@ -711,18 +711,18 @@ public:
 		return false;
 	}
 
-	SI32		m_siSkillUnique;	// ¸¶¹ý°ú ¿¬°áµÇÀÖ´Â Àåºñ(°Ë, µµ³¢, Ã¢µî...)
-	SI32		m_siMagicKind;		// ¸¶¹ýÀÇ Á¾·ù
-	SYSTEMTIME	m_stTime;			// ¸¶¹ý È¹µæ ½Ã°¢ (Çö½Ç½Ã°£)
+	SI32		m_siSkillUnique;	// ë§ˆë²•ê³¼ ì—°ê²°ë˜ìžˆëŠ” ìž¥ë¹„(ê²€, ë„ë¼, ì°½ë“±...)
+	SI32		m_siMagicKind;		// ë§ˆë²•ì˜ ì¢…ë¥˜
+	SYSTEMTIME	m_stTime;			// ë§ˆë²• íšë“ ì‹œê° (í˜„ì‹¤ì‹œê°„)
 };
 
-//[Áø¼º] ½ºÅ³ºÏÀ¸·Î º¸Á¶ ¸¶¹ý
+//[ì§„ì„±] ìŠ¤í‚¬ë¶ìœ¼ë¡œ ë³´ì¡° ë§ˆë²•
 class cltSkillBookSubMagic
 {
 public:
 	enum 
 	{
-		LIMIT_DAY = 30,	// ¸¶¹ý »ç¿ë °¡´Â ½Ã°£.(ÀÏ)
+		LIMIT_DAY = 30,	// ë§ˆë²• ì‚¬ìš© ê°€ëŠ” ì‹œê°„.(ì¼)
 	};
 
 	cltSkillBookSubMagic( void )	
@@ -782,14 +782,14 @@ public:
 
 	friend bool operator==( const cltSkillBookSubMagic& _LValue, cltSkillBookSubMagic& _RValue );
 
-	SI32		m_siSkillUnique;		// ¸¶¹ý°ú ¿¬°áµÇÀÖ´Â Àåºñ(°Ë, µµ³¢, Ã¢µî...)
-	SI32		m_siParentMagicKind;	// º¸Á¶¸¶¹ý°ú ¿¬°áµÇÀÖ´Â ¸¶¹ý
-	SI32		m_siMagicKind;			// º¸Á¶¸¶¹ýÀÇ Á¾·ù
-	SYSTEMTIME	m_stTime;				// ¸¶¹ý È¹µæ ½Ã°¢ (Çö½Ç½Ã°£)
+	SI32		m_siSkillUnique;		// ë§ˆë²•ê³¼ ì—°ê²°ë˜ìžˆëŠ” ìž¥ë¹„(ê²€, ë„ë¼, ì°½ë“±...)
+	SI32		m_siParentMagicKind;	// ë³´ì¡°ë§ˆë²•ê³¼ ì—°ê²°ë˜ìžˆëŠ” ë§ˆë²•
+	SI32		m_siMagicKind;			// ë³´ì¡°ë§ˆë²•ì˜ ì¢…ë¥˜
+	SYSTEMTIME	m_stTime;				// ë§ˆë²• íšë“ ì‹œê° (í˜„ì‹¤ì‹œê°„)
 };
 
-//[Áø¼º] ½ºÅ³ºÏ°ü·Ã Ä³¸¯ÅÍ Á¤º¸
-#define MAX_SKILLBOOK_SUBMAGIC_NUM 30 // º¸Á¶¸¶¹ýÀÇ °³¼ö´Â ÃÖ´ë 30°³ÀÌ´Ù.
+//[ì§„ì„±] ìŠ¤í‚¬ë¶ê´€ë ¨ ìºë¦­í„° ì •ë³´
+#define MAX_SKILLBOOK_SUBMAGIC_NUM 30 // ë³´ì¡°ë§ˆë²•ì˜ ê°œìˆ˜ëŠ” ìµœëŒ€ 30ê°œì´ë‹¤.
 #define SKILLBOOK_MAGIC_NUM			6
 class cltCharSkillBookInfo : public NkMemory 
 {
@@ -824,7 +824,7 @@ private:
 	NkList<cltSkillBookSubMagic>							m_clSkillBookSubMagicList;
 };
 
-// Ä³¸¯ÅÍ¿¡°Ô ÇÇÇØ¸¦ ÁÖ´Â °Í.
+// ìºë¦­í„°ì—ê²Œ í”¼í•´ë¥¼ ì£¼ëŠ” ê²ƒ.
 class cltCharCurseEffect
 {
 public:
@@ -846,7 +846,7 @@ public:
 	{
 		ZeroMemory( this, sizeof(*this) );
 		
-		m_dwCurseType = CURSE_NONE; // ÇÏ³ª¸¸ Àû¿ë
+		m_dwCurseType = CURSE_NONE; // í•˜ë‚˜ë§Œ ì ìš©
 	}
 
 	void SetCurse( cltCharCurseEffect* _pclCharCurseEffect, SI32 _siTargetID )
@@ -861,7 +861,7 @@ public:
 
 	void SetCurse( DWORD _dwCurse, DWORD _dwClock, SI32	_siPara, SI32 _siTargetID )
 	{ 
-		m_dwCurseType	= CURSE_NONE; // ÇÏ³ª¸¸ Àû¿ë
+		m_dwCurseType	= CURSE_NONE; // í•˜ë‚˜ë§Œ ì ìš©
 
 		m_dwCurseType   = _dwCurse; 
 		m_siPara		= _siPara;
@@ -941,8 +941,8 @@ public:
 	}
 
 private:
-	DWORD	m_dwStartClock;	// ½ÃÀÛ ½Ã°£.
-	DWORD	m_dwClock;		// Áö¼Ó ½Ã°£.
+	DWORD	m_dwStartClock;	// ì‹œìž‘ ì‹œê°„.
+	DWORD	m_dwClock;		// ì§€ì† ì‹œê°„.
 	DWORD	m_dwCurseType;
 	SI32	m_siPara;
 };
@@ -952,32 +952,32 @@ private:
 
 
 //-------------------------------------------
-// cltCharCommon(Å¬¶óÀÌ¾ðÆ® ¼­¹ö¿¡¼­ °¢°¢ »ç¿ëµÇ´Â Ä³¸¯ÅÍ Å¬·¡½ºÀÇ Parent
+// cltCharCommon(í´ë¼ì´ì–¸íŠ¸ ì„œë²„ì—ì„œ ê°ê° ì‚¬ìš©ë˜ëŠ” ìºë¦­í„° í´ëž˜ìŠ¤ì˜ Parent
 //-------------------------------------------
 class cltCharCommon : public ITZPerson{
 protected:
 	cltCharManager* pclCM;
-	SI32 			siCenterX, siCenterY;           // Ä³¸¯ÅÍÀÇ Áß½É ÁÂÇ¥(Àý´ëÁÂÇ¥) 
+	SI32 			siCenterX, siCenterY;           // ìºë¦­í„°ì˜ ì¤‘ì‹¬ ì¢Œí‘œ(ì ˆëŒ€ì¢Œí‘œ) 
 
 	//------------------------------
-	// ¸í·É 
+	// ëª…ë ¹ 
 	//------------------------------
-	cltOrderDataInfo	clCurOrder;					// ÇöÀç ¼öÇàÇÏ´Â ¸í·É. 
-	cltOrderDataInfo	ReserveOrder;				// ´ÙÀ½ ¼öÇàÇÒ ¸í·É. 
+	cltOrderDataInfo	clCurOrder;					// í˜„ìž¬ ìˆ˜í–‰í•˜ëŠ” ëª…ë ¹. 
+	cltOrderDataInfo	ReserveOrder;				// ë‹¤ìŒ ìˆ˜í–‰í•  ëª…ë ¹. 
 
-	bool				bBusySwitch;   				// ¼öÇàÁßÀÎ ÀÏÀÌ ÀÖ´Â°¡ ? (trueÀÌ¸é false°¡ µÉ¶§ ±îÁö ´Ù¸¥ ÀÏÀÌ ÇÒ´çµÇÁö ¾Ê´Â´Ù.) 
-	SI16				siSubOrder;					// ¼öÇàÁßÀÎ ÀÛ¾÷ÀÇ ¼­ºê ´Ü°è. 
+	bool				bBusySwitch;   				// ìˆ˜í–‰ì¤‘ì¸ ì¼ì´ ìžˆëŠ”ê°€ ? (trueì´ë©´ falseê°€ ë ë•Œ ê¹Œì§€ ë‹¤ë¥¸ ì¼ì´ í• ë‹¹ë˜ì§€ ì•ŠëŠ”ë‹¤.) 
+	SI16				siSubOrder;					// ìˆ˜í–‰ì¤‘ì¸ ìž‘ì—…ì˜ ì„œë¸Œ ë‹¨ê³„. 
 	
 	//----------------------------
-	// ÀÌµ¿ 
+	// ì´ë™ 
 	//----------------------------
-	cltMovePointList	clMovePointList;				// Ä³¸¯ÅÍÀÇ ÀÌµ¿°æ·Î. 
-	SI16				siMoveMapIndex;					// ÀÌµ¿ÇØ °¡¾ßÇÒ °÷ÀÇ ¸Ê ÀÎµ¦½º. 
+	cltMovePointList	clMovePointList;				// ìºë¦­í„°ì˜ ì´ë™ê²½ë¡œ. 
+	SI16				siMoveMapIndex;					// ì´ë™í•´ ê°€ì•¼í•  ê³³ì˜ ë§µ ì¸ë±ìŠ¤. 
 
 	//-----------------------------
-	// ÀåÀÎ Á¤º¸ 
+	// ìž¥ì¸ ì •ë³´ 
 	//-----------------------------
-	SI16				siReservedTopSkillUnique;		// ¼³Á¤ ¿¹¾àµÇ¾î ÀÖ´Â Å¾ ±â¼ú 
+	SI16				siReservedTopSkillUnique;		// ì„¤ì • ì˜ˆì•½ë˜ì–´ ìžˆëŠ” íƒ‘ ê¸°ìˆ  
 public:
 
 	SI16				siAccountStatus; 
@@ -985,26 +985,26 @@ public:
 	
 
 	//---------------------------
-	// Áöµµ 
+	// ì§€ë„ 
 	//---------------------------
-	cltMapCommon*		pclMap;							// Ä³¸¯ÅÍ°¡ È°µ¿ÇÒ Áöµµ 
+	cltMapCommon*		pclMap;							// ìºë¦­í„°ê°€ í™œë™í•  ì§€ë„ 
 
  
 	//-----------------------------
-	// ½ÅºÐ
+	// ì‹ ë¶„
 	//-----------------------------
     SI16				siID;
 	SI16				CharUnique;
 	cltIdentity			clIdentity;
 	SI16				siChildCharUnique;
-	SI16				siSummonIndex;		// ÁÖÀÎ ÀÔÀå¿¡¼­ ÇöÀç ³ª¿ÍÀÖ´Â ¼ÒÈ¯¼öÀÇ À¯´ÏÅ©. 
+	SI16				siSummonIndex;		// ì£¼ì¸ ìž…ìž¥ì—ì„œ í˜„ìž¬ ë‚˜ì™€ìžˆëŠ” ì†Œí™˜ìˆ˜ì˜ ìœ ë‹ˆí¬. 
 
 	//-----------------------------
-	// [¿µÈÆ] ¼öÈ£Á¤·É_090525
+	// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹_090525
 	//-----------------------------
-	SI16				siMySoulGuardUnique;	// ³»°¡ ºÒ·¯³½ ¼öÈ£Á¤·É À¯´ÏÅ©
-	DWORD				clockSoulGuardCoolTime;	// Æ¯¼ö´É·Â ÄðÅ¸ÀÓ(¿©±â ¼³Á¤µÈ ½Ã°£ ÀÌ»óÀÌ µÇ¾î¾ß ´É·ÂÀ» ¾¸)
-	cltSoulGuard*		pclSoulGuard;			// ¼öÈ£Á¤·É
+	SI16				siMySoulGuardUnique;	// ë‚´ê°€ ë¶ˆëŸ¬ë‚¸ ìˆ˜í˜¸ì •ë ¹ ìœ ë‹ˆí¬
+	DWORD				clockSoulGuardCoolTime;	// íŠ¹ìˆ˜ëŠ¥ë ¥ ì¿¨íƒ€ìž„(ì—¬ê¸° ì„¤ì •ëœ ì‹œê°„ ì´ìƒì´ ë˜ì–´ì•¼ ëŠ¥ë ¥ì„ ì”€)
+	cltSoulGuard*		pclSoulGuard;			// ìˆ˜í˜¸ì •ë ¹
 
 	//-----------------------------
 	// []
@@ -1013,7 +1013,7 @@ public:
 	cltCharCurseEffect		m_clCharCurseEffect;
 
 	//--------------------------------
-	// Á¦Á¶¸¦ À§ÇÑ °ø°£ ÀúÀå
+	// ì œì¡°ë¥¼ ìœ„í•œ ê³µê°„ ì €ìž¥
 	//--------------------------------
 #ifdef _SAFE_MEMORY
 	NSafeTArray<SI32, 29>		siInvMakeItemIndex;
@@ -1022,7 +1022,7 @@ public:
 #endif
 
 	//--------------------------------
-	// ÀÎÃ¦Æ®¸¦ À§ÇÑ °ø°£ ÀúÀå
+	// ì¸ì±ˆíŠ¸ë¥¼ ìœ„í•œ ê³µê°„ ì €ìž¥
 	//--------------------------------
 	SI16			siOrgInvEnchantInx;  
 	SI16			siMatInvEnchantInx;
@@ -1033,7 +1033,7 @@ public:
 #endif
 	SI16			siElementType;
 	
-	//À©µµ¿ì ¸ðµå¸¦ À§ÇÑ Æ÷ÀÎÆ® ¾ÆÀÌÅÛ ÀúÀå
+	//ìœˆë„ìš° ëª¨ë“œë¥¼ ìœ„í•œ í¬ì¸íŠ¸ ì•„ì´í…œ ì €ìž¥
 	cltItem			clMouseInvItem;
 	SI16			siMouseInvItem;
 
@@ -1045,20 +1045,20 @@ public:
 #endif
 
 	bool			bGodMode;
-	bool			bOneKill;			// ¿øÅ³¸ðµå
+	bool			bOneKill;			// ì›í‚¬ëª¨ë“œ
 
-	cltCharAddStatusInfo clAddInfo;					// Æ¯¼ö Ä³¸¯ÅÍ¿¡°Ô¸¸ Á¸ÀçÇÏ´Â Á¤º¸µé 
+	cltCharAddStatusInfo clAddInfo;					// íŠ¹ìˆ˜ ìºë¦­í„°ì—ê²Œë§Œ ì¡´ìž¬í•˜ëŠ” ì •ë³´ë“¤ 
 
 	//----------------------------
-	// °ø°Ý ´ë»ó 
+	// ê³µê²© ëŒ€ìƒ 
 	//----------------------------
 	cltAttackTarget	clAttackTarget;
-	SI16 siCurrentAttackType;					// ÇöÀç °ø°Ýµ¿ÀÛ Å¸ÀÔ 
+	SI16 siCurrentAttackType;					// í˜„ìž¬ ê³µê²©ë™ìž‘ íƒ€ìž… 
 
 protected:
 
 	//-----------------------------
-	// ¼Ó¼ºµé 
+	// ì†ì„±ë“¤ 
 	//----------------------------
 	SI32			Atb;
 	SI32			DefenceAtb;
@@ -1069,29 +1069,29 @@ protected:
 
 
 public:
-	cltPersonInfo*			pclCI;					// DB¿¡ ÀúÀåµÇ¾î¾ß Ä³¸¯ÅÍÀÇ Áß¿äÁ¤º¸¸¦ ¸ðÀº °ø°£. 
-	cltParametaBox			clPB;					// Ä³¸¯ÅÍÀÇ Çàµ¿À» Á¦¾îÇÏ´Â ÆÄ¶ó¸ÞÅ¸µéÀÇ Å¬·¡½º. 
+	cltPersonInfo*			pclCI;					// DBì— ì €ìž¥ë˜ì–´ì•¼ ìºë¦­í„°ì˜ ì¤‘ìš”ì •ë³´ë¥¼ ëª¨ì€ ê³µê°„. 
+	cltParametaBox			clPB;					// ìºë¦­í„°ì˜ í–‰ë™ì„ ì œì–´í•˜ëŠ” íŒŒë¼ë©”íƒ€ë“¤ì˜ í´ëž˜ìŠ¤. 
 
 	cltKindInfo*			pclKI;
 	cltGMCommandKindInfo*	pclGMCommandKindInfo;
 
 	//--------------------------
-	// Ä£±¸ Á¤º¸.
-	// cltPersonInfo¿¡¼­ ºÐ¸®
-	// ¸Þ¸ð¸® ´ÜÃà - Æ÷ÀÎÅÍ·Î º¯°æ
+	// ì¹œêµ¬ ì •ë³´.
+	// cltPersonInfoì—ì„œ ë¶„ë¦¬
+	// ë©”ëª¨ë¦¬ ë‹¨ì¶• - í¬ì¸í„°ë¡œ ë³€ê²½
 	//--------------------------
 	//cltFriendInfo	clFriendInfo;
 	cltFriendInfo* pclFriendInfo;
 
 	//_LEON_GUILD
 	//------------------------------------
-	// °³ÀÎº° ±æµå°æÇèÄ¡ ´©Àû °ü·Ã ÀÓ½Ã º¯¼ö
+	// ê°œì¸ë³„ ê¸¸ë“œê²½í—˜ì¹˜ ëˆ„ì  ê´€ë ¨ ìž„ì‹œ ë³€ìˆ˜
 	//-----------------------------------
-    SI32					siExpForMyGuild;		// ±æµå Å»Åð½Ã ÃÊ±âÈ­ ÇÊ¿ä
+    SI32					siExpForMyGuild;		// ê¸¸ë“œ íƒˆí‡´ì‹œ ì´ˆê¸°í™” í•„ìš”
 	//------------------------------------
-	// °³ÀÎº° ±æµåÀÌÀÍ±Ý ´©Àû °ü·Ã ÀÓ½Ã º¯¼ö
+	// ê°œì¸ë³„ ê¸¸ë“œì´ìµê¸ˆ ëˆ„ì  ê´€ë ¨ ìž„ì‹œ ë³€ìˆ˜
 	//-----------------------------------
-    cltMoney				clProfitForMyGuild;		// ±æµå Å»Åð½Ã ÃÊ±âÈ­ ÇÊ¿ä
+    cltMoney				clProfitForMyGuild;		// ê¸¸ë“œ íƒˆí‡´ì‹œ ì´ˆê¸°í™” í•„ìš”
 
 
 	//------------------------------------
@@ -1100,158 +1100,158 @@ public:
 	void SetpclCM(cltCharManager* pclcm);
 
 	//-------------------------------------------------------------
-	// Ãæµ¹ °ü·Ã º¯¼ö. 
+	// ì¶©ëŒ ê´€ë ¨ ë³€ìˆ˜. 
 	//------------------------------------------------------------
-	SI32 			SelfBlock;                   				// ÀÚÃ¼ Ãæµ¹ ¼Ó¼º 
-	DWORD 			Block;                         				// Ãæµ¹ÇÏ´Â ¼Ó¼º 
+	SI32 			SelfBlock;                   				// ìžì²´ ì¶©ëŒ ì†ì„± 
+	DWORD 			Block;                         				// ì¶©ëŒí•˜ëŠ” ì†ì„± 
 
-	BOOL 			SetIDSwitch;                            // À¯´ÖÀ» Áöµµ»ó¿¡ ¼³Á¤Çß´ÂÁö ¿©ºÎ¸¦ ±â¾ïÇÑ´Ù.
+	BOOL 			SetIDSwitch;                            // ìœ ë‹›ì„ ì§€ë„ìƒì— ì„¤ì •í–ˆëŠ”ì§€ ì—¬ë¶€ë¥¼ ê¸°ì–µí•œë‹¤.
 
 	//----------------------------------
-	// Ãâ·Â°ú °ü°èµÈ º¯¼öµé 
+	// ì¶œë ¥ê³¼ ê´€ê³„ëœ ë³€ìˆ˜ë“¤ 
 	//----------------------------------
-	SI16 			Animation;					// ¾î¶² Á¾·ùÀÇ ¾Ö´Ï¸ÞÀÌ¼ÇÀ» ¼öÇàÇÏ´Â°¡?
+	SI16 			Animation;					// ì–´ë–¤ ì¢…ë¥˜ì˜ ì• ë‹ˆë©”ì´ì…˜ì„ ìˆ˜í–‰í•˜ëŠ”ê°€?
 	SI16			HeroAnimation;
-	bool 			bUpdateAnimationSwitch;		// ¾Ö´Ï¸ÞÀÌ¼ÇÀ» °»½ÅÇÒÁö¿©ºÎ¸¦ ¾Ë·ÁÁØ´Ù. 
-	SI16 			Frame;                		// ÇöÀç ¾î´À ´Ü°è¸¦ ¼öÇàÇÏ°í ÀÖ´Â°¡?
+	bool 			bUpdateAnimationSwitch;		// ì• ë‹ˆë©”ì´ì…˜ì„ ê°±ì‹ í• ì§€ì—¬ë¶€ë¥¼ ì•Œë ¤ì¤€ë‹¤. 
+	SI16 			Frame;                		// í˜„ìž¬ ì–´ëŠ ë‹¨ê³„ë¥¼ ìˆ˜í–‰í•˜ê³  ìžˆëŠ”ê°€?
 
-	// Á¤Áö °ü·Ã 
-	SI16 			MaxWaitType;   // ÀÌ À¯´ÖÀÌ Á¤Áö ¾Ö´Ï¸ÞÀÌ¼ÇÀ¸·Î °¡Áú ¼ö ÀÖ´Â ¾Ö´ÏÀÇ °¹¼ö 
-	SI16 			WaitType;       // ÇöÀç ÀÌ À¯´ÖÀÌ ÃëÇÏ°í ÀÖ´Â Á¤Áö ¾Ö´Ï 
+	// ì •ì§€ ê´€ë ¨ 
+	SI16 			MaxWaitType;   // ì´ ìœ ë‹›ì´ ì •ì§€ ì• ë‹ˆë©”ì´ì…˜ìœ¼ë¡œ ê°€ì§ˆ ìˆ˜ ìžˆëŠ” ì• ë‹ˆì˜ ê°¯ìˆ˜ 
+	SI16 			WaitType;       // í˜„ìž¬ ì´ ìœ ë‹›ì´ ì·¨í•˜ê³  ìžˆëŠ” ì •ì§€ ì• ë‹ˆ 
 
 	//----------------------------
-	// ¹æÇâ 
+	// ë°©í–¥ 
 	//----------------------------
-	SI16			siDirection;                     				// ¹æÇâ 
-	SI16			TempDirection;                				// 16¹æÀ§·Î Á¸ÀçÇÏ´Â°¡?
-	SI16			TargetDirection;               				// ¸ñÇ¥ÀÇ ¹æÀ§ 
+	SI16			siDirection;                     				// ë°©í–¥ 
+	SI16			TempDirection;                				// 16ë°©ìœ„ë¡œ ì¡´ìž¬í•˜ëŠ”ê°€?
+	SI16			TargetDirection;               				// ëª©í‘œì˜ ë°©ìœ„ 
 
 	//------------------------------
-	// °ø°Ý°ü·Ã 
+	// ê³µê²©ê´€ë ¨ 
 	//------------------------------
-	DWORD			dwAttackGiveUpDelay;		// °ø°Ý ÃßÀû ½Ã°£.( ÀÌ ½Ã°£À» ¹þ¾î³¯ ¶§±îÁö ½ÇÁ¦·Î °ø°ÝÇÏÁö ¸øÇÏ¸é °ø°Ý Æ÷±â) 
-	DWORD			dwLastAttackClock;			// ¸¶Áö¸· °ø°Ý ¼º°ø ½Ã°£. 
+	DWORD			dwAttackGiveUpDelay;		// ê³µê²© ì¶”ì  ì‹œê°„.( ì´ ì‹œê°„ì„ ë²—ì–´ë‚  ë•Œê¹Œì§€ ì‹¤ì œë¡œ ê³µê²©í•˜ì§€ ëª»í•˜ë©´ ê³µê²© í¬ê¸°) 
+	DWORD			dwLastAttackClock;			// ë§ˆì§€ë§‰ ê³µê²© ì„±ê³µ ì‹œê°„. 
 	DWORD 			dwLastAttackIntervalClock;
-	DWORD			dwLastMagicClock;			// ¸¶Áö¸·À¸·Î °ø°ÝÁß ¸¶¹ýÀ» ±¸ÇöÇÏ·Á°í Çß´ø ½Ã°£. 
+	DWORD			dwLastMagicClock;			// ë§ˆì§€ë§‰ìœ¼ë¡œ ê³µê²©ì¤‘ ë§ˆë²•ì„ êµ¬í˜„í•˜ë ¤ê³  í–ˆë˜ ì‹œê°„. 
 
-	DWORD			dwLastTorpedoClock;			// ¸¶Áö¸·À¸·Î °ø°ÝÁß ¾î·Ú¸¦ ½ò·Á°í Çß´ø ½Ã°£
+	DWORD			dwLastTorpedoClock;			// ë§ˆì§€ë§‰ìœ¼ë¡œ ê³µê²©ì¤‘ ì–´ë¢°ë¥¼ ì ë ¤ê³  í–ˆë˜ ì‹œê°„
 
-	SI16			ActiveWeapon;				// ÇöÀç È°¼ºÈ­µÈ Weapon 1 or 2
-	SI16			ActiveClothes;				// ÇöÀç º¸¿©Áö´Â ¿Ê 
+	SI16			ActiveWeapon;				// í˜„ìž¬ í™œì„±í™”ëœ Weapon 1 or 2
+	SI16			ActiveClothes;				// í˜„ìž¬ ë³´ì—¬ì§€ëŠ” ì˜· 
 	SI16            ActiveHat;
 
 	//---------------------------
-	// ÀÌµ¿
+	// ì´ë™
 	//---------------------------
 	cltCharMoveInfo clMoveInfo;
 
 	//---------------------------
-	// ³ó»ç 
+	// ë†ì‚¬ 
 	//---------------------------
 	SI16 siFarmX, siFarmY;
 
 
 	//---------------------------
-	// Ã¤±¼
+	// ì±„êµ´
 	//---------------------------
 	SI16 siMineX, siMineY;
 
 
 	// -----------
-	// ¾Ö´Ï¸Þ´Ï¼Ç 
+	// ì• ë‹ˆë©”ë‹ˆì…˜ 
 	//------------
 	DWORD		dwAniStartClock;
 	cltAniInfo	clAniInfo;
-	CCharacterDrawing* pclCharDraw;						// Á¶ÇÕÇü Ä³¸¯ÅÍ Ãâ·Â¿ë Å¬·¡½º. 
-	bool		bHitDoneSwitch;							// Å¸°ÝÀÌ ÀÌ¹Ì °¡ÇØÁ³À½. 
+	CCharacterDrawing* pclCharDraw;						// ì¡°í•©í˜• ìºë¦­í„° ì¶œë ¥ìš© í´ëž˜ìŠ¤. 
+	bool		bHitDoneSwitch;							// íƒ€ê²©ì´ ì´ë¯¸ ê°€í•´ì¡ŒìŒ. 
 
 	//------------------------------------
-	// ÇöÀç ¼±ÅÃµÈ ¸¶¹ý 
+	// í˜„ìž¬ ì„ íƒëœ ë§ˆë²• 
 	//------------------------------------
 	SI16	siCurrentMagic;
 	SI08	siCurrentMagicCastType;
 
 	//------------------------------------
-	// ³»ºÎ º¯¼öµé. 
+	// ë‚´ë¶€ ë³€ìˆ˜ë“¤. 
 	//------------------------------------
 	cltInnerStatusInfo		clInnerStatus;
 
 	//------------
-	// Áßµ¶ °ü·Ã 
+	// ì¤‘ë… ê´€ë ¨ 
 	//------------
-	SI16	siPoisonCharUnique;			// ³ª¸¦ Áßµ¶½ÃÅ² Ä³¸¯ÅÍ À¯´ÏÅ©. 
-	DWORD	dwPoisonLastClock;			// Áßµ¶ÀÇ Áö¿¬½Ã°£. 
-	DWORD	dwPoisonStartClock;			// Áßµ¶ ½ÃÀÛ½Ã°£. 
-	SI32	siPoisonPower;				// Áßµ¶ÀÇ °­µµ. 
-	DWORD	dwPoisonCheckClock;			// ÀÏÁ¤½Ã°£°£°Ý¸¶´Ù °Ë»çÇØ¼­ Life¸¦ ÁÙ¿©ÁÖ±âÀ§ÇÑ ÀÓ½Ã ½Ã°£ º¯¼ö 
+	SI16	siPoisonCharUnique;			// ë‚˜ë¥¼ ì¤‘ë…ì‹œí‚¨ ìºë¦­í„° ìœ ë‹ˆí¬. 
+	DWORD	dwPoisonLastClock;			// ì¤‘ë…ì˜ ì§€ì—°ì‹œê°„. 
+	DWORD	dwPoisonStartClock;			// ì¤‘ë… ì‹œìž‘ì‹œê°„. 
+	SI32	siPoisonPower;				// ì¤‘ë…ì˜ ê°•ë„. 
+	DWORD	dwPoisonCheckClock;			// ì¼ì •ì‹œê°„ê°„ê²©ë§ˆë‹¤ ê²€ì‚¬í•´ì„œ Lifeë¥¼ ì¤„ì—¬ì£¼ê¸°ìœ„í•œ ìž„ì‹œ ì‹œê°„ ë³€ìˆ˜ 
 	
 
 	//-------------
-	// ¾óÀ½ °ü·Ã 
+	// ì–¼ìŒ ê´€ë ¨ 
 	//-------------
 	DWORD	dwIceLastClock;
 	DWORD	dwIceStartClock;
 
 	//----------------------
-	// ¾óÀ½¼º º¸½º ¾óÀ½
+	// ì–¼ìŒì„± ë³´ìŠ¤ ì–¼ìŒ
 	//-----------------------
 	DWORD	dwFrozenLastClock;
 	DWORD	dwFrozenStartClock;
 
 
 	//----------------------
-	// ½ºÅÏ
+	// ìŠ¤í„´
 	//-----------------------
 	DWORD	dwStunLastClock;
 	DWORD	dwStunStartClock;
 
 
 	//-------------
-	// °ø°Ý·Â ÀúÇÏ ÀúÁÖ °ü·Ã 
+	// ê³µê²©ë ¥ ì €í•˜ ì €ì£¼ ê´€ë ¨ 
 	//-------------
 	DWORD	dwCurseAttackStartClock;
 	DWORD	dwCurseAttackLastClock;
-	SI32	siCurseAttackPower;			// °­µµ. 
+	SI32	siCurseAttackPower;			// ê°•ë„. 
 
 	//-------------
-	// CRITICAL ÀúÇÏ ÀúÁÖ °ü·Ã 
+	// CRITICAL ì €í•˜ ì €ì£¼ ê´€ë ¨ 
 	//-------------
 	DWORD	dwCurseCriticalStartClock;
 	DWORD	dwCurseCriticalLastClock;
-	SI32	siCurseCriticalPower;		// °­µµ. 
+	SI32	siCurseCriticalPower;		// ê°•ë„. 
 		
 	//-------------
-	// DEFENSE ÀúÇÏ ÀúÁÖ °ü·Ã 
+	// DEFENSE ì €í•˜ ì €ì£¼ ê´€ë ¨ 
 	//-------------
 	DWORD	dwCurseDefenseStartClock;
 	DWORD	dwCurseDefenseLastClock;
-	SI32	siCurseDefensePower;		// °­µµ. 
+	SI32	siCurseDefensePower;		// ê°•ë„. 
 
 	//-------------
-	// MOVESPEED ÀúÇÏ ÀúÁÖ °ü·Ã 
+	// MOVESPEED ì €í•˜ ì €ì£¼ ê´€ë ¨ 
 	//-------------
 	DWORD	dwCurseMovespeedStartClock;
 	DWORD	dwCurseMovespeedLastClock;
-	SI32	siCurseMovespeedPower;		// °­µµ. 
+	SI32	siCurseMovespeedPower;		// ê°•ë„. 
 
 	//-------------
-	// MOVESPEED Áõ°¡ ¹öÇÁ °ü·Ã 
+	// MOVESPEED ì¦ê°€ ë²„í”„ ê´€ë ¨ 
 	//-------------
 	DWORD	dwIncreaseMovespeedStartClock;
 	DWORD	dwIncreaseMovespeedLastClock;
-	SI32	siIncreaseMovespeedPower;		// °­µµ. 
+	SI32	siIncreaseMovespeedPower;		// ê°•ë„. 
 
 	//------------
-	// ¸¶¹ýÀÇ ºÒ °ü·Ã 
+	// ë§ˆë²•ì˜ ë¶ˆ ê´€ë ¨ 
 	//------------
-	SI16	siMagicFireCharUnique;			// ³ª¸¦ ºÒºÙ°ÔÇÑ Ä³¸¯ÅÍ À¯´ÏÅ©
-	DWORD	dwMagicFireLastClock;			// ºÒÀÇ Áö¿¬½Ã°£. 
-	DWORD	dwMagicFireStartClock;			// ºÒ ½ÃÀÛ½Ã°£. 
-	SI32	siMagicFirePower;				// ºÒÀÇ °­µµ. 
-	DWORD	dwMagicFireCheckClock;			// ÀÏÁ¤½Ã°£°£°Ý¸¶´Ù °Ë»çÇØ¼­ Life¸¦ ÁÙ¿©ÁÖ±âÀ§ÇÑ ÀÓ½Ã ½Ã°£ º¯¼ö 
+	SI16	siMagicFireCharUnique;			// ë‚˜ë¥¼ ë¶ˆë¶™ê²Œí•œ ìºë¦­í„° ìœ ë‹ˆí¬
+	DWORD	dwMagicFireLastClock;			// ë¶ˆì˜ ì§€ì—°ì‹œê°„. 
+	DWORD	dwMagicFireStartClock;			// ë¶ˆ ì‹œìž‘ì‹œê°„. 
+	SI32	siMagicFirePower;				// ë¶ˆì˜ ê°•ë„. 
+	DWORD	dwMagicFireCheckClock;			// ì¼ì •ì‹œê°„ê°„ê²©ë§ˆë‹¤ ê²€ì‚¬í•´ì„œ Lifeë¥¼ ì¤„ì—¬ì£¼ê¸°ìœ„í•œ ìž„ì‹œ ì‹œê°„ ë³€ìˆ˜ 
 
 	//-------------
-	// DRAIN °ü·Ã 
+	// DRAIN ê´€ë ¨ 
 	//-------------
 	bool	bDrainSwitch;
 	SI16	siDrainFrame;
@@ -1259,84 +1259,84 @@ public:
 	UI32	uiStaminaFrame;
 	
 	//--------------
-	// ÇÇ°Ý
+	// í”¼ê²©
 	//--------------
-	bool bHitSwitch;		// ÇÇ°Ý ÁßÀÎÁö ¿©ºÎ. 
+	bool bHitSwitch;		// í”¼ê²© ì¤‘ì¸ì§€ ì—¬ë¶€. 
 
 	//-------------------
-	// ÀüÀï 
+	// ì „ìŸ 
 	//-------------------
-	SI32	siWarEnemyKillNumber;	// ÀüÀï¿¡¼­ Ã³Ä¡ÇÑ ÀûÀÇ¼ö. 
-	SI32	siWarKilledNumber;		// ÀüÀïÁß »ç¸ÁÇÑ È½¼ö. 
-	SI16	siBlackArmyWarMapIndex; // ÈæÀÇ±º´Ü ÀüÀï¸Ê ÀÎµ¦½º
+	SI32	siWarEnemyKillNumber;	// ì „ìŸì—ì„œ ì²˜ì¹˜í•œ ì ì˜ìˆ˜. 
+	SI32	siWarKilledNumber;		// ì „ìŸì¤‘ ì‚¬ë§í•œ íšŸìˆ˜. 
+	SI16	siBlackArmyWarMapIndex; // í‘ì˜êµ°ë‹¨ ì „ìŸë§µ ì¸ë±ìŠ¤
 
 	//-------------------
-	// ÈæÀÇ±º´Ü ÀüÀï 
+	// í‘ì˜êµ°ë‹¨ ì „ìŸ 
 	//-------------------
-	SI32	siBlackWarEnemyKillNumber;	// ÀüÀï¿¡¼­ Ã³Ä¡ÇÑ ÀûÀÇ¼ö. 
-	SI32	siBlackWarKilledNumber;		// ÀüÀïÁß »ç¸ÁÇÑ È½¼ö. 
-	SI32	siBlackWarEnemyKillScore;			// [Ãß°¡ : È²Áø¼º 2008. 1. 21 => ÀüÀï¿¡¼­ Ã³Ä¡ÇÑ ÀûÀÇ Á¡¼ö.]
-	SI32	siBlackWarEnemyKillVillageScore;	// [Ãß°¡ : È²Áø¼º 2008. 1. 23 => ÀüÀï¿¡¼­ Ã³Ä¡ÇÑ Àû¿¡ ÇØ´çÇÏ´Â ³» ¸¶À» Á¡¼ö.]
+	SI32	siBlackWarEnemyKillNumber;	// ì „ìŸì—ì„œ ì²˜ì¹˜í•œ ì ì˜ìˆ˜. 
+	SI32	siBlackWarKilledNumber;		// ì „ìŸì¤‘ ì‚¬ë§í•œ íšŸìˆ˜. 
+	SI32	siBlackWarEnemyKillScore;			// [ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 21 => ì „ìŸì—ì„œ ì²˜ì¹˜í•œ ì ì˜ ì ìˆ˜.]
+	SI32	siBlackWarEnemyKillVillageScore;	// [ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 23 => ì „ìŸì—ì„œ ì²˜ì¹˜í•œ ì ì— í•´ë‹¹í•˜ëŠ” ë‚´ ë§ˆì„ ì ìˆ˜.]
 
 	
 	//------------------------------------
-	// ¸ðÈÄ¸ðÈÄ ÀÌº¥Æ®
+	// ëª¨í›„ëª¨í›„ ì´ë²¤íŠ¸
 	//------------------------------------
-//	SI08	siMofuMofuEventField;		// ¸ðÈÄ¸ðÈÄ ÀÌº¥Æ® ÁøÇà ¿©ºÎ - ¸ðÈÄº´»ç¸¦ ÅëÇØ µé¾î°£ ÇÊµå¹øÈ£
+//	SI08	siMofuMofuEventField;		// ëª¨í›„ëª¨í›„ ì´ë²¤íŠ¸ ì§„í–‰ ì—¬ë¶€ - ëª¨í›„ë³‘ì‚¬ë¥¼ í†µí•´ ë“¤ì–´ê°„ í•„ë“œë²ˆí˜¸
 
 	//------------------------------------
-	// Âò
+	// ì°œ
 	//------------------------------------
 	cltJim	clJim;
 
 	//------------------------------------
-	// ÆÄÆ¼ ÀÎµ¦½º.
+	// íŒŒí‹° ì¸ë±ìŠ¤.
 	//------------------------------------
 	SI16 siPartyIndex;
 	
 	//------------------------------------
-	// ¸¸µé¾îÁø ÇÁ·¹ÀÓ
+	// ë§Œë“¤ì–´ì§„ í”„ë ˆìž„
 	//------------------------------------
 	DWORD dwMakeFrame;
 
 	//-------------------------------------
-	// ¼±°ø ¹æ¾î ¿©ºÎ. 
+	// ì„ ê³µ ë°©ì–´ ì—¬ë¶€. 
 	//-------------------------------------
 	bool bNoFirstAttackSwitch;
 	
 	//-------------------------------------
-	// ICE ¹æ¾î ¿©ºÎ. 
+	// ICE ë°©ì–´ ì—¬ë¶€. 
 	//-------------------------------------
 	bool bNoIceAttackSwitch;
 
 	//-------------------------------------
-	// ÇÏÆ® ÀÌÆåÆ® ¿©ºÎ.  ( Å¬¶óÀÌ¾ðÆ®¿¡¼­¸¸ À¯È¿ÇÏ°Ô ¾²ÀÎ´Ù. ¼­¹ö¿¡¼± BUF_LOVEPOWER, BUF_FRIENDSHIP µÎ°³°¡ Áßº¹µÈ °æ¿ìÀÌ´Ù )
+	// í•˜íŠ¸ ì´íŽ™íŠ¸ ì—¬ë¶€.  ( í´ë¼ì´ì–¸íŠ¸ì—ì„œë§Œ ìœ íš¨í•˜ê²Œ ì“°ì¸ë‹¤. ì„œë²„ì—ì„  BUF_LOVEPOWER, BUF_FRIENDSHIP ë‘ê°œê°€ ì¤‘ë³µëœ ê²½ìš°ì´ë‹¤ )
 	//-------------------------------------
 	bool bHeartEffectSwitch;
 
 	//-------------------------------------
-	// ³×ÀÙ Å¬·Î¹ö ¿©ºÎ.  ( Å¬¶óÀÌ¾ðÆ®¿¡¼­¸¸ À¯È¿ÇÏ°Ô ¾²ÀÎ´Ù. ¼­¹ö¿¡¼± BUF_FOURLEAF )
+	// ë„¤ìžŽ í´ë¡œë²„ ì—¬ë¶€.  ( í´ë¼ì´ì–¸íŠ¸ì—ì„œë§Œ ìœ íš¨í•˜ê²Œ ì“°ì¸ë‹¤. ì„œë²„ì—ì„  BUF_FOURLEAF )
 	//-------------------------------------
 	bool bFourLeafSwitch;
 
 	//-------------------------------------
-	// »ç¸Á½Ã »ç¿ëµÇ´Â º¯¼ö. 
+	// ì‚¬ë§ì‹œ ì‚¬ìš©ë˜ëŠ” ë³€ìˆ˜. 
 	//-------------------------------------
 	bool	bDyingSwitch;
 
 	//----------------------------
-	// °³ÀÎ»óÁ¡ µ¥ÀÌÅÍ 
+	// ê°œì¸ìƒì  ë°ì´í„° 
 	//----------------------------
-	bool bPersonalShopSwitch;	// °³ÀÎ»óÁ¡ÀÌ ¿­·Á ÀÖ´Â°¡?
-	bool bPremiumPersonalShop;	// ÇÁ¸®¹Ì¾ö °³ÀÎ »óÁ¡ÀÎ°¡?
+	bool bPersonalShopSwitch;	// ê°œì¸ìƒì ì´ ì—´ë ¤ ìžˆëŠ”ê°€?
+	bool bPremiumPersonalShop;	// í”„ë¦¬ë¯¸ì—„ ê°œì¸ ìƒì ì¸ê°€?
 
 	//----------------------------
-	// ¼ö¸®ÀÇ·Ú µ¥ÀÌÅÍ
+	// ìˆ˜ë¦¬ì˜ë¢° ë°ì´í„°
 	//----------------------------
-	bool bRepairShopSwitch;		// ¼ö¸®ÀÇ·Ú°¡ ¼³Á¤µÇ¾î ÀÖ´Â°¡?
+	bool bRepairShopSwitch;		// ìˆ˜ë¦¬ì˜ë¢°ê°€ ì„¤ì •ë˜ì–´ ìžˆëŠ”ê°€?
 
 	//----------------------------
-	// ÇöÀç Á¦Á¶ÁßÀÎ°¡ 
+	// í˜„ìž¬ ì œì¡°ì¤‘ì¸ê°€ 
 	//----------------------------
 	SI08 siPersonalMakeItemType;
 
@@ -1345,32 +1345,32 @@ public:
 
 	bool bPersonalEnchantItemSwitch;
 
-	//ÇØÇÇºó ÀÌº¥Æ® ÁßÀÎ°¡
+	//í•´í”¼ë¹ˆ ì´ë²¤íŠ¸ ì¤‘ì¸ê°€
 	bool bHappyBean;
 
 	//-------------------------------------
-	// ³×ÀÙ Å¬·Î¹ö ¿©ºÎ.  ( Å¬¶óÀÌ¾ðÆ®¿¡¼­¸¸ À¯È¿ÇÏ°Ô ¾²ÀÎ´Ù. ¼­¹ö¿¡¼± BUF_FOURLEAF )
+	// ë„¤ìžŽ í´ë¡œë²„ ì—¬ë¶€.  ( í´ë¼ì´ì–¸íŠ¸ì—ì„œë§Œ ìœ íš¨í•˜ê²Œ ì“°ì¸ë‹¤. ì„œë²„ì—ì„  BUF_FOURLEAF )
 	//-------------------------------------
 	bool bfarmminingSwitch;
 	
-	// ÇöÀç ·¹º§¾÷À» ÇØ¼­ ·¹º§¾÷ µ¿ÀÛÀÎ°¡
+	// í˜„ìž¬ ë ˆë²¨ì—…ì„ í•´ì„œ ë ˆë²¨ì—… ë™ìž‘ì¸ê°€
 	bool bLevelUpDrawSwitch;
 
-	// [Áø¼º] ¹öÇÁ ·ê·¿ ÀÛµ¿ÁßÀÎ°¡? => 2008-6-10
+	// [ì§„ì„±] ë²„í”„ ë£°ë › ìž‘ë™ì¤‘ì¸ê°€? => 2008-6-10
 	bool bBuffRouletteSwitch;
 
 	//-------------------------------------	
-	// [Áø¼º] ¿¤¸¯¼­.
+	// [ì§„ì„±] ì—˜ë¦­ì„œ.
 	//-------------------------------------
 	bool bElixirSwitch;
 
-	// [¼º¿õ] PVP½ÃÀÛ Á÷Àü ¸Ó¸®À§¿¡ Ä«¿îÆ® ÀÌ¹ÌÁö¸¦ ±×¸°´Ù.
+	// [ì„±ì›…] PVPì‹œìž‘ ì§ì „ ë¨¸ë¦¬ìœ„ì— ì¹´ìš´íŠ¸ ì´ë¯¸ì§€ë¥¼ ê·¸ë¦°ë‹¤.
 	bool bPvpCountDown;
 
-	// [¼º¿õ] ¶óÄïÀÌº¥Æ® ½ÃÀÛ Àü¿¡ ¸Ó¸®À§¿¡ Ä«¿îÆ® ÀÌ¹ÌÁö¸¦ ±×¸°´Ù
+	// [ì„±ì›…] ë¼ì¿¤ì´ë²¤íŠ¸ ì‹œìž‘ ì „ì— ë¨¸ë¦¬ìœ„ì— ì¹´ìš´íŠ¸ ì´ë¯¸ì§€ë¥¼ ê·¸ë¦°ë‹¤
 	bool bRacoonDodgeEventCountDown;
 
-	// [Áö¿¬] º¹ºÒº¹ ÀÌº¥Æ® : ±×·¡ÇÈ ¸®¼Ò½º Ãâ·Â : 5ÃÊ Ä«¿îÆ®
+	// [ì§€ì—°] ë³µë¶ˆë³µ ì´ë²¤íŠ¸ : ê·¸ëž˜í”½ ë¦¬ì†ŒìŠ¤ ì¶œë ¥ : 5ì´ˆ ì¹´ìš´íŠ¸
 	bool	bBBBEvent_5SecCountDownFlag;
 	DWORD	siBBBEvent_5SecCountDown;
 
@@ -1385,74 +1385,74 @@ public:
 	SI16	siBBBEvent_TotalStageClearResultImageIndex;
 
 	//-------------------------------------
-	// º¯½Å¹öÇÁ Ä³¸¯ÅÍ KIND.  ( Å¬¶óÀÌ¾ðÆ®¿¡¼­¸¸ À¯È¿ÇÏ°Ô ¾²ÀÎ´Ù. ¼­¹ö¿¡¼± BUF_TRANSFORM )
+	// ë³€ì‹ ë²„í”„ ìºë¦­í„° KIND.  ( í´ë¼ì´ì–¸íŠ¸ì—ì„œë§Œ ìœ íš¨í•˜ê²Œ ì“°ì¸ë‹¤. ì„œë²„ì—ì„  BUF_TRANSFORM )
 	//-------------------------------------
 	SI16 siBufTransformKind;
 
 	//--------------------------
-	// ¹èÆ²·Î¾â ÆÄ¿ö¾÷ ¸ðµå »óÅÂ ÀÎÁö
+	// ë°°í‹€ë¡œì–„ íŒŒì›Œì—… ëª¨ë“œ ìƒíƒœ ì¸ì§€
 	//--------------------------
 	bool	bBattleRoyalPowerupMode;
 
 	//-------------------------------------------------
-	// ¼ÒÈ¯¼ö ¹× »ç¿ëÀÚ°£ ÄÁÆ®·Ñ // Server¿¡¼± ¼±ÅÃ Ä³¸¯ÅÍUnique , Client¿¡¼± 1ÀÏ ¶§´Â Ä³¸¯ÅÍ , ¾Æ´Ï¸é ¼ÒÈ¯¼ö Unique
+	// ì†Œí™˜ìˆ˜ ë° ì‚¬ìš©ìžê°„ ì»¨íŠ¸ë¡¤ // Serverì—ì„  ì„ íƒ ìºë¦­í„°Unique , Clientì—ì„  1ì¼ ë•ŒëŠ” ìºë¦­í„° , ì•„ë‹ˆë©´ ì†Œí™˜ìˆ˜ Unique
 	//-----------------------------------------------
 	SI16 siSelectedCharIndex;
 
-	//[Áø¼º] ÇÁ·Î¸ðÅÍ.
-	bool bCellularPhoneAuth;	//[Áø¼º] ÇÚµåÆù ÀÎÁõ ¿©ºÎ.
-	bool bIsPromoter;			//[Áø¼º] ÇÁ·Î¸ðÅÍ°¡ ÀÖ´Â°¡?
+	//[ì§„ì„±] í”„ë¡œëª¨í„°.
+	bool bCellularPhoneAuth;	//[ì§„ì„±] í•¸ë“œí° ì¸ì¦ ì—¬ë¶€.
+	bool bIsPromoter;			//[ì§„ì„±] í”„ë¡œëª¨í„°ê°€ ìžˆëŠ”ê°€?
 	
-	//KHY - 1220 - º¯½Å½Ã½ºÅÛ.
+	//KHY - 1220 - ë³€ì‹ ì‹œìŠ¤í…œ.
 	//-------------------------------------
-	// Ä³¸¯ÅÍ º¯½Å½Ã ÇÊ¿äÇÑ Á¤º¸.
+	// ìºë¦­í„° ë³€ì‹ ì‹œ í•„ìš”í•œ ì •ë³´.
 	//-------------------------------------
 	cltTransFormInfo clTransFormInfo;
 	//-------------------------------------
-	// ÄÉ¸¯ÅÍ ¿É¼Ç
+	// ì¼€ë¦­í„° ì˜µì…˜
 	//-------------------------------------
 	cltPCharOptionInfo	clCharOption;
-	// [Ãß°¡ : È²Áø¼º 2008. 1. 14 => ÀÚ½ÅÀÇ ±æµå°¡ ÃÖ°­ÀÎ°¡.]
+	// [ì¶”ê°€ : í™©ì§„ì„± 2008. 1. 14 => ìžì‹ ì˜ ê¸¸ë“œê°€ ìµœê°•ì¸ê°€.]
 	UI32 uiBestGuild;
 	//-------------------------------------------------------
-	// pvp¸¦ ÇÒ »ó´ë¹æ Unique (DB¿¡ ÀúÀåÇÏÁö ¾Ê´Â´Ù.)
+	// pvpë¥¼ í•  ìƒëŒ€ë°© Unique (DBì— ì €ìž¥í•˜ì§€ ì•ŠëŠ”ë‹¤.)
 	SI16 siEnemUnique	;
-	// pvp¸¦ ±â´Ù¸± ½Ã°£ (DB¿¡ ÀúÀåÇÏÁö ¾Ê´Â´Ù.)
+	// pvpë¥¼ ê¸°ë‹¤ë¦´ ì‹œê°„ (DBì— ì €ìž¥í•˜ì§€ ì•ŠëŠ”ë‹¤.)
 	DWORD siPVPWaitTime	;
-	// pvp¸¦ ±â´Ù¸± µ¿¾È »ó´ë¹æÀÇ ID¸¦ ÀúÀåÇØµÐ´Ù. (DB¿¡ ÀúÀåÇÏÁö ¾Ê´Â´Ù.)
+	// pvpë¥¼ ê¸°ë‹¤ë¦´ ë™ì•ˆ ìƒëŒ€ë°©ì˜ IDë¥¼ ì €ìž¥í•´ë‘”ë‹¤. (DBì— ì €ìž¥í•˜ì§€ ì•ŠëŠ”ë‹¤.)
 	SI16 siPVPWaitRequestId	;
 	SI16 siPVPWaitAcceptId	;
-	// PVP °á°ú
-	bool siPVPWin			;	// ½Â¸®
-	bool siPVPLose			;	// ÆÐ¹è
-	bool siPVPDraw			;	// ºñ±è
+	// PVP ê²°ê³¼
+	bool siPVPWin			;	// ìŠ¹ë¦¬
+	bool siPVPLose			;	// íŒ¨ë°°
+	bool siPVPDraw			;	// ë¹„ê¹€
 	//-------------------------------------	
-	// [¼º¿õ] ÇöÁ¦ PVP ½Î¿ì´Â ½Ã°£
+	// [ì„±ì›…] í˜„ì œ PVP ì‹¸ìš°ëŠ” ì‹œê°„
 	//-------------------------------------
 	DWORD	siPVPTime	;
-	// pvp³¡³­½Ã°£ ½Ã°£ (DB¿¡ ÀúÀåÇÏÁö ¾Ê´Â´Ù.)
+	// pvpëë‚œì‹œê°„ ì‹œê°„ (DBì— ì €ìž¥í•˜ì§€ ì•ŠëŠ”ë‹¤.)
 	DWORD siPVPEndTime	;
-	// [¼º¿õ] PVP¸®±×¶ó¼­ ¸Ó¸®À§¿¡ ±×¸°´Ù.
+	// [ì„±ì›…] PVPë¦¬ê·¸ë¼ì„œ ë¨¸ë¦¬ìœ„ì— ê·¸ë¦°ë‹¤.
 	bool bPvpLeague;
 	cltPVP_LeagueInfo*	pclPVP_LeagueInfo;
-	// ¹ß·»Å¸ÀÎµ¥ÀÌ ÀÌº¥Æ®¸¦ À§ÇØ ÀÚ½ÅÀÌ ¼Ö·ÎÀÎÁö Ä¿ÇÃÀÎÁö ´ë´äÇÑ ½Ã°£.
+	// ë°œë Œíƒ€ì¸ë°ì´ ì´ë²¤íŠ¸ë¥¼ ìœ„í•´ ìžì‹ ì´ ì†”ë¡œì¸ì§€ ì»¤í”Œì¸ì§€ ëŒ€ë‹µí•œ ì‹œê°„.
 	DWORD dwValentineAnswerTime	;
 	//-------------------------------------------------------
 
-	CMarriage*			pclMarriage;	// °áÈ¥
-	CFamily*			pclFamily;		// °¡Á·Á¤º¸
+	CMarriage*			pclMarriage;	// ê²°í˜¼
+	CFamily*			pclFamily;		// ê°€ì¡±ì •ë³´
 
 
-	//  [8/11/2009 Á¾È£_GAWIBAWIBO] °¡À§¹ÙÀ§º¸ ¿¬½Â ´©Àû Ä«¿îÆ®
+	//  [8/11/2009 ì¢…í˜¸_GAWIBAWIBO] ê°€ìœ„ë°”ìœ„ë³´ ì—°ìŠ¹ ëˆ„ì  ì¹´ìš´íŠ¸
 	SI08				m_siGawiBawiBoCount;		
 
 	cltValentineWarInfo*	pclValentineWar	;
 
-	// ¶óÄïÀÌº¥Æ® ½ÃÀÛ Àü¿¡ ±â´Ù¸®´Â 5ÃÊ (DB¿¡ ÀúÀåÇÏÁö ¾Ê´Â´Ù.)
+	// ë¼ì¿¤ì´ë²¤íŠ¸ ì‹œìž‘ ì „ì— ê¸°ë‹¤ë¦¬ëŠ” 5ì´ˆ (DBì— ì €ìž¥í•˜ì§€ ì•ŠëŠ”ë‹¤.)
 	DWORD siRacoonDodgeWaitTime	;//Switch_10MonthEvent_RacoonDodge
 
 	//------------------------
-	// Äí¼Ç Ãâ·Â °ü·Ã
+	// ì¿ ì…˜ ì¶œë ¥ ê´€ë ¨
 	//------------------------
 	SI32 bHaveCushion;
 
@@ -1461,7 +1461,7 @@ public:
 	//-------------------------------------
 //protected:
 	//------------------------------------
-	// ¿î¿µÀÚ ±ÇÇÑ µî±Þ. 
+	// ìš´ì˜ìž ê¶Œí•œ ë“±ê¸‰. 
 	//------------------------------------
 	SI16 siGameMasterLevel;
 #ifdef _SAFE_MEMORY
@@ -1473,7 +1473,7 @@ public:
 	SI16 siWennyOldMan ;
 
 	//-----------------------------
-	// ÇÇ°Ý°ü·Ã 
+	// í”¼ê²©ê´€ë ¨ 
 	//-----------------------------
 	cltBeHitInfo	clBeHitInfo;
 
@@ -1481,10 +1481,10 @@ public:
 	cltCharCommonSimpleVary clCommonSimpleVary;
 
 	SI16	m_siSetItemType;
-	SI16	m_siSetItemStep;	//[Áø¼º] ¼ÂÆ® ¾ÆÀÌÅÛÀÇ ´Ü°è. 2008-11-12
+	SI16	m_siSetItemStep;	//[ì§„ì„±] ì…‹íŠ¸ ì•„ì´í…œì˜ ë‹¨ê³„. 2008-11-12
 
 	SI16	m_siSetItemType2;
-	SI16	m_siSetItemStep2;	//[Áø¼º] 2¹øÂ° ¼ÂÆ® ¾ÆÀÌÅÛÀÇ ´Ü°è. 2008-11-12
+	SI16	m_siSetItemStep2;	//[ì§„ì„±] 2ë²ˆì§¸ ì…‹íŠ¸ ì•„ì´í…œì˜ ë‹¨ê³„. 2008-11-12
 
 	SI16	m_siSetItemType3;
 	SI16	m_siSetItemStep3;	
@@ -1496,43 +1496,43 @@ public:
 	SI16	m_siSetItemStep5;	
 
 	//-----------------------------
-	// ¼±°Å½Ã½ºÅÛ
+	// ì„ ê±°ì‹œìŠ¤í…œ
 	//-----------------------------
-	bool	bIsElectionStump;						// [¿µÈÆ] ¼±°Å½Ã½ºÅÛ : ¼±°ÅÀ¯¼¼ ÁøÇàÁßÀÎ°¡?
-	TCHAR	szCandidate[ Const_Max_Candidate ];		// ÁöÁö ÈÄº¸ÀÚ ÀÌ¸§
-	TCHAR	szMaintenance[ Const_Max_Maintenance ];	// ÁöÁöÀÌÀ¯
+	bool	bIsElectionStump;						// [ì˜í›ˆ] ì„ ê±°ì‹œìŠ¤í…œ : ì„ ê±°ìœ ì„¸ ì§„í–‰ì¤‘ì¸ê°€?
+	TCHAR	szCandidate[ Const_Max_Candidate ];		// ì§€ì§€ í›„ë³´ìž ì´ë¦„
+	TCHAR	szMaintenance[ Const_Max_Maintenance ];	// ì§€ì§€ì´ìœ 
 
-	// KHY - 0404 - Àåºñ ÀåÂø, Å»Âø ¿©ºÎ È®ÀÎ°ª. - ¾ÆÁ÷Àº »ý¸í·Â°ú ¸¶³ª¸¸ ¾²ÀÚ.
-	//SI16 ChangeEquipAbility ;  // Àåºñ ÀåÂø, Å»Âø ¿©ºÎ È®ÀÎ  - °ªÀº ÀåÂøÅ»ÂøµÈ ÀåºñÀÇ À§Ä¡´Ù.	
+	// KHY - 0404 - ìž¥ë¹„ ìž¥ì°©, íƒˆì°© ì—¬ë¶€ í™•ì¸ê°’. - ì•„ì§ì€ ìƒëª…ë ¥ê³¼ ë§ˆë‚˜ë§Œ ì“°ìž.
+	//SI16 ChangeEquipAbility ;  // ìž¥ë¹„ ìž¥ì°©, íƒˆì°© ì—¬ë¶€ í™•ì¸  - ê°’ì€ ìž¥ì°©íƒˆì°©ëœ ìž¥ë¹„ì˜ ìœ„ì¹˜ë‹¤.	
 
-	// cltPersonInfo¿¡¼­ ¿Å±è. - by LEEKH 2008-09-03
-	cltSpaceBox*			pclSpaceBoxItem;		// ¾ÆÀÌÅÛ º¸À¯ µî°ú °ü·ÃµÈ Á¤º¸.
-	cltTreasureBox*			pclTreasureBoxItem;		// ¾ÆÀÌÅÛ º¸À¯ µî°ú °ü·ÃµÈ Á¤º¸.
+	// cltPersonInfoì—ì„œ ì˜®ê¹€. - by LEEKH 2008-09-03
+	cltSpaceBox*			pclSpaceBoxItem;		// ì•„ì´í…œ ë³´ìœ  ë“±ê³¼ ê´€ë ¨ëœ ì •ë³´.
+	cltTreasureBox*			pclTreasureBoxItem;		// ì•„ì´í…œ ë³´ìœ  ë“±ê³¼ ê´€ë ¨ëœ ì •ë³´.
 
-	cltElixir*				pcltElixir;				//[Áø¼º] ¿¤¸¯¼­.
+	cltElixir*				pcltElixir;				//[ì§„ì„±] ì—˜ë¦­ì„œ.
 
 	//-----------------------------
-	// ¹öÇÁ¸¶¹ý°ü·Ã
+	// ë²„í”„ë§ˆë²•ê´€ë ¨
 	//-----------------------------
 	CNMagicBufMgr			m_clMagicBufMgr;
 
-	//[Áø¼º] µµ¿ì¹Ì. ÇÏ·ç Áú¹®ÇÑ È½¼ö¸¦ ÀúÀå.
+	//[ì§„ì„±] ë„ìš°ë¯¸. í•˜ë£¨ ì§ˆë¬¸í•œ íšŸìˆ˜ë¥¼ ì €ìž¥.
 	UI08					m_uiDailyQuestionCount;
 
 	//-----------------------------
-	// Ã¤ÆÃºí·° °ü·Ã
+	// ì±„íŒ…ë¸”ëŸ­ ê´€ë ¨
 	//-----------------------------
-	SYSTEMTIME				m_stMuteTime;			// Ã¤ÆÃ ºí·° ½Ã°£
+	SYSTEMTIME				m_stMuteTime;			// ì±„íŒ… ë¸”ëŸ­ ì‹œê°„
 
 	//-----------------------------
-	// ¹«±â¼úÀÇ ´ÞÀÎ - ¿¥ºí·½
+	// ë¬´ê¸°ìˆ ì˜ ë‹¬ì¸ - ì— ë¸”ë ˜
 	//-----------------------------
 	UI08					m_uiWeaponSkillMasterEmblem;
 
-	// ÇÇ·Î¹æÁö »óÅÂ
+	// í”¼ë¡œë°©ì§€ ìƒíƒœ
 	enum { TIRED_STATUS_NORMAL = 0, TIRED_STATUS_LITTLE_TIRED, TIRED_STATUS_MUCH_TIRED };
 
-	// ÇÇ·Î¹æÁö ½Ã°£ »óÅÂ °æ°í °ª.
+	// í”¼ë¡œë°©ì§€ ì‹œê°„ ìƒíƒœ ê²½ê³  ê°’.
 	enum { TIRED_NOTICE_1_HOUR = 1, TIRED_NOTICE_2_HOUR, TIRED_NOTICE_2_5_HOUR,TIRED_NOTICE_3_HOUR,
 		TIRED_NOTICE_3_5_HOUR,TIRED_NOTICE_4_HOUR ,TIRED_NOTICE_4_5_HOUR,TIRED_NOTICE_5_HOUR,TIRED_NOTICE_5_OVER_HOUR};
 
@@ -1542,7 +1542,7 @@ public:
 	//------------------------------------
 	virtual void CalculateRealXY(){};
 	virtual BOOL SetNeighbour(){return FALSE;}
-	//virtual void SetNewSelectedSwitch(bool mode){}; //[¿µÁø] ³í¸®ÀûÀ¸·Î Ä¿¸Õ¿¡´Â ÇÊ¿ä°¡ ¾ø´Ù´Â ÆÇ´ÜÇÏ¿¡ °ú°¨È÷ ¾ø¾Ú
+	//virtual void SetNewSelectedSwitch(bool mode){}; //[ì˜ì§„] ë…¼ë¦¬ì ìœ¼ë¡œ ì»¤ë¨¼ì—ëŠ” í•„ìš”ê°€ ì—†ë‹¤ëŠ” íŒë‹¨í•˜ì— ê³¼ê°ížˆ ì—†ì•°
 	virtual void InitWarpInfo(){}
 	virtual void SetWarpInfo(const cltWarpInfo* pclCharWarpInfo, SI32 warpunique){}
 	virtual void SetWarpToVillage(cltMapManager* pclmapmanager, SI16 villageunique, SI32 warpunique){}
@@ -1598,7 +1598,7 @@ public:
 	virtual bool SetMakeDelayDraw(DWORD delayclock){return false;}
 	virtual void CellAction(){};
 	virtual void DoQuestCheckAndAction(SI32 questclearcond){}
-	virtual void FogAction(){}		// Æ÷±×°ü·Ã
+	virtual void FogAction(){}		// í¬ê·¸ê´€ë ¨
 	virtual void AddKillMonsterNum(){}	//
 
 	cltCharCommon();
@@ -1607,7 +1607,7 @@ public:
 	void CharInit(SI32 id, SI32 charunique, SI32 childcharunique, SI32 summonindex, SI32 dir, cltMapCommon* pclmap, 
 		cltIdentity* pclidentityinfo, cltPersonInfo* pclUserCharInfo, cltInnerStatusInfo* pclInnerStatus, SI16 mySoulGuardUnique);
 
-	void SetInfo();		// Ä³¸¯ÅÍ°¡ »ý¼ºµÇ¾úÀ½À» ¾Ë¸°´Ù. 
+	void SetInfo();		// ìºë¦­í„°ê°€ ìƒì„±ë˜ì—ˆìŒì„ ì•Œë¦°ë‹¤. 
 
 	SI32 GetCharUnique()const;
 	void SetCharUnique(SI32 unique);
@@ -1624,21 +1624,21 @@ public:
 	void  SetX(SI32 x);
 	void  SetY(SI32 y);
 
-	SI32 GetKind()const;		// Á¾·ù¸¦ µ¹·ÁÁØ´Ù.
+	SI32 GetKind()const;		// ì¢…ë¥˜ë¥¼ ëŒë ¤ì¤€ë‹¤.
 	void SetKind(SI32 kind);
-	cltKindInfo* GetKindInfo(bool bForDraw = false);	// KindInfo Á¤º¸¸¦ µ¹·ÁÁØ´Ù - º¯½Å ÈÄ¿¡´Â º¯½ÅµÈ Ä³¸¯ÅÍÀÇ Á¤º¸°¡ ¹ÝÈ¯µÈ´Ù. - by LEEKH 2007.12.24
-														// ¿Ü°üº¯°æ ¹öÇÁ¸¦ À§ÇÑ º¯¼ö Ãß°¡ - by LEEKH 2008-09-10
+	cltKindInfo* GetKindInfo(bool bForDraw = false);	// KindInfo ì •ë³´ë¥¼ ëŒë ¤ì¤€ë‹¤ - ë³€ì‹  í›„ì—ëŠ” ë³€ì‹ ëœ ìºë¦­í„°ì˜ ì •ë³´ê°€ ë°˜í™˜ëœë‹¤. - by LEEKH 2007.12.24
+														// ì™¸ê´€ë³€ê²½ ë²„í”„ë¥¼ ìœ„í•œ ë³€ìˆ˜ ì¶”ê°€ - by LEEKH 2008-09-10
 
-	SI32 GetMapIndex()const;			// ¸Ê ÀÎµ¦½º¸¦ ¾ò¾î¿Â´Ù. 
-	void SetMapIndex(SI32 index);		// ¸Ê ÀÎµ¦½º¸¦ ¼³Á¤ÇÑ´Ù.  
+	SI32 GetMapIndex()const;			// ë§µ ì¸ë±ìŠ¤ë¥¼ ì–»ì–´ì˜¨ë‹¤. 
+	void SetMapIndex(SI32 index);		// ë§µ ì¸ë±ìŠ¤ë¥¼ ì„¤ì •í•œë‹¤.  
 
-	SI32 GetCurrentVillageUnique();		// PersonÀÌ ÇöÀç À§Ä¡ÇÑ ¸¶À»ÀÇ Unique¸¦ ±¸ÇÑ´Ù. 
-	SI32 GetHuntVillageUnique();		// PersonÀÌ ÇöÀç À§Ä¡ÇÑ ¼ö·ÆÀåÀÌ ÀÖ´Â ¸¶À»ÀÇ Unique¸¦ ±¸ÇÑ´Ù. 
+	SI32 GetCurrentVillageUnique();		// Personì´ í˜„ìž¬ ìœ„ì¹˜í•œ ë§ˆì„ì˜ Uniqueë¥¼ êµ¬í•œë‹¤. 
+	SI32 GetHuntVillageUnique();		// Personì´ í˜„ìž¬ ìœ„ì¹˜í•œ ìˆ˜ë µìž¥ì´ ìžˆëŠ” ë§ˆì„ì˜ Uniqueë¥¼ êµ¬í•œë‹¤. 
 
 	SI32 GetCenterX()const;
 	SI32 GetCenterY()const;
 
-	const TCHAR* GetName()const;			// Ä³¸¯ÅÍÀÇ ÀÌ¸§À» ¾ò¾î¿Â´Ù. 
+	const TCHAR* GetName()const;			// ìºë¦­í„°ì˜ ì´ë¦„ì„ ì–»ì–´ì˜¨ë‹¤. 
 	void SetName(const TCHAR* name);
 
 	SI32 GetMana();
@@ -1667,34 +1667,34 @@ public:
 	void SetHnd(SI32 hnd);
 
 
-	SI32 GetSubOrder();			// ¼öÇàÁßÀÎ ÀÛ¾÷ÀÇ ¼­ºê ´Ü°è¸¦ ¾ò¾î¿Â´Ù.
+	SI32 GetSubOrder();			// ìˆ˜í–‰ì¤‘ì¸ ìž‘ì—…ì˜ ì„œë¸Œ ë‹¨ê³„ë¥¼ ì–»ì–´ì˜¨ë‹¤.
 
-	SI64 GetMyExp()const;		// ³» ÀÚ½ÅÀÇ °æÇèÄ¡¸¦ ±¸ÇÑ´Ù.(»ó´ë°¡ ³ª¸¦ Ã³Ä¡ÇßÀ» ¶§ ¾òÀ» ¼ö ÀÖ´Â °æÇèÄ¡. ) // SI32->SI64 °æÇèÄ¡ ¿À¹öÇÃ·Î¿ì¶§¹®¿¡ ¼öÁ¤
+	SI64 GetMyExp()const;		// ë‚´ ìžì‹ ì˜ ê²½í—˜ì¹˜ë¥¼ êµ¬í•œë‹¤.(ìƒëŒ€ê°€ ë‚˜ë¥¼ ì²˜ì¹˜í–ˆì„ ë•Œ ì–»ì„ ìˆ˜ ìžˆëŠ” ê²½í—˜ì¹˜. ) // SI32->SI64 ê²½í—˜ì¹˜ ì˜¤ë²„í”Œë¡œìš°ë•Œë¬¸ì— ìˆ˜ì •
 
 	SI32 GetAttackRange()const;
 	SI32 GetAttackType();
 
-	SI32 GetMaxWeight();		// µé ¼ö ÀÖ´Â ÃÖ´ë ¹«°Ô¸¦ ±¸ÇÑ´Ù.
-	SI32 GetTotalWeight();		// ÇöÀçÀÇ ¹«°Ô ÇÕ°è¸¦ ±¸ÇÑ´Ù. 
+	SI32 GetMaxWeight();		// ë“¤ ìˆ˜ ìžˆëŠ” ìµœëŒ€ ë¬´ê²Œë¥¼ êµ¬í•œë‹¤.
+	SI32 GetTotalWeight();		// í˜„ìž¬ì˜ ë¬´ê²Œ í•©ê³„ë¥¼ êµ¬í•œë‹¤. 
 	
 	BOOL IsSameMap(const cltMapCommon* pclmap);
 	
-	bool IsSBS();				// SBS»ç¿ëÀÚÀÎ°¡. 
+	bool IsSBS();				// SBSì‚¬ìš©ìžì¸ê°€. 
 
-	SI32 GetSummonID();			// ³ªÀÇ ¼ÒÈ¯¼ö ID¸¦ ¾ò¾î¿Â´Ù.
-	SI32 GetSummonParentID();	// ¼ÒÈ¯¼öÀÇ PARENT ID¸¦ ¾ò¾î¿Â´Ù.
-	SI32 GetSummonIndex();		// ¼ÒÈ¯¼öÀÇ Unique Index¸¦ ¾ò¾î¿Â´Ù.
+	SI32 GetSummonID();			// ë‚˜ì˜ ì†Œí™˜ìˆ˜ IDë¥¼ ì–»ì–´ì˜¨ë‹¤.
+	SI32 GetSummonParentID();	// ì†Œí™˜ìˆ˜ì˜ PARENT IDë¥¼ ì–»ì–´ì˜¨ë‹¤.
+	SI32 GetSummonIndex();		// ì†Œí™˜ìˆ˜ì˜ Unique Indexë¥¼ ì–»ì–´ì˜¨ë‹¤.
 
-	// [¿µÈÆ] ¼öÈ£Á¤·É_090525
-	SI32 GetSoulGuardParentCharID( void );	// ¼öÈ£Á¤·ÉÀÇ ºÎ¸ð CharID¸¦ ¾ò¾î¿Â´Ù
+	// [ì˜í›ˆ] ìˆ˜í˜¸ì •ë ¹_090525
+	SI32 GetSoulGuardParentCharID( void );	// ìˆ˜í˜¸ì •ë ¹ì˜ ë¶€ëª¨ CharIDë¥¼ ì–»ì–´ì˜¨ë‹¤
 	SI32 GetSoulGuardCharID( void );
 
-	void	InitGawiBawiBoCount(){m_siGawiBawiBoCount = 0;}  // °¡À§¹ÙÀ§º¸ ¿¬½Â Á¤º¸ ÃÊ±âÈ­
- 	SI08	IncreaseGawiBawiBoCount(){return m_siGawiBawiBoCount++;}  // °¡À§¹ÙÀ§º¸ ¿¬½Â
+	void	InitGawiBawiBoCount(){m_siGawiBawiBoCount = 0;}  // ê°€ìœ„ë°”ìœ„ë³´ ì—°ìŠ¹ ì •ë³´ ì´ˆê¸°í™”
+ 	SI08	IncreaseGawiBawiBoCount(){return m_siGawiBawiBoCount++;}  // ê°€ìœ„ë°”ìœ„ë³´ ì—°ìŠ¹
 	SI08	GetGawiBawiBoCount(){return m_siGawiBawiBoCount;}
     
 	//-----------------------------------------------------------------------------------
-	// KHY - 0404 - Àåºñ ÀåÂø, Å»Âø ¿©ºÎ È®ÀÎ°ª. - ¾ÆÁ÷Àº »ý¸í·Â°ú ¸¶³ª¸¸ ¾²ÀÚ.
+	// KHY - 0404 - ìž¥ë¹„ ìž¥ì°©, íƒˆì°© ì—¬ë¶€ í™•ì¸ê°’. - ì•„ì§ì€ ìƒëª…ë ¥ê³¼ ë§ˆë‚˜ë§Œ ì“°ìž.
 	//-----------------------------------------------------------------------------------
 	/*void SetChangeEquipAbility (SI16 equipPos)
 	{
@@ -1707,84 +1707,84 @@ public:
 	}
 */
 	//--------------------------------------
-	// ¼Ó¼º 
+	// ì†ì„± 
 	//--------------------------------------	
-	BOOL 			IsAtb(SI32 atb);	// ¼Ó¼ºÀ» ±¸ÇÑ´Ù. 
-	BOOL 			IsAtbAnd(SI32 atb);	// ¸ðµç Á¶°ÇÀÌ ÃæÁ·µÇ¾î¾ß 
+	BOOL 			IsAtb(SI32 atb);	// ì†ì„±ì„ êµ¬í•œë‹¤. 
+	BOOL 			IsAtbAnd(SI32 atb);	// ëª¨ë“  ì¡°ê±´ì´ ì¶©ì¡±ë˜ì–´ì•¼ 
     BOOL 			IsDefenceAtb(SI32 atb);
     
 	//---------------------------------------
-	// °ø°Ý/ÀüÅõ 
+	// ê³µê²©/ì „íˆ¬ 
 	//---------------------------------------
     void GetHitPoint(cltPos* pclpos);
 	void DecideAttackPoint(SI32 port, SI32& x, SI32&y );
-	BOOL IsInRange(SI32 id, SI32 range);	// id°¡ range¹üÀ§¾È¿¡ ÀÖ´Â°¡?
+	BOOL IsInRange(SI32 id, SI32 range);	// idê°€ rangeë²”ìœ„ì•ˆì— ìžˆëŠ”ê°€?
 
 	BOOL CanAttack( SI32 id, bool pvpflag = false );
 	BOOL CanAttack(const cltAttackTarget* pcltarget);
 	
-	bool CanMagicManaDelay(SI32 magickind, SI32* preturn );							// ¸¶¹ýÀ» »ç¿ëÇÏ±âÀü¿¡ ¸¶³ª¿Í ½Ã°£ÀÌ ÀûÀýÇÑÁö °Ë»çÇÑ´Ù.
-	bool CanMagic(SI32 targetid, SI32 magickind,  SI32* preturn, bool PVP = false);	// ¸¶¹ýÀ¸·Î Ä³¸¯ÅÍ¸¦ °ø°ÝÇÒ ¼ö ÀÖ´ÂÁö ¿©ºÎ¸¦ ¾Ë·ÁÁØ´Ù. 
-	bool CanMagicBuf( SI32 siMagicKind, SI32* psiReturn );							// ¹öÇÁ ¸¶¹ýÀ» »ç¿ëÇÒ ¼ö ÀÖ´ÂÁö °Ë»ç
+	bool CanMagicManaDelay(SI32 magickind, SI32* preturn );							// ë§ˆë²•ì„ ì‚¬ìš©í•˜ê¸°ì „ì— ë§ˆë‚˜ì™€ ì‹œê°„ì´ ì ì ˆí•œì§€ ê²€ì‚¬í•œë‹¤.
+	bool CanMagic(SI32 targetid, SI32 magickind,  SI32* preturn, bool PVP = false);	// ë§ˆë²•ìœ¼ë¡œ ìºë¦­í„°ë¥¼ ê³µê²©í•  ìˆ˜ ìžˆëŠ”ì§€ ì—¬ë¶€ë¥¼ ì•Œë ¤ì¤€ë‹¤. 
+	bool CanMagicBuf( SI32 siMagicKind, SI32* psiReturn );							// ë²„í”„ ë§ˆë²•ì„ ì‚¬ìš©í•  ìˆ˜ ìžˆëŠ”ì§€ ê²€ì‚¬
 	
-	bool IsEnemyPCvsNOTPC(SI32 myid, SI32 enemyid);		// PC vs !PC Ä³¸¯ÅÍ¸¦ °ø°ÝÇÒ ¼ö ÀÖ´ÂÁö ¿©ºÎ¸¦ ¾Ë·ÁÁØ´Ù. 
-	bool IsEnemy(SI32 id);					// id°¡ ³ªÀÇ ÀûÀÎ°¡?
-	bool IsEnemyPCvsPC( SI32 enemyid );		// ³»°¡ ´Ù¸¥ À¯Àú¸¦ °ø°ÝÇÒ ¼ö ÀÖ³ª? 
+	bool IsEnemyPCvsNOTPC(SI32 myid, SI32 enemyid);		// PC vs !PC ìºë¦­í„°ë¥¼ ê³µê²©í•  ìˆ˜ ìžˆëŠ”ì§€ ì—¬ë¶€ë¥¼ ì•Œë ¤ì¤€ë‹¤. 
+	bool IsEnemy(SI32 id);					// idê°€ ë‚˜ì˜ ì ì¸ê°€?
+	bool IsEnemyPCvsPC( SI32 enemyid );		// ë‚´ê°€ ë‹¤ë¥¸ ìœ ì €ë¥¼ ê³µê²©í•  ìˆ˜ ìžˆë‚˜? 
 	
-	BOOL IsInMinRange(SHORT id, SHORT minrange);		// id°¡ ³ªÀÇ ÃÖ¼Ò ¹üÀ§¾È¿¡ ÀÖ´ÂÁö È®ÀÎÇÑ´Ù. 
+	BOOL IsInMinRange(SHORT id, SHORT minrange);		// idê°€ ë‚˜ì˜ ìµœì†Œ ë²”ìœ„ì•ˆì— ìžˆëŠ”ì§€ í™•ì¸í•œë‹¤. 
 	bool Fire();
 	bool FireSub();
 	SI32 GetApower();
 
-	BOOL GetBulletUnique_Char(SI16* psiBulletUnique);						// °ø°ÝÅ¸ÀÔ°ú ÀÏÄ¡ÇÏ´Â ÃÑ¾Ë(È­»ì)ÀÇ À¯´ÏÅ©¸¦ µ¹·ÁÁØ´Ù. - Ä³¸¯ÅÍ
-	BOOL GetBulletUnique_Summon(SI32 siSummonIndex, SI16* psiBulletUnique);	// °ø°ÝÅ¸ÀÔ°ú ÀÏÄ¡ÇÏ´Â ÃÑ¾Ë(È­»ì)ÀÇ À¯´ÏÅ©¸¦ µ¹·ÁÁØ´Ù. - ¼ÒÈ¯¼ö
+	BOOL GetBulletUnique_Char(SI16* psiBulletUnique);						// ê³µê²©íƒ€ìž…ê³¼ ì¼ì¹˜í•˜ëŠ” ì´ì•Œ(í™”ì‚´)ì˜ ìœ ë‹ˆí¬ë¥¼ ëŒë ¤ì¤€ë‹¤. - ìºë¦­í„°
+	BOOL GetBulletUnique_Summon(SI32 siSummonIndex, SI16* psiBulletUnique);	// ê³µê²©íƒ€ìž…ê³¼ ì¼ì¹˜í•˜ëŠ” ì´ì•Œ(í™”ì‚´)ì˜ ìœ ë‹ˆí¬ë¥¼ ëŒë ¤ì¤€ë‹¤. - ì†Œí™˜ìˆ˜
 
 	//---------------------------------------
 	// Action
 	//---------------------------------------
-	// ¸®ÅÏ°ª:  FALSE  .  Æ¯ÀÌ »çÇ× ¾øÀ½ 
-	//          TRUE   ->  Ä³¸¯ÅÍ¸¦ »èÁ¦ÇÔ 
+	// ë¦¬í„´ê°’:  FALSE  .  íŠ¹ì´ ì‚¬í•­ ì—†ìŒ 
+	//          TRUE   ->  ìºë¦­í„°ë¥¼ ì‚­ì œí•¨ 
 	BOOL Action();
 	bool PreCharAction();
 
 	//---------------------------------------
-	// ¸í·É Ã³¸® 
+	// ëª…ë ¹ ì²˜ë¦¬ 
 	//--------------------------------------
-	void InitPreGetOrder();			// ¸í·ÉÀ» »õ·Î ¼ö¿©ÇÏ±â Àü¿¡ ÇØ¾ßÇÒ ÃÊ±âÈ­ 
-	BOOL GetOrderBuffer();			// ºñÃàµÈ ¸í·ÉÀ» ²¨³»¼­ ¼öÇàÇÑ´Ù. 
-	BOOL PushOrder(cltOrderDataInfo order);		// ¸í·ÉÀ» ¹öÆÛ¿¡ ³Ö´Â´Ù. 
+	void InitPreGetOrder();			// ëª…ë ¹ì„ ìƒˆë¡œ ìˆ˜ì—¬í•˜ê¸° ì „ì— í•´ì•¼í•  ì´ˆê¸°í™” 
+	BOOL GetOrderBuffer();			// ë¹„ì¶•ëœ ëª…ë ¹ì„ êº¼ë‚´ì„œ ìˆ˜í–‰í•œë‹¤. 
+	BOOL PushOrder(cltOrderDataInfo order);		// ëª…ë ¹ì„ ë²„í¼ì— ë„£ëŠ”ë‹¤. 
 
 	//-------------------------------------
-	//	Ä³¸¯ÅÍ Áöµµ¿¡ ½É°Å³ª »èÁ¦ 
+	//	ìºë¦­í„° ì§€ë„ì— ì‹¬ê±°ë‚˜ ì‚­ì œ 
 	//-------------------------------------
-	BOOL SetID();			// Ä³¸¯ÅÍÀÇ ÈçÀûÀ» ³²±ä´Ù 
-	BOOL DeleteID();		// Ä³¸¯ÅÍÀÇ ÈçÀûÀ» ¾ø¾Ø´Ù. 
+	BOOL SetID();			// ìºë¦­í„°ì˜ í”ì ì„ ë‚¨ê¸´ë‹¤ 
+	BOOL DeleteID();		// ìºë¦­í„°ì˜ í”ì ì„ ì—†ì•¤ë‹¤. 
 
 	//-------------------------------------
-    /// ¸¶¹ý ½ÃÀü. 
+    /// ë§ˆë²• ì‹œì „. 
 	//-------------------------------------
 	BOOL Magic();
 	void MagicOperation();	
 	
 	//-------------------------------------
-	// ³¬½Ã 
+	// ë‚šì‹œ 
 	//-------------------------------------
-	bool IsFishArea(SI32 x, SI32 y, SI32* pdir);		// ³¬½Ã°¡´É Áö¿ªÀÎ°¡ ?
-	bool FindFishArea(SI32* px, SI32* py);				// ÀÌ Ä³¸¯ÅÍ ÁÖº¯ÀÇ ÀûÀýÇÑ ³¬½Ã À§Ä¡¸¦ Ã£´Â´Ù. 
+	bool IsFishArea(SI32 x, SI32 y, SI32* pdir);		// ë‚šì‹œê°€ëŠ¥ ì§€ì—­ì¸ê°€ ?
+	bool FindFishArea(SI32* px, SI32* py);				// ì´ ìºë¦­í„° ì£¼ë³€ì˜ ì ì ˆí•œ ë‚šì‹œ ìœ„ì¹˜ë¥¼ ì°¾ëŠ”ë‹¤. 
 	
 	bool Fish();
 
 	//-------------------------------------
-	// ³ó»ç 
+	// ë†ì‚¬ 
 	//-------------------------------------
-	bool CanFarm(SI32 dx, SI32 dy, SI32* ptrnval);		// ³ó»ç¸¦ ÁöÀ» ¼ö ÀÖ´Â°¡ ?
+	bool CanFarm(SI32 dx, SI32 dy, SI32* ptrnval);		// ë†ì‚¬ë¥¼ ì§€ì„ ìˆ˜ ìžˆëŠ”ê°€ ?
 
 	bool SetFarm(SI32 dx, SI32 dy);
 	bool Farm();
 	bool FarmAction();
 
 	//-------------------------------------
-	// Ã¤±¼
+	// ì±„êµ´
 	//-------------------------------------
 	bool CanMine(SI32 dx, SI32 dy, SI32* ptrnval);
 
@@ -1794,15 +1794,15 @@ public:
 
 
 	//-------------------------------------
-	// ¾É±â
+	// ì•‰ê¸°
 	//-------------------------------------
 	bool SitDown(SI32 SitDownAnytype);
 
 
 	//--------------------------------------------------
-	//   ÀÌµ¿ °ü·Ã ÇÔ¼ö 
+	//   ì´ë™ ê´€ë ¨ í•¨ìˆ˜ 
 	//--------------------------------------------------
-	bool			SetMove(SI32 dx, SI32 dy);		// Ä³¸¯ÅÍ¸¦ ÀÌµ¿ÇÏ°Ô ¸¸µé±â À§ÇÑ ¼³Á¤À» ÇÑ´Ù. 
+	bool			SetMove(SI32 dx, SI32 dy);		// ìºë¦­í„°ë¥¼ ì´ë™í•˜ê²Œ ë§Œë“¤ê¸° ìœ„í•œ ì„¤ì •ì„ í•œë‹¤. 
 
 	int 			Move(bool bstraightswitch = false);
 
@@ -1813,86 +1813,86 @@ public:
 	BOOL			CanMoveTo(SI32 x, SI32 y);
 	BOOL			MoveTo(SI32 x, SI32 y);
 
-	bool			IsColl(SHORT x, SHORT y);					// Ä³¸¯ÅÍ°¡ x, yÀ§Ä¡¿¡ ÀÖÀ» ¼ö ÀÖ´Â°¡ ¾ø´Â°¡?
-	bool			IsColl(SHORT x, SHORT y, SHORT block);		// Ä³¸¯ÅÍ°¡ x, yÀ§Ä¡¿¡ ÀÖÀ» ¼ö ÀÖ´Â°¡ ¾ø´Â°¡?
+	bool			IsColl(SHORT x, SHORT y);					// ìºë¦­í„°ê°€ x, yìœ„ì¹˜ì— ìžˆì„ ìˆ˜ ìžˆëŠ”ê°€ ì—†ëŠ”ê°€?
+	bool			IsColl(SHORT x, SHORT y, SHORT block);		// ìºë¦­í„°ê°€ x, yìœ„ì¹˜ì— ìžˆì„ ìˆ˜ ìžˆëŠ”ê°€ ì—†ëŠ”ê°€?
 
 	void			MoveInit();
 
-	bool SetBlock();		// Ãæµ¹ ¿µ¿ªÀ» ¼³Á¤ÇÑ´Ù. 
+	bool SetBlock();		// ì¶©ëŒ ì˜ì—­ì„ ì„¤ì •í•œë‹¤. 
 
 
 	//---------------------------------
-	//°ø°Ý °ü·Ã ÇÔ¼ö 
+	//ê³µê²© ê´€ë ¨ í•¨ìˆ˜ 
 	//---------------------------------
     SI32 Action_Attack();
 
 	BOOL TryAttack();
 	BOOL Escape();
 
-	BOOL ReadyToFire();			// fireÁ÷Àü¿¡ È®ÀÎ 
-	BOOL SetAttack(SI32 id, bool PVPHit = false);	////  attack_id ÀûÀ» °ø°ÝÇÏ°Ô ¸¸µå´Â ÇÔ¼ö 
+	BOOL ReadyToFire();			// fireì§ì „ì— í™•ì¸ 
+	BOOL SetAttack(SI32 id, bool PVPHit = false);	////  attack_id ì ì„ ê³µê²©í•˜ê²Œ ë§Œë“œëŠ” í•¨ìˆ˜ 
 
-    BOOL PreAttack();			// º»°ÝÀûÀÎ ÀüÅõ¿¡ µé¾î°¡±â Àü¿¡ Ã³¸®ÇØ¾ß ÇÒ °ÍÀ» Ã³¸®ÇÑ´Ù. 
+    BOOL PreAttack();			// ë³¸ê²©ì ì¸ ì „íˆ¬ì— ë“¤ì–´ê°€ê¸° ì „ì— ì²˜ë¦¬í•´ì•¼ í•  ê²ƒì„ ì²˜ë¦¬í•œë‹¤. 
 
 	//-------------------
-	// ¾Ö´Ï¸ÞÀÌ¼Ç °ü·Ã. 
+	// ì• ë‹ˆë©”ì´ì…˜ ê´€ë ¨. 
 	//-------------------
-	SI32 CalcHeroAnimation();	// Hero Animation ÄÚµå¸¦ °áÁ¤ÇÑ´Ù. 
+	SI32 CalcHeroAnimation();	// Hero Animation ì½”ë“œë¥¼ ê²°ì •í•œë‹¤. 
 
 	void			SetAnimation(SI32 ani);
 	virtual BOOL			DoAnimationDelay(BOOL atb = 0);
 
 	//---------------------------
-	// ¹æÇâÀüÈ¯ °ü·Ã 
+	// ë°©í–¥ì „í™˜ ê´€ë ¨ 
 	//----------------------------
-    BOOL			ChangeDirection(SHORT destdir);			// Ä³¸¯ÅÍÀÇ ¹æÇâÀ» ÀüÈ¯ÇÑ´Ù. 
-    BOOL			ChangeDirectionNormal(SHORT destdir);	// Ä³¸¯ÅÍÀÇ ¹æÇâÀ» ÀüÈ¯ÇÑ´Ù. 
-    BOOL			ChangeDirection16(SHORT destdir);		// Ä³¸¯ÅÍÀÇ ¹æÇâÀ» ÀüÈ¯ÇÑ´Ù. 
+    BOOL			ChangeDirection(SHORT destdir);			// ìºë¦­í„°ì˜ ë°©í–¥ì„ ì „í™˜í•œë‹¤. 
+    BOOL			ChangeDirectionNormal(SHORT destdir);	// ìºë¦­í„°ì˜ ë°©í–¥ì„ ì „í™˜í•œë‹¤. 
+    BOOL			ChangeDirection16(SHORT destdir);		// ìºë¦­í„°ì˜ ë°©í–¥ì„ ì „í™˜í•œë‹¤. 
 
 	//---------------------------------------------
-	// EconomyInfo°ü·Ã. 
+	// EconomyInfoê´€ë ¨. 
 	//---------------------------------------------
-	GMONEY GetBankMoney()const;				// ÀüÀå ÀÜ°í¸¦ ¸®ÅÏÇÑ´Ù. 
-	SI32 GetStockOrderNumber()const;		// ÁÖ½Ä ÁÖ¹® °³¼ö¸¦ È®ÀÎÇÑ´Ù. 
-	SI32 GetGuildStockOrderNumber()const;	// ±æµå ÁÖ½Ä ÁÖ¹® °³¼ö¸¦ È®ÀÎÇÑ´Ù. 
-	SI32 GetMarketOrderNumber()const;		// ¹°Ç° ÁÖ¹® °³¼ö¸¦ È®ÀÎÇÑ´Ù. 
-	SI32 GetNewMarketOrderNumber() const; //[Áø¼º] ÅëÇÕ¸¶ÄÏ ¹°Ç° ÁÖ¹® °³¼ö¸¦ È®ÀÎÇÑ´Ù. 
+	GMONEY GetBankMoney()const;				// ì „ìž¥ ìž”ê³ ë¥¼ ë¦¬í„´í•œë‹¤. 
+	SI32 GetStockOrderNumber()const;		// ì£¼ì‹ ì£¼ë¬¸ ê°œìˆ˜ë¥¼ í™•ì¸í•œë‹¤. 
+	SI32 GetGuildStockOrderNumber()const;	// ê¸¸ë“œ ì£¼ì‹ ì£¼ë¬¸ ê°œìˆ˜ë¥¼ í™•ì¸í•œë‹¤. 
+	SI32 GetMarketOrderNumber()const;		// ë¬¼í’ˆ ì£¼ë¬¸ ê°œìˆ˜ë¥¼ í™•ì¸í•œë‹¤. 
+	SI32 GetNewMarketOrderNumber() const; //[ì§„ì„±] í†µí•©ë§ˆì¼“ ë¬¼í’ˆ ì£¼ë¬¸ ê°œìˆ˜ë¥¼ í™•ì¸í•œë‹¤. 
 
 	//-----------------------------------
-	// ¸Þ½ÃÁö Àü¼ÛÇÔ¼ö.
+	// ë©”ì‹œì§€ ì „ì†¡í•¨ìˆ˜.
 	//-----------------------------------
 	void SendNetMsg(sPacketHeader* pmsg);
 
-	bool IsValidConnection();		// ¿¬°áÀÌ µÇ¾î ÀÖ´Â PersonÀÎÁö ¿©ºÎ. 
+	bool IsValidConnection();		// ì—°ê²°ì´ ë˜ì–´ ìžˆëŠ” Personì¸ì§€ ì—¬ë¶€. 
 
 	//-----------------------------------
-	// ¸» °ü·Ã 
+	// ë§ ê´€ë ¨ 
 	//-----------------------------------
-	virtual bool RideHorse();		// ¸»À» Åº´Ù. 
-	virtual bool UnrideHorse();		// ¸»¿¡¼­ ³»¸°´Ù.
+	virtual bool RideHorse();		// ë§ì„ íƒ„ë‹¤. 
+	virtual bool UnrideHorse();		// ë§ì—ì„œ ë‚´ë¦°ë‹¤.
 
-	bool HaveHorse();	// ¸»À» °¡Áö°í ÀÖ´Â°¡?
+	bool HaveHorse();	// ë§ì„ ê°€ì§€ê³  ìžˆëŠ”ê°€?
 
 
 	//----------------------
-	// ÇÇ°Ý 
+	// í”¼ê²© 
 	//---------------------
 	virtual void SetHitSwitch(bool mode);
 	
-	bool BeHitOperation();		// ÇÇ°Ý Çàµ¿À» ÃëÇÑ´Ù. 
+	bool BeHitOperation();		// í”¼ê²© í–‰ë™ì„ ì·¨í•œë‹¤. 
 
 	//----------------------------------
-	// ÀåÀÎ °ü·Ã 
+	// ìž¥ì¸ ê´€ë ¨ 
 	//----------------------------------
-	void ChangeTopSkillUnique(SI32 skillunique);		// ÃÖ°í ÀåÀÎ µî·Ï ¿©ºÎ¸¦ °»½ÅÇÑ´Ù. 
+	void ChangeTopSkillUnique(SI32 skillunique);		// ìµœê³  ìž¥ì¸ ë“±ë¡ ì—¬ë¶€ë¥¼ ê°±ì‹ í•œë‹¤. 
 
 	//---------------------------------
-	// Á¤º¸ ÅØ½ºÆ® 
+	// ì •ë³´ í…ìŠ¤íŠ¸ 
 	//---------------------------------
-	bool GetCharInfoText(TCHAR* buffer);				// Ä³¸¯ÅÍÀÇ Á¤º¸¸¦ ÅØ½ºÆ®·Î Á¤¸®ÇØ¼­ ¹Þ´Â´Ù.
+	bool GetCharInfoText(TCHAR* buffer);				// ìºë¦­í„°ì˜ ì •ë³´ë¥¼ í…ìŠ¤íŠ¸ë¡œ ì •ë¦¬í•´ì„œ ë°›ëŠ”ë‹¤.
 
 	//------------------------------------
-	// ¿î¿µÀÚ ±ÇÇÑ µî±Þ. 
+	// ìš´ì˜ìž ê¶Œí•œ ë“±ê¸‰. 
 	//------------------------------------
 	SI32 GetGameMasterLevel();
 	void SetGameMasterLevel(SI32 level);
@@ -1903,64 +1903,64 @@ public:
 	void SetWennyOldMan(bool success,SI32 mode);
 
 	//---------------------------------
-	// Äù½ºÆ® °ü·Ã 
+	// í€˜ìŠ¤íŠ¸ ê´€ë ¨ 
 	//----------------------------------
-	bool IsClearCondition(SI32 questtype, cltQuestClearConditionInfo* pclcond);		// ÀÓ¹«ÀÇ ¿Ï·á Á¶°ÇÀ» ÃæÁ·½ÃÅ°´Â°¡?
-	bool DoClearCondition(cltQuestClearConditionInfo* pclcond);		// ÀÓ¹«ÀÇ ¿Ï·á Á¶°Ç¿¡¼­ ¾ÆÀÌÅÛÀÌ ¿ä±¸µÇ¸é ¾ÆÀÌÅÛÀ» Ä³¸¯ÅÍ¿¡°Ô¼­ »èÁ¦ÇÑ´Ù. 
-	bool ClearQuest(SI32 questunique);			// Æ¯Á¤ À¯´ÏÅ©ÀÇ Äù½ºÆ®¸¦ ¿Ï·áÇß´ÂÁö È®ÀÎÇÑ´Ù. 
-	SI32 GetMinBit(SI32 type);					// ¾ÆÁ÷ ¿Ï·áµÇÁö ¾ÊÀº °¡Àå ³·Àº Äù½ºÆ®ÀÇºñÆ®¸¦ Ã£´Â´Ù. 
+	bool IsClearCondition(SI32 questtype, cltQuestClearConditionInfo* pclcond);		// ìž„ë¬´ì˜ ì™„ë£Œ ì¡°ê±´ì„ ì¶©ì¡±ì‹œí‚¤ëŠ”ê°€?
+	bool DoClearCondition(cltQuestClearConditionInfo* pclcond);		// ìž„ë¬´ì˜ ì™„ë£Œ ì¡°ê±´ì—ì„œ ì•„ì´í…œì´ ìš”êµ¬ë˜ë©´ ì•„ì´í…œì„ ìºë¦­í„°ì—ê²Œì„œ ì‚­ì œí•œë‹¤. 
+	bool ClearQuest(SI32 questunique);			// íŠ¹ì • ìœ ë‹ˆí¬ì˜ í€˜ìŠ¤íŠ¸ë¥¼ ì™„ë£Œí–ˆëŠ”ì§€ í™•ì¸í•œë‹¤. 
+	SI32 GetMinBit(SI32 type);					// ì•„ì§ ì™„ë£Œë˜ì§€ ì•Šì€ ê°€ìž¥ ë‚®ì€ í€˜ìŠ¤íŠ¸ì˜ë¹„íŠ¸ë¥¼ ì°¾ëŠ”ë‹¤. 
 	
 	//----------------------------
-	// ¾ÆÀÌÅÛ 
+	// ì•„ì´í…œ 
 	//-----------------------------
-	bool CanUseSummonDoll(SI32 itemunique, SI32 *summonkind,SI32 *summonindex, SI32 *preturn);	// ¼ÒÈ¯ÀÎÇüÀ» ÀÌ¿ëÇÑ ¼ÒÈ¯¼öÀÇ »ý¼º 
-	bool CanUseItem(cltItem clitem, SI32* preturn, SI32 siPos);		// ¾ÆÀÌÅÛÀ» »ç¿ëÇÒ¼ö ÀÖ´Â °ÍÀÎÁö È®ÀÎÇÑ´Ù.
-	// ¾ÆÀÌÅÛÀ» »ç¿ëÇÏ¿© ¼öÈ£Á¤·ÉÀ» ¼ÒÈ¯ÇÒ¼öÀÖ´Â°¡?
+	bool CanUseSummonDoll(SI32 itemunique, SI32 *summonkind,SI32 *summonindex, SI32 *preturn);	// ì†Œí™˜ì¸í˜•ì„ ì´ìš©í•œ ì†Œí™˜ìˆ˜ì˜ ìƒì„± 
+	bool CanUseItem(cltItem clitem, SI32* preturn, SI32 siPos);		// ì•„ì´í…œì„ ì‚¬ìš©í• ìˆ˜ ìžˆëŠ” ê²ƒì¸ì§€ í™•ì¸í•œë‹¤.
+	// ì•„ì´í…œì„ ì‚¬ìš©í•˜ì—¬ ìˆ˜í˜¸ì •ë ¹ì„ ì†Œí™˜í• ìˆ˜ìžˆëŠ”ê°€?
 	bool CanUseSoulGuardItem( SI32 siItemUnique, SI16* psiSoulGuardKind, SI16* psiLife, SI16* psiFellowShip, SI32* pReturn );
 	bool CanRepairItem( cltItem* pclitem );
 
 	//---------------------------
-	// Àåºñ 
+	// ìž¥ë¹„ 
 	//---------------------------
 	bool CheckEquipCondition(cltItemManagerCommon* pclItemManager, SI32 pos, cltItem* pclitem, SI32* preturnval);
 
 	//------------------------------------
-	// ÇöÀç ¼±ÅÃµÈ ¸¶¹ý 
+	// í˜„ìž¬ ì„ íƒëœ ë§ˆë²• 
 	//------------------------------------
 	void SetCurrentMagic(SI32 magic, SI08 siCastType);
 	SI32 GetCurrentMagic();
 	SI08 GetCurrentMagicCastType();
 	
 	//-------------------------------------
-	// ÀÌº¥Æ® °ü·Ã ÇÔ¼ö. 
+	// ì´ë²¤íŠ¸ ê´€ë ¨ í•¨ìˆ˜. 
 	//-------------------------------------
-	void SetEventChar(SI32 eventindex, bool bmode);		// ÀÌº¥Æ® Ä³¸¯ÅÍ·Î ¼³Á¤ÇÑ´Ù. 
+	void SetEventChar(SI32 eventindex, bool bmode);		// ì´ë²¤íŠ¸ ìºë¦­í„°ë¡œ ì„¤ì •í•œë‹¤. 
 	
 	//-----------------------------------------
-	// ¼öÈ£Ãµ»ç °ü·Ã 
+	// ìˆ˜í˜¸ì²œì‚¬ ê´€ë ¨ 
 	//-----------------------------------------
 	void SetAngel(bool mode);
 
 	//-----------------------------------------
-	// Æ÷±³ °ü·Ã 
+	// í¬êµ ê´€ë ¨ 
 	//-----------------------------------------
 	void SetPolice(bool mode);
 	
-	void GetShapeEquipInfo(cltShapeEquipInfo* pclequip);		// ³» ¿Ü¾ç Àåºñ »óÈ²À» ¾ò¾î¿Â´Ù. 
+	void GetShapeEquipInfo(cltShapeEquipInfo* pclequip);		// ë‚´ ì™¸ì–‘ ìž¥ë¹„ ìƒí™©ì„ ì–»ì–´ì˜¨ë‹¤. 
 
 
-	// Äí¼Ç ¾ÆÀÌÅÛ °ü·Ã
+	// ì¿ ì…˜ ì•„ì´í…œ ê´€ë ¨
 	SI32 IsHaveCushionItem();
 
-	//KHY - 1220 - º¯½Å½Ã½ºÅÛ.
+	//KHY - 1220 - ë³€ì‹ ì‹œìŠ¤í…œ.
 	bool IsCanTransFormRecover();
 	bool CanTransFormAttackType(SI32 siCharKind);
 
 	SI32 GetItemUniqueFromCharKind(SI32 siCharKind);
 	SI32 GetCharKindFromItemUnique(SI32 siItemUnique);
 
-	SI32 GetFarmRate(SI32 farmskilllevel);		// ³ó°æÀ» ÅëÇØ¼­ ¾òÀ» ¼ö ÀÖ´Â ÀÛ¹°ÀÇ È®·ü. 
-	SI32 GetMineRate(SI32 mineskilllevel);		// Ã¤±¤À» ÅëÇØ¼­ ¾òÀ» ¼ö ÀÖ´Â ±¤¹°ÀÇ È®·ü°ú °¹¼ö. 
+	SI32 GetFarmRate(SI32 farmskilllevel);		// ë†ê²½ì„ í†µí•´ì„œ ì–»ì„ ìˆ˜ ìžˆëŠ” ìž‘ë¬¼ì˜ í™•ë¥ . 
+	SI32 GetMineRate(SI32 mineskilllevel);		// ì±„ê´‘ì„ í†µí•´ì„œ ì–»ì„ ìˆ˜ ìžˆëŠ” ê´‘ë¬¼ì˜ í™•ë¥ ê³¼ ê°¯ìˆ˜. 
 
 	void ParametaBoxAction();
 	void SetParametaBoxAction(bool mode);
@@ -1968,32 +1968,32 @@ public:
 	//---------------------------------------------
 	// CharCommon-Summon.cpp
 	//---------------------------------------------
-	SI16 GetCannonCrewDamage(cltKindInfoSet* pclkindmanager,  SI16 SummonPos );		// Æ÷¼öÀÇ ¼ÒÈ¯¼ö °ø°Ý·ÂÀ» ¾ò¾î¿Â´Ù.
-	SI16 GetGunCrewDamage( cltKindInfoSet* pclkindmanager,  SI16 SummonPos );		// »ç¼öÀÇ ¼ÒÈ¯¼ö °ø°Ý·ÂÀ» ¾ò¾î¿Â´Ù.
-	//bool IsSummonHaveItem(SI32 summonindex);		// ¼ÒÈ¯¼ö°¡ ¹°Ç°À» ÀåºñÇÏ°í ÀÖ´Â°¡? - ¾È¾¸
+	SI16 GetCannonCrewDamage(cltKindInfoSet* pclkindmanager,  SI16 SummonPos );		// í¬ìˆ˜ì˜ ì†Œí™˜ìˆ˜ ê³µê²©ë ¥ì„ ì–»ì–´ì˜¨ë‹¤.
+	SI16 GetGunCrewDamage( cltKindInfoSet* pclkindmanager,  SI16 SummonPos );		// ì‚¬ìˆ˜ì˜ ì†Œí™˜ìˆ˜ ê³µê²©ë ¥ì„ ì–»ì–´ì˜¨ë‹¤.
+	//bool IsSummonHaveItem(SI32 summonindex);		// ì†Œí™˜ìˆ˜ê°€ ë¬¼í’ˆì„ ìž¥ë¹„í•˜ê³  ìžˆëŠ”ê°€? - ì•ˆì”€
 
 	//---------------------------------------------
-	// ¿öÇÁ °ü·Ã ÇÔ¼ö
+	// ì›Œí”„ ê´€ë ¨ í•¨ìˆ˜
 	//---------------------------------------------
 	bool CanWarpFrom();
 	bool CanWarpTo( SI32 siToMapIndex );
 	bool CanFreeWarp( SI32 siDestMapIndex );
-	bool CanWarpToChar( SI32 siCharID );		// ¼­¹ö Àü¿ë
+	bool CanWarpToChar( SI32 siCharID );		// ì„œë²„ ì „ìš©
 
-	void PartyHallItemRemove(SI32 id);				//[Áø¼º] ÆÄÆ¼È¦. ÆÄÆ¼Àå¿¡¼­ ¾ò´Â ¾ÆÀÌÅÛÀ» Á¦°Å.
-	void NotFourLeafItemRemove( SI32 id );			//[Áø¼º] ³×ÀÙÅ©·Î¹ö°¡ ÇöÀç »ç¿ëÇÒ¼ö ¾ø´Â °Å¸é »èÁ¦ => 2008-8-14
-	void FestivalFoodItemRemove( SI32 id );			//[Áø¼º] ÃàÁ¦ À½½Ä.
+	void PartyHallItemRemove(SI32 id);				//[ì§„ì„±] íŒŒí‹°í™€. íŒŒí‹°ìž¥ì—ì„œ ì–»ëŠ” ì•„ì´í…œì„ ì œê±°.
+	void NotFourLeafItemRemove( SI32 id );			//[ì§„ì„±] ë„¤ìžŽí¬ë¡œë²„ê°€ í˜„ìž¬ ì‚¬ìš©í• ìˆ˜ ì—†ëŠ” ê±°ë©´ ì‚­ì œ => 2008-8-14
+	void FestivalFoodItemRemove( SI32 id );			//[ì§„ì„±] ì¶•ì œ ìŒì‹.
 	
 	//---------------------------------------------
-	// ¿öÇÁ °ü·Ã ÇÔ¼ö
+	// ì›Œí”„ ê´€ë ¨ í•¨ìˆ˜
 	//---------------------------------------------
 	bool Action_Special();
 
-	// º¯°æ ¾Ö¾ß ÇÏ´Â ¿¡´Ï¸ÞÀÌ¼Ç Å¸ÀÔÀÎÁö °áÁ¤ÇÑ´Ù.
+	// ë³€ê²½ ì• ì•¼ í•˜ëŠ” ì—ë‹ˆë©”ì´ì…˜ íƒ€ìž…ì¸ì§€ ê²°ì •í•œë‹¤.
 	bool selectRealAnyType( );
 
 	//---------------------------------------------
-	// PVP_League °ü·Ã ÇÔ¼ö
+	// PVP_League ê´€ë ¨ í•¨ìˆ˜
 	//---------------------------------------------
 	SI16 GetPVP_LeagueEnemyPersonID( void );
 	void SetPVP_LeagueEnemyPersonID( SI16 siEnemyID );
@@ -2036,17 +2036,17 @@ public:
 	SYSTEMTIME GetPVP_LeagueEndBAttleTime( void );
 	void SetPVP_LeagueEndBAttleTime( SYSTEMTIME stEndTiem );
 
-	// °áÈ¥ °ü·Ã
+	// ê²°í˜¼ ê´€ë ¨
 	BOOL IsMarried( void );
 	void SetProposePersonID( SI32 siProposePersonID );
 	SI32 GetProposePersonID( void );
-	// °¡Á·°ü·Ã
+	// ê°€ì¡±ê´€ë ¨
 	SI32 GetMyFamilyClass( void )	;
 
 	//---------------------------------------------
-	// ¼öÈ£Á¤·É
+	// ìˆ˜í˜¸ì •ë ¹
 	//---------------------------------------------
-	BOOL IsSoulGuardStatusOut( void );	// ¼öÈ£Á¤·ÉÀÌ ÇöÀç ¼ÒÈ¯µÇ¾îÁ®ÀÖ´Â »óÅÂÀÎÁö °Ë»ç
+	BOOL IsSoulGuardStatusOut( void );	// ìˆ˜í˜¸ì •ë ¹ì´ í˜„ìž¬ ì†Œí™˜ë˜ì–´ì ¸ìžˆëŠ” ìƒíƒœì¸ì§€ ê²€ì‚¬
 };
 
 
