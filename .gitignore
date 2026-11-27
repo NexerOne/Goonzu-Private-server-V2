@@ -1,0 +1,29 @@
+# Build outputs & Visual Studio artifacts
+build/
+.vs/
+*.obj
+*.pch
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.log
+*.dmp
+*.user
+*.suo
+*.ncb
+*.aps
+*.opt
+*.sdf
+*.opensdf
+ipch/
+x64/
+Win32/
+Debug/
+Release/
+
+# Runtime binaries & logs (built locally)
+runtime/**/*.exe
+runtime/**/*.dll
+runtime/**/*.log
+runtime/**/*.dmp
