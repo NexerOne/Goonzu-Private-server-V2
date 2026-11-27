@@ -1,5 +1,5 @@
 //-----------------------------------------------------------------------------
-// 2005/09/13 ÀÌÁ¦¿Ï
+// 2005/09/13 ì´ì œì™„
 //-----------------------------------------------------------------------------
 
 #include "NDataTypes.h"
@@ -8,6 +8,8 @@
 #include "NFile.h"
 #include "NUtil.h"
 #include "NTCHARString.h"
+
+static const int kTextMgrBufCapacity = 2 * 1024 * 1024;
 
 NTextManager::NTextManager()
 {
@@ -29,11 +31,11 @@ void NTextManager::CreateTextManager()
 
 	m_iCurBufPos = 0;
 	//m_pBuffer = new TCHAR[ 500 * 1024 ];
-	m_pBuffer.NewMem( 500 * 1024 );
+	m_pBuffer.NewMem( kTextMgrBufCapacity );
 
 	m_pHashTable = new NHashTableString< TCHAR* >;
 
-	m_pHashTable->CreateHashTableString( 12000, 15000, MAX_TEXT_KEY );
+	m_pHashTable->CreateHashTableString( 32000, 32000, MAX_TEXT_KEY );
 
 }
 
@@ -56,7 +58,7 @@ bool NTextManager::LoadTextFromFile( TCHAR *filename, int setcolumn )
 		return false;
 	}
 
-	// ÆÄÀÏ Å©±â¸¦ ¾ò¾î¿Â´Ù
+	// íŒŒì¼ í¬ê¸°ë¥¼ ì–»ì–´ì˜¨ë‹¤
 	DWORD dwFileSize;
 	DWORD dwFileSizeHigh;
 	dwFileSize = GetFileSize( hFile, &dwFileSizeHigh );
@@ -64,11 +66,11 @@ bool NTextManager::LoadTextFromFile( TCHAR *filename, int setcolumn )
 	DWORD dwFileWLen;
 	dwFileWLen = dwFileSize >> 1;
 
-	// ¹öÆÛ »ı¼º
+	// ë²„í¼ ìƒì„±
 	WCHAR *pBuf = NULL;
 	pBuf = new WCHAR[ dwFileWLen + 1 ];
 
-	// ÆÄÀÏ¿¡¼­ µ¥ÀÌÅÍ ÀĞ¾î¿À±â
+	// íŒŒì¼ì—ì„œ ë°ì´í„° ì½ì–´ì˜¤ê¸°
 	if( hFile ) 
 	{
 		DWORD dwBytesRead;
@@ -88,14 +90,14 @@ bool NTextManager::LoadTextFromFile( TCHAR *filename, int setcolumn )
 
 	int	iCurCol = 0;
 
-	WCHAR *pCurPos = pBuf;					// ÇöÀç À§Ä¡
-	WCHAR *pStartPos = pBuf;				// ¹®ÀÚ¿­ ½ÃÀÛ À§Ä¡
+	WCHAR *pCurPos = pBuf;					// í˜„ì¬ ìœ„ì¹˜
+	WCHAR *pStartPos = pBuf;				// ë¬¸ìì—´ ì‹œì‘ ìœ„ì¹˜
 	WCHAR *pEndPos = pBuf + dwFileWLen;
 
 	int len, i;
 	while( pCurPos < pEndPos ) 
 	{
-		// ÅÇ ±¸ºĞÀÚ ÀÌ¸é
+		// íƒ­ êµ¬ë¶„ì ì´ë©´
 		if( *pCurPos == L'\t' )	
 		{
 			*pCurPos = L'\0';
@@ -104,7 +106,7 @@ bool NTextManager::LoadTextFromFile( TCHAR *filename, int setcolumn )
 
 				if( iCurCol == 0 ) {
 
-					// À¯´ÏÄÚµå¸¦ ÀĞ¾î ¸ÖÆ¼¹ÙÀÌÆ®·Î ¹Ù²Ù°í ¹öÆÛ¿¡ ¾´´Ù 
+					// ìœ ë‹ˆì½”ë“œë¥¼ ì½ì–´ ë©€í‹°ë°”ì´íŠ¸ë¡œ ë°”ê¾¸ê³  ë²„í¼ì— ì“´ë‹¤ 
 #ifdef _UNICODE
 					wcscpy( strKey, pStartPos );
 					len = wcslen( pStartPos );
@@ -113,21 +115,23 @@ bool NTextManager::LoadTextFromFile( TCHAR *filename, int setcolumn )
 #endif
 
 				} else if( iCurCol == setcolumn ) {
+					if( m_iCurBufPos + 1024 >= kTextMgrBufCapacity ) break;
 
-					// À¯´ÏÄÚµå¸¦ ÀĞ¾î ¸ÖÆ¼¹ÙÀÌÆ®·Î ¹Ù²Ù°í ¹öÆÛ¿¡ ¾´´Ù 
+					// ìœ ë‹ˆì½”ë“œë¥¼ ì½ì–´ ë©€í‹°ë°”ì´íŠ¸ë¡œ ë°”ê¾¸ê³  ë²„í¼ì— ì“´ë‹¤ 
 #ifdef _UNICODE
 					wcscpy( &m_pBuffer[ m_iCurBufPos ], pStartPos );
 					len = wcslen( pStartPos );
 #else
 					len = WideCharToMultiByte( CP_ACP, 0, pStartPos, -1, &m_pBuffer[ m_iCurBufPos ], 1024, NULL, NULL );
 #endif
+					if( len <= 0 ) len = 1;
 
-					// ¾çÂÊ¿¡ " °¡ ÀÖ´Ù¸é Á¦°ÅÇÑ´Ù.
+					// ì–‘ìª½ì— " ê°€ ìˆë‹¤ë©´ ì œê±°í•œë‹¤.
 					NTCHARString1024 kText( &m_pBuffer[ m_iCurBufPos ] );
 					kText.RemoveDoubleQuotation();
 					StringCchCopy( &m_pBuffer[ m_iCurBufPos ], 1024, kText );
 
-					for( i = 0; i < len; ++i )
+					for( i = 0; i + 1 < len; ++i )
 					{
 						if( m_pBuffer[ m_iCurBufPos + i ] == TEXT('\\') )
 						{
@@ -155,27 +159,29 @@ bool NTextManager::LoadTextFromFile( TCHAR *filename, int setcolumn )
 
 			continue;
 
-			// ÁÙ¹Ù²Ş ±¸ºĞÀÚ ÀÌ¸é 
+			// ì¤„ë°”ê¿ˆ êµ¬ë¶„ì ì´ë©´ 
 		} else if( *pCurPos == L'\r' ) {
 			*pCurPos = L'\0';
 
 
 			if( pCurPos != pStartPos && iCurCol == setcolumn ) {
+				if( m_iCurBufPos + 1024 >= kTextMgrBufCapacity ) break;
 
-				// À¯´ÏÄÚµå¸¦ ÀĞ¾î ¸ÖÆ¼¹ÙÀÌÆ®·Î ¹Ù²Ù°í ¹öÆÛ¿¡ ¾´´Ù 
+				// ìœ ë‹ˆì½”ë“œë¥¼ ì½ì–´ ë©€í‹°ë°”ì´íŠ¸ë¡œ ë°”ê¾¸ê³  ë²„í¼ì— ì“´ë‹¤ 
 #ifdef _UNICODE
 				wcscpy( &m_pBuffer[ m_iCurBufPos ], pStartPos );
 				len = wcslen( pStartPos );
 #else
 				len = WideCharToMultiByte( CP_ACP, 0, pStartPos, -1, &m_pBuffer[ m_iCurBufPos ], 1024, NULL, NULL );
 #endif
+				if( len <= 0 ) len = 1;
 
-				// ¾çÂÊ¿¡ " °¡ ÀÖ´Ù¸é Á¦°ÅÇÑ´Ù.
+				// ì–‘ìª½ì— " ê°€ ìˆë‹¤ë©´ ì œê±°í•œë‹¤.
 				NTCHARString1024 kText( &m_pBuffer[ m_iCurBufPos ] );
 				kText.RemoveDoubleQuotation();
 				StringCchCopy( &m_pBuffer[ m_iCurBufPos ], 1024, kText );
 
-				for( i = 0; i < len; ++i )
+				for( i = 0; i + 1 < len; ++i )
 				{
 					if( m_pBuffer[ m_iCurBufPos + i ] == TEXT('\\') )
 					{
@@ -213,7 +219,7 @@ bool NTextManager::LoadTextFromFile( TCHAR *filename, int setcolumn )
 	return true;
 }
 
-// ±âÁ¸ ÇÔ¼ö ¼öÁ¤ÇØµµ µÇ³ª.. ¿¹¿ÜÃ³¸® À§ÇÏ¿© »õ·Î ¸¸µë..
+// ê¸°ì¡´ í•¨ìˆ˜ ìˆ˜ì •í•´ë„ ë˜ë‚˜.. ì˜ˆì™¸ì²˜ë¦¬ ìœ„í•˜ì—¬ ìƒˆë¡œ ë§Œë“¬..
 bool NTextManager::LoadTextFromCryptFile( TCHAR *filename, int setcolumn )
 {
 	TCHAR strKey[ MAX_TEXT_KEY ];
@@ -228,7 +234,7 @@ bool NTextManager::LoadTextFromCryptFile( TCHAR *filename, int setcolumn )
 #ifdef _DEBUG
 		NTCHARString64 kMsg;
 		kMsg  = filename;
-		kMsg += " ÆÄÀÏÀÌ ¾ø½À´Ï´Ù.";
+		kMsg += " íŒŒì¼ì´ ì—†ìŠµë‹ˆë‹¤.";
 		MessageBox(NULL, kMsg, "ERROR", MB_OK);
 #endif
 		return false;
@@ -239,7 +245,7 @@ bool NTextManager::LoadTextFromCryptFile( TCHAR *filename, int setcolumn )
 		pHeader->id[ 1 ] == 'C' &&
 		pHeader->id[ 2 ] == 'R' ) 
 	{
-		// ¾ÏÈ£È­ µÈ °æ¿ì
+		// ì•”í˜¸í™” ëœ ê²½ìš°
 		BYTE *pData = (BYTE*)pHeader + sizeof( NCryptHeader );
 		int size = pHeader->dwDataSize;
 		BYTE key = pHeader->key;
@@ -254,7 +260,7 @@ bool NTextManager::LoadTextFromCryptFile( TCHAR *filename, int setcolumn )
 	else
 	{
 #ifdef _DEBUG
-		// ¾ÏÈ£È­ µÇÁö ¾ÊÀº °æ¿ì
+		// ì•”í˜¸í™” ë˜ì§€ ì•Šì€ ê²½ìš°
 		HANDLE hFile = NULL;
 		hFile = CreateFile(	filename,
 			GENERIC_READ,
@@ -269,17 +275,17 @@ bool NTextManager::LoadTextFromCryptFile( TCHAR *filename, int setcolumn )
 			return false;
 		}
 
-		// ÆÄÀÏ Å©±â¸¦ ¾ò¾î¿Â´Ù
+		// íŒŒì¼ í¬ê¸°ë¥¼ ì–»ì–´ì˜¨ë‹¤
 		DWORD dwFileSize;
 		DWORD dwFileSizeHigh;
 		dwFileSize = GetFileSize( hFile, &dwFileSizeHigh );
 
 		dwFileWLen = dwFileSize >> 1;
 
-		// ¹öÆÛ »ı¼º
+		// ë²„í¼ ìƒì„±
 		pBuf = new WCHAR[ dwFileWLen + 1 ];
 
-		// ÆÄÀÏ¿¡¼­ µ¥ÀÌÅÍ ÀĞ¾î¿À±â
+		// íŒŒì¼ì—ì„œ ë°ì´í„° ì½ì–´ì˜¤ê¸°
 		if( hFile ) 
 		{
 			DWORD dwBytesRead;
@@ -303,15 +309,15 @@ bool NTextManager::LoadTextFromCryptFile( TCHAR *filename, int setcolumn )
 
 	int	iCurCol = 0;
 
-	WCHAR *pCurPos = pBuf;					// ÇöÀç À§Ä¡
-	WCHAR *pStartPos = pBuf;				// ¹®ÀÚ¿­ ½ÃÀÛ À§Ä¡
+	WCHAR *pCurPos = pBuf;					// í˜„ì¬ ìœ„ì¹˜
+	WCHAR *pStartPos = pBuf;				// ë¬¸ìì—´ ì‹œì‘ ìœ„ì¹˜
 	WCHAR *pEndPos = pBuf + dwFileWLen;
 
 	int len, i;
 	while( pCurPos < pEndPos ) 
 	{
 
-		// ÅÇ ±¸ºĞÀÚ ÀÌ¸é
+		// íƒ­ êµ¬ë¶„ì ì´ë©´
 		if( *pCurPos == L'\t' )	
 		{
 			*pCurPos = L'\0';
@@ -320,7 +326,7 @@ bool NTextManager::LoadTextFromCryptFile( TCHAR *filename, int setcolumn )
 
 				if( iCurCol == 0 ) {
 
-					// À¯´ÏÄÚµå¸¦ ÀĞ¾î ¸ÖÆ¼¹ÙÀÌÆ®·Î ¹Ù²Ù°í ¹öÆÛ¿¡ ¾´´Ù 
+					// ìœ ë‹ˆì½”ë“œë¥¼ ì½ì–´ ë©€í‹°ë°”ì´íŠ¸ë¡œ ë°”ê¾¸ê³  ë²„í¼ì— ì“´ë‹¤ 
 #ifdef _UNICODE
 					wcscpy( strKey, pStartPos );
 					len = wcslen( pStartPos );
@@ -329,21 +335,23 @@ bool NTextManager::LoadTextFromCryptFile( TCHAR *filename, int setcolumn )
 #endif
 
 				} else if( iCurCol == setcolumn ) {
+					if( m_iCurBufPos + 1024 >= kTextMgrBufCapacity ) break;
 
-					// À¯´ÏÄÚµå¸¦ ÀĞ¾î ¸ÖÆ¼¹ÙÀÌÆ®·Î ¹Ù²Ù°í ¹öÆÛ¿¡ ¾´´Ù 
+					// ìœ ë‹ˆì½”ë“œë¥¼ ì½ì–´ ë©€í‹°ë°”ì´íŠ¸ë¡œ ë°”ê¾¸ê³  ë²„í¼ì— ì“´ë‹¤ 
 #ifdef _UNICODE
 					wcscpy( &m_pBuffer[ m_iCurBufPos ], pStartPos );
 					len = wcslen( pStartPos );
 #else
 					len = WideCharToMultiByte( CP_ACP, 0, pStartPos, -1, &m_pBuffer[ m_iCurBufPos ], 1024, NULL, NULL );
 #endif
+					if( len <= 0 ) len = 1;
 
-					// ¾çÂÊ¿¡ " °¡ ÀÖ´Ù¸é Á¦°ÅÇÑ´Ù.
+					// ì–‘ìª½ì— " ê°€ ìˆë‹¤ë©´ ì œê±°í•œë‹¤.
 					NTCHARString1024 kText( &m_pBuffer[ m_iCurBufPos ] );
 					kText.RemoveDoubleQuotation();
 					StringCchCopy( &m_pBuffer[ m_iCurBufPos ], 1024, kText );
 
-					for( i = 0; i < len; ++i )
+					for( i = 0; i + 1 < len; ++i )
 					{
 						if( m_pBuffer[ m_iCurBufPos + i ] == TEXT('\\') )
 						{
@@ -371,27 +379,29 @@ bool NTextManager::LoadTextFromCryptFile( TCHAR *filename, int setcolumn )
 
 			continue;
 
-			// ÁÙ¹Ù²Ş ±¸ºĞÀÚ ÀÌ¸é 
+			// ì¤„ë°”ê¿ˆ êµ¬ë¶„ì ì´ë©´ 
 		} else if( *pCurPos == L'\r' ) {
 			*pCurPos = L'\0';
 
 
 			if( pCurPos != pStartPos && iCurCol == setcolumn ) {
+				if( m_iCurBufPos + 1024 >= kTextMgrBufCapacity ) break;
 
-				// À¯´ÏÄÚµå¸¦ ÀĞ¾î ¸ÖÆ¼¹ÙÀÌÆ®·Î ¹Ù²Ù°í ¹öÆÛ¿¡ ¾´´Ù 
+				// ìœ ë‹ˆì½”ë“œë¥¼ ì½ì–´ ë©€í‹°ë°”ì´íŠ¸ë¡œ ë°”ê¾¸ê³  ë²„í¼ì— ì“´ë‹¤ 
 #ifdef _UNICODE
 				wcscpy( &m_pBuffer[ m_iCurBufPos ], pStartPos );
 				len = wcslen( pStartPos );
 #else
 				len = WideCharToMultiByte( CP_ACP, 0, pStartPos, -1, &m_pBuffer[ m_iCurBufPos ], 1024, NULL, NULL );
 #endif
+				if( len <= 0 ) len = 1;
 
-				// ¾çÂÊ¿¡ " °¡ ÀÖ´Ù¸é Á¦°ÅÇÑ´Ù.
+				// ì–‘ìª½ì— " ê°€ ìˆë‹¤ë©´ ì œê±°í•œë‹¤.
 				NTCHARString1024 kText( &m_pBuffer[ m_iCurBufPos ] );
 				kText.RemoveDoubleQuotation();
 				StringCchCopy( &m_pBuffer[ m_iCurBufPos ], 1024, kText );
 
-				for( i = 0; i < len; ++i )
+				for( i = 0; i + 1 < len; ++i )
 				{
 					if( m_pBuffer[ m_iCurBufPos + i ] == TEXT('\\') )
 					{
