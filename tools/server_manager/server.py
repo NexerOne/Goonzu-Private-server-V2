@@ -32,7 +32,14 @@ from .config import (
 from .db_client import DbClient
 from .log_aggregator import LogAggregator
 from .master_client import MasterProtocolClient
-from .patch_server import MANIFEST_PATH, get_manifest, rebuild_manifest, resolve_patch_file
+from .patch_server import (
+    MANIFEST_PATH,
+    create_patch_http_server,
+    get_manifest,
+    get_primary_lan_ip,
+    rebuild_manifest,
+    resolve_patch_file,
+)
 from .process_manager import ProcessManager
 
 
@@ -50,6 +57,60 @@ class ManagerContext:
         )
         self.procs = ProcessManager(self.logs, self.master)
         self.db = DbClient()
+        self._patch_httpd: ThreadingHTTPServer | None = None
+        self._patch_thread: threading.Thread | None = None
+        self._patch_host: str = str(cfg.get("patch_host", "0.0.0.0"))
+        self._patch_port: int = int(cfg.get("patch_port", 8080))
+        self._patch_error: str | None = None
+
+    def start_patch_server(self, host: str | None = None, port: int | None = None) -> bool:
+        """Start dedicated LAN HTTP patch server on 0.0.0.0:8080 (or configured port)."""
+        if self._patch_httpd is not None:
+            return True
+        bind_host = host if host is not None else self._patch_host
+        bind_port = port if port is not None else self._patch_port
+        try:
+            srv = create_patch_http_server(bind_host, bind_port)
+        except OSError as exc:
+            self._patch_error = str(exc)
+            self.logs.append("Manager", f"Failed binding LAN Patch Server on {bind_host}:{bind_port}: {exc}", source="manager", level="WARN")
+            return False
+        self._patch_httpd = srv
+        self._patch_host = bind_host
+        self._patch_port = srv.server_address[1]
+        self._patch_error = None
+        self._patch_thread = threading.Thread(target=srv.serve_forever, name="lan-patch-http", daemon=True)
+        self._patch_thread.start()
+        self.logs.append("Manager", f"LAN Patch Server listening on http://{get_primary_lan_ip()}:{self._patch_port}/patch/manifest.json", source="manager")
+        return True
+
+    def stop_patch_server(self) -> None:
+        if self._patch_httpd is not None:
+            try:
+                self._patch_httpd.shutdown()
+                self._patch_httpd.server_close()
+            except Exception:
+                pass
+            self._patch_httpd = None
+            self._patch_thread = None
+
+    def get_patch_status(self) -> dict[str, Any]:
+        m = get_manifest()
+        lan_ip = get_primary_lan_ip()
+        return {
+            "ok": True,
+            "version": m.get("version"),
+            "generated_at": m.get("generated_at"),
+            "updated_at": m.get("generated_at"),
+            "file_count": m.get("file_count", 0),
+            "total_bytes": m.get("total_bytes", 0),
+            "manifest_path": str(MANIFEST_PATH),
+            "patch_running": self._patch_httpd is not None,
+            "patch_host": self._patch_host,
+            "patch_port": self._patch_port,
+            "patch_url": f"http://{lan_ip}:{self._patch_port}/patch/manifest.json",
+            "patch_error": self._patch_error,
+        }
 
     def build_status(self) -> dict[str, Any]:
         services = self.procs.get_services_status()
@@ -110,6 +171,7 @@ class ManagerContext:
         }
 
     def close(self) -> None:
+        self.stop_patch_server()
         self.master.stop()
         self.logs.stop()
 
@@ -217,18 +279,7 @@ def make_handler(ctx: ManagerContext):
                 return
 
             if path == "/api/patch/status":
-                m = get_manifest()
-                self._send_json(
-                    {
-                        "ok": True,
-                        "version": m.get("version"),
-                        "generated_at": m.get("generated_at"),
-                        "updated_at": m.get("generated_at"),
-                        "file_count": m.get("file_count", 0),
-                        "total_bytes": m.get("total_bytes", 0),
-                        "manifest_path": str(MANIFEST_PATH),
-                    }
-                )
+                self._send_json(ctx.get_patch_status())
                 return
 
             if path == "/patch/manifest.json":

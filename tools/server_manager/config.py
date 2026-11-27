@@ -130,6 +130,8 @@ CONFIG_FILES: dict[str, Path] = {
 DEFAULT_MANAGER_CONFIG: dict[str, Any] = {
     "host": "127.0.0.1",
     "port": 9090,
+    "patch_host": "0.0.0.0",
+    "patch_port": 8080,
     "master_host": "127.0.0.1",
     "master_port": 8200,
     "world_id": 1,

@@ -357,7 +357,7 @@
         if (patch.ok) {
           $("patch-file-count").textContent = String(patch.file_count ?? 0);
           $("patch-total-bytes").textContent = formatBytes(patch.total_bytes ?? 0);
-          $("patch-manifest-url").textContent = `${location.origin}/patch/manifest.json`;
+          $("patch-manifest-url").textContent = patch.patch_url || `${location.origin}/patch/manifest.json`;
           $("patch-updated-at").textContent = patch.updated_at ? patch.updated_at.slice(0, 19).replace("T", " ") : "-";
         }
       } catch (_) {}

@@ -3,13 +3,23 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import webbrowser
 
 from .config import load_manager_config
 from .server import create_server
+
+
+def _ensure_stdio() -> None:
+    """Redirect None stdout/stderr when launched headlessly under pythonw.exe."""
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, "w", encoding="utf-8")
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, "w", encoding="utf-8")
 
 
 def open_dashboard(url: str) -> None:
@@ -33,6 +43,7 @@ def open_dashboard(url: str) -> None:
 
 
 def main() -> None:
+    _ensure_stdio()
     cfg = load_manager_config()
     parser = argparse.ArgumentParser(description="Luminary: Rise of the GoonZu V2 Unified Server Manager")
     parser.add_argument("--host", default=cfg.get("host", "127.0.0.1"))
@@ -41,7 +52,9 @@ def main() -> None:
     args = parser.parse_args()
 
     httpd, ctx = create_server(args.host, args.port)
-    url = f"http://{args.host}:{args.port}"
+    ctx.start_patch_server()
+    open_host = "127.0.0.1" if args.host == "0.0.0.0" else args.host
+    url = f"http://{open_host}:{args.port}"
     print(f"Unified Server Manager listening on {url}")
     if args.open:
         open_dashboard(url)

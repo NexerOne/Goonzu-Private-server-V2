@@ -75,8 +75,8 @@ static LauncherConfig LoadConfig() {
     LauncherConfig cfg;
     std::string ini = std::string(g_baseDir) + "\\launcher.ini";
     GetPrivateProfileStringA("Server", "ServerIP", "127.0.0.1", cfg.serverIp, sizeof(cfg.serverIp), ini.c_str());
-    GetPrivateProfileStringA("Server", "PatchURL", "http://127.0.0.1:9090/patch/manifest.json", cfg.patchUrl, sizeof(cfg.patchUrl), ini.c_str());
-    GetPrivateProfileStringA("Server", "GameExe", "Goonzu.exe", cfg.gameExe, sizeof(cfg.gameExe), ini.c_str());
+    GetPrivateProfileStringA("Server", "PatchURL", "http://127.0.0.1:8080/patch/manifest.json", cfg.patchUrl, sizeof(cfg.patchUrl), ini.c_str());
+    GetPrivateProfileStringA("Server", "GameExe", "Goonzu_Client.exe", cfg.gameExe, sizeof(cfg.gameExe), ini.c_str());
     cfg.windowed = GetPrivateProfileIntA("Server", "Windowed", 1, ini.c_str()) != 0;
     return cfg;
 }

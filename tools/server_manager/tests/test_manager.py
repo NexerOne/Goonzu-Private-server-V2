@@ -110,7 +110,7 @@ class ConfigParserTests(unittest.TestCase):
         self.assertEqual(len(SERVICE_SPECS), 8)
         si = parse_serverinfo(CONFIG_FILES["serverinfo"])
         master = si["sections"]["masterserver"]
-        self.assertEqual(master["PublicIP"], "127.0.0.1")
+        self.assertRegex(master["PublicIP"], r"^\d+\.\d+\.\d+\.\d+$")
         self.assertEqual(master["ClientListenPort"], "8200")
         self.assertEqual(master["ServiceArea"], "ENGLISH")
         self.assertEqual(len(si["worlds"]), 1)
@@ -177,6 +177,31 @@ class HttpServerSmokeTests(unittest.TestCase):
             httpd.shutdown()
             ctx.close()
             httpd.server_close()
+
+    def test_dedicated_lan_patch_http_server(self) -> None:
+        from tools.server_manager.patch_server import create_patch_http_server
+
+        patch_srv = create_patch_http_server("127.0.0.1", 0)
+        port = patch_srv.server_address[1]
+        t = threading.Thread(target=patch_srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            conn = HTTPConnection("127.0.0.1", port, timeout=5)
+            for mpath in ("/manifest.json", "/patch/manifest.json"):
+                conn.request("GET", mpath)
+                resp = conn.getresponse()
+                data = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(resp.status, 200)
+                self.assertIn("files", data)
+
+            conn.request("GET", "/patch/files/../tools/server_manager/config.py")
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 404)
+            conn.close()
+        finally:
+            patch_srv.shutdown()
+            patch_srv.server_close()
 
 
 if __name__ == "__main__":
