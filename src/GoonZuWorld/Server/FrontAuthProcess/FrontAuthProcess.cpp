@@ -19,6 +19,10 @@ FrontAuthProcess::FrontAuthProcess()
 
 	m_frontIP[ 0 ] = NULL;
 	m_authIP[ 0 ] = NULL;
+
+	m_frontLastTick = 0;
+	m_authLastTick = 0;
+	m_bForceHeartbeat = 0;
 }
 
 FrontAuthProcess::~FrontAuthProcess()
@@ -54,24 +58,25 @@ void FrontAuthProcess::Run()
 
 	DWORD		currentTick;
 
-	// ÇÁ·ÐÆ® ¼¼¼ÇÀÌ ¿¬°áµÇÁö ¾ÊÀº »óÅÂÀÌ¸é,
+	// í”„ë¡ íŠ¸ ì„¸ì…˜ì´ ì—°ê²°ë˜ì§€ ì•Šì€ ìƒíƒœì´ë©´,
 	if( m_pFrontSession->GetState() == SESSION_STATE_NONE )
 	{
 		if( m_sm.Connect( 0, m_frontIP, m_frontPort ) == m_pFrontSession ) {
-			m_frontLastTick = GetTickCount() + FRONT_HEARTBEAT_INTERVAL;
+			m_frontLastTick = GetTickCount() - FRONT_HEARTBEAT_INTERVAL;
+			InterlockedExchange(&m_bForceHeartbeat, 1);
 		} else {
 
 		}
 		
 	} 
-	// ÇÁ·ÐÆ® ¼¼¼ÇÀÌ ¼º°øÀûÀ¸·Î ¿¬°áµÈ »óÅÂÀÌ¸é,
+	// í”„ë¡ íŠ¸ ì„¸ì…˜ì´ ì„±ê³µì ìœ¼ë¡œ ì—°ê²°ëœ ìƒíƒœì´ë©´,
 	else if( m_pFrontSession->GetState() == SESSION_STATE_ESTABLISHED )
 	{
 
-		// heartbeat º¸³»±â
+		// heartbeat ë³´ë‚´ê¸°
 		
 		currentTick = GetTickCount();
-		if( currentTick >= m_frontLastTick + FRONT_HEARTBEAT_INTERVAL ) {
+		if( InterlockedExchange(&m_bForceHeartbeat, 0) != 0 || (currentTick - m_frontLastTick) >= FRONT_HEARTBEAT_INTERVAL ) {
 			m_frontLastTick = currentTick;
 
 			sReportToFront_GameHeartbeat	sendMsg;
@@ -79,7 +84,7 @@ void FrontAuthProcess::Run()
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
 			sendMsg.packetHeader.usCmd = FRONTMSG_REPORT_GAMEHEARTBEAT;
 
-			// ÇöÀç Á¢¼Ó ¼ö ¾ò±â 
+			// í˜„ìž¬ ì ‘ì† ìˆ˜ ì–»ê¸° 
 			m_refreshInfo.currentConnections = pclServer->pclGameProtocol->GetSessionManager()->GetActiveSessionCount();
 			//m_refreshInfo.state = 0;
 
@@ -91,7 +96,7 @@ void FrontAuthProcess::Run()
 
 
 
-		// ¹öÆÛ¿¡¼­ ÆÐÅ¶À» ÇÏ³ª ²¨³»¿Â´Ù. 
+		// ë²„í¼ì—ì„œ íŒ¨í‚·ì„ í•˜ë‚˜ êº¼ë‚´ì˜¨ë‹¤. 
 		sPacketHeader* pPacket = (sPacketHeader*)m_pFrontSession->GetRecvBuffer()->GetFirstPacket();
 
 		if(pPacket != NULL)
@@ -119,23 +124,23 @@ void FrontAuthProcess::Run()
 
 	}
 
-	// Auth ¼¼¼ÇÀÌ ¿¬°áµÇÁö ¾ÊÀº »óÅÂÀÌ¸é,
+	// Auth ì„¸ì…˜ì´ ì—°ê²°ë˜ì§€ ì•Šì€ ìƒíƒœì´ë©´,
 	if( m_pAuthSession->GetState() == SESSION_STATE_NONE )
 	{
 		if( m_sm.Connect( 1, m_authIP, m_authPort ) == m_pAuthSession ) {
-			m_authLastTick = GetTickCount() + AUTH_HEARTBEAT_INTERVAL;
+			m_authLastTick = GetTickCount() - AUTH_HEARTBEAT_INTERVAL;
 		} else {
 
 		}
 		
 	}
-	// Auth ¼¼¼ÇÀÌ ¼º°øÀûÀ¸·Î ¿¬°áµÈ »óÅÂÀÌ¸é, 
+	// Auth ì„¸ì…˜ì´ ì„±ê³µì ìœ¼ë¡œ ì—°ê²°ëœ ìƒíƒœì´ë©´, 
 	else if( m_pAuthSession->GetState() == SESSION_STATE_ESTABLISHED )
 	{
 
-		// heartbeat º¸³»±â
+		// heartbeat ë³´ë‚´ê¸°
 		currentTick = GetTickCount();
-		if( currentTick >= m_authLastTick + AUTH_HEARTBEAT_INTERVAL ) {
+		if( (currentTick - m_authLastTick) >= AUTH_HEARTBEAT_INTERVAL ) {
 			m_authLastTick = currentTick;
 
 			sReportToAuth_GameHeartbeat	sendMsg;
@@ -150,7 +155,7 @@ void FrontAuthProcess::Run()
 		}
 	}
 
-	// ¹öÆÛ¿¡¼­ ÆÐÅ¶À» ÇÏ³ª ²¨³»¿Â´Ù. 
+	// ë²„í¼ì—ì„œ íŒ¨í‚·ì„ í•˜ë‚˜ êº¼ë‚´ì˜¨ë‹¤. 
 	sPacketHeader* pPacket = (sPacketHeader*)m_pAuthSession->GetRecvBuffer()->GetFirstPacket();
 
 	if(pPacket != NULL)

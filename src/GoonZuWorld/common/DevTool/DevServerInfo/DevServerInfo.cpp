@@ -9,13 +9,28 @@ extern cltCommonLogic* pclClient;
 cltDevServerInfo::cltDevServerInfo() : cltDevTool()
 {
 	pkProfileIterator	= NProfileSystem::Get_Iterator();
+	m_hServerInfoListCtrl = NULL;
 	m_siMaxCalls		= 0;
 	m_bReset			= FALSE;
+	m_fpStartLog		= NULL;
+	m_wStartLogDay		= 0;
 }
 
 cltDevServerInfo::~cltDevServerInfo()
 {
+	CloseStartLog();
 	NProfileSystem::Release_Iterator(pkProfileIterator);
+}
+
+void cltDevServerInfo::CloseStartLog()
+{
+	if( m_fpStartLog != NULL )
+	{
+		fflush( m_fpStartLog );
+		fclose( m_fpStartLog );
+		m_fpStartLog = NULL;
+		m_wStartLogDay = 0;
+	}
 }
 
 BOOL CALLBACK cltDevServerInfo::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
@@ -40,10 +55,10 @@ BOOL CALLBACK cltDevServerInfo::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPA
 		return TRUE;
 
 	case WM_DESTROY:
-		// Å¸ÀÌ¸Ó¸¦ ÇØÁ¦ÇÑ´Ù. 
+		// íƒ€ì´ë¨¸ë¥¼ í•´ì œí•œë‹¤. 
 		//KillTimer(hDlg, 1);
 
-		// À©µµ¿ìÀÇ À§Ä¡¸¦ ±â¾ïÇÑ´Ù. 
+		// ìœˆë„ìš°ì˜ ìœ„ì¹˜ë¥¼ ê¸°ì–µí•œë‹¤. 
 		GetWindowRect(m_hDlg, &DlgRect);
 
 		DlgRectInitSwitch = TRUE;
@@ -97,19 +112,22 @@ void cltDevServerInfo::OnServerInfoDialog(TCHAR* Command)
 {
 	#ifdef _SERVER
 
-	// DBÃÊ±âÈ­°¡ Á¾·áµÇ¸é ´õÀÌ»ó ·Î±×¸¦ ÂïÁö ¾Ê´Â´Ù. - by LEEKH 2008.03.07
+	// DBì´ˆê¸°í™”ê°€ ì¢…ë£Œë˜ë©´ ë”ì´ìƒ ë¡œê·¸ë¥¼ ì°ì§€ ì•ŠëŠ”ë‹¤. - by LEEKH 2008.03.07
 	if(pclClient->GameMode == GAMEMODE_SERVER)
 	{
 		cltServer* pclserver = (cltServer*)pclClient;
 		if (pclserver->bCompleteDBInitAll == TRUE)
+		{
+			CloseStartLog();
 			return;
+		}
 	}
 	
 	TCHAR szBuffer0[128];
 	TCHAR szBuffer1[128];
 	TCHAR fileNameBuffer[256];
 	int idx;
-	//½½·Ô¿¡ ÂïÀ» ½Ã°£À» ÅØ½ºÆ®·Î ¿Ï¼ºÇÑ´Ù.
+	//ìŠ¬ë¡¯ì— ì°ì„ ì‹œê°„ì„ í…ìŠ¤íŠ¸ë¡œ ì™„ì„±í•œë‹¤.
 	TCHAR szTime[128];
 	SYSTEMTIME stTimeInfo;
 	GetLocalTime(&stTimeInfo);
@@ -119,20 +137,38 @@ void cltDevServerInfo::OnServerInfoDialog(TCHAR* Command)
 	StringCchPrintf(szBuffer1, sizeof(szBuffer1),"%s",Command);
 	//-----------------------------------------------------------------------------------
 	
-	LVITEM Li;
-	Li.mask			= LVIF_TEXT;
-	Li.state		= 0;
-	Li.stateMask	= 0;
-	Li.iImage		= 0;
-	Li.iSubItem 	= 0;
-	idx				= ListView_GetItemCount(m_hServerInfoListCtrl);
-	Li.iItem		= idx;	
-	Li.iSubItem = 0;	Li.pszText = szBuffer0;	SendMessage( m_hServerInfoListCtrl, LVM_INSERTITEM, 0, (LPARAM)&Li );
-	Li.iSubItem = 1;	Li.pszText = szBuffer1;	SendMessage( m_hServerInfoListCtrl, LVM_SETITEM, 0, (LPARAM)&Li );
+	if( m_hServerInfoListCtrl != NULL &&
+		GetWindowThreadProcessId( m_hServerInfoListCtrl, NULL ) == GetCurrentThreadId() )
+	{
+		LVITEM Li;
+		Li.mask			= LVIF_TEXT;
+		Li.state		= 0;
+		Li.stateMask	= 0;
+		Li.iImage		= 0;
+		Li.iSubItem 	= 0;
+		idx				= ListView_GetItemCount(m_hServerInfoListCtrl);
+		Li.iItem		= idx;	
+		Li.iSubItem = 0;	Li.pszText = szBuffer0;	SendMessage( m_hServerInfoListCtrl, LVM_INSERTITEM, 0, (LPARAM)&Li );
+		Li.iSubItem = 1;	Li.pszText = szBuffer1;	SendMessage( m_hServerInfoListCtrl, LVM_SETITEM, 0, (LPARAM)&Li );
+	}
 	StringCchPrintf( fileNameBuffer , 256 , TEXT("Config\\ServerStartInfo_%04d%02d%02d.log") , stTimeInfo.wYear , stTimeInfo.wMonth , stTimeInfo.wDay );
 
 		#ifndef SERVERINFO_DONOT_WRITEFILE
-			pclClient->pclLog->FilePrint(TEXT(fileNameBuffer), TEXT("Command : \t[%s]\t "),szBuffer1);
+			if( m_fpStartLog != NULL && m_wStartLogDay != stTimeInfo.wDay )
+			{
+				CloseStartLog();
+			}
+			if( m_fpStartLog == NULL )
+			{
+				m_fpStartLog = _tfopen( fileNameBuffer, TEXT("a+") );
+				m_wStartLogDay = stTimeInfo.wDay;
+			}
+			if( m_fpStartLog != NULL )
+			{
+				_ftprintf( m_fpStartLog, TEXT("Command : \t[%s]\t  \t %02d/%02d/%02d \t %02d:%02d:%02d\n"),
+					szBuffer1, stTimeInfo.wMonth, stTimeInfo.wDay, stTimeInfo.wYear % 100,
+					stTimeInfo.wHour, stTimeInfo.wMinute, stTimeInfo.wSecond );
+			}
 		#endif
 
 	#endif

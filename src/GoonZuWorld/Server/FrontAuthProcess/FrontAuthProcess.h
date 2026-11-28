@@ -9,8 +9,8 @@
 #include "../../Server/FrontServer/FrontMsg.h"
 
 
-#define FRONT_HEARTBEAT_INTERVAL	3000							// ÇÁ·ĞÆ® ¼­¹ö·Î º¸³»´Â ÇãÆ®ºñÆ® ÁÖ±â (3ÃÊ)
-#define AUTH_HEARTBEAT_INTERVAL		5000							// ÀÎÁõ ¼­¹ö·Î º¸³»´Â ÇãÆ®ºñÆ® ÁÖ±â (5ÃÊ)
+#define FRONT_HEARTBEAT_INTERVAL	3000							// í”„ë¡ íŠ¸ ì„œë²„ë¡œ ë³´ë‚´ëŠ” í—ˆíŠ¸ë¹„íŠ¸ ì£¼ê¸° (3ì´ˆ)
+#define AUTH_HEARTBEAT_INTERVAL		5000							// ì¸ì¦ ì„œë²„ë¡œ ë³´ë‚´ëŠ” í—ˆíŠ¸ë¹„íŠ¸ ì£¼ê¸° (5ì´ˆ)
 
 class cFrontAuth : public ITZPerson
 {
@@ -33,27 +33,29 @@ public:
 	ITZSession*			GetAuthSession() { return m_pAuthSession; };
 
 private:
-	ITZSessionFactory< cFrontAuth >	m_sf;							// ¼¼¼Ç ÆÑÅä¸®
-	ITZSessionManager				m_sm;							// ¼¼¼Ç ¸Å´ÏÀú
+	ITZSessionFactory< cFrontAuth >	m_sf;							// ì„¸ì…˜ íŒ©í† ë¦¬
+	ITZSessionManager				m_sm;							// ì„¸ì…˜ ë§¤ë‹ˆì €
 	ITZNetIOCP						m_iocp;							// IOCP 
 
-	ITZSession*						m_pFrontSession;				// ÇÁ·ĞÆ® ¼­¹ö ¼¼¼Ç Æ÷ÀÎÅÍ
-	ITZSession*						m_pAuthSession;					// ÀÎÁõ ¼­¹ö ¼¼¼Ç Æ÷ÀÎÅÍ
+	ITZSession*						m_pFrontSession;				// í”„ë¡ íŠ¸ ì„œë²„ ì„¸ì…˜ í¬ì¸í„°
+	ITZSession*						m_pAuthSession;					// ì¸ì¦ ì„œë²„ ì„¸ì…˜ í¬ì¸í„°
 
-	TCHAR							m_frontIP[ 20 ];				// ÇÁ·ĞÆ® ¼­¹ö IP
-	UI16							m_frontPort;					// ÇÁ·ĞÆ® ¼­¹ö PORT
+	TCHAR							m_frontIP[ 20 ];				// í”„ë¡ íŠ¸ ì„œë²„ IP
+	UI16							m_frontPort;					// í”„ë¡ íŠ¸ ì„œë²„ PORT
 
-	TCHAR							m_authIP[ 20 ];					// ÀÎÁõ ¼­¹ö IP
-	UI16							m_authPort;						// ÀÎÁõ ¼­¹ö PORT
+	TCHAR							m_authIP[ 20 ];					// ì¸ì¦ ì„œë²„ IP
+	UI16							m_authPort;						// ì¸ì¦ ì„œë²„ PORT
 
 	DWORD							m_frontLastTick;
 	DWORD							m_authLastTick;
+	volatile LONG					m_bForceHeartbeat;
 
 public:
 	GAMESERVER_REFRESHINFO			m_refreshInfo;
 
 public:
 	bool SendMsg(sPacketHeader* pPacket);
+	void ForceHeartbeat() { InterlockedExchange(&m_bForceHeartbeat, 1); }
 };
 
 

@@ -7,6 +7,7 @@
 
 #include <directives.h>
 
+#include <stdio.h>
 #include "../../NLib/NProfile.h"
 #include "DevTool\DevTool.h"
 
@@ -17,12 +18,15 @@ private:
 	HWND				m_hServerInfoListCtrl;
 	SI32				m_siMaxCalls;	
 	BOOL				m_bReset;
+	FILE*				m_fpStartLog;
+	WORD				m_wStartLogDay;
 
 private:
 	BOOL OnInitDialog(HWND hDlg);
 	
 
 public:
+	void CloseStartLog();
 	cltDevServerInfo();
 	~cltDevServerInfo();
 

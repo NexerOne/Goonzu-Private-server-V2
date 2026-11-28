@@ -6,6 +6,7 @@
 #include "../Server/Server.h"
 #include "../NLib/NUtil.h"
 #include "../common/Util/Util.h"
+#include "DevTool/DevServerInfo/DevServerInfo.h"
 // HanAuth_Lib
 // HanAuth_Lib
 
@@ -1813,10 +1814,15 @@ BOOL cltServer::ServerAction()
 		bListenOK == FALSE )
 	{
 		bListenOK = TRUE;
+		if( pclserverinfoDlg )
+		{
+			pclserverinfoDlg->CloseStartLog();
+		}
 		pclGameProtocol->Start();
 		if( pclFrontAuthProcess )
 		{
 			pclFrontAuthProcess->m_refreshInfo.state = 0;
+			pclFrontAuthProcess->ForceHeartbeat();
 		}
 	}
 
@@ -1980,6 +1986,7 @@ BOOL cltServer::ServerAction()
 			bAutoUnblock = true;
 
 			pclFrontAuthProcess->m_refreshInfo.state = 0;
+			pclFrontAuthProcess->ForceHeartbeat();
 		}
 
 		SendServerInfo(0);
@@ -7358,6 +7365,7 @@ BOOL cltServer::GMOrder( TCHAR *pOrder )
 
 	else if( _tcscmp( cmd, TEXT("/block") ) == 0 ) {
 		pclFrontAuthProcess->m_refreshInfo.state = 2;
+		pclFrontAuthProcess->ForceHeartbeat();
 	}
 
 	else if( _tcscmp( cmd, TEXT("/out") ) == 0 ) {
@@ -7366,6 +7374,7 @@ BOOL cltServer::GMOrder( TCHAR *pOrder )
 
 	else if( _tcscmp( cmd, TEXT("/unblock") ) == 0 ) {
 		pclFrontAuthProcess->m_refreshInfo.state = 0;
+		pclFrontAuthProcess->ForceHeartbeat();
 	}
 
 

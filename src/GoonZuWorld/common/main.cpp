@@ -995,6 +995,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 			else
 			{
 				if(gamemode == 1) Sleep(10);
+				break;
 			}
 		}
 		

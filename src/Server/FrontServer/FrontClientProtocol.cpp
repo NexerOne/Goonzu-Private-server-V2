@@ -41,13 +41,13 @@ void FrontClientProtocol::LogOut( ITZSession *pSession )
 void FrontClientProtocol::SessionProc( ITZSession *pSession )
 {
 
-	if( GetTickCount() - ((cClient *)pSession->GetPerson())->m_dwRefreshTick >= 3000 ) {
+	if( GetTickCount() - ((cClient *)pSession->GetPerson())->m_dwRefreshTick >= 1000 ) {
 
 		EnterCriticalSection( &g_cs );
 
 		((cClient *)pSession->GetPerson())->m_dwRefreshTick = GetTickCount();
 
-		// ¸®ÇÁ·¹½¬ ÆĞÅ¶ º¸³»±â
+		// ë¦¬í”„ë ˆì‰¬ íŒ¨í‚· ë³´ë‚´ê¸°
 
 		sNotify_WorldRefreshAll *pSendMsg;
 		pSendMsg = (sNotify_WorldRefreshAll *)m_buf;
@@ -67,13 +67,13 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		return;
 	}
 
-	// ¹öÆÛ¿¡¼­ ÆĞÅ¶À» ÇÏ³ª ²¨³»¿Â´Ù 
+	// ë²„í¼ì—ì„œ íŒ¨í‚·ì„ í•˜ë‚˜ êº¼ë‚´ì˜¨ë‹¤ 
 	sPacketHeader *pPacket = (sPacketHeader *)( pSession->GetRecvBuffer()->GetFirstPacket() );
 
 	if( pPacket == NULL ) 
-		return;										// ÆĞÅ¶ÀÌ ¾øÀ¸¸é ³ª°£´Ù
+		return;										// íŒ¨í‚·ì´ ì—†ìœ¼ë©´ ë‚˜ê°„ë‹¤
 
-	// ÇÎÅ×½ºÆ®´Â ±×³É º¸³½´Ù.
+	// í•‘í…ŒìŠ¤íŠ¸ëŠ” ê·¸ëƒ¥ ë³´ë‚¸ë‹¤.
 	if( FRONTMSG_REQUEST_PINGTEST == pPacket->usCmd )
 	{
 		((cClient *)pSession->GetPerson())->m_dwLastTick = GetTickCount();
@@ -86,7 +86,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		{
 			g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Msg=Msg Decode Error;CharID=%d", pSession->GetPerson()->GetCharID());
 
-			// Àß¸øµÈ ÆĞÅ¶ÀÌ¸é, ¾ÏÈ£È­ ¿À·ù 
+			// ì˜ëª»ëœ íŒ¨í‚·ì´ë©´, ì•”í˜¸í™” ì˜¤ë¥˜ 
 			pSession->CloseSocket();
 			return;
 		}
@@ -96,7 +96,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		pPacket = (sPacketHeader *)m_encrBuf;
 	}
 
-	// ÆĞÅ¶ Ä¿¸Çµå¿¡ µû¸¥ Ã³¸®
+	// íŒ¨í‚· ì»¤ë§¨ë“œì— ë”°ë¥¸ ì²˜ë¦¬
 	switch( pPacket->usCmd ) 
 	{
 	case FRONTMSG_REQUEST_PATCHINFO:
@@ -112,7 +112,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &g_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_PatchInfo PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_PatchInfo));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
@@ -131,7 +131,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 					sendMsg.uiVersionHistory[ sendMsg.uiCount++ ] = g_versionList[ i ];
 
-					// ÆĞÄ¡ÇÁ·Î±×·¥ ¾÷µ¥ÀÌÆ®
+					// íŒ¨ì¹˜í”„ë¡œê·¸ë¨ ì—…ë°ì´íŠ¸
 					if( g_versionList[ i ] == g_patchInfo.versionChangeUp ) {
 						break;
 					}
@@ -150,7 +150,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			strcpy( sendMsg.szPW, g_patchInfo.pw[ 0 ] );
 			sendMsg.usPort = 21;
 
-			//dns ¾ÈµÉ¶§¸¦ À§ÇÑ IP
+			//dns ì•ˆë ë•Œë¥¼ ìœ„í•œ IP
 			strcpy( sendMsg.szAddr_2, g_patchInfo.addr[ 1 ] );
 			strcpy( sendMsg.szPath_2, g_patchInfo.dir[ 1 ] );
 			strcpy( sendMsg.szID_2, g_patchInfo.id[ 1 ] );
@@ -167,7 +167,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 		break;
 		
-	case FRONTMSG_REQUEST_KOREA_LOGIN:	//	[Á¾È£_NHN->NDOORS] ÀÌ°ü °ü·Ã ±ºÁÖS ÀÎÁõ ÇÁ·ÎÅäÄİ
+	case FRONTMSG_REQUEST_KOREA_LOGIN:	//	[ì¢…í˜¸_NHN->NDOORS] ì´ê´€ ê´€ë ¨ êµ°ì£¼S ì¸ì¦ í”„ë¡œí† ì½œ
 		{
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_KOREA_LOGIN" );
 
@@ -182,7 +182,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_LogIn	*pRecvMsg = (sRequest_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_LogIn))
@@ -190,12 +190,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=FRONTMSG_REQUEST_KOREA_LOGIN PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -239,7 +239,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			EnterCriticalSection( &pClient->m_cs );
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_LogIn	*pRecvMsg = (sRequest_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_LogIn))
@@ -247,7 +247,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
@@ -255,7 +255,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -292,7 +292,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				{
 					LeaveCriticalSection( &pClient->m_cs );
 					g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "ID Error " );
-					// Àß¸øµÈ ¾ÆÀÌµğÀÏ °æ¿ì ¿¬°á Á¾·á/
+					// ì˜ëª»ëœ ì•„ì´ë””ì¼ ê²½ìš° ì—°ê²° ì¢…ë£Œ/
 					pSession->CloseSocket();
 					isCorrect = false;
 					break;
@@ -309,7 +309,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				{
 					LeaveCriticalSection( &pClient->m_cs );
 					g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "PW Errors ");
-					// Àß¸øµÈ ¾ÆÀÌµğÀÏ °æ¿ì ¿¬°á Á¾·á/
+					// ì˜ëª»ëœ ì•„ì´ë””ì¼ ê²½ìš° ì—°ê²° ì¢…ë£Œ/
 					pSession->CloseSocket();
 					isCorrect = false;
 					break;
@@ -346,7 +346,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_LogIn	*pRecvMsg = (sRequest_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_LogIn))
@@ -354,12 +354,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -389,10 +389,10 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		}
 		break;
 //---------------------------------------------------------
-//KHY - 0617 - ÀÏº» Ã¤³Î¸µ Ãß°¡.
+//KHY - 0617 - ì¼ë³¸ ì±„ë„ë§ ì¶”ê°€.
 	case FRONTMSG_REQUEST_HANGAMEJP_LOGIN:
 		{
-			// ÀÏº»ÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// ì¼ë³¸ì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceArea, "JAPAN" ) != 0 )			break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_HANGAMEJP_LOGIN" );
@@ -408,7 +408,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_HANGAMEJP_LogIn	*pRecvMsg = (sRequest_HANGAMEJP_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_HANGAMEJP_LogIn))
@@ -416,12 +416,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_HANGAMEJP_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_HANGAMEJP_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_HANGAMEJP_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -451,7 +451,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		 break;
 	case FRONTMSG_REQUEST_GAMANIAJP_LOGIN:
 		{
-			// ÀÏº»ÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// ì¼ë³¸ì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceArea, "JAPAN" ) != 0 )			break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_GAMANIAJP_LOGIN" );
@@ -467,7 +467,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_GAMANIAJP_LogIn	*pRecvMsg = (sRequest_GAMANIAJP_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_GAMANIAJP_LogIn))
@@ -475,12 +475,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_GAMANIAJP_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_GAMANIAJP_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_GAMANIAJP_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -510,7 +510,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		 break;
 	case FRONTMSG_REQUEST_GAMEPOTJP_LOGIN:
 		{
-			// ÀÏº»ÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// ì¼ë³¸ì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceArea, "JAPAN" ) != 0 )			break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_GAMEPOTJP_LOGIN" );
@@ -526,7 +526,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_GAMEPOTJP_LogIn	*pRecvMsg = (sRequest_GAMEPOTJP_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_GAMEPOTJP_LogIn))
@@ -534,12 +534,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_GAMEPOTJP_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_GAMEPOTJP_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_GAMEPOTJP_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -570,7 +570,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		 break;
 	case FRONTMSG_REQUEST_NDEJP_LOGIN:
 		{
-			// ÀÏº»ÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// ì¼ë³¸ì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceMode, "REAL") == 0 && strcmp( g_szServiceArea, "JAPAN" ) )		break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_NDEJP_LOGIN" );
@@ -586,7 +586,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_NDEJP_LogIn	*pRecvMsg = (sRequest_NDEJP_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_NDEJP_LogIn))
@@ -594,12 +594,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_NDEJP_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_NDEJP_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_NDEJP_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -630,7 +630,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		 break;
 	case FRONTMSG_REQUEST_NEXONJP_LOGIN:
 		{
-			// ÀÏº»ÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// ì¼ë³¸ì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceArea, "JAPAN" ) != 0 )			break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_NEXONJP_LOGIN" );
@@ -646,7 +646,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_NEXONJP_LogIn	*pRecvMsg = (sRequest_NEXONJP_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_NEXONJP_LogIn))
@@ -654,12 +654,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_NEXONJP_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_NEXONJP_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_NEXONJP_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -706,14 +706,14 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_JoinGame PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_JoinGame));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
 			
 
-			// ÀÎÁõ ¼­¹ö·Î °¡ÀÔ ¿äÃ» ÇÏ±â 
+			// ì¸ì¦ ì„œë²„ë¡œ ê°€ì… ìš”ì²­ í•˜ê¸° 
 			sRequest_FrontJoinGame	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -754,7 +754,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			EnterCriticalSection( &g_cs );
 
-			// ÀÀ´ä º¸³»±â
+			// ì‘ë‹µ ë³´ë‚´ê¸°
 			sResponse_Notice sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sPacketHeader ) + 16;
@@ -800,18 +800,18 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 	case FRONTMSG_REQUEST_HANAUTH_LOGIN:
 		{
-			// ÇÑ±¹ÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// í•œêµ­ì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceArea, "KOREA" ) != 0 )		break;
 
-			//// ¹Ì±¹ÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			//// ë¯¸êµ­ì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			//if( strcmp( g_szServiceArea, "USA" ) != 0 )			break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_HANAUTH_LOGIN" );
 
 /*#if defined(_KOREA)
-			// KOREA´Â HANAUTH¸¦ »ç¿ëÇÑ´Ù.
+			// KOREAëŠ” HANAUTHë¥¼ ì‚¬ìš©í•œë‹¤.
 #elif defined(_USA)
-			// USA´Â   HANAUTH¸¦ »ç¿ëÇÑ´Ù.
+			// USAëŠ”   HANAUTHë¥¼ ì‚¬ìš©í•œë‹¤.
 #else
 			//g_CLogPrint.FilePrint( "FrontCMDError.txt", "%d", pPacket->usCmd );
 			g_CLogPrint.WriteFileLog( "ErrorLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_HANAUTH_LOGIN is now returned" );
@@ -828,7 +828,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_HanAuth_LogIn	*pRecvMsg = (sRequest_HanAuth_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_HanAuth_LogIn))
@@ -836,12 +836,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_HanAuth_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_HanAuth_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_HanAuth_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -873,10 +873,10 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		}
 		break;
 
-	//KHY - 0204 -  Áß±¹ PurpleAuth ÀÎÁõ ¸ğµâ
+	//KHY - 0204 -  ì¤‘êµ­ PurpleAuth ì¸ì¦ ëª¨ë“ˆ
 	case FRONTMSG_REQUEST_PORTEAUTH_LOGIN:
 		{
-			// ÇÑ±¹ÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// í•œêµ­ì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceArea, "NHNCHINA" ) != 0 )		break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_PORTEAUTH_LOGIN" );
@@ -891,7 +891,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_PorteAuth_LogIn	*pRecvMsg = (sRequest_PorteAuth_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_PorteAuth_LogIn))
@@ -899,12 +899,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_PorteAuth_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_HanAuth_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_PorteAuth_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -937,7 +937,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		break;
 	case FRONTMSG_REQUEST_TAIWAN_LOGIN:
 		{
-			// ´ë¸¸ÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// ëŒ€ë§Œì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceArea, "TAIWAN" ) != 0 )			break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_TAIWAN_LOGIN" );
@@ -953,7 +953,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_Taiwan_LogIn	*pRecvMsg = (sRequest_Taiwan_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_Taiwan_LogIn))
@@ -961,12 +961,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_LogIn PacketSize Error",
 											pRecvMsg->packetHeader.usSize, sizeof(sRequest_Taiwan_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_Taiwan_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -996,10 +996,10 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		}
 		break;
 
-	// PCK : IOVATION ÀÎÁõ ¿äÃ»ÇÏ±â (2009.02.03)
+	// PCK : IOVATION ì¸ì¦ ìš”ì²­í•˜ê¸° (2009.02.03)
 	case FRONTMSG_REQUEST_ENGLISH_LOGIN:
 		{
-			// ±Û·Î¹úÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// ê¸€ë¡œë²Œì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceArea, "ENGLISH" ) != 0 )			break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_ENGLISH_LOGIN" );
@@ -1015,7 +1015,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_English_LogIn	*pRecvMsg = (sRequest_English_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_English_LogIn))
@@ -1023,12 +1023,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_LogIn PacketSize Error",
 											pRecvMsg->packetHeader.usSize, sizeof(sRequest_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_English_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -1061,7 +1061,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 		break;
 	case FRONTMSG_REQUEST_USA_LOGIN:
 		{
-			// USA°¡ ±Û·Î¹ú·Î ÀÌ°üµÇ¾ú´Ù. ±Û·Î¹úÀÌ ¾Æ´Ï¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù. - º¸¾ÈÄÚµå
+			// USAê°€ ê¸€ë¡œë²Œë¡œ ì´ê´€ë˜ì—ˆë‹¤. ê¸€ë¡œë²Œì´ ì•„ë‹ˆë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤. - ë³´ì•ˆì½”ë“œ
 			if( strcmp( g_szServiceArea, "ENGLISH" ) != 0 )			break;
 
 			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Recv FRONTMSG_REQUEST_USA_LOGIN" );
@@ -1077,7 +1077,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_USA_LogIn *pRecvMsg = (sRequest_USA_LogIn*)pPacket;
 
 			if( pRecvMsg->packetHeader.usSize != sizeof(sRequest_USA_LogIn) )
@@ -1086,12 +1086,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_LogIn PacketSize Error",
 											pRecvMsg->packetHeader.usSize, sizeof(sRequest_LogIn));
 				
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_USA_FrontAuth sendMsg;
 
 			sendMsg.packetHeader.usSize = sizeof( sendMsg );
@@ -1125,7 +1125,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 			pClient->m_siUnique = m_usUniqueCount;
 			m_usUniqueCount += 2;
 
-			// Ä¿¸Çµå¿¡ µû¸¥ ¸Ş½ÃÁö ±¸Á¶Ã¼ Ä³½ºÆÃ
+			// ì»¤ë§¨ë“œì— ë”°ë¥¸ ë©”ì‹œì§€ êµ¬ì¡°ì²´ ìºìŠ¤íŒ…
 			sRequest_EUROPE_LogIn	*pRecvMsg = (sRequest_EUROPE_LogIn *)pPacket;
 
 			if(pRecvMsg->packetHeader.usSize != sizeof(sRequest_LogIn))
@@ -1133,12 +1133,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_LogIn PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_LogIn));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÎÁõ ¼­¹ö·Î ÀÎÁõ ¿äÃ» ÇÏ±â
+			// ì¸ì¦ ì„œë²„ë¡œ ì¸ì¦ ìš”ì²­ í•˜ê¸°
 			sRequest_EUROPE_FrontAuth	sendMsg;
 
 			sendMsg.packetHeader.usSize	= sizeof( sendMsg );
@@ -1182,12 +1182,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_PingTest PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_PingTest));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÀ´ä º¸³»±â
+			// ì‘ë‹µ ë³´ë‚´ê¸°
 			sResponse_PingTest sendMsg;
 
 			ZeroMemory( &sendMsg, sizeof( sResponse_PingTest ) );
@@ -1218,12 +1218,12 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 				LeaveCriticalSection( &pClient->m_cs );
 				g_CLogPrint.WriteFileLog("ErrorLog.txt", __FILE__, __LINE__, "Recv=%d;Want=%d;Msg=sRequest_DiffHellManKey PacketSize Error",
 					pRecvMsg->packetHeader.usSize, sizeof(sRequest_DiffHellManKey));
-				// Àß¸øµÈ »çÀÌÁîÀÌ¸é Å¬¶óÀÌ¾ğÆ® ¿¬°á Á¾·á
+				// ì˜ëª»ëœ ì‚¬ì´ì¦ˆì´ë©´ í´ë¼ì´ì–¸íŠ¸ ì—°ê²° ì¢…ë£Œ
 				pSession->CloseSocket();
 				break;
 			}
 
-			// ÀÀ´ä º¸³»±â
+			// ì‘ë‹µ ë³´ë‚´ê¸°
 			sResponse_DiffHellManKey sendMsg;
 
 			ZeroMemory( &sendMsg, sizeof( sResponse_DiffHellManKey ) );
