@@ -2420,6 +2420,11 @@ GMONEY cltKindInfoSet::GetHireBasicMoney(SI32 kind)
 
 bool cltKindInfoSet::GetNPCImageFileAndFont(SI32 siKind, TCHAR* pszFileName, SI32 siLen, SI32* siFont)
 {
+	if ( siKind <= 0 || pszFileName == NULL || siLen <= 0 || siFont == NULL )
+	{
+		return false;
+	}
+
 	siKind--;
 
 	StringCchPrintf(pszFileName, siLen, TEXT(""));
@@ -2434,6 +2439,7 @@ bool cltKindInfoSet::GetNPCImageFileAndFont(SI32 siKind, TCHAR* pszFileName, SI3
 	case 0:		StringCchPrintf(pszFileName, siLen, TEXT("Interface/Portrait/PortraitIcon.SPR"));		break;
 	case 1:		StringCchPrintf(pszFileName, siLen, TEXT("Interface/Portrait/PortraitIcon02.SPR"));		break;
 	case 2:		StringCchPrintf(pszFileName, siLen, TEXT("Interface/Portrait/PortraitIcon03.SPR"));		break;
+	default:	return false;
 	}
 
 	return true;

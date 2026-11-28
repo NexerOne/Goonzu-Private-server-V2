@@ -164,13 +164,18 @@ void CNQuestNoticeDlg::CheckCondition( IN cltSystemNPC* pclConditionNPC, OUT clt
 
 	// 해당퀘스트가 이미 진행중이거나 클리어 했다면 바로 리턴
 	SI32 siQuestType = pclConditionNPC->m_siQuestType;
+	if ( (siQuestType < 0) || (siQuestType >= MAX_QUEST_TYPE) || (NULL == pclClient->pclQuestManager) )
+	{
+		return;
+	}
+
 	if ( true == pclchar->pclCI->clQuestInfo.IsQuestClearOrGoing(siQuestType) )
 	{
 		return;
 	}
 	
 	cltQuestInfo* pclQuestInfo = &pclClient->pclQuestManager->clQuestInfo[siQuestType][0];
-	if ( NULL == pclQuestInfo )
+	if ( (NULL == pclQuestInfo) || (0 >= pclQuestInfo->siUnique) )
 	{
 		return;
 	}
@@ -234,7 +239,8 @@ void CNQuestNoticeDlg::DisplayNoticeDlg( cltSystemNPC* pclNoticeNPCInfo )
 	TCHAR	szFileName[512] = { '\0', };
 	SI32	siFont = 0;
 
-	if ( false == pclClient->pclKindInfoSet->GetNPCImageFileAndFont(pclNoticeNPCInfo->m_siKind, szFileName, 512, &siFont) )
+	if ( (false == pclClient->pclKindInfoSet->GetNPCImageFileAndFont(pclNoticeNPCInfo->m_siKind, szFileName, 512, &siFont))
+		|| (szFileName[0] == '\0') )
 	{
 		return;
 	}
@@ -242,8 +248,10 @@ void CNQuestNoticeDlg::DisplayNoticeDlg( cltSystemNPC* pclNoticeNPCInfo )
 	pclFaceImage->SetFileName( szFileName );
 	pclFaceImage->SetFontIndex( siFont );
 
-	pclTitleEdit->SetText( GetTxtFromMgr(pclNoticeNPCInfo->m_siNoticeExplainNum) );
-	pclExplainEdit->SetText( GetTxtFromMgr(pclNoticeNPCInfo->m_siNoticeLocationNum) );
+	TCHAR* pszTitle = GetTxtFromMgr(pclNoticeNPCInfo->m_siNoticeExplainNum);
+	TCHAR* pszExplain = GetTxtFromMgr(pclNoticeNPCInfo->m_siNoticeLocationNum);
+	pclTitleEdit->SetText( pszTitle ? pszTitle : TEXT("") );
+	pclExplainEdit->SetText( pszExplain ? pszExplain : TEXT("") );
 
 	Show();
 
@@ -298,7 +306,10 @@ void CNQuestNoticeDlg::CheckWarp( void )
 		TCHAR* pszTitle	= GetTxtFromMgr(3326);
 		TCHAR* pszText	= GetTxtFromMgr(3756);
 
-		pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pszTitle, pszText );
+		if ( pclclient->m_pDialog[ NOTIFYMSG_DLG ] )
+		{
+			pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pszTitle ? pszTitle : TEXT(""), pszText ? pszText : TEXT("") );
+		}
 		return;
 	}
 

@@ -14,15 +14,19 @@
 
 CSkillLevelUpEffect::CSkillLevelUpEffect( TSpr *pXSPR,TSpr * pXSPR_Eff )
 {
+	m_pSkillLevelUpEffectXSPR = NULL;
+	m_pSkillLevelUpEffectXSPR_Eff = NULL;
+	m_si32SprImageNum = 0;
+	m_si32DelayCount = 0;
+
 	if ( pXSPR != NULL && pXSPR_Eff != NULL )
 	{
 		m_pSkillLevelUpEffectXSPR = pXSPR;
 		m_pSkillLevelUpEffectXSPR_Eff = pXSPR_Eff;
 
-		m_si32SprImageNum = pXSPR->GetImageNum();
-		
-
-		m_si32DelayCount = 0;
+		SI32 siNum1 = pXSPR->GetImageNum();
+		SI32 siNum2 = pXSPR_Eff->GetImageNum();
+		m_si32SprImageNum = (siNum1 < siNum2) ? siNum1 : siNum2;
 	}
 
 	Initialize();
@@ -59,7 +63,7 @@ void CSkillLevelUpEffect::Action()
 
 void CSkillLevelUpEffect::Draw( SI32 siCenterXPos, SI32 siCenterYPos )
 {
-	if ( m_bSkillLevelUpStatus == false) return;
+	if ( m_bSkillLevelUpStatus == false || m_pSkillLevelUpEffectXSPR == NULL || m_pSkillLevelUpEffectXSPR_Eff == NULL || m_si32SprImageNum <= 0 ) return;
 	
 
 		
@@ -71,12 +75,16 @@ void CSkillLevelUpEffect::Draw( SI32 siCenterXPos, SI32 siCenterYPos )
 		{
 			m_si32CurrentDrawFrame = 0;
 			m_bSkillLevelUpStatus = false;
+			return;
 		}
 		else
 		{
 			m_si32CurrentDrawFrame++;
 		}
 	}
+
+	if ( m_si32CurrentDrawFrame < 0 ) m_si32CurrentDrawFrame = 0;
+	if ( m_si32CurrentDrawFrame >= m_si32SprImageNum ) m_si32CurrentDrawFrame = m_si32SprImageNum - 1;
 
 	GP.PutSpr(m_pSkillLevelUpEffectXSPR, siCenterXPos - m_pSkillLevelUpEffectXSPR->GetXSize() / 2, 
 		siCenterYPos - m_pSkillLevelUpEffectXSPR->GetYSize() / 2 - 45 ,

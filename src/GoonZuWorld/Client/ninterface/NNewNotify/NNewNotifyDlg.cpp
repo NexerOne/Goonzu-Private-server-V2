@@ -91,18 +91,27 @@ void CALLBACK CNNewNotifyDlg::NNewNotifyDlgProc( UINT nEvent, int nControlID, CC
 
 void CNNewNotifyDlg::SetText(TCHAR *Title, TCHAR *strPrintData, ... )
 {
+	if ( NULL == strPrintData )
+	{
+		return;
+	}
+
 	CControllerMgr::Show( true );
 
-	SetTitle( Title );
+	SetTitle( Title ? Title : TEXT("") );
 
 	va_list ap;
 	TCHAR PrintMsg[ MAX_PATH ] = TEXT("");
-	memset( PrintMsg, 0, MAX_PATH );	
+	memset( PrintMsg, 0, sizeof(PrintMsg) );
 	va_start( ap, strPrintData ); 
 	StringCchVPrintf( PrintMsg, MAX_PATH, strPrintData, ap );
 	va_end( ap ); 
 
-	m_InterfaceFactory.GetEdit(NNEWNOTIFY_EDIT_NOTIFY)->SetText( PrintMsg );
+	CEdit* pEdit = m_InterfaceFactory.GetEdit(NNEWNOTIFY_EDIT_NOTIFY);
+	if ( pEdit )
+	{
+		pEdit->SetText( PrintMsg );
+	}
 
 	dwUpdateTime = GetTickCount();
 	SetTimerOnOff( true );
@@ -121,13 +130,21 @@ void CNNewNotifyDlg::Action()
 
 void CNNewNotifyDlg::SetImage(SI32 siNPCKind)
 {
-	TCHAR szPortrait[256];
-	SI32 siPortraitFont;
-	pclClient->pclKindInfoSet->GetNPCImageFileAndFont(siNPCKind, szPortrait, sizeof(szPortrait), &siPortraitFont);
-	CImageStatic* pImage = m_InterfaceFactory.GetImageStatic( NNEWNOTIFY_IMAGE_PORTRAIT );
-	if(pImage)
+	if ( siNPCKind <= 0 )
 	{
-		pImage->SetFileName( szPortrait );
-		pImage->SetFontIndex( siPortraitFont );
+		return;
+	}
+
+	TCHAR szPortrait[256] = { 0, };
+	SI32 siPortraitFont = 0;
+	if ( pclClient->pclKindInfoSet->GetNPCImageFileAndFont(siNPCKind, szPortrait, sizeof(szPortrait)/sizeof(TCHAR), &siPortraitFont)
+		&& szPortrait[0] != '\0' )
+	{
+		CImageStatic* pImage = m_InterfaceFactory.GetImageStatic( NNEWNOTIFY_IMAGE_PORTRAIT );
+		if(pImage)
+		{
+			pImage->SetFileName( szPortrait );
+			pImage->SetFontIndex( siPortraitFont );
+		}
 	}
 }

@@ -2384,7 +2384,10 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LEVELUP(cltMsg* pclMsg, SI32 id)
 					kText.Replace( TEXT("#name#"), tSummonname );// 소환수 이름 
 					kText.Replace( TEXT("#level#"), SI32ToString( siSummonLevel  ) );
 					kText.Replace( TEXT("#command#"), pChatAction );// 소환수 이름 
-					m_pDialog[NOTIFYMSG_DLG]->SetText( pTitle, kText );
+					if ( m_pDialog[NOTIFYMSG_DLG] )
+					{
+						m_pDialog[NOTIFYMSG_DLG]->SetText( pTitle, kText );
+					}
 				}
 			}
 		}		
@@ -2411,11 +2414,18 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LEVELUP(cltMsg* pclMsg, SI32 id)
 			if(pclClient->IsCountrySwitch(Switch_LevelupUpText))
 			{
 				TCHAR levelupText[256] = {0,};
-				if ( m_pLevelUpText->GetLevelUpText( pclinfo->siLevel, levelupText, 256) )
+				if ( m_pLevelUpText && m_pLevelUpText->GetLevelUpText( pclinfo->siLevel, levelupText, 256) )
 				{
 					TCHAR* pTitle = GetTxtFromMgr(5614);
-					((CNNewNotifyDlg*)m_pDialog[ NNEWNOTIFY_DLG ])->SetImage(GetUniqueFromHash( TEXT("KIND_WAITINGMAN") ));
-					m_pDialog[ NNEWNOTIFY_DLG ]->SetText( pTitle, levelupText );
+					if ( NULL == m_pDialog[ NNEWNOTIFY_DLG ] )
+					{
+						CreateInterface( NNEWNOTIFY_DLG );
+					}
+					if ( m_pDialog[ NNEWNOTIFY_DLG ] )
+					{
+						((CNNewNotifyDlg*)m_pDialog[ NNEWNOTIFY_DLG ])->SetImage(GetUniqueFromHash( TEXT("KIND_WAITINGMAN") ));
+						m_pDialog[ NNEWNOTIFY_DLG ]->SetText( pTitle ? pTitle : TEXT(""), TEXT("%s"), levelupText );
+					}
 				}
 			}
 
@@ -2429,7 +2439,10 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LEVELUP(cltMsg* pclMsg, SI32 id)
 					{
 						CreateInterface( NCOMMONMSG_DLG );
 					}
+					if ( m_pDialog[ NCOMMONMSG_DLG ] )
+				{
 					((CNCommonMsgDlg*)m_pDialog[NCOMMONMSG_DLG])->Set(COMMONDLG_INITLEVEL);
+				}
 				}
 
 			}
@@ -2462,7 +2475,10 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LEVELUP(cltMsg* pclMsg, SI32 id)
 					CreateInterface( NQUESTNOTICE_DLG );
 				}
 
-				((CNQuestNoticeDlg*)m_pDialog[NQUESTNOTICE_DLG])->CheckNotice();
+				if ( m_pDialog[NQUESTNOTICE_DLG] )
+				{
+					((CNQuestNoticeDlg*)m_pDialog[NQUESTNOTICE_DLG])->CheckNotice();
+				}
 			}
 		}
 	}
@@ -2481,7 +2497,10 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LEVELUPNOTICE(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_LevelUpNotice* pclinfo = (cltGameMsgResponse_LevelUpNotice*)pclMsg->cData;
 		
-	((CNChatBarDlg*)m_pDialog[ NCHATBAR_DLG ])->LevelUpNoticeChatRecv( pclinfo->szName, pclinfo->siLevel, pclinfo->siSkillLevel,pclinfo->siSkillType,pclinfo->siMessageType) ;
+	if ( m_pDialog[ NCHATBAR_DLG ] )
+	{
+		((CNChatBarDlg*)m_pDialog[ NCHATBAR_DLG ])->LevelUpNoticeChatRecv( pclinfo->szName, pclinfo->siLevel, pclinfo->siSkillLevel,pclinfo->siSkillType,pclinfo->siMessageType) ;
+	}
 
 }
 

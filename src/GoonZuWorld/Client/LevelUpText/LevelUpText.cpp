@@ -56,15 +56,18 @@ void CLevelUpText::LoadLevelUpText()
 	{
 		if( dataloader.ReadData() )
 		{
-			StringCchCopy( szLevelUpText[level], 256, text );
-			bSetText[level] = true;
+			if ( level >= 1 && level <= MAX_CHARACTER_LEVEL )
+			{
+				StringCchCopy( szLevelUpText[level], 256, text );
+				bSetText[level] = true;
+			}
 		}
 	}
 }
 
 bool CLevelUpText::GetLevelUpText( SI32 level, TCHAR* pText, SI32 txtSize )
 {
-	if ( level < 1 && level > MAX_CHARACTER_LEVEL ) return false;
+	if ( level < 1 || level > MAX_CHARACTER_LEVEL || pText == NULL || txtSize <= 0 ) return false;
 
 	if ( bSetText[level] )
 	{

@@ -314,7 +314,9 @@ bool cltSystemNPCManager::GetSystemNPCListForShowNotice( OUT cltSystemNPC* pclSy
 
 	for ( SI32 siIndex=0; siIndex<MAX_SYSTEM_NPC_NUMBER; ++siIndex )
 	{
-		if ( 0 < clSystemNPC[siIndex].m_siShowNotice )
+		if ( (0 < clSystemNPC[siIndex].m_siShowNotice)
+			&& (0 <= clSystemNPC[siIndex].m_siQuestType)
+			&& (MAX_QUEST_TYPE > clSystemNPC[siIndex].m_siQuestType) )
 		{
 			pclSystemNPCList[ siCount++ ].Set( &clSystemNPC[siIndex] );
 		}

@@ -2213,7 +2213,9 @@ bool cltCharClient::Draw()
 		cltSystemNPC clNPCInfo;
 		if ( pclClient->pclSystemNPCManager->FindSystemNPCInfoFromNPCKind( GetKind(), &clNPCInfo ) )
 		{
-			if ( QUESTDISPLAY_MODE_NONE != clNPCInfo.m_siImageDisplayMode )
+			if ( (QUESTDISPLAY_MODE_NONE != clNPCInfo.m_siImageDisplayMode)
+				&& (0 <= clNPCInfo.m_siQuestType)
+				&& (MAX_QUEST_TYPE > clNPCInfo.m_siQuestType) )
 			{
 				if ( false == pclCM->CR[1]->pclCI->clQuestInfo.IsAllClear(pclClient->pclQuestManager, clNPCInfo.m_siQuestType) )
 				{
@@ -2223,7 +2225,10 @@ bool cltCharClient::Draw()
 
 					cltCharPos clCharPos(GetMapIndex(),GetX(),GetY() );
 
-					((CNMiniMapDlg*)pclclient->m_pDialog[NMINIMAP_DLG])->SetMinimapNPC(GetKind(),&clCharPos);
+					if ( pclclient->m_pDialog[NMINIMAP_DLG] )
+					{
+						((CNMiniMapDlg*)pclclient->m_pDialog[NMINIMAP_DLG])->SetMinimapNPC(GetKind(),&clCharPos);
+					}
 				}
 			}
 		}
@@ -4905,6 +4910,11 @@ SI16 cltCharClient::GetQuestDisplayMark( cltSystemNPC* pclSystemNPCInfo )
 	}
 
 	SI16			siQuestType		= pclSystemNPCInfo->m_siQuestType;
+	if ( (siQuestType < 0) || (siQuestType >= MAX_QUEST_TYPE) || (NULL == pclClient->pclQuestManager) )
+	{
+		return QUEST_DISPLAY_MARK_NONE;
+	}
+
 	cltQuestInfo*	pclQuestInfo	= &pclClient->pclQuestManager->clQuestInfo[siQuestType][0];
 	if ( NULL == pclQuestInfo )
 	{

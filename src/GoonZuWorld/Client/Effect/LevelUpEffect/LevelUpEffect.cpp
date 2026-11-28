@@ -5,13 +5,19 @@
 
 CLevelUpEffect::CLevelUpEffect( TSpr *pXSPR ,TSpr * pXSPR_Eff)
 {
-	if ( pXSPR != NULL && pXSPR != NULL)
+	m_pLevelUpEffectXSPR_Eff = NULL;
+	m_pLevelUpEffectXSPR = NULL;
+	m_si32SprImageNum = 0;
+	m_si32DelayCount = 0;
+
+	if ( pXSPR != NULL && pXSPR_Eff != NULL )
 	{
 		m_pLevelUpEffectXSPR_Eff = pXSPR_Eff;
 		m_pLevelUpEffectXSPR = pXSPR;
-		m_si32SprImageNum = pXSPR->GetImageNum();
-		 
-		m_si32DelayCount = 0;
+
+		SI32 siNum1 = pXSPR->GetImageNum();
+		SI32 siNum2 = pXSPR_Eff->GetImageNum();
+		m_si32SprImageNum = (siNum1 < siNum2) ? siNum1 : siNum2;
 	}
 
 	Initialize();
@@ -48,7 +54,7 @@ void CLevelUpEffect::Action()
 
 void CLevelUpEffect::Draw( SI32 siCenterXPos, SI32 siCenterYPos )
 {
- 	if ( m_bLevelUpStatus == false) return;
+ 	if ( m_bLevelUpStatus == false || m_pLevelUpEffectXSPR == NULL || m_pLevelUpEffectXSPR_Eff == NULL || m_si32SprImageNum <= 0 ) return;
 
 	if (TABS(pclClient->CurrentClock - m_levelClock ) > 50)
 	{
@@ -58,12 +64,16 @@ void CLevelUpEffect::Draw( SI32 siCenterXPos, SI32 siCenterYPos )
 		{
 			m_si32CurrentDrawFrame = 0;
 			m_bLevelUpStatus = false;
+			return;
 		}
 		else
 		{
 			m_si32CurrentDrawFrame++;
 		}
 	}
+
+	if ( m_si32CurrentDrawFrame < 0 ) m_si32CurrentDrawFrame = 0;
+	if ( m_si32CurrentDrawFrame >= m_si32SprImageNum ) m_si32CurrentDrawFrame = m_si32SprImageNum - 1;
 
 	GP.PutSpr(	m_pLevelUpEffectXSPR, 
 				siCenterXPos - m_pLevelUpEffectXSPR->GetXSize() / 2, 
@@ -80,7 +90,7 @@ void CLevelUpEffect::Draw( SI32 siCenterXPos, SI32 siCenterYPos )
 
 void CLevelUpEffect::DrawNpc( SI32 siCenterXPos, SI32 siCenterYPos )
 {
-	if ( m_bLevelUpStatus == false) return;
+	if ( m_bLevelUpStatus == false || m_pLevelUpEffectXSPR == NULL || m_pLevelUpEffectXSPR_Eff == NULL || m_si32SprImageNum <= 0 ) return;
 
 	if (TABS(pclClient->CurrentClock - m_levelClock ) > 50)
 	{
@@ -90,12 +100,16 @@ void CLevelUpEffect::DrawNpc( SI32 siCenterXPos, SI32 siCenterYPos )
 		{
 			m_si32CurrentDrawFrame = 0;
 			m_bLevelUpStatus = false;
+			return;
 		}
 		else
 		{
 			m_si32CurrentDrawFrame++;
 		}
 	}
+
+	if ( m_si32CurrentDrawFrame < 0 ) m_si32CurrentDrawFrame = 0;
+	if ( m_si32CurrentDrawFrame >= m_si32SprImageNum ) m_si32CurrentDrawFrame = m_si32SprImageNum - 1;
 
 	GP.PutSpr(	m_pLevelUpEffectXSPR, 
 		siCenterXPos - m_pLevelUpEffectXSPR->GetXSize() / 2, 
