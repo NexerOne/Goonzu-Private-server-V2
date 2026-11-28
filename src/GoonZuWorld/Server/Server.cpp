@@ -590,7 +590,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 	bBonusTimeGoonzu			= false;
 
-	bDoNotAutoBonus				= false;
+	bDoNotAutoBonus				= true;
 
 	ZeroMemory( &m_gameserverinfo, sizeof(GAMESERVER_GAMESERVERINFO) );
 	m_bGameserverinfo = FALSE;
@@ -3642,19 +3642,22 @@ BOOL cltServer::ServerAction()
 
 		if(GetFrame() % 3000 == 0)
 		{
-			if(pclKoinoboryManager)	
+			if(siServiceArea == ConstServiceArea_Japan)
 			{
-				pclKoinoboryManager->Action();
+				if(pclKoinoboryManager)
+				{
+					pclKoinoboryManager->Action();
+				}
+
+				if(pclKoinoboryFamilyManager)
+				{
+					pclKoinoboryFamilyManager->Action();
+				}
 			}
 
 			if(pclSantaRaccoonManager)
-			{	
-				pclSantaRaccoonManager->Action();
-			}
-
-			if(pclKoinoboryFamilyManager )
 			{
-				pclKoinoboryFamilyManager->Action();
+				pclSantaRaccoonManager->Action();
 			}
 
 		}
@@ -7419,89 +7422,90 @@ pclNoticeManager->OnOffLogInNotice();
 
 		pclCM->SendAllPersonMsg((sPacketHeader*)&clMsg);
 	}
-	//// 흑의군단 이벤트 발생 (중국쪽)
-	//else if(_tcscmp( cmd, TEXT("/blackwar")) == 0)
-	//{
-	//	pclBlackWarManager->MakeWar( CurrentClock, sTime.wHour );
-	//}
-	//// 흑의군단 이벤트 발생 (기존)
-	//else if(_tcscmp( cmd, TEXT("/blackarmy")) == 0)
-	//{
-	//	pclBlackArmyManager->MakeWar(CurrentClock);
-	//}
-	//// 흑의군단 이벤트 종료 (중국쪽 - 모든맵) 
-	//else if(_tcscmp( cmd, TEXT("/blackwarend")) == 0)
-	//{		
-	//	pclBlackWarManager->SetLeftTime( 5000 );
-	//}
-	//// 흑의군단 이벤트 종료 (기존 - 특정맵)
-	//else if(_tcscmp( cmd, TEXT("/blackarmyend")) == 0)
-	//{		
-	//	pclBlackArmyManager->AllWarEnd();
-	//}
-	//// 전쟁 신청 여부 스위치
-	//else if(_tcscmp( cmd, TEXT("/warapply")) == 0)
-	//{
-	//	SI32 ApplySwitch = 0;
-	//	_stscanf( szOrder, TEXT("%s %d"), cmd, &ApplySwitch);
-
-	//	if (ApplySwitch == 1)
-	//	{
-	//		pclBlackArmyManager->bApplySwitch = true;
-	//	}
-	//	else
-	//	{
-	//		ApplySwitch = 0;
-	//		pclBlackArmyManager->bApplySwitch = false;
-	//	}
-
-	//	//SendServerResponseMsg(0, SRVAL_BLACKARMY_WARAPPLY,	ApplySwitch, 0, pclchar->GetCharUnique());
-	//}
-	//cyj 보너스 타임 시작 메뉴 추가
+	else if(_tcscmp(cmd, TEXT("/blackwar")) == 0)
+	{
+		if (!pclBlackWarManager || pclBlackWarManager->IsBlackWar())
+		{
+			return FALSE;
+		}
+		SI32 durationMin = 0;
+		_stscanf(&szOrder[1], TEXT("%s %d"), order, &durationMin);
+		if (!pclBlackWarManager->MakeWar(CurrentClock, sTime.wHour))
+		{
+			return FALSE;
+		}
+		if (durationMin >= 5 && durationMin <= 360)
+		{
+			pclBlackWarManager->SetLeftTime((DWORD)durationMin * 60 * 1000);
+		}
+	}
+	else if(_tcscmp(cmd, TEXT("/blackwarend")) == 0)
+	{
+		if (!pclBlackWarManager || !pclBlackWarManager->IsBlackWar())
+		{
+			return FALSE;
+		}
+		pclBlackWarManager->SetLeftTime(5000);
+	}
 	else if(_tcscmp(cmd, TEXT("/sbonus")) == 0)
 	{
-		if (bBonusTimeSwitch == FALSE)
-		{
-			bBonusTimeSwitch = TRUE;
-			bGMBonusTimeSwitch = 1;
-			bBonusTimeGoonzu = true;
-		}
+		SI32 bonusPercent = 200;
+		_stscanf(&szOrder[1], TEXT("%s %d"), order, &bonusPercent);
+		SI32 addPercent = bonusPercent - 100;
+		if (addPercent < 0) addPercent = 0;
+		if (addPercent > 300) addPercent = 300;
+		bBonusTimeSwitch = TRUE;
+		bGMBonusTimeSwitch = 1;
+		bBonusTimeGoonzu = false;
+		bIsGMBonusTime = true;
+		siGMBonusTimePercent = addPercent;
+		cltGameMsgResponse_BonusTime clinfo(BONUSTIMEMODE_NORMAL, bBonusTimeSwitch);
+		cltMsg clMsg(GAMEMSG_RESPONSE_BONUSTIME, sizeof(clinfo), (BYTE*)&clinfo);
+		pclCM->SendAllPersonMsg((sPacketHeader *)&clMsg);
 	}
-	//cyj 보너스 타임 종료 메뉴 추가
 	else if(_tcscmp(cmd, TEXT("/ebonus")) == 0)
 	{
-		if (bBonusTimeSwitch == TRUE)
-		{
-			bBonusTimeSwitch = FALSE;
-			bGMBonusTimeSwitch = 1;
-			bBonusTimeGoonzu = false;
-		}
+		BOOL wasOn = bBonusTimeSwitch;
+		bBonusTimeSwitch = FALSE;
+		bGMBonusTimeSwitch = wasOn ? 1 : 0;
+		siGMBonusTimePercent = 0;
+		bIsGMBonusTime = false;
+		bBonusTimeGoonzu = false;
+		cltGameMsgResponse_BonusTime clinfo(BONUSTIMEMODE_NORMAL, bBonusTimeSwitch);
+		cltMsg clMsg(GAMEMSG_RESPONSE_BONUSTIME, sizeof(clinfo), (BYTE*)&clinfo);
+		pclCM->SendAllPersonMsg((sPacketHeader *)&clMsg);
 	}
-	//cyj 제조보너스 타임 시작 메뉴 추가
 	else if(_tcscmp(cmd, TEXT("/smakebonus")) == 0)
 	{
-		if (bBonus2TimeSwitch == FALSE)
-		{
-			bBonus2TimeSwitch = TRUE;
-			bGMBonusTimeSwitch = 2;
-		}
+		SI32 bonusPercent = 200;
+		_stscanf(&szOrder[1], TEXT("%s %d"), order, &bonusPercent);
+		SI32 addPercent = bonusPercent - 100;
+		if (addPercent < 0) addPercent = 0;
+		if (addPercent > 200) addPercent = 200;
+		bBonus2TimeSwitch = TRUE;
+		bGMBonusTimeSwitch = 2;
+		bIsGMBonusTime2 = true;
+		siGMBonusTime2Percent = addPercent;
+		cltGameMsgResponse_BonusTime clinfo(BONUSTIMEMODE_MAKE, bBonus2TimeSwitch);
+		cltMsg clMsg(GAMEMSG_RESPONSE_BONUSTIME, sizeof(clinfo), (BYTE*)&clinfo);
+		pclCM->SendAllPersonMsg((sPacketHeader *)&clMsg);
 	}
-	//cyj 제조보너스 타임 종료 메뉴 추가
 	else if(_tcscmp(cmd, TEXT("/emakebonus")) == 0)
 	{
-		if (bBonus2TimeSwitch == TRUE)
-		{
-			bBonus2TimeSwitch = FALSE;
-			bGMBonusTimeSwitch = 2;
-		}
+		BOOL wasOn = bBonus2TimeSwitch;
+		bBonus2TimeSwitch = FALSE;
+		bGMBonusTimeSwitch = wasOn ? 2 : 0;
+		siGMBonusTime2Percent = 0;
+		bIsGMBonusTime2 = false;
+		cltGameMsgResponse_BonusTime clinfo(BONUSTIMEMODE_MAKE, bBonus2TimeSwitch);
+		cltMsg clMsg(GAMEMSG_RESPONSE_BONUSTIME, sizeof(clinfo), (BYTE*)&clinfo);
+		pclCM->SendAllPersonMsg((sPacketHeader *)&clMsg);
 	}
-	else if(_tcscmp(cmd,TEXT("/skoinobory")) == 0)
+	else if(_tcscmp(cmd, TEXT("/autobonustime")) == 0)
 	{
-		pclKoinoboryFamilyManager->StartEvent();
-	}
-	else if(_tcscmp(cmd,TEXT("/ekoinobory")) == 0)
-	{
-		pclKoinoboryFamilyManager->EndEvent();
+		SI32 enabled = 0;
+		_stscanf(&szOrder[1], TEXT("%s %d"), order, &enabled);
+		bDoNotAutoBonus = (enabled == 0);
 	}
 	else if(_tcscmp(cmd,TEXT("/userkick")) == 0)
 	{
@@ -7600,6 +7604,152 @@ pclNoticeManager->OnOffLogInNotice();
 		if (siReloaded == 0) return FALSE;
 		pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("HotReload:[%s] sections=%d"), szTarget, siReloaded);
 	}
+	else if(_tcscmp(cmd, TEXT("/money")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		GMONEY amount = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %I64d"), order, szPersonName, &amount) < 3) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		if (amount < -5000000000LL) amount = -5000000000LL;
+		if (amount > 5000000000LL) amount = 5000000000LL;
+		SI32 personid = pclCM->CR[id]->pclCI->GetPersonID();
+		if (personid <= 0) return FALSE;
+		sDBRequest_ChangeMoney clMsg(id, personid, CHANGE_MONEY_REASON_GAMEMASTER, amount);
+		pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
+	}
+	else if(_tcscmp(cmd, TEXT("/giveitem")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 itemUnique = 0;
+		SI32 qty = 1;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d %d"), order, szPersonName, &itemUnique, &qty) < 3) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		if (itemUnique <= 0) return FALSE;
+		if (qty <= 0) qty = 1;
+		if (qty > MAX_ITEM_PILE_NUMBER) qty = MAX_ITEM_PILE_NUMBER;
+		SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(itemUnique);
+		if (ref <= 0) return FALSE;
+		UI16 usedate = pclClient->pclItemManager->pclItemInfo[ref]->clItem.uiDateUseDay;
+		pclCM->GiveItem(id, itemUnique, qty, GIVEITEM_MODE_PERSON, INPUTITEMPERSON_OPTION_MASTER, usedate, id);
+	}
+	else if(_tcscmp(cmd, TEXT("/setlevel")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 setLevel = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d"), order, szPersonName, &setLevel) < 3) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		if (setLevel <= 0 || setLevel > MAX_CHARACTER_LEVEL) return FALSE;
+		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
+		SI32 curLevel = pclchar->pclCI->clIP.GetLevel();
+		if (setLevel <= curLevel) return FALSE;
+		SI64 increaseExp = GetRequiredExpForLevel(setLevel) - pclchar->pclCI->clIP.GetCurExp();
+		if (increaseExp <= 0) return FALSE;
+		SI32 increaseLevel = setLevel - curLevel;
+		pclchar->IncreaseExp(increaseExp);
+		for (SI32 i = 0; i < increaseLevel; i++)
+			pclchar->IncreaseExp(1);
+	}
+	else if(_tcscmp(cmd, TEXT("/incexp")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 exp = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d"), order, szPersonName, &exp) < 3) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id) || exp <= 0) return FALSE;
+		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
+		pclchar->IncreaseExp(exp);
+	}
+	else if(_tcscmp(cmd, TEXT("/heal")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		if (_stscanf(&szOrder[1], TEXT("%s %s"), order, szPersonName) < 2) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
+		SI32 maxHp = pclchar->clPB.GetMaxLife();
+		SI32 maxMp = pclchar->clPB.GetMaxMana();
+		pclchar->SetLife(maxHp);
+		pclchar->SetMana(maxMp);
+		cltGameMsgResponse_Hit clHitInfo(pclchar->GetCharUnique(), 1, 0, pclchar->GetLife(), 0, 0, false, false, false, 0);
+		cltMsg clMsg(GAMEMSG_RESPONSE_HIT, sizeof(clHitInfo), (BYTE*)&clHitInfo);
+		pclchar->SendNetMsg((sPacketHeader*)&clMsg);
+		pclchar->SetUpdateSwitch(UPDATE_IP, true, 0);
+	}
+	else if(_tcscmp(cmd, TEXT("/warp")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 mapIndex = 0, x = 0, y = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d %d %d"), order, szPersonName, &mapIndex, &x, &y) < 5) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		if (!pclMapManager->IsValidArea(mapIndex, x, y)) return FALSE;
+		cltWarpInfo clWarpInfo(1, mapIndex, false, false, x, y, -1, -1);
+		pclCM->CR[id]->SetWarpInfo(&clWarpInfo, 900);
+	}
+	else if(_tcscmp(cmd, TEXT("/mute")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 timeByMin = 30;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d"), order, szPersonName, &timeByMin) < 2) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		cltCharServer* pclchar = pclCM->GetCharServer(id);
+		if (!pclchar) return FALSE;
+		if (timeByMin <= 0) timeByMin = 30;
+		if (pclchar->m_stMuteTime.wYear > 0)
+		{
+			ZeroMemory(&pclchar->m_stMuteTime, sizeof(pclchar->m_stMuteTime));
+		}
+		else
+		{
+			SYSTEMTIME stMuteTime;
+			ZeroMemory(&stMuteTime, sizeof(stMuteTime));
+			TimeAddMinute(&sTime, timeByMin, &stMuteTime);
+			memcpy(&pclchar->m_stMuteTime, &stMuteTime, sizeof(pclchar->m_stMuteTime));
+		}
+		sDBRequest_SetMuteTime clMsg(0, pclchar->pclCI->GetPersonID(), &pclchar->m_stMuteTime);
+		pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
+	}
+	else if(_tcscmp(cmd, TEXT("/prison")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 minutes = 0;
+		TCHAR szReason[MAX_PRISON_REASON_SIZE] = TEXT("Admin");
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d %63s"), order, szPersonName, &minutes, szReason) < 3) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		if (minutes <= 0 || minutes > 1440) return FALSE;
+		cltGuiltyInfo clGuiltyInfo;
+		clGuiltyInfo.Init();
+		SI32 secs = minutes * 60;
+		if (secs > MAX_PRISON_SECOND) secs = MAX_PRISON_SECOND;
+		clGuiltyInfo.SetTotalPrisonSecond(secs);
+		clGuiltyInfo.SetLeftPrisonSecond(secs);
+		clGuiltyInfo.SetPrisonReason(szReason);
+		SI32 curdate = pclTime->clDate.GetDateVary();
+		sDBRequest_PrisonUser clMsg(0, curdate, szPersonName, pclCM->CR[id]->pclCI->GetPersonID(), &clGuiltyInfo);
+		pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
+	}
+	else if(_tcscmp(cmd, TEXT("/free")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		if (_stscanf(&szOrder[1], TEXT("%s %s"), order, szPersonName) < 2) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		pclCM->CR[id]->pclCI->clGuiltyInfo.SetLeftPrisonSecond(0);
+	}
 	else
 	{
 		return FALSE;
@@ -7676,6 +7826,12 @@ void cltServer::ExportLiveTelemetry()
 	fprintf( fp, "  \"maintenance_state\": %d,\n", (int)maintState );
 	fprintf( fp, "  \"bonus_exp\": %s,\n", bBonusTimeSwitch ? "true" : "false" );
 	fprintf( fp, "  \"bonus_make\": %s,\n", bBonus2TimeSwitch ? "true" : "false" );
+	fprintf( fp, "  \"bonus_exp_pct\": %d,\n", bBonusTimeSwitch ? (siGMBonusTimePercent > 0 ? siGMBonusTimePercent + 100 : 200) : 100 );
+	fprintf( fp, "  \"bonus_make_pct\": %d,\n", bBonus2TimeSwitch ? (siGMBonusTime2Percent > 0 ? siGMBonusTime2Percent + 100 : 200) : 100 );
+	fprintf( fp, "  \"auto_bonus_disabled\": %s,\n", bDoNotAutoBonus ? "true" : "false" );
+	fprintf( fp, "  \"black_war_active\": %s,\n", (pclBlackWarManager && pclBlackWarManager->IsBlackWar()) ? "true" : "false" );
+	fprintf( fp, "  \"black_war_left_sec\": %lu,\n", (pclBlackWarManager && pclBlackWarManager->IsBlackWar()) ? (unsigned long)(pclBlackWarManager->GetLeftTime() / 1000) : 0UL );
+	fprintf( fp, "  \"black_war_left_units\": %d,\n", (pclBlackWarManager && pclBlackWarManager->IsBlackWar()) ? (int)pclBlackWarManager->GetLeftUnitNumber() : 0 );
 	fprintf( fp, "  \"user_count\": %u,\n", (unsigned int)snap.usCurrentUserNum );
 	fprintf( fp, "  \"max_user_count\": %u,\n", (unsigned int)snap.usMaxUserNum );
 	fprintf( fp, "  \"npc_count\": %u,\n", (unsigned int)snap.usCurrentNPCNum );

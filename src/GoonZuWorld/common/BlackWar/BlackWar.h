@@ -185,6 +185,16 @@ public:
 		m_dwLeftTimeClock = LeftClock;
 	}
 
+	DWORD GetLeftTime()
+	{
+		return m_dwLeftTimeClock;
+	}
+
+	SI32 GetLeftUnitNumber()
+	{
+		return m_siLeftUnitNumber;
+	}
+
 	bool IsWinSwitch()
 	{
 		return m_bWinSwith;
