@@ -7282,6 +7282,95 @@ void cltServer::SendLog_WriteLogToDB(SI16 siCommandType, SI16 siCommandIndex, UI
 	//----------------------------------------------------------------
 }
 
+static bool GiveCustomItemToChar( cltServer* pclServer, cltCharServer* pclchar, SI32 itemUnique, SI32 qty, const TCHAR* szGrade, SI32 noWarranty )
+{
+	if ( !pclServer || !pclchar || !pclClient || !pclClient->pclItemManager ) return false;
+	if ( itemUnique <= 0 ) return false;
+	if ( qty <= 0 ) qty = 1;
+	if ( qty > MAX_ITEM_PILE_NUMBER ) qty = MAX_ITEM_PILE_NUMBER;
+
+	SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(itemUnique);
+	if ( ref <= 0 ) return false;
+
+	cltItemInfo* pItemInfo = pclClient->pclItemManager->pclItemInfo[ref];
+	if ( !pItemInfo ) return false;
+
+	UI16 usedate = noWarranty ? 0 : pItemInfo->clItem.uiDateUseDay;
+	SI32 type = pItemInfo->siType;
+	SI64 atb = (pclClient->pclItemManager->pclItemTypeInfo[type]) ? pclClient->pclItemManager->pclItemTypeInfo[type]->siAtb : 0;
+	bool canPile = pclClient->pclItemManager->CanPile(itemUnique);
+	bool canGrade = (!canPile) && ((atb & ITEMATB_OBJECT) != 0);
+
+	SI32 qRate = 0;
+	UI08 rareLevel = 0;
+	if ( canGrade && szGrade && szGrade[0] )
+	{
+		if ( _tcsicmp(szGrade, TEXT("low")) == 0 || _tcsicmp(szGrade, TEXT("junk")) == 0 )
+		{
+			qRate = 75;
+			rareLevel = RARELEVEL_6;
+		}
+		else if ( _tcsicmp(szGrade, TEXT("high")) == 0 )
+		{
+			qRate = 160;
+			rareLevel = RARELEVEL_5;
+		}
+		else if ( _tcsicmp(szGrade, TEXT("master")) == 0 )
+		{
+			qRate = 210;
+			rareLevel = RARELEVEL_1;
+		}
+		else if ( _tcsicmp(szGrade, TEXT("perfect")) == 0 )
+		{
+			qRate = 270;
+			rareLevel = RARELEVEL_2;
+		}
+	}
+
+	cltItem clItem;
+	clItem.Init();
+	SI16 brareswitch = 0;
+	if ( qRate > 0 )
+	{
+		if ( !pclClient->pclItemManager->MakeRandItemUnique(itemUnique, &clItem, qRate, 0, &brareswitch, qRate, qRate, qRate, qRate, 0, usedate, 0, 0, 0, true) )
+			return false;
+		clItem.clItemCommon.clCommonInfo.uiRareInfo = rareLevel;
+		if ( rareLevel == RARELEVEL_1 || rareLevel == RARELEVEL_2 )
+			clItem.siMakerPersonID = pclchar->pclCI->GetPersonID();
+	}
+	else
+	{
+		if ( !pclClient->pclItemManager->MakeRandItemUnique(itemUnique, &clItem, 0, 0, &brareswitch, 0, 0, 0, 0, 0, usedate) )
+			return false;
+	}
+
+	if ( noWarranty )
+	{
+		clItem.uiDateUseDay = 0;
+		clItem.uiDateYear   = 0;
+		clItem.uiDateMonth  = 0;
+		clItem.uiDateDay    = 0;
+	}
+
+	if ( canPile ) clItem.SetItemNum(qty);
+	else clItem.SetItemNum(1);
+
+	SI16 itempos = 0;
+	cltItem cltoitem;
+	SI32 rtnvalue = 0;
+	if ( !pclchar->CanAddInv(INVMODE_ALL, &clItem, &itempos, &cltoitem, &rtnvalue) )
+		return false;
+
+	clItem.clItemCommon.clCommonInfo.uiGetItemReason = cltItemCommonInfo::REASON_NO;
+	pclchar->ItemUseReserveAction();
+	pclchar->BulletUseReserveAction();
+	pclchar->SetInputItemReserve(itempos, pclClient->CurrentClock);
+
+	sDBRequest_InputItemToPerson clMsg(pclchar->GetID(), pclchar->pclCI->GetPersonID(), itempos, INPUTITEMPERSON_OPTION_MASTER, canPile, &clItem, 0, clItem.IsCreateSID(pclClient->pclItemManager));
+	pclClient->SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
+	return true;
+}
+
 BOOL cltServer::GMOrder( TCHAR *pOrder )
 {
 	//----------------------------------------------------------------
@@ -7628,30 +7717,130 @@ pclNoticeManager->OnOffLogInNotice();
 		TCHAR szPersonName[ConstPersonNameSize] = {0,};
 		SI32 itemUnique = 0;
 		SI32 qty = 1;
-		if (_stscanf(&szOrder[1], TEXT("%s %s %d %d"), order, szPersonName, &itemUnique, &qty) < 3) return FALSE;
+		TCHAR szGrade[32] = {0,};
+		SI32 noWarranty = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d %d %31s %d"), order, szPersonName, &itemUnique, &qty, szGrade, &noWarranty) < 3) return FALSE;
 		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
 		SI32 id = pclCM->GetIDFromName(szPersonName);
 		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
-		if (itemUnique <= 0) return FALSE;
-		if (qty <= 0) qty = 1;
-		if (qty > MAX_ITEM_PILE_NUMBER) qty = MAX_ITEM_PILE_NUMBER;
-		SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(itemUnique);
-		if (ref <= 0) return FALSE;
-		UI16 usedate = pclClient->pclItemManager->pclItemInfo[ref]->clItem.uiDateUseDay;
-		pclCM->GiveItem(id, itemUnique, qty, GIVEITEM_MODE_PERSON, INPUTITEMPERSON_OPTION_MASTER, usedate, id);
+		if (!GiveCustomItemToChar(this, (cltCharServer*)pclCM->CR[id], itemUnique, qty, szGrade, noWarranty)) return FALSE;
 	}
 	else if(_tcscmp(cmd, TEXT("/giveitemall")) == 0)
 	{
 		SI32 itemUnique = 0;
 		SI32 qty = 1;
-		if (_stscanf(&szOrder[1], TEXT("%s %d %d"), order, &itemUnique, &qty) < 2) return FALSE;
-		if (itemUnique <= 0) return FALSE;
-		if (qty <= 0) qty = 1;
-		if (qty > MAX_ITEM_PILE_NUMBER) qty = MAX_ITEM_PILE_NUMBER;
-		SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(itemUnique);
-		if (ref <= 0) return FALSE;
-		UI16 usedate = pclClient->pclItemManager->pclItemInfo[ref]->clItem.uiDateUseDay;
-		pclCM->GiveItem(0, itemUnique, qty, GIVEITEM_MODE_ALL, INPUTITEMPERSON_OPTION_MASTER, usedate);
+		TCHAR szGrade[32] = {0,};
+		SI32 noWarranty = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %d %d %31s %d"), order, &itemUnique, &qty, szGrade, &noWarranty) < 2) return FALSE;
+		if (itemUnique <= 0 || pclClient->pclItemManager->FindItemRefFromUnique(itemUnique) <= 0) return FALSE;
+		SI32 index = 0;
+		SI32 id = 0;
+		while ((id = pclCM->GetCharOrder(index)) != 0)
+		{
+			index++;
+			if (!pclCM->IsValidID(id) || !IsPC(id)) continue;
+			GiveCustomItemToChar(this, (cltCharServer*)pclCM->CR[id], itemUnique, qty, szGrade, noWarranty);
+		}
+	}
+	else if(_tcscmp(cmd, TEXT("/wipeinv")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		TCHAR szScope[16] = TEXT("inv");
+		if (_stscanf(&szOrder[1], TEXT("%s %s %15s"), order, szPersonName, szScope) < 2) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
+		SI32 personid = pclchar->pclCI->GetPersonID();
+		if (personid <= 0) return FALSE;
+		SI32 startPos = (_tcsicmp(szScope, TEXT("all")) == 0) ? 0 : PERSONITEM_INV0;
+		SI32 wiped = 0;
+		for (SI32 pos = startPos; pos < MAX_ITEM_PER_PERSON; ++pos)
+		{
+			cltItem* pSlot = &pclchar->pclCI->clCharItem.clItem[pos];
+			if (pSlot->siUnique > 0)
+			{
+				sDBRequest_OutputItemFromPerson clMsg(id, personid, pos, pSlot);
+				SendDBMsg(DBSELECT_BASE, (sPacketHeader*)&clMsg);
+				wiped++;
+			}
+		}
+		if (startPos < PERSONITEM_INV0)
+			pclchar->SetParametaBoxAction(true);
+		pclLog->FilePrint(TEXT("Config\GameMaster.log"), TEXT("WipeInv:[%s] scope=%s slots=%d"), szPersonName, szScope, wiped);
+	}
+	else if(_tcscmp(cmd, TEXT("/questskip")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 questType = -1;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d"), order, szPersonName, &questType) < 2) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
+		SI32 personid = pclchar->pclCI->GetPersonID();
+		if (personid <= 0) return FALSE;
+		if (questType < 0)
+		{
+			for (SI32 qt = 0; qt < MAX_QUEST_TYPE; ++qt)
+			{
+				if (pclchar->pclCI->clQuestInfo.clUnit[qt].siCurQuestUnique > 0)
+				{
+					questType = qt;
+					break;
+				}
+			}
+		}
+		if (questType < 0 || questType >= MAX_QUEST_TYPE) return FALSE;
+		cltPersonQuestUnitInfo* pclunit = &pclchar->pclCI->clQuestInfo.clUnit[questType];
+		SI16 curUnique = pclunit->siCurQuestUnique;
+		if (curUnique <= 0) return FALSE;
+
+		SI32 bit = pclQuestManager->GetBitFromUnique(questType, curUnique);
+		if (bit >= 0) pclunit->SetBit(bit, 1);
+		pclunit->siCurQuestUnique = 0;
+		pclunit->siCurQuestStep = 0;
+		pclunit->siQuestCmd = 0;
+		pclunit->siQuestPara1 = 0;
+		pclunit->siQuestPara2 = 0;
+
+		if (questType == QUEST_TYPE_SPECIAL)
+		{
+			pclchar->pclCI->clQuestInfo.clSpecialQuestInfo.Init();
+			pclunit->Init();
+			sDBRequest_SetSpecialQuestInfo clSpMsg(personid, &pclchar->pclCI->clQuestInfo.clSpecialQuestInfo, &pclchar->pclCI->clQuestInfo.bWordAssemblySwitch[0], false, false);
+			SendDBMsg(DBSELECT_SUB, (sPacketHeader*)&clSpMsg);
+		}
+		else if (questType == QUEST_TYPE_HAPPYBEAN)
+		{
+			pclchar->pclCI->clQuestInfo.clHappyBeanQuestInfo.Init();
+			pclunit->Init();
+			sDBRequest_SetHappyBeanQuestInfo clHbMsg(personid, &pclchar->pclCI->clQuestInfo.clHappyBeanQuestInfo);
+			SendDBMsg(DBSELECT_SUB, (sPacketHeader*)&clHbMsg);
+		}
+		else if (questType == QUEST_TYPE_NAMING)
+		{
+			pclchar->pclCI->clQuestInfo.clNamingQuestInfo.Init();
+			pclunit->Init();
+			sDBRequest_SetNamingQuestInfo clNmMsg(personid, &pclchar->pclCI->clQuestInfo.clNamingQuestInfo);
+			SendDBMsg(DBSELECT_SUB, (sPacketHeader*)&clNmMsg);
+		}
+		else if (questType == QUEST_TYPE_MISSION1)
+		{
+			pclchar->pclCI->clQuestInfo.clMissionQuestInfo.Init();
+			pclunit->Init();
+			sDBRequest_SetMissionQuestInfo clMsMsg(personid, &pclchar->pclCI->clQuestInfo.clMissionQuestInfo);
+			SendDBMsg(DBSELECT_SUB, (sPacketHeader*)&clMsMsg);
+		}
+
+		sDBRequest_SetQuestInfo clMsg(personid, questType, pclunit);
+		SendDBMsg(DBSELECT_SUB, (sPacketHeader*)&clMsg);
+
+		cltGameMsgResponse_QuestEffect clinfoQuestEff(pclchar->GetCharUnique(), QUEST_EFFECT_CLEAR);
+		cltMsg clQuestEffMsg(GAMEMSG_RESPONSE_QUESTEFFECT, sizeof(clinfoQuestEff), (BYTE*)&clinfoQuestEff);
+		pclchar->SendNeighbourMsg(&clQuestEffMsg, true);
+		pclchar->SetUpdateSwitch(UPDATE_QUEST, true, 0);
+		pclLog->FilePrint(TEXT("Config\GameMaster.log"), TEXT("QuestSkip:[%s] type=%d unique=%d"), szPersonName, questType, (SI32)curUnique);
 	}
 	else if(_tcscmp(cmd, TEXT("/setlevel")) == 0)
 	{
@@ -7885,6 +8074,26 @@ void cltServer::ExportLiveTelemetry()
 				(int)pclchar->GetGameMasterLevel()
 			);
 			AppendJsonEscaped( fp, pszIp );
+			fprintf( fp, ", \"quests\": [" );
+			bool qfirst = true;
+			if ( pclQuestManager )
+			{
+				for ( SI32 qt = 0; qt < MAX_QUEST_TYPE; ++qt )
+				{
+					cltPersonQuestUnitInfo* pq = &pclchar->pclCI->clQuestInfo.clUnit[qt];
+					if ( pq->siCurQuestUnique > 0 )
+					{
+						cltQuestInfo* pqi = pclQuestManager->GetQuestInfo(pq->siCurQuestUnique);
+						const char* qtitle = (pqi && pqi->szTitleText[0]) ? pqi->szTitleText : pclQuestManager->szQuestTypeName[qt];
+						if ( !qfirst ) fputc( ',', fp );
+						qfirst = false;
+						fprintf( fp, "{\"type\": %d, \"unique\": %d, \"step\": %d, \"title\": ", (int)qt, (int)pq->siCurQuestUnique, (int)pq->siCurQuestStep );
+						AppendJsonEscaped( fp, qtitle );
+						fputc( '}', fp );
+					}
+				}
+			}
+			fputc( ']', fp );
 			fputc( '}', fp );
 		}
 	}

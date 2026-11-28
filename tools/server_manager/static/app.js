@@ -239,16 +239,35 @@
   }
 
   function syncGmTargetSelect(players) {
+    state.onlinePlayers = players || [];
     const sel = $("gm-target-select");
     if (!sel) return;
     const prev = sel.value;
     const opts = ['<option value="">-- Select online player --</option>'];
-    (players || []).forEach((p) => {
+    state.onlinePlayers.forEach((p) => {
       opts.push(`<option value="${esc(p.name)}">${esc(p.name)} (Lv.${p.level}, Map ${p.map_index})</option>`);
     });
     sel.innerHTML = opts.join("");
-    if (prev && (players || []).some((p) => p.name === prev)) {
+    if (prev && state.onlinePlayers.some((p) => p.name === prev)) {
       sel.value = prev;
+    }
+    syncGmActiveQuests();
+  }
+
+  function syncGmActiveQuests() {
+    const qSel = $("gm-active-quest");
+    if (!qSel) return;
+    const targetName = ($("gm-target-name").value || $("gm-target-select").value || "").trim().toLowerCase();
+    const prev = qSel.value;
+    const player = (state.onlinePlayers || []).find((p) => (p.name || "").toLowerCase() === targetName);
+    const quests = (player && Array.isArray(player.quests)) ? player.quests : [];
+    const opts = ['<option value="-1">Auto-detect first active quest</option>'];
+    quests.forEach((q) => {
+      opts.push(`<option value="${q.type}">[Type ${q.type} / #${q.unique}] ${esc(q.title || "Quest")}</option>`);
+    });
+    qSel.innerHTML = opts.join("");
+    if (prev && quests.some((q) => String(q.type) === String(prev))) {
+      qSel.value = prev;
     }
   }
 
@@ -537,7 +556,7 @@
     try {
       const res = await api(`/api/db/characters?q=${encodeURIComponent(q)}`);
       if (!res.available) {
-        body.innerHTML = `<tr><td colspan="5" class="empty-cell">${esc(res.reason)}</td></tr>`;
+        body.innerHTML = `<tr><td colspan="6" class="empty-cell">${esc(res.reason)}</td></tr>`;
         return;
       }
       const list = res.characters || [];
@@ -548,8 +567,9 @@
           <td>${c.level}</td>
           <td>${Number(c.money || 0).toLocaleString()}</td>
           <td>${c.map_index}</td>
+          <td><button type="button" class="btn btn-xs btn-danger" data-char-wipe="${esc(c.name)}">Wipe Inv</button></td>
         </tr>
-      `).join("") : `<tr><td colspan="5" class="empty-cell">No matching characters</td></tr>`;
+      `).join("") : `<tr><td colspan="6" class="empty-cell">No matching characters</td></tr>`;
     } catch (err) {
       toast(err.message, false);
     }
@@ -589,6 +609,32 @@
     }
   }
 
+  function updateGiveItemOptions(supportsRarity, warrantyDays) {
+    const gradeSel = $("give-item-grade");
+    const rHint = $("give-item-rarity-hint");
+    const noWarChk = $("give-item-no-warranty");
+    const wHint = $("give-item-warranty-hint");
+    if (gradeSel) {
+      gradeSel.disabled = !supportsRarity;
+      if (!supportsRarity) gradeSel.value = "normal";
+    }
+    if (rHint) {
+      rHint.textContent = supportsRarity
+        ? "Applies to non-stackable gear/equipment"
+        : "Not applicable for consumables/stackables";
+    }
+    const days = Number(warrantyDays || 0);
+    if (noWarChk) {
+      noWarChk.disabled = days <= 0;
+      if (days <= 0) noWarChk.checked = false;
+    }
+    if (wHint) {
+      wHint.textContent = days > 0
+        ? `Default warranty: ${days} days`
+        : "No default warranty on item";
+    }
+  }
+
   async function searchItemsInto(searchInputId, resultsId, idInputId, badgeId) {
     const q = ($(searchInputId).value || "").trim();
     const box = $(resultsId);
@@ -602,11 +648,15 @@
       }
       const curId = Number($(idInputId).value || 0);
       box.innerHTML = items.map((it) => `
-        <div class="item-pick-row ${it.unique === curId ? "selected" : ""}" data-uid="${it.unique}" data-name="${esc(it.name)}">
+        <div class="item-pick-row ${it.unique === curId ? "selected" : ""}" data-uid="${it.unique}" data-name="${esc(it.name)}" data-rarity="${it.supports_rarity ? 1 : 0}" data-warranty="${it.default_warranty_days || 0}">
           <span><strong>[${it.unique}]</strong> ${esc(it.name)}</span>
           <span class="muted">${esc(it.category)}</span>
         </div>
       `).join("");
+      if (resultsId === "give-item-results") {
+        const matched = items.find((it) => it.unique === curId);
+        if (matched) updateGiveItemOptions(Boolean(matched.supports_rarity), matched.default_warranty_days || 0);
+      }
     } catch (e) {
       box.innerHTML = `<div class="empty-cell">${esc(e.message)}</div>`;
     }
@@ -818,7 +868,9 @@
       if ($("gm-target-select").value) {
         $("gm-target-name").value = $("gm-target-select").value;
       }
+      syncGmActiveQuests();
     });
+    $("gm-target-name").addEventListener("input", syncGmActiveQuests);
 
     const needTarget = () => {
       const tok = activeTargetToken();
@@ -844,11 +896,14 @@
       $("give-item-id").value = String(uid);
       $("give-item-selected").textContent = `ID ${uid} — ${row.dataset.name}`;
       $("give-item-results").querySelectorAll(".item-pick-row").forEach((el) => el.classList.toggle("selected", el === row));
+      updateGiveItemOptions(row.dataset.rarity === "1", Number(row.dataset.warranty || 0));
     });
     $("btn-give-item").addEventListener("click", async () => {
       const mode = $("give-target-mode").value;
       const itemUnique = Number($("give-item-id").value || 0);
       const qty = Number($("give-item-qty").value || 1);
+      const grade = ($("give-item-grade") && !$("give-item-grade").disabled) ? $("give-item-grade").value : "normal";
+      const noWarranty = Boolean($("give-item-no-warranty") && !$("give-item-no-warranty").disabled && $("give-item-no-warranty").checked);
       const player = ($("gm-target-name").value || "").trim();
       if (mode === "player" && !player) {
         toast("Enter or select a Target Character Name first.", false);
@@ -864,6 +919,8 @@
           player,
           item_unique: itemUnique,
           qty,
+          grade,
+          no_warranty: noWarranty,
         });
         $("gm-console-out").textContent += `\n> ${res.command}\n${res.message}`;
         $("gm-console-out").scrollTop = $("gm-console-out").scrollHeight;
@@ -980,6 +1037,34 @@
       const t = needTarget();
       if (t) sendGm(`/warp ${t} ${Number($("gm-warp-map").value || 0)} ${Number($("gm-warp-x").value || 100)} ${Number($("gm-warp-y").value || 100)}`);
     });
+    $("btn-gm-questskip").addEventListener("click", async () => {
+      const player = ($("gm-target-name").value || "").trim();
+      if (!player) {
+        toast("Enter or select a Target Character Name first.", false);
+        return;
+      }
+      const questType = Number($("gm-active-quest").value ?? -1);
+      try {
+        const res = await api("/api/admin/quest/complete-step", "POST", { player, quest_type: questType });
+        $("gm-console-out").textContent += `\n> ${res.command || "/questskip"}\n${res.message}`;
+        $("gm-console-out").scrollTop = $("gm-console-out").scrollHeight;
+        toast(res.message, res.ok);
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-gm-wipeinv").addEventListener("click", async () => {
+      const player = ($("gm-target-name").value || "").trim();
+      if (!player) {
+        toast("Enter or select a Target Character Name first.", false);
+        return;
+      }
+      const scope = $("gm-wipe-scope").value || "inv";
+      const label = scope === "all" ? "ALL items including equipped gear" : "inventory, horse & bags (keeping equipped gear)";
+      if (!confirm(`Wipe ${label} for "${player}"?`)) return;
+      try {
+        const res = await api("/api/admin/wipe-inventory", "POST", { player, scope });
+        toast(res.message, res.ok);
+      } catch (e) { toast(e.message, false); }
+    });
 
     $("btn-player-kick").addEventListener("click", async () => {
       try {
@@ -1066,6 +1151,16 @@
     $("btn-refresh-db").addEventListener("click", refreshDbHealth);
     $("btn-search-accounts").addEventListener("click", searchAccounts);
     $("btn-search-chars").addEventListener("click", searchChars);
+    $("chars-body").addEventListener("click", async (ev) => {
+      const wipeBtn = ev.target.closest("button[data-char-wipe]");
+      if (!wipeBtn) return;
+      const player = wipeBtn.dataset.charWipe;
+      if (!confirm(`Wipe inventory, horse & bags for "${player}" (keeps equipped gear)?`)) return;
+      try {
+        const res = await api("/api/admin/wipe-inventory", "POST", { player, scope: "inv" });
+        toast(res.message, res.ok);
+      } catch (e) { toast(e.message, false); }
+    });
     $("btn-create-account").addEventListener("click", async () => {
       try {
         const res = await api("/api/db/accounts", "POST", {

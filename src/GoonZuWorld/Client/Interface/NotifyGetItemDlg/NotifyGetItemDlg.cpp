@@ -168,71 +168,9 @@ void CNotifyGetItemDlg::SetText( TCHAR *Title, TCHAR *strPrintData, ... )
 
 void CNotifyGetItemDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 {
-	SI32 Data[]=
-	{
-		GIMG_ITEMIMG01, 200,
-		GIMG_ITEMIMG02, 191,
-		GIMG_ITEMIMG03, 210,
-		GIMG_ITEMIMG04, 200,
-		-1
-	};
-
-	//SI32 Data[]=
-	//{
-	//	GIMG_ITEMIMG01, 40,
-	//		GIMG_ITEMIMG02, 40,
-	//		GIMG_ITEMIMG03, 40,
-	//		GIMG_ITEMIMG04, 40,
-	//		GIMG_ITEMIMG05, 40,
-	//		GIMG_ITEMIMG06, 40,
-	//		GIMG_ITEMIMG07, 40,
-	//		GIMG_ITEMIMG08, 40,
-	//		GIMG_ITEMIMG09, 40,
-	//		GIMG_ITEMIMG10, 31,
-	//		GIMG_ITEMIMG11, 40,
-	//		GIMG_ITEMIMG12, 40,
-	//		GIMG_ITEMIMG13, 40,
-	//		GIMG_ITEMIMG14, 40,
-	//		GIMG_ITEMIMG15, 40,
-	//		GIMG_ITEMIMG16, 40,
-	//		GIMG_ITEMIMG17, 40,
-	//		GIMG_ITEMIMG18, 40,
-	//		GIMG_ITEMIMG19, 40,
-	//		GIMG_ITEMIMG20, 40,
-	//		-1
-	//};
-
-	cltItemInfo* pcliteminfo = pclClient->pclItemManager->FindItemInfo(m_pItem->siUnique);
-	if( pcliteminfo == NULL )
-		return ;
-
-	SI16 Counter = 0;
 	SI32 GlobalImageIndex = -1;
 	SI32 GlobalImageIndexFont = 0;
-	SI32 AccumulationImageCounter = 0;
-	
-	bool loop = true;
-	while( loop )
-	{
-		if ( Data[ Counter * 2 ] != -1 )
-		{
-			if ( AccumulationImageCounter + Data[ Counter * 2 + 1 ] - 1 >=  pcliteminfo->siImageIndex )
-			{
-				GlobalImageIndex = Data[ Counter * 2 ];
-				GlobalImageIndexFont = pcliteminfo->siImageIndex - AccumulationImageCounter;
-				break;
-			}
-			else
-			{
-				AccumulationImageCounter += Data[ Counter * 2 + 1 ];
-				++Counter;
-			}
-		}
-		else
-		{
-			break;
-		}
-	}
+	pclClient->pclItemManager->GetItemGImageFileIndexAndFont(m_pItem->siUnique, &GlobalImageIndex, &GlobalImageIndexFont);
 
 	g_graphics.FillBox16C( 
 		ScreenRX + GetX() + 5, 

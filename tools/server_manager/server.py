@@ -49,7 +49,7 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-11-28-v3"
+MANAGER_BUILD = "2026-11-28-v4"
 
 
 class ManagerContext:
@@ -549,6 +549,12 @@ def make_handler(ctx: ManagerContext):
             if path == "/api/admin/give-item":
                 target_mode = str(body.get("target", "player")).strip().lower()
                 player = str(body.get("player", "")).strip().replace(" ", "_")
+                raw_grade = str(body.get("grade", "normal")).strip().lower()
+                allowed_grades = {"normal", "low", "high", "master", "perfect"}
+                if raw_grade not in allowed_grades:
+                    self._send_json({"ok": False, "error": f"Invalid grade '{raw_grade}'"}, status=400)
+                    return
+                no_warranty = 1 if body.get("no_warranty") else 0
                 try:
                     item_unique = int(body.get("item_unique") or 0)
                     qty = max(1, min(1000, int(body.get("qty") or 1)))
@@ -558,22 +564,78 @@ def make_handler(ctx: ManagerContext):
                 if item_unique <= 0:
                     self._send_json({"ok": False, "error": "Select a valid item"}, status=400)
                     return
+                item_meta = ctx.game_data.items.get_item(item_unique)
+                item_name = item_meta["name"] if item_meta else f"Item #{item_unique}"
+                effective_grade = raw_grade if (item_meta and item_meta.get("supports_rarity")) else "normal"
                 if target_mode == "all":
-                    cmd = f"/giveitemall {item_unique} {qty}"
+                    cmd = f"/giveitemall {item_unique} {qty} {effective_grade} {no_warranty}"
                 elif target_mode == "player":
                     if not player:
                         self._send_json({"ok": False, "error": "Target character name required"}, status=400)
                         return
-                    cmd = f"/giveitem {player} {item_unique} {qty}"
+                    cmd = f"/giveitem {player} {item_unique} {qty} {effective_grade} {no_warranty}"
                 else:
                     self._send_json({"ok": False, "error": "target must be 'player' or 'all'"}, status=400)
                     return
-                item_name = ctx.game_data.items.get_name(item_unique)
                 ok, msg = ctx.master.send_gm_order(cmd)
                 self._send_json(
-                    {"ok": ok, "message": msg, "command": cmd, "item_name": item_name},
+                    {
+                        "ok": ok,
+                        "message": msg,
+                        "command": cmd,
+                        "item_name": item_name,
+                        "grade": effective_grade,
+                        "no_warranty": bool(no_warranty),
+                    },
                     status=200 if ok else 400,
                 )
+                return
+
+            if path == "/api/admin/wipe-inventory":
+                raw_name = str(body.get("player", "")).strip()
+                scope = str(body.get("scope", "inv")).strip().lower()
+                if not raw_name:
+                    self._send_json({"ok": False, "error": "Character name is required"}, status=400)
+                    return
+                if scope not in ("inv", "all"):
+                    self._send_json({"ok": False, "error": "scope must be 'inv' or 'all'"}, status=400)
+                    return
+                live = read_live_telemetry() or {}
+                online_names = {str(p.get("name", "")).lower() for p in (live.get("players") or [])}
+                if raw_name.lower() in online_names:
+                    tok = raw_name.replace(" ", "_")
+                    ok, msg = ctx.master.send_gm_order(f"/wipeinv {tok} {scope}")
+                    if ok:
+                        ctx.logs.append("Manager", f"Wiped live inventory ({scope}) for online character '{raw_name}'", source="manager")
+                    self._send_json({"ok": ok, "mode": "online", "message": msg}, status=200 if ok else 400)
+                    return
+                res = ctx.db.wipe_character_inventory(raw_name, scope=scope)
+                if res.get("ok"):
+                    ctx.logs.append(
+                        "Manager",
+                        f"Wiped DB inventory ({scope}) for offline character '{raw_name}' ({res.get('cleared_slots', 0)} slots)",
+                        source="manager",
+                    )
+                    res["mode"] = "offline_db"
+                    res["message"] = f"Cleared {res.get('cleared_slots', 0)} slots for offline character '{raw_name}'"
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/admin/quest/complete-step":
+                raw_name = str(body.get("player", "")).strip()
+                if not raw_name:
+                    self._send_json({"ok": False, "error": "Target character name required"}, status=400)
+                    return
+                try:
+                    quest_type = int(body.get("quest_type", -1))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "quest_type must be an integer"}, status=400)
+                    return
+                tok = raw_name.replace(" ", "_")
+                ok, msg = ctx.master.send_gm_order(f"/questskip {tok} {quest_type}")
+                if ok:
+                    ctx.logs.append("Manager", f"Completed current quest step (type={quest_type}) for '{raw_name}'", source="manager")
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 400)
                 return
 
             if path == "/api/npc-shops/update":

@@ -410,6 +410,19 @@
               <input type="number" id="gm-warp-y" value="100" min="0" style="width:70px;" title="Y">
               <button class="btn btn-sm" id="btn-gm-warp">Warp Map Coords</button>
             </div>
+            <div class="form-row-inline">
+              <select id="gm-active-quest" title="Active Quest Step">
+                <option value="-1">Auto-detect first active quest</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-gm-questskip">Complete Quest Step</button>
+            </div>
+            <div class="form-row-inline">
+              <select id="gm-wipe-scope" title="Wipe Inventory Scope">
+                <option value="inv">Wipe Inventory + Horse + Bags (Keep Equipped)</option>
+                <option value="all">Wipe Everything (Include Equipped)</option>
+              </select>
+              <button class="btn btn-danger btn-sm" id="btn-gm-wipeinv">Wipe Inventory</button>
+            </div>
           </div>
 
           <div class="panel">
@@ -426,6 +439,21 @@
               </label>
               <label>Quantity (1-1000)
                 <input type="number" id="give-item-qty" value="1" min="1" max="1000">
+              </label>
+              <label>Grade / Rarity
+                <select id="give-item-grade" disabled>
+                  <option value="normal">Normal Grade</option>
+                  <option value="low">Low Grade (Junk)</option>
+                  <option value="high">High Grade</option>
+                  <option value="master">Master Grade</option>
+                  <option value="perfect">Perfect Grade</option>
+                </select>
+                <small class="muted" id="give-item-rarity-hint">Not applicable for consumables/stackables</small>
+              </label>
+              <label class="checkbox-inline" style="align-self:end; padding-bottom:4px;">
+                <input type="checkbox" id="give-item-no-warranty" disabled>
+                <span>Remove Warranty Period</span>
+                <small class="muted" id="give-item-warranty-hint" style="display:block;">No default warranty on item</small>
               </label>
             </div>
             <div class="form-row-inline">
@@ -628,8 +656,8 @@
           </div>
           <div class="table-wrap compact-table">
             <table>
-              <thead><tr><th>PersonID</th><th>Name</th><th>Level</th><th>Money</th><th>Map</th></tr></thead>
-              <tbody id="chars-body"><tr><td colspan="5" class="empty-cell">Click Search to query GameDB</td></tr></tbody>
+              <thead><tr><th>PersonID</th><th>Name</th><th>Level</th><th>Money</th><th>Map</th><th>Actions</th></tr></thead>
+              <tbody id="chars-body"><tr><td colspan="6" class="empty-cell">Click Search to query GameDB</td></tr></tbody>
             </table>
           </div>
         </div>

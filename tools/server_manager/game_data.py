@@ -30,6 +30,33 @@ VENDOR_CATALOG: list[dict[str, Any]] = [
 ]
 VENDOR_KINDS: set[str] = {v["kind"] for v in VENDOR_CATALOG}
 
+RARITY_CATEGORIES: set[str] = {
+    "sword",
+    "spear",
+    "staff",
+    "axe",
+    "bow",
+    "gun",
+    "helmet",
+    "armour",
+    "belt",
+    "shoes",
+    "mantle",
+    "ring",
+    "neck",
+    "hat",
+    "dress",
+    "avatardress",
+    "avatarhat",
+    "avatarmantle",
+    "avatarneck",
+    "avatarring",
+    "iron",
+    "dish",
+    "paper",
+    "fishingrod",
+}
+
 
 def ncr_decrypt(raw: bytes) -> bytes:
     """Decrypt Luminary NCR-wrapped payload into plaintext bytes."""
@@ -84,6 +111,8 @@ class GameItem:
     unique: int
     name: str
     category: str
+    supports_rarity: bool = False
+    default_warranty_days: int = 0
 
 
 class ItemCatalog:
@@ -135,6 +164,8 @@ class ItemCatalog:
                     if cname in headers:
                         name_col = headers.index(cname)
                         break
+                usedate_col = next((i for i, h in enumerate(headers) if h in ("usedate", "dateuseday", "use_date")), -1)
+                supports_rarity = (cat or "").lower() in RARITY_CATEGORIES
 
                 for row in lines[data_idx + 2 :]:
                     stripped = row.strip()
@@ -154,7 +185,21 @@ class ItemCatalog:
                     if uid <= 0:
                         continue
                     name = cols[name_col].strip() or f"Item #{uid}"
-                    by_unique.setdefault(uid, GameItem(unique=uid, name=name, category=cat or "Misc"))
+                    warranty_days = 0
+                    if usedate_col >= 0 and len(cols) > usedate_col:
+                        ud_s = cols[usedate_col].strip()
+                        if ud_s.isdigit():
+                            warranty_days = max(0, int(ud_s))
+                    by_unique.setdefault(
+                        uid,
+                        GameItem(
+                            unique=uid,
+                            name=name,
+                            category=cat or "Misc",
+                            supports_rarity=supports_rarity,
+                            default_warranty_days=warranty_days,
+                        ),
+                    )
 
             self._by_unique = by_unique
             self._items = sorted(by_unique.values(), key=lambda x: x.unique)
@@ -170,14 +215,29 @@ class ItemCatalog:
         item = self._by_unique.get(int(item_unique))
         if item is None:
             return None
-        return {"unique": item.unique, "name": item.name, "category": item.category}
+        return {
+            "unique": item.unique,
+            "name": item.name,
+            "category": item.category,
+            "supports_rarity": item.supports_rarity,
+            "default_warranty_days": item.default_warranty_days,
+        }
 
     def search(self, query: str = "", limit: int = 80) -> list[dict[str, Any]]:
         self.ensure_loaded()
         cap = max(1, min(int(limit), 200))
         q = query.strip().lower()
         if not q:
-            return [{"unique": it.unique, "name": it.name, "category": it.category} for it in self._items[:cap]]
+            return [
+                {
+                    "unique": it.unique,
+                    "name": it.name,
+                    "category": it.category,
+                    "supports_rarity": it.supports_rarity,
+                    "default_warranty_days": it.default_warranty_days,
+                }
+                for it in self._items[:cap]
+            ]
 
         tokens = [t for t in q.split() if t]
         exact: list[GameItem] = []
@@ -200,7 +260,16 @@ class ItemCatalog:
                 other.append(it)
 
         ranked = exact + prefix + other
-        return [{"unique": it.unique, "name": it.name, "category": it.category} for it in ranked[:cap]]
+        return [
+            {
+                "unique": it.unique,
+                "name": it.name,
+                "category": it.category,
+                "supports_rarity": it.supports_rarity,
+                "default_warranty_days": it.default_warranty_days,
+            }
+            for it in ranked[:cap]
+        ]
 
 
 class NpcShopManager:

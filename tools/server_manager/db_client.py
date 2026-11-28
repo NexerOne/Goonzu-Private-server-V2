@@ -370,3 +370,42 @@ ELSE
         if not res.get("ok"):
             return {"available": False, "reason": res.get("error", "Query failed"), "characters": []}
         return {"available": True, "characters": res.get("tables", [[]])[0]}
+
+    def wipe_character_inventory(self, char_name: str, scope: str = "inv") -> dict[str, Any]:
+        """Wipe an offline character's inventory slots directly in GoonzuSpecial01."""
+        cname = char_name.strip()
+        if not cname:
+            return {"ok": False, "error": "Character name is required"}
+        health = self.get_health()
+        conn = self._connection_settings()
+        game_db = next((d for d in health["databases"] if d["role"] == "game"), None)
+        if not health["reachable"] or not game_db or not game_db["exists"]:
+            return {"ok": False, "error": f"Game database '{conn['game_db']}' is unavailable"}
+
+        min_pos = 0 if scope == "all" else 15  # PERSONITEM_INV0 = 15
+        sql = """
+DECLARE @pid INT = (SELECT TOP 1 PersonID FROM dbo.tbl_Person WHERE Name = @cname);
+IF @pid IS NULL
+    SELECT -1 AS status_code, 0 AS cleared;
+ELSE
+BEGIN
+    UPDATE dbo.tbl_PersonItem
+    SET [unique] = 0, ItemNum = 0, ItemData = 0x00,
+        DateYear = 0, DateMonth = 0, DateDay = 0, DateUseDay = 0,
+        MakerPersonID = 0, ElementType = 0, ElementPower = 0, SID = 0, Palette = 0, UseCrystalNum = 0,
+        Crystal1_Type = 0, Crystal1_Dur = 0, Crystal1_MaxDur = 0, Crystal1_Ability = 0, Crystal1_AbilityNum = 0,
+        Crystal2_Type = 0, Crystal2_Dur = 0, Crystal2_MaxDur = 0, Crystal2_Ability = 0, Crystal2_AbilityNum = 0,
+        Crystal3_Type = 0, Crystal3_Dur = 0, Crystal3_MaxDur = 0, Crystal3_Ability = 0, Crystal3_AbilityNum = 0,
+        Crystal4_Type = 0, Crystal4_Dur = 0, Crystal4_MaxDur = 0, Crystal4_Ability = 0, Crystal4_AbilityNum = 0,
+        Crystal5_Type = 0, Crystal5_Dur = 0, Crystal5_MaxDur = 0, Crystal5_Ability = 0, Crystal5_AbilityNum = 0
+    WHERE PersonID = @pid AND pos >= @min_pos AND [unique] <> 0;
+    SELECT 1 AS status_code, @@ROWCOUNT AS cleared;
+END
+"""
+        res = self._run_ps_sql(conn["game_db"], sql, {"cname": cname, "min_pos": min_pos})
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Inventory wipe query failed")}
+        rows = res.get("tables", [[]])[0]
+        if not rows or rows[0]["status_code"] == -1:
+            return {"ok": False, "error": f"Character '{cname}' not found in GameDB"}
+        return {"ok": True, "player": cname, "scope": scope, "cleared_slots": int(rows[0]["cleared"] or 0)}

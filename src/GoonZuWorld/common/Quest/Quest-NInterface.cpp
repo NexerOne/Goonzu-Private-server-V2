@@ -596,15 +596,7 @@ void cltQuestManager::ShowText(bool forceswitch)
 					
 					TCHAR szText[1024 + 32] = { '\0', };
 
-					// 운영자 권한을 가지고 있다면, 퀘스트 유니크 번호를 표시한다.
-					if( pclClient->pclCM->CR[1]->GetGameMasterLevel() >= BASIC_GAMEMASTER_LEVEL )
-					{
-						StringCchPrintf(szText, sizeof(szText), "%s[%d][%d]", GetText(siCurrentQuestUnique, siCurrentQuestStep), siQuestType, siCurrentQuestUnique);
-					}
-					else
-					{
-						StringCchCopy( szText, sizeof(szText), GetText(siCurrentQuestUnique, siCurrentQuestStep) );
-					}
+					StringCchCopy( szText, sizeof(szText), GetText(siCurrentQuestUnique, siCurrentQuestStep) );
 
 					// 퀘스트 대사에 캐릭터 이름
 					NTCHARString1024 strText = szText;

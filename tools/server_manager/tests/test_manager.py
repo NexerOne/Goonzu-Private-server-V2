@@ -266,6 +266,64 @@ class HttpServerSmokeTests(unittest.TestCase):
 
             conn.request(
                 "POST",
+                "/api/admin/give-item",
+                body=json.dumps({"target": "player", "player": "Tester", "item_unique": 1, "qty": 1, "grade": "mythic"}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
+
+            conn.request(
+                "POST",
+                "/api/admin/wipe-inventory",
+                body=json.dumps({"player": "", "scope": "inv"}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
+
+            conn.request(
+                "POST",
+                "/api/admin/wipe-inventory",
+                body=json.dumps({"player": "Tester", "scope": "invalid"}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
+
+            conn.request(
+                "POST",
+                "/api/admin/quest/complete-step",
+                body=json.dumps({"player": "", "quest_type": -1}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
+
+            conn.request(
+                "POST",
+                "/api/admin/quest/complete-step",
+                body=json.dumps({"player": "Tester", "quest_type": "abc"}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
+
+            conn.request("GET", "/api/game/items?q=21401&limit=5")
+            resp = conn.getresponse()
+            templar = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            templar_rows = [it for it in templar.get("items", []) if it["unique"] == 21401]
+            self.assertEqual(len(templar_rows), 1)
+            self.assertTrue(templar_rows[0]["supports_rarity"])
+
+            conn.request(
+                "POST",
                 "/api/npc-shops/update",
                 body=json.dumps({"npc_kind": "INVALID_NPC", "items": []}),
                 headers={"Content-Type": "application/json"},
@@ -288,7 +346,11 @@ class HttpServerSmokeTests(unittest.TestCase):
         cat = ItemCatalog()
         cat.ensure_loaded()
         hits = cat.search("Bamboo Sword", limit=5)
-        self.assertTrue(any(h["unique"] == 1 for h in hits))
+        self.assertTrue(any(h["unique"] == 1 and h["supports_rarity"] for h in hits))
+        wukong = cat.search("20302", limit=5)
+        self.assertTrue(any(h["unique"] == 20302 and not h["supports_rarity"] for h in wukong))
+        warranty_items = [it for it in cat._items if it.default_warranty_days > 0]
+        self.assertGreater(len(warranty_items), 100)
 
         with tempfile.TemporaryDirectory() as td:
             src_sell = Path(r"C:\Users\abovevm\Documents\GZ Server Setup\Luminary_Client\Data\NPCSellList.txt")
