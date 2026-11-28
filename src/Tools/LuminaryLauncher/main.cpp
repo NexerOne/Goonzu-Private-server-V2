@@ -42,12 +42,18 @@ struct LauncherConfig {
 };
 
 static char g_baseDir[MAX_PATH] = ".";
+static char g_selfExePath[MAX_PATH] = "";
 static HWND g_hwnd = NULL;
 static HFONT g_font = NULL;
 static volatile LONG g_busy = 0;
 
 static void InitBaseDir() {
-    if (GetModuleFileNameA(NULL, g_baseDir, sizeof(g_baseDir)) > 0) {
+    if (GetModuleFileNameA(NULL, g_selfExePath, sizeof(g_selfExePath)) > 0) {
+        std::string oldSelf = std::string(g_selfExePath) + ".old";
+        DeleteFileA(oldSelf.c_str());
+
+        strncpy(g_baseDir, g_selfExePath, sizeof(g_baseDir) - 1);
+        g_baseDir[sizeof(g_baseDir) - 1] = '\0';
         char* slash = strrchr(g_baseDir, '\\');
         if (slash) *slash = '\0';
     }
@@ -241,6 +247,10 @@ static bool HttpDownload(const std::string& url, std::string* outMemory, const s
     if (hOutFile != INVALID_HANDLE_VALUE) {
         CloseHandle(hOutFile);
         if (success && outFilePath) {
+            if (g_selfExePath[0] && _stricmp(outFilePath->c_str(), g_selfExePath) == 0) {
+                std::string oldSelf = *outFilePath + ".old";
+                MoveFileExA(outFilePath->c_str(), oldSelf.c_str(), MOVEFILE_REPLACE_EXISTING);
+            }
             if (!MoveFileExA(tmpPath.c_str(), outFilePath->c_str(), MOVEFILE_REPLACE_EXISTING)) {
                 errOut = "Failed replacing target file: " + *outFilePath;
                 success = false;
@@ -292,8 +302,50 @@ static bool ExtractJsonNumber(const std::string& obj, const char* key, long long
     return endp != (obj.c_str() + pos);
 }
 
-static bool ParseManifest(const std::string& jsonText, std::vector<PatchEntry>& entries) {
+static bool IsSafeDeletePath(const std::string& relPath) {
+    if (relPath.empty()) return false;
+    if (relPath.find("..") != std::string::npos) return false;
+    if (relPath.find(':') != std::string::npos) return false;
+    if (relPath[0] == '/' || relPath[0] == '\\') return false;
+    if (_stricmp(relPath.c_str(), "LuminaryLauncher.exe") == 0) return false;
+    if (_stricmp(relPath.c_str(), "Goonzu_Client.exe") == 0) return false;
+    if (_stricmp(relPath.c_str(), "launcher.ini") == 0) return false;
+    return true;
+}
+
+static bool ParseManifest(const std::string& jsonText, std::vector<PatchEntry>& entries, std::vector<std::string>& deleteFiles) {
     entries.clear();
+    deleteFiles.clear();
+
+    size_t delPos = jsonText.find("\"delete_files\"");
+    if (delPos != std::string::npos) {
+        size_t delBracket = jsonText.find('[', delPos);
+        size_t delEnd = (delBracket != std::string::npos) ? jsonText.find(']', delBracket) : std::string::npos;
+        if (delBracket != std::string::npos && delEnd != std::string::npos) {
+            size_t j = delBracket + 1;
+            while (j < delEnd) {
+                if (jsonText[j] == '"') {
+                    std::string val;
+                    ++j;
+                    while (j < delEnd) {
+                        if (jsonText[j] == '\\' && j + 1 < delEnd) {
+                            val.push_back(jsonText[++j]);
+                        } else if (jsonText[j] == '"') {
+                            if (IsSafeDeletePath(val)) {
+                                deleteFiles.push_back(val);
+                            }
+                            break;
+                        } else {
+                            val.push_back(jsonText[j]);
+                        }
+                        ++j;
+                    }
+                }
+                ++j;
+            }
+        }
+    }
+
     size_t arrPos = jsonText.find("\"files\"");
     if (arrPos == std::string::npos) return false;
     size_t bracket = jsonText.find('[', arrPos);
@@ -349,7 +401,8 @@ static bool RunPatchCycle(const LauncherConfig& cfg, std::string& summary, bool 
     }
 
     std::vector<PatchEntry> entries;
-    if (!ParseManifest(manifestJson, entries)) {
+    std::vector<std::string> deleteFiles;
+    if (!ParseManifest(manifestJson, entries, deleteFiles)) {
         summary = "Invalid patch manifest JSON";
         return false;
     }
@@ -363,32 +416,51 @@ static bool RunPatchCycle(const LauncherConfig& cfg, std::string& summary, bool 
         }
     }
 
-    if (needed.empty()) {
+    if (!needed.empty()) {
+        std::string filesBase = BaseFilesUrl(cfg.patchUrl);
+        for (size_t i = 0; i < needed.size(); ++i) {
+            int pct = 10 + static_cast<int>((i * 80) / needed.size());
+            ReportStatus(pct, "Downloading " + needed[i].path + "...", cli);
+
+            std::string localPath = JoinPath(g_baseDir, needed[i].path);
+            std::string dlErr;
+            if (!HttpDownload(filesBase + needed[i].path, nullptr, &localPath, dlErr)) {
+                summary = "Download failed (" + needed[i].path + "): " + dlErr;
+                return false;
+            }
+            std::string newHash;
+            if (!ComputeFileSha256(localPath, newHash) || _stricmp(newHash.c_str(), needed[i].sha256.c_str()) != 0) {
+                summary = "SHA-256 verification failed for " + needed[i].path;
+                return false;
+            }
+        }
+    }
+
+    size_t deletedCount = 0;
+    for (size_t i = 0; i < deleteFiles.size(); ++i) {
+        std::string targetPath = JoinPath(g_baseDir, deleteFiles[i]);
+        DWORD attr = GetFileAttributesA(targetPath.c_str());
+        if (attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY)) {
+            if (DeleteFileA(targetPath.c_str())) {
+                ++deletedCount;
+            }
+        }
+    }
+
+    if (needed.empty() && deletedCount == 0) {
         ReportStatus(100, "Client is up to date.", cli);
         summary = "Up to date (" + std::to_string(entries.size()) + " files verified)";
         return true;
     }
 
-    std::string filesBase = BaseFilesUrl(cfg.patchUrl);
-    for (size_t i = 0; i < needed.size(); ++i) {
-        int pct = 10 + static_cast<int>((i * 85) / needed.size());
-        ReportStatus(pct, "Downloading " + needed[i].path + "...", cli);
-
-        std::string localPath = JoinPath(g_baseDir, needed[i].path);
-        std::string dlErr;
-        if (!HttpDownload(filesBase + needed[i].path, nullptr, &localPath, dlErr)) {
-            summary = "Download failed (" + needed[i].path + "): " + dlErr;
-            return false;
-        }
-        std::string newHash;
-        if (!ComputeFileSha256(localPath, newHash) || _stricmp(newHash.c_str(), needed[i].sha256.c_str()) != 0) {
-            summary = "SHA-256 verification failed for " + needed[i].path;
-            return false;
-        }
+    if (!needed.empty() && deletedCount > 0) {
+        summary = "Updated " + std::to_string(needed.size()) + " file(s), removed " + std::to_string(deletedCount) + " obsolete file(s)";
+    } else if (!needed.empty()) {
+        summary = "Updated " + std::to_string(needed.size()) + " file(s)";
+    } else {
+        summary = "Cleaned " + std::to_string(deletedCount) + " obsolete file(s)";
     }
-
-    ReportStatus(100, "Patched " + std::to_string(needed.size()) + " file(s).", cli);
-    summary = "Updated " + std::to_string(needed.size()) + " file(s)";
+    ReportStatus(100, summary + ".", cli);
     return true;
 }
 

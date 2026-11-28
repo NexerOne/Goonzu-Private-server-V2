@@ -1254,8 +1254,37 @@ cltClient::cltClient(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 }
 
 
+static void CleanupObsoleteValofeFiles()
+{
+	char selfPath[MAX_PATH] = { 0 };
+	DWORD len = ::GetModuleFileNameA(NULL, selfPath, MAX_PATH);
+	if (len == 0 || len >= MAX_PATH) return;
+	char baseDir[MAX_PATH] = { 0 };
+	StringCchCopyA(baseDir, MAX_PATH, selfPath);
+	char* slash = strrchr(baseDir, '\\');
+	if (!slash) return;
+	*slash = '\0';
+	static const char* const kObsoleteValofeFiles[] = {
+		"Goonzu.exe",
+		"GoonzuLuminary.url",
+		"steam_api.dll",
+		"steam_appid.txt",
+		"sdkencryptedappticket.dll"
+	};
+	for (size_t i = 0; i < sizeof(kObsoleteValofeFiles) / sizeof(kObsoleteValofeFiles[0]); ++i)
+	{
+		char targetPath[MAX_PATH] = { 0 };
+		StringCchPrintfA(targetPath, MAX_PATH, "%s\\%s", baseDir, kObsoleteValofeFiles[i]);
+		if (_stricmp(targetPath, selfPath) != 0)
+		{
+			::DeleteFileA(targetPath);
+		}
+	}
+}
+
 void cltClient::Create() 
 {
+	CleanupObsoleteValofeFiles();
 	switch(gsiResolution)
 	{
 	case 2:	
