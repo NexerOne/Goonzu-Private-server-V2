@@ -21,7 +21,7 @@ $argsList = @(
     $slnPath,
     "/p:Configuration=$Configuration",
     "/p:Platform=Win32",
-    "/m:1",
+    "/m",
     "/nr:false",
     "/v:minimal"
 )
@@ -44,7 +44,7 @@ if ($Target -eq "") {
             $clientProj,
             "/p:Configuration=$Configuration",
             "/p:Platform=Win32",
-            "/m:1",
+            "/m",
             "/nr:false",
             "/v:minimal"
         )
@@ -62,7 +62,7 @@ if ($Target -eq "") {
             $launcherProj,
             "/p:Configuration=$Configuration",
             "/p:Platform=Win32",
-            "/m:1",
+            "/m",
             "/nr:false",
             "/v:minimal"
         )
