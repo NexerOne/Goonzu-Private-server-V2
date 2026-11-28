@@ -40,6 +40,7 @@
         <button class="nav-item" data-tab="services">Services &amp; Logs</button>
         <button class="nav-item" data-tab="events">Events &amp; Schedule</button>
         <button class="nav-item" data-tab="admin">Admin &amp; GM</button>
+        <button class="nav-item" data-tab="shops">NPC Shops</button>
         <button class="nav-item" data-tab="database">Database &amp; Accounts</button>
         <button class="nav-item" data-tab="config">Config &amp; Network</button>
       </nav>
@@ -47,6 +48,7 @@
       <div class="sidebar-footer">
         <div>Services: <strong id="side-services-up">0 / 8</strong></div>
         <div>Players: <strong id="side-players">0</strong></div>
+        <button class="btn btn-xs" id="btn-restart-manager" title="Restart Server Manager backend">Restart</button>
       </div>
     </aside>
 
@@ -394,9 +396,6 @@
             <div class="form-row-inline">
               <input type="number" id="gm-gold-amt" value="100000" placeholder="Gold (+/-)" style="width:120px;">
               <button class="btn btn-primary btn-sm" id="btn-gm-money">Give Gold</button>
-              <input type="number" id="gm-item-id" value="24000" placeholder="Item ID" style="width:90px;">
-              <input type="number" id="gm-item-qty" value="1" min="1" max="1000" placeholder="Qty" style="width:70px;">
-              <button class="btn btn-primary btn-sm" id="btn-gm-giveitem">Give Item</button>
             </div>
             <div class="form-row-inline">
               <input type="number" id="gm-level-val" value="50" min="1" max="120" style="width:75px;">
@@ -411,6 +410,30 @@
               <input type="number" id="gm-warp-y" value="100" min="0" style="width:70px;" title="Y">
               <button class="btn btn-sm" id="btn-gm-warp">Warp Map Coords</button>
             </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Give Items to Players</h2>
+              <span class="badge-muted" id="give-item-selected">ID 24000 — Teleportation</span>
+            </div>
+            <div class="form-grid">
+              <label>Recipient Scope
+                <select id="give-target-mode">
+                  <option value="player">Selected Target Player (/giveitem)</option>
+                  <option value="all">All Online Players (/giveitemall)</option>
+                </select>
+              </label>
+              <label>Quantity (1-1000)
+                <input type="number" id="give-item-qty" value="1" min="1" max="1000">
+              </label>
+            </div>
+            <div class="form-row-inline">
+              <input type="text" id="give-item-search" placeholder="Search English item by name or ID (e.g. sword, ginseng, 24000)...">
+              <input type="number" id="give-item-id" value="24000" min="1" style="width:95px;" title="ItemUnique ID">
+              <button class="btn btn-primary btn-sm" id="btn-give-item">Give Item</button>
+            </div>
+            <div class="item-picker-list" id="give-item-results"></div>
           </div>
 
           <div class="panel">
@@ -436,6 +459,7 @@
               <button class="btn btn-sm reload-btn" data-target="reward">Rewards</button>
               <button class="btn btn-sm reload-btn" data-target="kingguri">KingGuri</button>
               <button class="btn btn-sm reload-btn" data-target="global">GlobalValue</button>
+              <button class="btn btn-sm reload-btn" data-target="npcitem">NPC Shops</button>
               <button class="btn btn-sm reload-btn" data-target="master">Master IPs/Ver</button>
             </div>
           </div>
@@ -474,7 +498,78 @@
         </div>
       </section>
 
-      <!-- TAB 4: DATABASE & ACCOUNTS -->
+      <!-- TAB 5: NPC SHOPS -->
+      <section class="tab-panel" id="tab-shops">
+        <header class="page-header">
+          <div>
+            <h1>NPC Shop Manager</h1>
+            <p class="muted">Edit items and base prices for town/event NPCs (Angelet, Clara, Raccoons, Snack Bars) and hot-reload live</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btn-shops-refresh">Refresh Shops</button>
+          </div>
+        </header>
+
+        <div class="alert-box" id="shop-notes">
+          <strong>Note:</strong> GameServer enforces at most <strong>20 items per NPC</strong> and scales final prices by server NPC price rate.
+          <strong>Reco</strong> (<code>KIND_RUSSIATRADER</code>) opens the Global Trade Server window rather than an <code>NPCSellList.txt</code> shop.
+        </div>
+
+        <div class="shop-layout">
+          <div class="panel shop-vendor-panel">
+            <h2>NPC Vendors</h2>
+            <div class="shop-vendor-list" id="shop-vendor-list">
+              <div class="muted">Loading NPC vendors...</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 id="shop-vendor-title">Angelet (KIND_WAITINGWOMAN)</h2>
+                <p class="muted" id="shop-vendor-sub">0 / 20 items</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-sm" id="btn-shop-revert">Revert</button>
+                <button class="btn btn-primary btn-sm" id="btn-shop-save">Save &amp; Live Reload</button>
+              </div>
+            </div>
+
+            <div class="table-wrap compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Base Price (Gold)</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="shop-items-body">
+                  <tr><td colspan="5" class="empty-cell">Select a vendor on the left</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="shop-add-box">
+              <div class="panel-header">
+                <strong>Add Item to Selected NPC</strong>
+                <span class="badge-muted" id="shop-add-selected">No item selected</span>
+              </div>
+              <div class="form-row-inline">
+                <input type="text" id="shop-add-search" placeholder="Search English item by name or ID...">
+                <input type="number" id="shop-add-id" placeholder="Item ID" min="1" style="width:95px;">
+                <input type="number" id="shop-add-price" value="1000" placeholder="Price" min="1" style="width:120px;">
+                <button class="btn btn-primary btn-sm" id="btn-shop-add-item">Add to Shop</button>
+              </div>
+              <div class="item-picker-list" id="shop-add-results"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: DATABASE & ACCOUNTS -->
       <section class="tab-panel" id="tab-database">
         <header class="page-header">
           <div>

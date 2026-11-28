@@ -10,15 +10,7 @@
 
 extern char						g_logdbname[];
 
-#ifdef BEGIN_SP
-#undef BEGIN_SP
-#endif
-
-//#ifdef USE_DBGW			// DBGW를 사용하면 DBGW를 통해 LogDatabase를 접근한다.
-//	#define BEGIN_SP(a)				m_odbc.BeginSP("goonzu_"a);
-//#else
-	#define BEGIN_SP(a)				sprintf( m_szSPName, "%s.dbo.%s", g_logdbname, a );			m_odbc.BeginSP( m_szSPName );
-//#endif // USE_DBGW
+#define BEGIN_LOG_SP(a)			sprintf( m_szSPName, "%s.dbo.%s", g_logdbname, a );			m_odbc.BeginSP( m_szSPName );
 
 class DBLogProtocol : public ITZNetworkThread
 {

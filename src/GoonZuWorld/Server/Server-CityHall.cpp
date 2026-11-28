@@ -419,7 +419,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_APPLYRESIDENT( cltMsg *pclMsg, SI32 id )
 		return;
 	}
 
-	// 초보자 마을 : 초보자 마을은 가입퀘스트시에 자동가입되도록한다
+	// 초보자 마을 : 40레벨 미만 무소속 플레이어는 퀘스트 진행 여부와 무관하게 자동가입되도록 한다
 	if ( pclClient->IsCountrySwitch( Switch_TutorialVillage ) == true )
 	{
 		SI16 siQuestType, siQuestUnique, siPara1, siPara2;
@@ -430,27 +430,27 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_APPLYRESIDENT( cltMsg *pclMsg, SI32 id )
 
 		SI32 siLevel			= pclCM->CR[id]->pclCI->clIP.GetLevel();
 
-
-		if( (true == bQuestGoing) && (true == bTutorialVillage) )
+		if ( true == bTutorialVillage )
 		{
-			// 이미 다른 마을에 가입된 상태이거나 40레벨 이상이면 퀘스트만 클리어
-			if ( (0 < pclChar->pclCI->clBI.siHomeVillage) || (Const_BV_Max_Resident_Level <= siLevel) )
-			{
-				pclChar->DoQuestCheckAndAction(QUEST_CLEAR_COND_APPLYVILLAGE);
-
-				return;
-			}
-			// 초보자 마을에 가입할 수 있는 레벨이라면 퀘스트 클리어 동시에 자동 가입
-			else if ( Const_BV_Max_Resident_Level > siLevel )
+			if ( (0 >= pclChar->pclCI->clBI.siHomeVillage) && (Const_BV_Max_Resident_Level > siLevel) )
 			{
 				sDBRequest_BeResident clMsg( id, PersonID, villageunique, &pclTime->clDate, true );
 				pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
 
+				if ( true == bQuestGoing )
+				{
+					pclChar->DoQuestCheckAndAction(QUEST_CLEAR_COND_APPLYVILLAGE);
+				}
+
+				return;
+			}
+			else if ( true == bQuestGoing )
+			{
 				pclChar->DoQuestCheckAndAction(QUEST_CLEAR_COND_APPLYVILLAGE);
 
 				return;
 			}
-		}	// if( (true == bQuestGoing) && (true == bTutorialVillage) ) 종료
+		}
 	}	// if ( pclClient->IsCountrySwitch( Switch_TutorialVillage ) == true ) 종료
 
 	sDBRequest_ApplyResident clMsg( id, PersonID, villageunique, &pclTime->clDate );
@@ -502,7 +502,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_APPLYRESIDENT2( cltMsg *pclMsg, SI32 id )
 		return;
 	}
 
-	// 초보자 마을 : 초보자 마을은 가입퀘스트시에 자동가입되도록한다
+	// 초보자 마을 : 40레벨 미만 무소속 플레이어는 퀘스트 진행 여부와 무관하게 자동가입되도록 한다
 	if ( pclClient->IsCountrySwitch( Switch_TutorialVillage ) == true )
 	{
 		SI16 siQuestType, siQuestUnique, siPara1, siPara2;
@@ -513,27 +513,27 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_APPLYRESIDENT2( cltMsg *pclMsg, SI32 id )
 
 		SI32 siLevel			= pclCM->CR[id]->pclCI->clIP.GetLevel();
 
-
-		if( (true == bQuestGoing) && (true == bTutorialVillage) )
+		if ( true == bTutorialVillage )
 		{
-			// 이미 다른 마을에 가입된 상태이거나 40레벨 이상이면 퀘스트만 클리어
-			if ( (0 < pclChar->pclCI->clBI.siHomeVillage) || (Const_BV_Max_Resident_Level <= siLevel) )
-			{
-				pclChar->DoQuestCheckAndAction(QUEST_CLEAR_COND_APPLYVILLAGE);
-
-				return;
-			}
-			// 초보자 마을에 가입할 수 있는 레벨이라면 퀘스트 클리어 동시에 자동 가입
-			else if ( Const_BV_Max_Resident_Level > siLevel )
+			if ( (0 >= pclChar->pclCI->clBI.siHomeVillage) && (Const_BV_Max_Resident_Level > siLevel) )
 			{
 				sDBRequest_BeResident clMsg( id, PersonID, villageunique, &pclTime->clDate, true );
 				pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
 
+				if ( true == bQuestGoing )
+				{
+					pclChar->DoQuestCheckAndAction(QUEST_CLEAR_COND_APPLYVILLAGE);
+				}
+
+				return;
+			}
+			else if ( true == bQuestGoing )
+			{
 				pclChar->DoQuestCheckAndAction(QUEST_CLEAR_COND_APPLYVILLAGE);
 
 				return;
 			}
-		}	// if( (true == bQuestGoing) && (true == bTutorialVillage) ) 종료
+		}
 	}	// if ( pclClient->IsCountrySwitch( Switch_TutorialVillage ) == true ) 종료
 
 	// 영주에게 편지를 보낸다.

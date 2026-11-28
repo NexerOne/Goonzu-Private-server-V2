@@ -114,7 +114,9 @@
     </ClCompile>
     <ClCompile Include="DBGameProtocol2.cpp" />
     <ClCompile Include="DBLogProcess.cpp" />
-    <ClCompile Include="DBLogProtocol.cpp" />
+    <ClCompile Include="DBLogProtocol.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="DBMsg2News.cpp" />
     <ClCompile Include="DBMsgAssistFunction.cpp" />
     <ClCompile Include="DBMsgAutoMacro.cpp" />
@@ -196,7 +198,9 @@
     <ClCompile Include="..\..\GoonZuWorld\Lib\EtcTool\EtcTool.cpp" />
     <ClCompile Include="AgentProcess.cpp" />
     <ClCompile Include="..\..\GoonZuWorld\Server\Minister\MinisterBase.cpp" />
-    <ClCompile Include="DBGameLogProtocol.cpp" />
+    <ClCompile Include="DBGameLogProtocol.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="..\..\GoonZuWorld\CommonLogic\CityHall\GeneralMeeting.cpp" />
     <ClCompile Include="..\..\GoonZuWorld\CommonLogic\TextMgr\TextMgr.cpp" />
     <ClCompile Include="..\..\NLib\NDataLoader.cpp" />

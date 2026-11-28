@@ -12,7 +12,7 @@
 //-------------------------------------
 #define MAX_NPC_ITEM_NUMBER		20
 #define MAX_NPC_MERCHANT_NUMBER	10
-#define MAX_NPC_SELLLIST		30
+#define MAX_NPC_SELLLIST		40
 
 class cltNPCInteInfoUnit{
 public:
@@ -70,6 +70,8 @@ public:
 	void Create(SI32 npcpricerate);
 	void Add(SI32 npckind, SI32* pnpcinfo);
 	void SetNPCItemInfo(SI32 npcpricerate);
+	bool LoadNPCSellList();
+	bool ReloadNPCSellList(SI32 npcpricerate);
 	
 
 	//npckind를 근거로 정보의 포인터를 구한다.

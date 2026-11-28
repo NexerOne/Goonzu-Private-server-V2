@@ -5,7 +5,9 @@ from __future__ import annotations
 from http.client import HTTPConnection
 import json
 import os
+from pathlib import Path
 import struct
+import tempfile
 import threading
 import unittest
 
@@ -15,6 +17,14 @@ from tools.server_manager.config import (
     parse_latest_version,
     parse_serverinfo,
     parse_setting_ini,
+)
+from tools.server_manager.game_data import (
+    ItemCatalog,
+    NpcShopManager,
+    decode_luminary_text,
+    encode_luminary_ncr_text,
+    ncr_decrypt,
+    ncr_encrypt,
 )
 from tools.server_manager.master_client import (
     EXPECTED_REFRESH_TOTAL_SIZE,
@@ -226,11 +236,85 @@ class HttpServerSmokeTests(unittest.TestCase):
             resp = conn.getresponse()
             resp.read()
             self.assertEqual(resp.status, 404)
+
+            # Game items catalog search & NPC shops GET + validation
+            conn.request("GET", "/api/game/items?q=sword&limit=10")
+            resp = conn.getresponse()
+            idata = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertTrue(idata.get("ok"))
+            self.assertGreater(len(idata.get("items", [])), 0)
+
+            conn.request("GET", "/api/npc-shops")
+            resp = conn.getresponse()
+            sdata = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertTrue(sdata.get("ok"))
+            kinds = {v["kind"]: v for v in sdata.get("vendors", [])}
+            self.assertIn("KIND_WAITINGWOMAN", kinds)
+            self.assertIn("KIND_INVESTMENT", kinds)
+
+            conn.request(
+                "POST",
+                "/api/admin/give-item",
+                body=json.dumps({"target": "player", "player": "", "item_unique": 24000, "qty": 1}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
+
+            conn.request(
+                "POST",
+                "/api/npc-shops/update",
+                body=json.dumps({"npc_kind": "INVALID_NPC", "items": []}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
             conn.close()
         finally:
             httpd.shutdown()
             ctx.close()
             httpd.server_close()
+
+    def test_ncr_and_npc_shop_roundtrip(self) -> None:
+        sample = b"Hello\tWorld\r\n12345\r\n"
+        enc = ncr_encrypt(sample, key=ord("M"))
+        self.assertEqual(enc[:3], b"NCR")
+        self.assertEqual(ncr_decrypt(enc), sample)
+
+        cat = ItemCatalog()
+        cat.ensure_loaded()
+        hits = cat.search("Bamboo Sword", limit=5)
+        self.assertTrue(any(h["unique"] == 1 for h in hits))
+
+        with tempfile.TemporaryDirectory() as td:
+            src_sell = Path(r"C:\Users\abovevm\Documents\GZ Server Setup\Luminary_Client\Data\NPCSellList.txt")
+            srv_copy = Path(td) / "server_NPCSellList.txt"
+            cli_copy = Path(td) / "client_NPCSellList.txt"
+            srv_copy.write_bytes(src_sell.read_bytes())
+
+            mgr = NpcShopManager(cat, server_sell_path=srv_copy, client_sell_path=cli_copy)
+            shops = {v["kind"]: v for v in mgr.get_shops()["vendors"]}
+            angelet_items = shops["KIND_WAITINGWOMAN"]["items"]
+            self.assertGreater(len(angelet_items), 0)
+
+            updated = [{"item_unique": 1, "price": 777}] + [
+                {"item_unique": x["item_unique"], "price": x["price"]} for x in angelet_items
+            ]
+            res = mgr.update_shop("KIND_WAITINGWOMAN", updated)
+            self.assertTrue(res["ok"])
+            self.assertTrue(res["client_synced"])
+            self.assertEqual(cli_copy.read_bytes(), srv_copy.read_bytes())
+
+            reloaded = {v["kind"]: v for v in mgr.get_shops()["vendors"]}
+            self.assertEqual(reloaded["KIND_WAITINGWOMAN"]["items"][0]["item_unique"], 1)
+            self.assertEqual(reloaded["KIND_WAITINGWOMAN"]["items"][0]["price"], 777)
+            decoded = decode_luminary_text(srv_copy.read_bytes())
+            self.assertIn("KIND_QIUXIMM", decoded)
+            _ = encode_luminary_ncr_text(decoded)
 
     def test_dedicated_lan_patch_http_server(self) -> None:
         from tools.server_manager.patch_server import create_patch_http_server

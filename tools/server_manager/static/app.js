@@ -9,6 +9,9 @@
     gmCategory: "ALL",
     scheduleLoadedOnce: false,
     resetPwAccount: "",
+    shopsData: null,
+    selectedShopKind: "KIND_WAITINGWOMAN",
+    shopDraftItems: [],
   };
 
   const $ = (id) => document.getElementById(id);
@@ -81,6 +84,8 @@
     });
     if (tabId === "events") loadEventSchedule();
     if (tabId === "admin" && state.gmCatalog.length === 0) loadGmCatalog();
+    if (tabId === "admin") searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected");
+    if (tabId === "shops") loadNpcShops();
     if (tabId === "database") refreshDbHealth();
     if (tabId === "config") loadConfigOverview();
   }
@@ -198,6 +203,7 @@
           <td>${p.gm_level}</td>
           <td>${esc(p.ip || "")}</td>
           <td>
+            <button class="btn btn-xs btn-primary" data-give="${esc(p.name)}">Give Item</button>
             <button class="btn btn-xs btn-warn" data-kick="${esc(p.name)}">Kick</button>
             <button class="btn btn-xs btn-danger" data-ban="${esc(p.name)}">Ban</button>
           </td>
@@ -583,6 +589,86 @@
     }
   }
 
+  async function searchItemsInto(searchInputId, resultsId, idInputId, badgeId) {
+    const q = ($(searchInputId).value || "").trim();
+    const box = $(resultsId);
+    if (!box) return;
+    try {
+      const res = await api(`/api/game/items?q=${encodeURIComponent(q)}&limit=60`);
+      const items = res.items || [];
+      if (!items.length) {
+        box.innerHTML = `<div class="empty-cell">No matching items</div>`;
+        return;
+      }
+      const curId = Number($(idInputId).value || 0);
+      box.innerHTML = items.map((it) => `
+        <div class="item-pick-row ${it.unique === curId ? "selected" : ""}" data-uid="${it.unique}" data-name="${esc(it.name)}">
+          <span><strong>[${it.unique}]</strong> ${esc(it.name)}</span>
+          <span class="muted">${esc(it.category)}</span>
+        </div>
+      `).join("");
+    } catch (e) {
+      box.innerHTML = `<div class="empty-cell">${esc(e.message)}</div>`;
+    }
+  }
+
+  function renderNpcShopVendors() {
+    const data = state.shopsData;
+    const listEl = $("shop-vendor-list");
+    if (!data || !listEl) return;
+    const vendors = data.vendors || [];
+    listEl.innerHTML = vendors.map((v) => `
+      <button type="button" class="shop-vendor-btn ${v.kind === state.selectedShopKind ? "active" : ""}" data-kind="${esc(v.kind)}">
+        <span><strong>${esc(v.name)}</strong></span>
+        <span class="badge-muted">${v.item_count} / ${v.max_items}</span>
+      </button>
+    `).join("");
+  }
+
+  function selectNpcShop(kind) {
+    const data = state.shopsData;
+    if (!data) return;
+    const vendor = (data.vendors || []).find((v) => v.kind === kind) || (data.vendors || [])[0];
+    if (!vendor) return;
+    state.selectedShopKind = vendor.kind;
+    state.shopDraftItems = (vendor.items || []).map((it) => ({ ...it }));
+    renderNpcShopVendors();
+    renderSelectedNpcShop();
+  }
+
+  function renderSelectedNpcShop() {
+    const data = state.shopsData;
+    const vendor = data ? (data.vendors || []).find((v) => v.kind === state.selectedShopKind) : null;
+    if (!vendor) return;
+    $("shop-vendor-title").textContent = `${vendor.name} (${vendor.kind})`;
+    $("shop-vendor-sub").textContent = `${vendor.role} — ${state.shopDraftItems.length} / ${vendor.max_items} items`;
+    const body = $("shop-items-body");
+    if (!state.shopDraftItems.length) {
+      body.innerHTML = `<tr><td colspan="5" class="empty-cell">No items configured for this vendor</td></tr>`;
+      return;
+    }
+    body.innerHTML = state.shopDraftItems.map((it, idx) => `
+      <tr>
+        <td><code>${it.item_unique}</code></td>
+        <td><strong>${esc(it.item_name)}</strong></td>
+        <td class="muted">${esc(it.category || "")}</td>
+        <td><input type="number" class="price-input" min="1" value="${it.price}" data-shop-price-idx="${idx}"></td>
+        <td><button type="button" class="btn btn-xs btn-danger" data-shop-remove-idx="${idx}">Remove</button></td>
+      </tr>
+    `).join("");
+  }
+
+  async function loadNpcShops() {
+    try {
+      const data = await api("/api/npc-shops");
+      state.shopsData = data;
+      selectNpcShop(state.selectedShopKind);
+      await searchItemsInto("shop-add-search", "shop-add-results", "shop-add-id", "shop-add-selected");
+    } catch (e) {
+      toast(e.message, false);
+    }
+  }
+
   function wireEvents() {
     $("nav-menu").addEventListener("click", (ev) => {
       const btn = ev.target.closest(".nav-item");
@@ -663,8 +749,16 @@
       } catch (e) { toast(e.message, false); }
     });
 
-    // Online player inline Kick/Ban
+    // Online player inline Kick/Ban/Give
     $("online-players-body").addEventListener("click", async (ev) => {
+      const giveBtn = ev.target.closest("button[data-give]");
+      if (giveBtn) {
+        $("gm-target-name").value = giveBtn.dataset.give;
+        $("give-target-mode").value = "player";
+        switchTab("admin");
+        $("give-item-search").focus();
+        return;
+      }
       const kickBtn = ev.target.closest("button[data-kick]");
       if (kickBtn) {
         const res = await api("/api/admin/player/kick", "POST", { name: kickBtn.dataset.kick });
@@ -736,9 +830,139 @@
       const t = needTarget();
       if (t) sendGm(`/money ${t} ${Number($("gm-gold-amt").value || 0)}`);
     });
-    $("btn-gm-giveitem").addEventListener("click", () => {
-      const t = needTarget();
-      if (t) sendGm(`/giveitem ${t} ${Number($("gm-item-id").value || 0)} ${Number($("gm-item-qty").value || 1)}`);
+
+    // Give Items panel
+    let giveSearchTimer = null;
+    $("give-item-search").addEventListener("input", () => {
+      clearTimeout(giveSearchTimer);
+      giveSearchTimer = setTimeout(() => searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected"), 160);
+    });
+    $("give-item-results").addEventListener("click", (ev) => {
+      const row = ev.target.closest(".item-pick-row");
+      if (!row) return;
+      const uid = Number(row.dataset.uid || 0);
+      $("give-item-id").value = String(uid);
+      $("give-item-selected").textContent = `ID ${uid} — ${row.dataset.name}`;
+      $("give-item-results").querySelectorAll(".item-pick-row").forEach((el) => el.classList.toggle("selected", el === row));
+    });
+    $("btn-give-item").addEventListener("click", async () => {
+      const mode = $("give-target-mode").value;
+      const itemUnique = Number($("give-item-id").value || 0);
+      const qty = Number($("give-item-qty").value || 1);
+      const player = ($("gm-target-name").value || "").trim();
+      if (mode === "player" && !player) {
+        toast("Enter or select a Target Character Name first.", false);
+        return;
+      }
+      if (itemUnique <= 0) {
+        toast("Select a valid Item Unique ID.", false);
+        return;
+      }
+      try {
+        const res = await api("/api/admin/give-item", "POST", {
+          target: mode,
+          player,
+          item_unique: itemUnique,
+          qty,
+        });
+        $("gm-console-out").textContent += `\n> ${res.command}\n${res.message}`;
+        $("gm-console-out").scrollTop = $("gm-console-out").scrollHeight;
+        toast(res.ok ? `Sent ${qty}x ${res.item_name}: ${res.message}` : (res.error || res.message), res.ok);
+      } catch (e) {
+        toast(e.message, false);
+      }
+    });
+
+    // NPC Shops tab actions
+    $("btn-shops-refresh").addEventListener("click", loadNpcShops);
+    $("shop-vendor-list").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-kind]");
+      if (btn) selectNpcShop(btn.dataset.kind);
+    });
+    $("shop-items-body").addEventListener("input", (ev) => {
+      const inp = ev.target.closest("input[data-shop-price-idx]");
+      if (!inp) return;
+      const idx = Number(inp.dataset.shopPriceIdx);
+      if (state.shopDraftItems[idx]) state.shopDraftItems[idx].price = Number(inp.value || 1);
+    });
+    $("shop-items-body").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-shop-remove-idx]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.shopRemoveIdx);
+      state.shopDraftItems.splice(idx, 1);
+      renderSelectedNpcShop();
+    });
+    let shopSearchTimer = null;
+    $("shop-add-search").addEventListener("input", () => {
+      clearTimeout(shopSearchTimer);
+      shopSearchTimer = setTimeout(() => searchItemsInto("shop-add-search", "shop-add-results", "shop-add-id", "shop-add-selected"), 160);
+    });
+    $("shop-add-results").addEventListener("click", (ev) => {
+      const row = ev.target.closest(".item-pick-row");
+      if (!row) return;
+      const uid = Number(row.dataset.uid || 0);
+      $("shop-add-id").value = String(uid);
+      $("shop-add-selected").textContent = `ID ${uid} — ${row.dataset.name}`;
+      $("shop-add-results").querySelectorAll(".item-pick-row").forEach((el) => el.classList.toggle("selected", el === row));
+    });
+    $("btn-shop-add-item").addEventListener("click", () => {
+      const uid = Number($("shop-add-id").value || 0);
+      const price = Number($("shop-add-price").value || 0);
+      if (uid <= 0 || price < 1) {
+        toast("Select an item and enter a valid base price (>= 1).", false);
+        return;
+      }
+      if (state.shopDraftItems.length >= 20) {
+        toast("Each NPC shop supports at most 20 items.", false);
+        return;
+      }
+      if (state.shopDraftItems.some((it) => it.item_unique === uid)) {
+        toast(`Item #${uid} is already in this shop.`, false);
+        return;
+      }
+      const badgeText = $("shop-add-selected").textContent || "";
+      const namePart = badgeText.includes("—") ? badgeText.split("—").slice(1).join("—").trim() : `Item #${uid}`;
+      state.shopDraftItems.push({ item_unique: uid, item_name: namePart, category: "", price });
+      renderSelectedNpcShop();
+    });
+    $("btn-shop-revert").addEventListener("click", () => selectNpcShop(state.selectedShopKind));
+    $("btn-shop-save").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/npc-shops/update", "POST", {
+          npc_kind: state.selectedShopKind,
+          items: state.shopDraftItems.map((it) => ({ item_unique: it.item_unique, price: Number(it.price || 1) })),
+        });
+        toast(
+          res.reloaded
+            ? `Saved & live-reloaded ${res.npc_kind} (${res.item_count} items)`
+            : `Saved ${res.npc_kind} (${res.item_count} items). Reload: ${res.reload_message}`,
+          true,
+        );
+        await loadNpcShops();
+      } catch (e) {
+        toast(e.message, false);
+      }
+    });
+
+    // Restart Server Manager button
+    $("btn-restart-manager").addEventListener("click", async () => {
+      try {
+        await api("/api/manager/restart", "POST", {});
+        toast("Restarting Server Manager backend...", true);
+        setTimeout(() => {
+          const poll = setInterval(async () => {
+            try {
+              const r = await fetch("/api/status");
+              if (r.ok) {
+                clearInterval(poll);
+                location.reload();
+              }
+            } catch (_) {}
+          }, 500);
+        }, 700);
+      } catch (e) {
+        toast(e.message, false);
+      }
     });
     $("btn-gm-setlevel").addEventListener("click", () => {
       const t = needTarget();

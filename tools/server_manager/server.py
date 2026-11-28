@@ -6,8 +6,10 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
+import os
 from pathlib import Path
 import queue
+import subprocess
 import sys
 import threading
 import time
@@ -17,6 +19,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 from .config import (
     CONFIG_FILES,
     LOG_DIR,
+    REPO_ROOT,
     RUNTIME_DIR,
     STATIC_DIR,
     load_manager_config,
@@ -31,6 +34,7 @@ from .config import (
 )
 from .db_client import DbClient
 from .event_scheduler import EventScheduler
+from .game_data import GameDataService
 from .gm_catalog import GM_COMMANDS
 from .log_aggregator import LogAggregator
 from .master_client import MasterProtocolClient
@@ -43,6 +47,9 @@ from .patch_server import (
     resolve_patch_file,
 )
 from .process_manager import ProcessManager
+
+
+MANAGER_BUILD = "2026-11-28-v3"
 
 
 class ManagerContext:
@@ -60,6 +67,8 @@ class ManagerContext:
         self.procs = ProcessManager(self.logs, self.master)
         self.db = DbClient()
         self.events = EventScheduler(self.master, self.logs)
+        self.game_data = GameDataService()
+        self._httpd: ThreadingHTTPServer | None = None
         self._patch_httpd: ThreadingHTTPServer | None = None
         self._patch_thread: threading.Thread | None = None
         self._patch_host: str = str(cfg.get("patch_host", "0.0.0.0"))
@@ -150,6 +159,7 @@ class ManagerContext:
 
         return {
             "timestamp": time.time(),
+            "manager_build": MANAGER_BUILD,
             "cluster_state": cluster_state,
             "running_count": running_count,
             "total_count": len(services),
@@ -186,6 +196,37 @@ class ManagerContext:
         self.stop_patch_server()
         self.master.stop()
         self.logs.stop()
+
+    def attach_httpd(self, httpd: ThreadingHTTPServer) -> None:
+        self._httpd = httpd
+
+    def schedule_self_restart(self) -> None:
+        """Close sockets and spawn a fresh background Server Manager instance."""
+        def _worker() -> None:
+            time.sleep(0.35)
+            try:
+                self.close()
+                if self._httpd is not None:
+                    self._httpd.shutdown()
+                    self._httpd.server_close()
+            except Exception:
+                pass
+            flags = 0
+            if os.name == "nt":
+                flags = (
+                    getattr(subprocess, "DETACHED_PROCESS", 0)
+                    | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+                    | getattr(subprocess, "CREATE_NO_WINDOW", 0)
+                )
+            exe = sys.executable
+            if os.name == "nt" and exe.lower().endswith("python.exe"):
+                pw = Path(exe).with_name("pythonw.exe")
+                if pw.is_file():
+                    exe = str(pw)
+            subprocess.Popen([exe, "-m", "tools.server_manager"], cwd=str(REPO_ROOT), creationflags=flags)
+            os._exit(0)
+
+        threading.Thread(target=_worker, name="manager-self-restart", daemon=True).start()
 
 
 def make_handler(ctx: ManagerContext):
@@ -275,6 +316,20 @@ def make_handler(ctx: ManagerContext):
 
             if path == "/api/events/schedule":
                 self._send_json({"ok": True, **ctx.events.get_status(read_live_telemetry())})
+                return
+
+            if path == "/api/game/items":
+                q = (qs.get("q") or [""])[0]
+                limit = int((qs.get("limit") or ["80"])[0] or 80)
+                items = ctx.game_data.items.search(q, limit=limit)
+                self._send_json({"ok": True, "items": items})
+                return
+
+            if path == "/api/npc-shops":
+                try:
+                    self._send_json(ctx.game_data.shops.get_shops())
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=500)
                 return
 
             if path == "/api/config":
@@ -483,12 +538,68 @@ def make_handler(ctx: ManagerContext):
                 if target == "master":
                     ok, msg = ctx.master.send_gm_order("/reload_master")
                 else:
-                    allowed = {"all", "boxitem", "reward", "kingguri", "global"}
+                    allowed = {"all", "boxitem", "reward", "kingguri", "global", "npcitem"}
                     if target not in allowed:
                         self._send_json({"ok": False, "error": f"Unknown reload target: {target}"}, status=400)
                         return
                     ok, msg = ctx.master.send_gm_order(f"/reload {target}")
                 self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/admin/give-item":
+                target_mode = str(body.get("target", "player")).strip().lower()
+                player = str(body.get("player", "")).strip().replace(" ", "_")
+                try:
+                    item_unique = int(body.get("item_unique") or 0)
+                    qty = max(1, min(1000, int(body.get("qty") or 1)))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "Item unique ID and quantity must be integers"}, status=400)
+                    return
+                if item_unique <= 0:
+                    self._send_json({"ok": False, "error": "Select a valid item"}, status=400)
+                    return
+                if target_mode == "all":
+                    cmd = f"/giveitemall {item_unique} {qty}"
+                elif target_mode == "player":
+                    if not player:
+                        self._send_json({"ok": False, "error": "Target character name required"}, status=400)
+                        return
+                    cmd = f"/giveitem {player} {item_unique} {qty}"
+                else:
+                    self._send_json({"ok": False, "error": "target must be 'player' or 'all'"}, status=400)
+                    return
+                item_name = ctx.game_data.items.get_name(item_unique)
+                ok, msg = ctx.master.send_gm_order(cmd)
+                self._send_json(
+                    {"ok": ok, "message": msg, "command": cmd, "item_name": item_name},
+                    status=200 if ok else 400,
+                )
+                return
+
+            if path == "/api/npc-shops/update":
+                npc_kind = str(body.get("npc_kind", "")).strip()
+                items = body.get("items", [])
+                try:
+                    res = ctx.game_data.shops.update_shop(npc_kind, items)
+                except ValueError as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=400)
+                    return
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=500)
+                    return
+                reloaded, reload_msg = ctx.master.send_gm_order("/reload npcitem")
+                ctx.logs.append(
+                    "Manager",
+                    f"Updated NPC shop {npc_kind} ({res['item_count']} items, live reload={'OK' if reloaded else reload_msg})",
+                    source="manager",
+                )
+                self._send_json({**res, "reloaded": reloaded, "reload_message": reload_msg})
+                return
+
+            if path == "/api/manager/restart":
+                ctx.logs.append("Manager", "Server Manager restart requested from UI", source="manager")
+                self._send_json({"ok": True, "message": "Restarting Server Manager..."})
+                ctx.schedule_self_restart()
                 return
 
             if path == "/api/admin/gm-command":
@@ -639,4 +750,5 @@ def create_server(host: str = "127.0.0.1", port: int = 9090, ctx: ManagerContext
     """Instantiate the ThreadingHTTPServer and its shared ManagerContext."""
     shared = ctx or ManagerContext()
     httpd = QuietThreadingHTTPServer((host, port), make_handler(shared))
+    shared.attach_httpd(httpd)
     return httpd, shared

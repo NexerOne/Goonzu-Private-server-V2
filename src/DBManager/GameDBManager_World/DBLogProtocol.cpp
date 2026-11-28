@@ -58,7 +58,7 @@ void DBLogProtocol::MessageProc()
 //#ifdef USE_DBGW
 //			BEGIN_SP( "rsp_NHN_Log" )
 //#else
-			BEGIN_SP( m_szProcudure )
+			BEGIN_LOG_SP( m_szProcudure )
 //#endif
 				if( strcmp(m_szProcudure, "rsp_NHN_Log") == 0)
 				{
@@ -77,7 +77,7 @@ void DBLogProtocol::MessageProc()
 			/*
 #ifdef NHN_ALPHA
 			sDBLogMsg_QueryString	*pRecvMsg = (sDBLogMsg_QueryString	*)m_pPacket;
-			BEGIN_SP( "rsp_NHN_Log" )
+			BEGIN_LOG_SP( "rsp_NHN_Log" )
 				m_odbc.SetParam( SQL_VARCHAR, g_GameServerName, sizeof(g_GameServerName) );
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szTime, sizeof(pRecvMsg->szTime) );
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szCommand, sizeof(pRecvMsg->szCommand) );
@@ -90,7 +90,7 @@ void DBLogProtocol::MessageProc()
 			EXEC_SQL()
 #else
 			sDBLogMsg_QueryString	*pRecvMsg = (sDBLogMsg_QueryString	*)m_pPacket;
-			BEGIN_SP( "rsp_New_Log" )
+			BEGIN_LOG_SP( "rsp_New_Log" )
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szTime, sizeof(pRecvMsg->szTime) );
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szCommand, sizeof(pRecvMsg->szCommand) );
 				m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siPersonID, sizeof(pRecvMsg->siPersonID) );
@@ -119,7 +119,7 @@ void DBLogProtocol::MessageProc()
 			szPCRoomGrade[0] = pRecvMsg->sPCRoomGrade;
 			szPCRoomGrade[1] = 0;
 
-			BEGIN_SP( "rsp_PCRoom_Log" )
+			BEGIN_LOG_SP( "rsp_PCRoom_Log" )
 				m_odbc.SetParam( SQL_VARCHAR, szServerID, sizeof(szServerID) );
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szGameID, sizeof(pRecvMsg->szGameID) );
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szAccountID, sizeof(pRecvMsg->szAccountID) );
@@ -153,7 +153,7 @@ void DBLogProtocol::MessageProc()
 			SI32 siResult = 0;
 
 			// DB Query
-			BEGIN_SP( "rasp_QuestStartCount" )
+			BEGIN_LOG_SP( "rasp_QuestStartCount" )
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szAccountID, sizeof(pRecvMsg->szAccountID));
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szServerName, sizeof(pRecvMsg->szServerName));
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szCharName, sizeof(pRecvMsg->szCharName));
@@ -194,7 +194,7 @@ void DBLogProtocol::MessageProc()
 			SI32 siResult = 0;
 
 			// DB Query
-			BEGIN_SP( "rsp_CouponEventSet" )
+			BEGIN_LOG_SP( "rsp_CouponEventSet" )
 				m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siEventType, sizeof(pRecvMsg->siEventType));
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szAccountID, sizeof(pRecvMsg->szAccountID));
 				m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szServerName, sizeof(pRecvMsg->szServerName));
@@ -272,7 +272,7 @@ void DBLogProtocol::MessageProc()
 				bUseCharParam2Null = false;
 			}
 
-			BEGIN_SP("rsp_Log4")
+			BEGIN_LOG_SP("rsp_Log4")
 				m_odbc.SetParam(SQL_INTEGER, &pRecvMsg->m_siUseLog, sizeof(pRecvMsg->m_siUseLog));
 				m_odbc.SetParam(SQL_VARCHAR, (void*)pRecvMsg->m_szServerName, sizeof(pRecvMsg->m_szServerName));
 				m_odbc.SetParam(SQL_TIMESTAMP, &stTimeStamp, sizeof(stTimeStamp));

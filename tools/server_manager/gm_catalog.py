@@ -138,6 +138,14 @@ GM_COMMANDS: list[dict[str, Any]] = [
         "description": "Grant item by ItemUnique ID to an online character.",
     },
     {
+        "command": "/giveitemall",
+        "category": "Player Actions & Moderation",
+        "syntax": "/giveitemall <item_unique> [qty]",
+        "example": "/giveitemall 24000 1",
+        "requires_target": False,
+        "description": "Grant item by ItemUnique ID to every currently online player.",
+    },
+    {
         "command": "/setlevel",
         "category": "Player Actions & Moderation",
         "syntax": "/setlevel <char_name> <level>",
@@ -257,6 +265,14 @@ GM_COMMANDS: list[dict[str, Any]] = [
         "example": "/reload global",
         "requires_target": False,
         "description": "Hot-reload GlobalValue runtime constants.",
+    },
+    {
+        "command": "/reload npcitem",
+        "category": "Hot-Reload",
+        "syntax": "/reload npcitem",
+        "example": "/reload npcitem",
+        "requires_target": False,
+        "description": "Hot-reload NPCSellList.txt vendor shops live for all players.",
     },
     {
         "command": "/reload_master",

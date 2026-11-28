@@ -7601,6 +7601,10 @@ pclNoticeManager->OnOffLogInNotice();
 		{
 			if (LoadGlobalValue()) { siReloaded++; }
 		}
+		if (bAll || _tcsicmp(szTarget, TEXT("npcitem")) == 0)
+		{
+			if (pclNPCItemInfo && pclNPCItemInfo->ReloadNPCSellList(pclItemManager->clItemStatistic.siNPCPriceRate)) { siReloaded++; }
+		}
 		if (siReloaded == 0) return FALSE;
 		pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("HotReload:[%s] sections=%d"), szTarget, siReloaded);
 	}
@@ -7635,6 +7639,19 @@ pclNoticeManager->OnOffLogInNotice();
 		if (ref <= 0) return FALSE;
 		UI16 usedate = pclClient->pclItemManager->pclItemInfo[ref]->clItem.uiDateUseDay;
 		pclCM->GiveItem(id, itemUnique, qty, GIVEITEM_MODE_PERSON, INPUTITEMPERSON_OPTION_MASTER, usedate, id);
+	}
+	else if(_tcscmp(cmd, TEXT("/giveitemall")) == 0)
+	{
+		SI32 itemUnique = 0;
+		SI32 qty = 1;
+		if (_stscanf(&szOrder[1], TEXT("%s %d %d"), order, &itemUnique, &qty) < 2) return FALSE;
+		if (itemUnique <= 0) return FALSE;
+		if (qty <= 0) qty = 1;
+		if (qty > MAX_ITEM_PILE_NUMBER) qty = MAX_ITEM_PILE_NUMBER;
+		SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(itemUnique);
+		if (ref <= 0) return FALSE;
+		UI16 usedate = pclClient->pclItemManager->pclItemInfo[ref]->clItem.uiDateUseDay;
+		pclCM->GiveItem(0, itemUnique, qty, GIVEITEM_MODE_ALL, INPUTITEMPERSON_OPTION_MASTER, usedate);
 	}
 	else if(_tcscmp(cmd, TEXT("/setlevel")) == 0)
 	{

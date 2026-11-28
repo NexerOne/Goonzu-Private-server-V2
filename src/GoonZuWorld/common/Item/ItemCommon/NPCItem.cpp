@@ -40,8 +40,6 @@ cltNPCItemInfo::cltNPCItemInfo(cltItemManagerCommon* pclitemmanager)
 {
 	siCurNPCMerchantNumber = 0;
 
-	SI32 i = 0;
-
 	pclNPCItemInfo_KIND_WAITINGWOMAN		=	new SI32[MAX_NPC_SELLLIST];	
 	pclNPCItemInfo_KIND_INVESTMENT			=	new SI32[MAX_NPC_SELLLIST];	
 	pclNPCItemInfo_KIND_MAGICALRACCOON_NPC	=	new SI32[MAX_NPC_SELLLIST];
@@ -53,6 +51,33 @@ cltNPCItemInfo::cltNPCItemInfo(cltItemManagerCommon* pclitemmanager)
 	m_psiNPCItemInfo_KIND_CHOCOLATE			=	new SI32[MAX_NPC_SELLLIST];
 	m_psiNPCItemInfo_KIND_GIFTRACCOON		=	new SI32[MAX_NPC_SELLLIST];
 
+	pclItemManager = pclitemmanager;
+	if(pclitemmanager == NULL)
+	{
+		MsgBox(TEXT("fd9jf"), TEXT("ds9j1"));
+	}
+
+	if(!LoadNPCSellList())
+	{
+		MsgBox(TEXT("ERROR"), TEXT("Not Found NPCSellList.txt"));
+	}
+
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_WAITINGWOMAN")),		pclNPCItemInfo_KIND_WAITINGWOMAN);
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_INVESTMENT")),			pclNPCItemInfo_KIND_INVESTMENT);
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_MAGICALRACCOON_NPC")),	pclNPCItemInfo_KIND_MAGICALRACCOON_NPC);
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_ANNIVERSARY")),			pclNPCItemInfo_KIND_ANNIVERSARY);
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_SNACKBAR1")),			pclNPCItemInfo_KIND_SNACKBAR1);
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_SNACKBAR2")),			pclNPCItemInfo_KIND_SNACKBAR2);
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_SNACKBAR3")),			pclNPCItemInfo_KIND_SNACKBAR3);
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_SNACKBAR4")),			pclNPCItemInfo_KIND_SNACKBAR4);
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_CHOCOLATE")),			m_psiNPCItemInfo_KIND_CHOCOLATE);
+	Add(pclClient->GetUniqueFromHash(TEXT("KIND_GIFTRACCOON")),			m_psiNPCItemInfo_KIND_GIFTRACCOON);
+}
+
+bool cltNPCItemInfo::LoadNPCSellList()
+{
+	SI32 i = 0;
+
 	for(i=0; i<MAX_NPC_SELLLIST; i++)		pclNPCItemInfo_KIND_WAITINGWOMAN[i] = -1;
 	for(i=0; i<MAX_NPC_SELLLIST; i++)		pclNPCItemInfo_KIND_INVESTMENT[i] = -1;
 	for(i=0; i<MAX_NPC_SELLLIST; i++)		pclNPCItemInfo_KIND_MAGICALRACCOON_NPC[i] = -1;
@@ -63,12 +88,6 @@ cltNPCItemInfo::cltNPCItemInfo(cltItemManagerCommon* pclitemmanager)
 	for(i=0; i<MAX_NPC_SELLLIST; i++)		pclNPCItemInfo_KIND_SNACKBAR4[i] = -1;
 	for(i=0; i<MAX_NPC_SELLLIST; i++)		m_psiNPCItemInfo_KIND_CHOCOLATE[i] = -1;
 	for(i=0; i<MAX_NPC_SELLLIST; i++)		m_psiNPCItemInfo_KIND_GIFTRACCOON[i] = -1;
-
-	pclItemManager = pclitemmanager;
-	if(pclitemmanager == NULL)
-	{
-		MsgBox(TEXT("fd9jf"), TEXT("ds9j1"));
-	}
 
 	NDataLoader	dataloader;
 	BOOL bLoadFile = FALSE;
@@ -84,7 +103,7 @@ cltNPCItemInfo::cltNPCItemInfo(cltItemManagerCommon* pclitemmanager)
 
 	if(!bLoadFile)
 	{
-		MsgBox(TEXT("ERROR"), TEXT("Not Found NPCSellList.txt"));
+		return false;
 	}
 
 	TCHAR	szNPCKind[128] = TEXT("");
@@ -149,16 +168,16 @@ cltNPCItemInfo::cltNPCItemInfo(cltItemManagerCommon* pclitemmanager)
 		}
 	}
 
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_WAITINGWOMAN")),		pclNPCItemInfo_KIND_WAITINGWOMAN);
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_INVESTMENT")),			pclNPCItemInfo_KIND_INVESTMENT);
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_MAGICALRACCOON_NPC")),	pclNPCItemInfo_KIND_MAGICALRACCOON_NPC);
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_ANNIVERSARY")),			pclNPCItemInfo_KIND_ANNIVERSARY);
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_SNACKBAR1")),			pclNPCItemInfo_KIND_SNACKBAR1);
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_SNACKBAR2")),			pclNPCItemInfo_KIND_SNACKBAR2);
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_SNACKBAR3")),			pclNPCItemInfo_KIND_SNACKBAR3);
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_SNACKBAR4")),			pclNPCItemInfo_KIND_SNACKBAR4);
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_CHOCOLATE")),			m_psiNPCItemInfo_KIND_CHOCOLATE);
-	Add(pclClient->GetUniqueFromHash(TEXT("KIND_GIFTRACCOON")),			m_psiNPCItemInfo_KIND_GIFTRACCOON);
+	return true;
+}
+
+bool cltNPCItemInfo::ReloadNPCSellList(SI32 npcpricerate)
+{
+	if(!LoadNPCSellList())
+		return false;
+
+	SetNPCItemInfo(npcpricerate > 0 ? npcpricerate : 100);
+	return true;
 }
 
 cltNPCItemInfo::~cltNPCItemInfo()
@@ -186,11 +205,18 @@ void cltNPCItemInfo::Create(SI32 npcpricerate)
 //KHY - 20090527 - NPCrate 값을 중간에 바꿀 경우, 아이템 가격을 다시 설정하기 위해서.ㅣ
 void cltNPCItemInfo::SetNPCItemInfo(SI32 npcpricerate)
 {
+	if(npcpricerate <= 0) return;
 
 	for(SI32 i = 0;i < siCurNPCMerchantNumber;i++)
 	{
+		for(SI32 slot = 0; slot < MAX_NPC_ITEM_NUMBER; ++slot)
+		{
+			clNPCMerchantInfo[i].clItemInfo[slot].clItem.Init();
+			clNPCMerchantInfo[i].clItemInfo[slot].siPrice = 0;
+		}
+
 		SI32 index = 0;
-		while(clNPCMerchantInfo[i].psiNPCItemInfo[index*2] > 0)
+		while(index < MAX_NPC_ITEM_NUMBER && clNPCMerchantInfo[i].psiNPCItemInfo[index*2] > 0)
 		{
 			// [영훈] 아이템 사용일자 넣는다
 			SI32 siItemUnique	= clNPCMerchantInfo[i].psiNPCItemInfo[index*2];

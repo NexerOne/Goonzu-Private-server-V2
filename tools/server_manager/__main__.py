@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
 import webbrowser
 
 from .config import load_manager_config
@@ -51,7 +52,17 @@ def main() -> None:
     parser.add_argument("--open", action="store_true", help="Launch browser / Edge app window automatically")
     args = parser.parse_args()
 
-    httpd, ctx = create_server(args.host, args.port)
+    httpd = None
+    ctx = None
+    for attempt in range(25):
+        try:
+            httpd, ctx = create_server(args.host, args.port)
+            break
+        except OSError:
+            if attempt == 24:
+                raise
+            time.sleep(0.25)
+    assert httpd is not None and ctx is not None
     ctx.start_patch_server()
     open_host = "127.0.0.1" if args.host == "0.0.0.0" else args.host
     url = f"http://{open_host}:{args.port}"

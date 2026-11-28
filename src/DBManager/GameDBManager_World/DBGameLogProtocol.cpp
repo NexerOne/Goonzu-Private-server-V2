@@ -118,7 +118,7 @@ void DBGameLogProtocol::PersonalLog()
 	sendMsg.usCharID = pRecvMsg->usCharID;
 
 	// DB Query
-	BEGIN_SP( "rsp_PersonalLog" )
+	BEGIN_LOG_SP( "rsp_PersonalLog" )
 		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siLogType, sizeof(pRecvMsg->siLogType) );
 		m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szServerName, sizeof(pRecvMsg->szServerName) );
 		m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->szPersonName, sizeof(pRecvMsg->szPersonName) );
