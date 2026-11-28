@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/8/7 ±èÅÂ°ï
+// 2003/8/7 ê¹€íƒœê³¤
 //---------------------------------
 
 #include "Item-ManagerClient.h"
@@ -25,7 +25,7 @@ extern SI32 siDragFrom;
 #include "PersonInfo.h"
 
 //-------------------------------------
-// ¾ÆÀÌÅÛ °ü¸®ÀÚ. 
+// ì•„ì´í…œ ê´€ë¦¬ìž. 
 //-------------------------------------
 cltItemManagerClient::cltItemManagerClient(HWND hwnd, SI32 gamemode) : cltItemManagerCommon()
 {
@@ -50,7 +50,7 @@ cltItemManagerClient::~cltItemManagerClient()
 
 }
 
-// ¾ÆÀÌÅÛÀÇ ºñÆ®¸Ê ÀÌ¹ÌÁö Á¤º¸¸¦ ¼³Á¤ÇÑ´Ù. (Å¬¶óÀÌ¾ðÆ® Àü¿ë) 
+// ì•„ì´í…œì˜ ë¹„íŠ¸ë§µ ì´ë¯¸ì§€ ì •ë³´ë¥¼ ì„¤ì •í•œë‹¤. (í´ë¼ì´ì–¸íŠ¸ ì „ìš©) 
 void cltItemManagerClient::SetBitmapImage()
 {
 	SI32 i;
@@ -61,7 +61,7 @@ void cltItemManagerClient::SetBitmapImage()
 	if(fp == NULL)
 	{
 		#ifdef _DEBUG
-			MsgBox(TEXT("ÆÄÀÏ ÀÐ±â ¿À·ù"), TEXT("ItemImageList.txt ÆÄÀÏÀ» ÀÐÁö ¸øÇß½À´Ï´Ù"));
+			MsgBox(TEXT("íŒŒì¼ ì½ê¸° ì˜¤ë¥˜"), TEXT("ItemImageList.txt íŒŒì¼ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤"));
 		#else
 			MsgBox(TEXT("fdsfijf"), TEXT("vssfdsa"));
 		#endif
@@ -81,17 +81,9 @@ void cltItemManagerClient::SetBitmapImage()
 		_stscanf(buffer, TEXT("%s"), filename);
 		if(_tcscmp(buffer, TEXT("NULL")) == 0)break;
 
+		if(index >= MAX_ITEM_IMAGE_NUM) break;
 		_tcsncpy(BitmapFileName[index], filename, 64-1);
 		index++;
-
-		if(index >= MAX_ITEM_IMAGE_NUM)
-		{
-			#ifdef _DEBUG
-				MsgBox(TEXT("ÀÌ¹ÌÁö ¹øÈ£ ¼³Á¤ ¿À·ù"), TEXT("¾ÆÀÌÅÛ ÀÌ¹ÌÁöÀÇ ¼³Á¤ °¡´ÉÇÑ °Ù¼ö¸¦ ÃÊ°úÇß½À´Ï´Ù") );
-			#else
-				MsgBox(TEXT("vcjv8cdj"), TEXT("Vcfdfg"));
-			#endif
-		}
 	}
 
 	fclose(fp);
@@ -99,7 +91,7 @@ void cltItemManagerClient::SetBitmapImage()
 }
 
 
-// ¾ÆÀÌÅÛÀÇ Æ÷Áö¼Ç Á¤º¸¸¦ °¡Áö°í ±× ¾ÆÀÌÅÛÀÇ Æ÷ÀÎÅÍ¸¦ ±¸ÇÑ´Ù.
+// ì•„ì´í…œì˜ í¬ì§€ì…˜ ì •ë³´ë¥¼ ê°€ì§€ê³  ê·¸ ì•„ì´í…œì˜ í¬ì¸í„°ë¥¼ êµ¬í•œë‹¤.
 cltItem* cltItemManagerClient::GetItemPointerFromPosInfo(SI32 id, SI32 siDragFrom)
 {
 	return  &pclClient->pclCM->CR[id]->pclCI->clCharItem.clItem[siDragFrom];			
@@ -164,14 +156,14 @@ HBITMAP cltItemManagerClient::MakeDDBFromDIB(HDC hdc, TCHAR* path)
 }
 
 
-//  ¾ÆÀÌÅÛ °ü·Ã È¿°úÀ½À» ¿¬ÁÖÇÑ´Ù. 
+//  ì•„ì´í…œ ê´€ë ¨ íš¨ê³¼ìŒì„ ì—°ì£¼í•œë‹¤. 
 void cltItemManagerClient::PushEffect(SI32 effect)
 {
 
 	pclClient->PushEffect(effect, 0, 0 );
 }
 
-// È¿°úÀ½À» ¿¬ÁÖÇÑ´Ù. 
+// íš¨ê³¼ìŒì„ ì—°ì£¼í•œë‹¤. 
 void cltItemManagerClient::PlaySound(SI32 itemunique, SI32 type)
 {
 	SI32 ref = FindItemRefFromUnique(itemunique);
@@ -385,7 +377,7 @@ void cltItemManagerClient::PlaySound(SI32 itemunique, SI32 type)
 
 	default:
 		#ifdef _DEBUG
-			MsgBox(TEXT("»ç¿î Å¸ÀÔ ¼³Á¤ ¿À·ù"), TEXT("%d Å¸ÀÔÀÇ »ç¿îµå°¡ ¾ø½À´Ï´Ù"), type);
+			MsgBox(TEXT("ì‚¬ìš´ íƒ€ìž… ì„¤ì • ì˜¤ë¥˜"), TEXT("%d íƒ€ìž…ì˜ ì‚¬ìš´ë“œê°€ ì—†ìŠµë‹ˆë‹¤"), type);
 		#else
 			MsgBox(TEXT("fdsfs9vj"), TEXT("fds3f:%d"), type);
 		#endif
@@ -452,14 +444,14 @@ bool cltItemManagerClient::GetMadePersonNameNew(SI32 ID, cltPersonNameInfo* _pcl
 }
 
 
-//[Áø¼º] ¾Æ¾ÆÅÛ Å« ÀÌ¹ÌÁö ¼¼ÆÃ. => 2008-9-23
+//[ì§„ì„±] ì•„ì•„í…œ í° ì´ë¯¸ì§€ ì„¸íŒ…. => 2008-9-23
 void cltItemManagerClient::SetItemImageBigList(void)
 {
 	FILE* fp = _tfopen(TEXT("Item\\ItemImageBigList.txt"), TEXT("rt"));
 	if( fp == NULL )
 	{
 #ifdef _DEBUG
-		MsgBox(TEXT("ÆÄÀÏ ÀÐ±â ¿À·ù"), TEXT("ItemImageBigList.txt ÆÄÀÏÀ» ÀÐÁö ¸øÇß½À´Ï´Ù"));
+		MsgBox(TEXT("íŒŒì¼ ì½ê¸° ì˜¤ë¥˜"), TEXT("ItemImageBigList.txt íŒŒì¼ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤"));
 #else
 		MsgBox(TEXT("AAAAAAAAA1"), TEXT("BBBBBBBBB1"));
 #endif
@@ -483,26 +475,18 @@ void cltItemManagerClient::SetItemImageBigList(void)
 		if(siCount != siIndex)
 		{	
 #ifdef _DEBUG
-			MsgBox(TEXT("ÀÌ¹ÌÁö ¹øÈ£ ¼³Á¤ ¿À·ù"), TEXT("ItemImageBigList.txtÆÄÀÏ¿¡ ¾ÆÀÌÅÛÀÇ ÀÎµ¦½º¹øÈ£ÀÇ ¼ø¼­°¡ Æ²·Á~. ") );
+			MsgBox(TEXT("ì´ë¯¸ì§€ ë²ˆí˜¸ ì„¤ì • ì˜¤ë¥˜"), TEXT("ItemImageBigList.txtíŒŒì¼ì— ì•„ì´í…œì˜ ì¸ë±ìŠ¤ë²ˆí˜¸ì˜ ìˆœì„œê°€ í‹€ë ¤~. ") );
 #else
 			MsgBox(TEXT("AAAAAAAAA4"), TEXT("BBBBBBBBB4"));
 #endif
 		}
 
-		m_ItemImageBigUnique[siCount++] = ITEMUNIQUE(siItemUnique);// À¯´ÏÅ© ¹øÈ£¸¦ ÀúÀå.
-
-		if(siCount >= MAX_ITEM_IMAGE_NUM)
-		{
-#ifdef _DEBUG
-			MsgBox(TEXT("ÀÌ¹ÌÁö ¹øÈ£ ¼³Á¤ ¿À·ù"), TEXT("¾ÆÀÌÅÛ ÀÌ¹ÌÁöÀÇ ¼³Á¤ °¡´ÉÇÑ °Ù¼ö¸¦ ÃÊ°úÇß½À´Ï´Ù") );
-#else
-			MsgBox(TEXT("AAAAAAAAA3"), TEXT("BBBBBBBBB3"));
-#endif
-		}
+		if(siCount >= MAX_ITEM_IMAGE_NUM) break;
+		m_ItemImageBigUnique[siCount++] = ITEMUNIQUE(siItemUnique);
 	}
 }
 
-//[Áø¼º] ¾Æ¾ÆÅÛ Å« ÀÌ¹ÌÁö ÆÄÀÏ ÀÌ¸§ ¾ò±â. => 2008-9-23
+//[ì§„ì„±] ì•„ì•„í…œ í° ì´ë¯¸ì§€ íŒŒì¼ ì´ë¦„ ì–»ê¸°. => 2008-9-23
 bool cltItemManagerClient::GetItemImageBigFileName( IN SI16 _ItemUnique, OUT TCHAR** _FileName, OUT SI32* _ImageIndex)
 {
 	static TCHAR FileName[128] = "";

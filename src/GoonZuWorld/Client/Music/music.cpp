@@ -1,5 +1,5 @@
 //---------------------------------
-// 2003/7/30 ±èÅÂ°ï
+// 2003/7/30 ê¹€íƒœê³¤
 //---------------------------------
 #include "..\Client.h"
 
@@ -66,7 +66,7 @@ void _EffectData::Set(TCHAR* szname1, TCHAR* szname2, TCHAR* szname3, TCHAR* szn
 
 
 #ifdef _DEBUG
-	// ½ÇÁ¦·Î ±× ÆÄÀÏÀÌ ÀÖ´ÂÁö È®ÀÎÇÑ´Ù. 
+	// ì‹¤ì œë¡œ ê·¸ íŒŒì¼ì´ ìˆëŠ”ì§€ í™•ì¸í•œë‹¤. 
 	for(SI32 i = 0; i < EffectNumber ;i++)
 	{
 		FILE* fp;
@@ -90,7 +90,7 @@ void _EffectData::Set(TCHAR* szname)
 
 	if( szname )
 	{
-		//cyj SOUNDINFO.TXT¿¡¼­ °ªÀÌ NULLÀÌ¸é ¼ÂÆÃ ¾ÈÇÔ
+		//cyj SOUNDINFO.TXTì—ì„œ ê°’ì´ NULLì´ë©´ ì…‹íŒ… ì•ˆí•¨
 		if (_tcscmp(szname, TEXT("NULL")) == 0)
 			return;
 
@@ -108,7 +108,7 @@ void _EffectData::Set(TCHAR* szname)
 	}
 
 #ifdef _DEBUG
-	// ½ÇÁ¦·Î ±× ÆÄÀÏÀÌ ÀÖ´ÂÁö È®ÀÎÇÑ´Ù. 
+	// ì‹¤ì œë¡œ ê·¸ íŒŒì¼ì´ ìˆëŠ”ì§€ í™•ì¸í•œë‹¤. 
 	for(SI32 i = 0; i < EffectNumber ;i++)
 	{
 		FILE* fp;
@@ -129,7 +129,7 @@ void _EffectData::Free()
 {
 	SHORT i;
 
-	// ¸ğµç È¿°úÀ½À» ´Ù ÇØÁ¦ÇÑ´Ù. 
+	// ëª¨ë“  íš¨ê³¼ìŒì„ ë‹¤ í•´ì œí•œë‹¤. 
 	for(i=0;i<EffectNumber;i++)
 	{
 		clEffectFile[i].Init();
@@ -138,27 +138,27 @@ void _EffectData::Free()
 }
 
 
-// bgamemode :°ÔÀÓ¾ÈÀÎÁö ¹ÛÀÎÁö...
+// bgamemode :ê²Œì„ì•ˆì¸ì§€ ë°–ì¸ì§€...
 TCHAR* _EffectData::Play(SI32 x, SI32 y, cltMapClient* pclMap, bool bgamemode)	
 {
-	// by LEEKH 2007.08.17 - bgamemode == true ÀÎ °æ¿ì¿¡¸¸ pclMapÆ÷ÀÎÅÍ¸¦ Ã¼Å©ÇÏ´Â °ÍÀ¸·Î º¯°æ
+	// by LEEKH 2007.08.17 - bgamemode == true ì¸ ê²½ìš°ì—ë§Œ pclMapí¬ì¸í„°ë¥¼ ì²´í¬í•˜ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½
 	//if( NULL == pclMap )
 	//	return NULL;
 
 	SHORT	index;
 	SI32	listenerX, listenerY;
 
-	// ÁØºñµÈ È¿°úÀ½ÀÌ ÀÖ´Ù¸é, 
+	// ì¤€ë¹„ëœ íš¨ê³¼ìŒì´ ìˆë‹¤ë©´, 
 	if( EffectNumber == 0 ) return 0;
 	index = rand() % EffectNumber;
 
 	if( bgamemode == true)
 	{
-		// by LEEKH 2007.08.17 - bgamemode == true ÀÎ °æ¿ì¿¡¸¸ pclMapÆ÷ÀÎÅÍ¸¦ Ã¼Å©ÇÏ´Â °ÍÀ¸·Î º¯°æ
+		// by LEEKH 2007.08.17 - bgamemode == true ì¸ ê²½ìš°ì—ë§Œ pclMapí¬ì¸í„°ë¥¼ ì²´í¬í•˜ëŠ” ê²ƒìœ¼ë¡œ ë³€ê²½
 		if( NULL == pclMap )		return NULL;
 
 		listenerX = pclMap->VirtualMapX,	listenerY = pclMap->VirtualMapY;
-		// (x, y) °¡ (0, 0)ÀÏ ¶§´Â 3D»ç¿îµå°¡ ¾Æ´Ï´Ù.
+		// (x, y) ê°€ (0, 0)ì¼ ë•ŒëŠ” 3Dì‚¬ìš´ë“œê°€ ì•„ë‹ˆë‹¤.
 		if( x < 0 || x >= pclMap->MH.MapXsize)			x = 0;
 		if( y < 0 || y >= pclMap->MH.MapYsize)			y = 0;
 	}
@@ -180,7 +180,7 @@ TCHAR* _EffectData::Play(SI32 x, SI32 y, cltMapClient* pclMap, bool bgamemode)
 cltMusic::cltMusic(cltClient* pclgame)
 {
 	/*
-	// Sound ÇØ½¬Å×ÀÌºí¿¡ µî·Ï
+	// Sound í•´ì‰¬í…Œì´ë¸”ì— ë“±ë¡
 	pclClient->pclHashTableString->Insert(TEXT("SOUND_EFFECT_WEAPON_SWORD_FIRE"),SOUND_EFFECT_WEAPON_SWORD_FIRE);
 	pclClient->pclHashTableString->Insert(TEXT("SOUND_EFFECT_WEAPON_SWORD_HIT"),SOUND_EFFECT_WEAPON_SWORD_HIT);
 	pclClient->pclHashTableString->Insert(TEXT("SOUND_EFFECT_WEAPON_AXE_FIRE"),SOUND_EFFECT_WEAPON_AXE_FIRE);
@@ -695,7 +695,7 @@ void cltMusic::InitEffectFile()
 	NDataLoader	dataloader;
 	BOOL bLoadFile=FALSE;
 
-	//KHY - 0810 - ÅØ½ºÆ® ¸®¼Ò½º ¾ÏÈ£È­.
+	//KHY - 0810 - í…ìŠ¤íŠ¸ ë¦¬ì†ŒìŠ¤ ì•”í˜¸í™”.
 	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
 	{
 		bLoadFile = dataloader.LoadDataFromCryptFile(  TEXT("Data/SoundInfo.txt") );
@@ -732,7 +732,8 @@ void cltMusic::InitEffectFile()
 			{
 				if (pclClient->pclHashTableString->Find(type, index))
 				{
-					ED[index].Set(path);
+					if ( index >= 0 && index < MAX_SOUND_EFFECT_TYPE_NUMBER )
+						ED[index].Set(path);
 				}
 				else
 				{
@@ -757,13 +758,14 @@ void cltMusic::FreeEffect()
 
 BOOL cltMusic::PushEffect(SHORT effect, SHORT x, SHORT y)
 {
+	if( effect < 0 || effect >= MAX_SOUND_EFFECT_TYPE_NUMBER ) return FALSE;
 	if( EffectBufferIndex >= MAX_SOUND_EFFECT_BUFFER_NUMBER )		return FALSE;
 
 	EffectBuffer[EffectBufferIndex++].Set(effect, x, y);
 	return TRUE;
 }
 
-// ¹öÆÛ¿¡ ÀúÀåµÈ ¼Ò¸®¸¦ ÇÏ³ª ²¨³»¼­ ¿¬ÁÖÇÑ´Ù. 
+// ë²„í¼ì— ì €ì¥ëœ ì†Œë¦¬ë¥¼ í•˜ë‚˜ êº¼ë‚´ì„œ ì—°ì£¼í•œë‹¤. 
 void cltMusic::PopEffect(cltMapClient* pclMap)
 {
 	SHORT	i;
@@ -771,7 +773,7 @@ void cltMusic::PopEffect(cltMapClient* pclMap)
 	if( EffectBufferIndex <= 0 )	
 		return;
 
-	// ¹öÆÛ¿¡ ÀúÀåµÈ °ÍÀ» ²¨³½´Ù. 
+	// ë²„í¼ì— ì €ì¥ëœ ê²ƒì„ êº¼ë‚¸ë‹¤. 
 	SHORT effect = EffectBuffer[0].Effect;
 	SHORT x = EffectBuffer[0].X;
 	SHORT y = EffectBuffer[0].Y;
@@ -786,7 +788,7 @@ void cltMusic::PopEffect(cltMapClient* pclMap)
 	int sx = 0, sy = 0;
 	if( pclGame->GetGameStatus() == GS_GAME )
 	{
-		// È­¸é Áß½É°ú ÁÖ¾îÁø ÁÂÇ¥¿ÍÀÇ »ó´ëÀû °Å¸®¸¦ ±¸ÇÑ´Ù. 
+		// í™”ë©´ ì¤‘ì‹¬ê³¼ ì£¼ì–´ì§„ ì¢Œí‘œì™€ì˜ ìƒëŒ€ì  ê±°ë¦¬ë¥¼ êµ¬í•œë‹¤. 
 		if(x == 0 && y == 0)
 		{
 			sx = 0;
@@ -798,7 +800,7 @@ void cltMusic::PopEffect(cltMapClient* pclMap)
 			sy=(y-pclMap->VirtualMapY);
 		}
 
-		// À§Ä¡°¡ ÁÖ¾îÁø ¼Ò¸®ÀÎµ¥ °Å¸®°¡ ¸Ö¸é ¼Ò¸®³»Áö ¾Ê´Â´Ù. 
+		// ìœ„ì¹˜ê°€ ì£¼ì–´ì§„ ì†Œë¦¬ì¸ë° ê±°ë¦¬ê°€ ë©€ë©´ ì†Œë¦¬ë‚´ì§€ ì•ŠëŠ”ë‹¤. 
 		if( x && y && (TABS(sx) > 17 || TABS(sy) > 17) )	return;
 	}
 
@@ -817,6 +819,8 @@ void cltMusic::PopEffect(cltMapClient* pclMap)
 	pclClient->pclMessage->SetMsg(buffer);
 */
 
+	if( effect < 0 || effect >= MAX_SOUND_EFFECT_TYPE_NUMBER ) return;
+
 	TCHAR* pname = ED[effect].Play(x, y, pclMap, bgamemode);
 
 
@@ -830,27 +834,30 @@ void cltMusic::PopEffect(cltMapClient* pclMap)
 
 		
 
-		// SoundInfo_UniqueÆÄÀÏ ÂüÁ¶ÇÒ°Í. ÁÖÀÎ°ø Å¸°İÀ½ÀÏ¶§¸¸ 
+		// SoundInfo_UniqueíŒŒì¼ ì°¸ì¡°í• ê²ƒ. ì£¼ì¸ê³µ íƒ€ê²©ìŒì¼ë•Œë§Œ 
 		if(effect >=1 && effect <= 4)
 		{
 			SoundKind = TRUE;
 		}
 
-		if(SoundKind)
+		if(pclSoundManager)
 		{
-			pclSoundManager->PlayFile(buffer,false,true,fpos,1.0f,true);
-		}
-		else
-		{		
-			pclSoundManager->PlayFile(buffer,false,false,fpos);
+			if(SoundKind)
+			{
+				pclSoundManager->PlayFile(buffer,false,true,fpos,1.0f,true);
+			}
+			else
+			{		
+				pclSoundManager->PlayFile(buffer,false,false,fpos);
+			}
 		}
 
 		//if ( sx < 0 )
 		//{
 		//	pclSoundManager->PlayFile( 
 		//		buffer,
-		//		false,/*»ç¿îµå ·çÇÁ*/
-		//		false,/*±âÁ¸ »ç¿îµå Ãâ·ÂÁßÀÌ¸é ±×³É µÒ*/
+		//		false,/*ì‚¬ìš´ë“œ ë£¨í”„*/
+		//		false,/*ê¸°ì¡´ ì‚¬ìš´ë“œ ì¶œë ¥ì¤‘ì´ë©´ ê·¸ëƒ¥ ë‘ */
 		//		(float)( TSQRT( sx*sx + sy *sy ) * -0.25f )
 		//		);
 		//}
@@ -858,8 +865,8 @@ void cltMusic::PopEffect(cltMapClient* pclMap)
 		//{
 		//	pclSoundManager->PlayFile(
 		//		buffer, 
-		//		false,/*»ç¿îµå ·çÇÁ*/
-		//		false,/*±âÁ¸ »ç¿îµå Ãâ·ÂÁßÀÌ¸é ±×³É µÒ*/
+		//		false,/*ì‚¬ìš´ë“œ ë£¨í”„*/
+		//		false,/*ê¸°ì¡´ ì‚¬ìš´ë“œ ì¶œë ¥ì¤‘ì´ë©´ ê·¸ëƒ¥ ë‘ */
 		//		(float)(TSQRT( sx*sx + sy *sy ) * 0.25f )
 		//		);
 		//}

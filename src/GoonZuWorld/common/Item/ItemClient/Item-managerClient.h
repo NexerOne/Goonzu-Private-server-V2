@@ -1,16 +1,16 @@
 //---------------------------------
-// 2003/8/7 ±èÅÂ°ï
+// 2003/8/7 ê¹€íƒœê³¤
 //---------------------------------
 
 #ifndef _ITEMMANAGERCLIENT_H
 #define _ITEMMANAGERCLIENT_H
 
-#define MAX_ITEM_IMAGE_NUM		2000		// ¾ÆÀÌÅÛ ÀÌ¹ÌÁöÀÇ ÃÖ´ë °³¼ö. 
+#define MAX_ITEM_IMAGE_NUM		6000		// ì•„ì´í…œ ì´ë¯¸ì§€ì˜ ìµœëŒ€ ê°œìˆ˜. 
 
 #include "..\ItemCommon\cltItem.h"
 
 //---------------------------------------------
-// MAKE ITEM Á¤º¸¸¦ ¾ò¾î¿À±âÀ§ÇÑ ±¸Á¶Ã¼ //JAYCEE
+// MAKE ITEM ì •ë³´ë¥¼ ì–»ì–´ì˜¤ê¸°ìœ„í•œ êµ¬ì¡°ì²´ //JAYCEE
 //---------------------------------------------
 class cltMakeItem{
 public:
@@ -29,8 +29,8 @@ class cltMaterialExplain
 {
 public:
 	SI32	siUnique;
-	TCHAR	szName[MAX_ITEM_NAME_LENGTH];		// Àç·áÀÇ ÀÌ¸§  
-	TCHAR	szCount[20];						// Àç·áÀÇ ÇÊ¿ä °³¼ö. 
+	TCHAR	szName[MAX_ITEM_NAME_LENGTH];		// ì¬ë£Œì˜ ì´ë¦„  
+	TCHAR	szCount[20];						// ì¬ë£Œì˜ í•„ìš” ê°œìˆ˜. 
 
 	cltMaterialExplain()
 	{
@@ -46,27 +46,27 @@ class cltCharManager;
 class cltItemManagerClient : public cltItemManagerCommon{
 public :
 
-	// Å¬¶óÀÌ¾ğÆ®¿¡¼­¸¸ ÇÊ¿äÇÑ ºÎºĞ. 
+	// í´ë¼ì´ì–¸íŠ¸ì—ì„œë§Œ í•„ìš”í•œ ë¶€ë¶„. 
 	SI32 CharUnique;
 	TCHAR BitmapFileName[MAX_ITEM_IMAGE_NUM][64]; 
 
 #ifdef _SAFE_MEMORY
 	NSafeTArray<SI16, MAX_ITEM_IMAGE_NUM>		m_ItemImageBigUnique;
 #else
-	SI16  m_ItemImageBigUnique[MAX_ITEM_IMAGE_NUM];	//[Áø¼º] ¾ÆÀÌÅÛÀÇ Å« ÀÌ¹ÌÁöÀÇ À¯´ÏÅ© ÀúÀå. => 2008-9-23
+	SI16  m_ItemImageBigUnique[MAX_ITEM_IMAGE_NUM];	//[ì§„ì„±] ì•„ì´í…œì˜ í° ì´ë¯¸ì§€ì˜ ìœ ë‹ˆí¬ ì €ì¥. => 2008-9-23
 #endif
 
 	cltItemManagerClient(HWND hwnd, SI32 gamemode);
 	~cltItemManagerClient();
 
 	
-	void SetItemImageBigList(void);																		//[Áø¼º] ¾Æ¾ÆÅÛ Å« ÀÌ¹ÌÁö ¼¼ÆÃ.		 => 2008-9-23
-	bool GetItemImageBigFileName( SI16 _ItemUnique, TCHAR** _FileName, SI32* _ImageIndex);				//[Áø¼º] ¾Æ¾ÆÅÛ Å« ÀÌ¹ÌÁö ÀÌ¸§ ¾ò±â. => 2008-9-23
+	void SetItemImageBigList(void);																		//[ì§„ì„±] ì•„ì•„í…œ í° ì´ë¯¸ì§€ ì„¸íŒ….		 => 2008-9-23
+	bool GetItemImageBigFileName( SI16 _ItemUnique, TCHAR** _FileName, SI32* _ImageIndex);				//[ì§„ì„±] ì•„ì•„í…œ í° ì´ë¯¸ì§€ ì´ë¦„ ì–»ê¸°. => 2008-9-23
 
-	// ¾ÆÀÌÅÛÀÇ ºñÆ®¸Ê ÀÌ¹ÌÁö Á¤º¸¸¦ ¼³Á¤ÇÑ´Ù. (Å¬¶óÀÌ¾ğÆ® Àü¿ë) 
+	// ì•„ì´í…œì˜ ë¹„íŠ¸ë§µ ì´ë¯¸ì§€ ì •ë³´ë¥¼ ì„¤ì •í•œë‹¤. (í´ë¼ì´ì–¸íŠ¸ ì „ìš©) 
 	void SetBitmapImage();
 
-	// ¾ÆÀÌÅÛÀÇ Æ÷Áö¼Ç Á¤º¸¸¦ °¡Áö°í ±× ¾ÆÀÌÅÛÀÇ Æ÷ÀÎÅÍ¸¦ ±¸ÇÑ´Ù.
+	// ì•„ì´í…œì˜ í¬ì§€ì…˜ ì •ë³´ë¥¼ ê°€ì§€ê³  ê·¸ ì•„ì´í…œì˜ í¬ì¸í„°ë¥¼ êµ¬í•œë‹¤.
 	cltItem* GetItemPointerFromPosInfo(SI32 id, SI32 siDragFrom);
 
 	SI32 GetBitmapIndexFromBitmapName(TCHAR* bitmapname);
@@ -78,25 +78,25 @@ public :
 	
 	SI32 GetBitmapIndexFromFileName(const TCHAR* filename);
 
-	// ¾ÆÀÌÅÛ Á¾·ù¸¦ º¸¿©ÁØ´Ù. 
+	// ì•„ì´í…œ ì¢…ë¥˜ë¥¼ ë³´ì—¬ì¤€ë‹¤. 
 	BOOL SetItemTypeInCombo(HWND hDlg, SI32 dlgitem, bool bshowall);
 
-	// °³ÀÎ »óÁ¡ Àü¿ë ¾ÆÀÌÅÛ Á¾·ù¸¦ º¸¿©ÁØ´Ù. (»ç±â¹æÁö¸¦ À§ÇØ¼­)
+	// ê°œì¸ ìƒì  ì „ìš© ì•„ì´í…œ ì¢…ë¥˜ë¥¼ ë³´ì—¬ì¤€ë‹¤. (ì‚¬ê¸°ë°©ì§€ë¥¼ ìœ„í•´ì„œ)
 	BOOL SetItemTypeInComboPersonalShop(HWND hDlg, SI32 dlgitem, bool bshowall);
 
-	// itemtypeunique¿¡ ÇØ´çÇÏ´Â ¾ÆÀÌÅÛ ¸®½ºÆ®¸¦ º¸¿©ÁØ´Ù. 
+	// itemtypeuniqueì— í•´ë‹¹í•˜ëŠ” ì•„ì´í…œ ë¦¬ìŠ¤íŠ¸ë¥¼ ë³´ì—¬ì¤€ë‹¤. 
 	BOOL ShowItemListInCombo(HWND hDlg, SI32 dlgitem, SI32 itemtypeunique, bool btradeinterface);
 
 	//------------------------------------------------
-	// È¿°úÀ½. 
+	// íš¨ê³¼ìŒ. 
 	//------------------------------------------------
-	//  ¾ÆÀÌÅÛ °ü·Ã È¿°úÀ½À» ¿¬ÁÖÇÑ´Ù. 
+	//  ì•„ì´í…œ ê´€ë ¨ íš¨ê³¼ìŒì„ ì—°ì£¼í•œë‹¤. 
 	void PushEffect(SI32 effect);
 
-	// È¿°úÀ½À» ¿¬ÁÖÇÑ´Ù. 
+	// íš¨ê³¼ìŒì„ ì—°ì£¼í•œë‹¤. 
 	void PlaySound(SI32 itemunique, SI32 type);
 
-	// Á¦ÀÛÀÚÀÇ ÀÌ¸§À» °¡Á®¿È
+	// ì œì‘ìì˜ ì´ë¦„ì„ ê°€ì ¸ì˜´
 	bool GetMadePersonName(SI32 ID, TCHAR* PersonName, SI32 namesize);
 	bool GetMadePersonNameNew(SI32 ID, cltPersonNameInfo* _pclPersonInfo, SI32 namesize);
 
@@ -104,38 +104,38 @@ public :
 	//---------------------------------------------------
 	// Explain
 	//---------------------------------------------------
-	// ¾ÆÀÌÅÛ¿¡ ´ëÇÑ ¼³¸íÀ» ¾ò¾î¿Â´Ù. 
-	// numswitch : °³¼öµµ Ç¥½ÃÇÏ´ÂÁö ¿©ºÎ. 
+	// ì•„ì´í…œì— ëŒ€í•œ ì„¤ëª…ì„ ì–»ì–´ì˜¨ë‹¤. 
+	// numswitch : ê°œìˆ˜ë„ í‘œì‹œí•˜ëŠ”ì§€ ì—¬ë¶€. 
 	BOOL GetExplain(cltItem* pclitem, TCHAR* ptext, bool numswitch = true, bool basicswitch = false , bool bcolorwitch = false , SI32 siKind = 0,bool bweightswitch= true);
 
-	// ¾ÆÀÌÅÛÀÇ ¼º´É ¼³¸íÀ» ¾ò¾î¿Â´Ù. (unique¸¦ ±Ù°Å·Î.) 
+	// ì•„ì´í…œì˜ ì„±ëŠ¥ ì„¤ëª…ì„ ì–»ì–´ì˜¨ë‹¤. (uniqueë¥¼ ê·¼ê±°ë¡œ.) 
 	BOOL cltItemManagerClient::GetExplain(SI32 itemunique, TCHAR* ptext);
 
-	// ¾ÆÀÌÅÛÀÇ »ı»ê Á¤º¸¿¡ ´ëÇÑ ¼³¸íÀ» ¾ò¾î¿Â´Ù. 
+	// ì•„ì´í…œì˜ ìƒì‚° ì •ë³´ì— ëŒ€í•œ ì„¤ëª…ì„ ì–»ì–´ì˜¨ë‹¤. 
 	BOOL GetProductionExplain(SI32 siunique, cltPSkillInfo* pclskillinfo, cltPItemInfo* pclcharitem, TCHAR* ptext, SI16 txtSize);
 	
-	// ¾ÆÀÌÅÛÀÇ »ı»ê Á¤º¸¿¡ ´ëÇÑ ¹°Ç° Á¤º¸¸¦ ¾ò¾î¿Â´Ù.
+	// ì•„ì´í…œì˜ ìƒì‚° ì •ë³´ì— ëŒ€í•œ ë¬¼í’ˆ ì •ë³´ë¥¼ ì–»ì–´ì˜¨ë‹¤.
 	BOOL GetProductionItemExplain(SI32 siunique, cltPSkillInfo* pclskillinfo, cltPItemInfo* pclcharitem, cltMaterialExplain* pMaterial, SI32 *totalcount);
 	
-	// ¾ÆÀÌÅÛÀ» ÀÌ¿ëÇÑ Á¦ÀÛ °¡´É ¹°Ç° Á¤º¸¸¦ ¾ò¾î¿Â´Ù.
+	// ì•„ì´í…œì„ ì´ìš©í•œ ì œì‘ ê°€ëŠ¥ ë¬¼í’ˆ ì •ë³´ë¥¼ ì–»ì–´ì˜¨ë‹¤.
 	BOOL GetProductionMakeItemExplain(SI32 siunique, cltMakeItem* pMakeItem, SI32 *totalcount);
 	
-	//ÀÎÃ¦Æ®ÀÇ ¼ıÀÚ¿¡ ÇØ´çÇÏ´Â ¼Ó¼ºÀÌ¸§À» ºÒ·¯¿Â´Ù.
+	//ì¸ì±ˆíŠ¸ì˜ ìˆ«ìì— í•´ë‹¹í•˜ëŠ” ì†ì„±ì´ë¦„ì„ ë¶ˆëŸ¬ì˜¨ë‹¤.
 	TCHAR* GetEnchantTypeName(TCHAR* szEnchantName, SI32 siEnchantType);
 
 	COLORREF GetItemNameColor(cltItem * pclItem);
 
 
-	//KHY - 0227 - °áÁ¤Ã¼ (Å©¸®½ºÅ») Á¦Á¶ Ãß°¡.
+	//KHY - 0227 - ê²°ì •ì²´ (í¬ë¦¬ìŠ¤íƒˆ) ì œì¡° ì¶”ê°€.
 	void GetCrystalAbilityTypeName(TCHAR* szCrystalAbilityName, SI16 siCrystalAbilityType ,SI16 cAbliltyTypeNum,TCHAR* szCrystalReturnString);
 	bool GetExplainCrystalClient(SI32 itemunique, TCHAR* ptext);
 
 	void GetCrystalAbilityTypeCondition(SI16 siCrystalAbilityType ,SI16 conditionLevel ,TCHAR* szCrystalReturnString);
 
 protected:
-	//¹Ú±âÇü - 20090615 - ¾Æ¹ÙÅ¸ °áÁ¤Ã¼ ¼³¸í ¹®ÀÚ¿­( ¼³¸í ¹®ÀÚ¿­ ÀüÃ¼ ¹öÆÛ Æ÷ÀÎÅÍ, ¼³¸í ¹®ÀÚ¿­ Å©±â, ¾ÆÀÌÅÛ Å¸ÀÔ, ¾ÆÀÌÅÛ ÂüÁ¶ °ª)
+	//ë°•ê¸°í˜• - 20090615 - ì•„ë°”íƒ€ ê²°ì •ì²´ ì„¤ëª… ë¬¸ìì—´( ì„¤ëª… ë¬¸ìì—´ ì „ì²´ ë²„í¼ í¬ì¸í„°, ì„¤ëª… ë¬¸ìì—´ í¬ê¸°, ì•„ì´í…œ íƒ€ì…, ì•„ì´í…œ ì°¸ì¡° ê°’)
 	BOOL	GetExplainEnhanceAvatarItem(TCHAR* pBuffer,SI32 siBufferSize, SI32 siItemType, cltItem* pclitem);
-	//¹Ú±âÇü - 20090615 - ¾Æ¹ÙÅ¸ °áÁ¤Ã¼ ¼¼ºÎ °­È­ Á¤º¸ ¹®ÀÚ¿­(°áÁ¤Ã¼·Î ÃÖ´ë ´©Àû ÇÒ ¼ö ÀÖ´Â °ª, °áÁ¤Ã¼ ´É·Â Å¸ÀÔ, ´©ÀûµÈ ´É·ÂÄ¡ ¼öÄ¡, ¸®ÅÏ ¹ŞÀ» ¹öÆÛ, ¸®ÅÏ ¹ŞÀ» ¹öÆÛ Å©±â)
+	//ë°•ê¸°í˜• - 20090615 - ì•„ë°”íƒ€ ê²°ì •ì²´ ì„¸ë¶€ ê°•í™” ì •ë³´ ë¬¸ìì—´(ê²°ì •ì²´ë¡œ ìµœëŒ€ ëˆ„ì  í•  ìˆ˜ ìˆëŠ” ê°’, ê²°ì •ì²´ ëŠ¥ë ¥ íƒ€ì…, ëˆ„ì ëœ ëŠ¥ë ¥ì¹˜ ìˆ˜ì¹˜, ë¦¬í„´ ë°›ì„ ë²„í¼, ë¦¬í„´ ë°›ì„ ë²„í¼ í¬ê¸°)
 	BOOL	GetAvatarCrystalAbilityTypeName(SI16 siMaxCrystalAbility, SI16 siCrystalAbilityType ,SI16 siAbliltyTypeNum,TCHAR* pszCrystalReturnString,SI32 siCrystalReturnStringSize);
 
 	void	GetDurabilityExplain( UI16 curdur, UI16 maxdur, NTCHARString64& kDurExplain, bool bcolorwitch );

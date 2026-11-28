@@ -29,12 +29,9 @@ void MsgBox(TCHAR * szCaption, TCHAR*szFormat,... )
 	}
 	#else
 	{
-		if (pclClient->GameMode == GAMEMODE_CLIENT)
-			MessageBox(NULL, szBuffer, szCaption, MB_OK|MB_TOPMOST);
-		else
+		if (pclClient->pclLog)
 		{
-
-			pclClient->pclLog->FilePrint(TEXT("Config\\MsgBoxError.log"), szBuffer);
+			pclClient->pclLog->FilePrint(TEXT("Config\\MsgBoxError.log"), TEXT("[%s] %s"), szCaption, szBuffer);
 		}
 	}
 	#endif
@@ -45,7 +42,7 @@ void MsgBox(TCHAR * szCaption, TCHAR*szFormat,... )
 }
 
 
-// ¼ÒÆÃÀ» À§ÇØ µ¥ÀÌÅÍ¸¦ Ãß°¡ÇÑ´Ù. 
+// ì†ŒíŒ…ì„ ìœ„í•´ ë°ì´í„°ë¥¼ ì¶”ê°€í•œë‹¤. 
 bool SortAdd(SI32* pdst, SI32* pdata, SI32* pmindata, SI32 data1,  SI32 data2, SI32 maxnum)
 {
 
