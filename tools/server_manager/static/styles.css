@@ -329,6 +329,32 @@ input[type="text"], input[type="password"], input[type="number"] { width: 100%; 
 .log-lvl-ERROR { color: #ff7b72; }
 
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+.three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.num-sm { width: 76px !important; }
+input[type="time"] {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+.cat-pill {
+  background: var(--surface-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cat-pill.active {
+  background: rgba(47, 129, 247, 0.16);
+  border-color: rgba(47, 129, 247, 0.55);
+  color: #79c0ff;
+}
+.cmd-row { cursor: pointer; }
+.cmd-row:hover { background: rgba(255, 255, 255, 0.03); }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .form-row, .control-group, .btn-row, .btn-wrap, .preset-row {
   display: flex;

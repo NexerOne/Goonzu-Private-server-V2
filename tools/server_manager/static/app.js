@@ -5,9 +5,29 @@
     logs: [],
     lastStatus: null,
     activeTab: "dashboard",
+    gmCatalog: [],
+    gmCategory: "ALL",
+    scheduleLoadedOnce: false,
+    resetPwAccount: "",
   };
 
   const $ = (id) => document.getElementById(id);
+
+  function formatBytes(bytes) {
+    const n = Number(bytes || 0);
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    if (n < 1024 * 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    return `${(n / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+  }
+
+  function formatCountdown(sec) {
+    const s = Math.max(0, Number(sec || 0));
+    if (s <= 0) return "";
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}m ${String(rem).padStart(2, "0")}s left`;
+  }
 
   function esc(str) {
     return String(str ?? "").replace(/[&<>"']/g, (c) => ({
@@ -59,6 +79,8 @@
     document.querySelectorAll(".tab-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `tab-${tabId}`);
     });
+    if (tabId === "events") loadEventSchedule();
+    if (tabId === "admin" && state.gmCatalog.length === 0) loadGmCatalog();
     if (tabId === "database") refreshDbHealth();
     if (tabId === "config") loadConfigOverview();
   }
@@ -101,12 +123,21 @@
     pillMaint.textContent = maint ? "Maintenance: LOCKED" : "Logins: Open";
     pillMaint.className = "pill " + (maint ? "warn" : "on");
 
+    const pDark = $("pill-dark-army");
+    const baOn = Boolean(tel.black_war_active);
+    pDark.textContent = baOn
+      ? `Dark Army: ACTIVE${tel.black_war_left_sec ? ` (${Math.ceil(tel.black_war_left_sec / 60)}m)` : ""}`
+      : "Dark Army: Idle";
+    pDark.className = "pill " + (baOn ? "warn" : "");
+
     const pExp = $("pill-bonus-exp");
-    pExp.textContent = tel.bonus_exp ? "EXP Bonus: ON" : "EXP Bonus: Off";
+    const expPct = tel.bonus_exp ? (tel.bonus_exp_pct || 200) : 100;
+    pExp.textContent = tel.bonus_exp ? `Hunt EXP: ${expPct}%` : "Hunt EXP: 100%";
     pExp.className = "pill " + (tel.bonus_exp ? "on" : "");
 
     const pMake = $("pill-bonus-make");
-    pMake.textContent = tel.bonus_make ? "Craft Bonus: ON" : "Craft Bonus: Off";
+    const makePct = tel.bonus_make ? (tel.bonus_make_pct || 200) : 100;
+    pMake.textContent = tel.bonus_make ? `Craft EXP: ${makePct}%` : "Craft EXP: 100%";
     pMake.className = "pill " + (tel.bonus_make ? "on" : "");
 
     // KPIs
@@ -197,6 +228,179 @@
     `).join("");
 
     renderDbHealth(dbh);
+    renderEventLiveStatus(data.event_schedule, tel);
+    syncGmTargetSelect(players);
+  }
+
+  function syncGmTargetSelect(players) {
+    const sel = $("gm-target-select");
+    if (!sel) return;
+    const prev = sel.value;
+    const opts = ['<option value="">-- Select online player --</option>'];
+    (players || []).forEach((p) => {
+      opts.push(`<option value="${esc(p.name)}">${esc(p.name)} (Lv.${p.level}, Map ${p.map_index})</option>`);
+    });
+    sel.innerHTML = opts.join("");
+    if (prev && (players || []).some((p) => p.name === prev)) {
+      sel.value = prev;
+    }
+  }
+
+  function renderEventLiveStatus(schedData, tel) {
+    if (!schedData || !schedData.events) return;
+    const clk = $("ev-server-time");
+    if (clk && schedData.server_time) clk.textContent = `Server Clock: ${schedData.server_time}`;
+    const events = schedData.events;
+    Object.keys(events).forEach((key) => {
+      const ev = events[key];
+      const badge = $(`ev-${key}-badge`);
+      const meta = $(`ev-${key}-meta`);
+      const nextEl = $(`sched-${key}-next`);
+      if (badge) {
+        badge.className = `status-tag ${ev.live_active ? "running" : "stopped"}`;
+        if (key === "dark_army") {
+          badge.textContent = ev.live_active ? "ACTIVE" : "IDLE";
+        } else if (key === "hunt_exp") {
+          badge.textContent = ev.live_active ? `${(tel && tel.bonus_exp_pct) || ev.bonus_pct || 200}%` : "100%";
+        } else {
+          badge.textContent = ev.live_active ? `${(tel && tel.bonus_make_pct) || ev.bonus_pct || 200}%` : "100%";
+        }
+      }
+      if (meta) {
+        const remTxt = formatCountdown(ev.remaining_sec);
+        const extra = key === "dark_army" && ev.live_active && tel && tel.black_war_left_units > 0
+          ? ` (${tel.black_war_left_units} units left)`
+          : "";
+        meta.textContent = ev.live_active
+          ? `Status: ACTIVE ${remTxt ? "— " + remTxt : ""}${extra}`
+          : `Status: Inactive | Next: ${ev.next_run || "--"}`;
+      }
+      if (nextEl) {
+        nextEl.textContent = ev.live_active
+          ? `ACTIVE (${formatCountdown(ev.remaining_sec) || "running"})`
+          : (ev.next_run || "--");
+      }
+    });
+    if (!state.scheduleLoadedOnce) {
+      applyScheduleInputs(schedData);
+      state.scheduleLoadedOnce = true;
+    }
+  }
+
+  function applyScheduleInputs(schedData) {
+    const events = (schedData && schedData.events) || {};
+    ["dark_army", "hunt_exp", "manu_exp"].forEach((key) => {
+      const ev = events[key];
+      if (!ev) return;
+      const en = $(`sched-${key}-enabled`);
+      if (en) en.checked = Boolean(ev.enabled);
+      const t = ev.times || [];
+      if ($(`sched-${key}-t1`) && t[0]) $(`sched-${key}-t1`).value = t[0];
+      if ($(`sched-${key}-t2`) && t[1]) $(`sched-${key}-t2`).value = t[1];
+      if ($(`sched-${key}-t3`) && t[2]) $(`sched-${key}-t3`).value = t[2];
+      if ($(`sched-${key}-dur`)) $(`sched-${key}-dur`).value = ev.duration_min || 60;
+      if ($(`sched-${key}-pct`) && ev.bonus_pct) $(`sched-${key}-pct`).value = ev.bonus_pct;
+    });
+  }
+
+  async function loadEventSchedule() {
+    try {
+      const data = await api("/api/events/schedule");
+      applyScheduleInputs(data);
+      renderEventLiveStatus(data, (state.lastStatus || {}).telemetry || {});
+      state.scheduleLoadedOnce = true;
+    } catch (err) {
+      toast(err.message, false);
+    }
+  }
+
+  async function saveEventSchedule() {
+    const payload = {};
+    ["dark_army", "hunt_exp", "manu_exp"].forEach((key) => {
+      payload[key] = {
+        enabled: $(`sched-${key}-enabled`).checked,
+        times: [
+          $(`sched-${key}-t1`).value,
+          $(`sched-${key}-t2`).value,
+          $(`sched-${key}-t3`).value,
+        ],
+        duration_min: Number($(`sched-${key}-dur`).value || 30),
+      };
+      const pctEl = $(`sched-${key}-pct`);
+      if (pctEl) payload[key].bonus_pct = Number(pctEl.value || 200);
+    });
+    try {
+      const res = await api("/api/events/schedule", "POST", payload);
+      applyScheduleInputs(res);
+      renderEventLiveStatus(res, (state.lastStatus || {}).telemetry || {});
+      toast("Saved 3x/day event schedule", true);
+    } catch (err) {
+      toast(err.message, false);
+    }
+  }
+
+  async function loadGmCatalog() {
+    try {
+      const res = await api("/api/gm/catalog");
+      state.gmCatalog = res.commands || [];
+      $("gm-cmd-count").textContent = String(state.gmCatalog.length);
+      renderGmCategories();
+      renderGmCatalog();
+    } catch (err) {
+      toast(err.message, false);
+    }
+  }
+
+  function renderGmCategories() {
+    const cats = ["ALL", ...new Set(state.gmCatalog.map((c) => c.category))];
+    $("gm-cat-filters").innerHTML = cats.map((cat) => `
+      <button type="button" class="cat-pill ${state.gmCategory === cat ? "active" : ""}" data-cat="${esc(cat)}">${esc(cat)}</button>
+    `).join("");
+  }
+
+  function renderGmCatalog() {
+    const q = ($("gm-cmd-search").value || "").trim().toLowerCase();
+    const list = state.gmCatalog.filter((c) => {
+      if (state.gmCategory !== "ALL" && c.category !== state.gmCategory) return false;
+      if (!q) return true;
+      return (
+        c.command.toLowerCase().includes(q)
+        || c.syntax.toLowerCase().includes(q)
+        || c.description.toLowerCase().includes(q)
+        || c.category.toLowerCase().includes(q)
+      );
+    });
+    const body = $("gm-catalog-body");
+    if (!list.length) {
+      body.innerHTML = `<tr><td colspan="5" class="empty-cell">No matching GM commands</td></tr>`;
+      return;
+    }
+    body.innerHTML = list.map((c) => `
+      <tr class="cmd-row" data-cmd-example="${esc(c.example)}">
+        <td><code>${esc(c.command)}</code></td>
+        <td class="muted">${esc(c.category)}</td>
+        <td><code>${esc(c.syntax)}</code></td>
+        <td>${esc(c.description)}</td>
+        <td><button type="button" class="btn btn-xs" data-use-example="${esc(c.example)}">Use</button></td>
+      </tr>
+    `).join("");
+  }
+
+  function activeTargetToken() {
+    const raw = ($("gm-target-name").value || "").trim();
+    return raw ? raw.replace(/\s+/g, "_") : "";
+  }
+
+  async function sendGm(cmd) {
+    try {
+      const res = await api("/api/admin/gm-command", "POST", { command: cmd });
+      $("gm-console-out").textContent += `\n> ${cmd}\n${res.message}`;
+      $("gm-console-out").scrollTop = $("gm-console-out").scrollHeight;
+      toast(res.message, res.ok);
+    } catch (e) {
+      $("gm-console-out").textContent += `\n> ${cmd}\nERROR: ${e.message}`;
+      toast(e.message, false);
+    }
   }
 
   function renderDbHealth(dbh) {
@@ -311,6 +515,7 @@
           <td>${a.status ? "BANNED" : "ACTIVE"}</td>
           <td>
             <button class="btn btn-xs" data-acc-gm="${esc(a.account_id)}">Set GM</button>
+            <button class="btn btn-xs btn-warn" data-acc-pw="${esc(a.account_id)}">Reset PW</button>
             <button class="btn btn-xs ${a.status ? "btn-primary" : "btn-danger"}" data-acc-ban="${esc(a.account_id)}" data-cur="${a.status ? 1 : 0}">${a.status ? "Unban" : "Ban"}</button>
           </td>
         </tr>
@@ -384,6 +589,32 @@
       if (btn) switchTab(btn.dataset.tab);
     });
     $("btn-goto-logs").addEventListener("click", () => switchTab("services"));
+    $("btn-goto-events").addEventListener("click", () => switchTab("events"));
+
+    // Events & 3x/Day Schedule tab actions
+    ["dark_army", "hunt_exp", "manu_exp"].forEach((key) => {
+      $(`ev-${key}-start`).addEventListener("click", async () => {
+        try {
+          const payload = {
+            event: key,
+            action: "start",
+            duration_min: Number($(`ev-${key}-dur`).value || 0),
+          };
+          const pctEl = $(`ev-${key}-pct`);
+          if (pctEl) payload.bonus_pct = Number(pctEl.value || 200);
+          const res = await api("/api/events/trigger", "POST", payload);
+          toast(res.message, res.ok);
+        } catch (e) { toast(e.message, false); }
+      });
+      $(`ev-${key}-stop`).addEventListener("click", async () => {
+        try {
+          const res = await api("/api/events/trigger", "POST", { event: key, action: "stop" });
+          toast(res.message, res.ok);
+        } catch (e) { toast(e.message, false); }
+      });
+    });
+    $("btn-sched-refresh").addEventListener("click", loadEventSchedule);
+    $("btn-sched-save").addEventListener("click", saveEventSchedule);
 
     $("btn-start-all").addEventListener("click", async () => {
       try {
@@ -482,27 +713,74 @@
       toast(res.message, res.ok);
     });
     $("btn-kick-all").addEventListener("click", async () => {
+      if (!confirm("Disconnect all online players?")) return;
       const res = await api("/api/admin/gm-command", "POST", { command: "/out" });
       toast(res.message, res.ok);
     });
+    $("btn-autobonus-off").addEventListener("click", () => sendGm("/autobonustime 0"));
+    $("btn-autobonus-on").addEventListener("click", () => sendGm("/autobonustime 1"));
 
-    document.querySelectorAll("button[data-bonus]").forEach((b) => {
-      b.addEventListener("click", async () => {
-        const res = await api("/api/admin/bonus", "POST", { type: b.dataset.bonus, enabled: b.dataset.on === "1" });
-        toast(res.message, res.ok);
-      });
+    $("gm-target-select").addEventListener("change", () => {
+      if ($("gm-target-select").value) {
+        $("gm-target-name").value = $("gm-target-select").value;
+      }
+    });
+
+    const needTarget = () => {
+      const tok = activeTargetToken();
+      if (!tok) toast("Select or enter a target character name first.", false);
+      return tok;
+    };
+
+    $("btn-gm-money").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/money ${t} ${Number($("gm-gold-amt").value || 0)}`);
+    });
+    $("btn-gm-giveitem").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/giveitem ${t} ${Number($("gm-item-id").value || 0)} ${Number($("gm-item-qty").value || 1)}`);
+    });
+    $("btn-gm-setlevel").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/setlevel ${t} ${Number($("gm-level-val").value || 1)}`);
+    });
+    $("btn-gm-incexp").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/incexp ${t} ${Number($("gm-exp-val").value || 1000)}`);
+    });
+    $("btn-gm-heal").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/heal ${t}`);
+    });
+    $("btn-gm-warp").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/warp ${t} ${Number($("gm-warp-map").value || 0)} ${Number($("gm-warp-x").value || 100)} ${Number($("gm-warp-y").value || 100)}`);
     });
 
     $("btn-player-kick").addEventListener("click", async () => {
       try {
-        const res = await api("/api/admin/player/kick", "POST", { name: $("mod-char-name").value });
+        const res = await api("/api/admin/player/kick", "POST", { name: $("gm-target-name").value });
         toast(res.message, res.ok);
       } catch (e) { toast(e.message, false); }
+    });
+    $("btn-player-mute").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/mute ${t} ${Number($("gm-mute-min").value || 30)}`);
+    });
+    $("btn-player-prison").addEventListener("click", () => {
+      const t = needTarget();
+      if (!t) return;
+      const reason = ($("gm-prison-reason").value || "Admin").trim().replace(/\s+/g, "_") || "Admin";
+      sendGm(`/prison ${t} ${Number($("gm-prison-min").value || 10)} ${reason}`);
+    });
+    $("btn-player-free").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/free ${t}`);
     });
     $("btn-player-ban").addEventListener("click", async () => {
       try {
         const res = await api("/api/admin/player/ban", "POST", {
-          name: $("mod-char-name").value,
+          name: $("gm-target-name").value,
           days: Number($("mod-ban-days").value || 1),
           reason: $("mod-ban-reason").value,
         });
@@ -511,9 +789,27 @@
     });
     $("btn-player-unban").addEventListener("click", async () => {
       try {
-        const res = await api("/api/admin/player/unban", "POST", { name: $("mod-char-name").value });
+        const res = await api("/api/admin/player/unban", "POST", { name: $("gm-target-name").value });
         toast(res.message, res.ok);
       } catch (e) { toast(e.message, false); }
+    });
+
+    $("gm-cat-filters").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-cat]");
+      if (!btn) return;
+      state.gmCategory = btn.dataset.cat;
+      renderGmCategories();
+      renderGmCatalog();
+    });
+    $("gm-cmd-search").addEventListener("input", renderGmCatalog);
+    $("gm-catalog-body").addEventListener("click", (ev) => {
+      const row = ev.target.closest("tr[data-cmd-example]");
+      const btn = ev.target.closest("button[data-use-example]");
+      const ex = btn ? btn.dataset.useExample : (row ? row.dataset.cmdExample : "");
+      if (!ex) return;
+      const t = activeTargetToken();
+      $("gm-raw-input").value = t ? ex.replace("<target>", t) : ex;
+      $("gm-raw-input").focus();
     });
 
     document.querySelectorAll(".reload-btn").forEach((b) => {
@@ -567,12 +863,44 @@
         await searchAccounts();
         return;
       }
+      const pwBtn = ev.target.closest("button[data-acc-pw]");
+      if (pwBtn) {
+        state.resetPwAccount = pwBtn.dataset.accPw;
+        $("reset-pw-account").textContent = state.resetPwAccount;
+        $("reset-pw-input").value = "";
+        $("reset-pw-input").type = "password";
+        $("reset-pw-toggle").textContent = "Show";
+        $("reset-pw-modal").classList.remove("hidden");
+        $("reset-pw-input").focus();
+        return;
+      }
       const banBtn = ev.target.closest("button[data-acc-ban]");
       if (banBtn) {
         const cur = banBtn.dataset.cur === "1";
         const res = await api("/api/db/accounts/update", "POST", { account_id: banBtn.dataset.accBan, banned: !cur });
         toast(res.ok ? "Updated ban status" : res.error, res.ok);
         await searchAccounts();
+      }
+    });
+
+    $("reset-pw-toggle").addEventListener("click", () => {
+      const inp = $("reset-pw-input");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      $("reset-pw-toggle").textContent = show ? "Hide" : "Show";
+    });
+    $("btn-reset-pw-close").addEventListener("click", () => $("reset-pw-modal").classList.add("hidden"));
+    $("btn-reset-pw-confirm").addEventListener("click", async () => {
+      const pw = $("reset-pw-input").value;
+      try {
+        const res = await api("/api/db/accounts/reset-password", "POST", {
+          account_id: state.resetPwAccount,
+          password: pw,
+        });
+        $("reset-pw-modal").classList.add("hidden");
+        toast(res.ok ? `Password reset for ${state.resetPwAccount}` : (res.error || "Failed"), res.ok);
+      } catch (e) {
+        toast(e.message, false);
       }
     });
 
@@ -609,6 +937,7 @@
   }
 
   wireEvents();
+  loadGmCatalog();
   initialLoad();
   startSSE();
 })();

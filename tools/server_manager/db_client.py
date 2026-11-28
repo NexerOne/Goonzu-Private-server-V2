@@ -300,18 +300,37 @@ END
             return {"ok": False, "error": f"Account '{uid}' already exists"}
         return {"ok": True, "account_id": uid}
 
-    def update_account(self, account_id: str, gm_level: int | None = None, banned: bool | None = None) -> dict[str, Any]:
+    def reset_password(self, account_id: str, new_password: str) -> dict[str, Any]:
+        """Reset an account's password in GZAccountDB using a parameterized query."""
+        return self.update_account(account_id=account_id, password=new_password)
+
+    def update_account(
+        self,
+        account_id: str,
+        gm_level: int | None = None,
+        banned: bool | None = None,
+        password: str | None = None,
+    ) -> dict[str, Any]:
         ok, table, reason = self._find_account_table()
         if not ok or not table:
             return {"ok": False, "error": reason}
+        uid = account_id.strip()
+        if not uid:
+            return {"ok": False, "error": "Account ID is required"}
         sets: list[str] = []
-        params: dict[str, Any] = {"id": account_id.strip()}
+        params: dict[str, Any] = {"id": uid}
         if gm_level is not None:
             sets.append("GameMasterLevel = @gm")
             params["gm"] = int(gm_level)
         if banned is not None:
             sets.append("AccountStatus = @st")
             params["st"] = 1 if banned else 0
+        if password is not None:
+            pw = password.strip()
+            if not (2 <= len(pw) <= 20) or any(ch.isspace() or ord(ch) < 32 for ch in password):
+                return {"ok": False, "error": "Password must be 2-20 characters without spaces"}
+            sets.append("UserPW = @pw")
+            params["pw"] = pw
         if not sets:
             return {"ok": False, "error": "No fields to update"}
         conn = self._connection_settings()
@@ -321,7 +340,7 @@ END
             return {"ok": False, "error": res.get("error", "Update failed")}
         rows = res.get("tables", [[]])[0]
         if not rows or int(rows[0]["affected"]) == 0:
-            return {"ok": False, "error": f"Account '{account_id}' not found"}
+            return {"ok": False, "error": f"Account '{uid}' not found"}
         return {"ok": True}
 
     def list_characters(self, query: str = "", limit: int = 100) -> dict[str, Any]:

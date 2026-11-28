@@ -18,6 +18,35 @@ from .config import REPO_ROOT
 
 PATCH_DIR = REPO_ROOT / "patch_files"
 MANIFEST_PATH = PATCH_DIR / "manifest.json"
+DELETE_FILES_CONFIG = PATCH_DIR / "delete_files.json"
+DEFAULT_DELETE_FILES: list[str] = [
+    "Goonzu.exe",
+    "GoonzuLuminary.url",
+    "steam_api.dll",
+    "steam_appid.txt",
+    "sdkencryptedappticket.dll",
+]
+
+
+def _is_safe_delete_relpath(rel_path: str) -> bool:
+    s = rel_path.strip().replace("\\", "/")
+    if not s or s.startswith("/") or ":" in s or ".." in s:
+        return False
+    if s.lower() in ("luminarylauncher.exe", "goonzu_client.exe", "launcher.ini"):
+        return False
+    return True
+
+
+def get_delete_files() -> list[str]:
+    """Return obsolete client files that launchers should remove during patching."""
+    if DELETE_FILES_CONFIG.is_file():
+        try:
+            raw = json.loads(DELETE_FILES_CONFIG.read_text(encoding="utf-8"))
+            if isinstance(raw, list):
+                return [str(x).strip().replace("\\", "/") for x in raw if _is_safe_delete_relpath(str(x))]
+        except Exception:
+            pass
+    return list(DEFAULT_DELETE_FILES)
 
 
 def _sha256_file(path: Path) -> str:
@@ -44,7 +73,7 @@ def rebuild_manifest() -> dict[str, Any]:
     for p in sorted(PATCH_DIR.rglob("*")):
         if not p.is_file():
             continue
-        if p.resolve() == MANIFEST_PATH.resolve():
+        if p.resolve() in (MANIFEST_PATH.resolve(), DELETE_FILES_CONFIG.resolve()):
             continue
         rel = p.relative_to(PATCH_DIR).as_posix()
         size = p.stat().st_size
@@ -57,12 +86,15 @@ def rebuild_manifest() -> dict[str, Any]:
             }
         )
 
+    delete_files = get_delete_files()
     manifest = {
         "version": int(time.time()),
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "file_count": len(files),
         "total_bytes": total_bytes,
         "files": files,
+        "delete_count": len(delete_files),
+        "delete_files": delete_files,
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest

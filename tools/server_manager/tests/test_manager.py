@@ -167,6 +167,60 @@ class HttpServerSmokeTests(unittest.TestCase):
             mdata = json.loads(resp.read().decode("utf-8"))
             self.assertEqual(resp.status, 200)
             self.assertIn("files", mdata)
+            self.assertIn("delete_files", mdata)
+            self.assertIn("Goonzu.exe", mdata["delete_files"])
+
+            # Verified GM catalog endpoint (must exclude removed Koinobory commands)
+            conn.request("GET", "/api/gm/catalog")
+            resp = conn.getresponse()
+            cdata = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            cmds = [c["command"] for c in cdata.get("commands", [])]
+            self.assertGreaterEqual(len(cmds), 25)
+            self.assertIn("/blackwar", cmds)
+            self.assertIn("/money", cmds)
+            self.assertNotIn("/skoinobory", cmds)
+
+            # Removed koinobory bonus route should reject cleanly
+            conn.request(
+                "POST",
+                "/api/admin/bonus",
+                body=json.dumps({"type": "koinobory", "enabled": True}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
+
+            # Event schedule GET + validation check
+            conn.request("GET", "/api/events/schedule")
+            resp = conn.getresponse()
+            edata = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertIn("dark_army", edata.get("events", {}))
+            self.assertIn("hunt_exp", edata.get("events", {}))
+            self.assertIn("manu_exp", edata.get("events", {}))
+
+            conn.request(
+                "POST",
+                "/api/events/schedule",
+                body=json.dumps({"dark_army": {"enabled": True, "times": ["99:99", "18:00", "22:00"], "duration_min": 30}}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
+
+            # Reset password validation check (reject spaces / short password before DB)
+            conn.request(
+                "POST",
+                "/api/db/accounts/reset-password",
+                body=json.dumps({"account_id": "player1", "password": "x"}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
 
             conn.request("GET", "/patch/files/../tools/server_manager/config.py")
             resp = conn.getresponse()

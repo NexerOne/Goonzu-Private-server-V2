@@ -30,6 +30,8 @@ from .config import (
     write_config_file,
 )
 from .db_client import DbClient
+from .event_scheduler import EventScheduler
+from .gm_catalog import GM_COMMANDS
 from .log_aggregator import LogAggregator
 from .master_client import MasterProtocolClient
 from .patch_server import (
@@ -57,6 +59,7 @@ class ManagerContext:
         )
         self.procs = ProcessManager(self.logs, self.master)
         self.db = DbClient()
+        self.events = EventScheduler(self.master, self.logs)
         self._patch_httpd: ThreadingHTTPServer | None = None
         self._patch_thread: threading.Thread | None = None
         self._patch_host: str = str(cfg.get("patch_host", "0.0.0.0"))
@@ -104,6 +107,7 @@ class ManagerContext:
             "updated_at": m.get("generated_at"),
             "file_count": m.get("file_count", 0),
             "total_bytes": m.get("total_bytes", 0),
+            "delete_count": len(m.get("delete_files", [])),
             "manifest_path": str(MANIFEST_PATH),
             "patch_running": self._patch_httpd is not None,
             "patch_host": self._patch_host,
@@ -162,15 +166,23 @@ class ManagerContext:
                 "maintenance_mode": maint_state == 2,
                 "bonus_exp": bool((game_live or {}).get("bonus_exp", False)),
                 "bonus_make": bool((game_live or {}).get("bonus_make", False)),
+                "bonus_exp_pct": int((game_live or {}).get("bonus_exp_pct", 100) or 100),
+                "bonus_make_pct": int((game_live or {}).get("bonus_make_pct", 100) or 100),
+                "auto_bonus_disabled": bool((game_live or {}).get("auto_bonus_disabled", True)),
+                "black_war_active": bool((game_live or {}).get("black_war_active", False)),
+                "black_war_left_sec": int((game_live or {}).get("black_war_left_sec", 0) or 0),
+                "black_war_left_units": int((game_live or {}).get("black_war_left_units", 0) or 0),
                 "db_init_complete": bool((game_live or {}).get("db_init_complete", False)),
                 "players": (game_live or {}).get("players", []),
             },
+            "event_schedule": self.events.get_status(game_live),
             "master_protocol": master_snap,
             "db_health": db_health,
             "game_version": parse_latest_version(),
         }
 
     def close(self) -> None:
+        self.events.stop()
         self.stop_patch_server()
         self.master.stop()
         self.logs.stop()
@@ -255,6 +267,14 @@ def make_handler(ctx: ManagerContext):
             if path == "/api/db/characters":
                 q = (qs.get("q") or [""])[0]
                 self._send_json(ctx.db.list_characters(query=q))
+                return
+
+            if path == "/api/gm/catalog":
+                self._send_json({"ok": True, "commands": GM_COMMANDS})
+                return
+
+            if path == "/api/events/schedule":
+                self._send_json({"ok": True, **ctx.events.get_status(read_live_telemetry())})
                 return
 
             if path == "/api/config":
@@ -389,20 +409,44 @@ def make_handler(ctx: ManagerContext):
             if path == "/api/admin/bonus":
                 btype = str(body.get("type", "exp")).lower()
                 enabled = bool(body.get("enabled", True))
-                cmd_map = {
-                    ("exp", True): "/sbonus",
-                    ("exp", False): "/ebonus",
-                    ("make", True): "/smakebonus",
-                    ("make", False): "/emakebonus",
-                    ("koinobory", True): "/skoinobory",
-                    ("koinobory", False): "/ekoinobory",
-                }
-                cmd = cmd_map.get((btype, enabled))
-                if not cmd:
+                percent = body.get("percent")
+                if btype == "exp":
+                    cmd = f"/sbonus {int(percent)}" if (enabled and percent is not None) else ("/sbonus" if enabled else "/ebonus")
+                elif btype == "make":
+                    cmd = f"/smakebonus {int(percent)}" if (enabled and percent is not None) else ("/smakebonus" if enabled else "/emakebonus")
+                else:
                     self._send_json({"ok": False, "error": "Unsupported bonus type"}, status=400)
                     return
                 ok, msg = ctx.master.send_gm_order(cmd)
                 self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/events/schedule":
+                ok, res = ctx.events.update_schedule(body)
+                if not ok:
+                    self._send_json({"ok": False, "error": str(res)}, status=400)
+                    return
+                self._send_json({"ok": True, **res})
+                return
+
+            if path == "/api/events/trigger":
+                ev_key = str(body.get("event", "")).strip()
+                action = str(body.get("action", "start")).strip().lower()
+                if action == "start":
+                    dur = body.get("duration_min")
+                    pct = body.get("bonus_pct")
+                    ok, msg = ctx.events.trigger_event(
+                        ev_key,
+                        duration_min=int(dur) if dur is not None and str(dur) != "" else None,
+                        bonus_pct=int(pct) if pct is not None and str(pct) != "" else None,
+                        scheduled=False,
+                    )
+                elif action == "stop":
+                    ok, msg = ctx.events.stop_event(ev_key, reason="Manual stop")
+                else:
+                    self._send_json({"ok": False, "error": "Action must be start or stop"}, status=400)
+                    return
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 400)
                 return
 
             if path == "/api/admin/player/kick":
@@ -470,7 +514,18 @@ def make_handler(ctx: ManagerContext):
                     account_id=str(body.get("account_id", "")),
                     gm_level=body.get("gm_level"),
                     banned=body.get("banned"),
+                    password=body.get("password"),
                 )
+                if res.get("ok") and body.get("password") is not None:
+                    ctx.logs.append("Manager", f"Password updated for account '{str(body.get('account_id', '')).strip()}'", source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/db/accounts/reset-password":
+                acct = str(body.get("account_id", "")).strip()
+                res = ctx.db.reset_password(account_id=acct, new_password=str(body.get("password", "")))
+                if res.get("ok"):
+                    ctx.logs.append("Manager", f"Password reset for account '{acct}'", source="manager")
                 self._send_json(res, status=200 if res.get("ok") else 400)
                 return
 
