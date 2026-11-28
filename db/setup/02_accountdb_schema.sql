@@ -227,6 +227,64 @@ BEGIN SET NOCOUNT ON; SELECT 1, 0, 0 WHERE 1 = 0; END
 GO
 
 -- Cross-DB procedures invoked by GoonzuSpecial01 stored procedures
+IF OBJECT_ID(N'dbo.rasp_GetAccountInfoByCreatePerson', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_GetAccountInfoByCreatePerson];
+GO
+CREATE PROCEDURE [dbo].[rasp_GetAccountInfoByCreatePerson]
+    @IDNum      int,
+    @ID         varchar(40) OUTPUT,
+    @MakeNumber int OUTPUT,
+    @gender     tinyint OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @ID = NULL;
+    SET @MakeNumber = 0;
+    SET @gender = 1;
+
+    SELECT
+        @ID = ID,
+        @MakeNumber = MakeNumber,
+        @gender = CAST(Sex AS tinyint)
+    FROM dbo.tbl_Account
+    WHERE IDNum = @IDNum;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_GetAccountInfo', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_GetAccountInfo];
+GO
+CREATE PROCEDURE [dbo].[rasp_GetAccountInfo]
+    @ID             varchar(40),
+    @PW             varchar(40) = NULL OUTPUT,
+    @SSN            varchar(20) = NULL OUTPUT,
+    @WarnMode       int = NULL OUTPUT,
+    @BlockMode      int = NULL OUTPUT,
+    @BlockReason    varchar(200) = NULL OUTPUT,
+    @BlockStartDate datetime = NULL OUTPUT,
+    @BlockEndDate   datetime = NULL OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @PW = NULL;
+    SET @SSN = '';
+    SET @WarnMode = 0;
+    SET @BlockMode = 0;
+    SET @BlockReason = '';
+    SET @BlockStartDate = NULL;
+    SET @BlockEndDate = NULL;
+
+    SELECT TOP 1
+        @PW = UserPW,
+        @BlockMode = BlockMode,
+        @BlockReason = BlockReason
+    FROM dbo.tbl_Account
+    WHERE ID = @ID;
+
+    SELECT IDNum, ID, GameMasterLevel, Sex, BlockMode, AccountStatus, ServerName, RegDate
+    FROM dbo.tbl_Account
+    WHERE ID = @ID;
+END
+GO
+
 IF OBJECT_ID(N'dbo.rasp_TodayNewUserNum', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_TodayNewUserNum];
 GO
 CREATE PROCEDURE [dbo].[rasp_TodayNewUserNum] @TodayNewUserNum bigint OUTPUT AS
@@ -307,6 +365,207 @@ IF OBJECT_ID(N'dbo.rasp_ServerEventScoreAdd', N'P') IS NOT NULL DROP PROCEDURE [
 GO
 CREATE PROCEDURE [dbo].[rasp_ServerEventScoreAdd] @ScoreType int = 0, @ServerUnique smallint = 0, @OpenCount int = 0, @AddScore int = 0 AS
 BEGIN SET NOCOUNT ON; END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_GetPuchikomi', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_GetPuchikomi];
+GO
+CREATE PROCEDURE [dbo].[rasp_GetPuchikomi]
+    @ID             varchar(40),
+    @ShowPuchikomi  tinyint OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @ShowPuchikomi = 1;
+    SELECT TOP 1 @ShowPuchikomi = ShowPuchikomi FROM dbo.tbl_Account WHERE ID = @ID;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_SetPuchikomi', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_SetPuchikomi];
+GO
+CREATE PROCEDURE [dbo].[rasp_SetPuchikomi]
+    @ID             varchar(40),
+    @ShowPuchikomi  tinyint
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.tbl_Account SET ShowPuchikomi = @ShowPuchikomi WHERE ID = @ID;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_SetCountry', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_SetCountry];
+GO
+CREATE PROCEDURE [dbo].[rasp_SetCountry]
+    @IDNum   int,
+    @Country int
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.tbl_Account SET Country = @Country WHERE IDNum = @IDNum;
+    RETURN 1;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_SetShowCountry', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_SetShowCountry];
+GO
+CREATE PROCEDURE [dbo].[rasp_SetShowCountry]
+    @IDNum       int,
+    @ShowCountry tinyint
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.tbl_Account SET ShowCountry = @ShowCountry WHERE IDNum = @IDNum;
+    RETURN 1;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_AttendGet', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_AttendGet];
+GO
+CREATE PROCEDURE [dbo].[rasp_AttendGet]
+    @IDNum       int,
+    @Type        tinyint = 0,
+    @EventStart  datetime = NULL,
+    @EventEnd    datetime = NULL,
+    @AttendCount int = 0 OUTPUT,
+    @RewardDay   int = 0 OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @AttendCount = 1;
+    SET @RewardDay = 0;
+    SELECT TOP 1 @AttendCount = AttendanceDay FROM dbo.tbl_Account WHERE IDNum = @IDNum;
+    RETURN 1;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_AttendSet', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_AttendSet];
+GO
+CREATE PROCEDURE [dbo].[rasp_AttendSet]
+    @IDNum     int,
+    @Type      tinyint = 0,
+    @AttendDay datetime = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.tbl_Account SET AttendanceDay = AttendanceDay + 1 WHERE IDNum = @IDNum;
+    RETURN 1;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_GameEventSet', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_GameEventSet];
+GO
+CREATE PROCEDURE [dbo].[rasp_GameEventSet]
+    @IDNum         int,
+    @PersonID      int = 0,
+    @GameEvent     tinyint = 0,
+    @WinPrizeEvent tinyint = 0
+AS
+BEGIN
+    SET NOCOUNT ON;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_BlockAccount', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_BlockAccount];
+GO
+CREATE PROCEDURE [dbo].[rasp_BlockAccount]
+    @IDNum int
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.tbl_Account SET BlockMode = 1, AccountStatus = 1 WHERE IDNum = @IDNum;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_BlockUser', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_BlockUser];
+GO
+CREATE PROCEDURE [dbo].[rasp_BlockUser]
+    @IDNum       int,
+    @BlockMode   int,
+    @Day         int,
+    @BlockReason varchar(200),
+    @UnBlockDate smalldatetime = NULL OUTPUT,
+    @WarnMode    tinyint = 0 OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @Until datetime = CASE WHEN @Day > 0 THEN DATEADD(day, @Day, GETDATE()) ELSE GETDATE() END;
+    SET @UnBlockDate = CAST(@Until AS smalldatetime);
+    SET @WarnMode = 0;
+
+    UPDATE dbo.tbl_Account
+    SET BlockMode   = @BlockMode,
+        BlockYear   = CASE WHEN @BlockMode > 0 AND @Day > 0 THEN DATEPART(year, @Until) ELSE 0 END,
+        BlockMonth  = CASE WHEN @BlockMode > 0 AND @Day > 0 THEN DATEPART(month, @Until) ELSE 0 END,
+        BlockDay    = CASE WHEN @BlockMode > 0 AND @Day > 0 THEN DATEPART(day, @Until) ELSE 0 END,
+        BlockHour   = CASE WHEN @BlockMode > 0 AND @Day > 0 THEN DATEPART(hour, @Until) ELSE 0 END,
+        BlockMin    = CASE WHEN @BlockMode > 0 AND @Day > 0 THEN DATEPART(minute, @Until) ELSE 0 END,
+        BlockReason = LEFT(ISNULL(@BlockReason, ''), 64)
+    WHERE IDNum = @IDNum;
+    RETURN 1;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_BlockLogGet', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_BlockLogGet];
+GO
+CREATE PROCEDURE [dbo].[rasp_BlockLogGet]
+    @IDNum int
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT CAST(0 AS int), CAST(0 AS int), CAST('' AS varchar(64)), GETDATE(), GETDATE() WHERE 1 = 0;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_DormancyGetItemSET', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_DormancyGetItemSET];
+GO
+CREATE PROCEDURE [dbo].[rasp_DormancyGetItemSET]
+    @IDNum     int,
+    @ServerNum int = 0
+AS
+BEGIN
+    SET NOCOUNT ON;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_DormancyPointGET', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_DormancyPointGET];
+GO
+CREATE PROCEDURE [dbo].[rasp_DormancyPointGET]
+    @IDNum     int,
+    @ServerNum int = 0,
+    @Point     int = 0 OUTPUT,
+    @Time      int = 0 OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @Point = 0;
+    SET @Time = 0;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_DormancyPointSET', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_DormancyPointSET];
+GO
+CREATE PROCEDURE [dbo].[rasp_DormancyPointSET]
+    @IDNum     int,
+    @ServerNum int = 0,
+    @Point     int = 0,
+    @Time      int = 0
+AS
+BEGIN
+    SET NOCOUNT ON;
+END
+GO
+
+IF OBJECT_ID(N'dbo.rasp_DormancySET', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rasp_DormancySET];
+GO
+CREATE PROCEDURE [dbo].[rasp_DormancySET]
+    @IDNum               int,
+    @ResultDormancyState tinyint = 0 OUTPUT,
+    @DormancyState       tinyint = 0
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE dbo.tbl_Account SET DormancyState = @DormancyState WHERE IDNum = @IDNum;
+    SET @ResultDormancyState = @DormancyState;
+END
 GO
 
 -- Seed initial local accounts if empty
