@@ -1,3 +1,4 @@
+#pragma once
 
 //후에 다시 작업 예정.. 우선 보류 .. 050325
 #ifdef __SUN_GAMECONTRACT__

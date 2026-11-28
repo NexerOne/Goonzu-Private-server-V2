@@ -6,8 +6,8 @@
 //	È²Áø¼º
 //
 //------------------------------------------------------------------------------
-#ifndef _PARTYHALL_IN_BASE_DLG_
-#define _PARTYHALL_IN_BASE_DLG_
+#ifndef _PARTYHALL_IN_BASE_CHIEF_DLG_
+#define _PARTYHALL_IN_BASE_CHIEF_DLG_
 
 #pragma once
 

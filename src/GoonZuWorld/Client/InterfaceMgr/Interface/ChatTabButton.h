@@ -1,5 +1,5 @@
-#ifndef _IMAGEBUTTON_H_
-#define _IMAGEBUTTON_H_
+#ifndef _CHATTABBUTTON_H_
+#define _CHATTABBUTTON_H_
 
 #include "Static.h"
 #include "Button.h"

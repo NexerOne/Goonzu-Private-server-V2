@@ -35,7 +35,15 @@
 #include <mmsystem.h>
 #include <wingdi.h>
 #include <commctrl.h>
+#include <windowsx.h>
+#include <commdlg.h>
+#include <shellapi.h>
 #include <ddraw.h>
 #include <dsound.h>
+
+#include <vector>
+#include <string>
+#include <map>
+#include <list>
 
 #endif // _GOONZUPCH_H

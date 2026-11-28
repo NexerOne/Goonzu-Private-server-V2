@@ -15,6 +15,7 @@
     <ProjectGuid>{41013DE8-5BBE-541A-B9FA-FC2EC5E50E99}</ProjectGuid>
     <RootNamespace>ServerAgent</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">

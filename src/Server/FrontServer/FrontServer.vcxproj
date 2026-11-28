@@ -15,6 +15,7 @@
     <ProjectGuid>{24401E96-0306-55F2-A19A-AA410FCBD98E}</ProjectGuid>
     <RootNamespace>FrontServer</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">

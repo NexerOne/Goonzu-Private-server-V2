@@ -1,3 +1,4 @@
+#pragma once
 
 #ifdef __SUN_NLETTER__
 

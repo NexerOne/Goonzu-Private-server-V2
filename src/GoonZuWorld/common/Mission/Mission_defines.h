@@ -1,3 +1,4 @@
+#pragma once
 enum MISSION_REWARD_TYPE
 {
 	MISSION_REWARD_TYPE_ITEM,

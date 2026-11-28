@@ -1,3 +1,4 @@
+#pragma once
 #include "./DLGDefine.h"
 
 #define MAX_CONTROL_PROPERTY_NUM  30

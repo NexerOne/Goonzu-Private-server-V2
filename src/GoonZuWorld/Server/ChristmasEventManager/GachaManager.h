@@ -1,3 +1,4 @@
+#pragma once
 //#ifndef _GACHAMANAGER_H_
 //#define _GACHAMANAGER_H_
 //

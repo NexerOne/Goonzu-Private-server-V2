@@ -1,3 +1,4 @@
+#pragma once
 //#ifndef _NOTIFYMSGINPUTDLG_H_
 //#define _NOTIFYMSGINPUTDLG_H_
 //

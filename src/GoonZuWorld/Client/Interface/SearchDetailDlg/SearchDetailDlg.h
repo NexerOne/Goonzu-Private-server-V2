@@ -1,3 +1,4 @@
+#pragma once
 //#ifndef _SEARCHDETAILDLG_H_
 //#define _SEARCHDETAILDLG_H_
 //

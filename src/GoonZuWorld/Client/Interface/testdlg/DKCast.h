@@ -1,3 +1,4 @@
+#pragma once
 #define ICM_ICAST_MSG		(WM_USER + 10)
 #define CONNECT_SERVER		(WM_USER + 20)
 #define CUR_TITLE			(WM_USER + 30)

@@ -1,3 +1,4 @@
+#pragma once
 //#ifndef _NHOMEPAGE_H_
 //#define _NHOMEPAGE_H_
 //

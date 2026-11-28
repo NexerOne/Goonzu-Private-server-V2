@@ -1,3 +1,4 @@
+#pragma once
 /*#ifndef _NLOGINNOTICE_H_
 #define _NLOGINNOTICE_H_
 

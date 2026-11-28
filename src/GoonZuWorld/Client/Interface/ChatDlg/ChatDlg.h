@@ -1,3 +1,4 @@
+#pragma once
 //#ifndef _CHATDLG_H_
 //#define _CHATDLG_H_
 //

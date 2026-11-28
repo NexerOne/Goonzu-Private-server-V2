@@ -1,5 +1,5 @@
-#ifndef _MiniGameDlg_H_
-#define _MiniGameDlg_H_
+#ifndef _ZOOKEEPERDLG_H_
+#define _ZOOKEEPERDLG_H_
 
 #include "../../InterfaceMgr/DialogController.h"
 

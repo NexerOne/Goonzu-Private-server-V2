@@ -1,3 +1,4 @@
+#pragma once
 //#ifndef _NSYSMENUBARDLG_H_
 //#define _NSYSMENUBARDLG_H_
 //

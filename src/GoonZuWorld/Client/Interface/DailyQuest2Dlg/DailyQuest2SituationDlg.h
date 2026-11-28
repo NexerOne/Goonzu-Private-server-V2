@@ -1,5 +1,5 @@
-#ifndef _DAILYQUESTSITUAIONDLG_H_
-#define _DAILYQUESTSITUAIONDLG_H_
+#ifndef _DAILYQUEST2SITUATIONDLG_H_
+#define _DAILYQUEST2SITUATIONDLG_H_
 
 #include <Directives.h>
 #include "..\..\..\Resource.h"

@@ -1,3 +1,4 @@
+#pragma once
 #include "ITZPerson.h"
 #include "ITZNetworkThread.h"
 #include "GMSectionData.h"

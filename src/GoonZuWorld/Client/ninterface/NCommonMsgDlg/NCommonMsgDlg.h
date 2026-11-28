@@ -1,3 +1,4 @@
+#pragma once
 //#ifndef _NMSGBOXDLG_H_
 //#define _NMSGBOXDLG_H_
 

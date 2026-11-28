@@ -15,6 +15,7 @@
     <ProjectGuid>{DF6A5D4A-3117-5950-91DB-02B294A5C05F}</ProjectGuid>
     <RootNamespace>AuthServer</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">

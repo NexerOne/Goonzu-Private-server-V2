@@ -1,3 +1,4 @@
+#pragma once
 #include "ITZHttpConnect.h"
 
 #define MAX_MH_KIND					16

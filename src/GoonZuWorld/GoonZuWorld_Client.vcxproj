@@ -15,7 +15,9 @@
     <ProjectGuid>{A4B8E2C1-3F9A-4D71-9E20-8B5D4A1F9C3E}</ProjectGuid>
     <RootNamespace>GoonZuWorld_Client</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
     <UseMultiToolTask>true</UseMultiToolTask>
+    <EnableUnitySupport>true</EnableUnitySupport>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -44,7 +46,7 @@
     <OutDir>$(ProjectDir)..\..\runtime\Client\</OutDir>
     <IntDir>$(ProjectDir)..\..\build\GoonZuWorld_Client\$(Configuration)\obj\</IntDir>
     <TargetName>Goonzu_Client</TargetName>
-    <LinkIncremental>false</LinkIncremental>
+    <LinkIncremental>true</LinkIncremental>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <OutDir>$(ProjectDir)..\..\runtime\Client\</OutDir>
@@ -65,12 +67,18 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <ConformanceMode>false</ConformanceMode>
       <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
-      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <IncludeInUnityFile>true</IncludeInUnityFile>
+      <UnityFilesDirectory>$(IntDir)Unity\</UnityFilesDirectory>
+      <CombineFilesOnlyFromTheSameFolder>false</CombineFilesOnlyFromTheSameFolder>
+      <MinFilesInUnityFile>8</MinFilesInUnityFile>
+      <MaxFilesInUnityFile>12</MaxFilesInUnityFile>
+      <MinUnityFiles>20</MinUnityFiles>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <GenerateDebugInformation>DebugFastLink</GenerateDebugInformation>
       <AdditionalLibraryDirectories>./LIB/SCREENSHOT;./Lib/Sound;./Lib/NLua/lib;./BugTrap;../PATCH;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>ijl15.lib;Advapi32.lib;Oleaut32.lib;ddraw.lib;dsound.lib;dxguid.lib;ws2_32.lib;DxErr.lib;comCtl32.lib;winmm.lib;Comdlg32.lib;Wininet.lib;netapi32.lib;Dbghelp.lib;legacy_stdio_definitions.lib;quartz.lib;strmiids.lib;imm32.lib;iphlpapi.lib;ALut.lib;ogg_static.lib;OpenAL32.lib;vorbis_static.lib;vorbisfile_static.lib;BugTrap.lib;zlibstat.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
@@ -91,7 +99,13 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <ConformanceMode>false</ConformanceMode>
       <ForceConformanceInForLoopScope>false</ForceConformanceInForLoopScope>
-      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <IncludeInUnityFile>true</IncludeInUnityFile>
+      <UnityFilesDirectory>$(IntDir)Unity\</UnityFilesDirectory>
+      <CombineFilesOnlyFromTheSameFolder>false</CombineFilesOnlyFromTheSameFolder>
+      <MinFilesInUnityFile>8</MinFilesInUnityFile>
+      <MaxFilesInUnityFile>12</MaxFilesInUnityFile>
+      <MinUnityFiles>20</MinUnityFiles>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
     </ClCompile>
     <Link>
@@ -107,10 +121,13 @@
   <ItemGroup>
     <ClCompile Include="GoonZuPCH.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
+      <IncludeInUnityFile>false</IncludeInUnityFile>
     </ClCompile>
     <ClCompile Include="common\Common.cpp" />
     <ClCompile Include="common\Common_GMSystem.cpp" />
-    <ClCompile Include="common\main.cpp" />
+    <ClCompile Include="common\main.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="..\Common\CrashHandler.cpp" />
     <ClCompile Include="common\mainfunction.cpp" />
     <ClCompile Include="common\mouse.cpp" />
@@ -162,7 +179,9 @@
     <ClCompile Include="common\Char\CharServer\CharServer-Mine.cpp" />
     <ClCompile Include="common\Char\CharServer\CharServer-Quest.cpp" />
     <ClCompile Include="common\Char\CharServer\CharServer-SendDB.cpp" />
-    <ClCompile Include="common\Char\CharServer\CharServer-Session.cpp" />
+    <ClCompile Include="common\Char\CharServer\CharServer-Session.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="common\Char\IDManager\IDManager.cpp" />
     <ClCompile Include="common\Char\ParametaBox\Parametabox.cpp" />
     <ClCompile Include="common\Char\ParametaBox\Parametabox_GMSystem.cpp" />
@@ -174,9 +193,13 @@
     <ClCompile Include="common\Char\CCD\XSPRObj.cpp" />
     <ClCompile Include="common\Char\Health\Health.cpp" />
     <ClCompile Include="common\Char\Disease\Disease.cpp" />
-    <ClCompile Include="common\Char\CharManager\CharManager.cpp" />
+    <ClCompile Include="common\Char\CharManager\CharManager.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="common\Char\CharManager\CharManager_Lua.cpp" />
-    <ClCompile Include="common\Char\MonsterGroupManager\MonsterGroupManager.cpp" />
+    <ClCompile Include="common\Char\MonsterGroupManager\MonsterGroupManager.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="common\Char\PersonNameManager\PersonNameManager.cpp" />
     <ClCompile Include="common\Map\Map-FieldObject.cpp" />
     <ClCompile Include="common\Map\map-save.cpp" />
@@ -253,9 +276,15 @@
     <ClCompile Include="common\SystemNPC\RPMerchantNPC\RPMerchantNPC.cpp" />
     <ClCompile Include="common\JWLib\IsCorrectID\IsCorrectID.cpp" />
     <ClCompile Include="common\Quest\NamingQuest.cpp" />
-    <ClCompile Include="common\Quest\Quest-LoadTxt.cpp" />
-    <ClCompile Include="common\Quest\Quest-Manager.cpp" />
-    <ClCompile Include="common\Quest\Quest-NInterface.cpp" />
+    <ClCompile Include="common\Quest\Quest-LoadTxt.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
+    <ClCompile Include="common\Quest\Quest-Manager.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
+    <ClCompile Include="common\Quest\Quest-NInterface.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="common\Quest\Quest.cpp" />
     <ClCompile Include="common\DevTool\DevTool.cpp" />
     <ClCompile Include="common\DevTool\DevCharInfo\DevCharInfo.cpp" />
@@ -326,7 +355,9 @@
     <ClCompile Include="Client\Client-System.cpp" />
     <ClCompile Include="Client\Client-SystemNPC.cpp" />
     <ClCompile Include="Client\Client-Winsock.cpp" />
-    <ClCompile Include="Client\Client.cpp" />
+    <ClCompile Include="Client\Client.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Client\LogIn\LogIn.cpp" />
     <ClCompile Include="Client\Client-WinMain.cpp" />
     <ClCompile Include="Client\Draw\Draw.cpp" />
@@ -506,7 +537,9 @@
     <ClCompile Include="Client\ninterface\nfrienddlg\NFriendMemoDlg.cpp" />
     <ClCompile Include="Client\ninterface\nfrienddlg\NNewFriendDlg.cpp" />
     <ClCompile Include="Client\NInterface\NSoundOnOffDlg\NSoundOnOffDlg.cpp" />
-    <ClCompile Include="Client\NInterface\NQuestDlg\NQuestDlg.cpp" />
+    <ClCompile Include="Client\NInterface\NQuestDlg\NQuestDlg.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Client\NInterface\NDeathDlg\NDeathDlg.cpp" />
     <ClCompile Include="Client\NInterface\NPartyDlg\NPartyDlg.cpp" />
     <ClCompile Include="Client\NInterface\NPartyDlg\NPartyInviteDlg.cpp" />
@@ -532,15 +565,21 @@
     <ClCompile Include="Client\NInterface\NCharStatus\NCharSummon.cpp" />
     <ClCompile Include="Client\ninterface\ncharstatus\NCharSummonReset.cpp" />
     <ClCompile Include="Client\ninterface\ncharstatus\NEquipWindow.cpp" />
-    <ClCompile Include="Client\NInterface\NBobusangDlg\NBobusangDlg.cpp" />
+    <ClCompile Include="Client\NInterface\NBobusangDlg\NBobusangDlg.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Client\NInterface\NRareItemDlg\NRareItemDlg.cpp" />
     <ClCompile Include="Client\NInterface\NStatusBarDlg\NStatusBarDlg.cpp" />
     <ClCompile Include="Client\NInterface\NLogin\NLogin.cpp" />
     <ClCompile Include="Client\NInterface\NSelectChar\NSelectChar.cpp" />
-    <ClCompile Include="Client\NInterface\NSelecWarpTicket\NSelectNoLimitWarpTicket.cpp" />
+    <ClCompile Include="Client\NInterface\NSelecWarpTicket\NSelectNoLimitWarpTicket.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Client\NInterface\NMakeChar\NMakeChar.cpp" />
     <ClCompile Include="Client\NInterface\NLetterDlg\NLetterDlg.cpp" />
-    <ClCompile Include="Client\NInterface\NNoticeAdminDlg\NNoticeAdminDlg.cpp" />
+    <ClCompile Include="Client\NInterface\NNoticeAdminDlg\NNoticeAdminDlg.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Client\NInterface\NRecommendPersonDlg\NRecommendPersonDlg.cpp" />
     <ClCompile Include="Client\NInterface\NDecreePasswdDlg\NDecreePasswdDlg.cpp" />
     <ClCompile Include="Client\NInterface\NGameContract\NGameContract.cpp" />
@@ -627,7 +666,9 @@
     <ClCompile Include="Client\NInterface\NRightMouseMenuDlg\NRightMouseMenuDlg.cpp" />
     <ClCompile Include="Client\NInterface\NMiniMapDlg\NMiniMapDlg.cpp" />
     <ClCompile Include="Client\NInterface\NErrorMsgDlg\NErrorMsgDlg.cpp" />
-    <ClCompile Include="Client\NInterface\NNewQuestDlg\NNewQuestDlg.cpp" />
+    <ClCompile Include="Client\NInterface\NNewQuestDlg\NNewQuestDlg.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Client\NInterface\NSummonUnitBuyNpcDlg\NSummonUnitBuyNpcDlg.cpp" />
     <ClCompile Include="Client\NInterface\NDailyQuestDlg\NDailyQuestSelectDlg.cpp" />
     <ClCompile Include="Client\NInterface\NNotifyGetExpAndItemDlg\NNotifyGetExpAndItemDlg.cpp" />
@@ -1007,13 +1048,16 @@
     <ClCompile Include="Lib\AStar\AStarStackEmptyList.cpp" />
     <ClCompile Include="Lib\AStar\AStarStackList.cpp" />
     <ClCompile Include="Lib\AStar\AStarStackListMgr.cpp" />
-    <ClCompile Include="Lib\AStar\List.cpp" />
+    <ClCompile Include="Lib\AStar\List.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)_alt.obj</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="Lib\EtcTool\EtcTool.cpp" />
     <ClCompile Include="Lib\ScreenShot\CaptureJPG.cpp" />
     <ClCompile Include="Lib\WebHTML\Browser.cpp" />
     <ClCompile Include="Lib\WebHTML\WebHTML.c">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <ForcedIncludeFiles></ForcedIncludeFiles>
+      <IncludeInUnityFile>false</IncludeInUnityFile>
     </ClCompile>
     <ClCompile Include="Lib\WebHTML\WebHTMLForNewWindow.cpp" />
     <ClCompile Include="Lib\WebHTML\WebManager.cpp" />
@@ -1071,7 +1115,9 @@
     <ClCompile Include="CommonLogic\Market\Market-UserDlgBuy.cpp" />
     <ClCompile Include="CommonLogic\Market\Market.cpp" />
     <ClCompile Include="CommonLogic\TradeOrder\TradeOrder.cpp" />
-    <ClCompile Include="CommonLogic\House\House-Manager.cpp" />
+    <ClCompile Include="CommonLogic\House\House-Manager.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="CommonLogic\House\House.cpp" />
     <ClCompile Include="CommonLogic\LogPrint\LogPrint.cpp" />
     <ClCompile Include="CommonLogic\MagicMgr\MagicBaseObj.cpp" />
@@ -1181,10 +1227,14 @@
     <ClCompile Include="Server\Server-Attack.cpp" />
     <ClCompile Include="Server\Server-BonusTime.cpp" />
     <ClCompile Include="Server\Server-DB.cpp" />
-    <ClCompile Include="Server\Server-GameMaster.cpp" />
+    <ClCompile Include="Server\Server-GameMaster.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\Server-HanAuth.cpp" />
     <ClCompile Include="Server\Server-Network.cpp" />
-    <ClCompile Include="Server\Server.cpp" />
+    <ClCompile Include="Server\Server.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\Rank\Rank.cpp" />
     <ClCompile Include="Server\Candidate\Candidate.cpp" />
     <ClCompile Include="server\Time\time.cpp" />
@@ -1219,7 +1269,9 @@
     <ClCompile Include="Server\Event\GiantRaccoon_Resurrect_Event\GiantRaccoonResurrectEvent.cpp" />
     <ClCompile Include="Server\Event\ContributionEvent_Common\ContributionEvent_Common.cpp" />
     <ClCompile Include="Server\Empire\EmpireManager.cpp" />
-    <ClCompile Include="Server\ChristmasEventManager\GachaManager.cpp" />
+    <ClCompile Include="Server\ChristmasEventManager\GachaManager.cpp">
+      <ObjectFileName>$(IntDir)%(Filename)_alt.obj</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="Server\ArtifactRestoreManager\ArtifactRestoreManager.cpp" />
     <ClCompile Include="Server\ServerEvent\ServerEvent-InstanceMapInfo.cpp" />
     <ClCompile Include="Server\ServerEvent\ServerEvent-Quest.cpp" />
@@ -1276,10 +1328,12 @@
     <ClCompile Include="..\NetworkLib\ITZNetLib\libLZF\lzf_c.c">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <ForcedIncludeFiles></ForcedIncludeFiles>
+      <IncludeInUnityFile>false</IncludeInUnityFile>
     </ClCompile>
     <ClCompile Include="..\NetworkLib\ITZNetLib\libLZF\lzf_d.c">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <ForcedIncludeFiles></ForcedIncludeFiles>
+      <IncludeInUnityFile>false</IncludeInUnityFile>
     </ClCompile>
     <ClCompile Include="..\NLib\NApplicationDirectory.cpp" />
     <ClCompile Include="..\NLib\NBuffer.cpp" />
@@ -1308,7 +1362,9 @@
     <ClCompile Include="Client\Client-Server\Client-BattleRoyal.cpp" />
     <ClCompile Include="Client\Client-Server\Client-BokBulbok.cpp" />
     <ClCompile Include="Client\Client-Server\Client-DailyQuest.cpp" />
-    <ClCompile Include="Client\Client-Server\Client-DailyQuest2.cpp" />
+    <ClCompile Include="Client\Client-Server\Client-DailyQuest2.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Client\Client-Server\Client-DailyQuest3.cpp" />
     <ClCompile Include="Client\Client-Server\Client-DormancyAccount.cpp" />
     <ClCompile Include="Client\Client-Server\Client-Empire.cpp" />
@@ -1379,19 +1435,27 @@
     <ClCompile Include="Server\ServerDB\ServerDB-Mine.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-MofuMofuEvent.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-NPC.cpp" />
-    <ClCompile Include="Server\ServerDB\ServerDB-Person.cpp" />
+    <ClCompile Include="Server\ServerDB\ServerDB-Person.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\ServerDB\ServerDB-PersonalShop.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-PostOffice.cpp" />
-    <ClCompile Include="Server\ServerDB\ServerDB-PVP_League.cpp" />
+    <ClCompile Include="Server\ServerDB\ServerDB-PVP_League.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\ServerDB\ServerDB-RealEstate.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-RealEstateMarket.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-SoulGuard.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-Stock.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-Structure.cpp" />
-    <ClCompile Include="Server\ServerDB\ServerDB-Summon.cpp" />
+    <ClCompile Include="Server\ServerDB\ServerDB-Summon.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\ServerDB\ServerDB-SummonHeroMarket.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-SummonMarket.cpp" />
-    <ClCompile Include="Server\ServerDB\ServerDB-System.cpp" />
+    <ClCompile Include="Server\ServerDB\ServerDB-System.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\ServerDB\ServerDB-SystemReward.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-TradeMerchant.cpp" />
     <ClCompile Include="Server\ServerDB\ServerDB-Village.cpp" />
@@ -1415,7 +1479,9 @@
     <ClCompile Include="Server\Server-Client\Server-Family.cpp" />
     <ClCompile Include="Server\Server-Client\Server-Farming.cpp" />
     <ClCompile Include="Server\Server-Feast.cpp" />
-    <ClCompile Include="Server\Server-Client\Server-Friend.cpp" />
+    <ClCompile Include="Server\Server-Client\Server-Friend.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\Server-Client\Server-Gacha.cpp" />
     <ClCompile Include="Server\Server-Client\Server-GawiBawiBo.cpp" />
     <ClCompile Include="Server\Server-Client\Server-Guild.cpp" />
@@ -1427,7 +1493,9 @@
     <ClCompile Include="server\Server-House.cpp" />
     <ClCompile Include="Server\Server-Client\Server-Hunt.cpp" />
     <ClCompile Include="Server\Server-Item.cpp" />
-    <ClCompile Include="Server\Server-Client\Server-ItemMall.cpp" />
+    <ClCompile Include="Server\Server-Client\Server-ItemMall.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\Server-Client\Server-Land.cpp" />
     <ClCompile Include="Server\Server-Login.cpp" />
     <ClCompile Include="Server\Server-Market.cpp" />
@@ -1440,7 +1508,9 @@
     <ClCompile Include="Server\Server-Client\Server-PartyMatching.cpp" />
     <ClCompile Include="Server\Server-Client\Server-PartyQuest.cpp" />
     <ClCompile Include="Server\Server-Person.cpp" />
-    <ClCompile Include="Server\Server-PersonalShop.cpp" />
+    <ClCompile Include="Server\Server-PersonalShop.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\Server-PostOffice.cpp" />
     <ClCompile Include="Server\Server-Client\Server-PrivateTrade.cpp" />
     <ClCompile Include="Server\Server-Client\Server-RacoonDodgeEvent.cpp" />
@@ -1449,7 +1519,9 @@
     <ClCompile Include="Server\Server-Client\Server-SoulGuard.cpp" />
     <ClCompile Include="Server\Server-Stock.cpp" />
     <ClCompile Include="Server\Server-Structure.cpp" />
-    <ClCompile Include="Server\Server-Summon.cpp" />
+    <ClCompile Include="Server\Server-Summon.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
     <ClCompile Include="Server\Server-SummonHeroMarket.cpp" />
     <ClCompile Include="Server\Server-SummonMarket.cpp" />
     <ClCompile Include="Server\Server-System.cpp" />
