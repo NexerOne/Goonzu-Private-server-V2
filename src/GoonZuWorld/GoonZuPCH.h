@@ -11,6 +11,10 @@
 #ifndef _GOONZUPCH_H
 #define _GOONZUPCH_H
 
+// winsock2.h must come before windows.h (otherwise windows.h pulls in the old
+// winsock.h and the WSA* / overlapped socket APIs used by ITZNetLib vanish).
+// This mirrors NetworkLib/ITZNetLib/ITZBase.h.
+#include <winsock2.h>
 #include <windows.h>
 
 #define STRSAFE_NO_DEPRECATE

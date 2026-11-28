@@ -1011,7 +1011,10 @@
     <ClCompile Include="Lib\EtcTool\EtcTool.cpp" />
     <ClCompile Include="Lib\ScreenShot\CaptureJPG.cpp" />
     <ClCompile Include="Lib\WebHTML\Browser.cpp" />
-    <ClCompile Include="Lib\WebHTML\WebHTML.c" />
+    <ClCompile Include="Lib\WebHTML\WebHTML.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
     <ClCompile Include="Lib\WebHTML\WebHTMLForNewWindow.cpp" />
     <ClCompile Include="Lib\WebHTML\WebManager.cpp" />
     <ClCompile Include="Lib\NGraphics\Graphics.cpp" />
@@ -1270,8 +1273,14 @@
     <ClCompile Include="mapEdit\MapEdit-SelectTerrain.Cpp" />
     <ClCompile Include="mapEdit\mapedit.cpp" />
     <ClCompile Include="mapEdit\MapEdit_Draw\MapEdit_Draw.cpp" />
-    <ClCompile Include="..\NetworkLib\ITZNetLib\libLZF\lzf_c.c" />
-    <ClCompile Include="..\NetworkLib\ITZNetLib\libLZF\lzf_d.c" />
+    <ClCompile Include="..\NetworkLib\ITZNetLib\libLZF\lzf_c.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="..\NetworkLib\ITZNetLib\libLZF\lzf_d.c">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
     <ClCompile Include="..\NLib\NApplicationDirectory.cpp" />
     <ClCompile Include="..\NLib\NBuffer.cpp" />
     <ClCompile Include="..\NLib\NDataLoader.cpp" />
