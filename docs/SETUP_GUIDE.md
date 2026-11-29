@@ -1,0 +1,277 @@
+# Step-by-Step Setup & Reproduction Guide
+
+This guide walks through reproducing the **Luminary: Rise of the GoonZu — Private Server V2** environment from scratch: SQL Server database provisioning, Visual Studio 2022 compilation, game asset wiring, Unified Server Manager setup, LAN client patching, and verification.
+
+Back to overview: [`README.md`](../README.md)
+
+---
+
+## 1. Requirements
+
+### Operating System & Filesystem
+- **Windows 10 / 11 (x64)** or **Windows Server 2019 / 2022**
+- **NTFS** drive for the repository and game assets (required by `mklink /J` NTFS directory junctions in `scripts/sync_gameserver_assets.ps1`)
+- PowerShell 5.1+
+
+### Build Toolchain (for compiling C++ binaries)
+1. **Visual Studio 2022 Build Tools** (or Visual Studio 2022 Community/Professional/Enterprise) with:
+   - Workload: **Desktop development with C++**
+   - Platform Toolset: **`v143`** (`x64/x86` build tools; `scripts/build.ps1` invokes `Hostx64` tools targeting `Win32`)
+   - **Windows 10 / 11 SDK (`10.0`)**
+   - > **Note:** `scripts/build.ps1` expects `MSBuild.exe` at:
+     > `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe`
+     > If you use VS Community/Professional/Enterprise instead of Build Tools, update `$msbuild` on line 15 of [`scripts/build.ps1`](../scripts/build.ps1).
+2. **Microsoft DirectX SDK (June 2010)** installed at the default path:
+   - `C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\`
+   - Required by `GoonZuWorld_Server.vcxproj` and `GoonZuWorld_Client.vcxproj` (`Include` and `Lib\x86` for `ddraw`, `dsound`, `DxErr`, etc.).
+
+### Database Engine
+- **Microsoft SQL Server 2019 or 2022 Express** (default named instance `.\SQLEXPRESS`)
+  - Must have **Mixed Mode Authentication** (SQL Server and Windows Authentication mode) enabled.
+  - **`sqlcmd`** installed and available on `PATH` (used by `scripts/setup_db.ps1` and Server Manager's DB client).
+  - Windows' built-in 32-bit **`SQL Server` ODBC driver** (present by default on Windows; used by the C++ DB managers `AccountDBManager`, `GameDBManager`, and `LogDBManager`).
+
+### Runtime & Tooling
+- **Python 3.10+** (64-bit Windows installer including `python.exe` and `pythonw.exe`).
+  - Uses **Python standard library only** — **no `pip install` or virtual environment required**.
+- **Git for Windows**
+- **Base Luminary: Rise of the GoonZu (Global/English) Client Assets**
+  - The repository contains source code, SQL scripts, and server/manager tooling, **not** copyrighted client assets (`char/`, `Map/`, `Tile/`, `Item/`, `Data/`, `TextMgr/`, `music/`, `Eft/`, `NInterface/`, `quest/`, audio DLLs, etc.).
+  - You must supply an extracted English/Global Luminary client directory as the asset source.
+
+---
+
+## 2. Clone the Repository
+
+```powershell
+git clone https://github.com/NexerOne/Goonzu-Private-server-V2.git
+cd "Goonzu-Private-server-V2"
+```
+
+---
+
+## 3. Configure SQL Server & Provision Databases
+
+### 3.1 Enable Mixed Mode Authentication
+The server binaries and management UI connect using SQL login **`GZServer`**. Ensure your SQL Server Express instance allows SQL Server Authentication:
+
+1. Connect via SSMS (or `sqlcmd -S .\SQLEXPRESS -E`) and enable **SQL Server and Windows Authentication mode** under *Server Properties -> Security*.
+2. Restart the SQL Server service so Mixed Mode takes effect:
+
+```powershell
+Restart-Service "MSSQL`$SQLEXPRESS"
+```
+
+### 3.2 Run the Database Setup Script
+Run [`scripts/setup_db.ps1`](../scripts/setup_db.ps1) from an elevated or Windows-Auth-privileged PowerShell prompt:
+
+```powershell
+.\scripts\setup_db.ps1 -ServerInstance ".\SQLEXPRESS"
+```
+
+This executes the 5 deduplicated scripts under `db/setup/` in order:
+1. `01_create_login_and_dbs.sql` — Creates SQL login `GZServer` (password `um7aZd/`), creates `GZAccountDB`, `GoonzuSpecial01`, and `GameLog` using SQL Server's `InstanceDefaultDataPath` / `InstanceDefaultLogPath`, sets compatibility/ANSI flags, and configures loopback linked servers.
+2. `02_accountdb_schema.sql` — Provisions account tables, cross-DB procedures, and seeds default test accounts:
+   - **`admin`** / **`admin123`** (`GameMasterLevel = 120`)
+   - **`player1`** / **`player123`** (`GameMasterLevel = 0`)
+3. `03_gamedb_schema.sql` — Provisions world tables, indexes, and stored procedures in `GoonzuSpecial01`.
+4. `04_gamedb_seed.sql` — Seeds initial game time and `tbl_System` baseline rows.
+5. `05_logdb_schema.sql` — Provisions logging tables and `rsp_LogInsert` in `GameLog`.
+
+The script finishes by printing table/procedure counts for all 3 databases and verifying `GZServer` SQL login connectivity on each database.
+
+> **Security Note:** If you expose this server beyond a private LAN/test machine, change the `GZServer` SQL password (in SQL Server, `runtime/MasterServer/serverinfo.txt`, `runtime/LogDBManager/Setting.ini`, and `tools/server_manager/config.py`) and change the default `admin` / `player1` passwords via Server Manager or SQL.
+
+---
+
+## 4. Build All Server Binaries, Client & Launcher
+
+Run the build script from the repository root:
+
+```powershell
+.\scripts\build.ps1 -Only All
+```
+
+This compiles in **`Release|Win32`** using `PreferredToolArchitecture=x64` and Unity builds, outputting executables and `.pdb` symbol files directly into:
+- `runtime/ServerAgent/ServerAgent.exe`
+- `runtime/MasterServer/MasterServer.exe`
+- `runtime/LogDBManager/LogDBManager.exe`
+- `runtime/AccountDBManager/AccountDBManager.exe`
+- `runtime/GameDBManager/GameDBManager.exe`
+- `runtime/AuthServer/AuthServer.exe`
+- `runtime/FrontServer/FrontServer.exe`
+- `runtime/GameServer/Goonzu_Server.exe`
+- `runtime/Client/Goonzu_Client.exe`
+- `tools/launcher/LuminaryLauncher.exe`
+
+### Targeted & Fast Rebuilds (During Development)
+Once static libraries are built once, you can rebuild individual components in seconds/minutes instead of rebuilding the full solution:
+
+```powershell
+# Fast incremental GameServer rebuild
+.\scripts\build.ps1 -Only GameServer -Fast
+
+# Standalone English Client only
+.\scripts\build.ps1 -Only Client -Fast
+
+# Win32 Launcher only
+.\scripts\build.ps1 -Only Launcher
+
+# Individual server daemons
+.\scripts\build.ps1 -Only GameDB -Fast
+.\scripts\build.ps1 -Only Front -Fast
+.\scripts\build.ps1 -Only Auth -Fast
+.\scripts\build.ps1 -Only Master -Fast
+
+# Build entire solution without Unity batching or force clean rebuild
+.\scripts\build.ps1 -Only All -NoUnity
+.\scripts\build.ps1 -Only All -Rebuild
+```
+
+Valid `-Only` values: `All`, `Server`, `GameServer`, `Client`, `Launcher`, `GameDB`, `Front`, `Auth`, `Master`. Valid `-Configuration` values: `Release` (default), `Debug`.
+
+---
+
+## 5. Sync Game Assets into `runtime\GameServer`
+
+`GameServer` reads maps, item definitions, quest files, monster/NPC data, text managers, and `.dat` configuration files from its working directory. Link your base English Luminary client assets into `runtime/GameServer/`:
+
+```powershell
+.\scripts\sync_gameserver_assets.ps1 -ClientDir "C:\Path\To\Base_Luminary_Client"
+```
+
+What this script does:
+1. Creates NTFS directory junctions (`mklink /J`) for 35 read-only asset folders (`Activity`, `Data`, `HuntMapInfo`, `Item`, `Map`, `NPCGroup`, `quest`, `TextMgr`, `Tile`, etc.).
+2. Copies `Config/` as an isolated writable folder (so `LiveTelemetry.json` and server logs stay separate from your client folder).
+3. Copies required root files and DLLs (`Config.Dat`, `LevelUpExp.dat`, `LevelUpFame.dat`, `servicearea.txt`, `SkillLevelUpExp.dat`, `Version.dat`, `ijl15.dll`, `ogg.dll`, `OpenAL32.dll`, `vorbis.dll`, `vorbisfile.dll`).
+4. Copies tracked `runtime/GameServer/gamemode_server.dat` to `runtime/GameServer/GameMode.dat` (ensuring `GameServer` boots in server mode rather than client mode).
+5. Ensures `ServerData/`, `ServerData/KingGuri/KingGuriInfo.txt`, `ServerData/War/BlackWarInfo.txt`, and `Statistics/` exist.
+
+> **Box Drop Tables:** If you maintain custom box drop definitions under `runtime/GameServer/ServerData/Box/<ItemUnique>.txt` or updated `Data/BoxUnique.txt`, `Data/GachaBox.txt`, and `TextMgr/TextMgr_Item_ENG.ntx`, make sure matching client-side `Data/` and `TextMgr/` files are present in your client folder (or staged in `patch_files/`).
+
+---
+
+## 6. Start the Unified Server Manager & Configure Networking
+
+### 6.1 Launch Server Manager
+Double-click [`ServerManager.bat`](../ServerManager.bat) or run from PowerShell:
+
+```powershell
+python -m tools.server_manager --open
+```
+
+- Dashboard UI: **`http://127.0.0.1:9090`**
+- LAN Client Patch Server: **`http://0.0.0.0:8080`** (starts automatically with Server Manager)
+
+### 6.2 Sync IPs & Executable Paths
+1. Open the **Config & Network** tab in Server Manager.
+2. Enter your network addresses and click **Sync IPs & Paths**:
+   - **Localhost-only testing (client on the same PC):**
+     - `Public IP`: `127.0.0.1`
+     - `Private IP`: `127.0.0.1`
+     - `DB IP`: `.\SQLEXPRESS`
+   - **LAN / VM testing (clients on other PCs on your network):**
+     - `Public IP`: your server host's LAN IPv4 address (e.g., `192.168.1.14`)
+     - `Private IP`: `127.0.0.1`
+     - `DB IP`: `.\SQLEXPRESS`
+
+> **Why `PublicIP` matters:** `MasterServer` gives `FrontServer` the `PublicIP` from `runtime/MasterServer/serverinfo.txt`. Remote clients connect to `FrontServer` on port `5700`, retrieve the world list, and then connect to the returned `PublicIP:4010` (`GameServer`). If `PublicIP` is `127.0.0.1`, remote LAN clients will try to connect to `127.0.0.1:4010` on their own machine and fail to reach character selection.
+
+This action automatically updates `ExecFile` paths in `runtime/MasterServer/serverinfo.txt` to match your clone location and aligns `runtime/LogDBManager/Setting.ini`.
+
+### 6.3 Open Windows Firewall Ports (Required for LAN Clients)
+Run in an elevated PowerShell prompt on the server machine:
+
+```powershell
+New-NetFirewallRule -DisplayName "Luminary FrontServer (5700)" -Direction Inbound -Protocol TCP -LocalPort 5700 -Action Allow
+New-NetFirewallRule -DisplayName "Luminary GameServer (4010)"  -Direction Inbound -Protocol TCP -LocalPort 4010 -Action Allow
+New-NetFirewallRule -DisplayName "Luminary PatchServer (8080)" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
+```
+
+---
+
+## 7. Start & Verify the 8-Service Cluster
+
+1. In Server Manager (`http://127.0.0.1:9090`), open **Dashboard** and click **Start Cluster** (or run `Invoke-RestMethod -Uri "http://127.0.0.1:9090/api/cluster/start" -Method Post -Body "{}" -ContentType "application/json"`).
+2. Wait ~20–30 seconds for tiered startup and DB initialization.
+3. Verify health in PowerShell:
+
+```powershell
+# Check 8/8 services are RUNNING and DB health is reachable
+Invoke-RestMethod "http://127.0.0.1:9090/api/status" | Select-Object cluster_state, running_count, total_count
+
+# Check GameServer live telemetry (wait for db_init_complete: true and maintenance_state: 0)
+Get-Content ".\runtime\GameServer\Config\LiveTelemetry.json"
+
+# Confirm FrontServer (5700) and GameServer (4010) are listening
+Get-NetTCPConnection -State Listen -LocalPort 5700,4010 | Select-Object LocalAddress, LocalPort, OwningProcess
+```
+
+Expected healthy state:
+- `cluster_state: "ONLINE"`, `running_count: 8`, `total_count: 8`
+- `LiveTelemetry.json`: `db_init_complete: true`, `maintenance_state: 0`, `front_connected: true`, `auth_connected: true`, `db_connected: true`, `fps > 0`
+- Zero crash dumps in `runtime/*/CrashDumps/`
+
+### Optional: Run the Server Manager Unit Tests
+
+```powershell
+python -m unittest tools/server_manager/tests/test_manager.py
+```
+
+---
+
+## 8. Prepare the Standalone Client & LAN Patching
+
+### 8.1 Initial Client Folder Setup
+Create a playable client folder (for local play or zipping to testers):
+1. Start with a copy of your base English Luminary client assets.
+2. Copy the built standalone client and launcher into the root of that folder:
+   - `runtime\Client\Goonzu_Client.exe` -> `<ClientFolder>\Goonzu_Client.exe`
+   - `tools\launcher\LuminaryLauncher.exe` -> `<ClientFolder>\LuminaryLauncher.exe`
+3. Create `<ClientFolder>\launcher.ini`:
+
+```ini
+[Server]
+ServerIP=192.168.1.14
+PatchURL=http://192.168.1.14:8080/patch/manifest.json
+GameExe=Goonzu_Client.exe
+Windowed=1
+```
+*(Replace `192.168.1.14` with `127.0.0.1` for local play or your server's LAN IP.)*
+
+### 8.2 Distributing Incremental Updates via `patch_files/`
+Whenever you rebuild `Goonzu_Client.exe` or edit client data/text files:
+1. Copy changed files preserving relative paths into `patch_files/` inside the repo (for example: `patch_files\Goonzu_Client.exe`, `patch_files\TextMgr\TextMgr_Item_ENG.ntx`, `patch_files\NPCGroup\npcserverreward606.txt`).
+2. In Server Manager -> **Config & Network**, click **Rebuild Patch Manifest** (or `POST http://127.0.0.1:9090/api/patch/rebuild`).
+3. Verify `http://<SERVER_IP>:8080/patch/manifest.json` returns HTTP 200 with updated SHA-256 hashes and the `delete_files` cleanup list.
+
+### 8.3 Launch & Log In
+1. Always run **`LuminaryLauncher.exe`** (do not launch `Goonzu_Client.exe` directly unless `ServerIP.dat` already points to your server).
+2. Click **Update & Play**. The launcher verifies/downloads changed files via SHA-256, removes any legacy Valofe/Steam files listed in `delete_files`, writes `ServerIP.dat` (24-byte NCR encrypted format) and `fullscreen.txt`, and launches `Goonzu_Client.exe`.
+3. Log in with a seeded account (`admin` / `admin123` or `player1` / `player123`), select **Global**, create your character, and enter the world.
+
+---
+
+## 9. Using the Server Manager
+
+- **Dashboard:** Cluster start/stop/restart, graceful shutdown/cancel, live FPS/NPC/player telemetry, online player kick/ban.
+- **Services & Logs:** Per-service status/PID/CPU/RAM/ports and unified real-time log viewer with clear/download.
+- **Events & Schedule:** Trigger **Dark Army**, **Bonus Hunting EXP**, and **Bonus Manufacture EXP** immediately or save the automated **3x/day schedule** (`tools/server_manager/event_schedule.json`).
+- **Admin & GM:** Broadcast announcements, toggle maintenance, run verified GM commands, give items (`/giveitem` with grade, element 1–10, and warranty removal), wipe inventories (`/wipeinv`), and skip a quest step with rewards (`/questskip`).
+- **NPC Shops:** Inspect and add/remove items sold by system NPC merchants.
+- **Database & Accounts:** Inspect SQL health, search accounts/characters, reset account passwords, and inspect character inventories.
+- **Config & Network:** Sync IPs/paths across configs, edit config files (`serverinfo.txt`, `versioninfo.txt`, `accessip.txt`, `Setting.ini`, `PatchInfo.txt`), and rebuild the LAN patch manifest.
+
+---
+
+## 10. Troubleshooting
+
+| Symptom | Likely Cause | Fix |
+|---|---|---|
+| Login & World list work, but selecting **Global** never reaches Character Selection (especially from another PC) | `serverinfo.txt` has `PublicIP = 127.0.0.1` instead of the host's LAN IP, or firewall blocks port `4010` | Set **Public IP** to your server LAN IP in **Config & Network -> Sync IPs & Paths**, restart the cluster, and allow TCP `4010` in Windows Firewall. |
+| World Selection works, but Character Selection / entering world fails or disconnects after a rebuild | Client PC is running an outdated `Goonzu_Client.exe` (struct/constant mismatch such as `MAX_TRANSFORM_CHAR`) | Stage the new `Goonzu_Client.exe` into `patch_files/`, rebuild the manifest, and launch via `LuminaryLauncher.exe` -> **Update & Play**. |
+| `AccountDBManager` / `GameDBManager` / `LogDBManager` fails to connect to SQL | SQL Server Mixed Mode Authentication is disabled, `.\SQLEXPRESS` is stopped, or `db/setup` wasn't run | Enable Mixed Mode Auth, restart `MSSQL$SQLEXPRESS`, and re-run `.\scripts\setup_db.ps1`. |
+| `scripts/build.ps1` says `MSBuild.exe not found` | Using VS 2022 Community/Pro/Enterprise instead of VS Build Tools | Update `$msbuild` path on line 15 of [`scripts/build.ps1`](../scripts/build.ps1). |
+| Compiler/linker errors on `ddraw.h`, `dsound.h`, or `DxErr.lib` | Missing DirectX SDK (June 2010) | Install Microsoft DirectX SDK (June 2010) to `C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\`. |
+| A service exits unexpectedly | Runtime exception | Check `runtime/logs/<Service>.log` and the symbolicated stack trace in `runtime/<Service>/CrashDumps/*.crash.txt`. |
+| Garbled Korean comments or failed edits when contributing C++ code | Legacy `.cpp`/`.h` files saved as UTF-8 instead of CP949 | Edit legacy `src/GoonZuWorld/` and `src/DBManager/` files preserving **CP949 + CRLF** encoding. |
