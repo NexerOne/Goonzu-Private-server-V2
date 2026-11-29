@@ -455,6 +455,19 @@
                 <span>Remove Warranty Period</span>
                 <small class="muted" id="give-item-warranty-hint" style="display:block;">No default warranty on item</small>
               </label>
+              <label>Element Type
+                <select id="give-item-element" disabled>
+                  <option value="none">None</option>
+                  <option value="fire">Fire</option>
+                  <option value="water">Water</option>
+                  <option value="wind">Wind</option>
+                  <option value="earth">Earth</option>
+                </select>
+                <small class="muted" id="give-item-element-hint">Not applicable</small>
+              </label>
+              <label>Element Rank (1-10)
+                <input type="number" id="give-item-element-level" value="1" min="1" max="10" disabled>
+              </label>
             </div>
             <div class="form-row-inline">
               <input type="text" id="give-item-search" placeholder="Search English item by name or ID (e.g. sword, ginseng, 24000)...">

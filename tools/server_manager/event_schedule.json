@@ -1,0 +1,31 @@
+{
+  "dark_army": {
+    "enabled": true,
+    "times": [
+      "12:00",
+      "18:00",
+      "22:00"
+    ],
+    "duration_min": 30
+  },
+  "hunt_exp": {
+    "enabled": true,
+    "times": [
+      "13:00",
+      "19:00",
+      "23:00"
+    ],
+    "duration_min": 60,
+    "bonus_pct": 200
+  },
+  "manu_exp": {
+    "enabled": true,
+    "times": [
+      "14:00",
+      "20:00",
+      "00:00"
+    ],
+    "duration_min": 60,
+    "bonus_pct": 200
+  }
+}

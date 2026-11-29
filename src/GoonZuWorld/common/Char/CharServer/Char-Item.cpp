@@ -2824,7 +2824,7 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 
 				if( itemunique == ITEMUNIQUE(2775) )	// 현실시간  7일 =  7 * 24 = 168시간  30 * 168 =  5040 시간 
 					usetime  = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 5040 ;
-				else if( itemunique == ITEMUNIQUE(2778) )	// 현실시간 15일 = 30 * 24 = 720 /2 시간  30 * 720 = 21600/2 시간 
+				else if( itemunique == ITEMUNIQUE(2778) || itemunique == ITEMUNIQUE(2806) )	// 현실시간 15일 = 30 * 24 = 720 /2 시간  30 * 720 = 21600/2 시간 
 					usetime  = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + (21600/2) ;
 				else if( itemunique == ITEMUNIQUE(2780) )	// 현실시간 30일 = 30 * 24 = 720시간  30 * 720 = 21600 시간 
 					usetime  = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 21600 ;
@@ -2863,7 +2863,7 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 					usetime  = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 5040 ;
 				else if( itemunique == ITEMUNIQUE(2760) )	// 현실시간 30일 = 30 * 24 = 720시간  30 * 720 = 21600 시간 
 					usetime  = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 21600 ;
-				else if( itemunique == ITEMUNIQUE(2761) )	// 현실시간 30일 = 30 * 24 = 720시간  30 * 720 = 21600 시간
+				else if( itemunique == ITEMUNIQUE(2761) || itemunique == ITEMUNIQUE(2827) )	// 현실시간 30일 = 30 * 24 = 720시간  30 * 720 = 21600 시간
 					usetime  = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 21600 ;
 				else if( itemunique == ITEMUNIQUE(2798) )	// GoonzuEvent Item (ITEMUNIQUE(2757)와 같은 기능을 한다.)
 					usetime  = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 720 ;
@@ -2909,8 +2909,10 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 				//if ( pclCI->clBI.clBufInfo.IsHaveBuf( BUF_NOFIRSTATTACK) )	return false ;
 
 				SI32 usetime = 0;
-				if( ITEMUNIQUE(2792) == clitem.siUnique )
-					usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 21600 ;		//21600 30일 시간.
+				if( ITEMUNIQUE(2792) == clitem.siUnique || ITEMUNIQUE(2831) == clitem.siUnique )
+					usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 21600 ;
+				else if( ITEMUNIQUE(2797) == clitem.siUnique )
+					usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 720 ;
 				else
 					usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 24 ;			// 현실시간 48분.
 
@@ -3623,6 +3625,147 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 				}
 			}
 
+
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_CHOCOLATE_EGG )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 30;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_FOURLEAF, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_FOURLEAF, 300, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_THREELEAF )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 24;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_FOURLEAF, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_FOURLEAF, 150, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft >= HEALEFT_SUPEREXPUP_200 &&
+					  pclItemManager->pclItemInfo[ref]->siHealEft <= HEALEFT_SUPEREXPUP_500 )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				static const SI16 c_SuperExpPct[] = { 220, 250, 270, 300, 320, 350, 370, 400, 450, 500 };
+				SI32 idx = pclItemManager->pclItemInfo[ref]->siHealEft - HEALEFT_SUPEREXPUP_200;
+				SI16 pct = c_SuperExpPct[idx];
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 5040;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_SUPEREXPUP, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_SUPEREXPUP, pct, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_CHOCOLATE_BUNNY )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 5040;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_ATTACKUP30, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_ATTACKUP30, 30, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_GOONZU_SPIRIT ||
+					  pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_DIVINE_SEED )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 720;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_SUPEREXPUP, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_SUPEREXPUP, 200, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_ENCHANTATTACK_UP )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 24;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_ATTACKUP, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_ATTACKUP, 30, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_FAMALY_EXPUP )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 24;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_EXP_UP, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_EXP_UP, 20, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_ETCSKILL_UP )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				SI32 addH = (clitem.siUnique == ITEMUNIQUE(2810)) ? 21600 : ((clitem.siUnique == ITEMUNIQUE(2809)) ? 5040 : 720);
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + addH;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_MAKEEXPUP, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_MAKEEXPUP, 50, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_HORSNEWWINGS )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 24;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_SPEEDUP, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_SPEEDUP, 0, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			else if ( pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_MARSHMALLOW_COONIE ||
+					  pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_EASTER_FORTUNE_COOKIE ||
+					  pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_JELLY_BEANS ||
+					  pclItemManager->pclItemInfo[ref]->siHealEft == HEALEFT_GUMMY_BEARS )
+			{
+				if ( itempos <= 0 || itempos >= MAX_ITEM_PER_PERSON ) return false;
+				SI32 usetime = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 24;
+				SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_HAPPYBEAN, false );
+				if ( index > -1 )
+				{
+					stBuf addBuf(BUF_HAPPYBEAN, 0, usetime);
+					AddBufThroughDB( index, &addBuf, true, itempos, &clitem );
+				}
+				return false;
+			}
+			if ( pclItemManager->pclItemInfo[ref]->siHealEft == 0 &&
+				 clitem.GetLife(pclClient->pclItemManager) == 0 &&
+				 clitem.GetMana(pclClient->pclItemManager) == 0 &&
+				 clitem.GetDisease(pclClient->pclItemManager) == 0 &&
+				 pclItemManager->pclItemInfo[ref]->siOrg1Penalty == 0 &&
+				 pclItemManager->pclItemInfo[ref]->siOrg2Penalty == 0 &&
+				 pclItemManager->pclItemInfo[ref]->siOrg3Penalty == 0 &&
+				 pclItemManager->pclItemInfo[ref]->siOrg4Penalty == 0 )
+			{
+				return false;
+			}
 
 			cltCharServer* pcltargetchar = NULL; 
 			if(pclItemManager->pclItemInfo[ref]->siAdapt == ADAPT_SUMMON)
@@ -6538,7 +6681,7 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 			//====================================================================
 
 			//------------------------------------------------------------------------------------------------------
-			if ( (pclClient->m_pclBoxItemMgr) && (TRUE == pclClient->m_pclBoxItemMgr->IsNormalBoxItem(clitem.siUnique)) )
+			if ( (pclClient->m_pclBoxItemMgr) && (TRUE == pclClient->m_pclBoxItemMgr->HasBoxDropTable(clitem.siUnique)) )
 			{
 				if ( false == IsBlankInv(1, INVMODE_ALL) )
 				{
@@ -8394,6 +8537,11 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 				siOutItemCount++;
 			}
 
+			if ( siOutItemCount <= 0 )
+			{
+				((cltServer*)pclClient)->SendServerResponseMsg(0, SRVAL_TREASUREBOX_FAILEDOPEN_NODATA, 0, 0, GetID());
+				return false;
+			}
 			// 인벤토리 빈 공간 체크
 			if( IsBlankInv(siOutItemCount,INVMODE_ALL) == false )
 			{

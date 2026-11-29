@@ -1784,6 +1784,12 @@ void CNNewInventory::UseItem( SI16 Pos )
 		pclclient->SetMsgBox( &MsgBox, TempBuffer, Size );
 	}
 	// 박스 아이템의 경우 여기에서 체크 후 사용가능한지 판단
+	else if ( (pclClient->m_pclBoxItemMgr) && (TRUE == pclClient->m_pclBoxItemMgr->IsSelectBoxItem(m_pclInventoryItem[ Pos ].siUnique)) )
+	{
+		if ( pclclient->m_pDialog[NHALLOWEENSPIRITBOX_DLG] == NULL )
+			pclclient->CreateInterface(NHALLOWEENSPIRITBOX_DLG);
+		((NHalloweenSpiritBoxDlg*)pclclient->m_pDialog[NHALLOWEENSPIRITBOX_DLG])->SetSpritItmeUnique( m_pclInventoryItem[ Pos ].siUnique );
+	}
 	else if ( (pclClient->m_pclBoxItemMgr) && (TRUE == pclClient->m_pclBoxItemMgr->IsNormalBoxItem(m_pclInventoryItem[ Pos ].siUnique)) )
 	{
 		if ( !pclclient->m_pDialog[ NTREASUREBOX_DLG ] )

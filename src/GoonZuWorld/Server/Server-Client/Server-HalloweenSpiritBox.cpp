@@ -34,10 +34,19 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HALLOWEENSPIRITBOX_OK(cltMsg* pclMsg, SI32
 
 	// 아이템 타입 검사 
 
-	SI32 siItemType_Box = pclItemManager->GetItemType( pclInfo->m_siDelItemUinque )		;		// 해당 아이템 타입을 가지고 온다
-	SI32 siItemType_Sprit = pclItemManager->GetItemType( pclInfo->m_siAddItemUinque )	;	
-
-	if ( siItemType_Box != ITEMTYPE_BOX || siItemType_Sprit != ITEMTYPE_PREMIUM )	return	;	// 해당 아이템 타입이 박스가 아니거나 프리미엄이 아니면 리턴 
+	SI32 siOpt1 = 0, siOpt2 = 0;
+	SI32 siItemType_Box = pclItemManager->GetItemType( pclInfo->m_siDelItemUinque );
+	if ( siItemType_Box != ITEMTYPE_BOX ) return;
+	if ( m_pclBoxItemMgr && m_pclBoxItemMgr->GetSelectBoxItems(pclInfo->m_siDelItemUinque, &siOpt1, &siOpt2) )
+	{
+		if ( pclInfo->m_siAddItemUinque != siOpt1 && pclInfo->m_siAddItemUinque != siOpt2 ) return;
+	}
+	else
+	{
+		if ( pclItemManager->GetItemType(pclInfo->m_siAddItemUinque) != ITEMTYPE_PREMIUM ) return;
+	}
+	SI32 siAddRef = pclItemManager->FindItemRefFromUnique( pclInfo->m_siAddItemUinque );
+	if ( siAddRef <= 0 ) return;
 
 	// DB로 '상자 열기' 요청
 
@@ -52,7 +61,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HALLOWEENSPIRITBOX_OK(cltMsg* pclMsg, SI32
 
 	cltItem clAddItem;
 	SI16	brareswitch		= 0;
-	UI08	uiDateUseDay	= 0;
+	UI08	uiDateUseDay	= pclItemManager->pclItemInfo[siAddRef]->clItem.uiDateUseDay;
 	pclItemManager->MakeRandItemUnique(pclInfo->m_siAddItemUinque, &clAddItem, 0, 0, &brareswitch, 0, 0, 0, 0, 0, uiDateUseDay);
 
 

@@ -1105,6 +1105,16 @@ void cltClient::OperateByServerResponseValueGlobal(const cltServerResponseValue*
 		}
 		break;
 
+	case SRVAL_TREASUREBOX_FAILEDOPEN_NODATA:
+		{
+			if ( m_pDialog[NTREASUREBOX_DLG] )
+			{
+				pclClient->PushEffect( constEffectFailure, 0, 0 );
+				((CNTreasureBoxDlg*)m_pDialog[NTREASUREBOX_DLG])->SetErrorText(TEXT("This box cannot be opened (no drop table)."));
+			}
+		}
+		break;
+
 	case SRVAL_TREASUREBOX_FAILEDOPEN_FULLINVEN:
 		{
 			TCHAR *pText = GetTxtFromMgr(6634);

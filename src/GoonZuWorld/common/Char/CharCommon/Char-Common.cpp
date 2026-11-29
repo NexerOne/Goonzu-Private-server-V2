@@ -4495,6 +4495,11 @@ bool cltCharCommon::CanTransFormAttackType(SI32 siCharKind)
 	case ATTACKTYPE_CATRANGE:		// 고양이( 원거리 )
 	case ATTACKTYPE_FAIRYRANGE:		// 요정스피릿(여)
 	case ATTACKTYPE_SNOWQUEEN:		// 가챠 - 12월 스피릿 상자	눈의 여왕 사스콰치
+	case ATTACKTYPE_VEGA:
+	case ATTACKTYPE_MINICERBERUS:
+	case ATTACKTYPE_VALKYRIELONG:
+	case ATTACKTYPE_Mgirl:
+	case ATTACKTYPE_Baby_Melee:
 		{
 			switch(siCharAttackType)
 			{
@@ -4521,146 +4526,98 @@ bool cltCharCommon::CanTransFormAttackType(SI32 siCharKind)
 }
 
 
+struct stTransformSpiritMap { const char* szKind; SI32 siItemUnique; };
+static const stTransformSpiritMap s_TransformSpiritMap[] = {
+	{ "KIND_ONDAL", 13612 },
+	{ "KIND_PYEONGGANG", 13613 },
+	{ "KIND_NINJAMAN", 13615 },
+	{ "KIND_NINJAGIRL", 13616 },
+	{ "KIND_CATRANGE", 13623 },
+	{ "KIND_CATMELEE", 13624 },
+	{ "KIND_HALLOWEENPUMPKIN", 13626 },
+	{ "KIND_HALLOWEENGHOST", 13627 },
+	{ "KIND_CHRISTMASRANGE", 13632 },
+	{ "KIND_CHRISTMASMELEE", 13633 },
+	{ "KIND_FIGHTINGMENMELEE", 13641 },
+	{ "KIND_FIGHTINGMENRANGE", 13642 },
+	{ "KIND_FAIRYMELEE", 13652 },
+	{ "KIND_FAIRYRANGE", 13653 },
+	{ "KIND_ICEMELEE", 13656 },
+	{ "KIND_ICERANGE", 13657 },
+	{ "KIND_ALTAIR", 13669 },
+	{ "KIND_VEGA", 13670 },
+	{ "KIND_MINIFROZENQUEEN", 13675 },
+	{ "KIND_MINICERBERUS", 13676 },
+	{ "KIND_VALKYRIESHORT", 13688 },
+	{ "KIND_VALKYRIELONG", 13689 },
+	{ "KIND_M_GirlMelee", 13697 },
+	{ "KIND_M_GirlRange", 13698 },
+	{ "KIND_Baby_Melee", 13704 },
+	{ "KIND_Baby_Range", 13705 },
+	{ "KIND_Elves_Melee", 13712 },
+	{ "KIND_Elves_Range", 13713 },
+	{ "KIND_Beastmaster_Melee", 13730 },
+	{ "KIND_Beastmaster_Range", 13731 },
+	{ "KIND_Nightmare_Melee", 14100 },
+	{ "KIND_Nightmare_Range", 14101 },
+	{ "KIND_Bear_Melee", 13763 },
+	{ "KIND_Bee_Range", 13764 },
+	{ "KIND_Catpenguin_Melee", 13786 },
+	{ "KIND_Catpenguin_Range", 13787 },
+	{ "KIND_RabbitSanta_Melee", 13791 },
+	{ "KIND_BearSanta_Range", 13792 },
+	{ "KIND_Knight_Melee", 13798 },
+	{ "KIND_Gunner_Range", 13799 },
+	{ "KIND_Skeleton_Melee", 13805 },
+	{ "KIND_Skeleton_Range", 13806 },
+	{ "KIND_Naga_Spear_Melee", 13809 },
+	{ "KIND_Naga_Bow_Range", 13810 },
+	{ "KIND_Mant_Melee", 13820 },
+	{ "KIND_Scylla_Range", 13821 },
+	{ "KIND_Elite_Mant_Melee", 13822 },
+	{ "KIND_Elite_Scylla_Range", 13823 },
+	{ "KIND_Eiyuu_Melee", 13842 },
+	{ "KIND_Eiyuu_Range", 13843 },
+	{ "KIND_Doc_Raccoonie", 20230 },
+	{ "KIND_Smokey_Raccoonies", 20231 },
+	{ "KIND_KingArthur_Melee", 13861 },
+	{ "KIND_KingArthur_Range", 13862 },
+	{ "KIND_SunWuKong_Melee", 20302 },
+	{ "KIND_SunWuKong_Range", 20303 },
+	{ "KIND_Galahad_Melee", 20413 },
+	{ "KIND_Galahad_Range", 20414 },
+	{ "KIND_JOAN", 20422 },
+	{ "KIND_NAPOLEON", 20423 },
+	{ "KIND_VERGIL", 20424 },
+	{ "KIND_DANTE", 20425 },
+	{ "KIND_GALE_RANGE", 28314 },
+	{ "KIND_HUNTER_MELEE", 28315 },
+	{ "KIND_CAVINE_RANGE", 28318 },
+	{ "KIND_BLACKTIGER_MELEE", 28319 },
+	{ "KIND_MOONRABBITMAN", 28320 },
+	{ "KIND_MOONRABBITWOMAN", 28321 },
+	{ "KIND_GRZOMMAN", 28322 },
+	{ "KIND_GRZOMWMAN", 28323 },
+};
+
 SI32 cltCharCommon::GetItemUniqueFromCharKind(SI32 siCharKind)
 {
-	if( siCharKind == pclClient->GetUniqueFromHash("KIND_ONDAL") )
+	const SI32 nCount = (SI32)(sizeof(s_TransformSpiritMap) / sizeof(s_TransformSpiritMap[0]));
+	for (SI32 i = 0; i < nCount; ++i)
 	{
-		return ITEMUNIQUE(13612);
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_PYEONGGANG") )
-	{
-		return ITEMUNIQUE(13613);
-	}
-	//KHY - 0124 - 가챠레어- 닌자 변신 아이템.
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_NINJAMAN") ) // 닌자 남  - 원
-	{
-		return ITEMUNIQUE(13615);
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_NINJAGIRL") ) //  닌자  여  - 근거리
-	{
-		return ITEMUNIQUE(13616 );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_CATRANGE") ) // 고양이 변신  - 원거리.
-	{
-		return ITEMUNIQUE(13623);
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_CATMELEE") ) // 고양이 변신  - 근거리.
-	{
-		return ITEMUNIQUE(13624 );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENPUMPKIN") ) // 할로윈 변신  - 근거리.
-	{
-		return ITEMUNIQUE( 13626 );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENGHOST") )  // 할로윈 변신  - 원거리
-	{
-		return ITEMUNIQUE( 13627 );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_CHRISTMASMELEE") )  // 크리스마스 근거리변신
-	{
-		return ITEMUNIQUE( 13633 );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_CHRISTMASRANGE") )  // 크리스마스 원거리변신 - 진저브래드맨
-	{
-		return ITEMUNIQUE( 13632 );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENMELEE") )	// 검사스피릿(여) - 근거리
-	{
-		return ITEMUNIQUE( 13641 );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENRANGE") )	// 거너스피릿(남) - 원거리
-	{
-		return ITEMUNIQUE( 13642 );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_FAIRYMELEE") )	//  요정스피릿(남) - 근거리 (임시:검사스피릿(여) - 근거리)
-	{
-		return ITEMUNIQUE( 13652 );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_FAIRYRANGE") )	// 요정스피릿(여) - 근거리 (임시:거너스피릿(남) - 원거리)
-	{
-		return ITEMUNIQUE( 13653 );
-	}
-	// 가챠 - 12월 스피릿 상자	눈의 여왕 사스콰치
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_ICERANGE") )		//  눈의 여왕	-	( 원거리)
-	{
-		return ITEMUNIQUE( 13657  );
-	}
-	else if( siCharKind == pclClient->GetUniqueFromHash("KIND_ICEMELEE") )	// 서스콰치	-	(근거리)
-	{
-		return ITEMUNIQUE( 13656  );
+		if (siCharKind == pclClient->GetUniqueFromHash(const_cast<TCHAR*>(s_TransformSpiritMap[i].szKind)))
+			return ITEMUNIQUE(s_TransformSpiritMap[i].siItemUnique);
 	}
 	return 0;
 }
 
 SI32 cltCharCommon::GetCharKindFromItemUnique(SI32 siItemUnique)
 {
-	if( siItemUnique == ITEMUNIQUE(13612) )
+	const SI32 nCount = (SI32)(sizeof(s_TransformSpiritMap) / sizeof(s_TransformSpiritMap[0]));
+	for (SI32 i = 0; i < nCount; ++i)
 	{
-		return pclClient->GetUniqueFromHash("KIND_ONDAL");
-	}
-	else if( siItemUnique == ITEMUNIQUE(13613) )
-	{
-		return pclClient->GetUniqueFromHash("KIND_PYEONGGANG");
-	}
-	//KHY - 0124 - 가챠레어- 닌자 변신 아이템.
-	else if( siItemUnique == ITEMUNIQUE(13615) )
-	{
-		return pclClient->GetUniqueFromHash("KIND_NINJAMAN");
-	}
-	else if( siItemUnique == ITEMUNIQUE(13616) )
-	{
-		return pclClient->GetUniqueFromHash("KIND_NINJAGIRL");
-	}
-	else if( siItemUnique == ITEMUNIQUE(13623) ) // 고양이 변신  - 원거리.
-	{
-		return pclClient->GetUniqueFromHash("KIND_CATRANGE");
-	}
-	else if( siItemUnique == ITEMUNIQUE(13624) ) // 고양이 변신  - 근거리.
-	{
-		return pclClient->GetUniqueFromHash("KIND_CATMELEE");
-	}
-	else if( siItemUnique == ITEMUNIQUE( 13626 ) )  // [진성] 호박상자. 할로윈 변신  - 근거리.
-	{
-		return pclClient->GetUniqueFromHash("KIND_HALLOWEENPUMPKIN");
-	}
-	else if( siItemUnique == ITEMUNIQUE( 13627 ) )  // [진성] 호박상자. 할로윈 변신  - 원거리
-	{
-		return pclClient->GetUniqueFromHash("KIND_HALLOWEENGHOST");
-	}
-	else if( siItemUnique == ITEMUNIQUE( 13633 ) )  // 크리스마스 근거리변신
-	{
-		return pclClient->GetUniqueFromHash("KIND_CHRISTMASMELEE");
-	}
-	else if( siItemUnique == ITEMUNIQUE( 13632 ) )  // 크리스마스 원거리변신 - 진저브래드맨
-	{
-		return pclClient->GetUniqueFromHash("KIND_CHRISTMASRANGE");
-	}
-	else if( siItemUnique == ITEMUNIQUE( 13641 ) ) // 검사스피릿(여) - 근거리
-	{
-		return pclClient->GetUniqueFromHash("KIND_FIGHTINGMENMELEE");
-	}
-	else if( siItemUnique == ITEMUNIQUE( 13642 ) )  // 거너스피릿(남) - 원거리
-	{
-		return pclClient->GetUniqueFromHash("KIND_FIGHTINGMENRANGE");
-	}
-
-	// 요정 스피릿 추가 - 그래픽 미적용 검사/거너 스피릿으로 대체.
-	else if( siItemUnique == ITEMUNIQUE( 13652 ) ) // 요정 스피릿(남) - 근거리 (임시:검사스피릿(여) - 근거리)
-	{
-		return pclClient->GetUniqueFromHash("KIND_FAIRYMELEE");
-	}
-	else if( siItemUnique == ITEMUNIQUE( 13653 ) )  // 요정 스피릿(여) - 원거리 (임시:거너스피릿(남) - 원거리)
-	{
-		return pclClient->GetUniqueFromHash("KIND_FAIRYRANGE");
-	}
-	// 가챠 - 12월 스피릿 상자	눈의 여왕 사스콰치
-	else if( siItemUnique == ITEMUNIQUE( 13657  ) )	// 눈의 여왕	-	원거리
-	{
-		return pclClient->GetUniqueFromHash("KIND_ICERANGE");
-	}
-	else if( siItemUnique == ITEMUNIQUE( 13656  ) )  // 사스콰치	-	근거리
-	{
-		return pclClient->GetUniqueFromHash("KIND_ICEMELEE");
+		if (siItemUnique == ITEMUNIQUE(s_TransformSpiritMap[i].siItemUnique))
+			return pclClient->GetUniqueFromHash(const_cast<TCHAR*>(s_TransformSpiritMap[i].szKind));
 	}
 	return 0;
 }

@@ -609,11 +609,14 @@
     }
   }
 
-  function updateGiveItemOptions(supportsRarity, warrantyDays) {
+  function updateGiveItemOptions(supportsRarity, warrantyDays, elementSlot = "none") {
     const gradeSel = $("give-item-grade");
     const rHint = $("give-item-rarity-hint");
     const noWarChk = $("give-item-no-warranty");
     const wHint = $("give-item-warranty-hint");
+    const elemSel = $("give-item-element");
+    const elemLvl = $("give-item-element-level");
+    const eHint = $("give-item-element-hint");
     if (gradeSel) {
       gradeSel.disabled = !supportsRarity;
       if (!supportsRarity) gradeSel.value = "normal";
@@ -633,6 +636,19 @@
         ? `Default warranty: ${days} days`
         : "No default warranty on item";
     }
+    const canElem = elementSlot === "weapon" || elementSlot === "armor";
+    if (elemSel) {
+      elemSel.disabled = !canElem;
+      if (!canElem) elemSel.value = "none";
+    }
+    if (elemLvl) {
+      elemLvl.disabled = !canElem || !elemSel || elemSel.value === "none";
+    }
+    if (eHint) {
+      eHint.textContent = elementSlot === "weapon"
+        ? "Weapon Attack Element"
+        : (elementSlot === "armor" ? "Armor Defense Element" : "Not applicable");
+    }
   }
 
   async function searchItemsInto(searchInputId, resultsId, idInputId, badgeId) {
@@ -648,14 +664,14 @@
       }
       const curId = Number($(idInputId).value || 0);
       box.innerHTML = items.map((it) => `
-        <div class="item-pick-row ${it.unique === curId ? "selected" : ""}" data-uid="${it.unique}" data-name="${esc(it.name)}" data-rarity="${it.supports_rarity ? 1 : 0}" data-warranty="${it.default_warranty_days || 0}">
+        <div class="item-pick-row ${it.unique === curId ? "selected" : ""}" data-uid="${it.unique}" data-name="${esc(it.name)}" data-rarity="${it.supports_rarity ? 1 : 0}" data-warranty="${it.default_warranty_days || 0}" data-element="${esc(it.element_slot || "none")}">
           <span><strong>[${it.unique}]</strong> ${esc(it.name)}</span>
           <span class="muted">${esc(it.category)}</span>
         </div>
       `).join("");
       if (resultsId === "give-item-results") {
         const matched = items.find((it) => it.unique === curId);
-        if (matched) updateGiveItemOptions(Boolean(matched.supports_rarity), matched.default_warranty_days || 0);
+        if (matched) updateGiveItemOptions(Boolean(matched.supports_rarity), matched.default_warranty_days || 0, matched.element_slot || "none");
       }
     } catch (e) {
       box.innerHTML = `<div class="empty-cell">${esc(e.message)}</div>`;
@@ -889,6 +905,13 @@
       clearTimeout(giveSearchTimer);
       giveSearchTimer = setTimeout(() => searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected"), 160);
     });
+    if ($("give-item-element")) {
+      $("give-item-element").addEventListener("change", () => {
+        const sel = $("give-item-element");
+        const lvl = $("give-item-element-level");
+        if (lvl) lvl.disabled = sel.disabled || sel.value === "none";
+      });
+    }
     $("give-item-results").addEventListener("click", (ev) => {
       const row = ev.target.closest(".item-pick-row");
       if (!row) return;
@@ -896,7 +919,7 @@
       $("give-item-id").value = String(uid);
       $("give-item-selected").textContent = `ID ${uid} — ${row.dataset.name}`;
       $("give-item-results").querySelectorAll(".item-pick-row").forEach((el) => el.classList.toggle("selected", el === row));
-      updateGiveItemOptions(row.dataset.rarity === "1", Number(row.dataset.warranty || 0));
+      updateGiveItemOptions(row.dataset.rarity === "1", Number(row.dataset.warranty || 0), row.dataset.element || "none");
     });
     $("btn-give-item").addEventListener("click", async () => {
       const mode = $("give-target-mode").value;
@@ -904,6 +927,8 @@
       const qty = Number($("give-item-qty").value || 1);
       const grade = ($("give-item-grade") && !$("give-item-grade").disabled) ? $("give-item-grade").value : "normal";
       const noWarranty = Boolean($("give-item-no-warranty") && !$("give-item-no-warranty").disabled && $("give-item-no-warranty").checked);
+      const element = ($("give-item-element") && !$("give-item-element").disabled) ? $("give-item-element").value : "none";
+      const elementLevel = (element !== "none" && $("give-item-element-level")) ? Number($("give-item-element-level").value || 1) : 0;
       const player = ($("gm-target-name").value || "").trim();
       if (mode === "player" && !player) {
         toast("Enter or select a Target Character Name first.", false);
@@ -921,6 +946,8 @@
           qty,
           grade,
           no_warranty: noWarranty,
+          element,
+          element_level: elementLevel,
         });
         $("gm-console-out").textContent += `\n> ${res.command}\n${res.message}`;
         $("gm-console-out").scrollTop = $("gm-console-out").scrollHeight;

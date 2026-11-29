@@ -188,7 +188,24 @@ CBoxItemUnit* CBoxItemSet::GetRandItem( void )
 		siNowValue += siProbility;
 	}
 
+	if ( uiMaxCount > 0 )
+	{
+		return m_pclVecBoxItemUnit->GetData( uiMaxCount - 1 );
+	}
 	return NULL;
+}
+
+void CBoxItemSet::AddBoxItemUnit( UI16 uiItemUnique, UI16 uiMinNum, UI16 uiMaxNum, UI16 uiItemUseDate, UI16 uiProbability, UI16 uiCanNotice )
+{
+	if ( NULL == m_pclVecBoxItemUnit )
+	{
+		m_pclVecBoxItemUnit = NkNew NkVec_BoxItemUnit;
+	}
+	CBoxItemUnit* pclUnit = new CBoxItemUnit( uiItemUnique, uiMinNum, uiMaxNum, uiItemUseDate, uiProbability, uiCanNotice );
+	if ( pclUnit )
+	{
+		m_pclVecBoxItemUnit->PushBack( pclUnit );
+	}
 }
 
 /************************************************************************************************************************
@@ -388,6 +405,52 @@ BOOL CBoxItemMgr::LoadBoxItemInfo( void )
 		}
 	}
 
+	// Also load 2-choice select boxes (Data/BoxUnique.txt)
+	m_mapSelectBox.clear();
+	{
+		NDataLoader dlUnique;
+		TCHAR* szUniqueFile = TEXT("Data/BoxUnique.txt");
+		BOOL bLoaded = pclClient->IsWhereServiceArea(ConstSwitch_TextEncryption) ? dlUnique.LoadDataFromCryptFile(szUniqueFile) : dlUnique.LoadDataFromFile(szUniqueFile);
+		if (bLoaded)
+		{
+			SI32 uBox = 0, uP1 = 0, uP2 = 0;
+			NDataTypeInfo dtUnique[] = { NDATA_INT32, &uBox, 4, NDATA_INT32, &uP1, 4, NDATA_INT32, &uP2, 4, 0,0,0 };
+			dlUnique.RegDataType(dtUnique);
+			while (!dlUnique.IsEndOfData())
+			{
+				if (dlUnique.ReadData() && uBox > 0 && uP1 > 0 && uP2 > 0)
+					m_mapSelectBox[uBox] = std::make_pair(uP1, uP2);
+			}
+		}
+	}
+
+	// Register Data/GachaBox.txt boxes as NORMAL boxes if not in BoxInfo.txt
+	{
+		NDataLoader dlGacha;
+		TCHAR* szGachaFile = TEXT("Data/GachaBox.txt");
+		BOOL bLoaded = pclClient->IsWhereServiceArea(ConstSwitch_TextEncryption) ? dlGacha.LoadDataFromCryptFile(szGachaFile) : dlGacha.LoadDataFromFile(szGachaFile);
+		if (bLoaded)
+		{
+			SI32 uGacha = 0, p[13] = {0,};
+			NDataTypeInfo dtGacha[] = {
+				NDATA_INT32, &uGacha, 4,
+				NDATA_INT32, &p[0], 4, NDATA_INT32, &p[1], 4, NDATA_INT32, &p[2], 4, NDATA_INT32, &p[3], 4,
+				NDATA_INT32, &p[4], 4, NDATA_INT32, &p[5], 4, NDATA_INT32, &p[6], 4, NDATA_INT32, &p[7], 4,
+				NDATA_INT32, &p[8], 4, NDATA_INT32, &p[9], 4, NDATA_INT32, &p[10], 4, NDATA_INT32, &p[11], 4, NDATA_INT32, &p[12], 4,
+				0,0,0
+			};
+			dlGacha.RegDataType(dtGacha);
+			while (!dlGacha.IsEndOfData())
+			{
+				if (dlGacha.ReadData() && uGacha > 0 && m_clMapBoxItemSet.FindDataPtr(uGacha) == NULL)
+				{
+					CBoxItemSet gachaSet(uGacha, BOXITEM_TYPE_NORMAL);
+					m_clMapBoxItemSet.Insert(uGacha, gachaSet);
+				}
+			}
+		}
+	}
+
 	return TRUE;
 }
 
@@ -420,6 +483,51 @@ void CBoxItemMgr::LoadAllBoxItemSet( void )
 		// 다음 포지션
 		kPos = m_clMapBoxItemSet.GetNextPos( kPos );
 	}
+	// Populate GachaBox drop tables from Data/GachaBox.txt where ServerData/Box/<uid>.txt is absent
+	{
+		NDataLoader dlGacha;
+		TCHAR* szGachaFile = TEXT("Data/GachaBox.txt");
+		BOOL bLoaded = pclClient->IsWhereServiceArea(ConstSwitch_TextEncryption) ? dlGacha.LoadDataFromCryptFile(szGachaFile) : dlGacha.LoadDataFromFile(szGachaFile);
+		if (bLoaded && pclClient->pclItemManager)
+		{
+			SI32 uGacha = 0, p[13] = {0,};
+			NDataTypeInfo dtGacha[] = {
+				NDATA_INT32, &uGacha, 4,
+				NDATA_INT32, &p[0], 4, NDATA_INT32, &p[1], 4, NDATA_INT32, &p[2], 4, NDATA_INT32, &p[3], 4,
+				NDATA_INT32, &p[4], 4, NDATA_INT32, &p[5], 4, NDATA_INT32, &p[6], 4, NDATA_INT32, &p[7], 4,
+				NDATA_INT32, &p[8], 4, NDATA_INT32, &p[9], 4, NDATA_INT32, &p[10], 4, NDATA_INT32, &p[11], 4, NDATA_INT32, &p[12], 4,
+				0,0,0
+			};
+			dlGacha.RegDataType(dtGacha);
+			while (!dlGacha.IsEndOfData())
+			{
+				if (dlGacha.ReadData() && uGacha > 0)
+				{
+					CBoxItemSet* pSet = m_clMapBoxItemSet.FindDataPtr(uGacha);
+					if (pSet && !pSet->HasBoxDropTable())
+					{
+						SI32 valid[13] = {0,}; SI32 vc = 0;
+						for (SI32 k = 0; k < 13; ++k)
+						{
+							if (p[k] > 0 && pclClient->pclItemManager->FindItemRefFromUnique(p[k]) > 0)
+								valid[vc++] = p[k];
+						}
+						if (vc > 0)
+						{
+							SI32 baseProb = Const_Max_BoxItemMgr_Probability / vc;
+							SI32 remProb = Const_Max_BoxItemMgr_Probability - (baseProb * vc);
+							for (SI32 k = 0; k < vc; ++k)
+							{
+								SI32 prob = baseProb + ((k == vc - 1) ? remProb : 0);
+								pSet->AddBoxItemUnit((UI16)valid[k], 1, 1, 0, (UI16)prob, 0);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
 	/*
 	for ( NkRbTreeMapPos kPos=m_clMapBoxItemSet.GetBeginPos(); kPos!=m_clMapBoxItemSet.GetEndPos(); kPos=m_clMapBoxItemSet.GetNextPos(kPos) )
 	{
@@ -512,4 +620,20 @@ BOOL CBoxItemMgr::IsInBoxItemCanNotice( const SI32 siBoxItemUnique, const SI32 s
 	}
 
 	return pclBoxItemSet->IsItemCanNotice( siInItemUnique );
+}
+
+BOOL CBoxItemMgr::HasBoxDropTable( const SI32 siBoxItemUnique )
+{
+	CBoxItemSet* pclBoxItemSet = m_clMapBoxItemSet.FindDataPtr(siBoxItemUnique);
+	if ( NULL == pclBoxItemSet ) return FALSE;
+	return pclBoxItemSet->HasBoxDropTable();
+}
+
+BOOL CBoxItemMgr::GetSelectBoxItems( const SI32 siBoxItemUnique, SI32* psiItem1, SI32* psiItem2 ) const
+{
+	std::map<SI32, std::pair<SI32, SI32>>::const_iterator it = m_mapSelectBox.find(siBoxItemUnique);
+	if ( it == m_mapSelectBox.end() ) return FALSE;
+	if ( psiItem1 ) *psiItem1 = it->second.first;
+	if ( psiItem2 ) *psiItem2 = it->second.second;
+	return TRUE;
 }

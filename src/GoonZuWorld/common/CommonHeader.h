@@ -728,7 +728,7 @@ enum eRunMode {
 
 
 // 지도의 최대 개수. 
-#define MAX_MAP_NUMBER					400
+#define MAX_MAP_NUMBER					500
 
 #define MAX_CLONEMAP_TYPE				10		// // 복사맵(원본) 의 최대 개수
 #define CLONEMAP_NUM					10		// 한 타입당 복사맵의 최대 갯수
@@ -1210,7 +1210,7 @@ public:
 
 
 //KHY - 1220 - 변신시스템.
-#define MAX_TRANSFORM_CHAR 16 // 갸차스피릿 맥스수치 14->16으로 늘림.
+#define MAX_TRANSFORM_CHAR 80 // 갸차스피릿 맥스수치 14->16으로 늘림.
 
 class cltTransForm
 {

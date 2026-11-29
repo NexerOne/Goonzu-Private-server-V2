@@ -3,6 +3,8 @@
 #include "../CommonLogic.h"
 #include "../../NLib/NTech/sdk/nkcore/Include/NkVector.h"
 #include "../../NLib/NTech/sdk/nkcore/Include/NkRbTreeMap.h"
+#include <map>
+#include <utility>
 
 const SI32 Const_Max_BoxItemMgr_Probability	= 10000;	// 박스아이템 사용시 1/10000 확률까지 설정할수있게한다
 
@@ -106,6 +108,8 @@ public:
 	void			ClearBoxItemUnit( void );
 
 	CBoxItemUnit*	GetRandItem( void );
+	BOOL			HasBoxDropTable( void ) const { return (m_pclVecBoxItemUnit != NULL && m_pclVecBoxItemUnit->GetCount() > 0) ? TRUE : FALSE; }
+	void			AddBoxItemUnit( UI16 uiItemUnique, UI16 uiMinNum, UI16 uiMaxNum, UI16 uiItemUseDate, UI16 uiProbability, UI16 uiCanNotice );
 	
 	BOOL			LoadBoxItemSet( TCHAR* const szFileName );
 
@@ -124,6 +128,7 @@ class CBoxItemMgr
 {
 private:
 	NkMap_BoxItemSet	m_clMapBoxItemSet;
+	std::map<SI32, std::pair<SI32, SI32>>	m_mapSelectBox;
 
 public:
 	CBoxItemMgr( void );
@@ -138,6 +143,9 @@ public:
 	BOOL			IsSameBoxItemType( const SI32 siBoxItemUnique, const SI32 siBoxItemType  );
 
 	BOOL			IsNormalBoxItem( const SI32 siBoxItemUnique )	{	return IsSameBoxItemType( siBoxItemUnique, BOXITEM_TYPE_NORMAL );	};
+	BOOL			HasBoxDropTable( const SI32 siBoxItemUnique );
+	BOOL			GetSelectBoxItems( const SI32 siBoxItemUnique, SI32* psiItem1, SI32* psiItem2 ) const;
+	BOOL			IsSelectBoxItem( const SI32 siBoxItemUnique ) const { return GetSelectBoxItems(siBoxItemUnique, NULL, NULL); }
 	BOOL			IsAmberBoxItem( const SI32 siBoxItemUnique )	{	return IsSameBoxItemType( siBoxItemUnique, BOXITEM_TYPE_AMBER );	};
 
 	UI32			GetInBoxItemList( IN const SI32 siBoxItemUnique, OUT SI32* psiInBoxItemList, IN const UI32 uiListCount );

@@ -796,22 +796,11 @@ void CNChartransformDlg::Status(void)
 	// ¹æ¾î·Â Áõ°¡.
 	SI32 siTransFormAC = 0; // ±âº».
 	
-	if( pclClient->GetUniqueFromHash("KIND_NINJAMAN")  == m_siCharKind  		|| 
-		pclClient->GetUniqueFromHash("KIND_NINJAGIRL") == m_siCharKind			||
-		pclClient->GetUniqueFromHash("KIND_CATMELEE")  == m_siCharKind			||
-		pclClient->GetUniqueFromHash("KIND_CATRANGE")  == m_siCharKind			||
-		pclClient->GetUniqueFromHash("KIND_HALLOWEENPUMPKIN")  == m_siCharKind	||
-		pclClient->GetUniqueFromHash("KIND_HALLOWEENGHOST")  == m_siCharKind	||
-		pclClient->GetUniqueFromHash("KIND_CHRISTMASMELEE")  == m_siCharKind	||
-		pclClient->GetUniqueFromHash("KIND_CHRISTMASRANGE")  == m_siCharKind	||
-		pclClient->GetUniqueFromHash("KIND_FIGHTINGMENMELEE")     == m_siCharKind	||	// °Ë»ç½ºÇÇ¸´(¿©)
-		pclClient->GetUniqueFromHash("KIND_FIGHTINGMENRANGE")     == m_siCharKind	||	// °Å³Ê½ºÇÇ¸´(³²)
-		pclClient->GetUniqueFromHash("KIND_FAIRYMELEE")     == m_siCharKind			||	// ¿äÁ¤½ºÇÇ¸´(³²)
-		pclClient->GetUniqueFromHash("KIND_FAIRYRANGE")     == m_siCharKind			||	// ¿äÁ¤½ºÇÇ¸´(¿©)
-		// °¡Ã­ - 12¿ù ½ºÇÇ¸´ »óÀÚ	´«ÀÇ ¿©¿Õ »ç½ºÄâÄ¡
-		pclClient->GetUniqueFromHash("KIND_ICERANGE")     == m_siCharKind			||	// ´«ÀÇ ¿©¿Õ
-		pclClient->GetUniqueFromHash("KIND_ICEMELEE")     == m_siCharKind				// »ç½ºÄâÄ¡
-	   )		
+	if( m_siCharKind > 0 && m_siCharKind < MAX_KIND_NUMBER &&
+		pclClient->pclKindInfoSet->pclKI[m_siCharKind] &&
+		pclClient->pclKindInfoSet->pclKI[m_siCharKind]->IsAtb(ATB_TRANSFORM) &&
+		pclClient->GetUniqueFromHash("KIND_ONDAL") != m_siCharKind &&
+		pclClient->GetUniqueFromHash("KIND_PYEONGGANG") != m_siCharKind )		
 	{
 		siTransFormAC = 80; // ´ÑÀÚ ¹æ¾î·Â.
 	}
@@ -826,22 +815,11 @@ void CNChartransformDlg::Status(void)
 	if(siTransFormSyc >= 100) // ½ÌÅ©·ÎÀ² 100% º¸³Ê½º. - 10 °íÁ¤.
 	{
 		// [Ãß°¡ : È²Áø¼º 2008. 1. 24 => °¡Ã­ Ä³¸¯ÅÍÀÎ ´ÑÀÚ È¿°ú ÁÖ±â.]
-		if( pclClient->GetUniqueFromHash("KIND_NINJAMAN")  == m_siCharKind  		|| 
-			pclClient->GetUniqueFromHash("KIND_NINJAGIRL") == m_siCharKind			||	
-			pclClient->GetUniqueFromHash("KIND_CATMELEE")  == m_siCharKind			||	
-			pclClient->GetUniqueFromHash("KIND_CATRANGE")  == m_siCharKind			||
-			pclClient->GetUniqueFromHash("KIND_HALLOWEENPUMPKIN")  == m_siCharKind	||
-			pclClient->GetUniqueFromHash("KIND_HALLOWEENGHOST")    == m_siCharKind	||
-			pclClient->GetUniqueFromHash("KIND_CHRISTMASMELEE")    == m_siCharKind	||
-			pclClient->GetUniqueFromHash("KIND_CHRISTMASRANGE")    == m_siCharKind	||
-			pclClient->GetUniqueFromHash("KIND_FIGHTINGMENMELEE")  == m_siCharKind	||	// °Ë»ç½ºÇÇ¸´(¿©)
-			pclClient->GetUniqueFromHash("KIND_FIGHTINGMENRANGE")  == m_siCharKind	||	// °Å³Ê½ºÇÇ¸´(³²)
-			pclClient->GetUniqueFromHash("KIND_FAIRYMELEE")  == m_siCharKind		||	// ¿äÁ¤½ºÇÇ¸´(³²)
-			pclClient->GetUniqueFromHash("KIND_FAIRYRANGE")  == m_siCharKind		||	// ¿äÁ¤½ºÇÇ¸´(¿©)
-			// °¡Ã­ - 12¿ù ½ºÇÇ¸´ »óÀÚ	´«ÀÇ ¿©¿Õ »ç½ºÄâÄ¡
-			pclClient->GetUniqueFromHash("KIND_ICERANGE")  == m_siCharKind		||	// ´«ÀÇ ¿©¿Õ
-			pclClient->GetUniqueFromHash("KIND_ICEMELEE")  == m_siCharKind			// »ç½ºÄâÄ¡
-		   )	
+		if( m_siCharKind > 0 && m_siCharKind < MAX_KIND_NUMBER &&
+		pclClient->pclKindInfoSet->pclKI[m_siCharKind] &&
+		pclClient->pclKindInfoSet->pclKI[m_siCharKind]->IsAtb(ATB_TRANSFORM) &&
+		pclClient->GetUniqueFromHash("KIND_ONDAL") != m_siCharKind &&
+		pclClient->GetUniqueFromHash("KIND_PYEONGGANG") != m_siCharKind )	
 		{
 			HandAndLuck = 15;
 			clTransFormBA.IncreaseHnd(HandAndLuck);

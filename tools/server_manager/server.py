@@ -49,7 +49,7 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-11-28-v4"
+MANAGER_BUILD = "2026-11-29-v5"
 
 
 class ManagerContext:
@@ -554,12 +554,21 @@ def make_handler(ctx: ManagerContext):
                 if raw_grade not in allowed_grades:
                     self._send_json({"ok": False, "error": f"Invalid grade '{raw_grade}'"}, status=400)
                     return
+                raw_element = str(body.get("element", "none")).strip().lower()
+                allowed_elements = {"none", "fire", "water", "wind", "earth", "ground"}
+                if raw_element not in allowed_elements:
+                    self._send_json({"ok": False, "error": f"Invalid element '{raw_element}'"}, status=400)
+                    return
                 no_warranty = 1 if body.get("no_warranty") else 0
                 try:
                     item_unique = int(body.get("item_unique") or 0)
                     qty = max(1, min(1000, int(body.get("qty") or 1)))
+                    raw_elem_lvl = int(body.get("element_level") or 0)
                 except (TypeError, ValueError):
-                    self._send_json({"ok": False, "error": "Item unique ID and quantity must be integers"}, status=400)
+                    self._send_json({"ok": False, "error": "Item ID, quantity, and element rank must be integers"}, status=400)
+                    return
+                if raw_elem_lvl < 0 or raw_elem_lvl > 10:
+                    self._send_json({"ok": False, "error": "element_level must be between 0 and 10"}, status=400)
                     return
                 if item_unique <= 0:
                     self._send_json({"ok": False, "error": "Select a valid item"}, status=400)
@@ -567,13 +576,16 @@ def make_handler(ctx: ManagerContext):
                 item_meta = ctx.game_data.items.get_item(item_unique)
                 item_name = item_meta["name"] if item_meta else f"Item #{item_unique}"
                 effective_grade = raw_grade if (item_meta and item_meta.get("supports_rarity")) else "normal"
+                supports_elem = bool(item_meta and item_meta.get("element_slot") in ("weapon", "armor"))
+                effective_element = raw_element if (supports_elem and raw_elem_lvl > 0) else "none"
+                effective_elem_lvl = raw_elem_lvl if (supports_elem and effective_element != "none") else 0
                 if target_mode == "all":
-                    cmd = f"/giveitemall {item_unique} {qty} {effective_grade} {no_warranty}"
+                    cmd = f"/giveitemall {item_unique} {qty} {effective_grade} {no_warranty} {effective_element} {effective_elem_lvl}"
                 elif target_mode == "player":
                     if not player:
                         self._send_json({"ok": False, "error": "Target character name required"}, status=400)
                         return
-                    cmd = f"/giveitem {player} {item_unique} {qty} {effective_grade} {no_warranty}"
+                    cmd = f"/giveitem {player} {item_unique} {qty} {effective_grade} {no_warranty} {effective_element} {effective_elem_lvl}"
                 else:
                     self._send_json({"ok": False, "error": "target must be 'player' or 'all'"}, status=400)
                     return
@@ -586,6 +598,8 @@ def make_handler(ctx: ManagerContext):
                         "item_name": item_name,
                         "grade": effective_grade,
                         "no_warranty": bool(no_warranty),
+                        "element": effective_element,
+                        "element_level": effective_elem_lvl,
                     },
                     status=200 if ok else 400,
                 )

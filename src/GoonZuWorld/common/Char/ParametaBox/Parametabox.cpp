@@ -2350,21 +2350,11 @@ void cltParametaBox::SetPhysicalDefensiveRate(cltCharCommon* pclchar, cltItem* p
 		//KHY - 0124 - °¡Ã­·¹¾î- ´ÑÀÚ º¯½Å ¾ÆÀÌÅÛ.
 		if(pclchar->clTransFormInfo.bTransFormMode ==true)
 		{
-			if( (pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_NINJAMAN"))			||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_NINJAGIRL"))			||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CATMELEE"))			||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CATRANGE"))			||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENPUMPKIN"))	||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENGHOST"))	||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CHRISTMASMELEE"))	||	// ´«»ç¶÷
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENMELEE"))	||	// °Ë»ç½ºÇÇ¸´(¿©)
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENRANGE"))	||	// °Å³Ê½ºÇÇ¸´(³²)
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FAIRYMELEE"))		||	// ¿äÁ¤½ºÇÇ¸´(¿©)
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FAIRYRANGE"))		||	// ¿äÁ¤½ºÇÇ¸´(³²)
-				// °¡Ã­ - 12¿ù ½ºÇÇ¸´ »óÀÚ	´«ÀÇ ¿©¿Õ »ç½ºÄâÄ¡
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_ICERANGE"))			||	// ´«ÀÇ ¿©¿Õ
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_ICEMELEE"))				// »ç½ºÄâÄ¡
-			  )		
+			if ((pclchar->clTransFormInfo.uiNowTransFormKind > 0 && pclchar->clTransFormInfo.uiNowTransFormKind < MAX_KIND_NUMBER &&
+			 pclClient->pclKindInfoSet->pclKI[pclchar->clTransFormInfo.uiNowTransFormKind] &&
+			 pclClient->pclKindInfoSet->pclKI[pclchar->clTransFormInfo.uiNowTransFormKind]->IsAtb(ATB_TRANSFORM) &&
+			 pclchar->clTransFormInfo.uiNowTransFormKind != pclClient->GetUniqueFromHash("KIND_ONDAL") &&
+			 pclchar->clTransFormInfo.uiNowTransFormKind != pclClient->GetUniqueFromHash("KIND_PYEONGGANG")))		
 			{
 				// ¹æ¾î·Â Áõ°¡.
 				sTransFormAC = 80; // ±âº» ¹æ¾î·Â.
@@ -4757,22 +4747,11 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 			//KHY - 0124 - °¡Ã­·¹¾î- ´ÑÀÚ º¯½Å ¾ÆÀÌÅÛ.
 			if(pclchar->clTransFormInfo.bTransFormMode == true)
 			{
-				if( (pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_NINJAMAN"))			||
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_NINJAGIRL"))			||
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CATMELEE"))			||
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CATRANGE"))			||
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENPUMPKIN"))  ||
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENGHOST"))	||
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CHRISTMASMELEE"))	||
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CHRISTMASRANGE"))	||
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENMELEE"))	||	// °Ë»ç½ºÇÇ¸´(¿©)
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENRANGE"))	||	// °Å³Ê½ºÇÇ¸´(³²)
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FAIRYMELEE"))		||	// ¿äÁ¤½ºÇÇ¸´(³²)
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FAIRYRANGE"))		||	// °Å³Ê½ºÇÇ¸´(¿©)
-					// °¡Ã­ - 12¿ù ½ºÇÇ¸´ »óÀÚ	´«ÀÇ ¿©¿Õ »ç½ºÄâÄ¡
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_ICERANGE"))			||	// ´«ÀÇ ¿©¿Õ
-					(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_ICEMELEE"))				// »ç½ºÄâÄ¡
-				  )				
+				if ((pclchar->clTransFormInfo.uiNowTransFormKind > 0 && pclchar->clTransFormInfo.uiNowTransFormKind < MAX_KIND_NUMBER &&
+			 pclClient->pclKindInfoSet->pclKI[pclchar->clTransFormInfo.uiNowTransFormKind] &&
+			 pclClient->pclKindInfoSet->pclKI[pclchar->clTransFormInfo.uiNowTransFormKind]->IsAtb(ATB_TRANSFORM) &&
+			 pclchar->clTransFormInfo.uiNowTransFormKind != pclClient->GetUniqueFromHash("KIND_ONDAL") &&
+			 pclchar->clTransFormInfo.uiNowTransFormKind != pclClient->GetUniqueFromHash("KIND_PYEONGGANG")))				
 					{
 						// ¹æ¾î·Â Áõ°¡.
 						siTransFormAC = 80; // ±âº» ¹æ¾î·Â.
@@ -7430,22 +7409,11 @@ void cltParametaBox::SetTransformBasicAbility(cltCharCommon* pclchar, cltItem* p
 		clTransFormBA.IncreaseMag(temState);
 
 		//KHY - 0124 - °¡Ã­·¹¾î- ´ÑÀÚ º¯½Å ¾ÆÀÌÅÛ.
-		if((pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_NINJAMAN"))			||
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_NINJAGIRL"))			||
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CATMELEE"))			||
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CATRANGE"))			||
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENPUMPKIN"))	||
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENGHOST"))	||
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CHRISTMASMELEE"))	||
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CHRISTMASRANGE"))	||
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENMELEE"))	||	// °Ë»ç½ºÇÇ¸´(¿©)
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENRANGE"))  ||	// °Å³Ê½ºÇÇ¸´(³²)
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FAIRYMELEE"))		||	// ¿äÁ¤½ºÇÇ¸´³²)
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FAIRYRANGE"))		||	// ¿äÁ¤½ºÇÇ¸´(¿©)
-			// °¡Ã­ - 12¿ù ½ºÇÇ¸´ »óÀÚ	´«ÀÇ ¿©¿Õ »ç½ºÄâÄ¡
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_ICERANGE"))			||	// ´«ÀÇ ¿©¿Õ
-			(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_ICEMELEE"))				// »ç½ºÄâÄ¡
-		   )		
+		if ((pclchar->clTransFormInfo.uiNowTransFormKind > 0 && pclchar->clTransFormInfo.uiNowTransFormKind < MAX_KIND_NUMBER &&
+			 pclClient->pclKindInfoSet->pclKI[pclchar->clTransFormInfo.uiNowTransFormKind] &&
+			 pclClient->pclKindInfoSet->pclKI[pclchar->clTransFormInfo.uiNowTransFormKind]->IsAtb(ATB_TRANSFORM) &&
+			 pclchar->clTransFormInfo.uiNowTransFormKind != pclClient->GetUniqueFromHash("KIND_ONDAL") &&
+			 pclchar->clTransFormInfo.uiNowTransFormKind != pclClient->GetUniqueFromHash("KIND_PYEONGGANG")))		
 		{
 			// ¹æ¾î·Â Áõ°¡.
 			siTransFormAC = 80; // ±âº» ¹æ¾î·Â.
@@ -7456,22 +7424,11 @@ void cltParametaBox::SetTransformBasicAbility(cltCharCommon* pclchar, cltItem* p
 
 		if(siTransFormSyc >= 100) // ½ÌÅ©·ÎÀ² 100% º¸³Ê½º. - 10 °íÁ¤.
 		{
-			if( (pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_NINJAMAN"))  		||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_NINJAGIRL")) 		||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CATMELEE"))  		||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CATRANGE"))			||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENPUMPKIN"))	||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_HALLOWEENGHOST"))	||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CHRISTMASMELEE"))	||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_CHRISTMASRANGE"))	||
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENMELEE"))	||	// °Ë»ç½ºÇÇ¸´(¿©)
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FIGHTINGMENRANGE"))	||  // °Å³Ê½ºÇÇ¸´(³²)
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FAIRYMELEE"))		||	// ¿äÁ¤½ºÇÇ¸´(³²)
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_FAIRYRANGE"))		||	// ¿äÁ¤½ºÇÇ¸´(¿©)
-				// °¡Ã­ - 12¿ù ½ºÇÇ¸´ »óÀÚ	´«ÀÇ ¿©¿Õ »ç½ºÄâÄ¡
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_ICERANGE"))			||	// ´«ÀÇ ¿©¿Õ
-				(pclchar->clTransFormInfo.uiNowTransFormKind == pclClient->GetUniqueFromHash("KIND_ICEMELEE"))				// »ç½ºÄâÄ¡
-			  )		
+			if ((pclchar->clTransFormInfo.uiNowTransFormKind > 0 && pclchar->clTransFormInfo.uiNowTransFormKind < MAX_KIND_NUMBER &&
+			 pclClient->pclKindInfoSet->pclKI[pclchar->clTransFormInfo.uiNowTransFormKind] &&
+			 pclClient->pclKindInfoSet->pclKI[pclchar->clTransFormInfo.uiNowTransFormKind]->IsAtb(ATB_TRANSFORM) &&
+			 pclchar->clTransFormInfo.uiNowTransFormKind != pclClient->GetUniqueFromHash("KIND_ONDAL") &&
+			 pclchar->clTransFormInfo.uiNowTransFormKind != pclClient->GetUniqueFromHash("KIND_PYEONGGANG")))		
 			{
 				clTransFormBA.IncreaseHnd(15);
 				clTransFormBA.IncreaseLuk(15);

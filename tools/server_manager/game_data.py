@@ -57,6 +57,38 @@ RARITY_CATEGORIES: set[str] = {
     "fishingrod",
 }
 
+WEAPON_ELEMENT_CATEGORIES: set[str] = {
+    "sword",
+    "spear",
+    "axe",
+    "bow",
+    "gun",
+    "staff",
+    "cannon",
+    "torpedo",
+}
+
+ARMOR_ELEMENT_CATEGORIES: set[str] = {
+    "helmet",
+    "armour",
+    "belt",
+    "shoes",
+    "dress",
+    "hat",
+    "mantle",
+    "ring",
+    "avatardress",
+    "avatarhat",
+    "avatarmantle",
+    "avatarneck",
+    "avatarring",
+}
+
+EXCLUDED_ITEM_FILES: set[str] = {
+    "ItemTypeItemBoxE.txt",
+    "ItemTypeSoulGuardE.txt",
+}
+
 
 def ncr_decrypt(raw: bytes) -> bytes:
     """Decrypt Luminary NCR-wrapped payload into plaintext bytes."""
@@ -113,6 +145,44 @@ class GameItem:
     category: str
     supports_rarity: bool = False
     default_warranty_days: int = 0
+    element_slot: str = "none"
+
+
+def _item_to_dict(it: GameItem) -> dict[str, Any]:
+    return {
+        "unique": it.unique,
+        "name": it.name,
+        "category": it.category,
+        "supports_rarity": it.supports_rarity,
+        "default_warranty_days": it.default_warranty_days,
+        "element_slot": it.element_slot,
+    }
+
+
+def _load_item_text_mgr(item_dir: Path) -> dict[int, str]:
+    """Load official English item names from TextMgr_Item_ENG.ntx."""
+    candidates = [
+        RUNTIME_DIR / "GameServer" / "TextMgr" / "TextMgr_Item_ENG.ntx",
+        item_dir.parent.parent / "TextMgr" / "TextMgr_Item_ENG.ntx",
+        REPO_ROOT.parent / "Luminary_Client" / "TextMgr" / "TextMgr_Item_ENG.ntx",
+    ]
+    names: dict[int, str] = {}
+    for p in candidates:
+        if not p.is_file():
+            continue
+        try:
+            txt = decode_luminary_text(p.read_bytes())
+        except Exception:
+            continue
+        for line in txt.splitlines():
+            parts = line.split("\t", 1)
+            if len(parts) == 2 and parts[0].strip().isdigit():
+                val = parts[1].strip()
+                if val:
+                    names[int(parts[0].strip())] = val
+        if names:
+            return names
+    return names
 
 
 class ItemCatalog:
@@ -141,8 +211,11 @@ class ItemCatalog:
             item_dir = self._find_item_dir()
             if item_dir is None:
                 return
+            ntx_names = _load_item_text_mgr(item_dir)
             by_unique: dict[int, GameItem] = {}
             for path in sorted(item_dir.glob("ItemType*E.txt")):
+                if path.name in EXCLUDED_ITEM_FILES:
+                    continue
                 stem = path.stem
                 cat = stem[len("ItemType") :]
                 if cat.endswith("E"):
@@ -165,7 +238,14 @@ class ItemCatalog:
                         name_col = headers.index(cname)
                         break
                 usedate_col = next((i for i, h in enumerate(headers) if h in ("usedate", "dateuseday", "use_date")), -1)
-                supports_rarity = (cat or "").lower() in RARITY_CATEGORIES
+                cat_l = (cat or "").lower()
+                supports_rarity = cat_l in RARITY_CATEGORIES
+                if cat_l in WEAPON_ELEMENT_CATEGORIES:
+                    element_slot = "weapon"
+                elif cat_l in ARMOR_ELEMENT_CATEGORIES:
+                    element_slot = "armor"
+                else:
+                    element_slot = "none"
 
                 for row in lines[data_idx + 2 :]:
                     stripped = row.strip()
@@ -184,7 +264,7 @@ class ItemCatalog:
                         continue
                     if uid <= 0:
                         continue
-                    name = cols[name_col].strip() or f"Item #{uid}"
+                    name = ntx_names.get(uid) or cols[name_col].strip() or f"Item #{uid}"
                     warranty_days = 0
                     if usedate_col >= 0 and len(cols) > usedate_col:
                         ud_s = cols[usedate_col].strip()
@@ -198,6 +278,7 @@ class ItemCatalog:
                             category=cat or "Misc",
                             supports_rarity=supports_rarity,
                             default_warranty_days=warranty_days,
+                            element_slot=element_slot,
                         ),
                     )
 
@@ -215,29 +296,14 @@ class ItemCatalog:
         item = self._by_unique.get(int(item_unique))
         if item is None:
             return None
-        return {
-            "unique": item.unique,
-            "name": item.name,
-            "category": item.category,
-            "supports_rarity": item.supports_rarity,
-            "default_warranty_days": item.default_warranty_days,
-        }
+        return _item_to_dict(item)
 
     def search(self, query: str = "", limit: int = 80) -> list[dict[str, Any]]:
         self.ensure_loaded()
         cap = max(1, min(int(limit), 200))
         q = query.strip().lower()
         if not q:
-            return [
-                {
-                    "unique": it.unique,
-                    "name": it.name,
-                    "category": it.category,
-                    "supports_rarity": it.supports_rarity,
-                    "default_warranty_days": it.default_warranty_days,
-                }
-                for it in self._items[:cap]
-            ]
+            return [_item_to_dict(it) for it in self._items[:cap]]
 
         tokens = [t for t in q.split() if t]
         exact: list[GameItem] = []
@@ -260,16 +326,7 @@ class ItemCatalog:
                 other.append(it)
 
         ranked = exact + prefix + other
-        return [
-            {
-                "unique": it.unique,
-                "name": it.name,
-                "category": it.category,
-                "supports_rarity": it.supports_rarity,
-                "default_warranty_days": it.default_warranty_days,
-            }
-            for it in ranked[:cap]
-        ]
+        return [_item_to_dict(it) for it in ranked[:cap]]
 
 
 class NpcShopManager:

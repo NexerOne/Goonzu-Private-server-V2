@@ -2119,4 +2119,79 @@ void cltBulletManager::InitBulletKindInfo()
 		&clLayerInfo,
 		&clDrawInfo
 		);	
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\BULLET_BLACKPRIEST.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_BLACKPRIEST].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_BLACKPRIEST, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\BULLET_BLACKSOUL.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_BLACKSOUL].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_BLACKSOUL, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_ZODIAC_BOAR.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_ZODIAC_BOAR].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_ZODIAC_BOAR, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_ZODIAC_ROOSTER.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_ZODIAC_ROOSTER].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_ZODIAC_ROOSTER, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_ZODIAC_MONKEY.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_ZODIAC_MONKEY].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_ZODIAC_MONKEY, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_ZODIAC_RABBIT.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_ZODIAC_RABBIT].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_ZODIAC_RABBIT, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_ZOIDAC_DRAGON.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_ZODIAC_DRAGON].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_ZODIAC_DRAGON, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_VEGA.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_VEGA].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_VEGA, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_MiniCerberus.spr"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_MINICERBERUS].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_MINICERBERUS, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\BULLET_VALKYRIELONG.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_VALKYRIELONG].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_VALKYRIELONG, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_Mgirl.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_MGIRL].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_Mgirl, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\BULLET_HYDRABABY_WINDCUTER.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_HYDRABABY].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_HYDRA_BABY, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_HYDRA.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_HYDRA].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_HYDRA, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_LITTLEBIRD.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_LITTLEBIRD].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_LITTLEBIRD, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
+
+	clLayerInfo.Init();
+	clSoundInfo.Set(0, 0);
+	clDrawInfo.Set( TEXT("Bullet\\Bullet_Phoenix.SPR"), NULL, DefaultBulletAdjust, 0, 8, 0, true, TRANSPARENT_MODE_SCREEN );
+	BKI[BULLETKIND_PHOENIX].Init(BLTSPEED(30), FALSE, FALSE, ATTACKTYPE_PHOENIX, 0, 0, 0, 0, 0, &clSoundInfo, &clLayerInfo, &clDrawInfo);
 }

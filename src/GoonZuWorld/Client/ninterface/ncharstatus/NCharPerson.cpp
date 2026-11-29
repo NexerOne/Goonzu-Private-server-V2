@@ -3872,22 +3872,11 @@ SI32 cltNPersonStatus::AddTransformDeffense(void)
 	
 	if((pTransformInfo) && (pTransformInfo->bTransFormMode == true))
 	{
-		if( pclClient->GetUniqueFromHash("KIND_NINJAMAN")  == pTransformInfo->uiNowTransFormKind		|| 
-			pclClient->GetUniqueFromHash("KIND_NINJAGIRL") == pTransformInfo->uiNowTransFormKind		||			
-			pclClient->GetUniqueFromHash("KIND_CATMELEE") == pTransformInfo->uiNowTransFormKind			||
-			pclClient->GetUniqueFromHash("KIND_CATRANGE") == pTransformInfo->uiNowTransFormKind			||			
-			pclClient->GetUniqueFromHash("KIND_HALLOWEENPUMPKIN") == pTransformInfo->uiNowTransFormKind ||
-			pclClient->GetUniqueFromHash("KIND_HALLOWEENGHOST") == pTransformInfo->uiNowTransFormKind	||
-			pclClient->GetUniqueFromHash("KIND_CHRISTMASMELEE") == pTransformInfo->uiNowTransFormKind	||
-			pclClient->GetUniqueFromHash("KIND_CHRISTMASRANGE") == pTransformInfo->uiNowTransFormKind	||
-			pclClient->GetUniqueFromHash("KIND_FIGHTINGMENMELEE")	== pTransformInfo->uiNowTransFormKind	||	// °Ë»ç½ºÇÇ¸´(¿©)
-			pclClient->GetUniqueFromHash("KIND_FIGHTINGMENRANGE")	== pTransformInfo->uiNowTransFormKind 	||	// °Å³Ê½ºÇÇ¸´(³²)
-			pclClient->GetUniqueFromHash("KIND_FAIRYMELEE")	== pTransformInfo->uiNowTransFormKind			||	// ¿äÁ¤½ºÇÇ¸´(³²)
-			pclClient->GetUniqueFromHash("KIND_FAIRYRANGE")	== pTransformInfo->uiNowTransFormKind 			||	// ¿äÁ¤½ºÇÇ¸´(¿©)
-			// °¡Ã­ - 12¿ù ½ºÇÇ¸´ »óÀÚ	´«ÀÇ ¿©¿Õ »ç½ºÄâÄ¡
-			pclClient->GetUniqueFromHash("KIND_ICERANGE")	== pTransformInfo->uiNowTransFormKind			||	// ´«ÀÇ ¿©¿Õ
-			pclClient->GetUniqueFromHash("KIND_ICEMELEE")	== pTransformInfo->uiNowTransFormKind 				// »ç½ºÄâÄ¡
-		  )
+		if( pTransformInfo->uiNowTransFormKind > 0 && pTransformInfo->uiNowTransFormKind < MAX_KIND_NUMBER &&
+			pclClient->pclKindInfoSet->pclKI[pTransformInfo->uiNowTransFormKind] &&
+			pclClient->pclKindInfoSet->pclKI[pTransformInfo->uiNowTransFormKind]->IsAtb(ATB_TRANSFORM) &&
+			pclClient->GetUniqueFromHash("KIND_ONDAL") != pTransformInfo->uiNowTransFormKind &&
+			pclClient->GetUniqueFromHash("KIND_PYEONGGANG") != pTransformInfo->uiNowTransFormKind )
 		{
 			SI32 siTransFormSyc = (SI32)pTransformInfo->GetSynchroTransForm(pTransformInfo->uiNowTransFormKind);
  

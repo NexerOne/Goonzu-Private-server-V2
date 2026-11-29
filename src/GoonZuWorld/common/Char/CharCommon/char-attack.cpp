@@ -2217,6 +2217,35 @@ bool cltCharCommon::FireSub()
 		|| GetAttackType() == ATTACKTYPE_FAIRYRANGE		// ¿äÁ¤½ºÇÇ¸´(¿©)
 		|| GetAttackType() == ATTACKTYPE_SNOWQUEEN		// °¡Ã­ - 12¿ù ½ºÇÇ¸´ »óÀÚ	´«ÀÇ ¿©¿Õ »ç½ºÄâÄ¡
 		|| GetAttackType() == ATTACKTYPE_CLOWN
+		|| GetAttackType() == ATTACKTYPE_PELICANA
+		|| GetAttackType() == ATTACKTYPE_PHOENIX
+		|| GetAttackType() == ATTACKTYPE_BLACKPRIEST
+		|| GetAttackType() == ATTACKTYPE_BLACKSOUL
+		|| GetAttackType() == ATTACKTYPE_VEGA
+		|| GetAttackType() == ATTACKTYPE_MINICERBERUS
+		|| GetAttackType() == ATTACKTYPE_LITTLEBIRD
+		|| GetAttackType() == ATTACKTYPE_ZODIAC_BOAR
+		|| GetAttackType() == ATTACKTYPE_ZODIAC_ROOSTER
+		|| GetAttackType() == ATTACKTYPE_ZODIAC_MONKEY
+		|| GetAttackType() == ATTACKTYPE_ZODIAC_RABBIT
+		|| GetAttackType() == ATTACKTYPE_ZODIAC_DRAGON
+		|| GetAttackType() == ATTACKTYPE_VALKYRIELONG
+		|| GetAttackType() == ATTACKTYPE_HYDRA_BABY
+		|| GetAttackType() == ATTACKTYPE_HYDRA
+		|| GetAttackType() == ATTACKTYPE_Mgirl
+		|| GetAttackType() == ATTACKTYPE_Baby_Melee
+		|| GetAttackType() == ATTACKTYPE_Aries
+		|| GetAttackType() == ATTACKTYPE_Aries_T
+		|| GetAttackType() == ATTACKTYPE_Qita
+		|| GetAttackType() == ATTACKTYPE_QitaT
+		|| GetAttackType() == ATTACKTYPE_Owl_Baby
+		|| GetAttackType() == ATTACKTYPE_WhiteOwl
+		|| GetAttackType() == ATTACKTYPE_Niaotou
+		|| GetAttackType() == ATTACKTYPE_GUAN
+		|| GetAttackType() == ATTACKTYPE_GE
+		|| GetAttackType() == ATTACKTYPE_Baby_Magic
+		|| GetAttackType() == ATTACKTYPE_DRAGONKING
+		|| GetAttackType() == ATTACKTYPE_NamI_Magic
 		)	
 		
 	{

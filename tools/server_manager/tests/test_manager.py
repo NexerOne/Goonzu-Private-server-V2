@@ -321,6 +321,35 @@ class HttpServerSmokeTests(unittest.TestCase):
             templar_rows = [it for it in templar.get("items", []) if it["unique"] == 21401]
             self.assertEqual(len(templar_rows), 1)
             self.assertTrue(templar_rows[0]["supports_rarity"])
+            self.assertEqual(templar_rows[0]["element_slot"], "weapon")
+
+            for name_q, exp_uid, exp_elem in [
+                ("Abel+Ring", 7668, "armor"),
+                ("Dark+Knight+Ring", 7670, "armor"),
+                ("Abel+Necklace", 1327, "armor"),
+                ("Chocolate+Egg", 2852, "none"),
+            ]:
+                conn.request("GET", f"/api/game/items?q={name_q}&limit=5")
+                resp = conn.getresponse()
+                rows = json.loads(resp.read().decode("utf-8")).get("items", [])
+                self.assertEqual(resp.status, 200)
+                match = [r for r in rows if r["unique"] == exp_uid]
+                self.assertEqual(len(match), 1, f"Expected {exp_uid} for {name_q}, got {rows}")
+                self.assertEqual(match[0]["element_slot"], exp_elem)
+
+            for bad_body in [
+                {"target": "player", "player": "Tester", "item_unique": 21401, "qty": 1, "element": "plasma", "element_level": 5},
+                {"target": "player", "player": "Tester", "item_unique": 21401, "qty": 1, "element": "fire", "element_level": 15},
+            ]:
+                conn.request(
+                    "POST",
+                    "/api/admin/give-item",
+                    body=json.dumps(bad_body),
+                    headers={"Content-Type": "application/json"},
+                )
+                resp = conn.getresponse()
+                resp.read()
+                self.assertEqual(resp.status, 400)
 
             conn.request(
                 "POST",
@@ -345,8 +374,17 @@ class HttpServerSmokeTests(unittest.TestCase):
 
         cat = ItemCatalog()
         cat.ensure_loaded()
+        self.assertLessEqual(len(cat._items), 2900)
+        for it in cat._items:
+            self.assertFalse(
+                any(
+                    ("\uac00" <= ch <= "\ud7a3") or ("\u3040" <= ch <= "\u30ff") or ("\u4e00" <= ch <= "\u9fff")
+                    for ch in it.name
+                ),
+                f"Non-English chars found in {it.unique}: {it.name!r}",
+            )
         hits = cat.search("Bamboo Sword", limit=5)
-        self.assertTrue(any(h["unique"] == 1 and h["supports_rarity"] for h in hits))
+        self.assertTrue(any(h["unique"] == 1 and h["supports_rarity"] and h["element_slot"] == "weapon" for h in hits))
         wukong = cat.search("20302", limit=5)
         self.assertTrue(any(h["unique"] == 20302 and not h["supports_rarity"] for h in wukong))
         warranty_items = [it for it in cat._items if it.default_warranty_days > 0]

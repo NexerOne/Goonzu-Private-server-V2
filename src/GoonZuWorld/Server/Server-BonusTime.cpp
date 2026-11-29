@@ -1016,7 +1016,9 @@ void cltServer::MakeBonusTimeAction()
 			TCHAR szBuffer[256];
 			szBuffer[0] = 0;
 
-			StringCchPrintf( szBuffer , 256 , pText , siGMBonusTime2Percent + 100 );
+			TCHAR szVal[32] = TEXT("");
+			StringCchPrintf(szVal, 32, TEXT("%d"), siGMBonusTime2Percent);
+			Nsprintf(szBuffer, pText, TEXT("value"), szVal, NULL);
 
 			SendNoticeMsg( -1, 0, 0, szBuffer );
 
@@ -2091,7 +2093,9 @@ void cltServer::BattleBonusTimeAction()
 			TCHAR szBuffer[256];
 			szBuffer[0] = 0;
 
-			StringCchPrintf( szBuffer , 256 , pText , siGMBonusTimePercent + 100 );  // 30% 증가일경우 130% 로 표시해준다
+			TCHAR szVal[32] = TEXT("");
+			StringCchPrintf(szVal, 32, TEXT("%d"), siGMBonusTimePercent + 100);
+			Nsprintf(szBuffer, pText, TEXT("value"), szVal, NULL);
 
 			SendNoticeMsg( -1, 0, 0, szBuffer );
 

@@ -4265,6 +4265,8 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_TRANSFORM_USEITEM(cltMsg* pclMsg,SI32 id)
 			case ITEMUNIQUE(13657 ): // 눈의 여왕
 			case ITEMUNIQUE(13656 ): // 사스콰치
 				AddTime = 864000;   // 기본 10일이다.
+				default:
+				AddTime = 864000;
 				break;
 		}
 

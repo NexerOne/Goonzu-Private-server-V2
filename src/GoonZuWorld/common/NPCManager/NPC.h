@@ -12,7 +12,7 @@
 
 #define MAX_NPC_KIND_PER_GROUP	5	// KKM 2007 / 08 / 22 NPC설정 파일에서 최대 5개	
 #define MAX_NPC_PER_GROUP		1000
-#define MAX_NPC_GROUP_NUMBER	1000
+#define MAX_NPC_GROUP_NUMBER	2000
 
 class cltNPCGroupUnit{
 public:

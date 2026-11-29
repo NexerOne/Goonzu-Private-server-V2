@@ -1916,6 +1916,121 @@ void cltItemManagerCommon::AddHealItem(TCHAR* datfilename)
 						&clinfo, &clCondition, NULL, szmaterial, sztool, productunit, 
 						ITEMSOUND_SMELLHEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
 				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_Chocolate_Egg")) == 0)
+				{
+					sieft = HEALEFT_CHOCOLATE_EGG;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_THREELEAF")) == 0)
+				{
+					sieft = HEALEFT_THREELEAF;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_200")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_200;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_250")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_250;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_270")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_270;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_300")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_300;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_320")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_320;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_350")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_350;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_370")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_370;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_400")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_400;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_450")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_450;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_SUPEREXPUP_500")) == 0)
+				{
+					sieft = HEALEFT_SUPEREXPUP_500;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_Chocolate_Bunny")) == 0)
+				{
+					sieft = HEALEFT_CHOCOLATE_BUNNY;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_Marshmallow_Coonie")) == 0)
+				{
+					sieft = HEALEFT_MARSHMALLOW_COONIE;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_Easter_Fortune_Cookie")) == 0)
+				{
+					sieft = HEALEFT_EASTER_FORTUNE_COOKIE;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_Jelly_Beans")) == 0)
+				{
+					sieft = HEALEFT_JELLY_BEANS;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_Gummy_Bears")) == 0)
+				{
+					sieft = HEALEFT_GUMMY_BEARS;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_Divine_Seed")) == 0)
+				{
+					sieft = HEALEFT_DIVINE_SEED;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_GOONZU_SPIRIT")) == 0)
+				{
+					sieft = HEALEFT_GOONZU_SPIRIT;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_ENCHANTATTACK_UP")) == 0)
+				{
+					sieft = HEALEFT_ENCHANTATTACK_UP;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_FAMALY_EXPUP")) == 0)
+				{
+					sieft = HEALEFT_FAMALY_EXPUP;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_ETCSKILL_UP")) == 0)
+				{
+					sieft = HEALEFT_ETCSKILL_UP;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
+				else if(_tcscmp(szeft, TEXT("HEALEFT_HORSNEWWINGS")) == 0)
+				{
+					sieft = HEALEFT_HORSNEWWINGS;
+					ref = AddItem(imageindex, 90, szname, ITEMTYPE_HEAL, weight, &clinfo, &clCondition, NULL, szmaterial, sztool, productunit, ITEMSOUND_HEAL, &clitem, Grade, MinNum, NULL, NewMarket ? 1 : 0);
+				}
 				else
 				{
 					ref = AddItem(imageindex, 90, szname,		ITEMTYPE_HEAL, weight, 
@@ -5716,6 +5831,7 @@ void cltItemManagerCommon::AddRingItem(TCHAR* datfilename)
 	SI32 mag;
 	SI32 luk;
 	SI32 hnd;
+	TCHAR szAvilityType[64] = TEXT("");
 	SI32 decdur;
 	SI32 productunit;
 	SI32 SetItemIndex;
@@ -5753,6 +5869,7 @@ void cltItemManagerCommon::AddRingItem(TCHAR* datfilename)
 			NDATA_INT32,	&mag, 4,
 			NDATA_INT32,	&luk, 4,
 			NDATA_INT32,	&hnd, 4,
+			NDATA_MBSTRING,	szAvilityType, 64,
 			NDATA_INT32,	&decdur, 4,
 			NDATA_INT32,	&productunit, 4,
 			NDATA_INT32,	&SetItemIndex,4,
@@ -5889,6 +6006,7 @@ void cltItemManagerCommon::AddAvatarRingItem(TCHAR* datfilename)
 	SI32 luk;
 	SI32 hnd;
 	SI32 wis;	// 지혜
+	TCHAR szAvilityType[64] = TEXT("");
 	SI32 decdur;
 	SI32 productunit;
 	SI32 SetItemIndex;
@@ -5926,6 +6044,7 @@ void cltItemManagerCommon::AddAvatarRingItem(TCHAR* datfilename)
 			NDATA_INT32,	&luk, 4,
 			NDATA_INT32,	&hnd, 4,
 			NDATA_INT32,	&wis, 4,
+			NDATA_MBSTRING,	szAvilityType, 64,
 			NDATA_INT32,	&decdur, 4,
 			NDATA_INT32,	&productunit, 4,
 			NDATA_INT32,	&SetItemIndex,4,

@@ -7282,7 +7282,7 @@ void cltServer::SendLog_WriteLogToDB(SI16 siCommandType, SI16 siCommandIndex, UI
 	//----------------------------------------------------------------
 }
 
-static bool GiveCustomItemToChar( cltServer* pclServer, cltCharServer* pclchar, SI32 itemUnique, SI32 qty, const TCHAR* szGrade, SI32 noWarranty )
+static bool GiveCustomItemToChar( cltServer* pclServer, cltCharServer* pclchar, SI32 itemUnique, SI32 qty, const TCHAR* szGrade, SI32 noWarranty, const TCHAR* szElement = TEXT("none"), SI32 elemLevel = 0 )
 {
 	if ( !pclServer || !pclchar || !pclClient || !pclClient->pclItemManager ) return false;
 	if ( itemUnique <= 0 ) return false;
@@ -7350,6 +7350,39 @@ static bool GiveCustomItemToChar( cltServer* pclServer, cltCharServer* pclchar, 
 		clItem.uiDateYear   = 0;
 		clItem.uiDateMonth  = 0;
 		clItem.uiDateDay    = 0;
+	}
+
+	if ( szElement && szElement[0] && elemLevel > 0 )
+	{
+		if ( elemLevel > MAX_ENCHANT_GRADE ) elemLevel = MAX_ENCHANT_GRADE;
+		bool isWeapon = (type == ITEMTYPE_SWORD || type == ITEMTYPE_SPEAR || type == ITEMTYPE_AXE ||
+		                 type == ITEMTYPE_BOW   || type == ITEMTYPE_GUN   || type == ITEMTYPE_STAFF ||
+		                 type == ITEMTYPE_CANNON || type == ITEMTYPE_TORPEDO);
+		bool isArmor  = (type == ITEMTYPE_HELMET || type == ITEMTYPE_ARMOUR || type == ITEMTYPE_BELT ||
+		                 type == ITEMTYPE_SHOES  || type == ITEMTYPE_DRESS  || type == ITEMTYPE_HAT ||
+		                 type == ITEMTYPE_MANTLE || type == ITEMTYPE_RING   ||
+		                 type == ITEMTYPE_AVATAR_MANTLE || type == ITEMTYPE_AVATAR_DRESS ||
+		                 type == ITEMTYPE_AVATAR_HAT    || type == ITEMTYPE_AVATAR_NECK  || type == ITEMTYPE_AVATAR_RING);
+		UI08 encType = 0;
+		if ( isWeapon )
+		{
+			if ( _tcsicmp(szElement, TEXT("fire")) == 0 ) encType = ENCHANT_TYPE_FIRE_A;
+			else if ( _tcsicmp(szElement, TEXT("water")) == 0 ) encType = ENCHANT_TYPE_WATER_A;
+			else if ( _tcsicmp(szElement, TEXT("wind")) == 0 ) encType = ENCHANT_TYPE_WIND_A;
+			else if ( _tcsicmp(szElement, TEXT("ground")) == 0 || _tcsicmp(szElement, TEXT("earth")) == 0 ) encType = ENCHANT_TYPE_GROUND_A;
+		}
+		else if ( isArmor )
+		{
+			if ( _tcsicmp(szElement, TEXT("fire")) == 0 ) encType = ENCHANT_TYPE_FIRE_D;
+			else if ( _tcsicmp(szElement, TEXT("water")) == 0 ) encType = ENCHANT_TYPE_WATER_D;
+			else if ( _tcsicmp(szElement, TEXT("wind")) == 0 ) encType = ENCHANT_TYPE_WIND_D;
+			else if ( _tcsicmp(szElement, TEXT("ground")) == 0 || _tcsicmp(szElement, TEXT("earth")) == 0 ) encType = ENCHANT_TYPE_GROUND_D;
+		}
+		if ( encType > 0 )
+		{
+			clItem.Element.siType = encType;
+			clItem.Element.siPower = (SI16)elemLevel;
+		}
 	}
 
 	if ( canPile ) clItem.SetItemNum(qty);
@@ -7676,7 +7709,7 @@ pclNoticeManager->OnOffLogInNotice();
 		SI32 siReloaded = 0;
 		if (bAll || _tcsicmp(szTarget, TEXT("boxitem")) == 0)
 		{
-			if (m_pclBoxItemMgr) { m_pclBoxItemMgr->LoadBoxItemInfo(); siReloaded++; }
+			if (m_pclBoxItemMgr) { m_pclBoxItemMgr->LoadBoxItemInfo(); m_pclBoxItemMgr->LoadAllBoxItemSet(); siReloaded++; }
 		}
 		if (bAll || _tcsicmp(szTarget, TEXT("reward")) == 0)
 		{
@@ -7719,11 +7752,13 @@ pclNoticeManager->OnOffLogInNotice();
 		SI32 qty = 1;
 		TCHAR szGrade[32] = {0,};
 		SI32 noWarranty = 0;
-		if (_stscanf(&szOrder[1], TEXT("%s %s %d %d %31s %d"), order, szPersonName, &itemUnique, &qty, szGrade, &noWarranty) < 3) return FALSE;
+		TCHAR szElement[32] = {0,};
+		SI32 elemLevel = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d %d %31s %d %31s %d"), order, szPersonName, &itemUnique, &qty, szGrade, &noWarranty, szElement, &elemLevel) < 3) return FALSE;
 		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
 		SI32 id = pclCM->GetIDFromName(szPersonName);
 		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
-		if (!GiveCustomItemToChar(this, (cltCharServer*)pclCM->CR[id], itemUnique, qty, szGrade, noWarranty)) return FALSE;
+		if (!GiveCustomItemToChar(this, (cltCharServer*)pclCM->CR[id], itemUnique, qty, szGrade, noWarranty, szElement, elemLevel)) return FALSE;
 	}
 	else if(_tcscmp(cmd, TEXT("/giveitemall")) == 0)
 	{
@@ -7731,7 +7766,9 @@ pclNoticeManager->OnOffLogInNotice();
 		SI32 qty = 1;
 		TCHAR szGrade[32] = {0,};
 		SI32 noWarranty = 0;
-		if (_stscanf(&szOrder[1], TEXT("%s %d %d %31s %d"), order, &itemUnique, &qty, szGrade, &noWarranty) < 2) return FALSE;
+		TCHAR szElement[32] = {0,};
+		SI32 elemLevel = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %d %d %31s %d %31s %d"), order, &itemUnique, &qty, szGrade, &noWarranty, szElement, &elemLevel) < 2) return FALSE;
 		if (itemUnique <= 0 || pclClient->pclItemManager->FindItemRefFromUnique(itemUnique) <= 0) return FALSE;
 		SI32 index = 0;
 		SI32 id = 0;
@@ -7739,7 +7776,7 @@ pclNoticeManager->OnOffLogInNotice();
 		{
 			index++;
 			if (!pclCM->IsValidID(id) || !IsPC(id)) continue;
-			GiveCustomItemToChar(this, (cltCharServer*)pclCM->CR[id], itemUnique, qty, szGrade, noWarranty);
+			GiveCustomItemToChar(this, (cltCharServer*)pclCM->CR[id], itemUnique, qty, szGrade, noWarranty, szElement, elemLevel);
 		}
 	}
 	else if(_tcscmp(cmd, TEXT("/wipeinv")) == 0)
@@ -7767,7 +7804,7 @@ pclNoticeManager->OnOffLogInNotice();
 		}
 		if (startPos < PERSONITEM_INV0)
 			pclchar->SetParametaBoxAction(true);
-		pclLog->FilePrint(TEXT("Config\GameMaster.log"), TEXT("WipeInv:[%s] scope=%s slots=%d"), szPersonName, szScope, wiped);
+		pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("WipeInv:[%s] scope=%s slots=%d"), szPersonName, szScope, wiped);
 	}
 	else if(_tcscmp(cmd, TEXT("/questskip")) == 0)
 	{
@@ -7795,6 +7832,152 @@ pclNoticeManager->OnOffLogInNotice();
 		cltPersonQuestUnitInfo* pclunit = &pclchar->pclCI->clQuestInfo.clUnit[questType];
 		SI16 curUnique = pclunit->siCurQuestUnique;
 		if (curUnique <= 0) return FALSE;
+
+		// Resolve quest reward info BEFORE clearing quest state
+		cltQuestInfoCommon* pclqinfo = NULL;
+		switch (questType)
+		{
+		case QUEST_TYPE_SPECIAL:   pclqinfo = &pclchar->pclCI->clQuestInfo.clSpecialQuestInfo; break;
+		case QUEST_TYPE_NAMING:    pclqinfo = &pclchar->pclCI->clQuestInfo.clNamingQuestInfo; break;
+		case QUEST_TYPE_HAPPYBEAN: pclqinfo = &pclchar->pclCI->clQuestInfo.clHappyBeanQuestInfo; break;
+		case QUEST_TYPE_MISSION1:  pclqinfo = &pclchar->pclCI->clQuestInfo.clMissionQuestInfo; break;
+		default:                   pclqinfo = pclQuestManager->GetQuestInfo(curUnique); break;
+		}
+
+		SI32 siRewardItemUnique[MAX_MATERIAL_NUMBER] = {0,};
+		SI32 siRewardItemNumber[MAX_MATERIAL_NUMBER] = {0,};
+		SI32 siRewardItemUseDate[MAX_MATERIAL_NUMBER] = {0,};
+		SI32 siRewardCount = 0;
+		bool bHasRewardInfo = (pclqinfo != NULL);
+		cltQuestRewardInfo rewardCopy;
+		if (bHasRewardInfo)
+		{
+			rewardCopy.Set(&pclqinfo->clQuestRewardInfo);
+			if (rewardCopy.bIsGetMaterial)
+			{
+				SI32 baseItem = rewardCopy.siItemUnique[0];
+				SI32 mulNum = rewardCopy.siItemNum[0];
+				SI32 baseRef = pclItemManager->FindItemRefFromUnique(baseItem);
+				if (baseItem > 0 && baseRef > 0 && pclItemManager->pclItemInfo[baseRef])
+				{
+					cltItemInfo* pclMat = pclItemManager->pclItemInfo[baseRef];
+					SI32 matDate = (SI32)pclMat->clItem.uiDateUseDay;
+					for (SI32 m = 0; m < MAX_MATERIAL_NUMBER; ++m)
+					{
+						SI32 mu = pclMat->clProductionInfo.clMaterial[m].siUnique;
+						SI32 mn = pclMat->clProductionInfo.clMaterial[m].siNeedNum;
+						if (mu <= 0 || mn <= 0) continue;
+						if (mulNum > 0) mn *= mulNum;
+						siRewardItemUnique[siRewardCount] = mu;
+						siRewardItemNumber[siRewardCount] = mn;
+						siRewardItemUseDate[siRewardCount] = matDate;
+						siRewardCount++;
+					}
+				}
+			}
+			else
+			{
+				for (SI32 i = 0; i < MAX_QUEST_REWARD_NUMBER; ++i)
+				{
+					if (rewardCopy.bSelectItem && i != 0) continue;
+					if (rewardCopy.siItemUnique[i] > 0 && rewardCopy.siItemNum[i] > 0)
+					{
+						siRewardItemUnique[siRewardCount] = rewardCopy.siItemUnique[i];
+						siRewardItemNumber[siRewardCount] = rewardCopy.siItemNum[i];
+						siRewardItemUseDate[siRewardCount] = rewardCopy.siItemUseDate[i];
+						siRewardCount++;
+					}
+				}
+			}
+
+			if (siRewardCount > 0)
+			{
+				cltItem clManyRewardItem[MAX_MATERIAL_NUMBER];
+				SI16 brareswitch = 0;
+				for (SI32 k = 0; k < MAX_MATERIAL_NUMBER; ++k) clManyRewardItem[k].Init();
+				for (SI32 k = 0; k < siRewardCount; ++k)
+				{
+					if (!pclItemManager->MakeRandItemUnique(siRewardItemUnique[k], &clManyRewardItem[k], 0, 0, &brareswitch, 0,0,0,0,0, siRewardItemUseDate[k]))
+						return FALSE;
+					if (pclItemManager->CanPile(siRewardItemUnique[k]))
+						clManyRewardItem[k].SetItemNum(siRewardItemNumber[k]);
+				}
+				SI32 rtnvalue = 0;
+				if (!pclchar->CanAddInvManyItems(INVMODE_ALL, clManyRewardItem, &rtnvalue))
+				{
+					SendServerResponseMsg(0, SRVAL_QUEST_FAIL_FULLINV, 0, 0, pclchar->GetCharUnique());
+					return FALSE;
+				}
+			}
+
+			for (SI32 k = 0; k < siRewardCount; ++k)
+			{
+				SI32 giveNum = siRewardItemNumber[k];
+				if (pclItemManager->GetItemType(siRewardItemUnique[k]) != ITEMTYPE_QUEST)
+					giveNum = pclchar->CalcTiredPoint(giveNum);
+				if (giveNum > 0)
+				{
+					if (pclchar->GiveItem(siRewardItemUnique[k], giveNum, INPUTITEMPERSON_OPTION_QUEST, siRewardItemUseDate[k]) == GIVEITEM_RESULT_SUCCESS)
+						pclItemManager->AddQuestItemNum(siRewardItemUnique[k], giveNum);
+				}
+			}
+
+			if (rewardCopy.siMoney)
+			{
+				GMONEY rewardMoney = rewardCopy.siMoney;
+				if (rewardCopy.bApplyNpcRate)
+					rewardMoney = rewardMoney * pclItemManager->clItemStatistic.siNPCPriceRate / 100;
+				rewardMoney = pclchar->CalcTiredPoint(rewardMoney);
+				sDBRequest_ChangeMoney clMoneyMsg(id, personid, CHANGE_MONEY_REASON_QUESTREWARD, rewardMoney);
+				pclGameDBProcess->SendMsg(DBSELECT_SUB, (sPacketHeader*)&clMoneyMsg);
+				pclAddMoneyStatistics->Add(ADDMONEY_STATISTIC_QUEST, rewardMoney);
+				cltMoney clm; clm.Set(rewardMoney);
+				clCurrencyInfo.clInputMoney_Quest.Increase(&clm);
+			}
+
+			if (rewardCopy.siExp)
+				pclchar->IncreaseExp(pclchar->CalcTiredPoint(rewardCopy.siExp));
+
+			if (rewardCopy.siSkillType && rewardCopy.siSkillExp)
+				pclchar->SetSkillUpdate(rewardCopy.siSkillType, rewardCopy.siSkillExp);
+
+			if (rewardCopy.siFameExp)
+				pclchar->IncreaseFameExp(pclchar->CalcTiredPoint(rewardCopy.siFameExp));
+
+			if (rewardCopy.bMoveBuf)
+			{
+				pclchar->dwIncreaseMovespeedLastClock = INCREASEMOVESPEED_DELAY;
+				pclchar->dwIncreaseMovespeedStartClock = pclClient->CurrentClock;
+				if (!pclchar->clInnerStatus.IsStatus(INNERSTATUS_INCREASEMOVESPEED))
+				{
+					pclchar->clInnerStatus.SetStatus(INNERSTATUS_INCREASEMOVESPEED);
+					pclchar->siIncreaseMovespeedPower = INCREASEMOVESPEED_POWER;
+					SI32 curSpd = pclchar->clPB.TotalMoveSpeed;
+					pclchar->clPB.GivenMoveSpeed = (curSpd + pclchar->siIncreaseMovespeedPower > 20) ? 20 : max(0, curSpd + pclchar->siIncreaseMovespeedPower);
+					pclchar->clPB.TotalMoveSpeed = pclchar->clPB.GivenMoveSpeed;
+				}
+				cltCharChangeStatusInfo stInfo(CHANGETYPE_INCREASEMOVESPEED, true, pclchar->clPB.GivenMoveSpeed);
+				cltGameMsgResponse_StatusInfo clChInfo(pclchar->GetCharUnique(), &stInfo);
+				cltMsg clStMsg(GAMEMSG_RESPONSE_CHANGESTATUSINFO, sizeof(clChInfo), (BYTE*)&clChInfo);
+				pclchar->SendNeighbourMsg(&clStMsg, true);
+			}
+
+			if (questType == QUEST_TYPE_FINDTREASURE && curUnique == 31515)
+			{
+				SI32 siUseT = ((cltServer*)pclClient)->pclTime->clDate.GetHourVary() + 24;
+				SI16 siSlot = pclchar->pclCI->clBI.clBufInfo.FindEmptySlot(BUF_EVENT_FINDTREASURE, false);
+				if (siSlot > -1)
+				{
+					stBuf addBuf(BUF_EVENT_FINDTREASURE, 0, siUseT);
+					pclchar->AddBufThroughDB(siSlot, &addBuf, false, 0, NULL, 0);
+				}
+			}
+			if (questType == QUEST_TYPE_NAMING)
+			{
+				sDBRequest_SetPersonNamingInfo clNmRewardMsg(personid, rewardCopy.siNamingIndex, rewardCopy.siNamingLevel);
+				SendDBMsg(DBSELECT_SUB, (sPacketHeader*)&clNmRewardMsg);
+			}
+		}
 
 		SI32 bit = pclQuestManager->GetBitFromUnique(questType, curUnique);
 		if (bit >= 0) pclunit->SetBit(bit, 1);
@@ -7840,7 +8023,7 @@ pclNoticeManager->OnOffLogInNotice();
 		cltMsg clQuestEffMsg(GAMEMSG_RESPONSE_QUESTEFFECT, sizeof(clinfoQuestEff), (BYTE*)&clinfoQuestEff);
 		pclchar->SendNeighbourMsg(&clQuestEffMsg, true);
 		pclchar->SetUpdateSwitch(UPDATE_QUEST, true, 0);
-		pclLog->FilePrint(TEXT("Config\GameMaster.log"), TEXT("QuestSkip:[%s] type=%d unique=%d"), szPersonName, questType, (SI32)curUnique);
+		pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("QuestSkip:[%s] type=%d unique=%d rewards=%d"), szPersonName, questType, (SI32)curUnique, siRewardCount);
 	}
 	else if(_tcscmp(cmd, TEXT("/setlevel")) == 0)
 	{

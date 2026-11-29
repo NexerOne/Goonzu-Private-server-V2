@@ -3648,7 +3648,8 @@ SI32 cltServer::GetExp(SI16 myid, SI16 enemyid, SI16 damage)
 			//내가 PC이고 열혈버프 중이면 중이라면 경험치를 100% 증가 
 			if( pclMyBuf->IsHaveBuf(BUF_SUPEREXPUP) )
 			{
-				bonusPercent += 100 ;
+				SI32 siSuperPct = pclMyBuf->GetBufPercent(BUF_SUPEREXPUP);
+				bonusPercent += (siSuperPct > 100) ? (siSuperPct - 100) : 100 ;
 			}
 			//내가 PC이고 사랑 버프 중이라면 경험치를 100% 증가 
 			if( pclMyBuf->IsHaveBuf(BUF_LOVEPOWER) )
@@ -5259,9 +5260,15 @@ void cltServer::PartyWarItemOperate(SI32 myid, SI32 enemyid, CPartyObj* pPartyOb
 			// 피로방지 시스템 적용
 			clfromitem.siItemNum = pclchar->CalcTiredPoint( clfromitem.siItemNum );
 
-			if ( pclCM->CR[waritemid]->pclCI->clBI.clBufInfo.IsHaveBuf( BUF_FOURLEAF) )  // 네잎클로버 상태라면 - 아이템을 2배로 받는다.
+			if ( pclCM->CR[waritemid]->pclCI->clBI.clBufInfo.IsHaveBuf( BUF_FOURLEAF) )
 			{
-				clfromitem.siItemNum = clfromitem.siItemNum * 2; // 2배를 해준다.
+				SI32 flPct = pclCM->CR[waritemid]->pclCI->clBI.clBufInfo.GetBufPercent( BUF_FOURLEAF );
+				if ( flPct >= 300 )
+					clfromitem.siItemNum = clfromitem.siItemNum * 3;
+				else if ( flPct == 150 )
+					clfromitem.siItemNum = (clfromitem.siItemNum * 3 + (rand() % 2)) / 2;
+				else
+					clfromitem.siItemNum = clfromitem.siItemNum * 2;
 			}
 
 			if ( clfromitem.siItemNum > 0 )
@@ -5582,9 +5589,14 @@ void cltServer::WarItemOperate(SI32 myid, SI32 enemyid)
 				}
 				else
 				{
-					//clfromitem.siItemNum *= 2;
-					siBonus = 2;
-				}	
+					SI32 flPct = pclchar->pclCI->clBI.clBufInfo.GetBufPercent(BUF_FOURLEAF);
+					if (flPct >= 300)
+						siBonus = 3;
+					else if (flPct == 150)
+						siBonus = (rand() % 2 == 0) ? 2 : 1;
+					else
+						siBonus = 2;
+				}
 			}
 
 			//[진성] 서버 이벤트가 종료되 보상기간일 때 나타나는 맵에서는 무조건 드랍률이 2배이다. => 2008-7-2 

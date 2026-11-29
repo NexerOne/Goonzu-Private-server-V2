@@ -131,6 +131,7 @@ void CALLBACK NHalloweenSpiritBoxDlg::NHalloweenSpiritBoxDlgProc( UINT nEvent, i
 
 	case NHALLOWEENSPIRIT_BTN_OK:
 		{
+			if (m_siSelectedIndex < 0 || m_siSelectedIndex >= HALLOWEENSPIRITBOX_END) break;
 			cltGameRequest_HalloweenSpiritBox HalloweenSpiritBox(m_siSpritBoxUnique, ITEMUNIQUE(m_siItemUnique[m_siSelectedIndex]));
 			cltMsg clMsg(GAMEMSG_REQUEST_HALLOWEENSPIRITBOX_OK, sizeof(cltGameRequest_HalloweenSpiritBox), (BYTE*)&HalloweenSpiritBox);
 			pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
@@ -268,6 +269,13 @@ void NHalloweenSpiritBoxDlg::SetSpritItmeUnique(SI32 siItemUnique)
 		break;
 	default:
 		{
+			SI32 siOpt1 = 0, siOpt2 = 0;
+			if ( pClient->m_pclBoxItemMgr && pClient->m_pclBoxItemMgr->GetSelectBoxItems(siItemUnique, &siOpt1, &siOpt2) )
+			{
+				m_siSpritBoxUnique = siItemUnique;
+				m_siItemUnique[HALLOWEENSPIRITBOX_1] = siOpt1;
+				m_siItemUnique[HALLOWEENSPIRITBOX_2] = siOpt2;
+			}
 		}
 	}
 	m_InterfaceFactory.GetEdit(NHALLOWEENSPIRIT_ITEMNAME1)->SetText((TCHAR*)(pClient->pclItemManager->GetName(m_siItemUnique[HALLOWEENSPIRITBOX_1])));

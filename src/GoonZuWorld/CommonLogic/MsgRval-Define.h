@@ -540,6 +540,7 @@
 #define SRVAL_WENNYOLDMAN_FAILDISASSEMBLE_CANNOTITEM	1954	// 혹부리(2호식) 분해 불가 아이템
 
 #define SRVAL_TREASUREBOX_FAILEDOPEN_FULLINVEN		1960	// 보물상자 인벤이 꽉차서 상자열기 실패
+#define SRVAL_TREASUREBOX_FAILEDOPEN_NODATA			1962
 #define SRVAL_FEAST_FAIL_USE_ONLY_VILLAGE			1961	// 폭죽 아이템은 마을안에서만 사용가능하다.
 
 // [성웅] 레벨 보상 상자에서 아이템을 준다 
