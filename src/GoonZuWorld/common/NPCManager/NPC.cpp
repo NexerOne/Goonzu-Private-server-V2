@@ -1052,6 +1052,7 @@ BOOL cltNPCManagerServer::SetChar()
 					SI32 y = pclNPCGroup[i]->siY - pclNPCGroup[i]->siRadius/2 + (rand() % pclNPCGroup[i]->siRadius);
 
 					SI32 dx, dy;
+					if ( mapindex < 0 || mapindex >= MAX_MAP_NUMBER || NULL == pclClient->pclMapManager->pclMapArray[mapindex] ) continue;
 					if(pclClient->pclMapManager->pclMapArray[mapindex]->FindEmptyAreaForCharLocate(kind, x, y, 5, &dx, &dy, false) == false)continue;
 
 

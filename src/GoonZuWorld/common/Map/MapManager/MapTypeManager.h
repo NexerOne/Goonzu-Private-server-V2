@@ -5,7 +5,7 @@
 #ifndef _MAPTYPEMANAGER_H
 #define _MAPTYPEMANAGER_H
 
-#define MAX_MAPTYPE_NUMBER	200										// 지도 타입의 최대 개수. 
+#define MAX_MAPTYPE_NUMBER	300										// 지도 타입의 최대 개수. 
 
 #define MAPTYPE_ATB_VILLAGE_SPRING			(DWORD)1				// 봄 마을
 #define MAPTYPE_ATB_VILLAGE_SUMMER			((DWORD)1 << 1)			// 여름 마을
