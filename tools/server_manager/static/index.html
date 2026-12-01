@@ -42,6 +42,8 @@
         <button class="nav-item" data-tab="admin">Admin &amp; GM</button>
         <button class="nav-item" data-tab="shops">NPC Shops</button>
         <button class="nav-item" data-tab="towns">Towns &amp; Ranks</button>
+        <button class="nav-item" data-tab="visibility">Content Visibility</button>
+        <button class="nav-item" data-tab="mapeditor">Map Editor</button>
         <button class="nav-item" data-tab="database">Database &amp; Accounts</button>
         <button class="nav-item" data-tab="config">Config &amp; Network</button>
       </nav>
@@ -932,6 +934,201 @@
               <div class="stat-label">Updated</div>
               <div id="patch-updated-at" class="stat-value" style="font-size:0.9rem;">-</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENT VISIBILITY (PRE-RELEASE GATING) -->
+      <section class="tab-panel" id="tab-visibility">
+        <div class="view-header">
+          <h1>Pre-Release Content Visibility</h1>
+          <span class="badge-muted" id="vis-summary-badge">Items: 0 hidden | Mobs: 0 hidden | Maps: 0 hidden</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm vis-subtab active" data-vis="items">Items</button>
+              <button class="btn btn-sm vis-subtab" data-vis="mobs">Mobs</button>
+              <button class="btn btn-sm vis-subtab" data-vis="hunting">Hunting Grounds &amp; Dungeons</button>
+            </div>
+            <span class="muted">Changes sync NCR tables across Server + Client + LAN Patch. Restart GameServer to apply live.</span>
+          </div>
+
+          <!-- Items pane -->
+          <div id="vis-pane-items">
+            <div class="form-row-inline">
+              <input type="text" id="vis-item-q" placeholder="Search item name or unique ID..." style="flex:1;">
+              <select id="vis-item-cat"><option value="">All Categories</option></select>
+              <label class="checkbox-inline"><input type="checkbox" id="vis-item-hidden-only"> Hidden Only</label>
+              <button class="btn btn-sm btn-primary" id="btn-vis-item-refresh">Search</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Name</th><th>Category</th><th>File</th><th>ATB / Flags</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="vis-items-body">
+                  <tr><td colspan="7" class="empty-cell">Open this tab to load items...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Mobs pane -->
+          <div id="vis-pane-mobs" class="hidden">
+            <div class="form-row-inline">
+              <input type="text" id="vis-mob-q" placeholder="Search monster name or KIND_..." style="flex:1;">
+              <label class="checkbox-inline"><input type="checkbox" id="vis-mob-hidden-only"> Hidden Only</label>
+              <button class="btn btn-sm btn-primary" id="btn-vis-mob-refresh">Search</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>KindType</th><th>Name</th><th>ServiceAreaAtb</th><th>Attributes</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="vis-mobs-body">
+                  <tr><td colspan="6" class="empty-cell">Loading mobs...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Hunting Grounds pane -->
+          <div id="vis-pane-hunting" class="hidden">
+            <div class="form-row-inline">
+              <input type="text" id="vis-hg-q" placeholder="Search hunting ground / dungeon name or MapIndex..." style="flex:1;">
+              <label class="checkbox-inline"><input type="checkbox" id="vis-hg-hidden-only"> Hidden Only</label>
+              <button class="btn btn-sm btn-primary" id="btn-vis-hg-refresh">Search</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Index</th><th>Name</th><th>Folder / Type</th><th>Levels</th><th>In Hunt List</th><th>Gates In</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="vis-hg-body">
+                  <tr><td colspan="8" class="empty-cell">Loading hunting grounds...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAP & DUNGEON EDITOR -->
+      <section class="tab-panel" id="tab-mapeditor">
+        <div class="view-header">
+          <h1>Map &amp; Dungeon Editor</h1>
+          <span class="pill" id="me-status-pill">2D Editor: Idle</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Native 2D Tile &amp; Collision Editor (<code>cltMapEdit</code>)</h2>
+            <span class="muted" id="me-status-detail">Launch Goonzu_Client.exe directly in GAMEMODE_MAPEDIT</span>
+          </div>
+          <div class="form-row-inline">
+            <select id="me-launch-file" style="flex:1;">
+              <option value="">MainMap/MainMap.map (Default World Map)</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btn-me-launch">Launch 2D Map Editor</button>
+            <button class="btn btn-danger btn-sm" id="btn-me-stop">Stop Editor</button>
+            <button class="btn btn-warn btn-sm" id="btn-me-sync">Sync .map Files &amp; Rebuild Patch</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Registered Maps &amp; Dungeons</h2>
+            <div class="form-row-inline">
+              <input type="text" id="me-map-q" placeholder="Filter by MapIndex, name, or folder..." style="width:260px;">
+              <button class="btn btn-sm" id="btn-me-refresh">Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:300px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr><th>Idx</th><th>Map Name</th><th>Folder / .map</th><th>Size</th><th>Lv Range</th><th>Gates (In/Out)</th><th>Warp</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="me-maps-body">
+                <tr><td colspan="8" class="empty-cell">Loading maps...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h2>Edit Map Settings (<span id="me-edit-idx-label">Select a map above</span>)</h2>
+            <input type="hidden" id="me-edit-idx">
+            <div class="form-grid">
+              <label>Map Name <input type="text" id="me-edit-name" placeholder="Map Name"></label>
+              <label>Min Level <input type="number" id="me-edit-minlv" min="0" value="0"></label>
+              <label>Max Level <input type="number" id="me-edit-maxlv" min="0" value="0"></label>
+              <label>User Limit (0=Unlimited) <input type="number" id="me-edit-ulim" min="0" value="0"></label>
+              <label>Block Warp (1=GM/Gate only)
+                <select id="me-edit-blockwarp"><option value="0">0 (Open)</option><option value="1">1 (Blocked / Pre-release)</option></select>
+              </label>
+              <label>Encount Map (Mobs Spawn)
+                <select id="me-edit-encount"><option value="1">1 (Yes)</option><option value="0">0 (No)</option></select>
+              </label>
+              <label>PK Map
+                <select id="me-edit-pk"><option value="0">0 (Safe)</option><option value="1">1 (PK Enabled)</option></select>
+              </label>
+              <label>Instance Type
+                <select id="me-edit-inst"><option value="0">0 (Normal)</option><option value="1">1 (Guild)</option><option value="2">2 (Party)</option><option value="3">3 (Village)</option></select>
+              </label>
+            </div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn btn-primary btn-sm" id="btn-me-save-map">Save Map Settings</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Create New Dungeon / Clone Existing Map</h2>
+            <div class="form-grid">
+              <label>Template Source MapIndex <input type="number" id="me-clone-src" value="158" min="0"></label>
+              <label>New MapIndex (1..499) <input type="number" id="me-clone-idx" value="470" min="1" max="499"></label>
+              <label>New Map Name <input type="text" id="me-clone-name" placeholder="e.g. Frozen Cavern 1F"></label>
+              <label>Folder / .map Name <input type="text" id="me-clone-folder" placeholder="e.g. FrozenCavern1"></label>
+              <label>Min Level <input type="number" id="me-clone-minlv" value="100" min="0"></label>
+              <label>Max Level <input type="number" id="me-clone-maxlv" value="0" min="0"></label>
+            </div>
+            <label class="checkbox-inline" style="margin-top:6px;">
+              <input type="checkbox" id="me-clone-hidden" checked> Create hidden (BlockWarp=1, no Gate/HuntMap entry yet)
+            </label>
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn btn-primary btn-sm" id="btn-me-clone">Clone &amp; Register Dungeon</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Portals &amp; Dungeon Entrances (<code>GateInfoE.txt</code>)</h2>
+            <span class="muted">Select a map above to filter gates, or view all</span>
+          </div>
+          <div class="form-row-inline">
+            <input type="number" id="me-gate-unique" placeholder="Unique (0=New)" style="width:110px;" value="0" min="0">
+            <input type="number" id="me-gate-src" placeholder="SrcMap" style="width:80px;" value="0" min="0">
+            <input type="number" id="me-gate-sx" placeholder="SrcX" style="width:70px;" value="290" min="0">
+            <input type="number" id="me-gate-sy" placeholder="SrcY" style="width:70px;" value="350" min="0">
+            <input type="number" id="me-gate-dst" placeholder="DstMap" style="width:80px;" value="158" min="0">
+            <input type="number" id="me-gate-dx" placeholder="DstX" style="width:70px;" value="27" min="0">
+            <input type="number" id="me-gate-dy" placeholder="DstY" style="width:70px;" value="87" min="0">
+            <input type="number" id="me-gate-fo" placeholder="FOUnique" style="width:85px;" value="7023" min="0" title="FieldObject sprite ID">
+            <input type="text" id="me-gate-desc" placeholder="Description (e.g. Field -> Dungeon)" style="flex:1;">
+            <button class="btn btn-primary btn-sm" id="btn-me-gate-save">Save Gate</button>
+          </div>
+          <div class="table-wrap" style="max-height:220px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr><th>Unique</th><th>Src (Map, X, Y)</th><th>Dst (Map, X, Y)</th><th>FO</th><th>Description</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="me-gates-body">
+                <tr><td colspan="6" class="empty-cell">Loading gates...</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

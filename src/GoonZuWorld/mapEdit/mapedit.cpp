@@ -431,6 +431,34 @@ void cltMapEdit::OpenMapEditLoadTool()
 }
 
 
+BOOL cltMapEdit::LoadMapFromPath(const TCHAR* pszPath)
+{
+	if (!pszPath || !pszPath[0] || !pclMapManager) return FALSE;
+
+	cltMapHeader clHeader;
+	if (GetMapInfo((TCHAR*)pszPath, &clHeader) == FALSE)
+		return FALSE;
+
+	StringCchCopy(MapFileName, 256, pszPath);
+	const TCHAR* pSlash = _tcsrchr(MapFileName, TEXT('\\'));
+	const TCHAR* pFwd = _tcsrchr(MapFileName, TEXT('/'));
+	const TCHAR* pBase = pSlash;
+	if (!pBase || (pFwd && pFwd > pBase)) pBase = pFwd;
+	StringCchCopy(MapFileShortName, 128, pBase ? (pBase + 1) : MapFileName);
+
+	delete pclMapManager->pclMapArray[pclMapManager->CurrentMapIndex];
+	pclMapManager->pclMapArray[pclMapManager->CurrentMapIndex] = NULL;
+	pclMapManager->pclCurrentMap = NULL;
+
+	pclTileManager->LoadTileSet(clHeader.TileSet1, clHeader.TileSet2);
+	pclMapManager->Load(pclMapManager->CurrentMapIndex, 0, MapFileName, pclCM, pclTileManager, pclFieldObjectManager);
+	pclMapManager->MakeLastMap(pclMapManager->CurrentMapIndex);
+	pclMapManager->pclCurrentMap = pclMapManager->pclMapArray[pclMapManager->CurrentMapIndex];
+	if (pclMapManager->pclCurrentMap)
+		pclMapManager->pclCurrentMap->MakeSmallMap(SMALLMAPMODE_MAPEDIT, NULL);
+	return TRUE;
+}
+
 void cltMapEdit::MapEditAction()
 {
 	// 화면이동관련

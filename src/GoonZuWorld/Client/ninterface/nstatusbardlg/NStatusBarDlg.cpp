@@ -1,5 +1,7 @@
 #include "NStatusBarDlg.h"
 
+#include "../../../CommonLogic/Msg/MsgType-Collection.h"
+
 #include "../../InterfaceMgr/Interface/Static.h"
 #include "../../InterfaceMgr/Interface/Edit.h"
 #include "../../InterfaceMgr/Interface/Button.h"
@@ -467,6 +469,12 @@ void CNStatusBarPopupChildCommunityDlg::Create()
 		m_pclButtons[siButtonCount] = new cltNPopupButtonInfo(STATUSBAR_POPUPCHILDCOMMUNITY_DLG_REPAIRREQUEST, kText);	siButtonCount++;
 	}
 
+	{
+		TCHAR* pColTxt = GetTxtFromMgr(21239);
+		kText = (pColTxt && pColTxt[0]) ? pColTxt : TEXT("Collection");
+		m_pclButtons[siButtonCount] = new cltNPopupButtonInfo(STATUSBAR_POPUPCHILDCOMMUNITY_DLG_COLLECTION, kText);	siButtonCount++;
+	}
+
 	siWidth = 100;
 	siHeight = siButtonCount * 20 + 16;
 
@@ -683,6 +691,20 @@ void CNStatusBarPopupChildCommunityDlg::CallBackDialogNStatusBarPopupChildCommun
 							}
 						}
 					}
+				}
+				break;
+			case STATUSBAR_POPUPCHILDCOMMUNITY_DLG_COLLECTION:
+				{
+					if(pPopupParent)		pPopupParent->ShowStatusBarPopupParentDialog(false);
+
+					if(pclclient->m_pDialog[NCOLLECTION_DLG] == NULL)
+						pclclient->CreateInterface(NCOLLECTION_DLG);
+					else
+						pclclient->m_pDialog[NCOLLECTION_DLG]->Show(true);
+
+					cltGameMsgRequest_CollectionInfo reqMsg;
+					cltMsg clMsg(GAMEMSG_REQUEST_COLLECTION_INFO, sizeof(reqMsg), (BYTE*)&reqMsg);
+					pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
 				}
 				break;
 			}

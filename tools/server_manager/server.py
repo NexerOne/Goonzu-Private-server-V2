@@ -33,6 +33,7 @@ from .config import (
     sync_ip_and_paths,
     write_config_file,
 )
+from .content_manager import ContentVisibilityManager, MapEditorManager
 from .db_client import DbClient
 from .event_scheduler import EventScheduler
 from .game_data import GameDataService
@@ -50,7 +51,7 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-12-01-v7"
+MANAGER_BUILD = "2026-12-01-v8"
 
 DORMANCY_CATALOG: tuple[dict[str, Any], ...] = (
     # Welcome Boxes (SystemReward / SelectBox, 30d claim window)
@@ -111,6 +112,8 @@ class ManagerContext:
         self.db = DbClient()
         self.events = EventScheduler(self.master, self.logs)
         self.game_data = GameDataService()
+        self.content = ContentVisibilityManager()
+        self.map_editor = MapEditorManager()
         self._httpd: ThreadingHTTPServer | None = None
         self._patch_httpd: ThreadingHTTPServer | None = None
         self._patch_thread: threading.Thread | None = None
@@ -418,6 +421,52 @@ def make_handler(ctx: ManagerContext):
 
             if path == "/api/patch/status":
                 self._send_json(ctx.get_patch_status())
+                return
+
+            if path == "/api/visibility/summary":
+                self._send_json(ctx.content.get_summary())
+                return
+
+            if path == "/api/visibility/items":
+                q = (qs.get("q") or [""])[0]
+                cat = (qs.get("category") or [""])[0]
+                hidden_only = (qs.get("hidden_only") or ["0"])[0] in ("1", "true", "yes")
+                limit = int((qs.get("limit") or ["150"])[0] or 150)
+                self._send_json(ctx.content.list_items(query=q, category=cat, hidden_only=hidden_only, limit=limit))
+                return
+
+            if path == "/api/visibility/mobs":
+                q = (qs.get("q") or [""])[0]
+                hidden_only = (qs.get("hidden_only") or ["0"])[0] in ("1", "true", "yes")
+                limit = int((qs.get("limit") or ["150"])[0] or 150)
+                self._send_json(ctx.content.list_mobs(query=q, hidden_only=hidden_only, limit=limit))
+                return
+
+            if path == "/api/visibility/hunting-grounds":
+                q = (qs.get("q") or [""])[0]
+                hidden_only = (qs.get("hidden_only") or ["0"])[0] in ("1", "true", "yes")
+                self._send_json(ctx.content.list_hunting_grounds(query=q, hidden_only=hidden_only))
+                return
+
+            if path == "/api/map-editor/status":
+                self._send_json(ctx.map_editor.get_status())
+                return
+
+            if path == "/api/map-editor/maps":
+                q = (qs.get("q") or [""])[0]
+                self._send_json(ctx.map_editor.list_maps(query=q))
+                return
+
+            if path == "/api/map-editor/gates":
+                raw_mi = (qs.get("map_index") or [""])[0].strip()
+                map_idx: int | None = None
+                if raw_mi:
+                    try:
+                        map_idx = int(raw_mi)
+                    except ValueError:
+                        self._send_json({"ok": False, "error": "Invalid map_index"}, status=400)
+                        return
+                self._send_json(ctx.map_editor.list_gates(map_index=map_idx))
                 return
 
             if path == "/patch/manifest.json":
@@ -975,6 +1024,131 @@ def make_handler(ctx: ManagerContext):
                     return
                 ok, msg = ctx.master.send_gm_order(cmd)
                 self._send_json({"ok": ok, "message": msg})
+                return
+
+            if path == "/api/visibility/items/toggle":
+                try:
+                    uid = int(body.get("item_unique", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "item_unique must be an integer"}, status=400)
+                    return
+                hidden = bool(body.get("hidden", True))
+                res = ctx.content.set_item_hidden(uid, hidden)
+                if res.get("ok"):
+                    ctx.game_data.items.ensure_loaded(force=True)
+                    rebuild_manifest()
+                    ctx.logs.append("Manager", f"Item #{uid} ({res.get('name', '')}) visibility set to {'HIDDEN' if hidden else 'VISIBLE'}", source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/visibility/mobs/toggle":
+                kind_type = str(body.get("kind_type", "")).strip()
+                if not kind_type:
+                    self._send_json({"ok": False, "error": "kind_type is required"}, status=400)
+                    return
+                hidden = bool(body.get("hidden", True))
+                res = ctx.content.set_mob_hidden(kind_type, hidden)
+                if res.get("ok"):
+                    rebuild_manifest()
+                    ctx.logs.append("Manager", f"Mob {kind_type} ({res.get('name', '')}) visibility set to {'HIDDEN' if hidden else 'VISIBLE'}", source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/visibility/hunting-grounds/toggle":
+                try:
+                    midx = int(body.get("map_index", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "map_index must be an integer"}, status=400)
+                    return
+                hidden = bool(body.get("hidden", True))
+                res = ctx.content.set_hunting_ground_hidden(midx, hidden)
+                if res.get("ok"):
+                    rebuild_manifest()
+                    ctx.logs.append("Manager", f"Hunting ground #{midx} ({res.get('name', '')}) set to {'HIDDEN' if hidden else 'VISIBLE'}", source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/map-editor/launch":
+                map_file = str(body.get("map_file", "")).strip()
+                res = ctx.map_editor.launch(map_file)
+                if res.get("ok"):
+                    ctx.logs.append("Manager", res["message"], source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/map-editor/stop":
+                res = ctx.map_editor.stop()
+                if res.get("ok"):
+                    ctx.logs.append("Manager", res["message"], source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/map-editor/sync":
+                direction = str(body.get("direction", "client_to_server")).strip()
+                res = ctx.map_editor.sync_maps(direction=direction)
+                if res.get("ok"):
+                    manifest = rebuild_manifest()
+                    res["patch_file_count"] = manifest.get("file_count", 0)
+                    ctx.logs.append("Manager", f"Synced .map files ({direction}): staged={res.get('staged_patch_files', 0)}", source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/map-editor/map/update":
+                try:
+                    midx = int(body.get("map_index", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "map_index must be an integer"}, status=400)
+                    return
+                res = ctx.map_editor.update_map_info(midx, body)
+                if res.get("ok"):
+                    rebuild_manifest()
+                    ctx.logs.append("Manager", f"Updated mapinfoE.txt settings for MapIndex {midx}", source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/map-editor/map/clone":
+                try:
+                    src_idx = int(body.get("source_map_index", -1))
+                    new_idx = int(body.get("new_map_index", 0))
+                    min_lv = int(body.get("min_level", 0) or 0)
+                    max_lv = int(body.get("max_level", 0) or 0)
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "Map indices and levels must be integers"}, status=400)
+                    return
+                res = ctx.map_editor.clone_map(
+                    source_map_index=src_idx,
+                    new_map_index=new_idx,
+                    new_name=str(body.get("new_name", "")),
+                    folder_name=str(body.get("folder_name", "")),
+                    min_level=min_lv,
+                    max_level=max_lv,
+                    hidden_by_default=bool(body.get("hidden_by_default", True)),
+                )
+                if res.get("ok"):
+                    rebuild_manifest()
+                    ctx.logs.append("Manager", f"Cloned map {src_idx} -> #{new_idx} ({res.get('map_file')})", source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/map-editor/gates/save":
+                res = ctx.map_editor.save_gate(body)
+                if res.get("ok"):
+                    rebuild_manifest()
+                    ctx.logs.append("Manager", f"Saved Gate #{res.get('unique')} in GateInfoE.txt", source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/map-editor/gates/delete":
+                try:
+                    uniq = int(body.get("unique", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "unique must be an integer"}, status=400)
+                    return
+                res = ctx.map_editor.delete_gate(uniq)
+                if res.get("ok"):
+                    rebuild_manifest()
+                    ctx.logs.append("Manager", f"Deleted Gate #{uniq} from GateInfoE.txt", source="manager")
+                self._send_json(res, status=200 if res.get("ok") else 400)
                 return
 
             if path == "/api/db/accounts":

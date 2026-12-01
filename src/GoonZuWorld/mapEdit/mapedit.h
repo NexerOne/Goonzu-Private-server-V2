@@ -156,6 +156,7 @@ public:
 
 	void OpenMapEditSaveTool();
 	void OpenMapEditLoadTool();
+	BOOL LoadMapFromPath(const TCHAR* pszPath);
 
 
 	//----------------------------------

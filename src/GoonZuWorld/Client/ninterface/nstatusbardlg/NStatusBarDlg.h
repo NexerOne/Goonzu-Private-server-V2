@@ -82,7 +82,7 @@ public:
 	}
 };
 
-#define NSTATUSBAR_POPUPCHILD_MAXBUTTON		10
+#define NSTATUSBAR_POPUPCHILD_MAXBUTTON		12
 
 //-----------------------------------------------------------------------------------
 // CNStatusBarPopupChildCommunityDlg

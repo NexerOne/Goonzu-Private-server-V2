@@ -52,3 +52,4 @@ runtime/GameServer/*
 
 # Agent rules
 .agent/
+tools/server_manager/visibility_state.json

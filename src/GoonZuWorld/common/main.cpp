@@ -451,6 +451,31 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 //KHY - 0204 -  중국 PurpleAuth 인증 모듈
 
 
+	bool bLaunchMapEdit = false;
+	TCHAR szInitialMapFile[MAX_PATH] = {0,};
+	for (SI32 argi = 1; argi < siArgc; ++argi)
+	{
+		if (!pszArgv[argi]) continue;
+		if (_tcsicmp(pszArgv[argi], TEXT("-mapedit")) == 0 || _tcsicmp(pszArgv[argi], TEXT("/mapedit")) == 0 || _tcsicmp(pszArgv[argi], TEXT("mapedit")) == 0)
+		{
+			bLaunchMapEdit = true;
+			if (argi + 1 < siArgc && pszArgv[argi + 1])
+			{
+				const TCHAR* pArg = pszArgv[argi + 1];
+				size_t argLen = _tcslen(pArg);
+				if (argLen >= 2 && (pArg[0] == TEXT('"') || pArg[0] == TEXT('\'')))
+				{
+					StringCchCopyN(szInitialMapFile, MAX_PATH, pArg + 1, argLen - 2);
+				}
+				else
+				{
+					StringCchCopy(szInitialMapFile, MAX_PATH, pArg);
+				}
+			}
+			break;
+		}
+	}
+
 	#ifdef _DEBUG
 		_CrtSetDbgFlag( _CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF );
 //		_CrtSetBreakAlloc( 25146 );
@@ -469,6 +494,12 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 	// FullScreen 여부를 얻어온다.
 	GetFullScreenInFile( &g_bFullScreen );
+
+	if (bLaunchMapEdit)
+	{
+		gamemode = GAMEMODE_MAPEDIT;
+		g_bFullScreen = FALSE;
+	}
 
 	int status=0;
 	MSG msg;
@@ -495,7 +526,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 */
 
 	TCHAR NAME[20] = TEXT("") ;
-	TCHAR TITLE[20] = TEXT("") ;
+	TCHAR TITLE[64] = TEXT("") ;
 
 	// 한국 HANGAME 서비스 명
 	if ( defaultservicearea == ConstServiceArea_Korea )
@@ -550,6 +581,11 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	//------------------------------------------------------------
 	// 윈도우 만들기 
 	//------------------------------------------------------------
+	if (gamemode == GAMEMODE_MAPEDIT)
+	{
+		MStrCpy(TITLE, TEXT("Luminary Map Editor"), 64);
+	}
+
 	HWND hwnd;
 	WNDCLASS wc;
 
@@ -676,7 +712,7 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 #ifndef _DEBUG
 
 		// 중복된 게임이 있는지 확인한다. 
-		if( (_taccess( TEXT("Config/master.dat"), 0 )) == -1)
+		if( gamemode != GAMEMODE_MAPEDIT && (_taccess( TEXT("Config/master.dat"), 0 )) == -1)
 		{
 			if( CheckDupGame1(NAME, TITLE) == TRUE )
 			{
@@ -905,7 +941,8 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 		pclClient->MainInit();
 		if(gamemode == GAMEMODE_MAPEDIT)
 		{
-			_tcscpy(((cltMapEdit*)pclClient)->MapFileShortName, TEXT("MainMap.map"));
+			if (szInitialMapFile[0] == 0 || ((cltMapEdit*)pclClient)->LoadMapFromPath(szInitialMapFile) == FALSE)
+				_tcscpy(((cltMapEdit*)pclClient)->MapFileShortName, TEXT("MainMap.map"));
 		}
 	}
 	else

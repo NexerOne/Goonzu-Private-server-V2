@@ -397,6 +397,11 @@ class HttpServerSmokeTests(unittest.TestCase):
                 ("/api/events/dormancy", {"enabled": True, "start_date": "2026-12-31", "end_date": "2026-01-01"}),
                 ("/api/events/dormancy/account", {"account_id": "", "dormancy_state": True}),
                 ("/api/events/dormancy/account", {"account_id": "test", "points_delta": "abc"}),
+                ("/api/visibility/items/toggle", {"item_unique": 0, "hidden": True}),
+                ("/api/visibility/mobs/toggle", {"kind_type": "", "hidden": True}),
+                ("/api/visibility/hunting-grounds/toggle", {"map_index": 0, "hidden": True}),
+                ("/api/map-editor/launch", {"map_file": "../../secret.map"}),
+                ("/api/map-editor/gates/delete", {"unique": 0}),
             ]:
                 conn.request(
                     "POST",
@@ -417,6 +422,13 @@ class HttpServerSmokeTests(unittest.TestCase):
             self.assertEqual(len(ddata.get("items", [])), 22)
             self.assertIn("enabled", ddata.get("config", {}))
 
+            for gp in ("/api/visibility/summary", "/api/map-editor/status", "/api/map-editor/maps", "/api/map-editor/gates"):
+                conn.request("GET", gp)
+                r2 = conn.getresponse()
+                gdata = json.loads(r2.read().decode("utf-8"))
+                self.assertEqual(r2.status, 200, f"GET {gp} failed: {gdata}")
+                self.assertTrue(gdata.get("ok"), f"GET {gp} not ok: {gdata}")
+
             conn.close()
         finally:
             httpd.shutdown()
@@ -428,7 +440,7 @@ class HttpServerSmokeTests(unittest.TestCase):
         cmds = {c["command"] for c in GM_COMMANDS}
         for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock", "/gm", "/gmmode", "/restoreorgans", "/organs", "/collection", "/title"):
             self.assertIn(req, cmds)
-        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-01-v7")
+        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-01-v8")
 
         orig_runtime = mgr_server.RUNTIME_DIR
         with tempfile.TemporaryDirectory() as td:
@@ -520,6 +532,88 @@ class HttpServerSmokeTests(unittest.TestCase):
         finally:
             patch_srv.shutdown()
             patch_srv.server_close()
+
+    def test_content_visibility_and_map_editor_isolated(self) -> None:
+        import shutil
+        from tools.server_manager.content_manager import (
+            ContentVisibilityManager,
+            MapEditorManager,
+            read_map_header,
+        )
+
+        # Verify cltMapHeader binary layout on real MainMap.map if present
+        main_map = Path(r"C:\Users\abovevm\Documents\GZ Server Setup\Luminary_Client\Map\MainMap\MainMap.map")
+        if main_map.is_file():
+            hdr = read_map_header(main_map)
+            self.assertIsNotNone(hdr)
+            assert hdr is not None
+            self.assertEqual(hdr["width"], 800)
+            self.assertEqual(hdr["height"], 800)
+            self.assertEqual(hdr["tileset2"], 90)
+
+        src_gs = Path(r"C:\Users\abovevm\Documents\GZ Server Setup\Goonzu Private server V2\runtime\GameServer")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            srv_d = root / "srv"
+            cli_d = root / "cli"
+            pat_d = root / "patch"
+            st_p = root / "visibility_state.json"
+
+            (srv_d / "Item" / "Data").mkdir(parents=True)
+            (srv_d / "Data").mkdir(parents=True)
+            (srv_d / "TextMgr").mkdir(parents=True)
+            shutil.copy2(src_gs / "Item/Data/ItemTypeSwordE.txt", srv_d / "Item/Data/ItemTypeSwordE.txt")
+            for f in ("KindInfo_Create.txt", "mapinfoE.txt", "HuntMapInfo.txt", "GateInfoE.txt", "MapTypeInfo.txt"):
+                shutil.copy2(src_gs / "Data" / f, srv_d / "Data" / f)
+            for tf in ("TextMgr_Item_ENG.ntx", "TextMgr_Text_ENG.ntx"):
+                shutil.copy2(src_gs / "TextMgr" / tf, srv_d / "TextMgr" / tf)
+            (srv_d / "Map" / "ShuriPalace1").mkdir(parents=True)
+            shutil.copy2(src_gs / "Map/ShuriPalace1/ShuriPalace1.map", srv_d / "Map/ShuriPalace1/ShuriPalace1.map")
+
+            vis = ContentVisibilityManager(server_dir=srv_d, client_dir=cli_d, patch_dir=pat_d, state_path=st_p)
+
+            # 1. Item Hide & Unhide round-trip
+            r_hide_item = vis.set_item_hidden(1, True)
+            self.assertTrue(r_hide_item["ok"])
+            listed_hidden = vis.list_items(query="Bamboo", hidden_only=True)
+            self.assertTrue(any(it["unique"] == 1 and it["hidden"] for it in listed_hidden["items"]))
+            self.assertTrue((pat_d / "Item/Data/ItemTypeSwordE.txt").is_file())
+            r_unhide_item = vis.set_item_hidden(1, False)
+            self.assertTrue(r_unhide_item["ok"])
+            self.assertFalse(any(it["unique"] == 1 for it in vis.list_items(query="Bamboo", hidden_only=True)["items"]))
+
+            # 2. Mob Hide & Unhide round-trip
+            r_hide_mob = vis.set_mob_hidden("KIND_RACCOON", True)
+            self.assertTrue(r_hide_mob["ok"])
+            self.assertTrue(any(m["kind_type"] == "KIND_RACCOON" and m["hidden"] for m in vis.list_mobs(query="KIND_RACCOON")["mobs"]))
+            r_unhide_mob = vis.set_mob_hidden("KIND_RACCOON", False)
+            self.assertTrue(r_unhide_mob["ok"])
+            self.assertTrue(any(m["kind_type"] == "KIND_RACCOON" and not m["hidden"] for m in vis.list_mobs(query="KIND_RACCOON")["mobs"]))
+
+            # 3. Hunting Ground Hide & Unhide round-trip
+            before_hg = next(h for h in vis.list_hunting_grounds()["hunting_grounds"] if h["map_index"] == 158)
+            self.assertTrue(before_hg["in_hunt_list"])
+            self.assertGreater(before_hg["incoming_gates"], 0)
+            self.assertTrue(vis.set_hunting_ground_hidden(158, True)["ok"])
+            hidden_hg = next(h for h in vis.list_hunting_grounds(hidden_only=True)["hunting_grounds"] if h["map_index"] == 158)
+            self.assertFalse(hidden_hg["in_hunt_list"])
+            self.assertEqual(hidden_hg["incoming_gates"], 0)
+            self.assertTrue(vis.set_hunting_ground_hidden(158, False)["ok"])
+            restored_hg = next(h for h in vis.list_hunting_grounds()["hunting_grounds"] if h["map_index"] == 158)
+            self.assertTrue(restored_hg["in_hunt_list"])
+            self.assertEqual(restored_hg["incoming_gates"], before_hg["incoming_gates"])
+
+            # 4. Map Editor CRUD + Clone
+            me = MapEditorManager(server_dir=srv_d, client_dir=cli_d, patch_dir=pat_d)
+            res_clone = me.clone_map(158, 470, "TestDungeon", "TestDungeon1", min_level=50, max_level=120)
+            self.assertTrue(res_clone["ok"], res_clone)
+            self.assertTrue((pat_d / "Map/TestDungeon1/TestDungeon1.map").is_file())
+            self.assertTrue(me.update_map_info(470, {"min_level": 60, "block_warp": 0})["ok"])
+            saved_gate = me.save_gate({"src_map": 0, "src_x": 100, "src_y": 100, "dst_map": 470, "dst_x": 20, "dst_y": 20, "desc": "Test"})
+            self.assertTrue(saved_gate["ok"])
+            self.assertTrue(any(g["dst_map"] == 470 for g in me.list_gates(map_index=470)["gates"]))
+            self.assertTrue(me.delete_gate(saved_gate["unique"])["ok"])
+            self.assertFalse(any(g["dst_map"] == 470 for g in me.list_gates(map_index=470)["gates"]))
 
 
 if __name__ == "__main__":

@@ -91,6 +91,8 @@
     if (tabId === "admin") searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected");
     if (tabId === "shops") loadNpcShops();
     if (tabId === "towns") loadTowns();
+    if (tabId === "visibility") loadVisibilityTab();
+    if (tabId === "mapeditor") loadMapEditorTab();
     if (tabId === "database") refreshDbHealth();
     if (tabId === "config") loadConfigOverview();
   }
@@ -1392,6 +1394,207 @@
         await loadConfigOverview();
       } catch (e) { toast(e.message, false); }
     });
+
+    // Content Visibility
+    document.querySelectorAll(".vis-subtab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.vis;
+        document.querySelectorAll(".vis-subtab").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.classList.toggle("btn-primary", b === btn);
+        });
+        $("vis-pane-items").classList.toggle("hidden", mode !== "items");
+        $("vis-pane-mobs").classList.toggle("hidden", mode !== "mobs");
+        $("vis-pane-hunting").classList.toggle("hidden", mode !== "hunting");
+        if (mode === "items") loadVisibilityItems();
+        if (mode === "mobs") loadVisibilityMobs();
+        if (mode === "hunting") loadVisibilityHunting();
+      });
+    });
+    $("btn-vis-item-refresh").addEventListener("click", loadVisibilityItems);
+    $("vis-item-cat").addEventListener("change", loadVisibilityItems);
+    $("vis-item-hidden-only").addEventListener("change", loadVisibilityItems);
+    $("vis-item-q").addEventListener("keydown", (e) => { if (e.key === "Enter") loadVisibilityItems(); });
+    $("vis-items-body").addEventListener("click", async (ev) => {
+      const btn = ev.target.closest("button[data-vis-item]");
+      if (!btn) return;
+      const uid = Number(btn.dataset.visItem);
+      const hidden = btn.dataset.hide === "1";
+      try {
+        const res = await api("/api/visibility/items/toggle", "POST", { item_unique: uid, hidden });
+        toast(res.ok ? `Item #${uid} (${res.name}) -> ${hidden ? "HIDDEN" : "VISIBLE"} (restart GameServer)` : res.error, res.ok);
+        if (res.ok) { await loadVisibilitySummary(); await loadVisibilityItems(); }
+      } catch (e) { toast(e.message, false); }
+    });
+
+    $("btn-vis-mob-refresh").addEventListener("click", loadVisibilityMobs);
+    $("vis-mob-hidden-only").addEventListener("change", loadVisibilityMobs);
+    $("vis-mob-q").addEventListener("keydown", (e) => { if (e.key === "Enter") loadVisibilityMobs(); });
+    $("vis-mobs-body").addEventListener("click", async (ev) => {
+      const btn = ev.target.closest("button[data-vis-mob]");
+      if (!btn) return;
+      const kind = btn.dataset.visMob;
+      const hidden = btn.dataset.hide === "1";
+      try {
+        const res = await api("/api/visibility/mobs/toggle", "POST", { kind_type: kind, hidden });
+        toast(res.ok ? `${kind} -> ${hidden ? "HIDDEN" : "VISIBLE"} (restart GameServer)` : res.error, res.ok);
+        if (res.ok) { await loadVisibilitySummary(); await loadVisibilityMobs(); }
+      } catch (e) { toast(e.message, false); }
+    });
+
+    $("btn-vis-hg-refresh").addEventListener("click", loadVisibilityHunting);
+    $("vis-hg-hidden-only").addEventListener("change", loadVisibilityHunting);
+    $("vis-hg-q").addEventListener("keydown", (e) => { if (e.key === "Enter") loadVisibilityHunting(); });
+    $("vis-hg-body").addEventListener("click", async (ev) => {
+      const btn = ev.target.closest("button[data-vis-hg]");
+      if (!btn) return;
+      const midx = Number(btn.dataset.visHg);
+      const hidden = btn.dataset.hide === "1";
+      try {
+        const res = await api("/api/visibility/hunting-grounds/toggle", "POST", { map_index: midx, hidden });
+        toast(res.ok ? `Map #${midx} (${res.name}) -> ${hidden ? "HIDDEN" : "VISIBLE"} (restart GameServer)` : res.error, res.ok);
+        if (res.ok) { await loadVisibilitySummary(); await loadVisibilityHunting(); }
+      } catch (e) { toast(e.message, false); }
+    });
+
+    // Map Editor
+    $("btn-me-launch").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/map-editor/launch", "POST", { map_file: $("me-launch-file").value });
+        toast(res.message || "Launched", res.ok);
+        await loadMapEditorStatus();
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-me-stop").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/map-editor/stop", "POST", {});
+        toast(res.message || "Stopped", res.ok);
+        await loadMapEditorStatus();
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-me-sync").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/map-editor/sync", "POST", { direction: "client_to_server" });
+        toast(res.ok ? `Synced .map files (patch staged: ${res.staged_patch_files}, manifest files: ${res.patch_file_count})` : res.error, res.ok);
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-me-refresh").addEventListener("click", loadMapEditorTab);
+    $("me-map-q").addEventListener("keydown", (e) => { if (e.key === "Enter") loadMapEditorMaps(); });
+    $("me-maps-body").addEventListener("click", async (ev) => {
+      const launchBtn = ev.target.closest("button[data-me-open]");
+      if (launchBtn) {
+        try {
+          const res = await api("/api/map-editor/launch", "POST", { map_file: launchBtn.dataset.meOpen });
+          toast(res.message || "Launched", res.ok);
+          await loadMapEditorStatus();
+        } catch (e) { toast(e.message, false); }
+        return;
+      }
+      const editBtn = ev.target.closest("button[data-me-edit]");
+      if (editBtn) {
+        const m = (state.mapList || []).find((x) => String(x.map_index) === editBtn.dataset.meEdit);
+        if (!m) return;
+        $("me-edit-idx").value = m.map_index;
+        $("me-edit-idx-label").textContent = `#${m.map_index} ${m.map_name}`;
+        $("me-edit-name").value = m.map_name;
+        $("me-edit-minlv").value = m.min_level;
+        $("me-edit-maxlv").value = m.max_level;
+        $("me-edit-ulim").value = m.user_limit;
+        $("me-edit-blockwarp").value = String(m.block_warp ? 1 : 0);
+        $("me-edit-encount").value = String(m.encount_map ? 1 : 0);
+        $("me-edit-pk").value = String(m.pk_map ? 1 : 0);
+        $("me-edit-inst").value = String(m.instance || 0);
+        $("me-gate-dst").value = m.map_index;
+        await loadMapEditorGates(m.map_index);
+      }
+    });
+    $("btn-me-save-map").addEventListener("click", async () => {
+      const idx = Number($("me-edit-idx").value || 0);
+      if (!idx) { toast("Select a map from the table first.", false); return; }
+      try {
+        const res = await api("/api/map-editor/map/update", "POST", {
+          map_index: idx,
+          map_name: $("me-edit-name").value,
+          min_level: Number($("me-edit-minlv").value || 0),
+          max_level: Number($("me-edit-maxlv").value || 0),
+          user_limit: Number($("me-edit-ulim").value || 0),
+          block_warp: Number($("me-edit-blockwarp").value || 0),
+          encount_map: Number($("me-edit-encount").value || 0),
+          pk_map: Number($("me-edit-pk").value || 0),
+          instance: Number($("me-edit-inst").value || 0),
+        });
+        toast(res.ok ? `Updated map #${idx} (restart GameServer to apply)` : res.error, res.ok);
+        if (res.ok) await loadMapEditorMaps();
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-me-clone").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/map-editor/map/clone", "POST", {
+          source_map_index: Number($("me-clone-src").value || 0),
+          new_map_index: Number($("me-clone-idx").value || 0),
+          new_name: $("me-clone-name").value,
+          folder_name: $("me-clone-folder").value,
+          min_level: Number($("me-clone-minlv").value || 0),
+          max_level: Number($("me-clone-maxlv").value || 0),
+          hidden_by_default: $("me-clone-hidden").checked,
+        });
+        toast(res.ok ? `Created dungeon #${res.map_index} (${res.map_file})` : res.error, res.ok);
+        if (res.ok) await loadMapEditorTab();
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-me-gate-save").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/map-editor/gates/save", "POST", {
+          unique: Number($("me-gate-unique").value || 0),
+          src_map: Number($("me-gate-src").value || 0),
+          src_x: Number($("me-gate-sx").value || 0),
+          src_y: Number($("me-gate-sy").value || 0),
+          dst_map: Number($("me-gate-dst").value || 0),
+          dst_x: Number($("me-gate-dx").value || 0),
+          dst_y: Number($("me-gate-dy").value || 0),
+          fo_unique: Number($("me-gate-fo").value || 7023),
+          desc: $("me-gate-desc").value,
+        });
+        toast(res.ok ? `Saved gate #${res.unique}` : res.error, res.ok);
+        if (res.ok) {
+          $("me-gate-unique").value = "0";
+          const sel = Number($("me-edit-idx").value || 0);
+          await loadMapEditorGates(sel > 0 ? sel : null);
+          await loadMapEditorMaps();
+        }
+      } catch (e) { toast(e.message, false); }
+    });
+    $("me-gates-body").addEventListener("click", async (ev) => {
+      const ed = ev.target.closest("button[data-gate-edit]");
+      if (ed) {
+        const g = (state.gateList || []).find((x) => String(x.unique) === ed.dataset.gateEdit);
+        if (!g) return;
+        $("me-gate-unique").value = g.unique;
+        $("me-gate-src").value = g.src_map;
+        $("me-gate-sx").value = g.src_x;
+        $("me-gate-sy").value = g.src_y;
+        $("me-gate-dst").value = g.dst_map;
+        $("me-gate-dx").value = g.dst_x;
+        $("me-gate-dy").value = g.dst_y;
+        $("me-gate-fo").value = g.fo_unique;
+        $("me-gate-desc").value = g.desc || "";
+        return;
+      }
+      const del = ev.target.closest("button[data-gate-del]");
+      if (del) {
+        const uniq = Number(del.dataset.gateDel);
+        if (!confirm(`Delete Gate #${uniq}?`)) return;
+        try {
+          const res = await api("/api/map-editor/gates/delete", "POST", { unique: uniq });
+          toast(res.ok ? `Deleted gate #${uniq}` : res.error, res.ok);
+          if (res.ok) {
+            const sel = Number($("me-edit-idx").value || 0);
+            await loadMapEditorGates(sel > 0 ? sel : null);
+            await loadMapEditorMaps();
+          }
+        } catch (e) { toast(e.message, false); }
+      }
+    });
   }
 
   async function loadDormancyEvent() {
@@ -1536,6 +1739,160 @@
     } catch (e) {
       toast(e.message, false);
     }
+  }
+
+  async function loadVisibilitySummary() {
+    try {
+      const data = await api("/api/visibility/summary");
+      if (data.ok && data.stashed) {
+        const s = data.stashed;
+        $("vis-summary-badge").textContent = `Stashed Hidden — Items: ${s.items} | Mobs: ${s.mobs} | Hunting Grounds: ${s.hunting_grounds}`;
+      }
+    } catch (_) {}
+  }
+
+  async function loadVisibilityItems() {
+    const q = $("vis-item-q").value.trim();
+    const cat = $("vis-item-cat").value;
+    const ho = $("vis-item-hidden-only").checked ? "1" : "0";
+    try {
+      const data = await api(`/api/visibility/items?q=${encodeURIComponent(q)}&category=${encodeURIComponent(cat)}&hidden_only=${ho}&limit=200`);
+      if (!data.ok) { toast(data.error || "Failed loading items", false); return; }
+      if ($("vis-item-cat").options.length <= 1 && Array.isArray(data.categories)) {
+        $("vis-item-cat").innerHTML = '<option value="">All Categories</option>' +
+          data.categories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      }
+      const rows = data.items || [];
+      $("vis-items-body").innerHTML = rows.length
+        ? rows.map((it) => `<tr>
+            <td><code>${it.unique}</code></td>
+            <td><strong>${esc(it.name)}</strong></td>
+            <td>${esc(it.category)}</td>
+            <td class="muted">${esc(it.file)}</td>
+            <td class="muted" style="max-width:240px;overflow:hidden;text-overflow:ellipsis;">${esc(it.atb || "")}</td>
+            <td><span class="status-tag ${it.hidden ? "stopped" : "running"}">${it.hidden ? "HIDDEN" : "VISIBLE"}</span></td>
+            <td><button class="btn btn-xs ${it.hidden ? "btn-primary" : "btn-warn"}" data-vis-item="${it.unique}" data-hide="${it.hidden ? "0" : "1"}">${it.hidden ? "Unhide" : "Hide"}</button></td>
+          </tr>`).join("")
+        : '<tr><td colspan="7" class="empty-cell">No matching items</td></tr>';
+    } catch (e) { toast(e.message, false); }
+  }
+
+  async function loadVisibilityMobs() {
+    const q = $("vis-mob-q").value.trim();
+    const ho = $("vis-mob-hidden-only").checked ? "1" : "0";
+    try {
+      const data = await api(`/api/visibility/mobs?q=${encodeURIComponent(q)}&hidden_only=${ho}&limit=200`);
+      if (!data.ok) { toast(data.error || "Failed loading mobs", false); return; }
+      const rows = data.mobs || [];
+      $("vis-mobs-body").innerHTML = rows.length
+        ? rows.map((m) => `<tr>
+            <td><code>${esc(m.kind_type)}</code></td>
+            <td><strong>${esc(m.name)}</strong></td>
+            <td class="muted" style="max-width:240px;overflow:hidden;text-overflow:ellipsis;">${esc(m.service_area_atb)}</td>
+            <td class="muted" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;">${esc(m.atb)}</td>
+            <td><span class="status-tag ${m.hidden ? "stopped" : "running"}">${m.hidden ? "HIDDEN" : "VISIBLE"}</span></td>
+            <td><button class="btn btn-xs ${m.hidden ? "btn-primary" : "btn-warn"}" data-vis-mob="${esc(m.kind_type)}" data-hide="${m.hidden ? "0" : "1"}">${m.hidden ? "Unhide" : "Hide"}</button></td>
+          </tr>`).join("")
+        : '<tr><td colspan="6" class="empty-cell">No matching mobs</td></tr>';
+    } catch (e) { toast(e.message, false); }
+  }
+
+  async function loadVisibilityHunting() {
+    const q = $("vis-hg-q").value.trim();
+    const ho = $("vis-hg-hidden-only").checked ? "1" : "0";
+    try {
+      const data = await api(`/api/visibility/hunting-grounds?q=${encodeURIComponent(q)}&hidden_only=${ho}`);
+      if (!data.ok) { toast(data.error || "Failed loading hunting grounds", false); return; }
+      const rows = data.hunting_grounds || [];
+      $("vis-hg-body").innerHTML = rows.length
+        ? rows.map((h) => `<tr>
+            <td><code>${h.map_index}</code></td>
+            <td><strong>${esc(h.name)}</strong></td>
+            <td class="muted">${esc(h.map_folder || h.map_unique_string)}</td>
+            <td>${h.min_level} - ${h.max_level || "Max"}</td>
+            <td>${h.in_hunt_list ? "Yes" : "No"}</td>
+            <td>${h.incoming_gates}${h.stashed_gates ? ` (+${h.stashed_gates} stashed)` : ""}</td>
+            <td><span class="status-tag ${h.hidden ? "stopped" : "running"}">${h.hidden ? "HIDDEN" : "VISIBLE"}</span></td>
+            <td><button class="btn btn-xs ${h.hidden ? "btn-primary" : "btn-warn"}" data-vis-hg="${h.map_index}" data-hide="${h.hidden ? "0" : "1"}">${h.hidden ? "Unhide" : "Hide"}</button></td>
+          </tr>`).join("")
+        : '<tr><td colspan="8" class="empty-cell">No matching hunting grounds</td></tr>';
+    } catch (e) { toast(e.message, false); }
+  }
+
+  async function loadVisibilityTab() {
+    await loadVisibilitySummary();
+    await loadVisibilityItems();
+  }
+
+  async function loadMapEditorStatus() {
+    try {
+      const s = await api("/api/map-editor/status");
+      const pill = $("me-status-pill");
+      pill.textContent = s.running ? `2D Editor: RUNNING (PID ${s.pid})` : "2D Editor: Idle";
+      pill.className = "pill " + (s.running ? "on" : "");
+      $("me-status-detail").textContent = s.running
+        ? `Editing ${s.map_file} inside ${s.client_dir}`
+        : `${s.map_files_count || 0} .map files available under ${s.client_dir}`;
+      if (Array.isArray(s.map_files)) {
+        const cur = $("me-launch-file").value;
+        $("me-launch-file").innerHTML = '<option value="">MainMap/MainMap.map (Default World Map)</option>' +
+          s.map_files.map((f) => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+        if (cur) $("me-launch-file").value = cur;
+      }
+    } catch (_) {}
+  }
+
+  async function loadMapEditorMaps() {
+    const q = $("me-map-q").value.trim();
+    try {
+      const data = await api(`/api/map-editor/maps?q=${encodeURIComponent(q)}`);
+      if (!data.ok) { toast(data.error || "Failed loading maps", false); return; }
+      state.mapList = data.maps || [];
+      $("me-maps-body").innerHTML = state.mapList.length
+        ? state.mapList.map((m) => `<tr>
+            <td><code>${m.map_index}</code></td>
+            <td><strong>${esc(m.map_name)}</strong></td>
+            <td class="muted">${esc(m.map_file || m.map_folder || "-")}</td>
+            <td>${m.header ? `${m.header.width}x${m.header.height}` : "-"}</td>
+            <td>${m.min_level} - ${m.max_level || "Max"}</td>
+            <td>${m.gates_in} / ${m.gates_out}</td>
+            <td><span class="status-tag ${m.block_warp ? "stopped" : "running"}">${m.block_warp ? "Blocked" : "Open"}</span></td>
+            <td>
+              ${m.map_file ? `<button class="btn btn-xs btn-primary" data-me-open="${esc(m.map_file)}">Open 2D</button>` : ""}
+              <button class="btn btn-xs" data-me-edit="${m.map_index}">Edit / Gates</button>
+            </td>
+          </tr>`).join("")
+        : '<tr><td colspan="8" class="empty-cell">No maps matched</td></tr>';
+    } catch (e) { toast(e.message, false); }
+  }
+
+  async function loadMapEditorGates(mapIndex = null) {
+    try {
+      const url = mapIndex != null ? `/api/map-editor/gates?map_index=${encodeURIComponent(mapIndex)}` : "/api/map-editor/gates";
+      const data = await api(url);
+      if (!data.ok) return;
+      state.gateList = data.gates || [];
+      $("me-gates-body").innerHTML = state.gateList.length
+        ? state.gateList.map((g) => `<tr>
+            <td><code>${g.unique}</code></td>
+            <td>Map ${g.src_map} (${g.src_x}, ${g.src_y})</td>
+            <td>Map ${g.dst_map} (${g.dst_x}, ${g.dst_y})</td>
+            <td>${g.fo_unique}</td>
+            <td>${esc(g.desc)}</td>
+            <td>
+              <button class="btn btn-xs" data-gate-edit="${g.unique}">Edit</button>
+              <button class="btn btn-xs btn-danger" data-gate-del="${g.unique}">Del</button>
+            </td>
+          </tr>`).join("")
+        : '<tr><td colspan="6" class="empty-cell">No gates for selection</td></tr>';
+    } catch (e) { toast(e.message, false); }
+  }
+
+  async function loadMapEditorTab() {
+    await loadMapEditorStatus();
+    await loadMapEditorMaps();
+    const sel = Number($("me-edit-idx").value || 0);
+    await loadMapEditorGates(sel > 0 ? sel : null);
   }
 
   wireEvents();
