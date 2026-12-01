@@ -1215,10 +1215,61 @@ BOOL cltServer::InBufferMessageOperation(cltMsg* pclMsg, SI32 id)
 		pclLog->FilePrint( TEXT("Config\\ErrorLog.log"), TEXT("NotProperMsgFromClient1 Cmd:%d PersonID:%d"), pclMsg->clHead.usCmd , pclCM->CR[id]->pclCI->GetPersonID());
 		return FALSE;
 	}
-	if(pclMsg->clHead.usSize > sizeof(cltMsg))
+	if(pclMsg->clHead.usSize < sizeof(sPacketHeader) || pclMsg->clHead.usSize > sizeof(cltMsg))
 	{
 		pclLog->FilePrint( TEXT("Config\\ErrorLog.log"), TEXT("NotProperMsgFromClient2 Cmd:%d Size:%d PersonID:%d"), pclMsg->clHead.usCmd , pclMsg->clHead.usSize , pclCM->CR[id]->pclCI->GetPersonID());
 		return FALSE;
+	}
+
+	// Session-phase gating: prevent unauthenticated/char-select sessions from firing in-game handlers
+	cltCharServer* pclSessionChar = (cltCharServer*)pclCM->CR[id];
+	bool bInGame = (pclSessionChar->GetKind() != KIND_SYSTEM && pclSessionChar->pclCI->GetPersonID() > 0);
+	if (!bInGame)
+	{
+		bool bAllowedPreGame = false;
+		bool bRequireAuthedAccount = false;
+		switch (pclMsg->clHead.usCmd)
+		{
+		case GAMEMSG_REQUEST_LOGIN:
+		case GAMEMSG_REQUEST_HANAUTH_LOGIN:
+		case GAMEMSG_REQUEST_TAIWAN_LOGIN:
+		case GAMEMSG_REQUEST_HANAUTH_GAMERUNAUTH:
+		case GAMEMSG_REQUEST_HEARTBEAT:
+		case GAMEMSG_REQUEST_HOPETOQUIT:
+		case GAMEMSG_REQUEST_HOPETOFRONT:
+		case GAMEMSG_REQUEST_GAME_GUARD_AUTH:
+		case GAMEMSG_REQUEST_LOGINPAGE_URL:
+		case GAMEMSG_REQUEST_VILLAGESTRUCT:
+		case GAMEMSG_REQUEST_ITEMMALLEXISTENCE:
+		case GAMEMSG_REQUEST_CHAR_OPTION:
+			bAllowedPreGame = true;
+			break;
+		case GAMEMSG_REQUEST_SELECTCHAR:
+		case GAMEMSG_REQUEST_MAKENEWCHAR:
+		case GAMEMSG_REQUEST_DELUSERCHAR:
+		case GAMEMSG_REQUEST_PREDELUSERCHAR:
+		case GAMEMSG_REQUEST_CHAR_NAME_CHECK:
+		case GAMEMSG_REQUEST_CHANGE_CHARNAME:
+		case GAMEMSG_REQUEST_CHANGE_CHARKIND:
+		case GAMEMSG_REQUEST_CHARSERVERRTN:
+			bAllowedPreGame = true;
+			bRequireAuthedAccount = true;
+			break;
+		}
+		if (!bAllowedPreGame || (bRequireAuthedAccount && pclSessionChar->siIDNUM <= 0))
+		{
+			pclLog->FilePrint(TEXT("Config\\ErrorLog.log"), TEXT("BlockedPreGameMsg Cmd:%d IDNum:%d"), pclMsg->clHead.usCmd, pclSessionChar->siIDNUM);
+			return FALSE;
+		}
+	}
+	else
+	{
+		if (pclMsg->clHead.usCmd == GAMEMSG_REQUEST_MAKENEWCHAR ||
+			pclMsg->clHead.usCmd == GAMEMSG_REQUEST_DELUSERCHAR ||
+			pclMsg->clHead.usCmd == GAMEMSG_REQUEST_PREDELUSERCHAR)
+		{
+			return FALSE;
+		}
 	}
 
 	// 클라이언트로부터 받은 메시지의 양을 합계한다. 

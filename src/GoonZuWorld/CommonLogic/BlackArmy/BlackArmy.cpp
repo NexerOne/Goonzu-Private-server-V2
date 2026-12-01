@@ -505,7 +505,7 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 	siSettingMonNum = pclminister->m_siBlackArmyNum;
 
 	// 병력의 수 값을 유효한 값으로 변경
-	if (siSettingMonNum < 100 && siSettingMonNum > 600)		{	siSettingMonNum = 100;	}
+	if (siSettingMonNum < 100 || siSettingMonNum > 600)		{	siSettingMonNum = 200;	}
 
 	// 병력 데이터 초기화
 /*	siUnitKind	= 0;

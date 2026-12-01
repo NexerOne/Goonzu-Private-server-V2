@@ -370,7 +370,6 @@
     <ClCompile Include="client\GlobalImgFile\GlobalImgFile.cpp" />
     <ClCompile Include="client\Cloud\CloudMgr.cpp" />
     <ClCompile Include="client\Registry\RegistryMgr.cpp" />
-    <ClCompile Include="client\Rain\Rain.cpp" />
     <ClCompile Include="Client\Inventory\ItemInventoryBuffer.cpp" />
     <ClCompile Include="Client\Inventory\MoveDataObj.cpp" />
     <ClCompile Include="Client\Interface\SearchDetailDlg\SearchDetailDlg.cpp" />
@@ -1018,7 +1017,6 @@
     <ClCompile Include="Client\NStructureDlg\NewMarket\NNewMarketUserBuyDlg.cpp" />
     <ClCompile Include="Client\NStructureDlg\NewMarket\NNewMarketUserBuySubDlg.cpp" />
     <ClCompile Include="Client\NStructureDlg\NewMarket\NNewMarketUserSellDlg.cpp" />
-    <ClCompile Include="Client\PCRoom\PCRoomIntro.cpp" />
     <ClCompile Include="Client\FeastEffect\FeastEffect.cpp" />
     <ClCompile Include="Client\FeastEffect\FeastEffectManager.cpp" />
     <ClCompile Include="Client\DLGPositionSave\DLGPositionSave.cpp" />
@@ -1698,7 +1696,6 @@
     <ClInclude Include="client\GlobalImgFile\GlobalImgFile.h" />
     <ClInclude Include="client\Cloud\CloudMgr.h" />
     <ClInclude Include="client\Registry\RegistryMgr.h" />
-    <ClInclude Include="client\Rain\Rain.h" />
     <ClInclude Include="Client\Inventory\ItemInventoryBaseDefinition.h" />
     <ClInclude Include="Client\Inventory\ItemInventoryBuffer.h" />
     <ClInclude Include="Client\Inventory\MoveDataObj.h" />
@@ -2269,7 +2266,6 @@
     <ClInclude Include="Client\ninterface\NPartyhallDlg\DLG_PartyHall_In_firecracker_Chief.h" />
     <ClInclude Include="Client\ninterface\NPartyhallDlg\DLG_PartyHall_In_Invite_Chief.h" />
     <ClInclude Include="Client\NStructureDlg\NewMarket\NNewMarketDlg.h" />
-    <ClInclude Include="Client\PCRoom\PCRoomIntro.h" />
     <ClInclude Include="Client\FeastEffect\FeastEffect.h" />
     <ClInclude Include="Client\FeastEffect\FeastEffectManager.h" />
     <ClInclude Include="Client\DLGPositionSave\DLGPositionSave.h" />

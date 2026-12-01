@@ -96,8 +96,10 @@ bool cltCharServer::CatchFishAction( bool IsPerson )
 		FishSkillLevel = pclCI->clCharSkill.GetTotalSkillLevel( SKILL_FISH, 0, 0, pclCI->clCharItem.clItem, OwnerCharID );
 #endif
 		
-		if ( (FishSkillLevel < 1) && (false == bFishNoSkillGoing) )
+		if ( (FishSkillLevel < 1) && (false == bFishNoSkillGoing) && (ITEMUNIQUE(17160) != pclCI->clCharItem.clItem[ActiveWeapon].siUnique) )
 		{
+			((cltServer *)pclClient)->SendServerResponseMsg(0, SRVAL_FISHSKILLNOTENOUGH, 0, 0, GetCharUnique());
+			FishingStop();
 			return false;
 		}
 	}
@@ -171,12 +173,16 @@ bool cltCharServer::CatchFishAction( bool IsPerson )
 	{
 		if ( ! pclClient->pclFishingMgr->GetAvailableGainFishKindListRef( siFishingBaitItemUnique, pclCI->clBI.GetX(), pclCI->clBI.GetY(), FishSkillLevel, AvailableGainFishKindListRef, &AvailableGainFishKindListRefCounter ) )
 		{
+			((cltServer *)pclClient)->SendServerResponseMsg(0, SRVAL_FISHSKILLNOTENOUGH, 0, 0, GetCharUnique());
+			FishingStop();
 			return false;
 		}
 	}
 
 	if ( AvailableGainFishKindListRefCounter < 1 )
 	{
+		((cltServer *)pclClient)->SendServerResponseMsg(0, SRVAL_FISHSKILLNOTENOUGH, 0, 0, GetCharUnique());
+		FishingStop();
 		return false;
 	}
 	//}
@@ -407,6 +413,7 @@ bool cltCharServer::CatchFishAction( bool IsPerson )
 		// 아이템 추가할때 빈 공간 없음 실패 하겠지... 
 		// DB 메시지 날려야지..
 		cltItem clTempItem;
+		clTempItem.Init();
 		clTempItem.siItemNum = RetVal;
 		clTempItem.siUnique = pFishKind->GetFishItemUnique();
 		

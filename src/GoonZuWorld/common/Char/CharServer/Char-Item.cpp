@@ -2178,13 +2178,14 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 						{
 							if ( pclClient->pclFishingMgr->m_pFishKindList[i] != NULL )
 							{
-								if(pclClient->pclFishingMgr->m_pFishKindList[i]->IsAvailableGainFish(XPos,YPos))
+								bool bAddedHere = false;
+								if(Counter < MAX_FISHKIND_NUMBER && pclClient->pclFishingMgr->m_pFishKindList[i]->IsAvailableGainFish(XPos,YPos))
 								{
-									++Counter;
-									FishKindList[Counter] = pclClient->pclFishingMgr->m_pFishKindList[i]->GetFishItemUnique();
+									FishKindList[Counter++] = pclClient->pclFishingMgr->m_pFishKindList[i]->GetFishItemUnique();
+									bAddedHere = true;
 								}
 
-								if(pclClient->pclFishingMgr->m_pFishKindList[i]->IsSameFishItemUnique(FishKindList[Counter]) == TRUE)
+								if(bAddedHere && pclClient->pclFishingMgr->m_pFishKindList[i]->IsSameFishItemUnique(FishKindList[Counter - 1]) == TRUE)
 								{
 									if(pclClient->pclFishingMgr->m_pFishKindList[i]->IsAvailableBait(clitem.siUnique) == FALSE)
 									{
@@ -2240,6 +2241,33 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 					{
 						FishingStop();
 						return false;
+					}
+
+					// Validate fishing skill level BEFORE consuming bait ("worm")
+					{
+						SI16 siQT = 0, siQU = 0, siP1 = 0, siP2 = 0;
+						bool bFishNoSkill = pclCI->clQuestInfo.IsQuestGoing(QUEST_CLEAR_COND_FISHNOSKILL, &siQT, &siQU, &siP1, &siP2);
+						bool bGoldRod = (ITEMUNIQUE(17160) == pclCI->clCharItem.clItem[ActiveWeapon].siUnique);
+#ifdef _SAFE_MEMORY
+						SI32 siFishSkill = pclCI->clCharSkill.GetTotalSkillLevel( SKILL_FISH, 0, 0, &pclCI->clCharItem.clItem[0], GetID() );
+#else
+						SI32 siFishSkill = pclCI->clCharSkill.GetTotalSkillLevel( SKILL_FISH, 0, 0, pclCI->clCharItem.clItem, GetID() );
+#endif
+						if ( !bGoldRod && !bFishNoSkill && siFishSkill < 1 )
+						{
+							FishingStop();
+							((cltServer *)pclClient)->SendServerResponseMsg(0, SRVAL_FISHSKILLNOTENOUGH, 0, 0, GetCharUnique());
+							return false;
+						}
+						SI32 tempRefList[30] = {0};
+						SI16 tempCount = 0;
+						SI32 checkSkill = bGoldRod ? 10000 : ((bFishNoSkill && siFishSkill < 10) ? 10 : siFishSkill);
+						if ( !pclClient->pclFishingMgr->GetAvailableGainFishKindListRef( clitem.siUnique, GetX(), GetY(), checkSkill, tempRefList, &tempCount ) || tempCount < 1 )
+						{
+							FishingStop();
+							((cltServer *)pclClient)->SendServerResponseMsg(0, SRVAL_FISHSKILLNOTENOUGH, 0, 0, GetCharUnique());
+							return false;
+						}
 					}
 
 					// 낚시 도구가 현재 사용 가능 한지 체크

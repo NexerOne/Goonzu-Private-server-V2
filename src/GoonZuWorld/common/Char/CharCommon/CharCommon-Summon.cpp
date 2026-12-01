@@ -38,7 +38,7 @@ bool cltCharCommon::Action_Special()
 	OutputDebugString(kText);
 
 	SI32 aniref			= GetKindInfo()->clCharAniManager.FindRefFromAnitype(Animation);
-	SI32 framenumber	= GetKindInfo()->clCharAniManager.GetFrameNum(aniref);
+	SI32 framenumber	= (aniref >= 0) ? GetKindInfo()->clCharAniManager.GetFrameNum(aniref) : 0;
 
 	//if( clAniInfo.GetAniStep() == 0 )
 	if( clAniInfo.GetAniStep() == framenumber - 1 )

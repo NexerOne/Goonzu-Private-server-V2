@@ -12,6 +12,25 @@ from .config import load_manager_config, parse_serverinfo
 
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
 
+TOWN_RANK_NAMES: dict[int, str] = {
+    1: "Town Chief (CityHall)",
+    2: "Bank Manager",
+    3: "Stock Broker Chief",
+    4: "Market Chief",
+    5: "Housing Chief",
+    6: "Hunting Ground Chief",
+    7: "Post Office Chief",
+    9: "Horse Market Chief",
+    10: "Real Estate Chief",
+    11: "Summon Market Chief",
+    13: "Farm / Land Chief",
+    14: "Feast Hall Chief",
+    15: "Summon Hero Market Chief",
+    16: "Mine Chief",
+    17: "Guild Chief",
+    18: "New Market Chief",
+}
+
 
 class DbClient:
     """Queries SQL Server Express cleanly with graceful fallback when DBs are not provisioned."""
@@ -409,3 +428,462 @@ END
         if not rows or rows[0]["status_code"] == -1:
             return {"ok": False, "error": f"Character '{cname}' not found in GameDB"}
         return {"ok": True, "player": cname, "scope": scope, "cleared_slots": int(rows[0]["cleared"] or 0)}
+
+    def _require_db(self, role: str) -> tuple[str | None, str | None]:
+        """Return (database_name, None) if reachable and provisioned, else (None, error)."""
+        health = self.get_health()
+        conn = self._connection_settings()
+        db_key = f"{role}_db"
+        db_entry = next((d for d in health["databases"] if d["role"] == role), None)
+        if not health["reachable"] or not db_entry or not db_entry["exists"]:
+            return None, f"{role.title()} database '{conn.get(db_key, role)}' is unavailable"
+        return conn[db_key], None
+
+    def list_towns(self) -> dict[str, Any]:
+        """Return all 42 towns with residents, treasury, stock supply, General Meeting status, and Chief."""
+        db_name, err = self._require_db("game")
+        if err or not db_name:
+            return {"ok": False, "error": err or "Game DB unavailable", "towns": [], "rank_types": []}
+
+        sql = """
+IF OBJECT_ID('dbo.tbl_Village', 'U') IS NULL
+    SELECT CAST(NULL AS INT) AS village_unique WHERE 1 = 0;
+ELSE
+    SELECT
+        v.VillageUnique AS village_unique,
+        ISNULL(v.TownName, '') AS name,
+        ISNULL(v.Province, 0) AS province,
+        ISNULL(gm.OnOff, 0) AS general_meeting_on,
+        ISNULL(c.ResidentNum, 0) AS resident_num,
+        ISNULL(CAST(c.Money AS BIGINT), 0) AS money,
+        ISNULL(CAST(c.ProfitMoney AS BIGINT), 0) AS profit_money,
+        ISNULL(c.TotalStockAmount, 0) AS total_stock,
+        ISNULL(CAST(c.StockPrice AS BIGINT), 0) AS stock_price,
+        ISNULL(CAST(c.BeginningPrice AS BIGINT), 0) AS beginning_price,
+        ISNULL(c.CurStatus, 0) AS cur_status,
+        ISNULL(so.Status, 0) AS offering_status,
+        ISNULL(so.TotalOffering, 0) AS offering_total,
+        ISNULL(so.StockAmount, 0) AS offering_per_person,
+        ISNULL(CAST(so.Price AS BIGINT), 0) AS offering_price,
+        ISNULL(r.PersonID, 0) AS chief_person_id,
+        ISNULL(p.Name, '') AS chief_name,
+        (SELECT COUNT(*) FROM dbo.tbl_Rank r2 WHERE r2.VillageUnique = v.VillageUnique AND r2.PersonID > 0) AS rank_count,
+        (SELECT COUNT(DISTINCT si.PersonID) FROM dbo.tbl_StockItem si WHERE si.VillageUnique = v.VillageUnique AND si.Amount > 0) AS shareholder_count
+    FROM dbo.tbl_Village v
+    LEFT JOIN dbo.tbl_CityHall c ON c.VillageUnique = v.VillageUnique
+    LEFT JOIN dbo.tbl_GeneralMeeting gm ON gm.VillageUnique = v.VillageUnique
+    LEFT JOIN dbo.tbl_StockOffering so ON so.VillageUnique = v.VillageUnique
+    LEFT JOIN dbo.tbl_Rank r ON r.VillageUnique = v.VillageUnique AND r.Type = 1
+    LEFT JOIN dbo.tbl_Person p ON p.PersonID = r.PersonID
+    WHERE v.VillageUnique BETWEEN 1 AND 42
+    ORDER BY v.VillageUnique ASC;
+"""
+        res = self._run_ps_sql(db_name, sql)
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Town query failed"), "towns": [], "rank_types": []}
+        ranks = [{"type": k, "name": v} for k, v in TOWN_RANK_NAMES.items()]
+        return {"ok": True, "towns": res.get("tables", [[]])[0], "rank_types": ranks}
+
+    def get_town_detail(self, village_unique: int) -> dict[str, Any]:
+        """Return detailed holders, shareholders, and residents for a single town."""
+        if not (1 <= village_unique <= 42):
+            return {"ok": False, "error": "village_unique must be 1..42"}
+        db_name, err = self._require_db("game")
+        if err or not db_name:
+            return {"ok": False, "error": err or "Game DB unavailable"}
+
+        sql = """
+SELECT
+    v.VillageUnique AS village_unique,
+    ISNULL(v.TownName, '') AS name,
+    ISNULL(gm.OnOff, 0) AS general_meeting_on,
+    ISNULL(c.ResidentNum, 0) AS resident_num,
+    ISNULL(CAST(c.Money AS BIGINT), 0) AS money,
+    ISNULL(CAST(c.ProfitMoney AS BIGINT), 0) AS profit_money,
+    ISNULL(c.TotalStockAmount, 0) AS total_stock,
+    ISNULL(CAST(c.StockPrice AS BIGINT), 0) AS stock_price,
+    ISNULL(so.Status, 0) AS offering_status,
+    ISNULL(so.TotalOffering, 0) AS offering_total,
+    ISNULL(so.StockAmount, 0) AS offering_per_person,
+    ISNULL(CAST(so.Price AS BIGINT), 0) AS offering_price
+FROM dbo.tbl_Village v
+LEFT JOIN dbo.tbl_CityHall c ON c.VillageUnique = v.VillageUnique
+LEFT JOIN dbo.tbl_GeneralMeeting gm ON gm.VillageUnique = v.VillageUnique
+LEFT JOIN dbo.tbl_StockOffering so ON so.VillageUnique = v.VillageUnique
+WHERE v.VillageUnique = @vu;
+
+SELECT r.Type AS rank_type, r.PersonID AS person_id, ISNULL(p.Name, '') AS name
+FROM dbo.tbl_Rank r
+LEFT JOIN dbo.tbl_Person p ON p.PersonID = r.PersonID
+WHERE r.VillageUnique = @vu AND r.PersonID > 0
+ORDER BY r.Type ASC;
+
+SELECT TOP 50 si.PersonID AS person_id, ISNULL(p.Name, '') AS name, si.Amount AS amount
+FROM dbo.tbl_StockItem si
+LEFT JOIN dbo.tbl_Person p ON p.PersonID = si.PersonID
+WHERE si.VillageUnique = @vu AND si.Amount > 0
+ORDER BY si.Amount DESC, si.PersonID ASC;
+
+SELECT TOP 40 res.PersonID AS person_id, ISNULL(p.Name, '') AS name, ISNULL(res.Grade, 0) AS grade
+FROM dbo.tbl_Resident res
+LEFT JOIN dbo.tbl_Person p ON p.PersonID = res.PersonID
+WHERE res.VillageUnique = @vu
+ORDER BY res.Grade DESC, res.PersonID ASC;
+"""
+        res = self._run_ps_sql(db_name, sql, {"vu": village_unique})
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Town detail query failed")}
+        tables = res.get("tables", [])
+        town_rows = tables[0] if len(tables) > 0 else []
+        if not town_rows:
+            return {"ok": False, "error": f"Town #{village_unique} not found"}
+        ranks = tables[1] if len(tables) > 1 else []
+        for row in ranks:
+            row["rank_name"] = TOWN_RANK_NAMES.get(int(row["rank_type"]), f"Rank {row['rank_type']}")
+        return {
+            "ok": True,
+            "town": town_rows[0],
+            "ranks": ranks,
+            "shareholders": tables[2] if len(tables) > 2 else [],
+            "residents": tables[3] if len(tables) > 3 else [],
+        }
+
+    def set_town_general_meeting(self, village_unique: int, enabled: bool) -> dict[str, Any]:
+        """Enable or disable General Meeting (election / opening) for one town or all towns (0)."""
+        if not (0 <= village_unique <= 42):
+            return {"ok": False, "error": "village_unique must be 0 (all) or 1..42"}
+        db_name, err = self._require_db("game")
+        if err or not db_name:
+            return {"ok": False, "error": err or "Game DB unavailable"}
+        sql = """
+IF @vu = 0
+    UPDATE dbo.tbl_GeneralMeeting SET OnOff = @on WHERE VillageUnique BETWEEN 2 AND 42;
+ELSE
+    UPDATE dbo.tbl_GeneralMeeting SET OnOff = @on WHERE VillageUnique = @vu;
+SELECT @@ROWCOUNT AS affected;
+"""
+        res = self._run_ps_sql(db_name, sql, {"vu": village_unique, "on": 1 if enabled else 0})
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Update failed")}
+        affected = int((res.get("tables", [[{}]])[0] or [{}])[0].get("affected", 0))
+        return {"ok": True, "village_unique": village_unique, "enabled": enabled, "affected": affected}
+
+    def give_town_stock(self, char_name: str, village_unique: int, amount: int) -> dict[str, Any]:
+        """Grant (or remove when negative) town shares for a character and sync CityHall total."""
+        cname = char_name.strip()
+        if not cname:
+            return {"ok": False, "error": "Character name is required"}
+        if not (1 <= village_unique <= 42):
+            return {"ok": False, "error": "village_unique must be 1..42"}
+        if amount == 0:
+            return {"ok": False, "error": "Share amount must be non-zero"}
+        db_name, err = self._require_db("game")
+        if err or not db_name:
+            return {"ok": False, "error": err or "Game DB unavailable"}
+
+        sql = """
+SET NOCOUNT ON;
+DECLARE @pid INT = NULL, @actual NVARCHAR(40) = N'';
+SELECT TOP 1 @pid = PersonID, @actual = Name FROM dbo.tbl_Person WHERE Name = @cname;
+IF @pid IS NULL
+BEGIN
+    SELECT -1 AS status_code, 0 AS person_id, N'' AS player, 0 AS new_amount, 0 AS total_stock;
+    RETURN;
+END
+
+BEGIN TRAN;
+DECLARE @cur INT = NULL;
+SELECT TOP 1 @cur = Amount FROM dbo.tbl_StockItem WHERE PersonID = @pid AND VillageUnique = @vu;
+
+IF @amt > 0
+BEGIN
+    IF @cur IS NOT NULL
+    BEGIN
+        UPDATE dbo.tbl_StockItem SET Amount = Amount + @amt WHERE PersonID = @pid AND VillageUnique = @vu;
+    END
+    ELSE
+    BEGIN
+        DECLARE @slot INT = NULL;
+        SELECT TOP 1 @slot = StockIndex FROM dbo.tbl_StockItem WHERE PersonID = @pid AND VillageUnique = 0 ORDER BY StockIndex ASC;
+        IF @slot IS NOT NULL
+        BEGIN
+            UPDATE dbo.tbl_StockItem SET VillageUnique = @vu, Amount = @amt WHERE PersonID = @pid AND StockIndex = @slot;
+        END
+        ELSE
+        BEGIN
+            DECLARE @i INT = 0, @freeIdx INT = NULL;
+            WHILE @i < 10 AND @freeIdx IS NULL
+            BEGIN
+                IF NOT EXISTS (SELECT 1 FROM dbo.tbl_StockItem WHERE PersonID = @pid AND StockIndex = @i)
+                    SET @freeIdx = @i;
+                SET @i = @i + 1;
+            END
+            IF @freeIdx IS NULL
+            BEGIN
+                ROLLBACK TRAN;
+                SELECT -2 AS status_code, @pid AS person_id, @actual AS player, 0 AS new_amount, 0 AS total_stock;
+                RETURN;
+            END
+            INSERT INTO dbo.tbl_StockItem (PersonID, StockIndex, VillageUnique, Amount, LossSwitch)
+            VALUES (@pid, @freeIdx, @vu, @amt, 0);
+        END
+    END
+    UPDATE dbo.tbl_CityHall SET TotalStockAmount = ISNULL(TotalStockAmount, 0) + @amt WHERE VillageUnique = @vu;
+END
+ELSE
+BEGIN
+    IF @cur IS NULL OR @cur <= 0
+    BEGIN
+        ROLLBACK TRAN;
+        SELECT -3 AS status_code, @pid AS person_id, @actual AS player, 0 AS new_amount, 0 AS total_stock;
+        RETURN;
+    END
+    DECLARE @removeAmt INT = -@amt;
+    IF @removeAmt > @cur SET @removeAmt = @cur;
+    IF @cur - @removeAmt <= 0
+        UPDATE dbo.tbl_StockItem SET VillageUnique = 0, Amount = 0 WHERE PersonID = @pid AND VillageUnique = @vu;
+    ELSE
+        UPDATE dbo.tbl_StockItem SET Amount = @cur - @removeAmt WHERE PersonID = @pid AND VillageUnique = @vu;
+
+    UPDATE dbo.tbl_CityHall
+    SET TotalStockAmount = CASE WHEN ISNULL(TotalStockAmount, 0) >= @removeAmt THEN TotalStockAmount - @removeAmt ELSE 0 END
+    WHERE VillageUnique = @vu;
+END
+COMMIT TRAN;
+
+DECLARE @newAmt INT = ISNULL((SELECT TOP 1 Amount FROM dbo.tbl_StockItem WHERE PersonID = @pid AND VillageUnique = @vu), 0);
+DECLARE @tot INT = ISNULL((SELECT TOP 1 TotalStockAmount FROM dbo.tbl_CityHall WHERE VillageUnique = @vu), 0);
+SELECT 1 AS status_code, @pid AS person_id, @actual AS player, @newAmt AS new_amount, @tot AS total_stock;
+"""
+        res = self._run_ps_sql(db_name, sql, {"cname": cname, "vu": village_unique, "amt": amount})
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Stock grant failed")}
+        row = (res.get("tables", [[]])[0] or [{}])[0]
+        code = int(row.get("status_code", -9))
+        if code == -1:
+            return {"ok": False, "error": f"Character '{cname}' not found in GameDB"}
+        if code == -2:
+            return {"ok": False, "error": f"'{cname}' already holds stocks in the maximum 10 towns"}
+        if code == -3:
+            return {"ok": False, "error": f"'{cname}' holds no shares in town #{village_unique}"}
+        if code != 1:
+            return {"ok": False, "error": "Unexpected stock update result"}
+        return {
+            "ok": True,
+            "person_id": int(row["person_id"]),
+            "player": str(row["player"]),
+            "village_unique": village_unique,
+            "new_amount": int(row["new_amount"]),
+            "total_stock": int(row["total_stock"]),
+        }
+
+    def set_town_rank(self, village_unique: int, rank_type: int, char_name: str | None) -> dict[str, Any]:
+        """Assign or vacate a town head position (RANKTYPE_*) in GameDB and return IDs for live sync."""
+        if not (1 <= village_unique <= 42):
+            return {"ok": False, "error": "village_unique must be 1..42"}
+        if rank_type not in TOWN_RANK_NAMES:
+            return {"ok": False, "error": f"Unsupported rank_type {rank_type}"}
+        db_name, err = self._require_db("game")
+        if err or not db_name:
+            return {"ok": False, "error": err or "Game DB unavailable"}
+
+        cname = (char_name or "").strip()
+        sql = """
+SET NOCOUNT ON;
+DECLARE @oldPid INT = ISNULL((SELECT TOP 1 PersonID FROM dbo.tbl_Rank WHERE VillageUnique = @vu AND [Type] = @rt), 0);
+DECLARE @newPid INT = 0, @actual NVARCHAR(40) = N'';
+
+IF @cname <> N''
+BEGIN
+    SELECT TOP 1 @newPid = PersonID, @actual = Name FROM dbo.tbl_Person WHERE Name = @cname;
+    IF @newPid = 0
+    BEGIN
+        SELECT -1 AS status_code, 0 AS new_person_id, @oldPid AS old_person_id, N'' AS player;
+        RETURN;
+    END
+END
+
+BEGIN TRAN;
+DELETE FROM dbo.tbl_Rank WHERE VillageUnique = @vu AND [Type] = @rt;
+IF @oldPid > 0 AND OBJECT_ID('dbo.rasp_RankChangeLogSet', 'P') IS NOT NULL AND @oldPid <> @newPid
+    EXEC dbo.rasp_RankChangeLogSet @vu, @rt, @oldPid, 0;
+
+IF @newPid > 0
+BEGIN
+    DELETE FROM dbo.tbl_Rank WHERE PersonID = @newPid;
+    INSERT INTO dbo.tbl_Rank (PersonID, [Type], VillageUnique) VALUES (@newPid, @rt, @vu);
+    IF OBJECT_ID('dbo.rasp_RankChangeLogSet', 'P') IS NOT NULL
+        EXEC dbo.rasp_RankChangeLogSet @vu, @rt, @newPid, 1;
+END
+COMMIT TRAN;
+
+SELECT 1 AS status_code, @newPid AS new_person_id, @oldPid AS old_person_id, @actual AS player;
+"""
+        res = self._run_ps_sql(db_name, sql, {"vu": village_unique, "rt": rank_type, "cname": cname})
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Rank update failed")}
+        row = (res.get("tables", [[]])[0] or [{}])[0]
+        if int(row.get("status_code", 0)) == -1:
+            return {"ok": False, "error": f"Character '{cname}' not found in GameDB"}
+        return {
+            "ok": True,
+            "village_unique": village_unique,
+            "rank_type": rank_type,
+            "rank_name": TOWN_RANK_NAMES[rank_type],
+            "new_person_id": int(row.get("new_person_id", 0) or 0),
+            "old_person_id": int(row.get("old_person_id", 0) or 0),
+            "player": str(row.get("player") or ""),
+        }
+
+    def get_dormancy_config(self) -> dict[str, Any]:
+        """Read global Dormancy Event config and account counters from GZAccountDB."""
+        db_name, err = self._require_db("account")
+        if err or not db_name:
+            return {"ok": False, "error": err or "Account DB unavailable"}
+
+        sql = """
+IF OBJECT_ID('dbo.tbl_DormancyConfig', 'U') IS NULL
+    SELECT 0 AS exists_cfg, 0 AS Enabled, '2026-01-01' AS StartDate, '2099-12-31' AS EndDate, 30 AS OfflineDays, 30 AS DurationDays, '' AS UpdatedAt;
+ELSE
+    SELECT 1 AS exists_cfg, Enabled,
+           CONVERT(VARCHAR(10), StartDate, 23) AS StartDate,
+           CONVERT(VARCHAR(10), EndDate, 23) AS EndDate,
+           OfflineDays, DurationDays,
+           CONVERT(VARCHAR(19), UpdatedAt, 120) AS UpdatedAt
+    FROM dbo.tbl_DormancyConfig WHERE ConfigID = 1;
+
+SELECT
+    (SELECT COUNT(*) FROM dbo.tbl_Account WHERE DormancyState = 1) AS dormant_accounts,
+    CASE WHEN OBJECT_ID('dbo.tbl_DormancyAccount', 'U') IS NULL THEN 0
+         ELSE (SELECT COUNT(*) FROM dbo.tbl_DormancyAccount) END AS tracked_rows,
+    CASE WHEN OBJECT_ID('dbo.tbl_DormancyAccount', 'U') IS NULL THEN 0
+         ELSE (SELECT ISNULL(SUM(DormancyPoint), 0) FROM dbo.tbl_DormancyAccount) END AS total_points;
+"""
+        res = self._run_ps_sql(db_name, sql)
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Dormancy query failed")}
+        tables = res.get("tables", [])
+        cfg_row = (tables[0] if len(tables) > 0 else [{}])[0] if (len(tables) > 0 and tables[0]) else {}
+        stat_row = (tables[1] if len(tables) > 1 else [{}])[0] if (len(tables) > 1 and tables[1]) else {}
+        return {
+            "ok": True,
+            "config": {
+                "enabled": bool(cfg_row.get("Enabled", 0)),
+                "start_date": str(cfg_row.get("StartDate") or "2026-01-01")[:10],
+                "end_date": str(cfg_row.get("EndDate") or "2099-12-31")[:10],
+                "offline_days": int(cfg_row.get("OfflineDays", 30) or 30),
+                "duration_days": int(cfg_row.get("DurationDays", 30) or 30),
+                "updated_at": str(cfg_row.get("UpdatedAt") or ""),
+            },
+            "stats": {
+                "dormant_accounts": int(stat_row.get("dormant_accounts", 0) or 0),
+                "tracked_rows": int(stat_row.get("tracked_rows", 0) or 0),
+                "total_points": int(stat_row.get("total_points", 0) or 0),
+            },
+        }
+
+    def save_dormancy_config(
+        self,
+        enabled: bool,
+        start_date: str,
+        end_date: str,
+        offline_days: int = 30,
+        duration_days: int = 30,
+    ) -> dict[str, Any]:
+        """Persist global Dormancy Event settings into GZAccountDB.dbo.tbl_DormancyConfig."""
+        db_name, err = self._require_db("account")
+        if err or not db_name:
+            return {"ok": False, "error": err or "Account DB unavailable"}
+        sql = """
+IF OBJECT_ID('dbo.tbl_DormancyConfig', 'U') IS NULL
+    THROW 50001, 'tbl_DormancyConfig table missing; run AccountDB schema migration.', 1;
+
+UPDATE dbo.tbl_DormancyConfig
+SET Enabled = @en,
+    StartDate = CAST(@sdate AS DATETIME),
+    EndDate = CAST(@edate AS DATETIME),
+    OfflineDays = @off,
+    DurationDays = @dur,
+    UpdatedAt = GETDATE()
+WHERE ConfigID = 1;
+IF @@ROWCOUNT = 0
+    INSERT INTO dbo.tbl_DormancyConfig (ConfigID, Enabled, StartDate, EndDate, OfflineDays, DurationDays, UpdatedAt)
+    VALUES (1, @en, CAST(@sdate AS DATETIME), CAST(@edate AS DATETIME), @off, @dur, GETDATE());
+SELECT 1 AS ok_flag;
+"""
+        res = self._run_ps_sql(
+            db_name,
+            sql,
+            {
+                "en": 1 if enabled else 0,
+                "sdate": start_date,
+                "edate": end_date,
+                "off": max(1, min(int(offline_days), 3650)),
+                "dur": max(1, min(int(duration_days), 365)),
+            },
+        )
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Failed saving Dormancy config")}
+        return self.get_dormancy_config()
+
+    def set_account_dormancy(
+        self,
+        account_id: str,
+        dormancy_state: bool | None = None,
+        points_delta: int = 0,
+    ) -> dict[str, Any]:
+        """Grant/revoke dormant flag or adjust DormancyPoint for an account in GZAccountDB."""
+        aid = account_id.strip()
+        if not aid:
+            return {"ok": False, "error": "Account ID is required"}
+        db_name, err = self._require_db("account")
+        if err or not db_name:
+            return {"ok": False, "error": err or "Account DB unavailable"}
+
+        sql = """
+SET NOCOUNT ON;
+DECLARE @idnum INT = (SELECT TOP 1 IDNum FROM dbo.tbl_Account WHERE ID = @aid);
+IF @idnum IS NULL
+BEGIN
+    SELECT -1 AS status_code, 0 AS idnum, 0 AS state, 0 AS points;
+    RETURN;
+END
+
+IF @setState >= 0
+BEGIN
+    UPDATE dbo.tbl_Account SET DormancyState = @setState WHERE IDNum = @idnum;
+END
+
+IF OBJECT_ID('dbo.tbl_DormancyAccount', 'U') IS NOT NULL
+BEGIN
+    DECLARE @srv INT = ISNULL((SELECT TOP 1 ServerNum FROM dbo.tbl_DormancyAccount WHERE IDNum = @idnum ORDER BY ServerNum ASC), 100);
+    IF NOT EXISTS (SELECT 1 FROM dbo.tbl_DormancyAccount WHERE IDNum = @idnum)
+        INSERT INTO dbo.tbl_DormancyAccount (IDNum, ServerNum, DormancyPoint, DormancyTime, DormancyGetItem, DormancyDate)
+        VALUES (@idnum, @srv, 0, 0, 0, CASE WHEN @setState = 1 THEN GETDATE() ELSE NULL END);
+    ELSE IF @setState = 1
+        UPDATE dbo.tbl_DormancyAccount SET DormancyDate = COALESCE(DormancyDate, GETDATE()) WHERE IDNum = @idnum;
+
+    IF @ptsDelta <> 0
+        UPDATE dbo.tbl_DormancyAccount
+        SET DormancyPoint = CASE WHEN DormancyPoint + @ptsDelta < 0 THEN 0 ELSE DormancyPoint + @ptsDelta END
+        WHERE IDNum = @idnum;
+END
+
+SELECT 1 AS status_code, @idnum AS idnum,
+       ISNULL((SELECT DormancyState FROM dbo.tbl_Account WHERE IDNum = @idnum), 0) AS state,
+       ISNULL((SELECT TOP 1 DormancyPoint FROM dbo.tbl_DormancyAccount WHERE IDNum = @idnum), 0) AS points;
+"""
+        set_state = -1 if dormancy_state is None else (1 if dormancy_state else 0)
+        res = self._run_ps_sql(db_name, sql, {"aid": aid, "setState": set_state, "ptsDelta": int(points_delta)})
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Account Dormancy update failed")}
+        row = (res.get("tables", [[]])[0] or [{}])[0]
+        if int(row.get("status_code", 0)) == -1:
+            return {"ok": False, "error": f"Account '{aid}' not found"}
+        return {
+            "ok": True,
+            "account_id": aid,
+            "idnum": int(row["idnum"]),
+            "dormancy_state": bool(row["state"]),
+            "dormancy_points": int(row["points"]),
+        }

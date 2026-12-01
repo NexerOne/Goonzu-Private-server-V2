@@ -2635,7 +2635,21 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_RIGHTMOUSE_USERLIST_NAME(cltMsg* pclMsg, S
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_USERORDER(cltMsg* pclMsg, SI32 id)
 {
+	if (pclCM->IsValidID(id) == FALSE || pclCM->CR[id]->GetKind() == KIND_SYSTEM || pclCM->IsAlive(id) == FALSE)
+		return;
+
 	cltOrderData* porder	= (cltOrderData*)pclMsg->cData;
+	if (porder->ODI.siOrder <= 0 || porder->ODI.siOrder >= MAX_ORDER_NUMBER)
+		return;
+	switch (porder->ODI.siOrder)
+	{
+	case ORDER_DIE:
+	case ORDER_DEAD:
+	case ORDER_REVIVE:
+	case ORDER_FORCESTOP:
+	case ORDER_SPECIAL_ACTION:
+		return;
+	}
 	SI32 hostid	= id;		// 명령을 수행하는 주체 캐릭터. 
 
 
@@ -2686,7 +2700,9 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HIT(cltMsg* pclMsg, SI32 id)
 
 	SI32 charID = pclinfo->GetCharID();
 
-	if( false == pclCM->IsValidID(charID) )
+	if( false == pclCM->IsValidID(charID) || false == pclCM->IsAlive(charID) || NULL == pclCM->CR[charID]->pclMap )
+		return;
+	if( charID != id && charID != pclCM->CR[id]->GetSummonID() )
 		return;
 
 	if( true == pclCM->CR[charID]->CheckLastMsgClock(200) )
@@ -2718,7 +2734,9 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_SETBULLET(cltMsg* pclMsg, SI32 id)
 
 	SI32 charID = pclinfo->siCharID;
 
-	if( false == pclCM->IsValidID(charID) )
+	if( false == pclCM->IsValidID(charID) || false == pclCM->IsAlive(charID) || NULL == pclCM->CR[charID]->pclMap )
+		return;
+	if( charID != id && charID != pclCM->CR[id]->GetSummonID() )
 		return;
 
 	if( true == pclCM->CR[charID]->CheckLastMsgClock(200) )
@@ -3277,6 +3295,10 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_REVIVE(cltMsg* pclMsg , SI32 id)
 	if(pclinfo->siCharUnique <= 0 || pclinfo->siCharUnique >= MAX_CHAR_NUMBER)
 		return;
 
+	if( pclCM->CR[id]->GetKind() == KIND_SYSTEM || pclCM->CR[id]->pclCI->GetPersonID() <= 0 )
+		return;
+	if( pclCM->CR[id]->GetLife() > 0 && pclCM->CR[id]->GetCurrentOrder() != ORDER_DIE && pclCM->CR[id]->GetCurrentOrder() != ORDER_DEAD )
+		return;
 	pclCM->CR[id]->Revive();
 }
 // 보물찾기 이벤트 - 오카라 주고 버프 받기.

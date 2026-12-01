@@ -31,7 +31,6 @@
 #include "NInterface/NNewInventory/NNewInventory.h"
 #include "ninterface/nnewquestdlg/NNewQuestDlg.h"
 #include "Interface/TotalChatDlg/TotalChatDlg.h"
-#include "PCRoom/PCRoomIntro.h"
 #include "Interface/RichEditChatMgrDlg/RichEditChatMgrDlg.h"
 
 // APEX-

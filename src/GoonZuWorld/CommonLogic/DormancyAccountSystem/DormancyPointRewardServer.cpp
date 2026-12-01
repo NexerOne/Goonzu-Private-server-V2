@@ -14,6 +14,84 @@
 CDormancyPointRewardServer::CDormancyPointRewardServer(void) : CDormancyPointReward()
 {
 	m_pclServer = (cltServer *)pclClient;
+	m_bEventEnabled = false;
+	ZeroMemory(&m_stEventStart, sizeof(m_stEventStart));
+	ZeroMemory(&m_stEventEnd, sizeof(m_stEventEnd));
+	m_stEventStart.wYear = 2026; m_stEventStart.wMonth = 1; m_stEventStart.wDay = 1;
+	m_stEventEnd.wYear = 2099; m_stEventEnd.wMonth = 12; m_stEventEnd.wDay = 31;
+	m_siDurationDays = DURATIONDATE;
+	LoadEventConfig();
+}
+
+static SI32 DormancyDateKey(const _SYSTEMTIME* pst)
+{
+	if (!pst || pst->wYear == 0) return 0;
+	return (SI32)pst->wYear * 10000 + (SI32)pst->wMonth * 100 + (SI32)pst->wDay;
+}
+
+void CDormancyPointRewardServer::LoadEventConfig()
+{
+	FILE* fp = fopen("Config\\DormancyConfig.ini", "rt");
+	if (!fp) return;
+	char line[256] = {0};
+	while (fgets(line, sizeof(line), fp))
+	{
+		int enabled = 0, dur = DURATIONDATE;
+		int sy = 0, sm = 0, sd = 0, ey = 0, em = 0, ed = 0;
+		if (sscanf(line, "Enabled=%d", &enabled) == 1)
+			m_bEventEnabled = (enabled != 0);
+		else if (sscanf(line, "Start=%d-%d-%d", &sy, &sm, &sd) == 3 && sy > 0)
+		{
+			m_stEventStart.wYear = (WORD)sy; m_stEventStart.wMonth = (WORD)sm; m_stEventStart.wDay = (WORD)sd;
+		}
+		else if (sscanf(line, "End=%d-%d-%d", &ey, &em, &ed) == 3 && ey > 0)
+		{
+			m_stEventEnd.wYear = (WORD)ey; m_stEventEnd.wMonth = (WORD)em; m_stEventEnd.wDay = (WORD)ed;
+		}
+		else if (sscanf(line, "DurationDays=%d", &dur) == 1)
+		{
+			if (dur >= 1 && dur <= 365) m_siDurationDays = dur;
+		}
+	}
+	fclose(fp);
+}
+
+void CDormancyPointRewardServer::SaveEventConfig() const
+{
+	CreateDirectory("Config", NULL);
+	FILE* fp = fopen("Config\\DormancyConfig.ini", "wt");
+	if (!fp) return;
+	fprintf(fp, "Enabled=%d\n", m_bEventEnabled ? 1 : 0);
+	fprintf(fp, "Start=%04d-%02d-%02d\n", (int)m_stEventStart.wYear, (int)m_stEventStart.wMonth, (int)m_stEventStart.wDay);
+	fprintf(fp, "End=%04d-%02d-%02d\n", (int)m_stEventEnd.wYear, (int)m_stEventEnd.wMonth, (int)m_stEventEnd.wDay);
+	fprintf(fp, "DurationDays=%d\n", m_siDurationDays);
+	fclose(fp);
+}
+
+void CDormancyPointRewardServer::SetEventConfig(bool bEnabled, const _SYSTEMTIME& stStart, const _SYSTEMTIME& stEnd, SI32 siDurationDays)
+{
+	m_bEventEnabled = bEnabled;
+	if (stStart.wYear > 0) m_stEventStart = stStart;
+	if (stEnd.wYear > 0) m_stEventEnd = stEnd;
+	if (siDurationDays >= 1 && siDurationDays <= 365) m_siDurationDays = siDurationDays;
+}
+
+BOOL CDormancyPointRewardServer::IsEventActive(const _SYSTEMTIME* pNow) const
+{
+	if (!m_bEventEnabled) return FALSE;
+	_SYSTEMTIME stLocal;
+	const _SYSTEMTIME* pst = pNow;
+	if (!pst || pst->wYear == 0)
+	{
+		GetLocalTime(&stLocal);
+		pst = &stLocal;
+	}
+	SI32 cur = DormancyDateKey(pst);
+	SI32 sKey = DormancyDateKey(&m_stEventStart);
+	SI32 eKey = DormancyDateKey(&m_stEventEnd);
+	if (sKey > 0 && cur < sKey) return FALSE;
+	if (eKey > 0 && cur > eKey) return FALSE;
+	return TRUE;
 }
 
 CDormancyPointRewardServer::~CDormancyPointRewardServer(void)
@@ -58,7 +136,7 @@ BOOL	CDormancyPointRewardServer::RecvDBChangeDormancyState(cltCharServer *pclSer
 // 포인트 아이템 구입
 BOOL	CDormancyPointRewardServer::BuyPointItemRequest(SI32 siCharId , cltCharServer *pclChar, SI32 siItemUnique)
 {
-	if( NULL == pclChar)
+	if( NULL == pclChar || !IsEventActive(&m_pclServer->sTime))
 		return FALSE;
 	if( NULL == m_pclDormancyPointItemMgr)
 		return FALSE;
@@ -192,8 +270,9 @@ BOOL	CDormancyPointRewardServer::SendClientDormancyInfo(cltCharServer*	pclChar)
 	// 휴면 포인트 정보
 	CDormancyInfo &rclDormancyInfo = pclChar->pclCI->clDormancyInfo;
 
-	// 포인트 정보 전송
-	cltGameMsgResponse_DormancyRefreshPointInfo clInfo( rclDormancyInfo.GetDormancyPoint(), rclDormancyInfo.GetRemainedDormancyPlayTime(), rclDormancyInfo.GetDormancyState() ,rclDormancyInfo.GetStartedDate()->wYear,rclDormancyInfo.GetStartedDate()->wMonth, rclDormancyInfo.GetStartedDate()->wDay);
+	// 포인트 정보 전송 (only show Dormancy UI when event is active)
+	BOOL bEffectiveState = (rclDormancyInfo.GetDormancyState() && IsEventActive(&m_pclServer->sTime)) ? TRUE : FALSE;
+	cltGameMsgResponse_DormancyRefreshPointInfo clInfo( rclDormancyInfo.GetDormancyPoint(), rclDormancyInfo.GetRemainedDormancyPlayTime(), bEffectiveState ,rclDormancyInfo.GetStartedDate()->wYear,rclDormancyInfo.GetStartedDate()->wMonth, rclDormancyInfo.GetStartedDate()->wDay);
 	cltMsg clMsg(GAMEMSG_RESPONSE_DORMANCY_REFRESHPOINTINFO, sizeof(clInfo), (BYTE*)&clInfo);
 	pclChar->SendNetMsg((sPacketHeader*)&clMsg);
 	
@@ -239,7 +318,7 @@ BOOL	CDormancyPointRewardServer::SendDBDormancyInfo(cltCharServer *pclServer, SI
 // 포인트 계산
 BOOL	CDormancyPointRewardServer::CalcPoint(cltCharServer *pclServer)
 {
-	if( NULL == pclServer )
+	if( NULL == pclServer || !IsEventActive(&m_pclServer->sTime) )
 		return FALSE;
 
 	SI32 siReturnValue = CDormancyPointProcess::CALCPOINT_RESULT_CALCERROR;
@@ -287,7 +366,7 @@ BOOL	CDormancyPointRewardServer::IsExpiration(cltCharServer *pclServer, _SYSTEMT
 	if( siDate == -1)
 		return FALSE;
 
-	if( DURATIONDATE < siDate)
+	if( m_siDurationDays < siDate)
 	{
 		// 로그 - 휴면 포인트로 아이템 구입
 		if(m_pclServer->IsWhereServiceArea(ConstSwitch_NewLog)) 

@@ -53,7 +53,7 @@ BOOL cltCharCommon::GetOrderBuffer()
 	// 죽은 캐릭터이고 부활명령이 아니라면 명령을 수행할 수 없다. 
 	if(ReserveOrder.siOrder != ORDER_REVIVE)
 	{
-		if(GetLife() < 0 )return FALSE;
+		if(GetLife() <= 0 || GetCurrentOrder() == ORDER_DIE || GetCurrentOrder() == ORDER_DEAD)return FALSE;
 		if(bBusySwitch	==	true)return FALSE;
 	}
 	

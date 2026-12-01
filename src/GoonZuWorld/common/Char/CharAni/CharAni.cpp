@@ -225,7 +225,7 @@ void cltCharAnimationManager::GetShadowIndentXY(SI32 anitype , SI32 * psiX , SI3
 
 SI32 cltCharAnimationManager::GetFrameNum(SI32 ref)	
 {
-	if(pclCharAni[ref] == NULL)return 0;
+	if(ref < 0 || ref >= MAX_ANINUM_PER_KIND || pclCharAni[ref] == NULL)return 0;
 	return pclCharAni[ref]->GetFrameNum();
 }
 
@@ -272,7 +272,7 @@ void cltCharAnimationManager::DeleteIfNotUse(DWORD curclock)
 
 BOOL cltCharAnimationManager::GetDirSwitch(SI32 anitype)
 {
-	if(anitype <= 0)return FALSE;
+	if(anitype <= 0 || anitype >= MAX_ANINUM_PER_KIND)return FALSE;
 
 	if(pclCharAni[anitype])
 	{
@@ -284,7 +284,7 @@ BOOL cltCharAnimationManager::GetDirSwitch(SI32 anitype)
 
 SI32 cltCharAnimationManager::FindRefFromAnitype(SI32 anitype)
 {
-	if(anitype <= 0)return -1;
+	if(anitype <= 0 || anitype >= MAX_ANINUM_PER_KIND)return -1;
 
 	if(pclCharAni[anitype])
 	{

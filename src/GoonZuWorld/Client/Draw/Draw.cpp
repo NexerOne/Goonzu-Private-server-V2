@@ -71,7 +71,6 @@
 #include "../ninterface/NMagicCoolTimeDlg/NMagicCoolTimeDlg.h"
 #include "../CommonLogic/Guild/GuildHuntMapWarStatMgr.h"
 
-#include "PCRoom/PCRoomIntro.h"
 
 #include "../ninterface/NPCRoom/NPCRoom_Display.h"
 
@@ -629,6 +628,7 @@ bool cltClient::GamaDrawInterface()
 				{
 					// [GOONZU-649 김영훈 수정:2007.11.28]
 					// [영훈] PC방 프리미엄 강화에 따른 마크 추가
+					const SI32 Const_SpecialPCRoomMark = 4;
 					SI32	siMarkNumber[Const_SpecialPCRoomMark]	= { GIMG_SPECIAL_PCROOM_MARK_1,		// 순간이동
 																		GIMG_SPECIAL_PCROOM_MARK_4,		// 네잎클로버
 																		GIMG_SPECIAL_PCROOM_MARK_2,		// 전투경험치

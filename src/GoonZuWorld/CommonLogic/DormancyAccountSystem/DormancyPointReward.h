@@ -104,7 +104,15 @@ private:
 	CDormancyPointProcess m_PointProcess;
 	// 클라이언트 객체
 	cltServer*	m_pclServer;
+	bool		m_bEventEnabled;
+	_SYSTEMTIME	m_stEventStart;
+	_SYSTEMTIME	m_stEventEnd;
+	SI32		m_siDurationDays;
 public:
+	BOOL	IsEventActive(const _SYSTEMTIME* pNow = NULL) const;
+	void	LoadEventConfig();
+	void	SaveEventConfig() const;
+	void	SetEventConfig(bool bEnabled, const _SYSTEMTIME& stStart, const _SYSTEMTIME& stEnd, SI32 siDurationDays);
 	//	생성자
 	CDormancyPointRewardServer(void);
 	// 소멸자

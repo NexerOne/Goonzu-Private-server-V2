@@ -109,6 +109,7 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 		case AUTHMSG_REQUEST_TAIWAN_GAMEAUTH:
 			{
 			}
+			break;
 
 		case AUTHMSG_REQUEST_GAMELOGOUT:
 			{

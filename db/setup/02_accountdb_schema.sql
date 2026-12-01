@@ -61,6 +61,38 @@ BEGIN
 END
 GO
 
+IF OBJECT_ID(N'dbo.tbl_DormancyConfig', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[tbl_DormancyConfig](
+        [ConfigID]     [int] NOT NULL PRIMARY KEY,
+        [Enabled]      [bit] NOT NULL CONSTRAINT [DF_tbl_DormancyConfig_Enabled] DEFAULT ((0)),
+        [StartDate]    [datetime] NOT NULL CONSTRAINT [DF_tbl_DormancyConfig_StartDate] DEFAULT ('2026-01-01'),
+        [EndDate]      [datetime] NOT NULL CONSTRAINT [DF_tbl_DormancyConfig_EndDate] DEFAULT ('2099-12-31'),
+        [OfflineDays]  [int] NOT NULL CONSTRAINT [DF_tbl_DormancyConfig_OfflineDays] DEFAULT ((30)),
+        [DurationDays] [int] NOT NULL CONSTRAINT [DF_tbl_DormancyConfig_DurationDays] DEFAULT ((30)),
+        [UpdatedAt]    [datetime] NOT NULL CONSTRAINT [DF_tbl_DormancyConfig_UpdatedAt] DEFAULT (GETDATE())
+    );
+END
+GO
+IF NOT EXISTS (SELECT 1 FROM dbo.tbl_DormancyConfig WHERE ConfigID = 1)
+    INSERT INTO dbo.tbl_DormancyConfig (ConfigID, Enabled, StartDate, EndDate, OfflineDays, DurationDays)
+    VALUES (1, 0, '2026-01-01', '2099-12-31', 30, 30);
+GO
+
+IF OBJECT_ID(N'dbo.tbl_DormancyAccount', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[tbl_DormancyAccount](
+        [IDNum]           [int] NOT NULL,
+        [ServerNum]       [int] NOT NULL,
+        [DormancyPoint]   [int] NOT NULL CONSTRAINT [DF_tbl_DormancyAccount_Point] DEFAULT ((0)),
+        [DormancyTime]    [int] NOT NULL CONSTRAINT [DF_tbl_DormancyAccount_Time] DEFAULT ((0)),
+        [DormancyGetItem] [tinyint] NOT NULL CONSTRAINT [DF_tbl_DormancyAccount_GetItem] DEFAULT ((0)),
+        [DormancyDate]    [datetime] NULL,
+        CONSTRAINT [PK_tbl_DormancyAccount] PRIMARY KEY ([IDNum], [ServerNum])
+    );
+END
+GO
+
 IF OBJECT_ID(N'dbo.rsp_IDNumGet', N'P') IS NOT NULL DROP PROCEDURE [dbo].[rsp_IDNumGet];
 GO
 CREATE PROCEDURE [dbo].[rsp_IDNumGet]
@@ -81,13 +113,15 @@ BEGIN
     DECLARE @BlockMode int = 0, @BY int = 0, @BM int = 0, @BD int = 0, @BH int = 0, @BMin int = 0;
     DECLARE @BReason varchar(64) = '', @Already bit = 0, @ServerName varchar(20) = '';
     DECLARE @AccStatus int = 0, @RealAge tinyint = 25;
+    DECLARE @DormancyState smallint = 0, @LastConnect datetime = NULL;
 
     SELECT TOP 1
         @IDNum = IDNum, @StoredPW = UserPW, @GM = GameMasterLevel,
         @BlockMode = BlockMode, @BY = BlockYear, @BM = BlockMonth, @BD = BlockDay,
         @BH = BlockHour, @BMin = BlockMin, @BReason = BlockReason,
         @Already = AlreadyMakeChar, @ServerName = ServerName,
-        @AccStatus = AccountStatus, @RealAge = RealAge
+        @AccStatus = AccountStatus, @RealAge = RealAge,
+        @DormancyState = DormancyState, @LastConnect = LastConnect
     FROM dbo.tbl_Account WHERE ID = @userid;
 
     IF @IDNum = -1 OR @StoredPW IS NULL OR @StoredPW <> @userpw
@@ -98,6 +132,27 @@ BEGIN
 
     IF @AccStatus = 1 AND @BlockMode = 0
         SET @BlockMode = 1;
+
+    DECLARE @CfgEnabled bit = 0, @CfgStart datetime = '2026-01-01', @CfgEnd datetime = '2099-12-31', @CfgOfflineDays int = 30;
+    SELECT TOP 1 @CfgEnabled = Enabled, @CfgStart = StartDate, @CfgEnd = EndDate, @CfgOfflineDays = OfflineDays
+    FROM dbo.tbl_DormancyConfig WHERE ConfigID = 1;
+
+    IF @CfgEnabled = 1
+       AND GETDATE() >= @CfgStart
+       AND GETDATE() < DATEADD(day, 1, CAST(@CfgEnd AS date))
+       AND @DormancyState = 0
+       AND @LastConnect IS NOT NULL
+       AND DATEDIFF(day, @LastConnect, GETDATE()) >= @CfgOfflineDays
+    BEGIN
+        UPDATE dbo.tbl_Account SET DormancyState = 1 WHERE IDNum = @IDNum;
+        IF EXISTS (SELECT 1 FROM dbo.tbl_DormancyAccount WHERE IDNum = @IDNum AND ServerNum = 100)
+            UPDATE dbo.tbl_DormancyAccount
+            SET DormancyPoint = 0, DormancyTime = 0, DormancyGetItem = 0, DormancyDate = GETDATE()
+            WHERE IDNum = @IDNum AND ServerNum = 100;
+        ELSE
+            INSERT INTO dbo.tbl_DormancyAccount (IDNum, ServerNum, DormancyPoint, DormancyTime, DormancyGetItem, DormancyDate)
+            VALUES (@IDNum, 100, 0, 0, 0, GETDATE());
+    END
 
     UPDATE dbo.tbl_Account SET LastIP = @userIP, LastMac = @macaddress, LastConnect = GETDATE() WHERE IDNum = @IDNum;
 
@@ -135,8 +190,21 @@ BEGIN
     IF @AccStatus = 1 AND @BlockMode = 0
         SET @BlockMode = 1;
 
+    DECLARE @CfgEnabled bit = 0, @CfgStart datetime = '2026-01-01', @CfgEnd datetime = '2099-12-31';
+    SELECT TOP 1 @CfgEnabled = Enabled, @CfgStart = StartDate, @CfgEnd = EndDate
+    FROM dbo.tbl_DormancyConfig WHERE ConfigID = 1;
+
+    DECLARE @EffectiveDormancy smallint = 0;
+    IF @Dormancy = 1
+       AND @CfgEnabled = 1
+       AND GETDATE() >= @CfgStart
+       AND GETDATE() < DATEADD(day, 1, CAST(@CfgEnd AS date))
+    BEGIN
+        SET @EffectiveDormancy = 1;
+    END
+
     SELECT @FoundID, @GM, @Sex, @BlockMode, @BY, @BM, @BD, @BH, @BMin,
-           @BReason, @AccStatus, @PlayTime, @Dormancy;
+           @BReason, @AccStatus, @PlayTime, @EffectiveDormancy;
 END
 GO
 
@@ -322,10 +390,35 @@ BEGIN
     SET @DormancyGetItem = 0; SET @DorMancyPoint = 0; SET @DormancyTime = 0;
     SET @DormancyDate = NULL; SET @Year = 0;
 
+    DECLARE @AccDormancyState smallint = 0;
     SELECT @AttendanceDay = AttendanceDay, @MasterLevel = GameMasterLevel, @Country = Country,
            @ShowCountry = ShowCountry, @IP = ISNULL(LastIP, '127.0.0.1'),
-           @ShowPuchikomi = ShowPuchikomi, @cr_date = RegDate
+           @ShowPuchikomi = ShowPuchikomi, @cr_date = RegDate,
+           @AccDormancyState = DormancyState
     FROM dbo.tbl_Account WHERE IDNum = @idnum;
+
+    SELECT TOP 1
+        @DormancyGetItem = DormancyGetItem,
+        @DorMancyPoint   = DormancyPoint,
+        @DormancyTime    = DormancyTime,
+        @DormancyDate    = DormancyDate
+    FROM dbo.tbl_DormancyAccount
+    WHERE IDNum = @idnum AND ServerNum = @ServerNum;
+
+    IF @@ROWCOUNT = 0
+    BEGIN
+        SELECT TOP 1
+            @DormancyGetItem = DormancyGetItem,
+            @DorMancyPoint   = DormancyPoint,
+            @DormancyTime    = DormancyTime,
+            @DormancyDate    = DormancyDate
+        FROM dbo.tbl_DormancyAccount
+        WHERE IDNum = @idnum
+        ORDER BY DormancyDate DESC;
+    END
+
+    IF @AccDormancyState = 1 AND @DormancyDate IS NULL
+        SET @DormancyDate = GETDATE();
 END
 GO
 
@@ -523,6 +616,13 @@ CREATE PROCEDURE [dbo].[rasp_DormancyGetItemSET]
 AS
 BEGIN
     SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM dbo.tbl_DormancyAccount WHERE IDNum = @IDNum AND ServerNum = @ServerNum)
+        UPDATE dbo.tbl_DormancyAccount
+        SET DormancyGetItem = 1, DormancyDate = ISNULL(DormancyDate, GETDATE())
+        WHERE IDNum = @IDNum AND ServerNum = @ServerNum;
+    ELSE
+        INSERT INTO dbo.tbl_DormancyAccount (IDNum, ServerNum, DormancyPoint, DormancyTime, DormancyGetItem, DormancyDate)
+        VALUES (@IDNum, @ServerNum, 0, 0, 1, GETDATE());
 END
 GO
 
@@ -538,6 +638,13 @@ BEGIN
     SET NOCOUNT ON;
     SET @Point = 0;
     SET @Time = 0;
+    SELECT TOP 1 @Point = DormancyPoint, @Time = DormancyTime
+    FROM dbo.tbl_DormancyAccount
+    WHERE IDNum = @IDNum AND (@ServerNum = 0 OR ServerNum = @ServerNum)
+    ORDER BY DormancyDate DESC;
+    IF @@ROWCOUNT = 0
+        SELECT TOP 1 @Point = DormancyPoint, @Time = DormancyTime
+        FROM dbo.tbl_DormancyAccount WHERE IDNum = @IDNum ORDER BY DormancyDate DESC;
 END
 GO
 
@@ -551,6 +658,19 @@ CREATE PROCEDURE [dbo].[rasp_DormancyPointSET]
 AS
 BEGIN
     SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM dbo.tbl_DormancyAccount WHERE IDNum = @IDNum AND ServerNum = @ServerNum)
+        UPDATE dbo.tbl_DormancyAccount
+        SET DormancyPoint = CASE WHEN DormancyPoint + @Point < 0 THEN 0 ELSE DormancyPoint + @Point END,
+            DormancyTime  = CASE WHEN @Time = -100 THEN DormancyTime ELSE @Time END
+        WHERE IDNum = @IDNum AND ServerNum = @ServerNum;
+    ELSE
+        INSERT INTO dbo.tbl_DormancyAccount (IDNum, ServerNum, DormancyPoint, DormancyTime, DormancyGetItem, DormancyDate)
+        VALUES (
+            @IDNum, @ServerNum,
+            CASE WHEN @Point < 0 THEN 0 ELSE @Point END,
+            CASE WHEN @Time = -100 THEN 0 ELSE @Time END,
+            0, GETDATE()
+        );
 END
 GO
 
@@ -564,6 +684,14 @@ AS
 BEGIN
     SET NOCOUNT ON;
     UPDATE dbo.tbl_Account SET DormancyState = @DormancyState WHERE IDNum = @IDNum;
+    IF @DormancyState = 1
+    BEGIN
+        IF EXISTS (SELECT 1 FROM dbo.tbl_DormancyAccount WHERE IDNum = @IDNum)
+            UPDATE dbo.tbl_DormancyAccount SET DormancyDate = ISNULL(DormancyDate, GETDATE()) WHERE IDNum = @IDNum;
+        ELSE
+            INSERT INTO dbo.tbl_DormancyAccount (IDNum, ServerNum, DormancyPoint, DormancyTime, DormancyGetItem, DormancyDate)
+            VALUES (@IDNum, 100, 0, 0, 0, GETDATE());
+    END
     SET @ResultDormancyState = @DormancyState;
 END
 GO

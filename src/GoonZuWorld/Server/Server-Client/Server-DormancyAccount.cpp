@@ -16,6 +16,10 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_DORMANCY_TAKEOUTEQUIPITEMINBOX(cltMsg* pcl
 	if(NULL == pclInfo)
 		return;
 
+	CDormancyPointRewardServer *pclDormancyPointServer = (CDormancyPointRewardServer *)pclDormancySystem->GetDormancyPointReward();
+	if(NULL == pclDormancyPointServer || !pclDormancyPointServer->IsEventActive(&sTime))
+		return;
+
 	CDormancyEquipItemRewardServer *pclDormancyServer = (CDormancyEquipItemRewardServer *)pclDormancySystem->GetDormancyEquipItemReward();
 	if(NULL == pclDormancyServer)
 		return;

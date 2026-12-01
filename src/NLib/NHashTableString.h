@@ -125,7 +125,7 @@ unsigned int NHashTableString< DataType >::HashFunc( TCHAR *key )
 
 	while( *key )
 	{
-		hash += ( i * (unsigned int)*key );
+		hash += ( i * (unsigned int)(unsigned char)*key );
 		++i;
 		++key;
 	}

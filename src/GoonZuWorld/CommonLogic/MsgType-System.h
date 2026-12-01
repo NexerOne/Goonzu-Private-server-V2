@@ -1152,8 +1152,24 @@ public:
 
 		PlayerNameLength	= _tcslen( szChatText );
 
-		memcpy( &szChatText[ PlayerNameLength ], text, 100 );
-		szChatText[ PlayerNameLength + 100 ] = NULL;
+		SIZE_T maxCopy = (sizeof(szChatText) > PlayerNameLength + 1) ? min((SIZE_T)100, sizeof(szChatText) - PlayerNameLength - 1) : 0;
+		if (maxCopy > 0 && text)
+		{
+			StringCchCopyN(&szChatText[PlayerNameLength], maxCopy + 1, text, maxCopy);
+			SI32 endIdx = (SI32)_tcslen(szChatText) - 1;
+			for (SI32 k = PlayerNameLength; k <= endIdx; ++k)
+			{
+				if (IsDBCSLeadByte((BYTE)szChatText[k]))
+				{
+					if (k == endIdx) { szChatText[k] = '\0'; break; }
+					++k;
+				}
+			}
+		}
+		else
+		{
+			szChatText[PlayerNameLength] = '\0';
+		}
 
 		siDataSize += _tcslen( szChatText ) + 1;
 	}

@@ -171,7 +171,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_POSTOFFICE_SENDITEM(sPacketHeader* pPacket)
 			}
 			else
 			{
-				StringCchPrintf(charname, MAX_PLAYER_NAME, pclCM->CR[id]->GetName());
+				StringCchCopy(charname, MAX_PLAYER_NAME, pclCM->CR[id]->GetName());
 			}
 
 			// 쪽지 보내기
@@ -244,7 +244,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_POSTOFFICE_SENDMONEY(sPacketHeader* pPacket
 			}
 			else
 			{
-				StringCchPrintf(charname, MAX_PLAYER_NAME, pclCM->CR[id]->GetName());
+				StringCchCopy(charname, MAX_PLAYER_NAME, pclCM->CR[id]->GetName());
 			}
 
 			// 쪽지 보내기
@@ -318,7 +318,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_POSTOFFICE_SENDMSG(sPacketHeader* pPacket)
 			}
 			else
 			{
-				StringCchPrintf(charname, MAX_PLAYER_NAME, pclCM->CR[id]->GetName());
+				StringCchCopy(charname, MAX_PLAYER_NAME, pclCM->CR[id]->GetName());
 			}
 
 			// 쪽지 보내기

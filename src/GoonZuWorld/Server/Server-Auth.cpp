@@ -170,7 +170,7 @@ void cltServer::DoMsg_AUTHMSG_RESPONSE_GAMEAUTH(sPacketHeader* pPacket)
 	pclCM->CR[id]->SetWennyOldMan(false,false);
 
 	//[기형] 휴면 계정 여부를 저장한다.
-	pclCM->CR[id]->pclCI->clDormancyInfo.SetDormancyState(pclMsg->siDormancyState);
+	pclCM->CR[id]->pclCI->clDormancyInfo.SetDormancyState((pclMsg->siDormancyState == 1) ? TRUE : FALSE);
 
 	// GameDBManager_World에게 모든 Person정보를 알려줄 것을 요청한다. 
 	sDBRequest_PersonListInfoGet clMsg(pclMsg->usCharID, pclMsg->uiIDNum);

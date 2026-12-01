@@ -1715,6 +1715,8 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 	if(bPass == false)
 	{
 		SendServerResponseMsg(0, SRVAL_NOTCORRECTIP,  0, 0, pclCM->CR[id]->GetCharUnique());
+		((cltCharServer*)pclCM->CR[id])->bCloseSocketSwitch = true;
+		return;
 	}
 
 	//---------------------------------------------------
@@ -1739,7 +1741,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 	// 서버 정보를 통보한다. (캐릭터가 만들어지기 전에 통보해야 한다.) 
 	SendServerInfo(id);
 
-	if( pclMsg->clInfo.BasicInfo.uiKind < 0 || pclMsg->clInfo.BasicInfo.uiKind > MAX_KIND_NUMBER )		return;
+	if( pclMsg->clInfo.BasicInfo.uiKind <= 0 || pclMsg->clInfo.BasicInfo.uiKind >= MAX_KIND_NUMBER )		return;
 	if( pclKindInfoSet->pclKI[pclMsg->clInfo.BasicInfo.uiKind] == NULL )
 	{
 		MsgBox(TEXT("Fds39fj"), TEXT("idnum:%d index:%d personid:%d kind:%d"), 
@@ -3279,10 +3281,13 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 	if(NULL != pclDormancyPointServer)
 	{
 		pclDormancyPointServer->SendClientDormancyInfo(pclCharServer);
-		pclDormancyPointServer->WaringExpiration(pclCharServer);
+		if(pclDormancyPointServer->IsEventActive(&sTime))
+		{
+			pclDormancyPointServer->WaringExpiration(pclCharServer);
+		}
 	}
 	// 휴면 계정 시스템 - 장비 보급 상자 지급 관련
-	if(NULL != pclDormancyServer)
+	if(NULL != pclDormancyServer && NULL != pclDormancyPointServer && pclDormancyPointServer->IsEventActive(&sTime))
 	{
 		// 보급 상자가 보급 되지 않았다면
 		if( clPersonInfo.clDormancyInfo.GetGiveDormancyEquipItem() == FALSE)

@@ -523,20 +523,46 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HEARTBEAT(cltMsg* pclMsg, SI32 id)
 }
 
 // 귓말 전송. (CharUnique)
+static void SanitizeIncomingChatText(TCHAR* szBuf, size_t bufCap)
+{
+	if (!szBuf || bufCap == 0) return;
+	szBuf[bufCap - 1] = '\0';
+	size_t w = 0;
+	size_t len = _tcslen(szBuf);
+	for (size_t i = 0; i < len && w + 1 < bufCap; ++i)
+	{
+		unsigned char ch = (unsigned char)szBuf[i];
+		if (ch < 0x20) continue;
+		if (IsDBCSLeadByte(ch))
+		{
+			if (i + 1 >= len || w + 2 >= bufCap) break;
+			szBuf[w++] = szBuf[i];
+			szBuf[w++] = szBuf[++i];
+		}
+		else
+		{
+			szBuf[w++] = szBuf[i];
+		}
+	}
+	szBuf[w] = '\0';
+}
+
 void cltServer::DoMsg_GAMEMSG_REQUEST_SECRETCHAT(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgSecretChat* pclInfo = (cltGameMsgSecretChat*)pclMsg->cData;
 	
-	TCHAR chatbuffer[ 256 ];
+	TCHAR chatbuffer[ 256 ] = { 0 };
 
-	memcpy( chatbuffer, pclInfo->szChatText, 256 );
-	chatbuffer[ MAX_SECRET_CHAT_TEXT_LENGTH - 1 ] = NULL; 
+	StringCchCopyN( chatbuffer, 256, pclInfo->szChatText, MAX_SECRET_CHAT_TEXT_LENGTH - 1 );
+	SanitizeIncomingChatText( chatbuffer, MAX_SECRET_CHAT_TEXT_LENGTH );
+	pclInfo->szCharName[MAX_PLAYER_NAME - 1] = '\0'; 
 
 	//-----------------------------------------------
 	// 채팅 간격에 부합하는지 확인 
 	//-----------------------------------------------
 	cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
 	if(TABS(CurrentClock - pclchar->dwLastChatInputClock) < CHAT_INPUT_MIN_CLOCK)return ;
+	pclchar->dwLastChatInputClock = CurrentClock;
 
 
 	//----------------------------------------------
@@ -602,12 +628,16 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_SECRETCHAT(cltMsg* pclMsg, SI32 id)
 void cltServer::DoMsg_GAMEMSG_REQUEST_MAKESECRETCHATCHANNEL(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgRequest_MakeSecretChatChannel* pclInfo = (cltGameMsgRequest_MakeSecretChatChannel*)pclMsg->cData;
+	pclInfo->szCharName[MAX_PLAYER_NAME - 1] = '\0';
+	pclInfo->szChatBuffer[sizeof(pclInfo->szChatBuffer) - 1] = '\0';
+	SanitizeIncomingChatText(pclInfo->szChatBuffer, sizeof(pclInfo->szChatBuffer));
 	
 	//-----------------------------------------------
 	// 채팅 간격에 부합하는지 확인 
 	//-----------------------------------------------
 	cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
 	if(TABS(CurrentClock - pclchar->dwLastChatInputClock) < CHAT_INPUT_MIN_CLOCK)return ;
+	pclchar->dwLastChatInputClock = CurrentClock;
 
 	//----------------------------------------------
 	// 귓말을 전해야 할 상대를 확인한다.
@@ -618,7 +648,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_MAKESECRETCHATCHANNEL(cltMsg* pclMsg, SI32
 	{
 		// charunique로 찾지 못하면 personid로 찾는다. 
 		toid = pclCM->GetIDFromPersonID(pclInfo->siPersonID);
-		if ( _tcslen(pclInfo->szCharName) > 0 && pclInfo->szCharName != NULL && toid <= 0 )
+		if ( _tcslen(pclInfo->szCharName) > 0 && toid <= 0 )
 			toid = pclCM->GetIDFromName(pclInfo->szCharName);
 	}
 
@@ -636,18 +666,10 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_MAKESECRETCHATCHANNEL(cltMsg* pclMsg, SI32
 
 	if(pclCM->IsValidID(toid) && level != 0 )
 	{
-		if ( pclInfo->szChatBuffer )
-		{
-			 cltGameMsgResponse_MakeSecretChatChannel clinfo(bGameMaster, toid, level,(TCHAR*)pclCM->CR[toid]->GetName(), pclCM->CR[toid]->pclCI->clBI.szAccountID,pclInfo->szChatBuffer);
-			cltMsg clMsg(GAMEMSG_RESPONSE_MAKESECRETCHATCHANNEL, 	sizeof(clinfo), (BYTE*)&clinfo);
-			pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-		}
-		else
-		{
-			cltGameMsgResponse_MakeSecretChatChannel clinfo(bGameMaster, toid, level,(TCHAR*)pclCM->CR[toid]->GetName(), pclCM->CR[toid]->pclCI->clBI.szAccountID, NULL);
-			cltMsg clMsg(GAMEMSG_RESPONSE_MAKESECRETCHATCHANNEL, 	sizeof(clinfo), (BYTE*)&clinfo);
-			pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-		}
+		TCHAR* pszTargetAcc = (pclCM->CR[id]->GetGameMasterLevel() >= BASIC_GAMEMASTER_LEVEL) ? pclCM->CR[toid]->pclCI->clBI.szAccountID : TEXT("");
+		cltGameMsgResponse_MakeSecretChatChannel clinfo(bGameMaster, toid, level,(TCHAR*)pclCM->CR[toid]->GetName(), pszTargetAcc, pclInfo->szChatBuffer);
+		cltMsg clMsg(GAMEMSG_RESPONSE_MAKESECRETCHATCHANNEL, 	sizeof(clinfo), (BYTE*)&clinfo);
+		pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
 	}
 	else
 	{
@@ -702,6 +724,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HEADCHAT(cltMsg* pclMsg, SI32 id)
 	{
 		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
 		if(TABS(CurrentClock - pclchar->dwLastChatInputClock) < CHAT_INPUT_MIN_CLOCK)return ;
+	pclchar->dwLastChatInputClock = CurrentClock;
 	}
 
 	SI32 chatid = pclCM->GetIDFromCharUnique(pclinfo->siCharUnique);
@@ -724,7 +747,9 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_CHAT(cltMsg* pclMsg, SI32 id)
 
 	TCHAR chatbuffer[ 256 ] = {'\0'};
 	
+	pclinfo->szChatText[sizeof(pclinfo->szChatText) - 1] = '\0';
 	StringCchCopy( chatbuffer, 256, pclinfo->szChatText );
+	SanitizeIncomingChatText( chatbuffer, 256 );
 
 	if( pclCM->IsValidID(id) == false )		return;
 	cltCharServer* pclchar = pclCM->GetCharServer(id);
@@ -767,7 +792,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_CHAT(cltMsg* pclMsg, SI32 id)
 	if (pclCM->CR[id]->GetGameMasterLevel() >= BASIC_GAMEMASTER_LEVEL)
 		bAbuseGameMaster = true;
 
-	if( pclCM->CR[id]->GetGameMasterLevel() < BASIC_PLAYERMASTER_LEVEL )
+	if( pclCM->CR[id]->GetGameMasterLevel() >= BASIC_PLAYERMASTER_LEVEL )
 		bPlayerGM = true ;
 
 	if(bAbuseGameMaster == true || bPlayerGM == true)
@@ -796,6 +821,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_CHAT(cltMsg* pclMsg, SI32 id)
 	{
 		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
 		if(TABS(CurrentClock - pclchar->dwLastChatInputClock) < CHAT_INPUT_MIN_CLOCK)return ;
+	pclchar->dwLastChatInputClock = CurrentClock;
 
 
 		//------------------------------------------------
@@ -829,6 +855,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_CHAT(cltMsg* pclMsg, SI32 id)
 		cltGameResponse_SetMute clMsgMutePlayer(pclchar->GetName(), &pclchar->m_stMuteTime, false);
 		cltMsg clMsgPlayer(GAMEMSG_RESPONSE_SETMUTE, sizeof(cltGameResponse_SetMute), (BYTE*)&clMsgMutePlayer);
 		pclchar->SendNetMsg((sPacketHeader*)&clMsgPlayer);
+		return;
 	}
 
 	//-----------------------------------------------------
@@ -974,7 +1001,10 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_CHAT(cltMsg* pclMsg, SI32 id)
 	//--------------------------------------
 	if(pclCM->IsValidID(toid))
 	{
-		TCHAR* ptext = &pChatMsg[1 + 1+ 1+ (_tcslen(szname) + 1)];
+		size_t off = 3 + _tcslen(szname) + 1;
+		size_t msgLen = _tcslen(pChatMsg);
+		if (off >= msgLen) return;
+		TCHAR* ptext = &pChatMsg[off];
 
 		cltGameMsgResponse_Chat clChat(pclchar->GetCharUnique(), CHATMODE_SECRET, (TCHAR*)pclchar->GetName(), ptext, bGameMaster);
 		cltMsg clMsg(	GAMEMSG_RESPONSE_CHAT, 	clChat.siDataSize, (BYTE*)&clChat);

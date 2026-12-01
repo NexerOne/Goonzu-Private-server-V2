@@ -141,16 +141,23 @@ BOOL IsCorrectID( TCHAR *szID )
 
 
 
-	WCHAR	wszID[ 32 ];
+	if ( szID == NULL || szID[0] == '\0' )
+		return FALSE;
+
+	WCHAR	wszID[ 32 ] = { 0 };
 	int		nLength		= 0;
 
 #ifdef _UNICODE
 	StringCchCopy( wszID, 32, szID );
 #else
-	MultiByteToWideChar( CP_ACP, MB_COMPOSITE, szID, -1, wszID, 32 );
+	if ( MultiByteToWideChar( 949, MB_PRECOMPOSED, szID, -1, wszID, 32 ) <= 1 )
+		return FALSE;
 #endif
 
+	wszID[ 31 ] = L'\0';
 	nLength = (int)wcslen( wszID );
+	if ( nLength <= 0 )
+		return FALSE;
 
 	for( int i = 0; i < nLength; ++i ) 
 	{

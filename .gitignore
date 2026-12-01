@@ -49,3 +49,6 @@ patch_files/
 # GameServer synced runtime assets (junctions/copies from client dir)
 runtime/GameServer/*
 !runtime/GameServer/gamemode_server.dat
+
+# Agent rules
+.agent/

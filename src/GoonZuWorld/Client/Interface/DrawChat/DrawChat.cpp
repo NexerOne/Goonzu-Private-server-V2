@@ -142,33 +142,31 @@ void CDrawChat::Set( CDrawChatSurface *pDrawChatSurface, TCHAR *text, bool bCont
 			if(sz.cx > MAX_CHAT_SURFACE_WIDTH - 1 - 4)
 			{
 				SI32 siPtr = 0;
-				while(text[siPtr] != NULL)
+				SI32 siOut = 0;
+				while(text[siPtr] != NULL && siOut < (SI32)sizeof(szConvertText) - 4)
 				{
-					if(IsDBCSLeadByte(text[siPtr]))
+					if(IsDBCSLeadByte(text[siPtr]) && text[siPtr + 1] != NULL)
 					{
 						GetTextExtentPoint32(hdc, &text[siPtr], 2, &sz);
 						siLineLength += sz.cx == 0 ? 16 : sz.cx;
 						if(siLineLength > MAX_CHAT_SURFACE_WIDTH - 1 - 4)
 						{
-							_tcsncat(szConvertText, " ", 1);
+							szConvertText[siOut++] = ' ';
 							siLineLength = 0;
 						}
-						_tcsncat(szConvertText, &text[siPtr], 2);
+						szConvertText[siOut++] = text[siPtr];
+						szConvertText[siOut++] = text[siPtr + 1];
 						siPtr += 2;
 					}
 					else
 					{
 						GetTextExtentPoint32(hdc, &text[siPtr], 1, &sz);
 						siLineLength += sz.cx == 0 ? 8 : sz.cx;
-						if(siLineLength > MAX_CHAT_SURFACE_WIDTH - 1 - 4)
-						{
-							//_tcsncat(szConvertText, " ", 1);
-							//siLineLength = 0;
-						}
-						_tcsncat(szConvertText, &text[siPtr], 1);
+						szConvertText[siOut++] = text[siPtr];
 						siPtr++;
 					}
 				}
+				szConvertText[siOut] = '\0';
 			}
 			else
 			{
@@ -276,7 +274,7 @@ void CDrawChat::Set( CDrawChatSurface *pDrawChatSurface, TCHAR *text, bool bCont
 							continue;
 						}
 
-						byteCnt = IsDBCSLeadByte(text[i]) ? 2 : 1;
+						byteCnt = (IsDBCSLeadByte(text[i]) && text[i + 1] != NULL) ? 2 : 1;
 
 						SIZE sz;
 						GetTextExtentPoint32( hdc, text+i, byteCnt, &sz );
@@ -588,7 +586,7 @@ void CDrawChat::Set( CDrawChatSurface *pDrawChatSurface, TCHAR *text, bool bCont
 							continue;
 						}
 
-						byteCnt = IsDBCSLeadByte(text[i]) ? 2 : 1;
+						byteCnt = (IsDBCSLeadByte(text[i]) && text[i + 1] != NULL) ? 2 : 1;
 
 						SIZE sz;
 						GetTextExtentPoint32( hdc, text+i, byteCnt, &sz );

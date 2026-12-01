@@ -647,7 +647,8 @@ void CChatEdit::DrawMultiLineData( HDC hDC, SI16 DrawXPos, SI16 DrawYPos, stChat
 					NameDataLen = _tcslen( pChatEditData->strNameData );
 				}
 
-				DrawMultiLineChatData( hDC, DrawXPos + NameDataDrawSize, DrawYPos, pChatEditData, pChatEditData->strChatData, EachLineEndPtr[ 0 ] - &TempBuffer[ NameDataLen + 4 ] );		// +4 는 [] :  스페이스 포함 5자인데, 1개 더 빼줘야 함. 계산하면 나옮
+				SI32 firstLen = EachLineEndPtr[ 0 ] ? (SI32)(EachLineEndPtr[ 0 ] - &TempBuffer[ NameDataLen + 4 ]) : 0;
+				if (firstLen > 0) DrawMultiLineChatData( hDC, DrawXPos + NameDataDrawSize, DrawYPos, pChatEditData, pChatEditData->strChatData, firstLen );		// +4 는 [] :  스페이스 포함 5자인데, 1개 더 빼줘야 함. 계산하면 나옮
 			}
 			
 			TCHAR *DrawStartCharPos = NULL;
@@ -813,9 +814,9 @@ SI16 CChatEdit::LineExamine( HDC hDC, TCHAR *Text, int TextLen, TCHAR **pEachLin
 		SI16 LineCounter = 0;
 
 		SI16 i = 0;
-		for ( i = 0; i < TextLen; ++i )
+		for ( i = 0; i < TextLen && LineCounter < CHATEDIT_MAX_EACHLINE_LINENUMBER - 1; ++i )
 		{
-			if ( IsDBCS( Text[ i ], Text[ i + 1 ] ) )
+			if ( i + 1 < TextLen && IsDBCS( Text[ i ], Text[ i + 1 ] ) )
 			{
 				if ( Text[ i ] == '\r')
 				{
@@ -857,7 +858,7 @@ SI16 CChatEdit::LineExamine( HDC hDC, TCHAR *Text, int TextLen, TCHAR **pEachLin
 			}
 		}
 
-		if ( CurrentXSize > 0 )
+		if ( CurrentXSize > 0 && LineCounter < CHATEDIT_MAX_EACHLINE_LINENUMBER && i > 0 )
 		{
 			pEachLineEndPtr[ LineCounter++ ] = &Text[ i - 1  ];
 		}

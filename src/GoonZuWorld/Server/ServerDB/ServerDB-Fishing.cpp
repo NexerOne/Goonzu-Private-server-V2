@@ -29,7 +29,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_FISHINGDECREASETOOLDURABILITY(sPacketHeader
 		{
 			if ( pclMsg->clFishingTool[ i ].siPos > 0 )
 			{
-				if( pclMsg->clFishingTool[ i ].siPos < 0 || pclMsg->clFishingTool[ i ].siPos >= MAX_ITEM_PER_PERSON )
+				if( pclMsg->clFishingTool[ i ].siPos >= 0 && pclMsg->clFishingTool[ i ].siPos < MAX_ITEM_PER_PERSON )
 					pclCM->CR[id]->pclCI->clCharItem.clItem[ pclMsg->clFishingTool[ i ].siPos ].Set( &pclMsg->clFishingTool[ i ].clItem );
 			}
 		}

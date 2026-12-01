@@ -9,6 +9,7 @@ import mimetypes
 import os
 from pathlib import Path
 import queue
+import re
 import subprocess
 import sys
 import threading
@@ -49,7 +50,49 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-11-29-v5"
+MANAGER_BUILD = "2026-12-01-v6"
+
+DORMANCY_CATALOG: tuple[dict[str, Any], ...] = (
+    # Welcome Boxes (SystemReward / SelectBox, 30d claim window)
+    {"category": "Welcome Box", "item_unique": 13353, "name": "Amor Box", "cost_pts": None, "notes": "Grants selectable Cast Iron Armor set (794, 694, 884, 1612)"},
+    {"category": "Welcome Box", "item_unique": 13354, "name": "Weapon Box", "cost_pts": None, "notes": "Grants selectable Developed Iron Weapon (381, 89, 181, 477, 577, 281)"},
+    # Auto-Scaling Dormancy Equipment (30d duration, scales up to Lv 105/110)
+    {"category": "Scaling Armor", "item_unique": 794, "name": "Cast Iron Helmet", "cost_pts": None, "notes": "Unsealed 30d helmet; stats scale with character level"},
+    {"category": "Scaling Armor", "item_unique": 694, "name": "Cast Iron Armor", "cost_pts": None, "notes": "Unsealed 30d armor; stats scale with character level"},
+    {"category": "Scaling Armor", "item_unique": 884, "name": "Cast Iron Belt", "cost_pts": None, "notes": "Unsealed 30d belt; stats scale with character level"},
+    {"category": "Scaling Armor", "item_unique": 1612, "name": "Cast Iron Shoes", "cost_pts": None, "notes": "Unsealed 30d shoes; stats scale with character level"},
+    {"category": "Scaling Weapon", "item_unique": 89, "name": "Developed Iron Sword", "cost_pts": None, "notes": "Unsealed 30d sword; scales with character level"},
+    {"category": "Scaling Weapon", "item_unique": 181, "name": "Developed Iron Spear", "cost_pts": None, "notes": "Unsealed 30d spear; scales with character level"},
+    {"category": "Scaling Weapon", "item_unique": 281, "name": "Developed Iron Cane", "cost_pts": None, "notes": "Unsealed 30d cane; scales with character level"},
+    {"category": "Scaling Weapon", "item_unique": 381, "name": "Developed Iron Axe", "cost_pts": None, "notes": "Unsealed 30d axe; scales with character level"},
+    {"category": "Scaling Weapon", "item_unique": 477, "name": "Developed Iron Bow", "cost_pts": None, "notes": "Unsealed 30d bow; scales with character level"},
+    {"category": "Scaling Weapon", "item_unique": 577, "name": "Developed Iron Gun", "cost_pts": None, "notes": "Unsealed 30d gun; scales with character level"},
+    # Dormancy Point Shop (1 point per online hour)
+    {"category": "Point Shop", "item_unique": 24000, "name": "Teleportation", "cost_pts": 1, "notes": "Point shop reward (1 pt)"},
+    {"category": "Point Shop", "item_unique": 3857, "name": "Chocolate Liquor", "cost_pts": 2, "notes": "Point shop reward (2 pts)"},
+    {"category": "Point Shop", "item_unique": 13353, "name": "Amor Box", "cost_pts": 3, "notes": "Point shop reward (3 pts)"},
+    {"category": "Point Shop", "item_unique": 15910, "name": "Old-fashioned Bag [7d]", "cost_pts": 5, "notes": "Point shop reward (5 pts)"},
+    {"category": "Point Shop", "item_unique": 5750, "name": "Gray Wolf Medal", "cost_pts": 35, "notes": "Point shop reward (35 pts)"},
+    {"category": "Point Shop", "item_unique": 24096, "name": "Weekly Teleport Ticket [7d]", "cost_pts": 50, "notes": "Point shop reward (50 pts)"},
+    {"category": "Point Shop", "item_unique": 13824, "name": "Luna Doll", "cost_pts": 60, "notes": "Point shop reward (60 pts)"},
+    {"category": "Point Shop", "item_unique": 15917, "name": "Small Racoon Bag [30d]", "cost_pts": 60, "notes": "Point shop reward (60 pts)"},
+    {"category": "Point Shop", "item_unique": 24112, "name": "Infinity Box Ticket [7d]", "cost_pts": 96, "notes": "Point shop reward (96 pts)"},
+    {"category": "Point Shop", "item_unique": 25740, "name": "Enigma Random Box", "cost_pts": 145, "notes": "Point shop reward (145 pts)"},
+)
+
+
+def _write_dormancy_config_ini(cfg: dict[str, Any]) -> Path:
+    """Persist runtime/GameServer/Config/DormancyConfig.ini for GameServer reloads/restarts."""
+    ini_path = RUNTIME_DIR / "GameServer" / "Config" / "DormancyConfig.ini"
+    ini_path.parent.mkdir(parents=True, exist_ok=True)
+    text = (
+        f"Enabled={1 if cfg.get('enabled') else 0}\n"
+        f"Start={cfg.get('start_date', '2026-01-01')}\n"
+        f"End={cfg.get('end_date', '2099-12-31')}\n"
+        f"DurationDays={int(cfg.get('duration_days', 30) or 30)}\n"
+    )
+    ini_path.write_text(text, encoding="ascii")
+    return ini_path
 
 
 class ManagerContext:
@@ -330,6 +373,26 @@ def make_handler(ctx: ManagerContext):
                     self._send_json(ctx.game_data.shops.get_shops())
                 except Exception as exc:
                     self._send_json({"ok": False, "error": str(exc)}, status=500)
+                return
+
+            if path == "/api/towns":
+                self._send_json(ctx.db.list_towns())
+                return
+
+            if path == "/api/towns/detail":
+                try:
+                    vu = int((qs.get("village_unique") or ["0"])[0] or 0)
+                except ValueError:
+                    self._send_json({"ok": False, "error": "Invalid village_unique"}, status=400)
+                    return
+                res = ctx.db.get_town_detail(vu)
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/events/dormancy":
+                res = ctx.db.get_dormancy_config()
+                res["items"] = list(DORMANCY_CATALOG)
+                self._send_json(res)
                 return
 
             if path == "/api/config":
@@ -670,6 +733,189 @@ def make_handler(ctx: ManagerContext):
                     source="manager",
                 )
                 self._send_json({**res, "reloaded": reloaded, "reload_message": reload_msg})
+                return
+
+            if path == "/api/towns/open":
+                try:
+                    vu = int(body.get("village_unique", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "village_unique must be an integer"}, status=400)
+                    return
+                enabled = bool(body.get("enabled", True))
+                res = ctx.db.set_town_general_meeting(vu, enabled)
+                if not res.get("ok"):
+                    self._send_json(res, status=400)
+                    return
+                live_ok, live_msg = ctx.master.send_gm_order(f"/townopen {vu} {1 if enabled else 0}")
+                ctx.logs.append(
+                    "Manager",
+                    f"Town General Meeting {'OPENED' if enabled else 'CLOSED'} for {'all towns (2..42)' if vu == 0 else f'town #{vu}'} (live={'OK' if live_ok else live_msg})",
+                    source="manager",
+                )
+                self._send_json({**res, "live_sync": live_ok, "live_message": live_msg})
+                return
+
+            if path == "/api/towns/funds":
+                try:
+                    vu = int(body.get("village_unique", 0))
+                    amount = int(body.get("amount", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "village_unique and amount must be integers"}, status=400)
+                    return
+                if not (1 <= vu <= 42) or amount == 0:
+                    self._send_json({"ok": False, "error": "village_unique (1..42) and non-zero amount required"}, status=400)
+                    return
+                ok, msg = ctx.master.send_gm_order(f"/townfunds {vu} {amount}")
+                if ok:
+                    ctx.logs.append("Manager", f"Adjusted town #{vu} treasury by {amount:+,} gold", source="manager")
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 400)
+                return
+
+            if path == "/api/towns/stock-offer":
+                try:
+                    vu = int(body.get("village_unique", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "village_unique must be an integer"}, status=400)
+                    return
+                if not (1 <= vu <= 42):
+                    self._send_json({"ok": False, "error": "village_unique must be 1..42"}, status=400)
+                    return
+                action = str(body.get("action", "start")).strip().lower()
+                if action == "start":
+                    try:
+                        total_off = int(body.get("total_offering", 50000))
+                        per_person = int(body.get("per_person", 5000))
+                        price = int(body.get("price", 5000))
+                    except (TypeError, ValueError):
+                        self._send_json({"ok": False, "error": "total_offering, per_person, and price must be integers"}, status=400)
+                        return
+                    if total_off <= 0 or per_person <= 0 or price <= 0:
+                        self._send_json({"ok": False, "error": "Offering quantities and price must be > 0"}, status=400)
+                        return
+                    cmd = f"/stockoffer {vu} {total_off} {per_person} {price}"
+                elif action == "end":
+                    cmd = f"/stockofferend {vu}"
+                elif action == "lottery":
+                    cmd = f"/stocklottery {vu}"
+                else:
+                    self._send_json({"ok": False, "error": "action must be start, end, or lottery"}, status=400)
+                    return
+                ok, msg = ctx.master.send_gm_order(cmd)
+                if ok:
+                    ctx.logs.append("Manager", f"Stock IPO '{action}' dispatched for town #{vu}", source="manager")
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 400)
+                return
+
+            if path == "/api/towns/give-stock":
+                player = str(body.get("player", "")).strip()
+                try:
+                    vu = int(body.get("village_unique", 0))
+                    amount = int(body.get("amount", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "village_unique and amount must be integers"}, status=400)
+                    return
+                res = ctx.db.give_town_stock(player, vu, amount)
+                if not res.get("ok"):
+                    self._send_json(res, status=400)
+                    return
+                live_ok, live_msg = ctx.master.send_gm_order(f"/syncstock {res['person_id']} {vu}")
+                ctx.logs.append(
+                    "Manager",
+                    f"Adjusted town #{vu} shares for '{res['player']}' by {amount:+,} (now {res['new_amount']}, town total={res['total_stock']}, live={'OK' if live_ok else live_msg})",
+                    source="manager",
+                )
+                self._send_json({**res, "live_sync": live_ok, "live_message": live_msg})
+                return
+
+            if path == "/api/towns/set-rank":
+                player = str(body.get("player", "")).strip()
+                try:
+                    vu = int(body.get("village_unique", 0))
+                    rank_type = int(body.get("rank_type", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "village_unique and rank_type must be integers"}, status=400)
+                    return
+                res = ctx.db.set_town_rank(vu, rank_type, player)
+                if not res.get("ok"):
+                    self._send_json(res, status=400)
+                    return
+                live_ok, live_msg = ctx.master.send_gm_order(
+                    f"/syncrank {vu} {rank_type} {res['new_person_id']} {res['old_person_id']}"
+                )
+                action_desc = f"Assigned '{res['player']}'" if res["new_person_id"] > 0 else "Vacated"
+                ctx.logs.append(
+                    "Manager",
+                    f"{action_desc} as {res['rank_name']} in town #{vu} (live={'OK' if live_ok else live_msg})",
+                    source="manager",
+                )
+                self._send_json({**res, "live_sync": live_ok, "live_message": live_msg})
+                return
+
+            if path == "/api/events/dormancy":
+                enabled = bool(body.get("enabled", False))
+                start_date = str(body.get("start_date", "2026-01-01")).strip()
+                end_date = str(body.get("end_date", "2099-12-31")).strip()
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start_date) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", end_date):
+                    self._send_json({"ok": False, "error": "Dates must be YYYY-MM-DD"}, status=400)
+                    return
+                if start_date > end_date:
+                    self._send_json({"ok": False, "error": "start_date cannot be after end_date"}, status=400)
+                    return
+                try:
+                    offline_days = int(body.get("offline_days", 30))
+                    duration_days = int(body.get("duration_days", 30))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "offline_days and duration_days must be integers"}, status=400)
+                    return
+                res = ctx.db.save_dormancy_config(enabled, start_date, end_date, offline_days, duration_days)
+                if not res.get("ok"):
+                    self._send_json(res, status=400)
+                    return
+                _write_dormancy_config_ini(res["config"])
+                live_ok, live_msg = ctx.master.send_gm_order(
+                    f"/dormancy {1 if enabled else 0} {start_date} {end_date} {res['config']['duration_days']}"
+                )
+                ctx.logs.append(
+                    "Manager",
+                    f"Dormancy Event {'ENABLED' if enabled else 'DISABLED'} ({start_date} .. {end_date}, offline={res['config']['offline_days']}d, duration={res['config']['duration_days']}d, live={'OK' if live_ok else live_msg})",
+                    source="manager",
+                )
+                res["live_sync"] = live_ok
+                res["live_message"] = live_msg
+                res["items"] = list(DORMANCY_CATALOG)
+                self._send_json(res)
+                return
+
+            if path == "/api/events/dormancy/account":
+                account_id = str(body.get("account_id", "")).strip()
+                char_name = str(body.get("char_name", "")).strip()
+                state_raw = body.get("dormancy_state")
+                dormancy_state = None if state_raw is None else bool(state_raw)
+                try:
+                    points_delta = int(body.get("points_delta", 0) or 0)
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "points_delta must be an integer"}, status=400)
+                    return
+                res = ctx.db.set_account_dormancy(account_id, dormancy_state, points_delta)
+                if not res.get("ok"):
+                    self._send_json(res, status=400)
+                    return
+                live_msgs: list[str] = []
+                if char_name:
+                    tok = char_name.replace(" ", "_")
+                    if dormancy_state is not None:
+                        _, m1 = ctx.master.send_gm_order(f"/dormancyset {tok} {1 if dormancy_state else 0}")
+                        live_msgs.append(m1)
+                    if points_delta != 0:
+                        _, m2 = ctx.master.send_gm_order(f"/dormancypoints {tok} {points_delta}")
+                        live_msgs.append(m2)
+                ctx.logs.append(
+                    "Manager",
+                    f"Updated Dormancy account '{account_id}' (state={res['dormancy_state']}, pts={res['dormancy_points']})",
+                    source="manager",
+                )
+                res["live_messages"] = live_msgs
+                self._send_json(res)
                 return
 
             if path == "/api/manager/restart":

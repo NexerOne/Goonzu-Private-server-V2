@@ -38,7 +38,7 @@ public:
 			SI32 a = 0;
 		}
 		*/
-        _tcscpy( m_String, pString );
+        if (pString) { StringCchCopy(m_String, 64, pString); } else { m_String[0] = 0; }
     }
 
     // == operator
@@ -144,7 +144,7 @@ public:
 		int length = _tcslen( String.m_String );
 		for( i = 0; i < length; i++ )
 		{
-			hash += ( (i + 1) * (int)String.m_String[i] );
+			hash += ( (unsigned long int)(i + 1) * (unsigned long int)(unsigned char)String.m_String[i] );
 		}
 		return hash;
 	}

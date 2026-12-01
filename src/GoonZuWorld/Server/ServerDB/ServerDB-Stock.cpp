@@ -1830,4 +1830,14 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GIVESTOCK( sPacketHeader* pPacket )
 	pclCM->CR[siCharID]->pclCI->clStock.clInfo.Set( siVillageUnique, siAmount );
 	pclCM->CR[siCharID]->SetUpdateSwitch( UPDATE_STOCK, true, 0 );
 
+	// Refresh authoritative MyStockInfo, town shareholder list, and CityHall TotalStockAmount
+	sDBRequest_MyStockInfo clMyStock(siCharID, pclMsg->siPersonID);
+	pclGameDBProcess->SendMsg((sPacketHeader*)&clMyStock);
+	if (siVillageUnique > 0 && siVillageUnique < MAX_VILLAGE_NUMBER)
+	{
+		sDBRequest_InvestList clInvest(siVillageUnique);
+		pclGameDBProcess->SendMsg((sPacketHeader*)&clInvest);
+		sDBRequest_GetStrInfo clStr(0, siVillageUnique, RANKTYPE_CITYHALL);
+		pclGameDBProcess->SendMsg((sPacketHeader*)&clStr);
+	}
 }

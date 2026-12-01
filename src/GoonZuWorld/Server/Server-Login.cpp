@@ -166,6 +166,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_TAIWAN_LOGIN(cltMsg* pclMsg, SI32 id)
 	clMsg.usCharID	= id;
 	clMsg.siAuthKey	= pcllogininfo->siAuthKey;
 
+	pcllogininfo->szGameAccount[sizeof(pcllogininfo->szGameAccount) - 1] = '\0';
 	TCHAR* pFind = _tcsstr(pcllogininfo->szGameAccount, "_");
 	if(pFind)		{		*pFind = '\0';		}
 
@@ -230,11 +231,19 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_SELECTCHAR(cltMsg* pclMsg, SI32 id)
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_MAKENEWCHAR(cltMsg* pclMsg, SI32 id)
 {
-	cltCharListInfo* pclCharlistInfo = (cltCharListInfo*)pclMsg->cData;
+	if (pclMsg->clHead.usSize < sizeof(sPacketHeader) + sizeof(cltCharListInfo))
+		return;
+	if (pclCM->CR[id]->GetKind() != KIND_SYSTEM || pclCM->CR[id]->siIDNUM <= 0)
+		return;
 
-	TCHAR buf[128];
-	StringCchPrintf(buf, 128, pclCharlistInfo->clBI.GetName() );
-    m_pCAbuseFilter->CheckAbuse(buf);
+	cltCharListInfo* pclCharlistInfo = (cltCharListInfo*)pclMsg->cData;
+	if (pclCharlistInfo->clBI.uiIndex >= MAX_CHAR_PER_USER)
+		return;
+
+	pclCharlistInfo->clBI.clPerson.szName[MAX_PLAYER_NAME - 1] = '\0';
+	TCHAR buf[128] = {0};
+	StringCchCopy(buf, 128, pclCharlistInfo->clBI.GetName());
+	m_pCAbuseFilter->CheckAbuse(buf);
 
 	if ( IsCorrectID( buf ) == FALSE )
 		return;
@@ -243,6 +252,8 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_MAKENEWCHAR(cltMsg* pclMsg, SI32 id)
 	// 기본 능력치를 설정한다. 
 	//----------------------------------------------------------
 	SI32 kind = pclCharlistInfo->clBI.uiKind;
+	if (kind <= 0 || kind >= MAX_KIND_NUMBER || pclKindInfoSet->pclKI[kind] == NULL || pclKindInfoSet->pclKI[kind]->IsAtb(ATB_HERO) == false)
+		return;
 	pclCharlistInfo->clIP.Init();
 
 	//KHY - 0331 - 초기 셋팅이 바뀐다. - 체력 마나가 바뀌면 여기도 수정해야 한다.
@@ -275,7 +286,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_MAKENEWCHAR(cltMsg* pclMsg, SI32 id)
 
 	// 영문, 한글, 숫자만 가능하다. 
 	//cyj 서버쪽 캐릭명 체크 부분 임시로 주석
-	//if(IsCorrectID( clPersonInfo.clBI.clPerson.szName ) == FALSE)return ;
+	if(IsCorrectID( clPersonInfo.clBI.clPerson.szName ) == FALSE || m_pCAbuseFilter->CheckAbuse(clPersonInfo.clBI.clPerson.szName) == TRUE) return ;
 
 
 	//----------------------------------------------------------

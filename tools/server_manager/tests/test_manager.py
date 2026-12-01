@@ -36,7 +36,9 @@ from tools.server_manager.master_client import (
     encode_gm_order,
     parse_refresh_packet,
 )
-from tools.server_manager.server import create_server
+from tools.server_manager.gm_catalog import GM_COMMANDS
+import tools.server_manager.server as mgr_server
+from tools.server_manager.server import DORMANCY_CATALOG, _write_dormancy_config_ini, create_server
 from tools.server_manager.win32_proc import ProcessSampler, get_listening_ports_by_pid
 
 
@@ -360,11 +362,86 @@ class HttpServerSmokeTests(unittest.TestCase):
             resp = conn.getresponse()
             resp.read()
             self.assertEqual(resp.status, 400)
+
+            # Towns GET + validation checks
+            conn.request("GET", "/api/towns")
+            resp = conn.getresponse()
+            tdata = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertTrue(tdata.get("ok"), tdata)
+            self.assertEqual(len(tdata.get("towns", [])), 42)
+            self.assertEqual(len(tdata.get("rank_types", [])), 16)
+
+            conn.request("GET", "/api/towns/detail?village_unique=2")
+            resp = conn.getresponse()
+            tdet = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertTrue(tdet.get("ok"), tdet)
+            self.assertEqual(tdet["town"]["village_unique"], 2)
+
+            conn.request("GET", "/api/towns/detail?village_unique=999")
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
+
+            for ep, payload in [
+                ("/api/towns/open", {"village_unique": 99, "enabled": True}),
+                ("/api/towns/funds", {"village_unique": 2, "amount": 0}),
+                ("/api/towns/stock-offer", {"village_unique": 2, "action": "bad"}),
+                ("/api/towns/give-stock", {"player": "", "village_unique": 2, "amount": 100}),
+                ("/api/towns/give-stock", {"player": "Tester", "village_unique": 2, "amount": 0}),
+                ("/api/towns/set-rank", {"village_unique": 2, "rank_type": 999, "player": "Tester"}),
+                ("/api/events/dormancy", {"enabled": True, "start_date": "bad-date", "end_date": "2099-12-31"}),
+                ("/api/events/dormancy", {"enabled": True, "start_date": "2026-12-31", "end_date": "2026-01-01"}),
+                ("/api/events/dormancy/account", {"account_id": "", "dormancy_state": True}),
+                ("/api/events/dormancy/account", {"account_id": "test", "points_delta": "abc"}),
+            ]:
+                conn.request(
+                    "POST",
+                    ep,
+                    body=json.dumps(payload),
+                    headers={"Content-Type": "application/json"},
+                )
+                resp = conn.getresponse()
+                resp.read()
+                self.assertEqual(resp.status, 400, f"Expected 400 for {ep} {payload}")
+
+            # Dormancy GET + item catalog check
+            conn.request("GET", "/api/events/dormancy")
+            resp = conn.getresponse()
+            ddata = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertTrue(ddata.get("ok"), ddata)
+            self.assertEqual(len(ddata.get("items", [])), 22)
+            self.assertIn("enabled", ddata.get("config", {}))
+
             conn.close()
         finally:
             httpd.shutdown()
             ctx.close()
             httpd.server_close()
+
+    def test_dormancy_ini_and_gm_catalog_entries(self) -> None:
+        self.assertEqual(len(DORMANCY_CATALOG), 22)
+        cmds = {c["command"] for c in GM_COMMANDS}
+        for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock"):
+            self.assertIn(req, cmds)
+
+        orig_runtime = mgr_server.RUNTIME_DIR
+        with tempfile.TemporaryDirectory() as td:
+            mgr_server.RUNTIME_DIR = Path(td)
+            try:
+                p = _write_dormancy_config_ini(
+                    {"enabled": True, "start_date": "2026-05-01", "end_date": "2026-06-01", "duration_days": 45}
+                )
+                self.assertTrue(p.is_file())
+                txt = p.read_text(encoding="ascii")
+                self.assertIn("Enabled=1\n", txt)
+                self.assertIn("Start=2026-05-01\n", txt)
+                self.assertIn("End=2026-06-01\n", txt)
+                self.assertIn("DurationDays=45\n", txt)
+            finally:
+                mgr_server.RUNTIME_DIR = orig_runtime
 
     def test_ncr_and_npc_shop_roundtrip(self) -> None:
         sample = b"Hello\tWorld\r\n12345\r\n"

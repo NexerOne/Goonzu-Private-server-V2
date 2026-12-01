@@ -41,6 +41,7 @@
         <button class="nav-item" data-tab="events">Events &amp; Schedule</button>
         <button class="nav-item" data-tab="admin">Admin &amp; GM</button>
         <button class="nav-item" data-tab="shops">NPC Shops</button>
+        <button class="nav-item" data-tab="towns">Towns &amp; Ranks</button>
         <button class="nav-item" data-tab="database">Database &amp; Accounts</button>
         <button class="nav-item" data-tab="config">Config &amp; Network</button>
       </nav>
@@ -338,6 +339,70 @@
             </table>
           </div>
         </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Dormancy Event (Returning Players)</h2>
+              <span class="muted">Configure global On/Off toggle, active date window, and inspect Dormancy reward items</span>
+            </div>
+            <div class="btn-row">
+              <span class="badge-muted" id="dorm-stats-badge">Dormant: -- | Points: --</span>
+              <button class="btn btn-sm" id="btn-dorm-refresh">Refresh</button>
+              <button class="btn btn-primary btn-sm" id="btn-dorm-save">Save &amp; Apply Live</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="form-grid">
+              <label>
+                <span>Event Enabled</span>
+                <select id="dorm-enabled">
+                  <option value="0">OFF (Disabled)</option>
+                  <option value="1">ON (Active within dates)</option>
+                </select>
+              </label>
+              <label>Start Date<input type="date" id="dorm-start" value="2026-01-01"></label>
+              <label>Expire Date<input type="date" id="dorm-end" value="2099-12-31"></label>
+              <label>Offline Threshold (Days)<input type="number" id="dorm-offline" value="30" min="1" max="3650"></label>
+              <label>Buff Duration (Days)<input type="number" id="dorm-duration" value="30" min="1" max="365"></label>
+            </div>
+
+            <div class="form-grid">
+              <label>Account ID (Login)<input type="text" id="dorm-acc-id" placeholder="Account login ID"></label>
+              <label>Online Char Name (optional live sync)<input type="text" id="dorm-char-name" placeholder="Exact character name"></label>
+              <label>Dormancy Flag
+                <select id="dorm-acc-state">
+                  <option value="">Keep current</option>
+                  <option value="1">Grant Returning Status (ON)</option>
+                  <option value="0">Clear Returning Status (OFF)</option>
+                </select>
+              </label>
+              <label>Points Delta (+/-)<input type="number" id="dorm-pts-delta" value="0"></label>
+              <label style="justify-content:flex-end;">
+                <span>&nbsp;</span>
+                <button class="btn btn-primary" id="btn-dorm-acc-apply">Apply to Account</button>
+              </label>
+            </div>
+          </div>
+
+          <div class="table-wrap compact-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Item ID</th>
+                  <th>English Name</th>
+                  <th>Point Cost</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="dorm-items-body">
+                <tr><td colspan="5" class="empty-cell">Loading Dormancy item catalog...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- TAB 4: ADMIN & GM -->
@@ -605,6 +670,129 @@
                 <button class="btn btn-primary btn-sm" id="btn-shop-add-item">Add to Shop</button>
               </div>
               <div class="item-picker-list" id="shop-add-results"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: TOWNS & RANKS -->
+      <section class="tab-panel" id="tab-towns">
+        <header class="page-header">
+          <div>
+            <h1>Towns, Shares &amp; Positions</h1>
+            <p class="muted">Open towns for elections &amp; residency, grant town shares, assign head positions, and manage treasuries/IPOs</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-town-open-all">Open All Towns (2-42)</button>
+            <button class="btn" id="btn-towns-refresh">Refresh Towns</button>
+          </div>
+        </header>
+
+        <div class="two-col">
+          <div class="panel">
+            <h2>Give / Adjust Town Shares</h2>
+            <div class="form-grid">
+              <label>Character Name<input type="text" id="town-stock-player" placeholder="Exact character name"></label>
+              <label>Town
+                <select id="town-stock-village"></select>
+              </label>
+              <label>Shares (+/-)<input type="number" id="town-stock-amount" value="5000"></label>
+              <label style="justify-content:flex-end;">
+                <span>&nbsp;</span>
+                <button class="btn btn-primary" id="btn-town-give-stock">Give / Adjust Shares</button>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Assign Town Head Position</h2>
+            <div class="form-grid">
+              <label>Town
+                <select id="town-rank-village"></select>
+              </label>
+              <label>Head Position (Rank)
+                <select id="town-rank-type"></select>
+              </label>
+              <label>Character Name<input type="text" id="town-rank-player" placeholder="Target player (blank to vacate)"></label>
+              <label style="justify-content:flex-end;">
+                <span>&nbsp;</span>
+                <div class="btn-row">
+                  <button class="btn btn-primary btn-sm" id="btn-town-set-rank">Assign Position</button>
+                  <button class="btn btn-warn btn-sm" id="btn-town-vacate-rank">Vacate</button>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>All 42 Towns</h2>
+              <span class="badge-muted" id="towns-summary-badge">--</span>
+            </div>
+            <div class="table-wrap" style="max-height:520px;overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Town</th>
+                    <th>Meeting / Open</th>
+                    <th>Town Chief</th>
+                    <th>Treasury</th>
+                    <th>Shares (Holders)</th>
+                    <th>Residents</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="towns-table-body">
+                  <tr><td colspan="8" class="empty-cell">Loading towns...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2 id="town-detail-title">Town Inspector</h2>
+              <span class="badge-muted" id="town-detail-subtitle">Select a town from the table</span>
+            </div>
+
+            <div class="two-col">
+              <div class="form-row-inline">
+                <input type="number" id="town-funds-amt" value="10000000" style="width:140px;">
+                <button class="btn btn-sm" id="btn-town-funds">Adjust Treasury Gold</button>
+              </div>
+              <div class="form-row-inline">
+                <input type="number" id="town-ipo-total" value="50000" title="Total IPO shares" style="width:88px;">
+                <input type="number" id="town-ipo-per" value="5000" title="Max per person" style="width:82px;">
+                <input type="number" id="town-ipo-price" value="5000" title="Price per share" style="width:82px;">
+                <button class="btn btn-primary btn-xs" id="btn-town-ipo-start">Start IPO</button>
+                <button class="btn btn-xs" id="btn-town-ipo-end">End</button>
+                <button class="btn btn-warn btn-xs" id="btn-town-ipo-lottery">Lottery</button>
+              </div>
+            </div>
+
+            <div class="table-wrap compact-table">
+              <table>
+                <thead><tr><th>Position</th><th>Holder</th><th>PersonID</th></tr></thead>
+                <tbody id="town-ranks-body"><tr><td colspan="3" class="empty-cell">No town selected</td></tr></tbody>
+              </table>
+            </div>
+
+            <div class="two-col">
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead><tr><th>Shareholder</th><th>Shares</th></tr></thead>
+                  <tbody id="town-holders-body"><tr><td colspan="2" class="empty-cell">--</td></tr></tbody>
+                </table>
+              </div>
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead><tr><th>Resident</th><th>Grade</th></tr></thead>
+                  <tbody id="town-residents-body"><tr><td colspan="2" class="empty-cell">--</td></tr></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>

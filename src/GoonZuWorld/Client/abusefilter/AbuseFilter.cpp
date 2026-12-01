@@ -214,11 +214,15 @@ BOOL CAbuseFilter::IsAbuse( TCHAR *buf1, TCHAR *buf2, SI16 txtSize )
 	int len;
 	
 	StringCchLength( buf2, txtSize, &length );
-	len = length;
+	len = (int)length;
+	if ( len <= 0 ) return TRUE;
+	bool bOnlyMask = true;
+	for ( int k = 0; k < len; ++k ) { if ( buf2[k] != '*' ) { bOnlyMask = false; break; } }
+	if ( bOnlyMask ) return TRUE;
 
-	int *whitetype = new int[m_siMaxWhiteNum];
+	int *whitetype = new int[m_siMaxWhiteNum > 0 ? m_siMaxWhiteNum : 1];
 	ZeroMemory(whitetype, sizeof(int) * m_siMaxWhiteNum);
-	int *diference = new int[m_siMaxWhiteNum];
+	int *diference = new int[m_siMaxWhiteNum > 0 ? m_siMaxWhiteNum : 1];
 	ZeroMemory(diference, sizeof(int) * m_siMaxWhiteNum);
 
 	int typecnt = 0;
@@ -254,6 +258,7 @@ BOOL CAbuseFilter::IsAbuse( TCHAR *buf1, TCHAR *buf2, SI16 txtSize )
 					bPass = true;
 
 					pBuf1 = pTemp2 + (whitesize * sizeof(TCHAR));
+					break;
 				}
 
 			}
@@ -267,6 +272,11 @@ BOOL CAbuseFilter::IsAbuse( TCHAR *buf1, TCHAR *buf2, SI16 txtSize )
 	#else
 			memset( pTemp, '*', len );
 	#endif
+			pBuf1 = pTemp + len;
+		}
+		else if (pBuf1 <= pTemp)
+		{
+			pBuf1 = pTemp + 1;
 		}
 
 	}

@@ -3697,7 +3697,7 @@ bool cltCharClient::DrawNormal()
 	sidrawysize=ImageYsize;
 	SI16 drawtransmode = TransMode;
 	// by LEEKH 2007.12.24 - TRANSFORM
-	if ( GetKindInfo(true)->clCharAniManager.pclCharAni[Animation]->siTransMode != 0 )
+	if ( Animation >= 0 && Animation < MAX_ANINUM_PER_KIND && GetKindInfo(true)->clCharAniManager.pclCharAni[Animation] != NULL && GetKindInfo(true)->clCharAniManager.pclCharAni[Animation]->siTransMode != 0 )
 		drawtransmode = GetKindInfo(true)->clCharAniManager.pclCharAni[Animation]->siTransMode ;
 
 	SI08 alphavalue = AlphaValue ;

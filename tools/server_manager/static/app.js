@@ -12,6 +12,10 @@
     shopsData: null,
     selectedShopKind: "KIND_WAITINGWOMAN",
     shopDraftItems: [],
+    towns: [],
+    rankTypes: [],
+    selectedTownUnique: 2,
+    dormancy: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -82,10 +86,11 @@
     document.querySelectorAll(".tab-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `tab-${tabId}`);
     });
-    if (tabId === "events") loadEventSchedule();
+    if (tabId === "events") { loadEventSchedule(); loadDormancyEvent(); }
     if (tabId === "admin" && state.gmCatalog.length === 0) loadGmCatalog();
     if (tabId === "admin") searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected");
     if (tabId === "shops") loadNpcShops();
+    if (tabId === "towns") loadTowns();
     if (tabId === "database") refreshDbHealth();
     if (tabId === "config") loadConfigOverview();
   }
@@ -767,6 +772,9 @@
     });
     $("btn-sched-refresh").addEventListener("click", loadEventSchedule);
     $("btn-sched-save").addEventListener("click", saveEventSchedule);
+    $("btn-dorm-refresh").addEventListener("click", loadDormancyEvent);
+    $("btn-dorm-save").addEventListener("click", saveDormancyEvent);
+    $("btn-dorm-acc-apply").addEventListener("click", applyDormancyAccount);
 
     $("btn-start-all").addEventListener("click", async () => {
       try {
@@ -1028,6 +1036,84 @@
       }
     });
 
+    // Towns & Ranks tab actions
+    $("btn-towns-refresh").addEventListener("click", loadTowns);
+    $("btn-town-open-all").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/towns/open", "POST", { village_unique: 0, enabled: true });
+        toast(res.ok ? `Opened General Meetings in ${res.affected} towns (live=${res.live_sync ? "OK" : res.live_message})` : res.error, res.ok);
+        await loadTowns();
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-town-give-stock").addEventListener("click", async () => {
+      const player = $("town-stock-player").value.trim();
+      const vu = Number($("town-stock-village").value || 0);
+      const amount = Number($("town-stock-amount").value || 0);
+      try {
+        const res = await api("/api/towns/give-stock", "POST", { player, village_unique: vu, amount });
+        toast(res.ok ? `${res.player} now holds ${res.new_amount} shares in town #${res.village_unique} (total=${res.total_stock})` : res.error, res.ok);
+        await loadTowns(vu);
+      } catch (e) { toast(e.message, false); }
+    });
+    const submitTownRank = async (playerName) => {
+      const vu = Number($("town-rank-village").value || 0);
+      const rt = Number($("town-rank-type").value || 0);
+      try {
+        const res = await api("/api/towns/set-rank", "POST", { village_unique: vu, rank_type: rt, player: playerName });
+        toast(res.ok ? (res.new_person_id > 0 ? `Assigned ${res.player} as ${res.rank_name} in town #${vu}` : `Vacated ${res.rank_name} in town #${vu}`) : res.error, res.ok);
+        await loadTowns(vu);
+      } catch (e) { toast(e.message, false); }
+    };
+    $("btn-town-set-rank").addEventListener("click", () => submitTownRank($("town-rank-player").value.trim()));
+    $("btn-town-vacate-rank").addEventListener("click", () => submitTownRank(""));
+    $("towns-table-body").addEventListener("click", async (ev) => {
+      const toggleBtn = ev.target.closest("button[data-town-toggle]");
+      if (toggleBtn) {
+        const vu = Number(toggleBtn.dataset.townToggle);
+        const nextEn = toggleBtn.dataset.cur !== "1";
+        try {
+          const res = await api("/api/towns/open", "POST", { village_unique: vu, enabled: nextEn });
+          toast(res.ok ? `Town #${vu} meeting ${nextEn ? "OPENED" : "CLOSED"}` : res.error, res.ok);
+          await loadTowns(vu);
+        } catch (e) { toast(e.message, false); }
+        return;
+      }
+      const inspBtn = ev.target.closest("button[data-town-inspect]");
+      if (inspBtn) {
+        const vu = Number(inspBtn.dataset.townInspect);
+        state.selectedTownUnique = vu;
+        $("town-stock-village").value = String(vu);
+        $("town-rank-village").value = String(vu);
+        await loadTownDetail(vu);
+      }
+    });
+    $("btn-town-funds").addEventListener("click", async () => {
+      const vu = Number(state.selectedTownUnique || 0);
+      const amount = Number($("town-funds-amt").value || 0);
+      try {
+        const res = await api("/api/towns/funds", "POST", { village_unique: vu, amount });
+        toast(res.ok ? `Adjusted town #${vu} funds by ${amount.toLocaleString()}` : (res.error || res.message), res.ok);
+        await loadTowns(vu);
+      } catch (e) { toast(e.message, false); }
+    });
+    const runTownIpo = async (action) => {
+      const vu = Number(state.selectedTownUnique || 0);
+      try {
+        const res = await api("/api/towns/stock-offer", "POST", {
+          village_unique: vu,
+          action,
+          total_offering: Number($("town-ipo-total").value || 50000),
+          per_person: Number($("town-ipo-per").value || 5000),
+          price: Number($("town-ipo-price").value || 5000),
+        });
+        toast(res.ok ? `IPO '${action}' sent for town #${vu}` : (res.error || res.message), res.ok);
+        await loadTowns(vu);
+      } catch (e) { toast(e.message, false); }
+    };
+    $("btn-town-ipo-start").addEventListener("click", () => runTownIpo("start"));
+    $("btn-town-ipo-end").addEventListener("click", () => runTownIpo("end"));
+    $("btn-town-ipo-lottery").addEventListener("click", () => runTownIpo("lottery"));
+
     // Restart Server Manager button
     $("btn-restart-manager").addEventListener("click", async () => {
       try {
@@ -1280,6 +1366,150 @@
         await loadConfigOverview();
       } catch (e) { toast(e.message, false); }
     });
+  }
+
+  async function loadDormancyEvent() {
+    try {
+      const data = await api("/api/events/dormancy");
+      if (!data.ok) {
+        toast(data.error || "Failed to load Dormancy config", false);
+        return;
+      }
+      state.dormancy = data;
+      const cfg = data.config || {};
+      const st = data.stats || {};
+      $("dorm-enabled").value = cfg.enabled ? "1" : "0";
+      $("dorm-start").value = cfg.start_date || "2026-01-01";
+      $("dorm-end").value = cfg.end_date || "2099-12-31";
+      $("dorm-offline").value = cfg.offline_days ?? 30;
+      $("dorm-duration").value = cfg.duration_days ?? 30;
+      $("dorm-stats-badge").textContent = `Dormant: ${st.dormant_accounts ?? 0} | Tracked: ${st.tracked_rows ?? 0} | Points: ${st.total_points ?? 0}`;
+      const items = data.items || [];
+      $("dorm-items-body").innerHTML = items.length
+        ? items.map((it) => `<tr>
+            <td>${esc(it.category)}</td>
+            <td><code>${it.item_unique}</code></td>
+            <td><strong>${esc(it.name)}</strong></td>
+            <td>${it.cost_pts != null ? `${it.cost_pts} pts` : "--"}</td>
+            <td class="muted">${esc(it.notes)}</td>
+          </tr>`).join("")
+        : '<tr><td colspan="5" class="empty-cell">No items</td></tr>';
+    } catch (e) {
+      toast(e.message, false);
+    }
+  }
+
+  async function saveDormancyEvent() {
+    try {
+      const res = await api("/api/events/dormancy", "POST", {
+        enabled: $("dorm-enabled").value === "1",
+        start_date: $("dorm-start").value,
+        end_date: $("dorm-end").value,
+        offline_days: Number($("dorm-offline").value || 30),
+        duration_days: Number($("dorm-duration").value || 30),
+      });
+      toast(
+        res.ok
+          ? `Dormancy ${res.config.enabled ? "ENABLED" : "DISABLED"} (live=${res.live_sync ? "OK" : res.live_message})`
+          : (res.error || "Save failed"),
+        res.ok,
+      );
+      if (res.ok) await loadDormancyEvent();
+    } catch (e) { toast(e.message, false); }
+  }
+
+  async function applyDormancyAccount() {
+    const account_id = $("dorm-acc-id").value.trim();
+    const char_name = $("dorm-char-name").value.trim();
+    const stVal = $("dorm-acc-state").value;
+    const dormancy_state = stVal === "" ? null : stVal === "1";
+    const points_delta = Number($("dorm-pts-delta").value || 0);
+    try {
+      const res = await api("/api/events/dormancy/account", "POST", {
+        account_id, char_name, dormancy_state, points_delta,
+      });
+      toast(
+        res.ok
+          ? `${res.account_id}: dormant=${res.dormancy_state ? "ON" : "OFF"}, points=${res.dormancy_points}`
+          : (res.error || "Update failed"),
+        res.ok,
+      );
+      if (res.ok) await loadDormancyEvent();
+    } catch (e) { toast(e.message, false); }
+  }
+
+  async function loadTowns(focusVu = null) {
+    try {
+      const data = await api("/api/towns");
+      if (!data.ok) {
+        toast(data.error || "Failed loading towns", false);
+        return;
+      }
+      state.towns = data.towns || [];
+      state.rankTypes = data.rank_types || [];
+
+      const townOpts = state.towns.map((t) => `<option value="${t.village_unique}">#${t.village_unique} ${esc(t.name)}</option>`).join("");
+      const prevStockVu = $("town-stock-village").value;
+      const prevRankVu = $("town-rank-village").value;
+      $("town-stock-village").innerHTML = townOpts;
+      $("town-rank-village").innerHTML = townOpts;
+      if (prevStockVu) $("town-stock-village").value = prevStockVu;
+      else if (state.towns.length > 1) $("town-stock-village").value = "2";
+      if (prevRankVu) $("town-rank-village").value = prevRankVu;
+      else if (state.towns.length > 1) $("town-rank-village").value = "2";
+
+      if ($("town-rank-type").options.length === 0) {
+        $("town-rank-type").innerHTML = state.rankTypes
+          .map((r) => `<option value="${r.type}">${r.type}: ${esc(r.name)}</option>`)
+          .join("");
+      }
+
+      const openCnt = state.towns.filter((t) => Number(t.general_meeting_on) === 1).length;
+      $("towns-summary-badge").textContent = `${state.towns.length} towns | ${openCnt} elections open`;
+      $("towns-table-body").innerHTML = state.towns.length
+        ? state.towns.map((t) => `<tr>
+            <td>${t.village_unique}</td>
+            <td><strong>${esc(t.name)}</strong></td>
+            <td>
+              <span class="status-tag ${t.general_meeting_on ? "running" : "stopped"}">${t.general_meeting_on ? "OPEN" : "CLOSED"}</span>
+              <button class="btn btn-xs" data-town-toggle="${t.village_unique}" data-cur="${t.general_meeting_on ? 1 : 0}">${t.general_meeting_on ? "Close" : "Open"}</button>
+            </td>
+            <td>${t.chief_name ? esc(t.chief_name) : '<span class="muted">Vacant</span>'}</td>
+            <td>${Number(t.money || 0).toLocaleString()}</td>
+            <td>${Number(t.total_stock || 0).toLocaleString()} (${t.shareholder_count || 0})</td>
+            <td>${t.resident_num || 0}</td>
+            <td><button class="btn btn-xs btn-primary" data-town-inspect="${t.village_unique}">Inspect</button></td>
+          </tr>`).join("")
+        : '<tr><td colspan="8" class="empty-cell">No towns found</td></tr>';
+
+      const targetVu = focusVu || state.selectedTownUnique || 2;
+      state.selectedTownUnique = targetVu;
+      await loadTownDetail(targetVu);
+    } catch (e) {
+      toast(e.message, false);
+    }
+  }
+
+  async function loadTownDetail(vu) {
+    if (!vu) return;
+    try {
+      const data = await api(`/api/towns/detail?village_unique=${encodeURIComponent(vu)}`);
+      if (!data.ok) return;
+      const t = data.town;
+      $("town-detail-title").textContent = `#${t.village_unique} ${t.name}`;
+      $("town-detail-subtitle").textContent = `Treasury ${Number(t.money || 0).toLocaleString()}g | Stock Price ${Number(t.stock_price || 0).toLocaleString()}g | IPO Status ${t.offering_status}`;
+      $("town-ranks-body").innerHTML = (data.ranks && data.ranks.length)
+        ? data.ranks.map((r) => `<tr><td>${r.rank_type}: ${esc(r.rank_name)}</td><td><strong>${esc(r.name)}</strong></td><td>${r.person_id}</td></tr>`).join("")
+        : '<tr><td colspan="3" class="empty-cell">All positions vacant</td></tr>';
+      $("town-holders-body").innerHTML = (data.shareholders && data.shareholders.length)
+        ? data.shareholders.map((h) => `<tr><td>${esc(h.name)}</td><td>${Number(h.amount || 0).toLocaleString()}</td></tr>`).join("")
+        : '<tr><td colspan="2" class="empty-cell">No shareholders yet</td></tr>';
+      $("town-residents-body").innerHTML = (data.residents && data.residents.length)
+        ? data.residents.map((res) => `<tr><td>${esc(res.name)}</td><td>${res.grade}</td></tr>`).join("")
+        : '<tr><td colspan="2" class="empty-cell">No residents</td></tr>';
+    } catch (e) {
+      toast(e.message, false);
+    }
   }
 
   wireEvents();

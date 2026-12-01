@@ -64,12 +64,14 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 	if(pPacket == NULL)return ;		// 패킷이 없으면 리턴. 
 
 
+	ZeroMemory( m_encrBuf, sizeof(m_encrBuf) );
 	if( pSession->GetEncrypt()->Decode( (UI08*)pPacket, m_encrBuf ) == FALSE ) {
 	// 잘못된 패킷이면, 접속을 끊는다
 
 		cltCharServer* pcr = (cltCharServer*)pSession->GetPerson();
+		SI32 errPersonID = (pcr && pcr->pclCI) ? pcr->pclCI->GetPersonID() : 0;
 		pclClient->pclLog->FilePrint(TEXT("Config\\ErrorLog.log"), TEXT("Invalid Secret Decode[personid:%d][%d][%d]"), 
-			pcr->pclCI->GetPersonID(),
+			errPersonID,
 			pPacket->usCmd, pPacket->ucChk);
 
 		// apex-
@@ -92,7 +94,14 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 		// 커맨드의 최상위 비트를 압축여부로 사용한다.
 		if( pclMsg->clHead.usCmd & 0x8000 )
 		{
+			if ( pclMsg->clHead.usSize < sizeof(sPacketHeader) || pclMsg->clHead.usSize > sizeof(m_encrBuf) )
+			{
+				pSession->CloseSocket();
+				LeaveCriticalSection( &pclserver->m_cs_SendNetMsg );
+				return;
+			}
 			BYTE* pbufComp = pclserver->m_bufComp;
+			ZeroMemory(pbufComp, sizeof(pclserver->m_bufComp));
 			memcpy(pbufComp, m_encrBuf, sizeof(sPacketHeader));
 			UI32 uiSize = pclMsg->clHead.usSize - sizeof(sPacketHeader);
 
@@ -103,13 +112,15 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 				// 잘못된 패킷이면, 접속을 끊는다
 
 				cltCharServer* pcr = (cltCharServer*)pSession->GetPerson();
+				SI32 errPersonID = (pcr && pcr->pclCI) ? pcr->pclCI->GetPersonID() : 0;
 				pclClient->pclLog->FilePrint(	TEXT("Config\\ErrorLog.log"), TEXT("Invalid Decompress[personid:%d][%d][%d]"), 
-												pcr->pclCI->GetPersonID(),
+												errPersonID,
 												pPacket->usCmd, pPacket->ucChk);
 				// apex-
 				// -apex
 
 				pSession->CloseSocket();
+				LeaveCriticalSection( &pclserver->m_cs_SendNetMsg );
 				return;
 			}
 

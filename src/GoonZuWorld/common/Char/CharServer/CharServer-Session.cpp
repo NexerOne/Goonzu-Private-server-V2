@@ -661,7 +661,7 @@ void cltCharServer::Close()
 
 		pclCI->clBI.SetMapIndex(villageunique);
 		SetX(centerx);
-		SetY(centerx);
+		SetY(centery);
 
 		// 비정상으로 종료됐을때 두번 처리하지 않게 생명력을 채운다(클라이언트로는 보내지 않는다) -KKM-
 		if( bDeathPenaltySwitch )

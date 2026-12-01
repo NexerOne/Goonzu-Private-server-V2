@@ -384,8 +384,12 @@ void DBLogProtocol::SessionProc( ITZSession *pSession )
 
 		MessageProc();
 
-		if(!m_odbc.GetReconnectStat())
+		static int s_retryCount = 0;
+		if(!m_odbc.GetReconnectStat() || ++s_retryCount > 1)
+		{
+			s_retryCount = 0;
 			pSession->GetRecvBuffer()->RemoveFirstPacket();
+		}
 
 	}
 

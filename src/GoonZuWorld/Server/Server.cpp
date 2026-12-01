@@ -95,6 +95,7 @@
 
 // 어로 활동
 #include "../Common/Fishing/FishingMgr.h"
+#include "../CommonLogic/DormancyAccountSystem/DormancySystem.h"
 
 #include "../Common/StockOfferingManager/StockOfferingManager.h"
 
@@ -966,6 +967,10 @@ void cltServer::Create()
 
 	// 배틀필드 흑의군단 데이터 파일 읽기
 	pclBlackArmyManager->Init();
+	if (pclDormancySystem && pclDormancySystem->GetDormancyPointReward())
+	{
+		((CDormancyPointRewardServer*)pclDormancySystem->GetDormancyPointReward())->LoadEventConfig();
+	}
 
 	m_kUpdateTimer_PVP_League.SetActive(true, ::GetTickCount() );	//[성웅] 서버에서 1분마다 체크 해서 호출한다.
 	m_kUpdateTimer_GuildHuntMapWar.SetActive( true, ::GetTickCount() ); //// [성웅] 길드 사냥터 길드전을 시작 한다.
@@ -4747,7 +4752,7 @@ BOOL cltServer::ServerAction()
 							if( NULL == pclCharServer)
 								continue;
 							// 접속된 캐릭터만 계산한다.
-							if( pclCharServer->IsValidConnection())
+							if( pclCharServer->IsValidConnection() && pclDormancyPointReward->IsEventActive(&st) )
 							{
 								pclDormancyPointReward->CalcPoint(pclCharServer);
 								if( TRUE == pclDormancyPointReward->IsExpiration(pclCharServer, st))
@@ -8138,6 +8143,203 @@ pclNoticeManager->OnOffLogInNotice();
 		SI32 id = pclCM->GetIDFromName(szPersonName);
 		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
 		pclCM->CR[id]->pclCI->clGuiltyInfo.SetLeftPrisonSecond(0);
+	}
+	else if(_tcscmp(cmd, TEXT("/townopen")) == 0)
+	{
+		SI32 villageUnique = -1, onOff = 1;
+		if (_stscanf(&szOrder[1], TEXT("%s %d %d"), order, &villageUnique, &onOff) < 2) return FALSE;
+		bool bOn = (onOff != 0);
+		if (villageUnique == 0)
+		{
+			for (SI32 v = 2; v <= CUR_GLOBAL_VILLAGE_LIMIT && v < MAX_VILLAGE_NUMBER; ++v)
+			{
+				if (!pclVillageManager || !pclVillageManager->pclVillageInfo[v]) continue;
+				sDBRequest_GeneralMeeting_Suggest_On_Off sendMsg(v, bOn);
+				pclGameDBProcess->SendMsg((sPacketHeader*)&sendMsg);
+				pclVillageManager->pclVillageInfo[v]->clVillageVary.m_bGeneralMeetingSuggest = bOn;
+			}
+		}
+		else if (villageUnique > 0 && villageUnique < MAX_VILLAGE_NUMBER && pclVillageManager && pclVillageManager->pclVillageInfo[villageUnique])
+		{
+			sDBRequest_GeneralMeeting_Suggest_On_Off sendMsg(villageUnique, bOn);
+			pclGameDBProcess->SendMsg((sPacketHeader*)&sendMsg);
+			pclVillageManager->pclVillageInfo[villageUnique]->clVillageVary.m_bGeneralMeetingSuggest = bOn;
+		}
+		else
+		{
+			return FALSE;
+		}
+	}
+	else if(_tcscmp(cmd, TEXT("/townfunds")) == 0)
+	{
+		SI32 villageUnique = 0;
+		SI64 amount = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %d %I64d"), order, &villageUnique, &amount) < 3) return FALSE;
+		if (villageUnique <= 0 || villageUnique >= MAX_VILLAGE_NUMBER || amount == 0) return FALSE;
+		sDBRequest_ChangeStrMoney sendMsg(CHANGESTRMONEY_NORMAL, 0, villageUnique, RANKTYPE_CITYHALL, (GMONEY)amount);
+		pclGameDBProcess->SendMsg((sPacketHeader*)&sendMsg);
+	}
+	else if(_tcscmp(cmd, TEXT("/stockoffer")) == 0)
+	{
+		SI32 villageUnique = 0, totalOffering = 0, perPerson = 0;
+		SI64 price = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %d %d %d %I64d"), order, &villageUnique, &totalOffering, &perPerson, &price) < 5) return FALSE;
+		if (villageUnique <= 0 || villageUnique >= MAX_VILLAGE_NUMBER || totalOffering <= 0 || perPerson <= 0 || price <= 0) return FALSE;
+		if (IsCountrySwitch(Switch_TutorialVillage) && villageUnique == Const_Beginner_Village) return FALSE;
+		sDBRequest_SetStockOffering clMsg(villageUnique, totalOffering, perPerson, (GMONEY)price);
+		pclGameDBProcess->SendMsg((sPacketHeader*)&clMsg);
+	}
+	else if(_tcscmp(cmd, TEXT("/stockofferend")) == 0)
+	{
+		SI32 villageUnique = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %d"), order, &villageUnique) < 2) return FALSE;
+		if (villageUnique <= 0 || villageUnique >= MAX_VILLAGE_NUMBER) return FALSE;
+		sDBRequest_EndStockOffering clMsg(villageUnique);
+		pclGameDBProcess->SendMsg((sPacketHeader*)&clMsg);
+	}
+	else if(_tcscmp(cmd, TEXT("/stocklottery")) == 0)
+	{
+		SI32 villageUnique = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %d"), order, &villageUnique) < 2) return FALSE;
+		if (villageUnique <= 0 || villageUnique >= MAX_VILLAGE_NUMBER) return FALSE;
+		if (!pclStockOfferingManager || pclStockOfferingManager->bLottery) return FALSE;
+		pclStockOfferingManager->bLottery = TRUE;
+		pclStockOfferingManager->siVillageUnique = villageUnique;
+		pclStockOfferingManager->siCount = 0;
+		sDBRequest_GetStockOfferingOrderList clMsg(villageUnique);
+		pclGameDBProcess->SendMsg((sPacketHeader*)&clMsg);
+	}
+	else if(_tcscmp(cmd, TEXT("/syncstock")) == 0)
+	{
+		SI32 personID = 0, villageUnique = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %d %d"), order, &personID, &villageUnique) < 3) return FALSE;
+		if (personID > 0 && pclCM)
+		{
+			SI32 id = pclCM->GetIDFromPersonID(personID);
+			if (id > 0 && pclCM->IsValidID(id) && IsPC(id))
+			{
+				sDBRequest_MyStockInfo clMyStock(id, personID);
+				pclGameDBProcess->SendMsg((sPacketHeader*)&clMyStock);
+			}
+		}
+		if (villageUnique > 0 && villageUnique < MAX_VILLAGE_NUMBER)
+		{
+			sDBRequest_InvestList clInvest(villageUnique);
+			pclGameDBProcess->SendMsg((sPacketHeader*)&clInvest);
+			sDBRequest_GetStrInfo clStr(0, villageUnique, RANKTYPE_CITYHALL);
+			pclGameDBProcess->SendMsg((sPacketHeader*)&clStr);
+		}
+	}
+	else if(_tcscmp(cmd, TEXT("/syncrank")) == 0)
+	{
+		SI32 villageUnique = 0, rankType = 0, newPersonID = 0, oldPersonID = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %d %d %d %d"), order, &villageUnique, &rankType, &newPersonID, &oldPersonID) < 5) return FALSE;
+		if (villageUnique <= 0 || villageUnique >= MAX_VILLAGE_NUMBER) return FALSE;
+		if (rankType <= 0 || rankType >= MAX_RANKTYPE_NUMBER) return FALSE;
+		if (oldPersonID > 0)
+		{
+			cltSimpleRank oldRank(rankType, villageUnique);
+			if (pclRankManager) pclRankManager->DeleteRank(oldPersonID, &oldRank);
+			SI32 oldId = pclCM ? pclCM->GetIDFromPersonID(oldPersonID) : 0;
+			if (oldId > 0 && pclCM->IsValidID(oldId) && IsPC(oldId))
+			{
+				pclCM->CR[oldId]->pclCI->clCharRank.Init();
+				pclCM->CR[oldId]->SetUpdateSwitch(UPDATE_RANK, true, 0);
+			}
+		}
+		if (newPersonID > 0)
+		{
+			if (pclRankManager)
+			{
+				cltRank* pPrev = pclRankManager->GetRankInfo(newPersonID);
+				if (pPrev) pPrev->Init();
+				pPrev = pclRankManager->GetRank(rankType, villageUnique);
+				if (pPrev && pPrev->GetPersonID() > 0 && pPrev->GetPersonID() != newPersonID)
+				{
+					SI32 prevId = pclCM ? pclCM->GetIDFromPersonID(pPrev->GetPersonID()) : 0;
+					if (prevId > 0 && pclCM->IsValidID(prevId) && IsPC(prevId))
+					{
+						pclCM->CR[prevId]->pclCI->clCharRank.Init();
+						pclCM->CR[prevId]->SetUpdateSwitch(UPDATE_RANK, true, 0);
+					}
+					pPrev->Init();
+				}
+				TCHAR szName[MAX_PLAYER_NAME] = {0,};
+				SI32 newId = pclCM ? pclCM->GetIDFromPersonID(newPersonID) : 0;
+				if (newId > 0 && pclCM->IsValidID(newId) && IsPC(newId))
+					StringCchCopy(szName, MAX_PLAYER_NAME, pclCM->CR[newId]->GetName());
+				cltSimpleRank newRank(rankType, villageUnique);
+				cltSimplePerson newPerson(newPersonID, szName);
+				pclRankManager->SetRank(&newRank, &newPerson);
+				if (newId > 0 && pclCM->IsValidID(newId) && IsPC(newId))
+				{
+					pclCM->CR[newId]->pclCI->clCharRank.Set(&newRank);
+					pclCM->CR[newId]->SetUpdateSwitch(UPDATE_RANK, true, 0);
+				}
+			}
+		}
+		else
+		{
+			if (pclRankManager)
+			{
+				cltRank* pSlot = pclRankManager->GetRank(rankType, villageUnique);
+				if (pSlot) pSlot->Init();
+			}
+		}
+		sDBRequest_GetStrInfo clStr(0, villageUnique, rankType);
+		pclGameDBProcess->SendMsg((sPacketHeader*)&clStr);
+	}
+	else if(_tcscmp(cmd, TEXT("/dormancy")) == 0)
+	{
+		SI32 enabled = 0, sy = 2026, sm = 1, sd = 1, ey = 2099, em = 12, ed = 31, durDays = 30;
+		if (_stscanf(&szOrder[1], TEXT("%s %d %d-%d-%d %d-%d-%d %d"), order, &enabled, &sy, &sm, &sd, &ey, &em, &ed, &durDays) < 2) return FALSE;
+		if (!pclDormancySystem || !pclDormancySystem->GetDormancyPointReward()) return FALSE;
+		CDormancyPointRewardServer* pReward = (CDormancyPointRewardServer*)pclDormancySystem->GetDormancyPointReward();
+		_SYSTEMTIME stS = {0}, stE = {0};
+		stS.wYear = (WORD)sy; stS.wMonth = (WORD)sm; stS.wDay = (WORD)sd;
+		stE.wYear = (WORD)ey; stE.wMonth = (WORD)em; stE.wDay = (WORD)ed;
+		pReward->SetEventConfig(enabled != 0, stS, stE, durDays);
+		pReward->SaveEventConfig();
+		for (SI32 idx = 0, id = 0; (id = pclCM->GetCharOrder(idx++)) != 0; )
+		{
+			if (pclCM->IsValidID(id) && IsPC(id))
+			{
+				cltCharServer* pclCh = pclCM->GetCharServer(id);
+				if (pclCh && pclCh->IsValidConnection() && pclCh->pclCI->clDormancyInfo.GetDormancyState())
+					pReward->SendClientDormancyInfo(pclCh);
+			}
+		}
+	}
+	else if(_tcscmp(cmd, TEXT("/dormancyset")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 state = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d"), order, szPersonName, &state) < 3) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		if (!pclDormancySystem || !pclDormancySystem->GetDormancyPointReward()) return FALSE;
+		CDormancyPointRewardServer* pReward = (CDormancyPointRewardServer*)pclDormancySystem->GetDormancyPointReward();
+		cltCharServer* pclCh = pclCM->GetCharServer(id);
+		if (state != 0 && pclCh->pclCI->clDormancyInfo.GetStartedDate()->wYear == 0)
+			*(pclCh->pclCI->clDormancyInfo.GetStartedDate()) = sTime;
+		pReward->SendDBChangeDormancyState(pclCh, state != 0);
+	}
+	else if(_tcscmp(cmd, TEXT("/dormancypoints")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 delta = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d"), order, szPersonName, &delta) < 3) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		if (!pclDormancySystem || !pclDormancySystem->GetDormancyPointReward()) return FALSE;
+		CDormancyPointRewardServer* pReward = (CDormancyPointRewardServer*)pclDormancySystem->GetDormancyPointReward();
+		cltCharServer* pclCh = pclCM->GetCharServer(id);
+		// Ensure delta cannot push points negative in DB/RAM
+		SI32 curPts = pclCh->pclCI->clDormancyInfo.GetDormancyPoint();
+		if (curPts + delta < 0) delta = -curPts;
+		pReward->SendDBDormancyInfo(pclCh, delta);
 	}
 	else
 	{

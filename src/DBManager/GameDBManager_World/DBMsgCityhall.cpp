@@ -112,7 +112,7 @@ void DBGameProtocol::SendCityhallStrInfo( SI32 siVillageUnique, UI16 usCharID )
 		BEGIN_FETCHDATA()
 			m_odbc.GetData( &(i), 0);
 			if(i >= MAX_HIRED_NPC_NUM)
-				MessageBox(NULL, "MAX_HIRED_NPC_NUM", "GameDBManager", MB_OK);
+				OutputDebugString("GameDBManager: MAX_HIRED_NPC_NUM\n");
 			m_odbc.GetData( &(sendMsg.clStrInfo.clCityhallStrInfo.clHiredNPC[i].siNPCKind), 0);
 			m_odbc.GetData( &sendMsg.clStrInfo.clCityhallStrInfo.clHiredNPC[i].siHirePay, 0 );
 			m_odbc.GetData( &sendMsg.clStrInfo.clCityhallStrInfo.clHiredNPC[i].siMonthlyPay, 0 );
@@ -125,7 +125,7 @@ void DBGameProtocol::SendCityhallStrInfo( SI32 siVillageUnique, UI16 usCharID )
 		BEGIN_FETCHDATA()
 			m_odbc.GetData( &(i), 0);
 			if(i >= MAX_HIRED_NPC_NUM)
-				MessageBox(NULL, "MAX_HIRED_CHRISTMASTREE", "GameDBManager", MB_OK);
+				OutputDebugString("GameDBManager: MAX_HIRED_CHRISTMASTREE\n");
 			m_odbc.GetData( &(sendMsg.clStrInfo.clCityhallStrInfo.clHiredEventNPC[i].siNPCKind), 0);
 			m_odbc.GetData( &sendMsg.clStrInfo.clCityhallStrInfo.clHiredEventNPC[i].siHirePay, 0 );
 			m_odbc.GetData( &sendMsg.clStrInfo.clCityhallStrInfo.clHiredEventNPC[i].siMonthlyPay, 0 );
@@ -332,7 +332,7 @@ void DBGameProtocol::GetResidentApplyerList()
 			{
 				char szCount[12];
 				_itoa(i, szCount, 10);
-				MessageBox( NULL, szCount, "GameDBManager - MAX_RESIDENT_APPLYER", MB_OK );
+				OutputDebugString(szCount);
 				break;
 			}
 			GetResidentApplyerInfo( &sendMsg.clApplyer[i++] );
@@ -378,7 +378,7 @@ void DBGameProtocol::GetResidentList()
 				/*
 				char szCount[12];
 				_itoa(i, szCount, 10);
-				MessageBox( NULL, szCount, "GameDBManager - MAX_RESIDENT_NUMBER", MB_OK );
+				OutputDebugString(szCount);
 				*/
 				break;
 			}

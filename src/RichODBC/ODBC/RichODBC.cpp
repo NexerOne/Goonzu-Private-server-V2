@@ -425,10 +425,11 @@ Desc : 에러 발생시 발생된 에러를 표시한다.
 	ZeroMemory ( Msg, sizeof(Msg ) );
 
 	if( hint ){
-		strncpy(caption, hint, sizeof(caption) );
+		strncpy(caption, hint, sizeof(caption) - 2 );
+		caption[sizeof(caption) - 2] = '\0';
 		strcat(caption, "\n" );
 	}
-	while ((thisRet = SQLGetDiagRec(hType, handle, i, SqlState, &NativeError, Msg, sizeof(Msg), &MsgLen) != SQL_NO_DATA))
+	while ((thisRet = SQLGetDiagRec(hType, handle, i, SqlState, &NativeError, Msg, sizeof(Msg), &MsgLen)) != SQL_NO_DATA && i <= 16)
 	{
 		if( thisRet == SQL_INVALID_HANDLE )
 		{
@@ -450,10 +451,10 @@ Desc : 에러 발생시 발생된 에러를 표시한다.
 		else
 		{
 			ret = TRUE ;
-			sprintf(err, "%s %s\n", SqlState, Msg);
-			strcpy(err, (char*)SqlState);
-			strcat(err, " ");
-			strcat(err, (char*)Msg);
+			_snprintf(err, sizeof(err) - 1, "%s %s\n", SqlState, Msg);
+			err[sizeof(err) - 1] = '\0';
+			_snprintf(err, sizeof(err) - 1, "%s %s", (char*)SqlState, (char*)Msg);
+			err[sizeof(err) - 1] = '\0';
 		}
 		i++;
 		PrintErrMsg(err);

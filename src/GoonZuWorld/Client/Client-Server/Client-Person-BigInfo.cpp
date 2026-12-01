@@ -45,7 +45,6 @@
 
 #include "../ImageInterface/NewYearEvent/NewYearEvent.h"
 
-#include "PCRoom/PCRoomIntro.h"
 
 #include "../NInterface/NCharStatus/NCharStatus.h"
 #include "../NInterface/NCharStatus/NCharHorse.h"

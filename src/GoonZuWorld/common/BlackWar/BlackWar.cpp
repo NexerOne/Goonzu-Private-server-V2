@@ -381,7 +381,7 @@ void CBlackWarManager::Action()
 		//몬스터가 일정 수 이상이면 더이상 배치해서는 안된다. 속도 저하 방지. 
 		//if( pclClient->pclCM->pclIDManager->GetNPCCharNumber() < (MAX_NPC_NUMBER-4000) )
 		// [진성] 마을당 30~40마리씩 생성되도록 수정. npc수가 (MAX_NPC_NUMBER - 2000) 이하일때만.
-		if(m_siCurUnitNumber < 1500 && pclClient->pclCM->pclIDManager->GetNPCCharNumber() < (MAX_NPC_NUMBER - 2000))
+		if(m_siCurUnitNumber < 1500 && pclClient->pclCM->pclIDManager->GetNPCCharNumber() < (MAX_NPC_NUMBER - 500))
 		{    
 			//--------------------------------
 			// 병사들을 배치한다. 
@@ -457,7 +457,8 @@ void CBlackWarManager::Action()
 					if( m_siKillBlackUnitNumber >= ( ( m_siTotalUnitNumber / 5 ) * ( j + 1 ) ) )
 					{
 						SI32 i = 0;
-						while( i < 10 )
+						SI32 maxMiddleAttempts = 0;
+						while( i < 10 && maxMiddleAttempts++ < 200 )
 						{
 							SI32 pos = 0 ;
 							SI32 x, y;
@@ -571,7 +572,8 @@ void CBlackWarManager::Action()
 
 					if( m_siKillBlackUnitNumber >= ( m_siTotalUnitNumber * Value / 10 ) )
 					{
-						while( !m_bMakeBossSwitch )
+						SI32 maxBossAttempts = 0;
+						while( !m_bMakeBossSwitch && maxBossAttempts++ < 200 )
 						{
 							SI32 pos = 0 ;
 							SI32 x, y;
@@ -718,61 +720,61 @@ void CBlackWarManager::Action()
 		{
 			pclClient->pclLog->FileConfigPrint( "BlackWarResult", "Win LeftTime:%d", m_dwLeftTimeClock );
 
-			FILE* fp = fopen("War\\BlackWarInfo.txt", "wt");
+			FILE* fp = fopen("ServerData\\War\\BlackWarInfo.txt", "wt");
 			if(fp == NULL)
 				return;
 
-			_ftprintf( fp, "BlackWAr\n" );
+			_ftprintf( fp, "BlackWar\n" );
 			_ftprintf( fp, "2007-04-18\n" );
 			_ftprintf( fp, "v0.1\n" );
 			_ftprintf( fp, "kkm\n" );
-			_ftprintf( fp, "Kind\tNum\tRate\tBasicLevel\tRandomLevel\n" );
+			_ftprintf( fp, "Kind\tNum\tRate\tBasicLevel\tRandomLevel\tMode\n" );
 
-			SI32 catarNumber = m_clBlackWarUnit[0].m_siNum + 500;
+			SI32 catarNumber = m_clBlackWarUnit[0].m_siNum + 200;
 			if( 10000 <= catarNumber )
 				catarNumber = 10000;
-			_ftprintf( fp, "KIND_NEWCATAR\t%d\t50\t1\t5\n", catarNumber );
+			_ftprintf( fp, "KIND_NEWCATAR\t%d\t80\t1\t5\t0\n", catarNumber );
 
-			SI32 rifleNumber = m_clBlackWarUnit[1].m_siNum + 500;
+			SI32 rifleNumber = m_clBlackWarUnit[1].m_siNum + 200;
 			if( 10000 <= rifleNumber )
 				rifleNumber = 10000;
-			_ftprintf( fp, "KIND_NEWRIFLE\t%d\t50\t1\t5\n", rifleNumber );
+			_ftprintf( fp, "KIND_NEWRIFLE\t%d\t80\t1\t5\t0\n", rifleNumber );
 
 			SI32 daegumNumber = m_clBlackWarUnit[2].m_siNum + 100;
 			if( 2000 <= daegumNumber )
 				daegumNumber = 2000;
-			_ftprintf( fp, "KIND_NEWDAEGUM\t%d\t30\t1\t5\n", daegumNumber );
+			_ftprintf( fp, "KIND_NEWDAEGUM\t%d\t60\t1\t5\t0\n", daegumNumber );
 
 			fclose( fp );
 		}
 		else if(cmd == BLACKWAR_CMD_LOSE)
 		{
-			pclClient->pclLog->FileConfigPrint( "BlackWarResult", "Win LeftUnit:%d", m_siLeftUnitNumber );
+			pclClient->pclLog->FileConfigPrint( "BlackWarResult", "Lose LeftUnit:%d", m_siLeftUnitNumber );
 
-			FILE* fp = fopen("War\\BlackWarInfo.txt", "wt");
+			FILE* fp = fopen("ServerData\\War\\BlackWarInfo.txt", "wt");
 			if(fp == NULL)
 				return;
 
-			_ftprintf( fp, "BlackWAr\n" );
+			_ftprintf( fp, "BlackWar\n" );
 			_ftprintf( fp, "2007-04-18\n" );
 			_ftprintf( fp, "v0.1\n" );
 			_ftprintf( fp, "kkm\n" );
-			_ftprintf( fp, "Kind\tNum\tRate\tBasicLevel\tRandomLevel\n" );
+			_ftprintf( fp, "Kind\tNum\tRate\tBasicLevel\tRandomLevel\tMode\n" );
 
-			SI32 catarNumber = m_clBlackWarUnit[0].m_siNum - 500;
-			if( 0 >= catarNumber )
-				catarNumber = m_clBlackWarUnit[0].m_siNum;
-			_ftprintf( fp, "KIND_NEWCATAR\t%d\t50\t1\t5\n", catarNumber );
+			SI32 catarNumber = m_clBlackWarUnit[0].m_siNum - 100;
+			if( 400 > catarNumber )
+				catarNumber = 400;
+			_ftprintf( fp, "KIND_NEWCATAR\t%d\t80\t1\t5\t0\n", catarNumber );
 
-			SI32 rifleNumber = m_clBlackWarUnit[1].m_siNum - 500;
-			if( 0 >= rifleNumber )
-				rifleNumber = m_clBlackWarUnit[1].m_siNum;
-			_ftprintf( fp, "KIND_NEWRIFLE\t%d\t50\t1\t5\n", rifleNumber );
+			SI32 rifleNumber = m_clBlackWarUnit[1].m_siNum - 100;
+			if( 400 > rifleNumber )
+				rifleNumber = 400;
+			_ftprintf( fp, "KIND_NEWRIFLE\t%d\t80\t1\t5\t0\n", rifleNumber );
 
-			SI32 daegumNumber = m_clBlackWarUnit[2].m_siNum - 100;
-			if( 0 >= daegumNumber )
-				daegumNumber = m_clBlackWarUnit[2].m_siNum;
-			_ftprintf( fp, "KIND_NEWDAEGUM\t%d\t30\t1\t5\n", daegumNumber );
+			SI32 daegumNumber = m_clBlackWarUnit[2].m_siNum - 50;
+			if( 200 > daegumNumber )
+				daegumNumber = 200;
+			_ftprintf( fp, "KIND_NEWDAEGUM\t%d\t60\t1\t5\t0\n", daegumNumber );
 
 			fclose( fp );
 		}

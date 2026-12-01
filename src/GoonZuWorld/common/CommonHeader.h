@@ -544,10 +544,10 @@ const SI16 ConstFrameRate_High		=	40;
 
 #define MAX_ORDER_QUE							50
 
-#define MAX_CHAR_NUMBER							20000			// 게임에 등장할 수 있는 최대의 캐릭터 갯수 
+#define MAX_CHAR_NUMBER							24000			// 게임에 등장할 수 있는 최대의 캐릭터 갯수 
 
 	#define MAX_PERSON_NUMBER						3000
-	#define MAX_NPC_NUMBER							11000	// 건물과 캐릭터 포함함.
+	#define MAX_NPC_NUMBER							15000	// 건물과 캐릭터 포함함.
 	#define MAX_INSTANCE_NPC_NUMBER					5500		// 인스턴스 던전 NPC
 	
 #define MAX_KIND_NUMBER								1200		// 총 캐릭터의 종류 갯수 420->500->1200

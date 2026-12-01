@@ -81,8 +81,12 @@ void DBGameLogProtocol::SessionProc( ITZSession *pSession )
 
 		InterlockedIncrement( (LPLONG)&g_requestCount );
 
-		if(!m_odbc.GetReconnectStat())
+		static int s_retryCount = 0;
+		if(!m_odbc.GetReconnectStat() || ++s_retryCount > 1)
+		{
+			s_retryCount = 0;
 			pSession->GetRecvBuffer()->RemoveFirstPacket();
+		}
 
 	}
 
@@ -102,7 +106,7 @@ void DBGameLogProtocol::NullFuncPtr()
 {
 	char buffer[128];
 	sprintf(buffer, "Not Defined Msg:%d", m_pPacket->usCmd);
-	MessageBox(NULL, "DBManager Error", buffer, MB_OK);
+	OutputDebugString(buffer);
 }
 
 void DBGameLogProtocol::PersonalLog()
