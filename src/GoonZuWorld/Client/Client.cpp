@@ -4735,7 +4735,7 @@ BOOL cltClient::ClientAction1()
 		if ( pclMapManager->IsFogMap(pclmap->siMapIndex) )
 		{
 			pclmap->FogRecoverAction();
-			pclCM->CR[1]->FogAction();
+			if (pclCM->IsValidID(1)) pclCM->CR[1]->FogAction();
 
 			SI32 id;
 			SI32 index = 0 ;
@@ -4763,6 +4763,8 @@ BOOL cltClient::ClientAction2()
 	SI32 id		= 1;
 	cltMapClient* pclmap = (cltMapClient* )pclMapManager->pclCurrentMap;
 	if(pclmap == NULL)return false;
+
+	if(GameMode == GAMEMODE_MAPEDIT || !pclCM->IsValidID(id)) return TRUE;
 
 	// 초보 도움말 
 	if( pclCM->CR[id]->pclCI->clIP.GetLevel() <= 10 )

@@ -51,7 +51,7 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-12-01-v8"
+MANAGER_BUILD = "2026-12-01-v9"
 
 DORMANCY_CATALOG: tuple[dict[str, Any], ...] = (
     # Welcome Boxes (SystemReward / SelectBox, 30d claim window)

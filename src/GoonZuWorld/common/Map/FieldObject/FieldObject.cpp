@@ -557,6 +557,8 @@ BOOL cltFieldObjectManager::InitBrush()
 	FILE* fp;
 
 	hSrch = FindFirstFile(TEXT("FieldObject\\Brush\\*.txt"), &wfd);
+	if (hSrch == INVALID_HANDLE_VALUE)
+		return TRUE;
 
 	if(GetLastError())
 	{

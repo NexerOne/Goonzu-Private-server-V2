@@ -1878,7 +1878,7 @@
             <td>Map ${g.src_map} (${g.src_x}, ${g.src_y})</td>
             <td>Map ${g.dst_map} (${g.dst_x}, ${g.dst_y})</td>
             <td>${g.fo_unique}</td>
-            <td>${esc(g.desc)}</td>
+            <td>${esc(g.display_desc || g.desc)}</td>
             <td>
               <button class="btn btn-xs" data-gate-edit="${g.unique}">Edit</button>
               <button class="btn btn-xs btn-danger" data-gate-del="${g.unique}">Del</button>

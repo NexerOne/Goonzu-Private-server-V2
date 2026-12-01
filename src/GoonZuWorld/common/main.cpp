@@ -453,13 +453,13 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 
 	bool bLaunchMapEdit = false;
 	TCHAR szInitialMapFile[MAX_PATH] = {0,};
-	for (SI32 argi = 1; argi < siArgc; ++argi)
+	for (SI32 argi = 1; argi <= siArgc && argi < 32; ++argi)
 	{
 		if (!pszArgv[argi]) continue;
 		if (_tcsicmp(pszArgv[argi], TEXT("-mapedit")) == 0 || _tcsicmp(pszArgv[argi], TEXT("/mapedit")) == 0 || _tcsicmp(pszArgv[argi], TEXT("mapedit")) == 0)
 		{
 			bLaunchMapEdit = true;
-			if (argi + 1 < siArgc && pszArgv[argi + 1])
+			if (argi + 1 <= siArgc && argi + 1 < 32 && pszArgv[argi + 1])
 			{
 				const TCHAR* pArg = pszArgv[argi + 1];
 				size_t argLen = _tcslen(pArg);

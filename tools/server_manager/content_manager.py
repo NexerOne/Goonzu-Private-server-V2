@@ -44,6 +44,78 @@ def _load_text_mgr_map(candidates: list[Path]) -> dict[int, str]:
     return out
 
 
+_KOREAN_MAP_TRANSLATIONS: dict[str, str] = {
+    "중국클론맵1": "China Clone Map 1",
+    "중국클론맵2": "China Clone Map 2",
+    "중국클론맵3": "China Clone Map 3",
+    "중국클론맵4": "China Clone Map 4",
+    "중국클론맵5": "China Clone Map 5",
+    "중국클론맵6": "China Clone Map 6",
+    "고려섬해변": "KoreaIsland Beach",
+    "고려섬정글": "KoreaIsland Jungle",
+    "고려섬돌산": "KoreaIsland StoneMountain",
+}
+
+
+def _has_non_ascii(s: str) -> bool:
+    return any(ord(ch) > 127 for ch in s)
+
+
+def _load_village_names(server_dir: Path, client_dir: Path) -> dict[int, str]:
+    """Load VillageUnique -> TownName mapping from Data/villageinfoE.txt."""
+    for base in (server_dir, client_dir):
+        p = base / "Data" / "villageinfoE.txt"
+        if not p.is_file():
+            continue
+        try:
+            tbl = NDataTable.parse(decode_luminary_text(p.read_bytes()))
+        except Exception:
+            continue
+        u_col = tbl.col_idx("unique")
+        n_col = tbl.col_idx("townname", "name")
+        if u_col < 0 or n_col < 0:
+            continue
+        out: dict[int, str] = {}
+        for r in tbl.rows:
+            if len(r) > max(u_col, n_col) and r[u_col].strip().isdigit():
+                tname = r[n_col].strip()
+                if tname:
+                    out[int(r[u_col].strip())] = tname
+        if out:
+            return out
+    return {}
+
+
+def _resolve_map_display_name(
+    map_index: int,
+    raw_name: str,
+    village_unique: int,
+    folder: str,
+    hunt_text: str,
+    village_names: dict[int, str],
+) -> str:
+    """Resolve friendly English display name for NoName or Korean/UTF-8 map rows."""
+    cleaned = _KOREAN_MAP_TRANSLATIONS.get(raw_name.strip(), raw_name.strip())
+    cleaned = cleaned.replace("\u2019", "'").replace("\u2018", "'")
+    if cleaned and cleaned.lower() != "noname" and not _has_non_ascii(cleaned):
+        return cleaned
+    if hunt_text and not _has_non_ascii(hunt_text):
+        return hunt_text
+    if village_unique > 0 and village_unique in village_names:
+        vname = village_names[village_unique]
+        if map_index == village_unique:
+            return f"{vname} (Village)"
+        return f"{vname} ({folder or 'Submap'})"
+    fl = (folder or "").lower()
+    if fl.startswith("hunt"):
+        return f"Village Hunt {folder[4:]} (#{map_index})"
+    if fl == "beginner1":
+        return f"Reserved Slot ({folder} #{map_index})"
+    if folder:
+        return f"{folder} (#{map_index})"
+    return f"Map #{map_index}"
+
+
 @dataclass
 class NDataTable:
     """In-memory representation of an NDataLoader (<data> ... <End>) tab-separated file."""
@@ -558,6 +630,7 @@ class ContentVisibilityManager:
             return {"ok": False, "error": "Map/Hunt/Gate NCR tables missing", "hunting_grounds": []}
 
         text_names = self._text_names()
+        village_names = _load_village_names(self.server_dir, self.client_dir)
         with self._lock:
             stashed_hg = self._load_state()["hunting_grounds"]
 
@@ -625,9 +698,8 @@ class ContentVisibilityManager:
             is_hidden = is_stashed or (block_warp == 1 and not in_hunt and in_gates == 0)
 
             ptext_id = hunt_by_idx.get(midx, 0)
-            disp_name = text_names.get(ptext_id) if ptext_id else ""
-            if not disp_name:
-                disp_name = mname
+            hunt_txt = text_names.get(ptext_id, "") if ptext_id else ""
+            disp_name = _resolve_map_display_name(midx, mname, vuniq, tfolder, hunt_txt, village_names)
 
             total += 1
             if is_hidden:
@@ -933,12 +1005,23 @@ class MapEditorManager:
             if len(r) > max(mu_c, ms_c, mn_c) and r[mu_c].strip().isdigit():
                 type_map[int(r[mu_c].strip())] = (r[ms_c].strip(), r[mn_c].strip())
 
-        hunt_set: set[int] = set()
+        hunt_names: dict[int, str] = {}
         if hi:
+            text_names = _load_text_mgr_map(
+                [
+                    self.server_dir / "TextMgr" / "TextMgr_Text_ENG.ntx",
+                    self.client_dir / "TextMgr" / "TextMgr_Text_ENG.ntx",
+                ]
+            )
+            hp_c = hi.col_idx("ptext")
             hi_c = hi.col_idx("mapindex")
             for r in hi.rows:
                 if len(r) > hi_c and r[hi_c].strip().isdigit():
-                    hunt_set.add(int(r[hi_c].strip()))
+                    m_i = int(r[hi_c].strip())
+                    pt = int(r[hp_c].strip()) if (hp_c >= 0 and len(r) > hp_c and r[hp_c].strip().isdigit()) else 0
+                    hunt_names[m_i] = text_names.get(pt, "") if pt else ""
+        hunt_set: set[int] = set(hunt_names.keys())
+        village_names = _load_village_names(self.server_dir, self.client_dir)
 
         gate_counts: dict[int, tuple[int, int]] = {}
         if gi:
@@ -993,14 +1076,19 @@ class MapEditorManager:
                 if mp:
                     map_hdr = read_map_header(mp)
 
-            if q and q not in str(midx) and q not in mname.lower() and q not in folder.lower() and q not in tstr.lower():
+            disp_name = _resolve_map_display_name(
+                midx, mname, vuniq, folder, hunt_names.get(midx, ""), village_names
+            )
+
+            if q and q not in str(midx) and q not in disp_name.lower() and q not in mname.lower() and q not in folder.lower() and q not in tstr.lower():
                 continue
 
             g_out, g_in = gate_counts.get(midx, (0, 0))
             out.append(
                 {
                     "map_index": midx,
-                    "map_name": mname,
+                    "map_name": disp_name,
+                    "raw_map_name": mname,
                     "map_unique": muniq,
                     "map_unique_string": tstr,
                     "map_folder": folder,
@@ -1085,6 +1173,14 @@ class MapEditorManager:
             "pk_area": gi.col_idx("pkareagate"),
         }
         desc_col = len(gi.headers) - 1
+        # Build quick map_index -> English name lookup for translating Korean gate notes
+        map_names: dict[int, str] = {}
+        try:
+            for m in self.list_maps().get("maps", []):
+                map_names[int(m["map_index"])] = str(m["map_name"])
+        except Exception:
+            pass
+
         gates: list[dict[str, Any]] = []
         for r in gi.rows:
             if len(r) < 11 or not r[cols["unique"]].strip().isdigit():
@@ -1093,7 +1189,14 @@ class MapEditorManager:
                 k: int(r[idx].strip()) if (idx >= 0 and len(r) > idx and r[idx].strip().lstrip("-").isdigit()) else 0
                 for k, idx in cols.items()
             }
-            item["desc"] = r[desc_col].strip() if len(r) > desc_col else ""
+            raw_desc = r[desc_col].strip() if len(r) > desc_col else ""
+            item["desc"] = raw_desc
+            if not raw_desc or _has_non_ascii(raw_desc):
+                s_lbl = map_names.get(item["src_map"], f"Map #{item['src_map']}")
+                d_lbl = map_names.get(item["dst_map"], f"Map #{item['dst_map']}")
+                item["display_desc"] = f"{s_lbl} -> {d_lbl}"
+            else:
+                item["display_desc"] = raw_desc
             if map_index is not None and item["src_map"] != map_index and item["dst_map"] != map_index:
                 continue
             gates.append(item)

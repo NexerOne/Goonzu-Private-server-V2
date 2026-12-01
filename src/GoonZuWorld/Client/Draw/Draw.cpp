@@ -188,6 +188,9 @@ bool cltClient::GameDrawMap()
 		virtualy = pclmap->VirtualMapY;
 	}
 
+	if (GameMode == GAMEMODE_MAPEDIT || !pclCM->IsValidID(1))
+		return true;
+
 	SI32 rx	= 0, ry	= 0;
 	// 배를 타고 있다면 배의 RX, RY를 근거로 한다.
 	rx = pclCM->CR[1]->GetRX();
@@ -934,7 +937,7 @@ void cltClient::GameDraw()
 		return ;
 	}
 
-	if(GamaDrawInterface() == false)
+	if(GameMode != GAMEMODE_MAPEDIT && GamaDrawInterface() == false)
 	{
 		return ;
 	}

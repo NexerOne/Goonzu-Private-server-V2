@@ -55,6 +55,9 @@ void CNCollectionDlg::Create()
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(STATIC, CTRL_STATIC_EXPLAIN0, this), CTRL_STATIC_EXPLAIN0, TEXT("statictext_latesttitle_explain0"));
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(STATIC, CTRL_STATIC_EXPLAIN1, this), CTRL_STATIC_EXPLAIN1, TEXT("statictext_latesttitle_explain1"));
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(STATIC, CTRL_STATIC_EXPLAIN2, this), CTRL_STATIC_EXPLAIN2, TEXT("statictext_latesttitle_explain2"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(STATIC, CTRL_STATIC_FLAG0, this), CTRL_STATIC_FLAG0, TEXT("statictext_latesttitle_flag0"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(STATIC, CTRL_STATIC_FLAG1, this), CTRL_STATIC_FLAG1, TEXT("statictext_latesttitle_flag1"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(STATIC, CTRL_STATIC_FLAG2, this), CTRL_STATIC_FLAG2, TEXT("statictext_latesttitle_flag2"));
 
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_CLOSE, this), CTRL_BUTTON_CLOSE, TEXT("button_close"));
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TITLELIST, this), CTRL_BUTTON_TITLELIST, TEXT("button_titlelist"));
@@ -70,25 +73,24 @@ void CNCollectionDlg::Create()
 
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(LIST, CTRL_LIST_STATE, this), CTRL_LIST_STATE, TEXT("listbox_collecte_state"));
 
+	cltClient* pclclient = (cltClient*)pclClient;
+	if (pclclient)
+	{
+		SI16 cx = (SI16)(MAP_TILE_XSIZE + pclclient->GetScreenRX() + (pclclient->GetScreenXSize() - 804) / 2);
+		SI16 cy = (SI16)(MAP_TILE_YSIZE + pclclient->GetScreenRY() + (pclclient->GetScreenYSize() - 626) / 2);
+		SetDialogPos(cx, cy, 804, 626);
+	}
+
 	CList* pList = m_InterfaceFactory.GetList(CTRL_LIST_STATE);
 	if (pList)
 	{
-		pList->SetBorder(true);
-		pList->SetBKColorUse(true);
-		pList->SetShowHeader(true);
-		pList->SetColumn(0, 120, TEXT("Category"));
+		pList->SetBorder(false);
+		pList->SetBKColorUse(false);
+		pList->SetShowHeader(false);
+		pList->SetColumn(0, 128, TEXT("Category"));
 		pList->SetColumn(1, 96, TEXT("Registered"));
-		pList->SetColumn(2, 72, TEXT("Points"));
+		pList->SetColumn(2, 64, TEXT("Points"));
 		pList->Refresh();
-	}
-
-	CButton* pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_TITLELIST);
-	if (pBtn) pBtn->SetText(TEXT("Titles"));
-	if ((pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_TAB_OVERVIEW))) pBtn->SetText(TEXT("All"));
-	for (SI16 c = 0; c < COLLECTION_TYPE_MAX; ++c)
-	{
-		pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_TAB0 + c);
-		if (pBtn) pBtn->SetText((TCHAR*)cltCollectionManager::GetCategoryName(c));
 	}
 
 	cltGameMsgRequest_CollectionInfo req;
@@ -213,6 +215,11 @@ void CALLBACK CNCollectionDlg::CollectionDlgProc(UINT nEvent, int nControlID, CC
 		{
 			if (pclclient->m_pDialog[NCOLLECTION_TITLE_DLG] == NULL)
 				pclclient->CreateInterface(NCOLLECTION_TITLE_DLG);
+			else
+			{
+				pclclient->m_pDialog[NCOLLECTION_TITLE_DLG]->Show(true);
+				((CNCollectionTitleDlg*)pclclient->m_pDialog[NCOLLECTION_TITLE_DLG])->RefreshList();
+			}
 		}
 		break;
 	case CTRL_BUTTON_TAB_OVERVIEW:
@@ -266,18 +273,14 @@ void CNCollectionSubDlg::Create()
 	CList* pList = m_InterfaceFactory.GetList(CTRL_LIST_ITEMS);
 	if (pList)
 	{
-		pList->SetBorder(true);
-		pList->SetBKColorUse(true);
-		pList->SetShowHeader(true);
-		pList->SetColumn(0, 76, TEXT("Status"));
-		pList->SetColumn(1, 200, TEXT("Item"));
-		pList->SetColumn(2, 44, TEXT("Pts"));
+		pList->SetBorder(false);
+		pList->SetBKColorUse(false);
+		pList->SetShowHeader(false);
+		pList->SetColumn(0, 72, TEXT("Status"));
+		pList->SetColumn(1, 198, TEXT("Item"));
+		pList->SetColumn(2, 40, TEXT("Pts"));
 		pList->Refresh();
 	}
-
-	CButton* pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_APPLY);
-	if (pBtn) pBtn->SetText(TEXT("Register"));
-	if ((pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_TITLELIST))) pBtn->SetText(TEXT("Titles"));
 
 	RefreshList();
 	Show(true);
@@ -376,6 +379,11 @@ void CALLBACK CNCollectionSubDlg::CollectionSubDlgProc(UINT nEvent, int nControl
 		{
 			if (pclclient->m_pDialog[NCOLLECTION_TITLE_DLG] == NULL)
 				pclclient->CreateInterface(NCOLLECTION_TITLE_DLG);
+			else
+			{
+				pclclient->m_pDialog[NCOLLECTION_TITLE_DLG]->Show(true);
+				((CNCollectionTitleDlg*)pclclient->m_pDialog[NCOLLECTION_TITLE_DLG])->RefreshList();
+			}
 		}
 		break;
 	case CTRL_LIST_ITEMS:
@@ -437,28 +445,24 @@ void CNCollectionTitleDlg::Create()
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB7, this), CTRL_BUTTON_TAB7, TEXT("button_tab_07"));
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(LIST, CTRL_LIST_TITLES, this), CTRL_LIST_TITLES, TEXT("listbox_titlelist"));
 
-	CButton* pBtn = NULL;
-	if ((pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_NAMING))) pBtn->SetText(TEXT("Naming Quest"));
-	if ((pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_TITLE)))  pBtn->SetText(TEXT("Collection Titles"));
-	if ((pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_CHANGE))) pBtn->SetText(TEXT("Equip Title"));
-	if ((pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_NOTUSE))) pBtn->SetText(TEXT("Unequip"));
-	if ((pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_TAB_ALL))) pBtn->SetText(TEXT("Stat Titles"));
-	for (SI16 c = 0; c < COLLECTION_TYPE_MAX; ++c)
+	cltClient* pclclient = (cltClient*)pclClient;
+	if (pclclient)
 	{
-		if ((pBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_TAB0 + c)))
-			pBtn->SetText((TCHAR*)cltCollectionManager::GetCategoryName(c));
+		SI16 cx = (SI16)(MAP_TILE_XSIZE + pclclient->GetScreenRX() + (pclclient->GetScreenXSize() - 804) / 2);
+		SI16 cy = (SI16)(MAP_TILE_YSIZE + pclclient->GetScreenRY() + (pclclient->GetScreenYSize() - 626) / 2);
+		SetDialogPos(cx, cy, 804, 626);
 	}
 
 	CList* pList = m_InterfaceFactory.GetList(CTRL_LIST_TITLES);
 	if (pList)
 	{
-		pList->SetBorder(true);
-		pList->SetBKColorUse(true);
-		pList->SetShowHeader(true);
+		pList->SetBorder(false);
+		pList->SetBKColorUse(false);
+		pList->SetShowHeader(false);
 		pList->SetColumn(0, 82, TEXT("Status"));
 		pList->SetColumn(1, 180, TEXT("Title"));
 		pList->SetColumn(2, 68, TEXT("Req Pts"));
-		pList->SetColumn(3, 350, TEXT("Bonus Stats"));
+		pList->SetColumn(3, 348, TEXT("Bonus Stats"));
 		pList->Refresh();
 	}
 

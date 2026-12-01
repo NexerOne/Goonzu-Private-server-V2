@@ -440,7 +440,7 @@ class HttpServerSmokeTests(unittest.TestCase):
         cmds = {c["command"] for c in GM_COMMANDS}
         for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock", "/gm", "/gmmode", "/restoreorgans", "/organs", "/collection", "/title"):
             self.assertIn(req, cmds)
-        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-01-v8")
+        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-01-v9")
 
         orig_runtime = mgr_server.RUNTIME_DIR
         with tempfile.TemporaryDirectory() as td:
@@ -614,6 +614,15 @@ class HttpServerSmokeTests(unittest.TestCase):
             self.assertTrue(any(g["dst_map"] == 470 for g in me.list_gates(map_index=470)["gates"]))
             self.assertTrue(me.delete_gate(saved_gate["unique"])["ok"])
             self.assertFalse(any(g["dst_map"] == 470 for g in me.list_gates(map_index=470)["gates"]))
+
+        # Verify live repo map names contain zero NoName and zero Hangul
+        real_me = MapEditorManager()
+        real_maps = real_me.list_maps()
+        self.assertTrue(real_maps["ok"])
+        for m in real_maps["maps"]:
+            mname = str(m["map_name"])
+            self.assertNotEqual(mname.lower(), "noname", f"Unresolved NoName on {m['map_index']}")
+            self.assertFalse(any("\uac00" <= ch <= "\ud7a3" for ch in mname), f"Hangul map name: {mname}")
 
 
 if __name__ == "__main__":

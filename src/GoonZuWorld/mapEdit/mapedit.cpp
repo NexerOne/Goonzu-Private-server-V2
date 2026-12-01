@@ -455,7 +455,12 @@ BOOL cltMapEdit::LoadMapFromPath(const TCHAR* pszPath)
 	pclMapManager->MakeLastMap(pclMapManager->CurrentMapIndex);
 	pclMapManager->pclCurrentMap = pclMapManager->pclMapArray[pclMapManager->CurrentMapIndex];
 	if (pclMapManager->pclCurrentMap)
-		pclMapManager->pclCurrentMap->MakeSmallMap(SMALLMAPMODE_MAPEDIT, NULL);
+	{
+		cltMapClient* pclmap = (cltMapClient*)pclMapManager->pclCurrentMap;
+		pclmap->VirtualMapX = pclmap->MH.MapXsize / 2;
+		pclmap->VirtualMapY = pclmap->MH.MapYsize / 2;
+		pclmap->MakeSmallMap(SMALLMAPMODE_MAPEDIT, NULL);
+	}
 	return TRUE;
 }
 
