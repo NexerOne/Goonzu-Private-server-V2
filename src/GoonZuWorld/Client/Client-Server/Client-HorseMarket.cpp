@@ -35,11 +35,13 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HORSEMARKET_ORDERLIST(cltMsg* pclMsg, SI3
 {
 	cltGameMsgResponse_HorseMarketOrderList *pclinfo = (cltGameMsgResponse_HorseMarketOrderList *)pclMsg->cData;
 
-	for( int i = 0; i < pclinfo->usCount; ++i ) {
+	UI16 cnt = pclinfo->usCount;
+	if( cnt > MAX_HORSEMARKET_RESPONSE_ORDER_NUMBER ) cnt = MAX_HORSEMARKET_RESPONSE_ORDER_NUMBER;
+	for( int i = 0; i < cnt; ++i ) {
 		pclHorseMarketManager->clResponseOrder[ i ].Set( &pclinfo->clHorseOrder[ i ] );
 	}
 
-	pclHorseMarketManager->siTotalResponseOrderNumber = pclinfo->usCount;
+	pclHorseMarketManager->siTotalResponseOrderNumber = cnt;
 	pclHorseMarketManager->bShowResponseOrderSwitch = TRUE;
 
 }

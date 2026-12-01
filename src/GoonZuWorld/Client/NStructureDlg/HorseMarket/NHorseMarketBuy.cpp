@@ -42,6 +42,7 @@ void NHorseMarketBuyDlg::InitDlg()
 
 	CComboBox *pComboKind = (CComboBox *)m_pControlMap[ COMBOBOX_KIND ];
 	CComboBox *pComboPrice = (CComboBox *)m_pControlMap[ COMBOBOX_PRICE ];
+	if( pComboKind == NULL || pComboPrice == NULL ) return;
 	stComboBoxItemData itemdata;
 
 
@@ -96,6 +97,7 @@ void NHorseMarketBuyDlg::InitDlg()
 
 	// ¸®½ºÆ® ¸â¹ö
 	CList *pList = (CList*)m_pControlMap[ LISTBOX_HORSE ];
+	if( pList == NULL ) return;
 
 	{
 		int width[]		= { 120, 102, 18 };
@@ -117,8 +119,8 @@ void NHorseMarketBuyDlg::InitDlg()
 		pList->Refresh();
 	}
 
-	pComboKind->SetCursel( 0 );
-	pComboPrice->SetCursel( 0 );
+	if( pComboKind->GetItemNum() > 0 ) pComboKind->SetCursel( 0 );
+	if( pComboPrice->GetItemNum() > 0 ) pComboPrice->SetCursel( 0 );
 
 	pHorseMarketManager->bSelectedSwitch = TRUE;
 }
@@ -133,6 +135,7 @@ void NHorseMarketBuyDlg::Action()
 
 	// ¸®½ºÆ® ¸â¹ö
 	CList *pList = (CList*)m_pControlMap[ LISTBOX_HORSE ];
+	if( pList == NULL ) return;
 
 	if(pHorseMarketManager->bShowResponseOrderSwitch == TRUE )
 	{
@@ -170,9 +173,9 @@ void NHorseMarketBuyDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerOb
 	if( pHorseMarketManager == NULL ) return;
 	// ¸®½ºÆ® ¸â¹ö
 	CList *pList = (CList*)m_pControlMap[ LISTBOX_HORSE ];
-
 	CComboBox *pComboKind = (CComboBox *)m_pControlMap[ COMBOBOX_KIND ];
 	CComboBox *pComboPrice = (CComboBox *)m_pControlMap[ COMBOBOX_PRICE ];
+	if( pList == NULL || pComboKind == NULL || pComboPrice == NULL ) return;
 
 	SI32 id = 1;
 
@@ -192,7 +195,9 @@ void NHorseMarketBuyDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerOb
 			if( pstListBoxItemData == NULL ) return;
 			pHorseMarketManager->siSelectedIndex = pstListBoxItemData->siParam[0];	
 
-			if( pHorseMarketManager->siSelectedIndex >= 0 ) {
+			if( pHorseMarketManager->siSelectedIndex >= 0 &&
+				pHorseMarketManager->siSelectedIndex < MAX_HORSEMARKET_RESPONSE_ORDER_NUMBER &&
+				pHorseMarketManager->siSelectedIndex < pHorseMarketManager->siTotalResponseOrderNumber ) {
 				pclClient->pclHorseManager->GetText( &pHorseMarketManager->clResponseOrder[ pHorseMarketManager->siSelectedIndex ].clHorse, buf, 1024 );
 				SetEditText( EDITBOX_EXPLAIN, buf );
 			}
@@ -233,7 +238,9 @@ void NHorseMarketBuyDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerOb
 					break;
 				}
 
-				if( pHorseMarketManager->siSelectedIndex < 0 )break;
+				if( pHorseMarketManager->siSelectedIndex < 0 ||
+					pHorseMarketManager->siSelectedIndex >= MAX_HORSEMARKET_RESPONSE_ORDER_NUMBER ||
+					pHorseMarketManager->siSelectedIndex >= pHorseMarketManager->siTotalResponseOrderNumber ) break;
 
 				if( pHorseMarketManager->clResponseOrder[ pHorseMarketManager->siSelectedIndex ].siPersonID == 0 )break;
 
@@ -302,6 +309,7 @@ void NHorseMarketBuyDlg::ShowResponseOrder( )
 	
 	// ¸®½ºÆ® ¸â¹ö
 	CList *pList = (CList*)m_pControlMap[ LISTBOX_HORSE ];
+	if( pList == NULL ) return;
 	
 	int i;
 	TCHAR buffer[256 ];
@@ -311,6 +319,10 @@ void NHorseMarketBuyDlg::ShowResponseOrder( )
 	pList->Clear();
 	pList->Refresh();
 
+	SI32 total = pHorseMarketManager->siTotalResponseOrderNumber;
+	if( total > MAX_HORSEMARKET_RESPONSE_ORDER_NUMBER ) total = MAX_HORSEMARKET_RESPONSE_ORDER_NUMBER;
+	if( total < 0 ) total = 0;
+
 	bool bcheck[MAX_HORSEMARKET_RESPONSE_ORDER_NUMBER];
 	for( i = 0; i < MAX_HORSEMARKET_RESPONSE_ORDER_NUMBER; i++ )
 	{
@@ -318,12 +330,12 @@ void NHorseMarketBuyDlg::ShowResponseOrder( )
 	}
 
 	SI32 addnum = 0 ;
-	while(addnum < pHorseMarketManager->siTotalResponseOrderNumber)
+	while(addnum < total)
 	{
-		GMONEY minprice	= 5000000000;
+		GMONEY minprice	= 0x7FFFFFFFFFFFFFFFLL;
 		SI32 minindex	= -1;	
 
-		for( i = 0; i < pHorseMarketManager->siTotalResponseOrderNumber; i++ )
+		for( i = 0; i < total; i++ )
 		{
 			if( bcheck[i] == false && pHorseMarketManager->clResponseOrder[i].siPrice <= minprice)
 			{
@@ -332,6 +344,7 @@ void NHorseMarketBuyDlg::ShowResponseOrder( )
 			}
 		}
 		
+		if(minindex < 0) break;
 		if(minindex >= 0)
 		{
 			bcheck[minindex] = true;

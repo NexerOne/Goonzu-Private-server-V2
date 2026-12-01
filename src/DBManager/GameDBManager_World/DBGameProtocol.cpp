@@ -1,5 +1,6 @@
 #include "DBGameProtocol.h"
 #include "DBMsg.h"
+#include "DBMsg-Collection.h"
 
 #include "ndate.h"
 
@@ -978,6 +979,11 @@ DBGameProtocol::DBGameProtocol()
 
 		// [성웅] 티켓을 사용 하여 목표 지역으로 바로 날라간다 
 		DBMessageMap(DBMSG_REQUEST_WARP_TARGETWORLD, Warp_TargetWorld);
+
+		// Collection System
+		DBMessageMap(DBMSG_REQUEST_COLLECTION_LOAD, CollectionLoad);
+		DBMessageMap(DBMSG_REQUEST_COLLECTION_REGISTER, CollectionRegister);
+		DBMessageMap(DBMSG_REQUEST_COLLECTION_SETTITLE, CollectionTitleSet);
 
 	}
 }

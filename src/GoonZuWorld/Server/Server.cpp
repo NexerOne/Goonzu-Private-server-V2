@@ -8341,6 +8341,51 @@ pclNoticeManager->OnOffLogInNotice();
 		if (curPts + delta < 0) delta = -curPts;
 		pReward->SendDBDormancyInfo(pclCh, delta);
 	}
+	else if(_tcscmp(cmd, TEXT("/gmmode")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 onFlag = 1;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d"), order, szPersonName, &onFlag) < 2) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		cltCharServer* pclCh = pclCM->GetCharServer(id);
+		if (!pclCh || pclCh->GetGameMasterLevel() < BASIC_PLAYERMASTER_LEVEL) return FALSE;
+		bool bEnable = (onFlag != 0);
+		pclCh->pclCI->clBI.uiGMMode = bEnable ? GMMODE_ATB_GMSHOW : GMMODE_ATB_NONE;
+		pclCh->bGodMode = bEnable;
+		pclCh->bOneKill = bEnable;
+		pclCh->SetUpdateSwitch(UPDATE_BASICINFO, true, 0);
+		TCHAR szNotice[128] = {0,};
+		StringCchCopy(szNotice, 128, bEnable ? TEXT("GM Mode ENABLED (GM Banner + God Mode + 1-Hit Kill)") : TEXT("GM Mode DISABLED"));
+		cltGameMsgResponse_NoticeAdmin clNoticeAdmin(szNotice);
+		cltMsg clNoticeMsg(GAMEMSG_RESPONSE_NOTICEADMIN, sizeof(clNoticeAdmin), (BYTE*)&clNoticeAdmin);
+		pclCh->SendNetMsg((sPacketHeader*)&clNoticeMsg);
+	}
+	else if(_tcscmp(cmd, TEXT("/restoreorgans")) == 0 || _tcscmp(cmd, TEXT("/organs")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		if (_stscanf(&szOrder[1], TEXT("%s %s"), order, szPersonName) < 2) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		cltCharServer* pclCh = pclCM->GetCharServer(id);
+		if (!pclCh) return FALSE;
+		SI32 maxOrg = min(100, MAXORG(pclCh->pclCI->clIP.GetLevel()));
+		pclCh->pclCI->clHealthInfo.siInnerOrg1 = (SI08)maxOrg;
+		pclCh->pclCI->clHealthInfo.siInnerOrg2 = (SI08)maxOrg;
+		pclCh->pclCI->clHealthInfo.siInnerOrg3 = (SI08)maxOrg;
+		pclCh->pclCI->clHealthInfo.siInnerOrg4 = (SI08)maxOrg;
+		pclCh->pclCI->clHealthInfo.uiOrg1Disease = 0;
+		pclCh->pclCI->clHealthInfo.uiOrg2Disease = 0;
+		pclCh->pclCI->clHealthInfo.uiOrg3Disease = 0;
+		pclCh->pclCI->clHealthInfo.uiOrg4Disease = 0;
+		pclCh->pclCI->clHealthInfo.uiHealthPoint = 100;
+		pclCh->pclCI->clHealthInfo.siHungry = 0;
+		sDBRequest_SetHealth clHealthMsg(pclCh->pclCI->GetPersonID(), &pclCh->pclCI->clHealthInfo);
+		pclGameDBProcess->SendMsg((sPacketHeader*)&clHealthMsg);
+		pclCh->SetUpdateSwitch(UPDATE_HEALTH, true, 0);
+	}
 	else
 	{
 		return FALSE;

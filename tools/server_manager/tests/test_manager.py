@@ -391,6 +391,8 @@ class HttpServerSmokeTests(unittest.TestCase):
                 ("/api/towns/give-stock", {"player": "", "village_unique": 2, "amount": 100}),
                 ("/api/towns/give-stock", {"player": "Tester", "village_unique": 2, "amount": 0}),
                 ("/api/towns/set-rank", {"village_unique": 2, "rank_type": 999, "player": "Tester"}),
+                ("/api/admin/gm-mode", {"player": "", "enabled": True}),
+                ("/api/admin/restore-organs", {"player": ""}),
                 ("/api/events/dormancy", {"enabled": True, "start_date": "bad-date", "end_date": "2099-12-31"}),
                 ("/api/events/dormancy", {"enabled": True, "start_date": "2026-12-31", "end_date": "2026-01-01"}),
                 ("/api/events/dormancy/account", {"account_id": "", "dormancy_state": True}),
@@ -424,8 +426,9 @@ class HttpServerSmokeTests(unittest.TestCase):
     def test_dormancy_ini_and_gm_catalog_entries(self) -> None:
         self.assertEqual(len(DORMANCY_CATALOG), 22)
         cmds = {c["command"] for c in GM_COMMANDS}
-        for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock"):
+        for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock", "/gm", "/gmmode", "/restoreorgans", "/organs", "/collection", "/title"):
             self.assertIn(req, cmds)
+        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-01-v7")
 
         orig_runtime = mgr_server.RUNTIME_DIR
         with tempfile.TemporaryDirectory() as td:

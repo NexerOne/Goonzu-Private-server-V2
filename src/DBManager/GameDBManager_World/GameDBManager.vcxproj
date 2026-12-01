@@ -122,6 +122,7 @@
     <ClCompile Include="DBMsgAutoMacro.cpp" />
     <ClCompile Include="DBMsgBank.cpp" />
     <ClCompile Include="DBMsgCityhall.cpp" />
+    <ClCompile Include="DBMsgCollection.cpp" />
     <ClCompile Include="DBMsgDormancy.cpp" />
     <ClCompile Include="DBMsgEmpire.cpp" />
     <ClCompile Include="DBMsgFamily.cpp" />
@@ -243,6 +244,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DBGameProtocol.h" />
+    <ClInclude Include="DBMsg-Collection.h" />
     <ClInclude Include="DBGameProtocol2.h" />
     <ClInclude Include="DBLogMsg.h" />
     <ClInclude Include="DBLogProcess.h" />

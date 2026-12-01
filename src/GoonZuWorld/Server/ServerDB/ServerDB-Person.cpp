@@ -33,6 +33,7 @@
 #include "Msg/MsgType-Village.h"
 #include "Msg/MsgType-ItemMall.h"
 #include "Msg/MsgType-npc.h"
+#include "../../../DBManager/GameDBManager_World/DBMsg-Collection.h"
 #include "MsgType-Structure.h"
 #include "Msg/MsgType-Web.h"
 #include "Msg/MsgType-NamingQuest.h"
@@ -2556,6 +2557,12 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 
 	// 클라이언트에게 새로운 사용자의 정보를 통보한다. 
 	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
+
+	// Load Collection progress and equipped Collection title for this character.
+	{
+		sDBRequest_CollectionLoad clColLoad(id, pclCM->CR[id]->pclCI->GetPersonID());
+		SendDBMsg(DBSELECT_SUB, (sPacketHeader*)&clColLoad);
+	}
 
 	// 프로모터 정보 초기화.
 	

@@ -980,6 +980,11 @@ public:
 	void	DormancySetPointInfo(); //포인트 관련 정보 저장
 	void	DormancyChangeState();  //휴면 상태 변경
 
+	// Collection System
+	void	CollectionLoad();
+	void	CollectionRegister();
+	void	CollectionTitleSet();
+
 	// Assist Function
 	void	SetItemParam(const class cltItem *pclItem);
 

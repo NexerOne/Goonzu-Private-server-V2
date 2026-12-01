@@ -2318,6 +2318,11 @@ public:
 	void DoMsg_GAMEMSG_REQUEST_PROMOTER_WARP(cltMsg* pclMsg, SI32 id);								// [진성] 프로모터가 새내기 캐릭에게 워프.
 	// [ 기형 ] 휴면 계정 시스템
 	void DoMsg_GAMEMSG_REQUEST_DORMANCY_TAKEOUTEQUIPITEMINBOX(cltMsg* pclMsg, SI32 id );			// [기형] 휴면 계정 시스템
+	// Collection System
+	void DoMsg_GAMEMSG_REQUEST_COLLECTION_INFO(cltMsg* pclMsg, SI32 id);
+	void DoMsg_GAMEMSG_REQUEST_COLLECTION_REGISTER(cltMsg* pclMsg, SI32 id);
+	void DoMsg_GAMEMSG_REQUEST_COLLECTION_SETTITLE(cltMsg* pclMsg, SI32 id);
+
 	void DoMsg_GAMEMSG_REQUEST_DORMANCY_BUYPOINTITEM(cltMsg* pclMsg, SI32 id );						// [기형] 휴면 계정 시스템
 
 	//  [8/12/2009 종호_GAWIBAWIBO]	
@@ -3575,6 +3580,11 @@ public:
 	// [기형] 휴면 계정 시스템 
 	void DoMsg_DBMSG_RESPONSE_DORMANCY_POINTITEM_BUY(sPacketHeader* pPacket);			// [기형] 포인트로 아이템 구입
 	void DoMsg_DBMSG_RESPONSE_DORMANCY_POINTINFO_SET(sPacketHeader* pPacket);			// [기형] 포인트 관련 정보 저장
+	// Collection System
+	void DoMsg_DBMSG_RESPONSE_COLLECTION_LOAD(sPacketHeader* pPacket);
+	void DoMsg_DBMSG_RESPONSE_COLLECTION_REGISTER(sPacketHeader* pPacket);
+	void DoMsg_DBMSG_RESPONSE_COLLECTION_SETTITLE(sPacketHeader* pPacket);
+
 	void DoMsg_DBMSG_RESPONSE_DORMANCY_STATE_CHANGE(sPacketHeader* pPacket);			// [기형] 휴면 계정 상태 변경
 
 	// [영훈] 캐릭터 보관소

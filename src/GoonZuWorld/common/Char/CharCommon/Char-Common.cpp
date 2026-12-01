@@ -123,6 +123,7 @@ cltCharCommon::cltCharCommon()
 
 	bGodMode		= false;
 	bOneKill		= false;	// 원킬모드
+	clCollectionInfo.Init();
 	
 	clAddInfo.Init();
 
@@ -610,6 +611,7 @@ void cltCharCommon::CharInit(SI32 id, SI32 charunique, SI32 childcharunique, SI3
 
 	bGodMode		= false;
 	bOneKill		= false;	// 원킬모드
+	clCollectionInfo.Init();
 
 	clAddInfo.Init();
 

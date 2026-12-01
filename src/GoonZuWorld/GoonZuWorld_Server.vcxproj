@@ -742,6 +742,7 @@
     <ClCompile Include="Client\ninterface\nnewitemmalldlg\NPresentWindowDlg.cpp" />
     <ClCompile Include="Client\ninterface\NNamingQuest\NNamingQuestListDlg.cpp" />
     <ClCompile Include="Client\ninterface\NNamingQuest\NSelectNamingDlg.cpp" />
+    <ClCompile Include="Client\ninterface\NCollection\NCollectionDlg.cpp" />
     <ClCompile Include="Client\ninterface\NHappyBean\NHappyBeanDlg.cpp" />
     <ClCompile Include="Client\ninterface\NSystemRewardList\NExchangeStock.cpp" />
     <ClCompile Include="Client\ninterface\NSystemRewardList\NSystemRewardListDlg.cpp" />
@@ -1107,6 +1108,7 @@
     <ClCompile Include="CommonLogic\CityHall\CityHall.cpp" />
     <ClCompile Include="CommonLogic\CityHall\GeneralMeeting.cpp" />
     <ClCompile Include="CommonLogic\CityHall\TaxPaymentListDlg.cpp" />
+    <ClCompile Include="CommonLogic\Collection\CollectionManager.cpp" />
     <ClCompile Include="CommonLogic\AttackType\AttackType.cpp" />
     <ClCompile Include="CommonLogic\Market\Market-Account.cpp" />
     <ClCompile Include="CommonLogic\Market\Market-Manager.cpp" />
@@ -1403,6 +1405,7 @@
     <ClCompile Include="Client\Client-Server\Client-SystemReward.cpp" />
     <ClCompile Include="Client\Client-Server\Client-TradeMerchant.cpp" />
     <ClCompile Include="Client\Client-Server\Client-ValentineEvent.cpp" />
+    <ClCompile Include="Client\Client-Server\Client-Collection.cpp" />
     <ClCompile Include="Client\Client-Server\Client-Vote.cpp" />
     <ClCompile Include="Client\Client-Server\Client-Wedding.cpp" />
     <ClCompile Include="Client\Client-Server\Client-WorldMoney.cpp" />
@@ -1501,6 +1504,7 @@
     <ClCompile Include="Server\Server-Client\Server-Mining.cpp" />
     <ClCompile Include="Server\Server-Client\Server-MofuMofuEvent.cpp" />
     <ClCompile Include="Server\Server-Client\Server-NamingQuest.cpp" />
+    <ClCompile Include="Server\Server-Client\Server-Collection.cpp" />
     <ClCompile Include="server\Server-NPC.cpp" />
     <ClCompile Include="Server\Server-Client\Server-Party.cpp" />
     <ClCompile Include="Server\Server-Client\Server-PartyMatching.cpp" />
@@ -2067,6 +2071,7 @@
     <ClInclude Include="Client\ninterface\nnewitemmalldlg\NPresentWindowDlg.h" />
     <ClInclude Include="Client\ninterface\NNamingQuest\NNamingQuestListDlg.h" />
     <ClInclude Include="Client\ninterface\NNamingQuest\NSelectNamingDlg.h" />
+    <ClInclude Include="Client\ninterface\NCollection\NCollectionDlg.h" />
     <ClInclude Include="Client\ninterface\NHappyBean\NHappyBeanDlg.h" />
     <ClInclude Include="Client\ninterface\NSystemRewardList\NExchangeStock.h" />
     <ClInclude Include="Client\ninterface\NSystemRewardList\NSystemRewardListDlg.h" />
@@ -2337,6 +2342,7 @@
     <ClInclude Include="CommonLogic\CityHall\CityHall.h" />
     <ClInclude Include="CommonLogic\CityHall\GeneralMeeting.h" />
     <ClInclude Include="CommonLogic\CityHall\TaxPaymentListDlg.h" />
+    <ClInclude Include="CommonLogic\Collection\CollectionManager.h" />
     <ClInclude Include="CommonLogic\AttackType\AttackType.h" />
     <ClInclude Include="CommonLogic\Account\Account.h" />
     <ClInclude Include="CommonLogic\Market\Market.h" />
@@ -2608,6 +2614,7 @@
     <ClInclude Include="CommonLogic\Msg\MsgType-Mining.h" />
     <ClInclude Include="CommonLogic\Msg\MsgType-MofuMofuEvent.h" />
     <ClInclude Include="CommonLogic\Msg\MsgType-NamingQuest.h" />
+    <ClInclude Include="CommonLogic\Msg\MsgType-Collection.h" />
     <ClInclude Include="CommonLogic\Msg\MsgType-NPC.h" />
     <ClInclude Include="CommonLogic\Msg\MsgType-Party.h" />
     <ClInclude Include="CommonLogic\Msg\MsgType-PartyMatching.h" />
@@ -2638,6 +2645,7 @@
     <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-DailyQuest2.h" />
     <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-DailyQuest3.h" />
     <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Dormancy.h" />
+    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Collection.h" />
     <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Empire.h" />
     <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Family.h" />
     <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Farming.h" />

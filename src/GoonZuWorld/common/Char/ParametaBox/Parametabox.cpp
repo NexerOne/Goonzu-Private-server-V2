@@ -219,6 +219,12 @@ void cltParametaBox::Init(cltItemManagerCommon* pclitemmanager, cltPIPInfo* pcli
 	}
 
 	//------------------------------------------------------------------------
+	clCollectionAdd.Init();
+	siCollectionPAtk = 0;
+	siCollectionPDef = 0;
+	siCollectionMAtk = 0;
+	siCollectionMDef = 0;
+
 	siTotalPHysicalMinAttackDmg= 0;
 	siTotalPHysicalMaxAttackDmg= 0;
 	siEquipPHysicalMinAttackDmg= 0;
@@ -1377,6 +1383,9 @@ void cltParametaBox::SetPhysicalAttackDemage(cltCharCommon* pclchar, cltItem* pc
 		}
 	}
 
+	siTotalPHysicalMinAttackDmg += siCollectionPAtk;
+	siTotalPHysicalMaxAttackDmg += siCollectionPAtk;
+
 	//// [기형] 배틀 로얄의 파워업 상태라면
 	//if( (pclchar) && ( true == pclchar->bBattleRoyalPowerupMode))
 	//{
@@ -1991,7 +2000,8 @@ void cltParametaBox::SetMagicalAttackDemage(cltCharCommon* pclchar, cltItem* pcl
 		}
 	}
 
-	
+	siTotalMagicalMinAttackDmg += siCollectionMAtk;
+	siTotalMagicalMaxAttackDmg += siCollectionMAtk;
 
 	// [기형] 배틀 로얄의 파워업 상태라면
 	/*if( (pclchar) && (true == pclchar->bBattleRoyalPowerupMode) )
@@ -2526,6 +2536,8 @@ void cltParametaBox::SetPhysicalDefensiveRate(cltCharCommon* pclchar, cltItem* p
 			siPHysicalDefensive += 2 <= pclchar->pclCI->clBI.clBufInfo.GetBuf(BUF_GIANTRACCOON_RESURRECT_EVENT)->siPercent ? (siPHysicalDefensive * 5) / 100 : 0;
 		}
 	}
+
+	siPHysicalDefensive += siCollectionPDef;
 
 	
 
@@ -3165,6 +3177,8 @@ void cltParametaBox::SetMagicalDefensiveRate(cltCharCommon* pclchar, cltItem* pc
 			siMagicalDefensive += 5 <= pclchar->pclCI->clBI.clBufInfo.GetBuf(BUF_GIANTRACCOON_RESURRECT_EVENT)->siPercent ? (siMagicalDefensive * 5) / 100 : 0;
 		}
 	}
+
+	siMagicalDefensive += siCollectionMDef;
 		
 	
 	//--------------------------------------
@@ -4304,6 +4318,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 
 	SetValentineEventAbility( pclchar);
 
+	SetCollectionAbility( pclchar );
+
 	// 말파츠에 의한 추가 능력치
 	//SetPremiumPartsstatusUp( pclchar );
 
@@ -4327,7 +4343,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 					  clHinamatsuriAdd.GetStr() +
 					  clSoulGuardAdd.GetStr() +
 					  clWorldChristmasTreeAdd.GetStr() +
-					  clValentineAdd.GetStr()
+					  clValentineAdd.GetStr() +
+					  clCollectionAdd.GetStr()
 					  /* +
 					  clHorsePartsAdd.GetStr()*/);
 
@@ -4344,7 +4361,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 					  clHinamatsuriAdd.GetDex() +
 					  clSoulGuardAdd.GetDex() + 
 					  clWorldChristmasTreeAdd.GetDex() +
-					  clValentineAdd.GetDex()
+					  clValentineAdd.GetDex() +
+					  clCollectionAdd.GetDex()
 					  /*clHorsePartsAdd.GetDex()*/);
 
 	clTotalBA.SetMag( clBasicBA.GetMag() + 
@@ -4360,7 +4378,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 					  clHinamatsuriAdd.GetMag() +
 					  clSoulGuardAdd.GetMag() +
 					  clWorldChristmasTreeAdd.GetMag() +
-					  clValentineAdd.GetMag()
+					  clValentineAdd.GetMag() +
+					  clCollectionAdd.GetMag()
 					  /*clHorsePartsAdd.GetMag()*/);
 
 	clTotalBA.SetVit( clBasicBA.GetVit() + 
@@ -4376,7 +4395,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 					  clHinamatsuriAdd.GetVit() +
 					  clSoulGuardAdd.GetVit() +
 					  clWorldChristmasTreeAdd.GetVit() +
-					  clValentineAdd.GetVit()
+					  clValentineAdd.GetVit() +
+					  clCollectionAdd.GetVit()
 					  /* +
 					  clHorsePartsAdd.GetVit()*/);
 
@@ -4393,7 +4413,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 					  clHinamatsuriAdd.GetHnd() +
 					  clSoulGuardAdd.GetHnd() + 
 					  clWorldChristmasTreeAdd.GetHnd()+
-					  clValentineAdd.GetHnd()
+					  clValentineAdd.GetHnd() +
+					  clCollectionAdd.GetHnd()
 					  /* +
 					  clHorsePartsAdd.GetHnd()*/ );
 
@@ -4410,7 +4431,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 					  clHinamatsuriAdd.GetWis() +
 					  clSoulGuardAdd.GetWis() + 
 					  clWorldChristmasTreeAdd.GetWis() +
-					  clValentineAdd.GetWis()
+					  clValentineAdd.GetWis() +
+					  clCollectionAdd.GetWis()
 					  /*	+
 					   clHorsePartsAdd.GetWis()*/
 					   );
@@ -4425,7 +4447,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 						  clSetItemAdd.GetLuk() +
 						  clSkillAdd.GetLuk()+
 						  clTransFormBA.GetLuk() + 
-						  clbufAdd.GetLuk());
+						  clbufAdd.GetLuk() +
+						  clCollectionAdd.GetLuk());
 	}
 	else
 	{
@@ -4439,7 +4462,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 							  clSetItemAdd.GetLuk() +
 							  clSkillAdd.GetLuk() +
 							  clTransFormBA.GetLuk() + 
-							  clbufAdd.GetLuk());
+							  clbufAdd.GetLuk() +
+							  clCollectionAdd.GetLuk());
 		}
 	}
 
@@ -5165,6 +5189,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 				TotalAC += 100;
 			}
 		}
+
+		TotalAC += siCollectionPDef;
 
 		//--------------------------------------
 		// 무장에 의한 최소 데미지 
@@ -6676,6 +6702,9 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 
 
 		}
+
+		TotalMinDamage += siCollectionPAtk;
+		TotalMaxDamage += siCollectionPAtk;
 		
 		//--------------------------------------------------
 		// 이동 속도를 구한다. 
@@ -8055,6 +8084,37 @@ void cltParametaBox::SetValentineEventAbility(cltCharCommon* pclchar)
 		return;
 
 	pclClient->m_pclValentineEventMgr->GetValentineBuf(pclchar,clValentineAdd);
+}
+
+void cltParametaBox::SetCollectionAbility(cltCharCommon* pclchar)
+{
+	clCollectionAdd.Init();
+	siCollectionPAtk = 0;
+	siCollectionPDef = 0;
+	siCollectionMAtk = 0;
+	siCollectionMDef = 0;
+
+	if( !pclchar || !IsPC(pclchar->GetID()) ) return;
+	if( !pclClient || !pclClient->pclCollectionManager ) return;
+	if( pclchar->clCollectionInfo.siEquipTitleType < 0 ) return;
+
+	const cltCollectionTitle* pTitle = pclClient->pclCollectionManager->GetTitle(
+		pclchar->clCollectionInfo.siEquipTitleType,
+		pclchar->clCollectionInfo.siEquipTitleIndex);
+	if( !pTitle ) return;
+
+	clCollectionAdd.SetStr(pTitle->siStr);
+	clCollectionAdd.SetDex(pTitle->siDex);
+	clCollectionAdd.SetVit(pTitle->siVit);
+	clCollectionAdd.SetMag(pTitle->siMag);
+	clCollectionAdd.SetHnd(pTitle->siHnd);
+	clCollectionAdd.SetLuk(pTitle->siLuk);
+	clCollectionAdd.SetWis(pTitle->siWis);
+
+	siCollectionPAtk = pTitle->siPAtk;
+	siCollectionPDef = pTitle->siPDef;
+	siCollectionMAtk = pTitle->siMAtk;
+	siCollectionMDef = pTitle->siMDef;
 }
 
 void cltParametaBox::SetHinamatsuriAbility(cltCharCommon* pclchar)

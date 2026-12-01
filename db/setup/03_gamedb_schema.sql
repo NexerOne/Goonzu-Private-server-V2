@@ -4538,7 +4538,8 @@ begin
 		ORDER BY a.[LastConnectDate] DESC
 end
 ELSE
-begin
+begin
+
 	SELECT top 100 a.[PersonID], a.[Name], b.[Grade], b.[RegYear], b.[RegMonth], b.[RegDay], b.[RegHour], b.[RegMinute], c.[Level], a.[LastConnectDate]
 		FROM [tbl_Person] a LEFT OUTER JOIN [tbl_Resident] b ON a.[PersonID] = b.[PersonID] and b.[Grade] > 0 JOIN [tbl_IP] c ON a.[PersonID] = c.[PersonID]
 		WHERE b.[VillageUnique] = @VillageUnique
@@ -16677,9 +16678,15 @@ insert tbl_Candidate ( villageunique, candidatetype, candidateindex, personid )
 -- 은행
 INSERT tbl_Bank (VillageUnique, FeeRate, MinFee, MaxFee, CurrentLeftMoney, TotalInputMoney, Message, LastTax)
 	select VillageUnique, 50, 0, 0, 0, 0, NULL, 0 from tbl_Village
--- 주식시장INSERT tbl_StockMarket (VillageUnique, FeeRate, MinFee, MaxFee, CurrentStockPrice, AverageStockPrice, TradeCount, StockMoney, BidAmount, BidYear, BidMonth, BidDay, BidHour, BidMinute, Message, LastTax, LeftDistributionNum, WarLeftDistributionNum)
+
+
+-- 주식시장
+INSERT tbl_StockMarket (VillageUnique, FeeRate, MinFee, MaxFee, CurrentStockPrice, AverageStockPrice, TradeCount, StockMoney, BidAmount, BidYear, BidMonth, BidDay, BidHour, BidMinute, Message, LastTax, LeftDistributionNum, WarLeftDistributionNum)
 	select VillageUnique, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 0, 0 from tbl_Village where villageunique > 0
--- 창고INSERT tbl_House ([VillageUnique], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute], [HouseMoney], [Message], [LastTax], [LastChangeDate])
+
+
+-- 창고
+INSERT tbl_House ([VillageUnique], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute], [HouseMoney], [Message], [LastTax], [LastChangeDate])
 	select VillageUnique, 0, 1, 0, 0, 0, 0, 0, 0, NULL, 0, 0 from tbl_Village where villageunique > 0
 
 INSERT INTO [tbl_HouseUnit] ([VillageUnique], [HouseUnitIndex], [PersonID], [Name], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute], [DelayNum], [DelayMoney], [SecondHandShop])
@@ -16693,7 +16700,10 @@ INSERT INTO [tbl_HouseUnitStorage] ([VillageUnique], [HouseUnitIndex], [StorageI
 
 INSERT INTO [dbo].[tbl_HouseApplyer]([VillageUnique], [HouseApplyerIndex], [PersonID], [Name], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute])
 	select a.villageunique, b.level-1, 0, NULL, 0, 0, 0, 0, 0, 0, 0 from tbl_village a cross join tbla_dummy150 b where a.villageunique > 0 and b.level <= 50 order by villageunique, level
--- 건물INSERT tbl_Structure select a.villageunique, b.level-1, 0 from tbl_Village a cross join tbla_Dummy150 b where a.villageunique > 0 and b.level between 1 and 10 order by villageunique, level
+
+
+-- 건물
+INSERT tbl_Structure select a.villageunique, b.level-1, 0 from tbl_Village a cross join tbla_Dummy150 b where a.villageunique > 0 and b.level between 1 and 10 order by villageunique, level
 
 update tbl_Structure set structureinfo = 0
 update tbl_Structure set structureinfo = 10 where structureindex = 0
@@ -16739,7 +16749,8 @@ insert tbl_npc values (1, 1, 0, 257, 0, 0, @datevary, getdate())
 
 
 
--- 관청INSERT INTO [tbl_CityHall] ([VillageUnique], [Money], [ProfitMoney], [ResidentNum], [TotalStockAmount], [StockPrice], [BeginningPrice], [Message], [LastDividend], [SymbolKind], [SymbolLife], [SymbolMana], [SymbolCapa], [SymbolDate], [CastleKind], [CastleLife], [CastleMana], [CastleCapa], [CastleDate], [VillageLevel], [LastDestroyDateVary], [ChiefDate], [VisitLevel], [ResignDate], [CurStatus])
+-- 관청
+INSERT INTO [tbl_CityHall] ([VillageUnique], [Money], [ProfitMoney], [ResidentNum], [TotalStockAmount], [StockPrice], [BeginningPrice], [Message], [LastDividend], [SymbolKind], [SymbolLife], [SymbolMana], [SymbolCapa], [SymbolDate], [CastleKind], [CastleLife], [CastleMana], [CastleCapa], [CastleDate], [VillageLevel], [LastDestroyDateVary], [ChiefDate], [VisitLevel], [ResignDate], [CurStatus])
 	SELECT VillageUnique, 0, 0, 0, 0, 0, 5000, NULL, 0, 12, 0, 0, 0, 0, 99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 FROM tbl_Village
 
 
@@ -16764,7 +16775,8 @@ INSERT INTO [dbo].[tbl_HuntLineUp]([VillageUnique], [LineUpIndex], [LineUpKind],
 		order by villageunique, b.level
 
 
--- 우체국insert tbl_PostOffice (villageunique, PostMoney, MoneyFeeRate, MoneyMinFee, MoneyMaxFee, ItemFeeRate, ItemMinFee, ItemMaxFee, MsgFee, RecvFee, Message, LastTax)
+-- 우체국
+insert tbl_PostOffice (villageunique, PostMoney, MoneyFeeRate, MoneyMinFee, MoneyMaxFee, ItemFeeRate, ItemMinFee, ItemMaxFee, MsgFee, RecvFee, Message, LastTax)
 	select villageunique, 0, 50, 0, 0, 50, 0, 0, 0, 0, 0, 0 from tbl_Village order by villageunique
 
 
@@ -16831,7 +16843,9 @@ insert tbla_AssetsTop100 ([user_id], [name], [assets], [rank], [level], [kind], 
 	select null, null, 0, level, null, null, null, dbo.rf_GetServerName(), GETDATE(), 'W' from tbla_dummy150 where level between 1 and 100
 insert tbla_AssetsTop100 ([user_id], [name], [assets], [rank], [level], [kind], [change], [server], [ins_date], [section])
 	select null, null, 0, level, null, null, null, dbo.rf_GetServerName(), GETDATE(), 'K' from tbla_dummy150 where level between 1 and 100
--- 농장INSERT tbl_Land ([VillageUnique], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute], [LandMoney], [Message], [LastTax], [LastChangeDate])
+
+-- 농장
+INSERT tbl_Land ([VillageUnique], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute], [LandMoney], [Message], [LastTax], [LastChangeDate])
 	select VillageUnique, 0, 1, 0, 0, 0, 0, 0, 0, NULL, 0, 0 from tbl_Village where villageunique > 0
 
 INSERT INTO [tbl_LandApplyer] ([VillageUnique], [LandApplyerIndex], [PersonID], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute])
@@ -16841,7 +16855,8 @@ INSERT INTO [tbl_LandUnit] ([VillageUnique], [LandUnitIndex], [PersonID], [Name]
 	select a.villageunique, b.level-1, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0 from tbl_village a cross join tbla_dummy150 b where a.villageunique > 0 and b.level <= 50 order by villageunique, level
 
 
--- 광산INSERT tbl_Mine ([VillageUnique], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute], [MineMoney], [Message], [LastTax], [LastChangeDate])
+-- 광산
+INSERT tbl_Mine ([VillageUnique], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute], [MineMoney], [Message], [LastTax], [LastChangeDate])
 	select VillageUnique, 0, 1, 0, 0, 0, 0, 0, 0, NULL, 0, 0 from tbl_Village where villageunique > 0
 
 INSERT INTO [tbl_MineApplyer] ([VillageUnique], [MineApplyerIndex], [PersonID], [RentFee], [RentPeriod], [Year], [Month], [Day], [Hour], [Minute])
@@ -16883,7 +16898,8 @@ insert tbl_FeastPresentList
 	select villageunique, level-1, 0, 0, 0 from tbl_Village a cross join tbla_dummy150 b where villageunique > 0 and level between 1 and 10 order by villageunique
 
 
--- 길드관리소
+
+-- 길드관리소
 INSERT INTO [dbo].[tbl_Guild]([VillageUnique], [FeeRate], [MinFee], [MaxFee], [GuildMoney], [Message], [LastTax])
 	SELECT VillageUnique, 50, 0, 0, 0, NULL, 0 FROM tbl_Village
 
@@ -18288,7 +18304,8 @@ end
 ELSE IF @StrType = @STRTYPE_FEAST
 begin
 	SELECT @StructureMoney = [FeastMoney] FROM [tbl_Feast] WHERE [VillageUnique] = @VillageUnique
-	IF @PayTax <= @StructureMoney
+	IF @PayTax <= @StructureMoney
+
 		SET @Result = 1
 	ELSE
 		SET @Result = -1
@@ -18379,7 +18396,8 @@ begin
 			SET @Result = -1
 	end
 	
-	ELSE IF @StrType = @STRTYPE_MARKET	begin
+	ELSE IF @StrType = @STRTYPE_MARKET
+	begin
 		UPDATE [tbl_MarketInfo] SET @StructureMoney = [MarketMoney] = [MarketMoney] - @PayTax WHERE [VillageUnique] = @VIllageUnique
 		/* 행수 월급을 지급한다. */
 		UPDATE [tbl_IP]
@@ -18631,20 +18649,26 @@ begin
 	ELSE IF @StrType = @STRTYPE_SUMMONMARKET
 		SELECT @StructureMoney = [MarketMoney] FROM [tbl_SummonMarket] WHERE [VillageUnique] = @VillageUnique
 	ELSE IF @StrType = @STRTYPE_LAND
-		SELECT @StructureMoney = [LandMoney] FROM [tbl_Land] WHERE [VillageUnique] = @VillageUnique	ELSE IF @StrType = @STRTYPE_FEAST
-		SELECT @StructureMoney = [FeastMoney] FROM [tbl_Feast] WHERE [VillageUnique] = @VillageUnique	ELSE IF @StrType = @STRTYPE_SUMMONHEROMARKET
+		SELECT @StructureMoney = [LandMoney] FROM [tbl_Land] WHERE [VillageUnique] = @VillageUnique
+	ELSE IF @StrType = @STRTYPE_FEAST
+		SELECT @StructureMoney = [FeastMoney] FROM [tbl_Feast] WHERE [VillageUnique] = @VillageUnique
+	ELSE IF @StrType = @STRTYPE_SUMMONHEROMARKET
 		SELECT @StructureMoney = [MarketMoney] FROM [tbl_SummonHeroMarket] WHERE [VillageUnique] = @VillageUnique
 	ELSE IF @StrType = @STRTYPE_MINE
-		SELECT @StructureMoney = [MineMoney] FROM [tbl_Mine] WHERE [VillageUnique] = @VillageUnique	ELSE IF @StrType = @STRTYPE_GUILD
-		SELECT @StructureMoney = GuildMoney FROM dbo.tbl_Guild WHERE [VillageUnique] = @VillageUnique	ELSE IF @StrType = @STRTYPE_NewMarket
-		SELECT @StructureMoney = MarketMoney FROM dbo.tbl_NewMarket WHERE [VillageUnique] = @VillageUnique
+		SELECT @StructureMoney = [MineMoney] FROM [tbl_Mine] WHERE [VillageUnique] = @VillageUnique
+	ELSE IF @StrType = @STRTYPE_GUILD
+		SELECT @StructureMoney = GuildMoney FROM dbo.tbl_Guild WHERE [VillageUnique] = @VillageUnique
+	ELSE IF @StrType = @STRTYPE_NewMarket
+		SELECT @StructureMoney = MarketMoney FROM dbo.tbl_NewMarket WHERE [VillageUnique] = @VillageUnique
+
 
 	IF @StructureMoney + @Money < 0
 	begin
 		SELECT 2, @Reason, @VillageUnique, @StrType, @StructureMoney
 		RETURN
 	end
-END
+END
+
 
 
 IF @StrType = @STRTYPE_CITYHALL
@@ -18747,7 +18771,8 @@ begin
 end
 
 IF dbo.rf_CheckError( @@ROWCOUNT, @@ERROR ) <> 1
-	SELECT 0
+	SELECT 0
+
 ELSE
 	SELECT 1, @Reason, @VillageUnique, @StrType, @ResultMoney
 GO
@@ -19469,7 +19494,8 @@ begin
 	end
 	ELSE IF @StrType = @STRTYPE_HORSEMARKET
 	begin
-		UPDATE [tbl_HorseMarket] SET @StrMoney = [MarketMoney] = [MarketMoney] + @FeeMoney WHERE [VillageUnique] = @VillageUnique
+		UPDATE [tbl_HorseMarket] SET @StrMoney = [MarketMoney] = [MarketMoney] + @FeeMoney WHERE [VillageUnique] = @VillageUnique
+
 		IF dbo.rf_CheckError( @@ROWCOUNT, @@ERROR ) <> 1
 			SET @ErrNum = -8
 	end
@@ -40442,7 +40468,8 @@ begin
 		begin
 			UPDATE [tbl_PersonItem]
 				SET [Unique] = 0, [ItemNum] = 0, [ItemData] = 0, [DateYear] = 0, [DateMonth] = 0, [DateDay] = 0, [DateUseDay] = 0, [MakerPersonID] = 0, [ElementType] = 0, [ElementPower] = 0, [SID] = 0, Palette = 0, UseCrystalNum = 0, Crystal1_Type = 0, Crystal1_Dur = 0, Crystal1_MaxDur = 0, Crystal1_Ability = 0, Crystal1_AbilityNum = 0, Crystal2_Type = 0, Crystal2_Dur = 0, Crystal2_MaxDur = 0, Crystal2_Ability = 0, Crystal2_AbilityNum = 0, Crystal3_Type = 0, Crystal3_Dur = 0, Crystal3_MaxDur = 0, Crystal3_Ability = 0, Crystal3_AbilityNum = 0, Crystal4_Type = 0, Crystal4_Dur = 0, Crystal4_MaxDur = 0, Crystal4_Ability = 0, Crystal4_AbilityNum = 0, Crystal5_Type = 0, Crystal5_Dur = 0, Crystal5_MaxDur = 0, Crystal5_Ability = 0, Crystal5_AbilityNum = 0
-				WHERE PersonID = @PersonID and [Pos] = @ToolPos_01		end
+				WHERE PersonID = @PersonID and [Pos] = @ToolPos_01
+		end
 		ELSE
 		begin
 			UPDATE [tbl_PersonItem]
@@ -41923,7 +41950,8 @@ UPDATE [dbo].[tbl_MapTypeInfo] SET [MapType] = 0, [ReservedType] = 0 WHERE [MapI
 ------------------------------------------------------------------------------------
 -- 마을정보 초기화
 ------------------------------------------------------------------------------------
-UPDATE [dbo].[tbl_CityHall] SET [Money] = 0, [ProfitMoney] = 0, [ResidentNum] = 0, [TotalStockAmount] = 0, [StockPrice] = 0, [BeginningPrice] = 0, [Message] = NULL
+UPDATE [dbo].[tbl_CityHall] SET [Money] = 0, [ProfitMoney] = 0, [ResidentNum] = 0, [TotalStockAmount] = 0, [StockPrice] = 0, [BeginningPrice] = 0, [Message] = NULL
+
 , [SymbolKind] = 12, [SymbolLife] = 0, [SymbolMana] = 0, [SymbolCapa] = 0, [SymbolDate] = 0
 , [CastleKind] = 99, [CastleLife] = 0, [CastleMana] = 0, [CastleCapa] = 0, [CastleDate] = 0
 , [VillageLevel] = 0, [LastDestroyDateVary] = 0, [VisitLevel] = 0
@@ -43539,7 +43567,8 @@ begin
 	IF @RankType = 1
 	begin
 		UPDATE [dbo].[tbl_CityHall] SET [ResignDate] = (SELECT [DateVary] FROM [dbo].[tbl_GameTime] with(nolock) WHERE reg_seq = 1) WHERE [VillageUnique] = @RankVillage
-	end
+	end
+
 
 	DELETE [dbo].[tbl_Rank] WHERE [PersonID] = @PersonID
 	SET @errcount = @errcount + @@error
@@ -43690,10 +43719,12 @@ IF @ErrCount = 0
 begin
 	DELETE [dbo].[tbl_IP] WHERE [PersonID] = @PersonID
 	SET @errcount = @errcount + @@error
-end
+end
+
 IF @ErrCount = 0
 begin
-	DELETE [dbo].[tbl_Letter] WHERE [PersonID] = @PersonID
+	DELETE [dbo].[tbl_Letter] WHERE [PersonID] = @PersonID
+
 	SET @errcount = @errcount + @@error
 end
 
@@ -44688,7 +44719,8 @@ begin
 	IF @RankType = 1
 	begin
 		UPDATE [dbo].[tbl_CityHall] SET [ResignDate] = (SELECT [DateVary] FROM [dbo].[tbl_GameTime] with(nolock) WHERE reg_seq = 1) WHERE [VillageUnique] = @RankVillage
-	end
+	end
+
 
 	DELETE [dbo].[tbl_Rank] WHERE [PersonID] = @PersonID
 	SET @errcount = @errcount + @@error
@@ -45792,7 +45824,8 @@ begin
 end
 	
 -- 주문 성공시에 세금을 납부한다.
-IF @ErrCount = 0begin
+IF @ErrCount = 0
+begin
 	UPDATE [tbl_IP] SET @PersonMoney = [Money] = [Money] - @Tax WHERE [PersonID] = @PersonID and [Money] >= @Tax
 	IF dbo.rf_CheckError( @@ROWCOUNT, @@ERROR ) <> 1
 		SET @ErrCount = -4
@@ -51125,7 +51158,8 @@ begin
 	EXEC @RetVal = [rasp_PersonItemRemove] @MaterialPersonID, @InvPos_02, @Unique_02, @ItemNum_02
 	IF @RetVal = 0
 		SET @ErrCount =  22
-	ELSE
+	ELSE
+
 		INSERT @ItemTable
 			SELECT [PersonID], [Pos], [Unique], [ItemNum], [ItemData], [DateYear], [DateMonth], [DateDay], [DateUseDay], [MakerPersonID], [ElementType], [ElementPower], [SID], Palette, UseCrystalNum, Crystal1_Type, Crystal1_Dur, Crystal1_MaxDur, Crystal1_Ability, Crystal1_AbilityNum, Crystal2_Type, Crystal2_Dur, Crystal2_MaxDur, Crystal2_Ability, Crystal2_AbilityNum, Crystal3_Type, Crystal3_Dur, Crystal3_MaxDur, Crystal3_Ability, Crystal3_AbilityNum, Crystal4_Type, Crystal4_Dur, Crystal4_MaxDur, Crystal4_Ability, Crystal4_AbilityNum, Crystal5_Type, Crystal5_Dur, Crystal5_MaxDur, Crystal5_Ability, Crystal5_AbilityNum, @Unique_02, @ItemNum_02
 			FROM [tbl_PersonItem]
@@ -51190,7 +51224,8 @@ begin
 			SELECT [PersonID], [Pos], [Unique], [ItemNum], [ItemData], [DateYear], [DateMonth], [DateDay], [DateUseDay], [MakerPersonID], [ElementType], [ElementPower], [SID], Palette, UseCrystalNum, Crystal1_Type, Crystal1_Dur, Crystal1_MaxDur, Crystal1_Ability, Crystal1_AbilityNum, Crystal2_Type, Crystal2_Dur, Crystal2_MaxDur, Crystal2_Ability, Crystal2_AbilityNum, Crystal3_Type, Crystal3_Dur, Crystal3_MaxDur, Crystal3_Ability, Crystal3_AbilityNum, Crystal4_Type, Crystal4_Dur, Crystal4_MaxDur, Crystal4_Ability, Crystal4_AbilityNum, Crystal5_Type, Crystal5_Dur, Crystal5_MaxDur, Crystal5_Ability, Crystal5_AbilityNum, @Unique_07, @ItemNum_07
 			FROM [tbl_PersonItem]
 			WHERE [PersonID] = @MaterialPersonID and [Pos] = @InvPos_07
-end
+end
+
 IF @Unique_08 > 0 and @ErrCount = 0
 begin
 	EXEC @RetVal = [rasp_PersonItemRemove] @MaterialPersonID, @InvPos_08, @Unique_08, @ItemNum_08
@@ -51360,7 +51395,8 @@ IF 0 = dbo.rf_CheckTradeableItem(@P1_Unique_01)
 IF 0 = dbo.rf_CheckTradeableItem(@P1_Unique_02)
 	RETURN
 IF 0 = dbo.rf_CheckTradeableItem(@P1_Unique_03)
-	RETURN
+	RETURN
+
 IF 0 = dbo.rf_CheckTradeableItem(@P1_Unique_04)
 	RETURN
 IF 0 = dbo.rf_CheckTradeableItem(@P1_Unique_05)
@@ -51395,7 +51431,8 @@ DECLARE
 
 DECLARE @Log varchar(256)
 
-DECLARE @ChangePos TABLE ( [PersonID] int, [Pos] int )
+DECLARE @ChangePos TABLE ( [PersonID] int, [Pos] int )
+
 SET @ProcResult = 0
 SET @ErrorCheck = 0
 SET @Person1Money = 0
@@ -51407,7 +51444,8 @@ SET @ExistsRecvHorse2 = 0
 SET @ErrCode = 0
 
 /*==================================================*/
-/* Person1과 Person2의 돈을 교환 할 수 있는지 확인한다. *//*==================================================*/
+/* Person1과 Person2의 돈을 교환 할 수 있는지 확인한다. */
+/*==================================================*/
 SELECT @Person1Money = [Money] FROM [tbl_IP] WHERE [PersonID] = @PersonID1
 SELECT @Person2Money = [Money] FROM [tbl_IP] WHERE [PersonID] = @PersonID2
 IF @Person1Money < @P1_Money or @Person2Money < @P2_Money
@@ -51417,7 +51455,8 @@ begin
 end
 
 /*==================================================*/
-/* Person1과 Person2의 주식을 교환 할 수 있는지 확인한다. *//*==================================================*/
+/* Person1과 Person2의 주식을 교환 할 수 있는지 확인한다. */
+/*==================================================*/
 /* Person1의 주식을 Person2로 줄 경우 */
 IF @StockVillageUnique1 > 0
 begin
@@ -51460,7 +51499,8 @@ end
 
 /*==================================================*/
 /* Person1과 Person2의 시전을 교환 할 수 있는지 확인한다. */
-/*==================================================*/
+
+/*==================================================*/
 -- 시전의 올바른 소유주인지를 검사한다.
 IF @HouseVillageUnique1 > 0
 begin
@@ -51498,7 +51538,8 @@ begin
 end
 
 /*==================================================*/
-/* Person1과 Person2의 말을 교환 할 수 있는지 확인한다. *//*==================================================*/
+/* Person1과 Person2의 말을 교환 할 수 있는지 확인한다. */
+/*==================================================*/
 IF EXISTS (SELECT [PersonID] FROM [tbl_Horse] WHERE [PersonID] = @PersonID1 and [HorseIndex] = @Horse1)
 	SET @ExistsHorse1 = 1
 IF EXISTS (SELECT [PersonID] FROM [tbl_Horse] WHERE [PersonID] = @PersonID2 and [HorseIndex] = @Horse2)
@@ -51693,7 +51734,8 @@ begin
 		GOTO RollbackRoutine
 	end
 	INSERT @ChangePos ( [PersonID], [Pos] ) VALUES ( @PersonID1, @P1_OriPos_08 )
-
+
+
 	EXEC @ProcResult = rasp_PersonItemAddCheck @PersonID2, @P1_OutPos_08, @P1_Unique_08, @P1_ItemNum_08, @P1_ItemData_08, @P1_PileSwitch_08
 	IF @ProcResult = 0
 	begin
@@ -51725,7 +51767,8 @@ end
 IF @P1_Unique_10 > 0
 begin
 	EXEC @ProcResult = rasp_PersonItemRemoveCheck @PersonID1, @P1_OriPos_10, @P1_Unique_10, @P1_ItemNum_10, @P1_ItemData_10
-	IF @ProcResult = 0
+	IF @ProcResult = 0
+
 	begin
 		SET @ErrCode = -1
 		GOTO RollbackRoutine
@@ -51805,7 +51848,8 @@ begin
 end
 
 IF @P2_Unique_04 > 0
-begin
+begin
+
 	EXEC @ProcResult = rasp_PersonItemRemoveCheck @PersonID2, @P2_OriPos_04, @P2_Unique_04, @P2_ItemNum_04, @P2_ItemData_04
 	IF @ProcResult = 0
 	begin
@@ -51819,11 +51863,14 @@ begin
 	begin
 		SET @ErrCode = -1
 		GOTO RollbackRoutine
-	end
+	end
+
 	INSERT @ChangePos ( [PersonID], [Pos] ) VALUES ( @PersonID1, @P2_OutPos_04 )
 end
 
-IF @P2_Unique_05 > 0
+IF @P2_Unique_05 > 0
+
+
 begin
 	EXEC @ProcResult = rasp_PersonItemRemoveCheck @PersonID2, @P2_OriPos_05, @P2_Unique_05, @P2_ItemNum_05, @P2_ItemData_05
 	IF @ProcResult = 0
@@ -51849,7 +51896,8 @@ begin
 	begin
 		SET @ErrCode = -1
 		GOTO RollbackRoutine
-	end
+	end
+
 	INSERT @ChangePos ( [PersonID], [Pos] ) VALUES ( @PersonID2, @P2_OriPos_06 )
 
 	EXEC @ProcResult = rasp_PersonItemAddCheck @PersonID1, @P2_OutPos_06, @P2_Unique_06, @P2_ItemNum_06, @P2_ItemData_06, @P2_PileSwitch_06
@@ -51907,7 +51955,8 @@ begin
 		SET @ErrCode = -1
 		GOTO RollbackRoutine
 	end
-	INSERT @ChangePos ( [PersonID], [Pos] ) VALUES ( @PersonID2, @P2_OriPos_09 )
+	INSERT @ChangePos ( [PersonID], [Pos] ) VALUES ( @PersonID2, @P2_OriPos_09 )
+
 
 	EXEC @ProcResult = rasp_PersonItemAddCheck @PersonID1, @P2_OutPos_09, @P2_Unique_09, @P2_ItemNum_09, @P2_ItemData_09, @P2_PileSwitch_09
 	IF @ProcResult = 0
@@ -51960,7 +52009,8 @@ IF @Person1Money < 0 or @Person2Money < 0
 
 	
 /*==================================================*/
-/* Person1과 Person2의 주식을 교환한다. *//*==================================================*/
+/* Person1과 Person2의 주식을 교환한다. */
+/*==================================================*/
 /* Person1의 주식을 Person2로 줄 경우 */
 IF @StockVillageUnique1 > 0
 begin
@@ -52076,7 +52126,9 @@ begin
 	EXEC @ProcResult = rasp_PersonItemRemove @PersonID1, @P1_OriPos_01, @P1_Unique_01, @P1_ItemNum_01
 	IF @ProcResult = 0
 		SET @ErrorCheck = @ErrorCheck + 1
-
+
+
+
 	EXEC @ProcResult = rasp_PersonItemAdd @PersonID2, @P1_OutPos_01, @P1_Unique_01, @P1_ItemNum_01, @P1_ItemData_01, @P1_DateYear_01, @P1_DateMonth_01, @P1_DateDay_01, @P1_DateUseDay_01, @P1_MakerPersonID_01, @P1_ElementType_01, @P1_ElementPower_01, @P1_SID_01, @P1_Palette_01, @P1_UseCrystalNum_01, @P1_Crystal1_Type_01, @P1_Crystal1_Dur_01, @P1_Crystal1_MaxDur_01, @P1_Crystal1_Ability_01, @P1_Crystal1_AbilityNum_01, @P1_Crystal2_Type_01, @P1_Crystal2_Dur_01, @P1_Crystal2_MaxDur_01, @P1_Crystal2_Ability_01, @P1_Crystal2_AbilityNum_01, @P1_Crystal3_Type_01, @P1_Crystal3_Dur_01, @P1_Crystal3_MaxDur_01, @P1_Crystal3_Ability_01, @P1_Crystal3_AbilityNum_01, @P1_Crystal4_Type_01, @P1_Crystal4_Dur_01, @P1_Crystal4_MaxDur_01, @P1_Crystal4_Ability_01, @P1_Crystal4_AbilityNum_01, @P1_Crystal5_Type_01, @P1_Crystal5_Dur_01, @P1_Crystal5_MaxDur_01, @P1_Crystal5_Ability_01, @P1_Crystal5_AbilityNum_01, @P1_PileSwitch_01
 	IF @ProcResult = 0
 		SET @ErrorCheck = @ErrorCheck + 1
@@ -52163,7 +52215,8 @@ begin
 	EXEC @ProcResult = rasp_PersonItemAdd @PersonID1, @P2_OutPos_03, @P2_Unique_03, @P2_ItemNum_03, @P2_ItemData_03, @P2_DateYear_03, @P2_DateMonth_03, @P2_DateDay_03, @P2_DateUseDay_03, @P2_MakerPersonID_03, @P2_ElementType_03, @P2_ElementPower_03, @P2_SID_03, @P2_Palette_03, @P2_UseCrystalNum_03, @P2_Crystal1_Type_03, @P2_Crystal1_Dur_03, @P2_Crystal1_MaxDur_03, @P2_Crystal1_Ability_03, @P2_Crystal1_AbilityNum_03, @P2_Crystal2_Type_03, @P2_Crystal2_Dur_03, @P2_Crystal2_MaxDur_03, @P2_Crystal2_Ability_03, @P2_Crystal2_AbilityNum_03, @P2_Crystal3_Type_03, @P2_Crystal3_Dur_03, @P2_Crystal3_MaxDur_03, @P2_Crystal3_Ability_03, @P2_Crystal3_AbilityNum_03, @P2_Crystal4_Type_03, @P2_Crystal4_Dur_03, @P2_Crystal4_MaxDur_03, @P2_Crystal4_Ability_03, @P2_Crystal4_AbilityNum_03, @P2_Crystal5_Type_03, @P2_Crystal5_Dur_03, @P2_Crystal5_MaxDur_03, @P2_Crystal5_Ability_03, @P2_Crystal5_AbilityNum_03, @P2_PileSwitch_03
 	IF @ProcResult = 0
 		SET @ErrorCheck = @ErrorCheck + 1
-end
+end
+
 
 IF @P2_Unique_04 > 0
 begin
@@ -52194,8 +52247,10 @@ begin
 	COMMIT TRAN rsp_PersonItemPrivateTrade
 end
 ELSE
-begin
-	ROLLBACK TRAN rsp_PersonItemPrivateTrade
+begin
+
+	ROLLBACK TRAN rsp_PersonItemPrivateTrade
+
 	SELECT @Person1Money = [Money] FROM [tbl_IP] WHERE [PersonID] = @PersonID1
 	SELECT @Person2Money = [Money] FROM [tbl_IP] WHERE [PersonID] = @PersonID2
 	SET @ErrCode = -1
@@ -53806,7 +53861,8 @@ begin
 
 	/* 객주에 있는 아이템을 수량을 거래량에 맞게 변경한다 */
 	IF @TradeAmount = @DstOrderAmount
-	begin		UPDATE [dbo].[tbl_Market]
+	begin
+		UPDATE [dbo].[tbl_Market]
 			SET [PersonID] = NULL, [Price] = 0, [Unique] = 0, [ItemNum] = 0, [ItemData] = 0, [DateYear] = 0, [DateMonth] = 0, [DateDay] = 0, [DateUseDay] = 0, [MakerPersonID] = 0, [ElementType] = 0, [ElementPower] = 0, [SID] = 0, [Palette] = 0, [UseCrystalNum] = 0, [Crystal1_Type] = 0, [Crystal1_Dur] = 0, [Crystal1_MaxDur] = 0, [Crystal1_Ability] = 0, [Crystal1_AbilityNum] = 0, [Crystal2_Type] = 0, [Crystal2_Dur] = 0, [Crystal2_MaxDur] = 0, [Crystal2_Ability] = 0, [Crystal2_AbilityNum] = 0, [Crystal3_Type] = 0, [Crystal3_Dur] = 0, [Crystal3_MaxDur] = 0, [Crystal3_Ability] = 0, [Crystal3_AbilityNum] = 0, [Crystal4_Type] = 0, [Crystal4_Dur] = 0, [Crystal4_MaxDur] = 0, [Crystal4_Ability] = 0, [Crystal4_AbilityNum] = 0, [Crystal5_Type] = 0, [Crystal5_Dur] = 0, [Crystal5_MaxDur] = 0, [Crystal5_Ability] = 0, [Crystal5_AbilityNum] = 0, [RegDate] = 0, [RegVillageUnique] = 0
 			WHERE [MarketIndex] = @DstOrderIndex
 		IF dbo.rf_CheckError( @@ROWCOUNT, @@ERROR ) = 0
@@ -60228,7 +60284,8 @@ begin
 		begin
 			INSERT @ItemTable
 				SELECT [VillageUnique], [HouseUnitIndex], [StorageIndex], [Unique], [ItemNum], [ItemData], [DateYear], [DateMonth], [DateDay], [DateUseDay], [MakerPersonID] , [ElementType] , [ElementPower], [SID], [Palette], [UseCrystalNum], [Crystal1_Type], [Crystal1_Dur], [Crystal1_MaxDur], [Crystal1_Ability], [Crystal1_AbilityNum], [Crystal2_Type], [Crystal2_Dur], [Crystal2_MaxDur], [Crystal2_Ability], [Crystal2_AbilityNum], [Crystal3_Type], [Crystal3_Dur], [Crystal3_MaxDur], [Crystal3_Ability], [Crystal3_AbilityNum], [Crystal4_Type], [Crystal4_Dur], [Crystal4_MaxDur], [Crystal4_Ability], [Crystal4_AbilityNum], [Crystal5_Type], [Crystal5_Dur], [Crystal5_MaxDur], [Crystal5_Ability], [Crystal5_AbilityNum]
-				FROM [tbl_HouseUnitStorage]				WHERE [VIllageUnique] = @VillageUnique and [HouseUnitIndex] = @HouseUnitSlot and [StorageIndex] = @StgPos_06
+				FROM [tbl_HouseUnitStorage]
+				WHERE [VIllageUnique] = @VillageUnique and [HouseUnitIndex] = @HouseUnitSlot and [StorageIndex] = @StgPos_06
 		end
 		ELSE
 		begin
@@ -63423,3 +63480,83 @@ ON DELETE CASCADE
 GO
 ALTER TABLE [dbo].[tbla_MarketPrice] CHECK CONSTRAINT [FK_tbla_MarketPrice_tbl_Item]
 GO
+
+-- ============================================================================
+-- Steam Collection & Title System (tbl_PersonCollection, tbl_PersonCollectionTitle)
+-- ============================================================================
+IF OBJECT_ID('dbo.tbl_PersonCollection', 'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[tbl_PersonCollection] (
+        [PersonID]        [int]      NOT NULL,
+        [CollectionType]  [smallint] NOT NULL,
+        [CollectionIndex] [smallint] NOT NULL,
+        [RegDate]         [datetime] NOT NULL CONSTRAINT [DF_tbl_PersonCollection_RegDate] DEFAULT (GETDATE()),
+        CONSTRAINT [PK_tbl_PersonCollection] PRIMARY KEY CLUSTERED ([PersonID] ASC, [CollectionType] ASC, [CollectionIndex] ASC)
+    );
+END
+GO
+IF OBJECT_ID('dbo.tbl_PersonCollectionTitle', 'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[tbl_PersonCollectionTitle] (
+        [PersonID]   [int]      NOT NULL CONSTRAINT [PK_tbl_PersonCollectionTitle] PRIMARY KEY CLUSTERED,
+        [TitleType]  [smallint] NOT NULL CONSTRAINT [DF_tbl_PersonCollectionTitle_Type] DEFAULT (-1),
+        [TitleIndex] [smallint] NOT NULL CONSTRAINT [DF_tbl_PersonCollectionTitle_Index] DEFAULT (-1),
+        [UpdatedAt]  [datetime] NOT NULL CONSTRAINT [DF_tbl_PersonCollectionTitle_UpdatedAt] DEFAULT (GETDATE())
+    );
+END
+GO
+CREATE OR ALTER PROCEDURE [dbo].[rsp_CollectionLoad]
+    @PersonID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @TitleType SMALLINT = -1, @TitleIndex SMALLINT = -1;
+    SELECT TOP 1 @TitleType = [TitleType], @TitleIndex = [TitleIndex]
+    FROM [dbo].[tbl_PersonCollectionTitle]
+    WHERE [PersonID] = @PersonID;
+
+    SELECT @TitleType AS TitleType, @TitleIndex AS TitleIndex;
+
+    SELECT [CollectionType], [CollectionIndex]
+    FROM [dbo].[tbl_PersonCollection]
+    WHERE [PersonID] = @PersonID
+    ORDER BY [CollectionType] ASC, [CollectionIndex] ASC;
+END
+GO
+CREATE OR ALTER PROCEDURE [dbo].[rsp_CollectionRegister]
+    @PersonID        INT,
+    @CollectionType  SMALLINT,
+    @CollectionIndex SMALLINT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @Result INT = 0;
+    IF NOT EXISTS (
+        SELECT 1 FROM [dbo].[tbl_PersonCollection]
+        WHERE [PersonID] = @PersonID AND [CollectionType] = @CollectionType AND [CollectionIndex] = @CollectionIndex
+    )
+    BEGIN
+        INSERT INTO [dbo].[tbl_PersonCollection] ([PersonID], [CollectionType], [CollectionIndex], [RegDate])
+        VALUES (@PersonID, @CollectionType, @CollectionIndex, GETDATE());
+        SET @Result = 1;
+    END
+    SELECT @Result AS siResult, @CollectionType AS CollectionType, @CollectionIndex AS CollectionIndex;
+END
+GO
+CREATE OR ALTER PROCEDURE [dbo].[rsp_CollectionTitleSet]
+    @PersonID   INT,
+    @TitleType  SMALLINT,
+    @TitleIndex SMALLINT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF EXISTS (SELECT 1 FROM [dbo].[tbl_PersonCollectionTitle] WHERE [PersonID] = @PersonID)
+        UPDATE [dbo].[tbl_PersonCollectionTitle]
+        SET [TitleType] = @TitleType, [TitleIndex] = @TitleIndex, [UpdatedAt] = GETDATE()
+        WHERE [PersonID] = @PersonID;
+    ELSE
+        INSERT INTO [dbo].[tbl_PersonCollectionTitle] ([PersonID], [TitleType], [TitleIndex], [UpdatedAt])
+        VALUES (@PersonID, @TitleType, @TitleIndex, GETDATE());
+    SELECT 1 AS siResult, @TitleType AS TitleType, @TitleIndex AS TitleIndex;
+END
+GO

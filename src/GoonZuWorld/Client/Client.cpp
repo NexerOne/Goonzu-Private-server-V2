@@ -579,6 +579,8 @@
 #include "ninterface/NNamingQuest/NNamingQuestListDlg.h"
 #include "ninterface/NHelpButton/NHelpButtonDlg.h"
 #include "ninterface/NNamingQuest/NSelectNamingDlg.h"
+#include "ninterface/NCollection/NCollectionDlg.h"
+#include "../CommonLogic/Msg/MsgType-Collection.h"
 #include "ninterface/NSystemRewardList/NSystemRewardListDlg.h"
 #include "ninterface/NAttendCheck/NAttendCheckDlg.h"
 #include "ninterface/NHappyBean/NHappyBeanDlg.h"//해피빈이벤트 [2007.08.22 손성웅]
@@ -2237,6 +2239,10 @@ void cltClient::CreateBaseInterface()
 		case VALENTINEDAY_TRADE_DLG:				// [진성] 발렌타인 데이 구매하기
 		case VALENTINEDAY_CONFESSION_QUESTION_DLG:	// [진성] 발렌타인데이 고백	하기.
 		case VALENTINEDAY_CONFESSION_ANSWER_DLG	:	// [진성] 발렌타인데이 고백	하기.
+		case NCOLLECTION_DLG:
+		case NCOLLECTION_SUB_DLG:
+		case NCOLLECTION_TITLE_DLG:
+		case NCOLLECTION_NOTICE_DLG:
 			
 			
 			
@@ -2873,6 +2879,10 @@ void cltClient::CreateInterface( SI16 DialogID, bool ShowHideMethod )
 	case VALENTINEDAY_TRADE_DLG:				CREATE_INTERFACE( m_pDialog[DialogID], NValentineDayTradeDlg,				ShowHideMethod );	break;	// [진성] 발렌타인데이 NPC
 	case VALENTINEDAY_CONFESSION_QUESTION_DLG:	CREATE_INTERFACE( m_pDialog[DialogID], NValentineDayConfessionQuestionDlg,	ShowHideMethod );	break;	// [진성] 발렌타인데이 NPC
 	case VALENTINEDAY_CONFESSION_ANSWER_DLG:	CREATE_INTERFACE( m_pDialog[DialogID], NValentineDayConfessionAnswerDlg,	ShowHideMethod );	break;	// [진성] 발렌타인데이 NPC
+	case NCOLLECTION_DLG:						CREATE_INTERFACE( m_pDialog[DialogID], CNCollectionDlg,					ShowHideMethod );	break;
+	case NCOLLECTION_SUB_DLG:					CREATE_INTERFACE( m_pDialog[DialogID], CNCollectionSubDlg,				ShowHideMethod );	break;
+	case NCOLLECTION_TITLE_DLG:				CREATE_INTERFACE( m_pDialog[DialogID], CNCollectionTitleDlg,			ShowHideMethod );	break;
+	case NCOLLECTION_NOTICE_DLG:				CREATE_INTERFACE( m_pDialog[DialogID], CNCollectionNoticeDlg,			ShowHideMethod );	break;
 		
 		
 	default:
@@ -3237,6 +3247,33 @@ BOOL cltClient::SendChatMessage(SI16 chatmode, TCHAR* pmsg,SI32 systemtxt)
 		return TRUE;
 
 	
+	}
+
+	// Player-accessible /collection, /col, /title commands
+	if (pChatMsg[0] == TEXT('/') && chatmode == CHATMODE_NORMAL)
+	{
+		if (_tcsicmp(pChatMsg, TEXT("/collection")) == 0 || _tcsicmp(pChatMsg, TEXT("/col")) == 0)
+		{
+			if (m_pDialog[NCOLLECTION_DLG] == NULL)
+				CreateInterface(NCOLLECTION_DLG);
+			else
+				m_pDialog[NCOLLECTION_DLG]->Show(true);
+			cltGameMsgRequest_CollectionInfo reqMsg;
+			cltMsg clMsg(GAMEMSG_REQUEST_COLLECTION_INFO, sizeof(reqMsg), (BYTE*)&reqMsg);
+			SendMsgToServer((sPacketHeader*)&clMsg);
+			return FALSE;
+		}
+		if (_tcsicmp(pChatMsg, TEXT("/title")) == 0)
+		{
+			if (m_pDialog[NCOLLECTION_TITLE_DLG] == NULL)
+				CreateInterface(NCOLLECTION_TITLE_DLG);
+			else
+				m_pDialog[NCOLLECTION_TITLE_DLG]->Show(true);
+			cltGameMsgRequest_CollectionInfo reqMsg;
+			cltMsg clMsg(GAMEMSG_REQUEST_COLLECTION_INFO, sizeof(reqMsg), (BYTE*)&reqMsg);
+			SendMsgToServer((sPacketHeader*)&clMsg);
+			return FALSE;
+		}
 	}
 
 	//================================================================
@@ -6989,6 +7026,15 @@ void cltClient::DestroyNeedlessInterface()
 
 	if( m_pDialog[NRIGHTMOUSEUSERLIST_DLG] != NULL )
 		m_pDialog[NRIGHTMOUSEUSERLIST_DLG]->DeleteDialog();
+
+	if( m_pDialog[NCOLLECTION_DLG] != NULL )
+		m_pDialog[NCOLLECTION_DLG]->DeleteDialog();
+	if( m_pDialog[NCOLLECTION_SUB_DLG] != NULL )
+		m_pDialog[NCOLLECTION_SUB_DLG]->DeleteDialog();
+	if( m_pDialog[NCOLLECTION_TITLE_DLG] != NULL )
+		m_pDialog[NCOLLECTION_TITLE_DLG]->DeleteDialog();
+	if( m_pDialog[NCOLLECTION_NOTICE_DLG] != NULL )
+		m_pDialog[NCOLLECTION_NOTICE_DLG]->DeleteDialog();
 }
 
 // 현재 설치된 디렉토리 경로 받아오기 ( 뒤에 \가 반드시 붙어 있음. )

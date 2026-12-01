@@ -3,6 +3,7 @@
 //---------------------------------
 
 #include "CommonLogic.h"
+#include "Collection/CollectionManager.h"
 #include "Main.h"
 #include "Char/CharCommon/Char-Common.h"
 #include "NDataLoader.h"
@@ -1462,6 +1463,9 @@ void cltCommonLogic::Create()
 	pclNamingQuestManager = new cltNamingQuestManager();
 	pclNamingQuestManager->LoadText( TEXT("Quest\\NamingQuest.txt") );
 
+	pclCollectionManager = new cltCollectionManager();
+	pclCollectionManager->LoadAllData();
+
 
 	g_ServerOnStepNotifyDlg.Set( 28 );
 	
@@ -1888,6 +1892,7 @@ cltCommonLogic::~cltCommonLogic()
 	NDelete( pclMasterManager);
 	NDelete( pclNPCManager);
 	NDelete( pclHiredNPCPayManager);
+	NDelete( pclCollectionManager );
 	NDelete( pclNamingQuestManager);
 	NDelete( pclQuestManager);
 	NDelete( pclSmokeManager);

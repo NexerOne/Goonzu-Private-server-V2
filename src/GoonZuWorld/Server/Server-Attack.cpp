@@ -6315,6 +6315,8 @@ void cltServer::SpecialDamage(SI32 myid, SI32 enemyid, SI32* psiRealDamage, SI32
 	if( pclCM->CR[myid]->bOneKill == true )
 	{
 		*psiRealDamage = pclenemychar->GetLife();
+		if( *psiDisplayDamage < *psiRealDamage )
+			*psiDisplayDamage = *psiRealDamage;
 	}
 
 	// PCK : 공격력방어제를 먹고 있으면 뼈티라노 사냥시에 공격력 30%증가 된다.

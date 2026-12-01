@@ -1981,22 +1981,21 @@ bool cltCharCommon::FireSub()
 	{
 		SI32 myID = GetID();
 
-		//// GOD 모드면 명중율 100%
-		//if ( pclCM->CR[myID]->bGodMode == true ) 
-		//{
-		//	clAttackTarget.siHitRate = clPB.GetHitRate( pclCM->CR[attackid]) * 100;
-		//}GOD 모드면 명중율 100%
-		//else
-		//{
-			clAttackTarget.siHitRate = clPB.GetHitRate( pclCM->CR[attackid], this );
-		//}
-		
-		if(pclClient->IsCountrySwitch(Switch_HealthAddChange))
+		if ( pclCM->CR[myID]->bGodMode == true || pclCM->CR[myID]->bOneKill == true )
 		{
-			clAttackTarget.siDodgeRate = pclCM->CR[attackid]->clPB.GetDodgeRate( pclCM->CR[myID], pclCM->CR[attackid] );
+			clAttackTarget.siHitRate = 10000;
+			clAttackTarget.siDodgeRate = 0;
 		}
 		else
-			clAttackTarget.siDodgeRate = 0;
+		{
+			clAttackTarget.siHitRate = clPB.GetHitRate( pclCM->CR[attackid], this );
+			if(pclClient->IsCountrySwitch(Switch_HealthAddChange))
+			{
+				clAttackTarget.siDodgeRate = pclCM->CR[attackid]->clPB.GetDodgeRate( pclCM->CR[myID], pclCM->CR[attackid] );
+			}
+			else
+				clAttackTarget.siDodgeRate = 0;
+		}
 	}
 	else
 	{

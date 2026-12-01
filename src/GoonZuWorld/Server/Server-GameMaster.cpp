@@ -144,6 +144,72 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 		return FALSE;
 	}
 
+	// Built-in GM quick commands: /gm [0|1|on|off] and /restoreorgans [name] (also /organs)
+	if(_tcscmp(order, TEXT("gm")) == 0)
+	{
+		if(gamemasterlevel < BASIC_PLAYERMASTER_LEVEL)
+		{
+			SendServerResponseMsg(0, SRVAL_INVALIDGMORDER, 0, 0, serverid);
+			return FALSE;
+		}
+		TCHAR arg[64] = {0,};
+		bool bEnable = !(pclchar->bGodMode && pclchar->bOneKill && pclchar->pclCI->clBI.uiGMMode == GMMODE_ATB_GMSHOW);
+		if(_stscanf(&pstring[1], TEXT("%s %63s"), order, arg) >= 2)
+		{
+			if(_tcscmp(arg, TEXT("1")) == 0 || _tcsicmp(arg, TEXT("on")) == 0) bEnable = true;
+			else if(_tcscmp(arg, TEXT("0")) == 0 || _tcsicmp(arg, TEXT("off")) == 0) bEnable = false;
+		}
+		pclchar->pclCI->clBI.uiGMMode = bEnable ? GMMODE_ATB_GMSHOW : GMMODE_ATB_NONE;
+		pclchar->bGodMode = bEnable;
+		pclchar->bOneKill = bEnable;
+		pclchar->SetUpdateSwitch(UPDATE_BASICINFO, true, 0);
+		pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("User:[%s] [gm %d]"), pclchar->GetName(), bEnable ? 1 : 0);
+		TCHAR szNotice[128] = {0,};
+		StringCchCopy(szNotice, 128, bEnable ? TEXT("GM Mode ENABLED (GM Banner + God Mode + 1-Hit Kill)") : TEXT("GM Mode DISABLED"));
+		cltGameMsgResponse_NoticeAdmin clNoticeAdmin(szNotice);
+		cltMsg clNoticeMsg(GAMEMSG_RESPONSE_NOTICEADMIN, sizeof(clNoticeAdmin), (BYTE*)&clNoticeAdmin);
+		pclchar->SendNetMsg((sPacketHeader*)&clNoticeMsg);
+		return TRUE;
+	}
+	else if(_tcscmp(order, TEXT("restoreorgans")) == 0 || _tcscmp(order, TEXT("organs")) == 0)
+	{
+		if(gamemasterlevel < BASIC_PLAYERMASTER_LEVEL)
+		{
+			SendServerResponseMsg(0, SRVAL_INVALIDGMORDER, 0, 0, serverid);
+			return FALSE;
+		}
+		TCHAR szTarget[MAX_PLAYER_NAME] = {0,};
+		cltCharServer* pclTarget = pclchar;
+		if(_stscanf(&pstring[1], TEXT("%s %s"), order, szTarget) >= 2 && szTarget[0] != 0)
+		{
+			ConvertUnderLineToSpace(szTarget, MAX_PLAYER_NAME);
+			SI32 tid = pclCM->GetIDFromName(szTarget);
+			if(!pclCM->IsValidID(tid) || !IsPC(tid)) return FALSE;
+			pclTarget = (cltCharServer*)pclCM->CR[tid];
+		}
+		SI32 maxOrg = min(100, MAXORG(pclTarget->pclCI->clIP.GetLevel()));
+		pclTarget->pclCI->clHealthInfo.siInnerOrg1 = (SI08)maxOrg;
+		pclTarget->pclCI->clHealthInfo.siInnerOrg2 = (SI08)maxOrg;
+		pclTarget->pclCI->clHealthInfo.siInnerOrg3 = (SI08)maxOrg;
+		pclTarget->pclCI->clHealthInfo.siInnerOrg4 = (SI08)maxOrg;
+		pclTarget->pclCI->clHealthInfo.uiOrg1Disease = 0;
+		pclTarget->pclCI->clHealthInfo.uiOrg2Disease = 0;
+		pclTarget->pclCI->clHealthInfo.uiOrg3Disease = 0;
+		pclTarget->pclCI->clHealthInfo.uiOrg4Disease = 0;
+		pclTarget->pclCI->clHealthInfo.uiHealthPoint = 100;
+		pclTarget->pclCI->clHealthInfo.siHungry = 0;
+		sDBRequest_SetHealth clHealthMsg(pclTarget->pclCI->GetPersonID(), &pclTarget->pclCI->clHealthInfo);
+		pclGameDBProcess->SendMsg((sPacketHeader*)&clHealthMsg);
+		pclTarget->SetUpdateSwitch(UPDATE_HEALTH, true, 0);
+		pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("User:[%s] [restoreorgans %s]"), pclchar->GetName(), pclTarget->GetName());
+		TCHAR szNotice[128] = {0,};
+		StringCchPrintf(szNotice, 128, TEXT("Restored organs (max %d) and satiety=0 for %s"), maxOrg, pclTarget->GetName());
+		cltGameMsgResponse_NoticeAdmin clNoticeAdmin(szNotice);
+		cltMsg clNoticeMsg(GAMEMSG_RESPONSE_NOTICEADMIN, sizeof(clNoticeAdmin), (BYTE*)&clNoticeAdmin);
+		pclchar->SendNetMsg((sPacketHeader*)&clNoticeMsg);
+		return TRUE;
+	}
+
 	// 무효한 명령어이면 리턴한다. 
 	SI32 gmunique = pclGMManager->FindUniqueFromOrder(order);
 	if(gmunique <= 0)
@@ -5273,8 +5339,8 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 					//[추가 : 황진성 2007. 11. 30 gmmode 5 에서 god이 되면 풀기위해 추가.]
 					if(0 == gmmode)
 					{
-						if(true == pclCM->CR[serverid]->bGodMode)
-							pclCM->CR[serverid]->bGodMode = false;
+						pclCM->CR[serverid]->bGodMode = false;
+						pclCM->CR[serverid]->bOneKill = false;
 					}
 
 					pclCM->CR[serverid]->pclCI->clBI.uiGMMode = (UI08)gmmode;

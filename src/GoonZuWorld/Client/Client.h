@@ -2243,6 +2243,12 @@ public:
 	//---------------------------------------------------------------------------------------------
 	void DoMsg_GAMEMSG_RESPONSE_DORMANCY_TAKEOUTEQUIPITEMINBOX(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_RESPONSE_DORMANCY_REFRESHPOINTINFO(cltMsg* pclMsg, SI32 id);
+
+	// Collection System
+	void DoMsg_GAMEMSG_RESPONSE_COLLECTION_INFO(cltMsg* pclMsg, SI32 id);
+	void DoMsg_GAMEMSG_RESPONSE_COLLECTION_REGISTER(cltMsg* pclMsg, SI32 id);
+	void DoMsg_GAMEMSG_RESPONSE_COLLECTION_SETTITLE(cltMsg* pclMsg, SI32 id);
+	void DoMsg_GAMEMSG_RESPONSE_COLLECTION_TITLE_BROADCAST(cltMsg* pclMsg, SI32 id);
 	
 	//  [8/12/2009 Á¾È£_GAWIBAWIBO] 
 	void DoMsg_GAMEMSG_RESPONSE_GAWIBAWIBO_CHARGED_MONEY(cltMsg* pclMsg, SI32 id);

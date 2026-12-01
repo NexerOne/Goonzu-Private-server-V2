@@ -286,76 +286,59 @@ TCHAR* cltHorseManager::GetHorseName(SI32 horseunique)
 // 말에 대한 설명을 텍스트에 담아 리턴한다. 
 bool cltHorseManager::GetText(cltHorse* pclhorse, TCHAR* ptext, SI16 txtSize)
 {
-	if(pclhorse == NULL)return false;
+	if(pclhorse == NULL || ptext == NULL || txtSize <= 0) return false;
 	SI32 unique = pclhorse->siHorseUnique;
-	if(unique <= 0)return false;
+	if(unique <= 0 || unique >= MAX_HORSE_TYPE_INFO || pclHorseTypeInfo[unique] == NULL) return false;
 
-	TCHAR buffer[256] = TEXT("") ;
-	TCHAR buffer2[512] = TEXT("") ;
+	TCHAR buffer[256] = TEXT("");
+	TCHAR buffer2[512] = TEXT("");
 	if(pclhorse->siSex == ANIMAL_MALE)
 	{
-		TCHAR* pText = GetTxtFromMgr(596);
-		StringCchCopy(buffer, 256, pText);
+		TCHAR* pSexTxt = GetTxtFromMgr(596);
+		StringCchCopy(buffer, 256, pSexTxt ? pSexTxt : TEXT("Male"));
 	}
 	else
 	{
-		TCHAR* pText = GetTxtFromMgr(597);
-		StringCchCopy(buffer, 256, pText);
+		TCHAR* pSexTxt = GetTxtFromMgr(597);
+		StringCchCopy(buffer, 256, pSexTxt ? pSexTxt : TEXT("Female"));
 	}
 
 	cltClient* pclclient = (cltClient*)pclClient;
-	SI32 datevary = pclclient->clClientDate.GetDateVary();
+	SI32 datevary = pclclient ? pclclient->clClientDate.GetDateVary() : 0;
 
-	SI32 addstatus = 0 ;
-	if ( GetAddStatusLimitDateVary(pclhorse) > 0 && pclhorse->siStatusTicketNum > 0 &&
-		pclclient->clClientDate.GetDateVary() < GetAddStatusLimitDateVary(pclhorse) )
+	SI32 addstatus = 0;
+	if ( pclclient && GetAddStatusLimitDateVary(pclhorse) > 0 && pclhorse->siStatusTicketNum > 0 &&
+		datevary < GetAddStatusLimitDateVary(pclhorse) )
 	{
-		addstatus += MAX_HORSE_ADDSTATUS ;
-		GetAddStatusLimitDateText(pclhorse,buffer2,512);
+		addstatus += MAX_HORSE_ADDSTATUS;
+		GetAddStatusLimitDateText(pclhorse, buffer2, 512);
 	}
 
-	if(pclclient->pclHorseManager->GetLife(pclhorse, datevary) == MAX_UNLIMITEDHORSE_LIFE)
+	SI32 life = (pclclient && pclclient->pclHorseManager) ? pclclient->pclHorseManager->GetLife(pclhorse, datevary) : 0;
+	if(life == MAX_UNLIMITEDHORSE_LIFE || pclhorse->siHorseUnique == HORSEUNIQUE_MOTORCYCLE)
 	{
-		TCHAR* pText = GetTxtFromMgr(7020);
-
-		StringCchPrintf(ptext, txtSize, pText,
+		StringCchPrintf(ptext, txtSize,
+			TEXT("Name: %s\rGender: %s\rType: %s\rAge: %d years old\rSpeed: %3.2f\rStrength: %3.2f\rAgility: %3.2f\rIntelligence: %3.2f\rBonus: %d\r%s"),
 			pclhorse->szName, buffer, pclHorseTypeInfo[unique]->szSpecies,
-			pclhorse->GetAge(datevary), 
-			//pclclient->pclHorseManager->GetLife(pclhorse, datevary), 
-			pclhorse->siMoveSpeed/100.0f,
-			pclhorse->siStr/100.0f + addstatus,
-			pclhorse->siDex/100.0f + addstatus,
-			pclhorse->siMag/100.0f + addstatus,
-			pclhorse->siStatusBonus,
-			buffer2);
-	}
-	//KHY - 1111 - 오토바이 추가. - 오토파이거래시 수명(기름)은 해당사항이 없다.
-	else if(pclhorse->siHorseUnique == HORSEUNIQUE_MOTORCYCLE )
-	{		
-		TCHAR* pText = GetTxtFromMgr(9740);
-
-		StringCchPrintf(ptext, txtSize, pText,
-			pclhorse->szName, buffer, pclHorseTypeInfo[unique]->szSpecies,
-			pclhorse->GetAge(datevary), 
-			pclhorse->siMoveSpeed/100.0f,
-			pclhorse->siStr/100.0f + addstatus,
-			pclhorse->siDex/100.0f + addstatus,
-			pclhorse->siMag/100.0f + addstatus,
+			pclhorse->GetAge(datevary),
+			pclhorse->siMoveSpeed / 100.0f,
+			pclhorse->siStr / 100.0f + addstatus,
+			pclhorse->siDex / 100.0f + addstatus,
+			pclhorse->siMag / 100.0f + addstatus,
 			pclhorse->siStatusBonus,
 			buffer2);
 	}
 	else
 	{
-		TCHAR* pText = GetTxtFromMgr(2897);
-
-		StringCchPrintf(ptext, txtSize, pText,
+		StringCchPrintf(ptext, txtSize,
+			TEXT("Name: %s\rGender: %s\rType: %s\rAge: %d years old\rRemaining life: %d day\rSpeed: %3.2f\rStrength: %3.2f\rAgility: %3.2f\rIntelligence: %3.2f\rBonus: %d\r%s"),
 			pclhorse->szName, buffer, pclHorseTypeInfo[unique]->szSpecies,
-			pclhorse->GetAge(datevary), 
-			pclclient->pclHorseManager->GetLife(pclhorse, datevary), 
-			pclhorse->siMoveSpeed/100.0f,
-			pclhorse->siStr/100.0f + addstatus,
-			pclhorse->siDex/100.0f + addstatus,
-			pclhorse->siMag/100.0f + addstatus,
+			pclhorse->GetAge(datevary),
+			life,
+			pclhorse->siMoveSpeed / 100.0f,
+			pclhorse->siStr / 100.0f + addstatus,
+			pclhorse->siDex / 100.0f + addstatus,
+			pclhorse->siMag / 100.0f + addstatus,
 			pclhorse->siStatusBonus,
 			buffer2);
 	}

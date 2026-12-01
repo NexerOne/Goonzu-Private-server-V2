@@ -1179,6 +1179,32 @@
       } catch (e) { toast(e.message, false); }
     });
 
+    async function setTargetGmMode(enabled) {
+      const player = ($("gm-target-name").value || "").trim();
+      if (!player) {
+        toast("Enter or select a Target Character Name first.", false);
+        return;
+      }
+      try {
+        const res = await api("/api/admin/gm-mode", "POST", { player, enabled });
+        toast(res.message, res.ok);
+      } catch (e) { toast(e.message, false); }
+    }
+    $("btn-gm-mode-on").addEventListener("click", () => setTargetGmMode(true));
+    $("btn-gm-mode-off").addEventListener("click", () => setTargetGmMode(false));
+
+    $("btn-gm-restore-organs").addEventListener("click", async () => {
+      const player = ($("gm-target-name").value || "").trim();
+      if (!player) {
+        toast("Enter or select a Target Character Name first.", false);
+        return;
+      }
+      try {
+        const res = await api("/api/admin/restore-organs", "POST", { player });
+        toast(res.message, res.ok);
+      } catch (e) { toast(e.message, false); }
+    });
+
     $("btn-player-kick").addEventListener("click", async () => {
       try {
         const res = await api("/api/admin/player/kick", "POST", { name: $("gm-target-name").value });

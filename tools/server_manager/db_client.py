@@ -429,6 +429,67 @@ END
             return {"ok": False, "error": f"Character '{cname}' not found in GameDB"}
         return {"ok": True, "player": cname, "scope": scope, "cleared_slots": int(rows[0]["cleared"] or 0)}
 
+    def restore_character_organs(self, char_name: str) -> dict[str, Any]:
+        """Restore a character's organs to max(level), clear diseases, and reset hunger/satiety to 0."""
+        cname = char_name.strip()
+        if not cname:
+            return {"ok": False, "error": "Character name is required"}
+        game_db, err = self._require_db("game")
+        if err or not game_db:
+            return {"ok": False, "error": err or "Game database is unavailable"}
+
+        sql = """
+DECLARE @pid INT, @actual NVARCHAR(64), @lvl INT;
+SELECT TOP 1 @pid = p.PersonID, @actual = p.Name, @lvl = ISNULL(i.[Level], 1)
+FROM dbo.tbl_Person p
+LEFT JOIN dbo.tbl_IP i ON i.PersonID = p.PersonID
+WHERE p.Name = @cname;
+
+IF @pid IS NULL
+    SELECT -1 AS status_code, '' AS name, 0 AS lvl, 0 AS max_org;
+ELSE
+BEGIN
+    DECLARE @maxOrg INT = CASE WHEN 25 + (@lvl / 2) > 100 THEN 100 ELSE 25 + (@lvl / 2) END;
+    UPDATE dbo.tbl_Health
+    SET Hungry = 0,
+        InnerOrg1 = @maxOrg,
+        InnerOrg2 = @maxOrg,
+        innerOrg3 = @maxOrg,
+        innerOrg4 = @maxOrg,
+        Org1Disease = 0,
+        Org2Disease = 0,
+        Org3Disease = 0,
+        Org4Disease = 0,
+        HealthPoint = 100
+    WHERE Personid = @pid;
+
+    IF @@ROWCOUNT = 0
+    BEGIN
+        INSERT INTO dbo.tbl_Health
+            (Personid, Hungry, InnerOrg1, InnerOrg2, innerOrg3, innerOrg4,
+             Org1Disease, Org2Disease, Org3Disease, Org4Disease, HealthPoint)
+        VALUES
+            (@pid, 0, @maxOrg, @maxOrg, @maxOrg, @maxOrg, 0, 0, 0, 0, 100);
+    END
+
+    SELECT 1 AS status_code, @actual AS name, @lvl AS lvl, @maxOrg AS max_org;
+END
+"""
+        res = self._run_ps_sql(game_db, sql, {"cname": cname})
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Failed to restore character organs")}
+        rows = res.get("tables", [[]])[0]
+        if not rows or rows[0]["status_code"] == -1:
+            return {"ok": False, "error": f"Character '{cname}' not found in GameDB"}
+        row = rows[0]
+        return {
+            "ok": True,
+            "player": str(row.get("name") or cname),
+            "level": int(row.get("lvl") or 1),
+            "max_organ": int(row.get("max_org") or 25),
+            "hungry": 0,
+        }
+
     def _require_db(self, role: str) -> tuple[str | None, str | None]:
         """Return (database_name, None) if reachable and provisioned, else (None, error)."""
         health = self.get_health()

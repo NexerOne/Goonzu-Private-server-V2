@@ -50,7 +50,7 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-12-01-v6"
+MANAGER_BUILD = "2026-12-01-v7"
 
 DORMANCY_CATALOG: tuple[dict[str, Any], ...] = (
     # Welcome Boxes (SystemReward / SelectBox, 30d claim window)
@@ -695,6 +695,50 @@ def make_handler(ctx: ManagerContext):
                     )
                     res["mode"] = "offline_db"
                     res["message"] = f"Cleared {res.get('cleared_slots', 0)} slots for offline character '{raw_name}'"
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/admin/gm-mode":
+                raw_name = str(body.get("player", "")).strip()
+                if not raw_name:
+                    self._send_json({"ok": False, "error": "Character name is required"}, status=400)
+                    return
+                enabled = bool(body.get("enabled", True))
+                tok = raw_name.replace(" ", "_")
+                flag = 1 if enabled else 0
+                ok, msg = ctx.master.send_gm_order(f"/gmmode {tok} {flag}")
+                if ok:
+                    state_txt = "ENABLED" if enabled else "DISABLED"
+                    ctx.logs.append("Manager", f"GM Mode {state_txt} for '{raw_name}'", source="manager")
+                self._send_json(
+                    {"ok": ok, "player": raw_name, "enabled": enabled, "message": msg},
+                    status=200 if ok else 400,
+                )
+                return
+
+            if path == "/api/admin/restore-organs":
+                raw_name = str(body.get("player", "")).strip()
+                if not raw_name:
+                    self._send_json({"ok": False, "error": "Character name is required"}, status=400)
+                    return
+                live = read_live_telemetry() or {}
+                online_names = {str(p.get("name", "")).lower() for p in (live.get("players") or [])}
+                if raw_name.lower() in online_names:
+                    tok = raw_name.replace(" ", "_")
+                    ok, msg = ctx.master.send_gm_order(f"/restoreorgans {tok}")
+                    if ok:
+                        ctx.logs.append("Manager", f"Restored organs to max + hunger 0 for online character '{raw_name}'", source="manager")
+                    self._send_json({"ok": ok, "mode": "online", "player": raw_name, "message": msg}, status=200 if ok else 400)
+                    return
+                res = ctx.db.restore_character_organs(raw_name)
+                if res.get("ok"):
+                    ctx.logs.append(
+                        "Manager",
+                        f"Restored DB organs to {res.get('max_organ')} and hunger=0 for offline character '{raw_name}'",
+                        source="manager",
+                    )
+                    res["mode"] = "offline_db"
+                    res["message"] = f"Restored organs (max {res.get('max_organ')}) & hunger=0 for offline character '{raw_name}'"
                 self._send_json(res, status=200 if res.get("ok") else 400)
                 return
 

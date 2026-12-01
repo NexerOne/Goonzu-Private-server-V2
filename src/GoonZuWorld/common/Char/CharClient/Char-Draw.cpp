@@ -232,8 +232,22 @@ bool cltCharClient::MakeCharName(cltCharClient* pclchar)
 		cltNamingQuestUnit* pclUnit = pclClient->pclNamingQuestManager->GetQuestInfo( pclchar->pclCI->clPersonNaming.m_siSelectedIndex, pclchar->pclCI->clPersonNaming.m_siSelectedLevel );
 
 		TCHAR buf2[256] = {0,};
+		const TCHAR* pszColTitle = NULL;
+		if( IsPC(pclchar->GetCharUnique()) && pclClient->pclCollectionManager && pclchar->clCollectionInfo.siEquipTitleType >= 0 )
+		{
+			const cltCollectionTitle* pColTitle = pclClient->pclCollectionManager->GetTitle(
+				pclchar->clCollectionInfo.siEquipTitleType,
+				pclchar->clCollectionInfo.siEquipTitleIndex);
+			if( pColTitle && pColTitle->siTitleTextNum > 0 )
+				pszColTitle = GetTxtFromMgr( pColTitle->siTitleTextNum );
+		}
 
-		if( pclUnit != NULL )
+		if( pszColTitle != NULL && pszColTitle[0] != 0 )
+		{
+			StringCchPrintf( buf2, 256, TEXT("\r%s"), pszColTitle );
+			StringCchCat( buffer, 256, buf2 );
+		}
+		else if( pclUnit != NULL )
 		{
 			StringCchPrintf( buf2, 256, TEXT("\r%s"), pclUnit->GetNaming() );
 			StringCchCat( buffer, 256, buf2 );
@@ -312,6 +326,23 @@ bool cltCharClient::MakeCharName(cltCharClient* pclchar)
 		{
 			StringCchCat(buffer, 256, TEXT("\r\n"));
 			StringCchCat(buffer, 256, buffer2);
+		}
+
+		if( IsPC(pclchar->GetCharUnique()) && pclClient->pclCollectionManager && pclchar->clCollectionInfo.siEquipTitleType >= 0 )
+		{
+			const cltCollectionTitle* pColTitle = pclClient->pclCollectionManager->GetTitle(
+				pclchar->clCollectionInfo.siEquipTitleType,
+				pclchar->clCollectionInfo.siEquipTitleIndex);
+			if( pColTitle && pColTitle->siTitleTextNum > 0 )
+			{
+				TCHAR* pszColTitle = GetTxtFromMgr( pColTitle->siTitleTextNum );
+				if( pszColTitle != NULL && pszColTitle[0] != 0 )
+				{
+					TCHAR colBuf[256] = {0,};
+					StringCchPrintf( colBuf, 256, TEXT("\r%s"), pszColTitle );
+					StringCchCat( buffer, 256, colBuf );
+				}
+			}
 		}
 
 		// 길드 정보 출력

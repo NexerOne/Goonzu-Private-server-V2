@@ -425,6 +425,11 @@ public:
 
 	cltBasicAbility			clSoulGuardAdd;	// 수호정령에의한 추가 능력치
 	cltBasicAbility			clWorldChristmasTreeAdd;		// [춘기] 크리스마스 이벤트에 의한 추가 능력치
+	cltBasicAbility			clCollectionAdd;			// Collection title stat bonuses
+	SI32					siCollectionPAtk;
+	SI32					siCollectionPDef;
+	SI32					siCollectionMAtk;
+	SI32					siCollectionMDef;
 
 	bool					bSetTotalBA;	// TotalBA를 한번이라도 계산하면, true로 설정된다.
 
@@ -658,6 +663,7 @@ protected:
 	void SetPremiumPartsstatusUp(  SI32 PremiumItemUnique );
 	// [춘기] 크리스마스 이벤트 - 엔펠리스 앞에 크리스마스 트리가 건설되면 1차: +5, 2차: +10의 스테이터스 상승 효과를 준다. (09.10.20)
 	void SetWorldChristmasTreeAbility(cltCharCommon* pclchar);
+	void SetCollectionAbility(cltCharCommon* pclchar);
 
 	//-----------------------------------------------------------
 	// 능력치 산출 함수. - 공격력, 방어력, 명중률,회피율

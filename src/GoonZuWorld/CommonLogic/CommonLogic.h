@@ -203,6 +203,7 @@ class cltEventTimeManager;
 
 class CBlackWarManager;
 class cltNamingQuestManager;
+class cltCollectionManager;
 
 class CVoteStatusMgr;			// [영훈] 선거 개표
 
@@ -572,6 +573,7 @@ public:
 	cltQuestManager*			pclQuestManager;
 
 	cltNamingQuestManager*		pclNamingQuestManager;			// 네이밍 퀘스트
+	cltCollectionManager*		pclCollectionManager;			// Collection System
 
 	CBlackWarManager*			pclBlackWarManager;				// 흑의군단 전쟁이벤트( 광명 )
 	cltBlackArmyManager*		pclBlackArmyManager;			// 흑의군대 이벤트 매니저

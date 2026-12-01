@@ -54,6 +54,7 @@
 #include "../../../common/Family/Family.h"	//가족정보
 
 #include "../../../common/SoulGuard/SoulGuard.h"
+#include "../../../CommonLogic/Collection/CollectionManager.h"
 
 //시간비교를위해서 추가. 삭제예정을 위해 추가
 #include "../NLib/NUtil.h"
@@ -1041,6 +1042,7 @@ public:
 
 	bool			bGodMode;
 	bool			bOneKill;			// 원킬모드
+	cltPersonCollectionInfo		clCollectionInfo;	// Steam Collection progress & equipped title
 
 	cltCharAddStatusInfo clAddInfo;					// 특수 캐릭터에게만 존재하는 정보들 
 

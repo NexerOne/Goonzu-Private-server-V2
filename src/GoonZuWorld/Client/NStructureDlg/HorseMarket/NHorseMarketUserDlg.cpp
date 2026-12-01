@@ -163,7 +163,8 @@ void NHorseMarketUserDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerO
 				TCHAR buffer[ 256 ];
 				GMONEY price;
 
-				price = _tstoi64( GetEditText( EDITBOX_SELLPRICE ) );
+				TCHAR* pszPrice = GetEditText( EDITBOX_SELLPRICE );
+				price = pszPrice ? _tstoi64( pszPrice ) : 0;
 
 				TCHAR* pText = NULL;
 				if( price <= 0 ) {
@@ -208,7 +209,8 @@ void NHorseMarketUserDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerO
 
 				pText = GetTxtFromMgr(1762);
 
-				StringCchPrintf(buffer, 256, pText, tax);
+				int iTax = (int)min(tax, (GMONEY)2147483647LL);
+				StringCchPrintf(buffer, 256, pText, iTax);
 
 				pText = GetTxtFromMgr(1763);
 
