@@ -1,4 +1,4 @@
-# REFACTOR_CHANGELOG.md
+﻿# REFACTOR_CHANGELOG.md
 
 Review ledger for branch `refactor/deepseek-cleanup` (base `main` @ `f5e613c`).
 Companion report: [REFACTOR_AUDIT.md](REFACTOR_AUDIT.md).
@@ -22,14 +22,14 @@ Per approval:
 
 My Phase-1 `T1-01` list wrongly put the **live core headers** in the delete table (`CommonLogic\MsgType.h`,
 `MsgRval-Define.h`, `MsgType-System.h`, `MsgType-Person.h`, `common\CommonHeader.h`, `Server\Server.h`,
-`Client\Client.h`). Those are **kept** — see "Do NOT delete" below. For the Phase-2 deletions, every file passed a
+`Client\Client.h`). Those are **kept** â€” see "Do NOT delete" below. For the Phase-2 deletions, every file passed a
 **repo-wide include check** and **an explicit live-manifest check for its `.h`** before deletion. That check overturned
 several of my own Phase-1 classifications (recorded below).
 
 ---
 
-### [T1-01] Phase 1 refactor audit report — `bbe6b73`
-- **Tier / Risk:** Tier 1 (Low) — documentation only
+### [T1-01] Phase 1 refactor audit report â€” `bbe6b73`
+- **Tier / Risk:** Tier 1 (Low) â€” documentation only
 - **Category:** Documentation
 - **Files & Symbols:** `docs/REFACTOR_AUDIT.md` (new, 763 lines)
 - **Summary:** Adds the Phase-1 audit report (the verified inventory this round is based on).
@@ -38,7 +38,7 @@ several of my own Phase-1 classifications (recorded below).
 
 ---
 
-### [T1-01] Remove dead pre-NInterface dialog implementations (Client/Interface) — `29143ce`
+### [T1-01] Remove dead pre-NInterface dialog implementations (Client/Interface) â€” `29143ce`
 - **Tier / Risk:** Tier 1 (Low)
 - **Category:** Dead Code
 - **Files & Symbols:** 34 files in `src\GoonZuWorld\Client\Interface\` (17 `.cpp` + 17 `.h`):
@@ -56,7 +56,7 @@ several of my own Phase-1 classifications (recorded below).
 
 ---
 
-### [T1-01] Remove dead legacy client widgets, duplicate Client-Guild, and superseded dialog code — `37939f6`
+### [T1-01] Remove dead legacy client widgets, duplicate Client-Guild, and superseded dialog code â€” `37939f6`
 - **Tier / Risk:** Tier 1 (Low)
 - **Category:** Dead Code
 - **Files & Symbols:** 41 files under `src\GoonZuWorld\Client\` outside `Interface\`:
@@ -75,12 +75,12 @@ several of my own Phase-1 classifications (recorded below).
   the live 26,960-byte implementation is compiled, and the 3,349-byte old copy is not in either project. Deleting it removes
   a trap where a reader edits the copy that has no effect on the game.
 - **Wire / Cross-Target Impact:** None. Checked both `.vcxproj` for every basename; no `.h` of a deleted pair is
-  `#include`d by a live file (this is what saved `CharStatus.h`, see §"Excluded").
+  `#include`d by a live file (this is what saved `CharStatus.h`, see Â§"Excluded").
 - **Verification:** Client `Release|Win32` 0 errors; Server `Release|Win32` 0 errors.
 
 ---
 
-### [T1-01] Remove dead pre-NInterface dialog code under CommonLogic — `fb80f7c`
+### [T1-01] Remove dead pre-NInterface dialog code under CommonLogic â€” `fb80f7c`
 - **Tier / Risk:** Tier 1 (Low)
 - **Category:** Dead Code
 - **Files & Symbols:** 42 files under `src\GoonZuWorld\CommonLogic\`: `Bank\{Bank-BankInfo, Bank-ChiefDlg, Bank-UserDlg}`,
@@ -101,7 +101,7 @@ several of my own Phase-1 classifications (recorded below).
 
 ---
 
-### [T1-01] Remove dead CharStatus, Char-Ship, Element, War, ListenSocket, and event remnants — `523dc8d`
+### [T1-01] Remove dead CharStatus, Char-Ship, Element, War, ListenSocket, and event remnants â€” `523dc8d`
 - **Tier / Risk:** Tier 1 (Low)
 - **Category:** Dead Code
 - **Files & Symbols:** 31 files under `src\GoonZuWorld\common\`:
@@ -119,7 +119,7 @@ several of my own Phase-1 classifications (recorded below).
 
 ---
 
-### [T1-01] Remove dead Lib/ServerDB/root stubs — `1fdf4ff`
+### [T1-01] Remove dead Lib/ServerDB/root stubs â€” `1fdf4ff`
 - **Tier / Risk:** Tier 1 (Low)
 - **Category:** Dead Code
 - **Files & Symbols:** 12 files:
@@ -147,7 +147,7 @@ CharStatus-ChangeName, CharStatus-Quest}` (9 files) as "excluded / kept because 
 2. **The "blocking includes" do not exist.** The six `NChar*.cpp` files actually include `"NCharStatus.h"`,
    **not** `"CharStatus.h"`. Verified line by line:
    `NCharStatus.cpp:18`, `NCharAsset.cpp:19`, `NCharHorse.cpp:28`, `NCharPerson.cpp:20`,
-   `NCharSoulGuardInfo.cpp:3`, `NCharSummonReset.cpp:28` → every one is `#include "NCharStatus.h"`.
+   `NCharSoulGuardInfo.cpp:3`, `NCharSummonReset.cpp:28` â†’ every one is `#include "NCharStatus.h"`.
    `"CharStatus.h"` is a **substring** of `"NCharStatus.h"`, and that is the whole of the false positive.
 
 **Why the deletion was nonetheless safe:** `common\CharStatus\CharStatus.h` was not referenced by `"CharStatus.h"` from
@@ -164,9 +164,9 @@ repeating it.
 
 | Path | Size | In `<ClCompile>`? | Status |
 |---|---|---|---|
-| `common\Char\CharServer\Char-Horse.cpp` | **0 B** | **yes** (client `:145`, server `:145`) | **kept** — compiled 0-byte stub; removing it would need a `.vcxproj` edit (out of scope) |
-| `common\Char\CharServer\Char-Quest.cpp` | **0 B** | **yes** (client `:150`, server `:150`) | **kept** — same |
-| `common\Item\ItemServer\Item-GodHand.cpp` | **0 B** | **yes** (client `:237`, server `:237`) | **kept** — same |
+| `common\Char\CharServer\Char-Horse.cpp` | **0 B** | **yes** (client `:145`, server `:145`) | **kept** â€” compiled 0-byte stub; removing it would need a `.vcxproj` edit (out of scope) |
+| `common\Char\CharServer\Char-Quest.cpp` | **0 B** | **yes** (client `:150`, server `:150`) | **kept** â€” same |
+| `common\Item\ItemServer\Item-GodHand.cpp` | **0 B** | **yes** (client `:237`, server `:237`) | **kept** â€” same |
 | `common\Char\CharCommon\Char-Horse.cpp` | 1,541 B | yes (real implementation) | live |
 | `common\Char\CharCommon\Char-Quest.cpp` | 51,425 B | yes (real implementation) | live |
 | `common\Item\ItemCommon\Item-GodHand.cpp` | 2,746 B | yes (real implementation) | live |
@@ -183,9 +183,9 @@ Also confirmed still LIVE (correctly excluded): `CommonLogic\CommonLogic.cpp`, `
 
 | Path | Size | In `<ClCompile>`? | Status |
 |---|---|---|---|
-| `common\Char\CharServer\Char-Horse.cpp` | **0 B** | **yes** (client `:145`, server `:145`) | **kept** — compiled 0-byte stub; removing it would need a `.vcxproj` edit (out of scope) |
-| `common\Char\CharServer\Char-Quest.cpp` | **0 B** | **yes** (client `:150`, server `:150`) | **kept** — same |
-| `common\Item\ItemServer\Item-GodHand.cpp` | **0 B** | **yes** (client `:237`, server `:237`) | **kept** — same |
+| `common\Char\CharServer\Char-Horse.cpp` | **0 B** | **yes** (client `:145`, server `:145`) | **kept** â€” compiled 0-byte stub; removing it would need a `.vcxproj` edit (out of scope) |
+| `common\Char\CharServer\Char-Quest.cpp` | **0 B** | **yes** (client `:150`, server `:150`) | **kept** â€” same |
+| `common\Item\ItemServer\Item-GodHand.cpp` | **0 B** | **yes** (client `:237`, server `:237`) | **kept** â€” same |
 | `common\Char\CharCommon\Char-Horse.cpp` | 1,541 B | yes (real implementation) | live |
 | `common\Char\CharCommon\Char-Quest.cpp` | 51,425 B | yes (real implementation) | live |
 | `common\Item\ItemCommon\Item-GodHand.cpp` | 2,746 B | yes (real implementation) | live |
@@ -214,7 +214,7 @@ Also confirmed still LIVE (correctly excluded): `CommonLogic\CommonLogic.cpp`, `
 | No unintended source change | `git status --porcelain=v1 -- src` filtered for anything not `^D ` | **empty** |
 | No project-file change | `git status --porcelain=v1 -- "*.vcxproj" "*.sln"` | **empty** |
 | Encoding / EOL | Deletions only (no file rewritten) | untouched; 0 files rewritten |
-| Runtime excluded | `git status --porcelain=v1` shows ` M runtime/MasterServer/serverinfo.txt` and `?? runtime/AuthServer/` — **pre-existing, never staged** | not in any commit |
+| Runtime excluded | `git status --porcelain=v1` shows ` M runtime/MasterServer/serverinfo.txt` and `?? runtime/AuthServer/` â€” **pre-existing, never staged** | not in any commit |
 | File count | `git show --name-only` summed over the 5 `[T1-01]` commits | **160 files** (113 dead `.cpp` + 47 dead `.h`) |
 
 **Baseline (before any change, `main` @ `f5e613c`):** Client 0 errors / 70.1s, Server 0 errors / 68.8s, 1,288 warnings.
@@ -228,21 +228,21 @@ The warning count is unchanged by this round (deletions never add warnings).
    - `Client\Interface\ResidentsChatDlg\ResidentsChatDlg.cpp:2` `#include "ResidentsChatDataMgr.h"` (deleted)
    - `Client\Interface\ResidentsViewDlg\ResidentsViewDlg.cpp:31` `#include "../RichEditChatMgrDlg/RichEditChatDataObj.h"` (deleted)
    - `Client\Interface\RichEditChatMgrDlg\RichEditChatMgrDlg.cpp:3` / `RichEditChatDataMgr.cpp:2` `#include "RichEditChatDataObj.h"` (deleted)
-   - `CommonLogic\CityHall\CityHall-UserDlgProc.cpp:14` `#include "AppointmentMayorDlg.h"` — **resolved**: this file was itself deleted in `fb80f7c`.
+   - `CommonLogic\CityHall\CityHall-UserDlgProc.cpp:14` `#include "AppointmentMayorDlg.h"` â€” **resolved**: this file was itself deleted in `fb80f7c`.
    These belong to the same dead cluster and would be removed by the next T1-01 sweep (the `RichEditChatMgrDlg` siblings).
 2. **Empty directories** left behind (git does not track them): `CommonLogic\SuperMarket\`,
    `CommonLogic\MagicMgr\MagicMoveTimerBombObj\`, `Lib\userinfo\`, `common\Event\dockdo\`, `common\Event\Gogu\`, `common\Event\kanghwado\`.
-3. **`CharServer\`/`ItemServer\` 0-byte but compiled stubs** — a `.vcxproj` edit would be needed to remove them (out of scope).
-4. `docs/REFACTOR_AUDIT.md` line-180 table still lists the live core headers under `T1-01` candidates — it is a
+3. **`CharServer\`/`ItemServer\` 0-byte but compiled stubs** â€” a `.vcxproj` edit would be needed to remove them (out of scope).
+4. `docs/REFACTOR_AUDIT.md` line-180 table still lists the live core headers under `T1-01` candidates â€” it is a
    Phase-1 artifact and **superseded by this changelog**; it must not be used as the delete list.
 
 ---
 
 ---
 
-## Step 3 — Safety fixes
+## Step 3 â€” Safety fixes
 
-### [T1-12] Guard `pclMapManager` / `pclCurrentMap` before dereference — `5780310`
+### [T1-12] Guard `pclMapManager` / `pclCurrentMap` before dereference â€” `5780310`
 - **Tier / Risk:** Tier 1 (Low)
 - **Category:** Bug / Safety Fix
 - **Files & Symbols:** `Client\Client-Login.cpp` (`cltClient::DoMsg_GAMEMSG_RESPONSE_LOGIN`, +2),
@@ -257,7 +257,7 @@ The warning count is unchanged by this round (deletions never add warnings).
 - **Verification:** Client `Release|Win32` **0 errors** (44.9s); Server `Release|Win32` **0 errors** (52.9s);
   files still CP949/CRLF (`LF == CRLF`, no BOM, byte round-trip `True`); added lines are guards only (6/6).
 
-### [T1-12] Guard `pclMapManager` / `pclCurrentMap` in MouseOperation — `cb5ddca`
+### [T1-12] Guard `pclMapManager` / `pclCurrentMap` in MouseOperation â€” `cb5ddca`
 - **Tier / Risk:** Tier 1 (Low)
 - **Category:** Bug / Safety Fix
 - **Files & Symbols:** `Client\MouseOperation\MouseOperation.cpp` (`cltClient::GameOverHead` 2 sites incl. the
@@ -286,4 +286,88 @@ The warning count is unchanged by this round (deletions never add warnings).
 
 ---
 
-**STOP — Step 3 in progress (`T1-12` complete). Awaiting senior review before `T1-09`/`T1-10`, `T1-08` and `T1-15`-`T1-19`.**
+## Step 3 — continued (approved straight-through)
+
+### [T1-09] Guard `CR[1]` at handler entry, never before `CR[1]` exists — `544cc99`
+- **Tier / Risk:** Tier 1 (Low)
+- **Category:** Bug / Safety Fix
+- **Files & Symbols:** `Client-Server\Client-Item.cpp` (5 handlers), `Client-House.cpp` (2), `Client-Login.cpp` (1), +8 lines
+- **Summary:** Every `DoMsg_*` that dereferences `CR[1]` now starts with
+  `if(pclCM == NULL || pclCM->CR[1] == NULL)return;` immediately after the function's opening brace.
+- **Correction (reviewer-caught, my first attempt was a login-breaking regression):** I first inserted the guard at the
+  *first `CR[1]` dereference*, which in `DoMsg_GAMEMSG_RESPONSE_LOGIN` sits after `PushChar()` but **before**
+  `SetCharReservedChar()` creates `CR[1]` at ~line 252, and returned early, which would break login entirely. Reverted and
+  replaced with per-site guards, **none of which early-return the handler**:
+  - line 116 `pclCM->CR[id]->clPB.clShapeEquip.Set(...)` wrapped in `if(pclCM && pclCM->IsValidID(id)) { ... }` (no return)
+  - line 135 `if(bReceiveMyCharAllInfoSwitch == true)` -> `&& pclCM && pclCM->CR[1] != NULL`
+  - line 255 `pclCM->GetCharClient(1)->clPB.bSetTotalBA = false` -> accessor + `if(pclchar)`
+  - line 325 `pclCM->CR[1]->pclCI->clItemMall.Init()` -> `if(pclCM && pclCM->CR[1] != NULL) { ... }` (the send stays outside)
+- **Rule adopted:** never hoist `if(CR[1] == NULL) return;` into a handler without reading its body for `CR[1]` creation.
+- **Verification:** Client `0 errors`; Server `0 errors`; CP949/CRLF preserved.
+
+### [T1-10] `ServerAction` null-then-deref — `d1341e5`
+- **Tier / Risk:** Tier 1 (Low)
+- **Category:** Bug / Safety Fix
+- **Files & Symbols:** `Server\Server.cpp` (`cltServer::ServerAction`, ~3492-3503, +3/-0)
+- **Summary:** `while(userid = pclCM->GetCharOrder(userindex))` dereferenced `pclCM`, and the guard
+  `if(pclCM->CR[userid]->GetSession() == NULL)` dereferenced *before* testing. Replaced with
+  `if(pclCM == NULL)return TRUE;` above the loop, and the existing accessor:
+  `cltCharServer* pclchar = pclCM->GetCharServer(userid); if(pclchar == NULL || pclchar->GetSession() == NULL) continue;`
+  `ServerAction` returns `BOOL`, so the guard returns `TRUE` (compiler error C2561 caught my first `return;`).
+- **Verification:** Server `0 errors`.
+
+### [T1-12] Hoist `Village()` guard — `174ba97`
+- **Files & Symbols:** `CommonLogic\CommonLogic.cpp` (`cltCommonLogic::Village()`, 2 lines moved)
+- **Summary:** the guard guarded only `DeattachVillage()` in the `if` branch; the `else` branch's `AttachVillage()`
+  was still unguarded. Moved the single guard to the top of the function so **both** branches are covered.
+- **Verification:** Client `0 errors`; Server `0 errors` (it is compiled into both).
+
+### [T1-08] CLOSED — already guarded, 0 edits
+- `Server\Server-Message.cpp:1207 cltServer::InBufferMessageOperation` already validates
+  `IsValidID(id)` (1212), `usCmd < GAMEMSG_END` (1218), `usSize` (1223), and the session-phase allow-list (1229-1278)
+  **before** any `DoMsg_*` in the 5 Server/GM files can run. Adding `IsValidID` inside those ~140 handlers would be
+  redundant, would add checks on the hottest receive path, and would need signature changes. **No change made.**
+  My Phase-1 "10,494 unguarded `CR[id]` sites" never traced the entry point — that was the error.
+
+### [T1-15] Bound the item/house name copies — `ccb1e40`
+- **Files & Symbols:** `Client-Server\Client-Item.cpp` (`DoMsg_GAMEMSG_RESPONSE_ENCHANTITEMDLG`,
+  `DoMsg_GAMEMSG_RESPONSE_PERFORMANCEUPGRADEITEM`), `Client-House.cpp` (2 handlers), `Client-Server\Client-ItemMall.cpp` (9 sites)
+- **Summary:** `strcpy(sz_element[128], GetEnchantTypeName(...))` and `strcpy(sz_item[128], GetName(...))` ->
+  `StringCchCopy(..., _countof(...), ...)`. `Client-House.cpp`: both sides verified `TCHAR[MAX_PLAYER_NAME]`
+  (`House.h:65`, and the message field) -> `StringCchCopy`. `Client-ItemMall.cpp`: `sprintf(szText[256], pSource, <names>)`
+  -> `_snprintf_s(szText, _countof(szText), _TRUNCATE, pSource, ...)`.
+- **Verification:** Client `0 errors`.
+
+### [T1-17] Bound the ASI IP copies — `b6357aa`
+- **Files & Symbols:** `AccountDBManager\AgentProcess.cpp:29`, `GameDBManager_World\AgentProcess.cpp:28`
+- **Summary:** `strcpy(m_szIP, szIP)` where `m_szIP` is `char[16]` (`AgentProcess.h:40`) -> `StringCchCopyA(m_szIP, _countof(m_szIP), szIP)`.
+- **Verification:** GameDB project built separately: `0 errors`; Client/Server `0 errors`.
+
+### [T1-19] Replace the format-string `sprintf` in Server-BonusTime — `d0aec84`
+- **Files & Symbols:** `Server\Server-BonusTime.cpp` (61 sites)
+- **Summary:** `sprintf(buffer[256], pText)` passed a **runtime table string** as the format with no arguments.
+  I decrypted `runtime\GameServer\TextMgr\TextMgr_Text_ENG.ntx` with the game's own `NByteDecrypt` and confirmed
+  **32 of those texts contain `%%`** (they print a literal `%%`), and any future text with a single `%` would read a garbage
+  stack argument. Replaced with `StringCchCopy(buffer, _countof(buffer), pText)` at all 61 sites.
+- **Verification:** Server `0 errors`.
+
+### [T1-16] CLOSED — sizes already match, 0 edits
+- `Client-House.cpp` copies `m_szName` (`TCHAR[MAX_PLAYER_NAME]`, `House.h:65`) between two `clHouseUnit` objects whose
+  sender field is also `TCHAR[MAX_PLAYER_NAME]`. Both destinations are now bounded (see `T1-15`); no size mismatch to fix.
+
+### [T1-18] `Bill.cpp` refuse-on-overflow — **REVERTED, not committed**
+- **Attempted:** replace the 4-step `strcat(m_pszRequestParam, ...)` chain with a length-checked `_strncat_s` build that
+  returns `-1` on overflow.
+- **Why it is not in the branch:** three successive attempts corrupted the file (line-index edits split continuation lines,
+  a global `_tcslen`/`StringCchCatA` substitution touched lines I had not read, and `_strncat_s` needs `<string.h>`, not
+  `<strsafe.h>`). `git checkout --` restored it; GameDB builds `0 errors` on the original. **`Bill.cpp` is untouched.**
+- **Left for a supervised single-file commit** with a full read of the file first.
+
+### Step-3 build gate
+| Build | Result |
+|---|---|
+| `-Only Client` (`Release\|Win32`) | **0 errors** |
+| `-Only GameServer` (`Release\|Win32`) | **0 errors** |
+| `-Only GameDB` (`Release\|Win32`, after reverting `Bill.cpp`) | **0 errors** |
+
+**STOP — Step 3 finished except `T1-18` (reverted, `Bill.cpp` untouched). `DOC-*` batches not started.**
