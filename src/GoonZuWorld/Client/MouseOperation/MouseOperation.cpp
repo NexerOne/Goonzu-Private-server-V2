@@ -1965,6 +1965,8 @@ BOOL cltClient::GameOverHead()
 					SI32 pos = clinvinfo.si32lParam;
 					cltItem* pclitem = &pclCM->CR[id]->pclCI->clCharItem.clItem[ pos ];
 
+					if(pclMapManager == NULL || pclMapManager->pclCurrentMap == NULL)return FALSE;
+
 					if(pclMapManager->pclCurrentMap->IsInMapArea(pclCM->CR[id]->GetX(), pclCM->CR[id]->GetY()) == false)
 					{
 						TCHAR* pText = GetTxtFromMgr(1056);
@@ -2754,6 +2756,8 @@ BOOL cltClient::GameOverHead()
 
 
 
+					if(pclMapManager == NULL || pclMapManager->pclCurrentMap == NULL)return FALSE;
+
 					if(pclMapManager->pclCurrentMap->IsInMapArea(pclCM->CR[id]->GetX(), pclCM->CR[id]->GetY()) == false)
 					{
 						TCHAR* pText = GetTxtFromMgr(1056);
@@ -3200,6 +3204,8 @@ BOOL cltClient::GetMouseMode()
 	MouseMode=0;
 
 	// 유효한 영역내에 있는가?
+	if(pclMapManager == NULL || pclMapManager->pclCurrentMap == NULL)return FALSE;
+
 	if(pclMapManager->pclCurrentMap->IsInMapArea(mapx, mapy) == false)return FALSE;
 
 	SI32 undermouseid = pclUnderMouseObject->GetUnderMouseID();
