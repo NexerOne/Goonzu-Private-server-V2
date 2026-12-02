@@ -4598,7 +4598,32 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 				}
 				break;
 			default:
-				return false;
+				{
+					SI32 foundUnique = pclClient->pclHorseManager ? pclClient->pclHorseManager->FindHorseUniqueFromItemUnique(clitem.siUnique) : 0;
+					if (foundUnique > 0 && foundUnique < MAX_HORSE_TYPE_INFO && pclClient->pclHorseManager->pclHorseTypeInfo[foundUnique] != NULL)
+					{
+						cltHorseTypeInfo* pclHorseInfo = pclClient->pclHorseManager->pclHorseTypeInfo[foundUnique];
+						horseunique = foundUnique;
+						const TCHAR* pszSpecies = pclHorseInfo->szSpecies;
+						if ((pszSpecies == NULL || pszSpecies[0] == 0) && pclItemManager)
+							pszSpecies = pclItemManager->GetName(clitem.siUnique);
+						if (pszSpecies == NULL || pszSpecies[0] == 0)
+							pszSpecies = TEXT("Mount");
+						StringCchCopy(horsename, 128, pszSpecies);
+
+						speed = pclClient->pclHorseManager->GetBeginSpeed(foundUnique);
+						if (speed <= 0) speed = pclClient->pclHorseManager->GetFullSpeed(foundUnique);
+						speed = min(max(speed, 1000), 3000);
+						sistr = min(max(pclClient->pclHorseManager->GetBeginStr(foundUnique), 0), 32000);
+						sidex = min(max(pclClient->pclHorseManager->GetBeginDex(foundUnique), 0), 32000);
+						simag = min(max(pclClient->pclHorseManager->GetBeginMag(foundUnique), 0), 32000);
+					}
+					else
+					{
+						return false;
+					}
+				}
+				break;
 			}
 
 			//------------------------------

@@ -980,3 +980,103 @@ SELECT 1 AS status_code, @idnum AS idnum,
             "dormancy_state": bool(row["state"]),
             "dormancy_points": int(row["points"]),
         }
+
+    def get_character_skills(self, char_name: str) -> dict[str, Any]:
+        """Return a character's tbl_Skill rows (SkillUnique, SkillLevel, SkillExp) from GameDB."""
+        cname = char_name.strip()
+        if not cname:
+            return {"ok": False, "error": "Character name is required"}
+        game_db, err = self._require_db("game")
+        if err or not game_db:
+            return {"ok": False, "error": err or "Game database is unavailable"}
+
+        sql = """
+SET NOCOUNT ON;
+DECLARE @pid INT = (SELECT TOP 1 PersonID FROM dbo.tbl_Person WHERE Name = @cname);
+IF @pid IS NULL
+    SELECT -1 AS status_code, 0 AS pid;
+ELSE
+    SELECT 1 AS status_code, @pid AS pid;
+
+IF @pid IS NOT NULL
+    SELECT SkillUnique, SkillLevel, SkillExp
+    FROM dbo.tbl_Skill
+    WHERE PersonID = @pid
+    ORDER BY SkillUnique ASC;
+"""
+        res = self._run_ps_sql(game_db, sql, {"cname": cname})
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Failed loading character skills")}
+        tables = res.get("tables", [])
+        head = (tables[0] or [{}])[0] if tables else {}
+        if int(head.get("status_code", -1)) == -1:
+            return {"ok": False, "error": f"Character '{cname}' not found in GameDB"}
+        skill_rows = tables[1] if len(tables) > 1 else []
+        return {
+            "ok": True,
+            "player": cname,
+            "person_id": int(head.get("pid", 0)),
+            "skills": [
+                {
+                    "skill_unique": int(r.get("SkillUnique", 0)),
+                    "skill_level": int(r.get("SkillLevel", 0)),
+                    "skill_exp": int(r.get("SkillExp", 0)),
+                }
+                for r in skill_rows
+            ],
+        }
+
+    def add_character_skill_exp(self, char_name: str, skill_unique: int, amount: int) -> dict[str, Any]:
+        """Atomically increment (or insert) tbl_Skill.SkillExp for an offline character."""
+        cname = char_name.strip()
+        if not cname:
+            return {"ok": False, "error": "Character name is required"}
+        if skill_unique < 1 or skill_unique > 255:
+            return {"ok": False, "error": "skill_unique must be between 1 and 255"}
+        if amount <= 0:
+            return {"ok": False, "error": "amount must be a positive integer"}
+        game_db, err = self._require_db("game")
+        if err or not game_db:
+            return {"ok": False, "error": err or "Game database is unavailable"}
+
+        sql = """
+SET NOCOUNT ON;
+DECLARE @pid INT = (SELECT TOP 1 PersonID FROM dbo.tbl_Person WHERE Name = @cname);
+IF @pid IS NULL
+BEGIN
+    SELECT -1 AS status_code, 0 AS old_exp, 0 AS new_exp, 0 AS skill_level;
+    RETURN;
+END
+
+DECLARE @oldExp INT = 0, @newExp INT = 0, @lvl INT = 0;
+BEGIN TRAN;
+IF EXISTS (SELECT 1 FROM dbo.tbl_Skill WITH (UPDLOCK, HOLDLOCK) WHERE PersonID = @pid AND SkillUnique = @su)
+BEGIN
+    SELECT @oldExp = SkillExp, @lvl = SkillLevel FROM dbo.tbl_Skill WHERE PersonID = @pid AND SkillUnique = @su;
+    SET @newExp = @oldExp + @amt;
+    UPDATE dbo.tbl_Skill SET SkillExp = @newExp WHERE PersonID = @pid AND SkillUnique = @su;
+END
+ELSE
+BEGIN
+    SET @newExp = @amt;
+    INSERT INTO dbo.tbl_Skill (PersonID, SkillUnique, SkillLevel, SkillExp) VALUES (@pid, @su, 0, @amt);
+END
+COMMIT TRAN;
+
+SELECT 1 AS status_code, @oldExp AS old_exp, @newExp AS new_exp, @lvl AS skill_level;
+"""
+        res = self._run_ps_sql(game_db, sql, {"cname": cname, "su": int(skill_unique), "amt": int(amount)})
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error", "Failed updating character skill EXP")}
+        row = (res.get("tables", [[]])[0] or [{}])[0]
+        if int(row.get("status_code", -1)) == -1:
+            return {"ok": False, "error": f"Character '{cname}' not found in GameDB"}
+        return {
+            "ok": True,
+            "player": cname,
+            "skill_unique": int(skill_unique),
+            "added": int(amount),
+            "old_exp": int(row.get("old_exp", 0)),
+            "new_exp": int(row.get("new_exp", 0)),
+            "skill_level": int(row.get("skill_level", 0)),
+        }

@@ -509,9 +509,108 @@ class NpcShopManager:
         }
 
 
+SKILL_DEFS: tuple[tuple[int, str, str, int, int, str], ...] = (
+    # (unique, code, category, text_id, max_base_level, fallback_name)
+    (16, "USESWORD1", "Weapon Mastery", 2865, 30, "Sword"),
+    (17, "USESPEAR1", "Weapon Mastery", 2866, 30, "Spear"),
+    (19, "USEAXE1", "Weapon Mastery", 2867, 30, "Axe"),
+    (21, "USESTAFF1", "Weapon Mastery", 2868, 30, "Cane"),
+    (18, "USEBOW1", "Weapon Mastery", 2869, 30, "Bow"),
+    (20, "USEGUN1", "Weapon Mastery", 2870, 30, "Gun"),
+    (5, "MAKESWORD1", "Weapon Crafting", 2854, 30, "Sword Manufacturing Skill"),
+    (6, "MAKESPEAR1", "Weapon Crafting", 2855, 30, "Spear Manufacturing Skill"),
+    (7, "MAKEAXE1", "Weapon Crafting", 2856, 30, "Axe Manufacturing Skill"),
+    (8, "MAKESTAFF1", "Weapon Crafting", 2857, 30, "Cane Manufacturing Skill"),
+    (9, "MAKEBOW1", "Weapon Crafting", 2858, 30, "Bow Manufacturing Skill"),
+    (10, "MAKEGUN1", "Weapon Crafting", 2859, 30, "Gun Manufacturing Skill"),
+    (3, "MAKEARMOUR1", "Armor Crafting", 2852, 30, "Armor Manufacturing Skill"),
+    (4, "MAKEHELMET1", "Armor Crafting", 2853, 30, "Helmet Manufacturing Skill"),
+    (12, "MAKEBELT1", "Armor Crafting", 2862, 30, "Belt Manufacturing Skill"),
+    (11, "MAKESHOES", "Armor Crafting", 2861, 30, "Shoes Manufacturing Skill"),
+    (1, "MAKEMED", "Production & Tools", 2851, 30, "Prescription Skill"),
+    (2, "MAKEFOOD", "Production & Tools", 2842, 30, "Cooking Skill"),
+    (27, "MAKEIRON1", "Production & Tools", 2871, 30, "Ironware Manufacturing Skill"),
+    (54, "MAKETOOL1", "Production & Tools", 5774, 30, "Tool manufacturing technique"),
+    (23, "FISH", "Gathering", 2881, 20, "Fishing Skill"),
+    (34, "FARM", "Gathering", 2883, 30, "Farming Skill"),
+    (35, "MINE", "Gathering", 2884, 30, "Mining Skill"),
+    (116, "MAKEAVATAR_DRESS", "Clothing Crafting", 10317, 30, "Clothes Manufacturing Skill"),
+    (117, "MAKEAVATAR_HAT", "Clothing Crafting", 10318, 30, "Hat Manufacturing Skill"),
+    (118, "MAKEAVATAR_MANTLE", "Clothing Crafting", 10319, 30, "Cloak Manufacturing Skill"),
+    (119, "MAKEAVATAR_RING", "Accessory Crafting", 10320, 30, "Ring Manufacturing Skill"),
+    (120, "MAKEAVATAR_NECK", "Accessory Crafting", 10321, 30, "Necklace Manufacturing Skill"),
+    (31, "CAPTURE", "Other Skills", 2877, 30, "Capture Skill"),
+    (22, "SUMMON", "Other Skills", 2878, 30, "Summon Skill"),
+    (26, "HORSETRAINING1", "Other Skills", 2876, 30, "Horse Training Skill"),
+)
+
+
+def _load_text_mgr_eng() -> dict[int, str]:
+    candidates = [
+        RUNTIME_DIR / "GameServer" / "TextMgr" / "TextMgr_Text_ENG.ntx",
+        REPO_ROOT.parent / "Luminary_Client" / "TextMgr" / "TextMgr_Text_ENG.ntx",
+    ]
+    names: dict[int, str] = {}
+    for p in candidates:
+        if not p.is_file():
+            continue
+        try:
+            txt = decode_luminary_text(p.read_bytes())
+        except Exception:
+            continue
+        for line in txt.splitlines():
+            parts = line.split("\t", 1)
+            if len(parts) == 2 and parts[0].strip().isdigit():
+                val = parts[1].strip()
+                if val:
+                    names[int(parts[0].strip())] = val
+        if names:
+            return names
+    return names
+
+
+class SkillCatalog:
+    """Catalog of all Luminary skills resolved against TextMgr_Text_ENG.ntx."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._skills: list[dict[str, Any]] = []
+        self._by_unique: dict[int, dict[str, Any]] = {}
+
+    def ensure_loaded(self, force: bool = False) -> None:
+        with self._lock:
+            if self._skills and not force:
+                return
+            tmap = _load_text_mgr_eng()
+            skills: list[dict[str, Any]] = []
+            by_u: dict[int, dict[str, Any]] = {}
+            for uid, code, cat, text_id, max_lvl, fallback in SKILL_DEFS:
+                entry = {
+                    "unique": uid,
+                    "code": code,
+                    "category": cat,
+                    "text_id": text_id,
+                    "max_base_level": max_lvl,
+                    "name": tmap.get(text_id, fallback),
+                }
+                skills.append(entry)
+                by_u[uid] = entry
+            self._skills = skills
+            self._by_unique = by_u
+
+    def list_skills(self) -> list[dict[str, Any]]:
+        self.ensure_loaded()
+        return list(self._skills)
+
+    def get(self, unique: int) -> dict[str, Any] | None:
+        self.ensure_loaded()
+        return self._by_unique.get(unique)
+
+
 class GameDataService:
-    """Facade combining searchable ItemCatalog and NpcShopManager."""
+    """Facade combining searchable ItemCatalog, NpcShopManager, and SkillCatalog."""
 
     def __init__(self) -> None:
         self.items = ItemCatalog()
         self.shops = NpcShopManager(self.items)
+        self.skills = SkillCatalog()

@@ -654,15 +654,13 @@ void cltParametaBox::SetPhysicalAttackDemage(cltCharCommon* pclchar, cltItem* pc
 	SI16	siFireHatchMinDmg = 0;
 	SI16	siFireHatchMaxDmg = 0;
 
-	if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE))
+	if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE) && pclClient->pclHorseManager)
 	{
-		if(pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_FIREHATCH ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_WHITETIGER ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_BAPHOMET ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_SASURI)
+		SI32 siHorseAtk = pclClient->pclHorseManager->GetAddPhyAtk(pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique);
+		if(siHorseAtk > 0)
 		{
-			siFireHatchMinDmg = 100;
-			siFireHatchMaxDmg = 100;
+			siFireHatchMinDmg = (SI16)siHorseAtk;
+			siFireHatchMaxDmg = (SI16)siHorseAtk;
 		}
 	}
 
@@ -1447,15 +1445,13 @@ void cltParametaBox::SetMagicalAttackDemage(cltCharCommon* pclchar, cltItem* pcl
 	// [춘기] 백호를 타고 있을 경우 마법 공격력 + 100을 해준다. (09.05.15)
 	// [춘기] 바포메트를 타고 있을 경우 마법 공격력 + 100을 해준다. (09.07.30)
 	// [기형] 사수리를 타고 있을 경우 마법 공격력 + 100을 해준다. (09.12.31)
-	if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE))
+	if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE) && pclClient->pclHorseManager)
 	{
-		if(pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_FIREHATCH ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_WHITETIGER ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_BAPHOMET ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_SASURI)
+		SI32 siHorseMagAtk = pclClient->pclHorseManager->GetAddMagAtk(pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique);
+		if(siHorseMagAtk > 0)
 		{
-			minDmg += 100;
-			maxDmg += 100;
+			minDmg += (SI16)siHorseMagAtk;
+			maxDmg += (SI16)siHorseMagAtk;
 		}
 	}	
 
@@ -6140,15 +6136,13 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 		// [춘기] 백호를 타고 있을 경우 공격력 + 100을 해준다. (09.05.15)
 		// [춘기] 바포메트를 타고 있을 경우 공격력 + 100을 해준다. (09.07.30)
 		// [기형] 사수리를 타고 있을 경우 공격력 + 100을 해준다. (09.12.31)
-		if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE))
+		if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE) && pclClient->pclHorseManager)
 		{
-			if( pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_FIREHATCH || 
-				pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_WHITETIGER ||
-				pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_BAPHOMET ||
-				pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_SASURI)
+			SI32 siHorseAtk = pclClient->pclHorseManager->GetAddPhyAtk(pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique);
+			if(siHorseAtk > 0)
 			{
-				TotalMinDamage += 100;
-				TotalMaxDamage += 100;
+				TotalMinDamage += siHorseAtk;
+				TotalMaxDamage += siHorseAtk;
 			}
 		}
 

@@ -155,6 +155,7 @@ void CBoxItemSet::ClearBoxItemUnit( void )
 		{
 			delete m_pclVecBoxItemUnit->GetData(uiIndex);
 		}
+		m_pclVecBoxItemUnit->RemoveAll();
 	}
 }
 
@@ -171,11 +172,26 @@ CBoxItemUnit* CBoxItemSet::GetRandItem( void )
 		return NULL;
 	}
 
-	SI32 siGetItemRandValue		= rand() % Const_Max_BoxItemMgr_Probability;
+	UI32 uiMaxCount				= m_pclVecBoxItemUnit->GetCount();
+	if ( 0 == uiMaxCount )
+	{
+		return NULL;
+	}
+
+	SI32 siTotalProb			= 0;
+	for ( UI32 uiIndex=0; uiIndex<uiMaxCount; uiIndex++ )
+	{
+		siTotalProb += m_pclVecBoxItemUnit->GetData(uiIndex)->GetProbability();
+	}
+	if ( siTotalProb <= 0 )
+	{
+		return m_pclVecBoxItemUnit->GetData( 0 );
+	}
+
+	SI32 siGetItemRandValue		= rand() % siTotalProb;
 	SI32 siNowValue				= 0;
 	SI32 siProbility			= 0;
 
-	UI32 uiMaxCount				= m_pclVecBoxItemUnit->GetCount();
 	for ( UI32 uiIndex=0; uiIndex<uiMaxCount; uiIndex++ )
 	{
 		siProbility = m_pclVecBoxItemUnit->GetData(uiIndex)->GetProbability();
@@ -217,6 +233,8 @@ void CBoxItemSet::AddBoxItemUnit( UI16 uiItemUnique, UI16 uiMinNum, UI16 uiMaxNu
 ************************************************************************************************************************/
 BOOL CBoxItemSet::LoadBoxItemSet( TCHAR* const szFileName )
 {
+	ClearBoxItemUnit();
+
 	NDataLoader	dataloader;
 	BOOL		bLoadFile	= FALSE;
 
@@ -231,7 +249,6 @@ BOOL CBoxItemSet::LoadBoxItemSet( TCHAR* const szFileName )
 
 	if (!bLoadFile)
 	{
-		MsgBox(TEXT("Error"), TEXT("LoadError:[%s]"), szFileName);
 		return FALSE;
 	}
 
@@ -279,9 +296,8 @@ BOOL CBoxItemSet::LoadBoxItemSet( TCHAR* const szFileName )
 	// 더이상 넣을 것이 없음
 	m_pclVecBoxItemUnit->Resize();
 
-	if ( Const_Max_BoxItemMgr_Probability != siTotalProb )
+	if ( siTotalProb <= 0 )
 	{
-		MsgBox(TEXT("Error"), TEXT("Probility Over Max[%d]/Now[%d], File[%s]"), Const_Max_BoxItemMgr_Probability, siTotalProb, szFileName);
 		return FALSE;
 	}
 
@@ -620,6 +636,24 @@ BOOL CBoxItemMgr::IsInBoxItemCanNotice( const SI32 siBoxItemUnique, const SI32 s
 	}
 
 	return pclBoxItemSet->IsItemCanNotice( siInItemUnique );
+}
+
+BOOL CBoxItemMgr::Reload( void )
+{
+	m_clMapBoxItemSet.RemoveAll();
+	m_mapSelectBox.clear();
+
+	if ( !LoadBoxItemInfo() )
+	{
+		return FALSE;
+	}
+
+	if ( pclClient && GAMEMODE_SERVER == pclClient->GameMode )
+	{
+		LoadAllBoxItemSet();
+	}
+
+	return TRUE;
 }
 
 BOOL CBoxItemMgr::HasBoxDropTable( const SI32 siBoxItemUnique )

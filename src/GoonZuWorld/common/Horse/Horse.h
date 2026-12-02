@@ -14,7 +14,7 @@ class cltServer;
 #define ANIMAL_MALE				0
 #define ANIMAL_FEMALE			1
 
-#define MAX_HORSE_TYPE_INFO		40
+#define MAX_HORSE_TYPE_INFO		128
 
 
 // 말의 유니크는 horse.txt 데이터와 일치되어야 한다
@@ -373,6 +373,21 @@ public:
 	SI32 siServiceArea;
 	bool bNotTrade;
 
+	// Data-driven fields loaded from Data/HorseTypeInfo.txt
+	SI32 siItemUnique;
+	SI32 siFlyHeight;
+	SI32 siAddPhyAtk;
+	SI32 siAddMagAtk;
+	SI32 siBeginSpeed;
+	SI32 siBeginStr;
+	SI32 siBeginDex;
+	SI32 siBeginMag;
+	SI32 siMaxSpeed;
+	SI32 siMaxStr;
+	SI32 siMaxDex;
+	SI32 siMaxMag;
+	SI32 siMaxLife;
+
 	cltHorseTypeInfo(SI32 unique, TCHAR* pcode, TCHAR* pspecies, SI32 kind, SI32 ServiceArea, bool NotTrade);
 	~cltHorseTypeInfo();
 
@@ -402,6 +417,19 @@ public:
 	// 말의 유니크를 근거로 말의 이름을 구한다. 
 	TCHAR* GetHorseName(SI32 horseunique);
 	
+	BOOL LoadHorseTypeInfo();
+	SI32 FindHorseUniqueFromItemUnique(SI32 itemUnique);
+
+	SI32 GetBeginStr(SI32 unique);
+	SI32 GetBeginDex(SI32 unique);
+	SI32 GetBeginMag(SI32 unique);
+	SI32 GetBeginSpeed(SI32 unique);
+
+	SI32 GetAddPhyAtk(SI32 unique);
+	SI32 GetAddMagAtk(SI32 unique);
+	SI32 GetFlyHeight(SI32 unique);
+	bool IsNotTrade(SI32 unique);
+
 	SI32 GetFullStr(SI32 unique);
 	SI32 GetFullDex(SI32 unique);
 	SI32 GetFullMag(SI32 unique);

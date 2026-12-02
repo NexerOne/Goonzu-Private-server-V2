@@ -728,9 +728,6 @@ void CALLBACK CNCollectionSubDlg::CollectionSubDlgProc(UINT nEvent, int nControl
 				SI16 colIndex = (SI16)pList->GetParam(sel, 0);
 				SI16 colType = (SI16)pList->GetParam(sel, 1);
 				SelectPreviewEntry(colType, colIndex);
-				cltGameMsgRequest_CollectionRegister req(colType, colIndex);
-				cltMsg clMsg(GAMEMSG_REQUEST_COLLECTION_REGISTER, sizeof(req), (BYTE*)&req);
-				pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
 			}
 		}
 		break;
@@ -918,9 +915,23 @@ void CALLBACK CNCollectionTitleDlg::CollectionTitleDlgProc(UINT nEvent, int nCon
 	}
 }
 
+void CALLBACK CNCollectionNoticeDlg::StaticCollectionNoticeDlgProc(CControllerMgr* pControllerMgr, UINT nEvent, int nControlID, CControllerObj* pControl)
+{
+	CNCollectionNoticeDlg* pThis = (CNCollectionNoticeDlg*)pControllerMgr;
+	if (pThis && nControlID == COMMON_DIALOG_CLOSEBUTTON)
+	{
+		pThis->m_dwShowTick = 0;
+		pThis->Show(false);
+	}
+}
+
 CNCollectionNoticeDlg::CNCollectionNoticeDlg()
 {
 	m_dwShowTick = 0;
+	m_siItemUnique = 0;
+	m_siColType = -1;
+	m_siColIndex = -1;
+	ZeroMemory(&m_sprFlag, sizeof(m_sprFlag));
 	Initialize();
 }
 
@@ -931,6 +942,11 @@ CNCollectionNoticeDlg::~CNCollectionNoticeDlg()
 
 void CNCollectionNoticeDlg::Destroy()
 {
+	if (m_sprFlag.pImage)
+	{
+		GP.FreeSpr(m_sprFlag);
+		ZeroMemory(&m_sprFlag, sizeof(m_sprFlag));
+	}
 }
 
 void CNCollectionNoticeDlg::Create()
@@ -939,18 +955,63 @@ void CNCollectionNoticeDlg::Create()
 
 	CInterfaceFile file;
 	if (!file.LoadFile(TEXT("NInterface/Data/NCollection/DLG_NCollectionNotice.ddf"))) return;
-	file.CreatePopupDialog(this, NCOLLECTION_NOTICE_DLG, TEXT("dialog_collectionnotice"), NULL);
+	file.CreatePopupDialog(this, NCOLLECTION_NOTICE_DLG, TEXT("dialog_collectionnotice"), StaticCollectionNoticeDlgProc);
 
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(STATIC, CTRL_STATIC_TITLE, this), CTRL_STATIC_TITLE, TEXT("statictext_title"));
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(STATIC, CTRL_STATIC_EXPLAIN, this), CTRL_STATIC_EXPLAIN, TEXT("statictext_explain"));
+
+	cltClient* pclclient = (cltClient*)pclClient;
+	if (pclclient)
+	{
+		SI16 cx = (SI16)(MAP_TILE_XSIZE + max(0, (pclclient->GetScreenXSize() - 316) / 2));
+		SI16 cy = (SI16)(MAP_TILE_YSIZE + max(0, (pclclient->GetScreenYSize() - 288) / 3));
+		SetDialogPos(cx, cy, 316, 288);
+	}
+
+	CStatic* pT = m_InterfaceFactory.GetStatic(CTRL_STATIC_TITLE);
+	if (pT)
+	{
+		pT->MoveControl(33, 46);
+		pT->SetSurfaceWidth(250);
+		pT->SetSurfaceHeight(30);
+		pT->SetTextPrintOption(DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+		pT->SetFontWeight(FW_BOLD);
+		pT->SetFontHeight(15);
+		pT->SetFontColor(RGB(70, 30, 0));
+	}
+
+	CStatic* pE = m_InterfaceFactory.GetStatic(CTRL_STATIC_EXPLAIN);
+	if (pE)
+	{
+		pE->MoveControl(22, 206);
+		pE->SetSurfaceWidth(272);
+		pE->SetSurfaceHeight(62);
+		pE->SetTextPrintOption(DT_CENTER | DT_VCENTER | DT_WORDBREAK);
+		pE->SetFontHeight(13);
+		pE->SetFontColor(RGB(45, 32, 18));
+	}
+
+	GP.LoadSprFromFile(TEXT("ninterface/image/image_50x50_collection_flag_00.spr"), &m_sprFlag);
 
 	SetActionTimer(500);
 	SetTimerOnOff(true);
 	Show(false);
 }
 
-void CNCollectionNoticeDlg::ShowNotice(const TCHAR* pszTitle, const TCHAR* pszExplain)
+void CNCollectionNoticeDlg::ShowNotice(const TCHAR* pszTitle, const TCHAR* pszExplain, SI32 siItemUnique, SI16 siColType, SI16 siColIndex)
 {
+	m_siItemUnique = siItemUnique;
+	m_siColType = siColType;
+	m_siColIndex = siColIndex;
+
+	cltClient* pclclient = (cltClient*)pclClient;
+	if (pclclient)
+	{
+		SI16 cx = (SI16)(MAP_TILE_XSIZE + max(0, (pclclient->GetScreenXSize() - 316) / 2));
+		SI16 cy = (SI16)(MAP_TILE_YSIZE + max(0, (pclclient->GetScreenYSize() - 288) / 3));
+		SetDialogPos(cx, cy, 316, 288);
+	}
+
 	CStatic* pT = m_InterfaceFactory.GetStatic(CTRL_STATIC_TITLE);
 	CStatic* pE = m_InterfaceFactory.GetStatic(CTRL_STATIC_EXPLAIN);
 	if (pT && pszTitle) pT->SetText((TCHAR*)pszTitle);
@@ -959,9 +1020,40 @@ void CNCollectionNoticeDlg::ShowNotice(const TCHAR* pszTitle, const TCHAR* pszEx
 	Show(true);
 }
 
+void CNCollectionNoticeDlg::DrawDialogLast(SI32 ScreenRX, SI32 ScreenRY)
+{
+	if (!IsShow() || !pclClient) return;
+
+	SI32 cx = GetX() + ScreenRX + 158;
+	SI32 cy = GetY() + ScreenRY + 144;
+	bool bDrawn = false;
+
+	if (m_siItemUnique > 0 && pclClient->pclItemManager)
+	{
+		SI32 gImgIdx = -1, gFont = -1;
+		if (pclClient->pclItemManager->GetItemGImageFileIndexAndFont(m_siItemUnique, &gImgIdx, &gFont))
+		{
+			TSpr* pItemSpr = pclClient->GetGlobalSpr(gImgIdx);
+			if (pItemSpr)
+			{
+				GP.PutSpr(pItemSpr, cx - pItemSpr->GetXSize() / 2, cy - pItemSpr->GetYSize() / 2, gFont);
+				bDrawn = true;
+			}
+		}
+	}
+
+	if (!bDrawn && m_sprFlag.pImage != NULL && m_sprFlag.GetImageNum() > 0)
+	{
+		SI32 frame = 0;
+		if (m_siColType >= 0)
+			frame = min((SI32)m_siColType, m_sprFlag.GetImageNum() - 1);
+		GP.PutSpr(&m_sprFlag, cx - m_sprFlag.GetXSize() / 2, cy - m_sprFlag.GetYSize() / 2, frame);
+	}
+}
+
 void CNCollectionNoticeDlg::Action()
 {
-	if (IsShow() && m_dwShowTick > 0 && (GetTickCount() - m_dwShowTick) >= 4000)
+	if (IsShow() && m_dwShowTick > 0 && (GetTickCount() - m_dwShowTick) >= 4500)
 	{
 		m_dwShowTick = 0;
 		Show(false);

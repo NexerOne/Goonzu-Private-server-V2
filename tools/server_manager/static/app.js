@@ -16,6 +16,15 @@
     rankTypes: [],
     selectedTownUnique: 2,
     dormancy: null,
+    skillsCatalog: [],
+    boxFilter: "all",
+    boxesList: [],
+    selectedBoxUnique: 0,
+    boxDraftEntries: [],
+    boxDraftType: 1,
+    ieFiles: [],
+    ieItems: [],
+    selectedEditorItem: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -88,8 +97,16 @@
     });
     if (tabId === "events") { loadEventSchedule(); loadDormancyEvent(); }
     if (tabId === "admin" && state.gmCatalog.length === 0) loadGmCatalog();
-    if (tabId === "admin") searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected");
+    if (tabId === "admin") {
+      searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected");
+      loadSkillsCatalog();
+    }
     if (tabId === "shops") loadNpcShops();
+    if (tabId === "boxes") {
+      loadBoxes();
+      searchItemsInto("box-add-search", "box-add-results", "box-add-id", "box-add-selected");
+    }
+    if (tabId === "itemeditor") loadItemEditorTab();
     if (tabId === "towns") loadTowns();
     if (tabId === "visibility") loadVisibilityTab();
     if (tabId === "mapeditor") loadMapEditorTab();
@@ -893,10 +910,36 @@
     $("gm-target-select").addEventListener("change", () => {
       if ($("gm-target-select").value) {
         $("gm-target-name").value = $("gm-target-select").value;
+        if (!$("skill-char-name").value.trim()) $("skill-char-name").value = $("gm-target-select").value;
       }
       syncGmActiveQuests();
     });
     $("gm-target-name").addEventListener("input", syncGmActiveQuests);
+
+    // Add Skill EXP panel
+    $("btn-skill-load").addEventListener("click", loadPlayerSkills);
+    document.querySelectorAll(".skill-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("skill-exp-amount").value = btn.dataset.amt || "10000";
+      });
+    });
+    $("btn-skill-add-exp").addEventListener("click", async () => {
+      const charName = ($("skill-char-name").value || $("gm-target-name").value || "").trim();
+      const skillUnique = Number($("skill-select").value || 0);
+      const amount = Number($("skill-exp-amount").value || 0);
+      if (!charName) { toast("Enter a character name first.", false); return; }
+      if (skillUnique <= 0) { toast("Select a skill first.", false); return; }
+      if (amount <= 0) { toast("Enter a positive EXP amount.", false); return; }
+      try {
+        const res = await api("/api/admin/add-skill-exp", "POST", {
+          char_name: charName,
+          skill_unique: skillUnique,
+          amount,
+        });
+        toast(res.message || "Skill EXP added", res.ok);
+        if (res.ok) await loadPlayerSkills();
+      } catch (e) { toast(e.message, false); }
+    });
 
     const needTarget = () => {
       const tok = activeTargetToken();
@@ -1595,6 +1638,158 @@
         } catch (e) { toast(e.message, false); }
       }
     });
+
+    // Box Drops tab events
+    $("btn-boxes-refresh").addEventListener("click", loadBoxes);
+    $("btn-boxes-reload-live").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/admin/gm-command", "POST", { command: "/reloadboxes" });
+        toast(res.ok ? `Reloaded box tables: ${res.message}` : (res.error || res.message), res.ok);
+      } catch (e) { toast(e.message, false); }
+    });
+    let boxSearchTimer = null;
+    $("box-search").addEventListener("input", () => {
+      clearTimeout(boxSearchTimer);
+      boxSearchTimer = setTimeout(loadBoxes, 160);
+    });
+    $("box-filter-pills").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-box-filter]");
+      if (!btn) return;
+      state.boxFilter = btn.dataset.boxFilter;
+      $("box-filter-pills").querySelectorAll(".cat-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      loadBoxes();
+    });
+    $("box-list").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-box-uid]");
+      if (btn) selectBox(Number(btn.dataset.boxUid));
+    });
+    $("box-entries-body").addEventListener("input", (ev) => {
+      const el = ev.target;
+      const idx = Number(el.dataset.boxIdx ?? -1);
+      const field = el.dataset.boxField;
+      if (idx < 0 || !field || !state.boxDraftEntries[idx]) return;
+      if (field === "can_notice") {
+        state.boxDraftEntries[idx].can_notice = el.checked ? 1 : 0;
+      } else {
+        state.boxDraftEntries[idx][field] = Number(el.value || 0);
+      }
+      updateBoxProbSum();
+    });
+    $("box-entries-body").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-box-del-idx]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.boxDelIdx);
+      state.boxDraftEntries.splice(idx, 1);
+      renderBoxEntries();
+    });
+    let boxAddTimer = null;
+    $("box-add-search").addEventListener("input", () => {
+      clearTimeout(boxAddTimer);
+      boxAddTimer = setTimeout(() => searchItemsInto("box-add-search", "box-add-results", "box-add-id", "box-add-selected"), 160);
+    });
+    $("box-add-results").addEventListener("click", (ev) => {
+      const row = ev.target.closest(".item-pick-row");
+      if (!row) return;
+      const uid = Number(row.dataset.uid || 0);
+      $("box-add-id").value = String(uid);
+      $("box-add-selected").textContent = `ID ${uid} — ${row.dataset.name}`;
+      $("box-add-results").querySelectorAll(".item-pick-row").forEach((el) => el.classList.toggle("selected", el === row));
+    });
+    $("btn-box-add-entry").addEventListener("click", () => {
+      if (!state.selectedBoxUnique) { toast("Select a box on the left first.", false); return; }
+      const itemU = Number($("box-add-id").value || 0);
+      const prob = Math.max(1, Number($("box-add-prob").value || 1000));
+      if (itemU <= 0) { toast("Select or enter an Item ID first.", false); return; }
+      const selTxt = $("box-add-selected").textContent || "";
+      const namePart = selTxt.includes("—") ? selTxt.split("—").slice(1).join("—").trim() : `Item #${itemU}`;
+      state.boxDraftEntries.push({
+        item_unique: itemU,
+        item_name: namePart,
+        min_num: 1,
+        max_num: 1,
+        use_date: 0,
+        probability: prob,
+        can_notice: 0,
+      });
+      renderBoxEntries();
+    });
+    $("btn-box-balance").addEventListener("click", () => {
+      const list = state.boxDraftEntries;
+      if (!list.length) return;
+      const base = Math.floor(10000 / list.length);
+      const rem = 10000 - (base * list.length);
+      list.forEach((e, i) => { e.probability = base + (i === list.length - 1 ? rem : 0); });
+      renderBoxEntries();
+    });
+    $("btn-box-save").addEventListener("click", async () => {
+      if (!state.selectedBoxUnique) { toast("Select a box first.", false); return; }
+      try {
+        const res = await api("/api/boxes/save", "POST", {
+          box_unique: state.selectedBoxUnique,
+          box_type: Number($("box-edit-type").value || 1),
+          entries: state.boxDraftEntries,
+        });
+        toast(
+          res.reloaded
+            ? `Saved & live-reloaded Box #${res.box_unique} (${res.entry_count} entries)`
+            : `Saved Box #${res.box_unique} (${res.entry_count} entries). Reload: ${res.reload_message}`,
+          true,
+        );
+        await loadBoxes();
+        await selectBox(state.selectedBoxUnique);
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-box-delete").addEventListener("click", async () => {
+      if (!state.selectedBoxUnique) return;
+      if (!confirm(`Delete custom drop table file for Box #${state.selectedBoxUnique}?`)) return;
+      try {
+        const res = await api("/api/boxes/delete", "POST", { box_unique: state.selectedBoxUnique });
+        toast(res.ok ? `Deleted custom table for Box #${state.selectedBoxUnique}` : res.error, res.ok);
+        await loadBoxes();
+        await selectBox(state.selectedBoxUnique);
+      } catch (e) { toast(e.message, false); }
+    });
+    $("btn-box-select-save").addEventListener("click", async () => {
+      if (!state.selectedBoxUnique) return;
+      try {
+        const res = await api("/api/boxes/select/save", "POST", {
+          box_unique: state.selectedBoxUnique,
+          item1: Number($("box-sel-opt1").value || 0),
+          item2: Number($("box-sel-opt2").value || 0),
+        });
+        toast(res.ok ? `Saved SelectBox #${res.box_unique} options` : res.error, res.ok);
+        await loadBoxes();
+        await selectBox(state.selectedBoxUnique);
+      } catch (e) { toast(e.message, false); }
+    });
+
+    // Item Stat Editor tab events
+    $("btn-ie-refresh").addEventListener("click", loadItemEditorItems);
+    $("btn-ie-rebuild-patch").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/patch/rebuild", "POST", {});
+        toast(res.ok ? `Rebuilt patch manifest (${res.file_count} files)` : "Rebuild failed", res.ok);
+      } catch (e) { toast(e.message, false); }
+    });
+    $("ie-cat-select").addEventListener("change", () => {
+      populateIeFileSelect();
+      loadItemEditorItems();
+    });
+    $("ie-file-select").addEventListener("change", loadItemEditorItems);
+    $("ie-premium-only").addEventListener("change", loadItemEditorItems);
+    let ieSearchTimer = null;
+    $("ie-search").addEventListener("input", () => {
+      clearTimeout(ieSearchTimer);
+      ieSearchTimer = setTimeout(loadItemEditorItems, 160);
+    });
+    $("ie-item-list").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-ie-uid]");
+      if (btn) selectEditorItem(Number(btn.dataset.ieUid), btn.dataset.ieFile);
+    });
+    $("ie-show-advanced").addEventListener("change", () => {
+      $("ie-fields-advanced").classList.toggle("hidden", !$("ie-show-advanced").checked);
+    });
+    $("btn-ie-save").addEventListener("click", saveEditorItem);
   }
 
   async function loadDormancyEvent() {
@@ -1893,6 +2088,252 @@
     await loadMapEditorMaps();
     const sel = Number($("me-edit-idx").value || 0);
     await loadMapEditorGates(sel > 0 ? sel : null);
+  }
+
+  // ===== SKILL EXP (Issue #31) =====
+  async function loadSkillsCatalog() {
+    try {
+      if (state.skillsCatalog.length === 0) {
+        const data = await api("/api/skills");
+        if (data.ok && Array.isArray(data.skills)) state.skillsCatalog = data.skills;
+      }
+      const sel = $("skill-select");
+      if (sel && state.skillsCatalog.length) {
+        const cur = sel.value;
+        const groups = {};
+        state.skillsCatalog.forEach((s) => {
+          (groups[s.category] = groups[s.category] || []).push(s);
+        });
+        sel.innerHTML = Object.entries(groups).map(([cat, list]) =>
+          `<optgroup label="${esc(cat)}">${list.map((s) =>
+            `<option value="${s.unique}">#${s.unique} ${esc(s.name)}</option>`
+          ).join("")}</optgroup>`
+        ).join("");
+        if (cur) sel.value = cur;
+      }
+      const tgt = ($("gm-target-name").value || "").trim();
+      if (tgt && !$("skill-char-name").value.trim()) $("skill-char-name").value = tgt;
+    } catch (_) {}
+  }
+
+  async function loadPlayerSkills() {
+    const cname = ($("skill-char-name").value || $("gm-target-name").value || "").trim();
+    if (!cname) { toast("Enter a character name first.", false); return; }
+    $("skill-char-name").value = cname;
+    try {
+      const data = await api(`/api/db/character-skills?name=${encodeURIComponent(cname)}`);
+      if (!data.ok) { toast(data.error || "Failed loading player skills", false); return; }
+      const rows = data.skills || [];
+      $("skill-char-body").innerHTML = rows.length
+        ? rows.map((r) => `<tr>
+            <td><code>${r.skill_unique}</code></td>
+            <td><strong>${esc(r.name)}</strong></td>
+            <td class="muted">${esc(r.category)}</td>
+            <td>${r.skill_level}</td>
+            <td>${Number(r.skill_exp || 0).toLocaleString()}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" class="empty-cell">No skill rows yet for ${esc(cname)}</td></tr>`;
+    } catch (e) { toast(e.message, false); }
+  }
+
+  // ===== BOX DROP TABLES (Issue #28) =====
+  async function loadBoxes() {
+    const q = ($("box-search").value || "").trim();
+    try {
+      const data = await api(`/api/boxes?q=${encodeURIComponent(q)}&filter=${encodeURIComponent(state.boxFilter)}`);
+      if (!data.ok) { toast(data.error || "Failed loading boxes", false); return; }
+      state.boxesList = data.boxes || [];
+      const c = data.counts || {};
+      ["all", "premium", "configured", "missing", "gacha", "select"].forEach((k) => {
+        const el = $(`box-cnt-${k}`);
+        if (el) el.textContent = String(c[k] ?? 0);
+      });
+      $("box-list").innerHTML = state.boxesList.length
+        ? state.boxesList.map((b) => {
+            const active = b.unique === state.selectedBoxUnique ? "active" : "";
+            const badge = b.source === "custom" ? `${b.entry_count} drops` : (b.source === "none" ? "No Table" : `${b.source} (${b.entry_count})`);
+            return `<button class="shop-vendor-btn ${active}" data-box-uid="${b.unique}">
+              <span><strong>#${b.unique}</strong> ${esc(b.name)}${b.is_premium ? " ★" : ""}</span>
+              <span class="badge-muted">${esc(badge)}</span>
+            </button>`;
+          }).join("")
+        : '<div class="empty-cell">No matching boxes</div>';
+      if (!state.selectedBoxUnique && state.boxesList.length) {
+        await selectBox(state.boxesList[0].unique);
+      }
+    } catch (e) { toast(e.message, false); }
+  }
+
+  function updateBoxProbSum() {
+    const sum = state.boxDraftEntries.reduce((acc, e) => acc + Number(e.probability || 0), 0);
+    const pct = (sum / 100).toFixed(2);
+    const badge = $("box-prob-sum-badge");
+    badge.textContent = `Sum: ${sum} / 10000 (${pct}%)`;
+    badge.style.color = sum === 10000 ? "#56d364" : "#ff7b72";
+    state.boxDraftEntries.forEach((e, idx) => {
+      const ch = $(`box-chance-${idx}`);
+      if (ch) ch.textContent = `${(Number(e.probability || 0) / 100).toFixed(2)}%`;
+    });
+  }
+
+  function renderBoxEntries() {
+    const rows = state.boxDraftEntries;
+    $("box-entries-body").innerHTML = rows.length
+      ? rows.map((e, i) => `<tr>
+          <td><code>${e.item_unique}</code></td>
+          <td><strong>${esc(e.item_name || `Item #${e.item_unique}`)}</strong></td>
+          <td><input type="number" class="num-sm" min="1" value="${e.min_num}" data-box-idx="${i}" data-box-field="min_num"></td>
+          <td><input type="number" class="num-sm" min="1" value="${e.max_num}" data-box-idx="${i}" data-box-field="max_num"></td>
+          <td><input type="number" class="num-sm" min="0" value="${e.use_date}" data-box-idx="${i}" data-box-field="use_date"></td>
+          <td><input type="number" class="num-sm" min="1" max="10000" value="${e.probability}" data-box-idx="${i}" data-box-field="probability"></td>
+          <td id="box-chance-${i}">${(Number(e.probability || 0) / 100).toFixed(2)}%</td>
+          <td><input type="checkbox" ${e.can_notice ? "checked" : ""} data-box-idx="${i}" data-box-field="can_notice"></td>
+          <td><button class="btn btn-xs btn-danger" data-box-del-idx="${i}">Remove</button></td>
+        </tr>`).join("")
+      : '<tr><td colspan="9" class="empty-cell">No drop entries yet. Add items below or use SelectBox options above.</td></tr>';
+    updateBoxProbSum();
+  }
+
+  async function selectBox(boxUnique) {
+    if (!boxUnique) return;
+    state.selectedBoxUnique = boxUnique;
+    $("box-list").querySelectorAll("button[data-box-uid]").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.boxUid) === boxUnique);
+    });
+    try {
+      const data = await api(`/api/boxes/detail?box_unique=${encodeURIComponent(boxUnique)}`);
+      if (!data.ok) { toast(data.error || "Failed loading box", false); return; }
+      const b = data.box;
+      $("box-editor-title").textContent = `#${b.unique} — ${b.name}`;
+      $("box-editor-meta").textContent = `Source: ${b.source} | ${b.box_type_label}${b.is_premium ? " | Premium / ItemMall" : ""}`;
+      $("box-edit-type").value = String(b.box_type || 1);
+      $("btn-box-delete").classList.toggle("hidden", !b.has_custom_file);
+
+      const selOpts = b.select_options || [];
+      const showSelect = b.source === "select" || selOpts.length > 0;
+      $("box-select-panel").classList.toggle("hidden", !showSelect);
+      if (selOpts.length >= 2) {
+        $("box-sel-opt1").value = String(selOpts[0].item_unique || 0);
+        $("box-sel-opt2").value = String(selOpts[1].item_unique || 0);
+      }
+
+      state.boxDraftEntries = (b.entries || []).map((e) => ({ ...e }));
+      renderBoxEntries();
+    } catch (e) { toast(e.message, false); }
+  }
+
+  // ===== ITEM STAT EDITOR (Issue #32) =====
+  function populateIeFileSelect() {
+    const cat = $("ie-cat-select").value;
+    const cur = $("ie-file-select").value;
+    const files = state.ieFiles.filter((f) => !cat || f.category === cat);
+    $("ie-file-select").innerHTML = '<option value="">All Item Files</option>' +
+      files.map((f) => `<option value="${esc(f.file)}">${esc(f.label)} (${f.row_count})</option>`).join("");
+    if (files.some((f) => f.file === cur)) $("ie-file-select").value = cur;
+  }
+
+  async function loadItemEditorTab() {
+    try {
+      if (state.ieFiles.length === 0) {
+        const fdata = await api("/api/item-editor/files");
+        if (fdata.ok) {
+          state.ieFiles = fdata.files || [];
+          $("ie-cat-select").innerHTML = '<option value="">All Categories</option>' +
+            (fdata.categories || []).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+          populateIeFileSelect();
+        }
+      }
+      await loadItemEditorItems();
+    } catch (e) { toast(e.message, false); }
+  }
+
+  async function loadItemEditorItems() {
+    const q = ($("ie-search").value || "").trim();
+    const cat = $("ie-cat-select").value;
+    const fn = $("ie-file-select").value;
+    const prem = $("ie-premium-only").checked ? "1" : "0";
+    try {
+      const data = await api(
+        `/api/item-editor/items?q=${encodeURIComponent(q)}&category=${encodeURIComponent(cat)}&file=${encodeURIComponent(fn)}&premium_only=${prem}&limit=150`
+      );
+      if (!data.ok) { toast(data.error || "Failed loading items", false); return; }
+      state.ieItems = data.items || [];
+      $("ie-item-list").innerHTML = state.ieItems.length
+        ? state.ieItems.map((it) => {
+            const active = state.selectedEditorItem && state.selectedEditorItem.unique === it.unique && state.selectedEditorItem.file === it.file ? "active" : "";
+            return `<button class="shop-vendor-btn ${active}" data-ie-uid="${it.unique}" data-ie-file="${esc(it.file)}">
+              <span><strong>#${it.unique}</strong> ${esc(it.name)}${it.is_premium ? " ★" : ""}<br><small class="muted">${esc(it.stats_preview)}</small></span>
+              <span class="badge-muted">${esc(it.label)}</span>
+            </button>`;
+          }).join("")
+        : '<div class="empty-cell">No matching items</div>';
+    } catch (e) { toast(e.message, false); }
+  }
+
+  function renderIeFieldCard(col) {
+    const ro = col.editable ? "" : "disabled";
+    const inpType = col.input_type === "number" ? "number" : "text";
+    return `<label class="ie-field-card ${col.group === "stat" ? "stat" : ""}">
+      <strong>${esc(col.label)}</strong>
+      <input type="${inpType}" value="${esc(col.value)}" data-ie-col="${col.col_index}" ${ro}>
+    </label>`;
+  }
+
+  async function selectEditorItem(uid, fileName) {
+    try {
+      const data = await api(`/api/item-editor/item?unique=${encodeURIComponent(uid)}&file=${encodeURIComponent(fileName)}`);
+      if (!data.ok) { toast(data.error || "Failed loading item", false); return; }
+      const item = data.item;
+      state.selectedEditorItem = item;
+      $("ie-item-list").querySelectorAll("button[data-ie-uid]").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.ieUid) === uid && b.dataset.ieFile === fileName);
+      });
+      $("ie-editor-title").textContent = `#${item.unique} — ${item.name}`;
+      $("ie-editor-meta").textContent = `${item.category} · ${item.file} (${item.columns.length} columns)`;
+      $("btn-ie-save").disabled = false;
+
+      const atbCol = item.columns.find((c) => c.header.trim().toLowerCase() === "atb");
+      $("ie-atb-wrap").classList.toggle("hidden", !atbCol);
+      if (atbCol) {
+        const curFlags = new Set(String(atbCol.value || "").split("|").map((s) => s.trim()).filter((s) => s && s !== "0"));
+        const allFlags = Array.from(new Set([...(item.known_atb_flags || []), ...curFlags]));
+        $("ie-atb-flags").innerHTML = allFlags.map((fl) =>
+          `<label class="checkbox-inline"><input type="checkbox" class="ie-atb-chk" value="${esc(fl)}" ${curFlags.has(fl) ? "checked" : ""}> ${esc(fl.replace("ITEMINFOATB_", ""))}</label>`
+        ).join("");
+        $("ie-atb-flags").onchange = () => {
+          const checked = Array.from(document.querySelectorAll(".ie-atb-chk:checked")).map((c) => c.value);
+          const inp = document.querySelector(`input[data-ie-col="${atbCol.col_index}"]`);
+          if (inp) inp.value = checked.length ? checked.join("|") : "0";
+        };
+      }
+
+      const primary = item.columns.filter((c) => c.group === "stat" || c.group === "requirement");
+      const adv = item.columns.filter((c) => c.group !== "stat" && c.group !== "requirement");
+      $("ie-fields-primary").innerHTML = primary.map(renderIeFieldCard).join("");
+      $("ie-fields-advanced").innerHTML = adv.map(renderIeFieldCard).join("");
+    } catch (e) { toast(e.message, false); }
+  }
+
+  async function saveEditorItem() {
+    const item = state.selectedEditorItem;
+    if (!item) return;
+    const updates = [];
+    document.querySelectorAll("#tab-itemeditor input[data-ie-col]").forEach((inp) => {
+      if (inp.disabled) return;
+      updates.push({ col_index: Number(inp.dataset.ieCol), value: inp.value });
+    });
+    try {
+      const res = await api("/api/item-editor/save", "POST", {
+        unique: item.unique,
+        file: item.file,
+        updates,
+      });
+      toast(res.ok ? `Saved #${item.unique} to server, client & patch (rebuilt manifest)` : res.error, res.ok);
+      if (res.ok) {
+        await loadItemEditorItems();
+        await selectEditorItem(item.unique, item.file);
+      }
+    } catch (e) { toast(e.message, false); }
   }
 
   wireEvents();

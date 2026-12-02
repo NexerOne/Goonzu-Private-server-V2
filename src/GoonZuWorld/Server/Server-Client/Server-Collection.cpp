@@ -10,23 +10,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_COLLECTION_INFO(cltMsg* pclMsg, SI32 id)
 	cltCharServer* pclCh = pclCM->GetCharServer(id);
 	if (!pclCh || !pclCollectionManager) return;
 
-	SI32 entryCount = pclCollectionManager->GetEntryCount();
-	SI32 personid = pclCh->pclCI->GetPersonID();
-	for (SI32 i = 0; i < entryCount; ++i)
-	{
-		const cltCollectionEntry* pEntry = pclCollectionManager->GetEntryByArrayIndex(i);
-		if (!pEntry || pEntry->siAtb == COLLECTION_ATB_ONLY_ITEM) continue;
-		if (pclCh->clCollectionInfo.IsRegistered(pEntry->siType, pEntry->siIndex)) continue;
-
-		SI32 consumePos = -1;
-		if (pclCollectionManager->CheckCollectibleOnChar(pclCh, pEntry, &consumePos) == 1 && consumePos < 0)
-		{
-			pclCh->clCollectionInfo.SetRegistered(pEntry->siType, pEntry->siIndex, true);
-			sDBRequest_CollectionRegister dbReg(id, personid, pEntry->siType, pEntry->siIndex);
-			SendDBMsg(DBSELECT_SUB, (sPacketHeader*)&dbReg);
-		}
-	}
-
 	cltGameMsgResponse_CollectionInfo sendMsg;
 	sendMsg.clInfo.Set(&pclCh->clCollectionInfo);
 	cltMsg clMsg(GAMEMSG_RESPONSE_COLLECTION_INFO, sizeof(sendMsg), (BYTE*)&sendMsg);

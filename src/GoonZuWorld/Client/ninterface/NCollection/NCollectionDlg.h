@@ -144,8 +144,15 @@ public:
 	void Create();
 	void Destroy();
 	void Action();
-	void ShowNotice(const TCHAR* pszTitle, const TCHAR* pszExplain);
+	void DrawDialogLast(SI32 ScreenRX, SI32 ScreenRY);
+	void ShowNotice(const TCHAR* pszTitle, const TCHAR* pszExplain, SI32 siItemUnique = 0, SI16 siColType = -1, SI16 siColIndex = -1);
+
+	static void CALLBACK StaticCollectionNoticeDlgProc(CControllerMgr* pControllerMgr, UINT nEvent, int nControlID, CControllerObj* pControl);
 
 	InterfaceFactory m_InterfaceFactory;
 	DWORD m_dwShowTick;
+	SI32 m_siItemUnique;
+	SI16 m_siColType;
+	SI16 m_siColIndex;
+	TSpr m_sprFlag;
 };

@@ -33,11 +33,13 @@ from .config import (
     sync_ip_and_paths,
     write_config_file,
 )
+from .box_manager import BoxDropManager
 from .content_manager import ContentVisibilityManager, MapEditorManager
 from .db_client import DbClient
 from .event_scheduler import EventScheduler
 from .game_data import GameDataService
 from .gm_catalog import GM_COMMANDS
+from .item_editor import ItemStatEditor
 from .log_aggregator import LogAggregator
 from .master_client import MasterProtocolClient
 from .patch_server import (
@@ -51,7 +53,7 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-12-01-v9"
+MANAGER_BUILD = "2026-12-02-v10"
 
 DORMANCY_CATALOG: tuple[dict[str, Any], ...] = (
     # Welcome Boxes (SystemReward / SelectBox, 30d claim window)
@@ -112,6 +114,8 @@ class ManagerContext:
         self.db = DbClient()
         self.events = EventScheduler(self.master, self.logs)
         self.game_data = GameDataService()
+        self.boxes = BoxDropManager(item_catalog=self.game_data.items)
+        self.item_editor = ItemStatEditor(item_catalog=self.game_data.items)
         self.content = ContentVisibilityManager()
         self.map_editor = MapEditorManager()
         self._httpd: ThreadingHTTPServer | None = None
@@ -369,6 +373,74 @@ def make_handler(ctx: ManagerContext):
                 limit = int((qs.get("limit") or ["80"])[0] or 80)
                 items = ctx.game_data.items.search(q, limit=limit)
                 self._send_json({"ok": True, "items": items})
+                return
+
+            if path == "/api/skills":
+                self._send_json({"ok": True, "skills": ctx.game_data.skills.list_skills()})
+                return
+
+            if path == "/api/db/character-skills":
+                cname = (qs.get("name") or [""])[0].strip()
+                res = ctx.db.get_character_skills(cname)
+                if res.get("ok"):
+                    enriched = []
+                    for row in res.get("skills", []):
+                        meta = ctx.game_data.skills.get(int(row["skill_unique"])) or {}
+                        enriched.append(
+                            {
+                                **row,
+                                "name": meta.get("name", f"Skill #{row['skill_unique']}"),
+                                "code": meta.get("code", ""),
+                                "category": meta.get("category", "Other"),
+                            }
+                        )
+                    res["skills"] = enriched
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/boxes":
+                q = (qs.get("q") or [""])[0]
+                flt = (qs.get("filter") or ["all"])[0]
+                self._send_json(ctx.boxes.list_boxes(query=q, box_filter=flt))
+                return
+
+            if path == "/api/boxes/detail":
+                try:
+                    uid = int((qs.get("box_unique") or ["0"])[0] or 0)
+                except ValueError:
+                    self._send_json({"ok": False, "error": "Invalid box_unique"}, status=400)
+                    return
+                res = ctx.boxes.get_box_detail(uid)
+                self._send_json(res, status=200 if res.get("ok") else 400)
+                return
+
+            if path == "/api/item-editor/files":
+                self._send_json(ctx.item_editor.list_files())
+                return
+
+            if path == "/api/item-editor/items":
+                q = (qs.get("q") or [""])[0]
+                fn = (qs.get("file") or [""])[0]
+                cat = (qs.get("category") or [""])[0]
+                prem = (qs.get("premium_only") or ["0"])[0] in ("1", "true", "yes")
+                try:
+                    limit = int((qs.get("limit") or ["150"])[0] or 150)
+                except ValueError:
+                    limit = 150
+                self._send_json(
+                    ctx.item_editor.list_items(query=q, file_name=fn, category=cat, premium_only=prem, limit=limit)
+                )
+                return
+
+            if path == "/api/item-editor/item":
+                try:
+                    uid = int((qs.get("unique") or ["0"])[0] or 0)
+                except ValueError:
+                    self._send_json({"ok": False, "error": "Invalid unique"}, status=400)
+                    return
+                fn = (qs.get("file") or [""])[0]
+                res = ctx.item_editor.get_item(uid, file_name=fn)
+                self._send_json(res, status=200 if res.get("ok") else 404)
                 return
 
             if path == "/api/npc-shops":
@@ -1207,6 +1279,137 @@ def make_handler(ctx: ManagerContext):
                     self._send_json({"ok": True, "path": fpath})
                 except Exception as exc:
                     self._send_json({"ok": False, "error": str(exc)}, status=400)
+                return
+
+            if path == "/api/admin/add-skill-exp":
+                cname = str(body.get("char_name", "")).strip()
+                try:
+                    skill_u = int(body.get("skill_unique", 0))
+                    amount = int(body.get("amount", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "skill_unique and amount must be integers"}, status=400)
+                    return
+                if not cname:
+                    self._send_json({"ok": False, "error": "char_name is required"}, status=400)
+                    return
+                if skill_u < 1 or skill_u > 255:
+                    self._send_json({"ok": False, "error": "skill_unique must be 1..255"}, status=400)
+                    return
+                if amount <= 0:
+                    self._send_json({"ok": False, "error": "amount must be > 0"}, status=400)
+                    return
+                tok = cname.replace(" ", "_")
+                cmd_str = f"/addskillexp {tok} {skill_u} {amount}"
+                live_ok, live_msg = ctx.master.send_gm_order(cmd_str)
+                skill_meta = ctx.game_data.skills.get(skill_u) or {}
+                skill_name = skill_meta.get("name", f"Skill #{skill_u}")
+                if live_ok:
+                    ctx.logs.append("Manager", f"Live added {amount} EXP to {cname}'s {skill_name} (#{skill_u})", source="manager")
+                    self._send_json(
+                        {
+                            "ok": True,
+                            "mode": "live",
+                            "player": cname,
+                            "skill_unique": skill_u,
+                            "skill_name": skill_name,
+                            "amount": amount,
+                            "command": cmd_str,
+                            "message": f"Added {amount:,} EXP to online player {cname}'s {skill_name} ({live_msg})",
+                        }
+                    )
+                    return
+                db_res = ctx.db.add_character_skill_exp(cname, skill_u, amount)
+                if not db_res.get("ok"):
+                    self._send_json(db_res, status=400)
+                    return
+                ctx.logs.append(
+                    "Manager",
+                    f"Offline DB added {amount} EXP to {cname}'s {skill_name} (#{skill_u}) -> {db_res['new_exp']}",
+                    source="manager",
+                )
+                self._send_json(
+                    {
+                        **db_res,
+                        "mode": "offline_db",
+                        "skill_name": skill_name,
+                        "message": f"Added {amount:,} EXP to offline character {cname}'s {skill_name} (EXP {db_res['old_exp']:,} -> {db_res['new_exp']:,}; applies on next login).",
+                    }
+                )
+                return
+
+            if path == "/api/boxes/save":
+                try:
+                    box_u = int(body.get("box_unique", 0))
+                    box_type = int(body.get("box_type", 1))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "box_unique and box_type must be integers"}, status=400)
+                    return
+                entries = body.get("entries")
+                if not isinstance(entries, list):
+                    self._send_json({"ok": False, "error": "entries must be a list"}, status=400)
+                    return
+                res = ctx.boxes.save_box_table(box_u, entries, box_type=box_type)
+                if not res.get("ok"):
+                    self._send_json(res, status=400)
+                    return
+                if res.get("box_info_updated"):
+                    rebuild_manifest()
+                reloaded, reload_msg = ctx.master.send_gm_order("/reloadboxes")
+                ctx.logs.append("Manager", f"Saved box #{box_u} drop table ({res['entry_count']} entries, live_reload={reloaded})", source="manager")
+                self._send_json({**res, "reloaded": reloaded, "reload_message": reload_msg})
+                return
+
+            if path == "/api/boxes/delete":
+                try:
+                    box_u = int(body.get("box_unique", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "box_unique must be an integer"}, status=400)
+                    return
+                res = ctx.boxes.delete_box_table(box_u)
+                if not res.get("ok"):
+                    self._send_json(res, status=400)
+                    return
+                reloaded, reload_msg = ctx.master.send_gm_order("/reloadboxes")
+                ctx.logs.append("Manager", f"Deleted custom box #{box_u} drop table (live_reload={reloaded})", source="manager")
+                self._send_json({**res, "reloaded": reloaded, "reload_message": reload_msg})
+                return
+
+            if path == "/api/boxes/select/save":
+                try:
+                    box_u = int(body.get("box_unique", 0))
+                    item1 = int(body.get("item1", 0))
+                    item2 = int(body.get("item2", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "box_unique, item1, and item2 must be integers"}, status=400)
+                    return
+                res = ctx.boxes.save_select_box(box_u, item1, item2)
+                if not res.get("ok"):
+                    self._send_json(res, status=400)
+                    return
+                rebuild_manifest()
+                reloaded, reload_msg = ctx.master.send_gm_order("/reloadboxes")
+                ctx.logs.append("Manager", f"Saved SelectBox #{box_u} ({item1}, {item2}, live_reload={reloaded})", source="manager")
+                self._send_json({**res, "reloaded": reloaded, "reload_message": reload_msg})
+                return
+
+            if path == "/api/item-editor/save":
+                try:
+                    uid = int(body.get("unique", 0))
+                except (TypeError, ValueError):
+                    self._send_json({"ok": False, "error": "unique must be an integer"}, status=400)
+                    return
+                fn = str(body.get("file", "")).strip()
+                updates = body.get("updates")
+                if not isinstance(updates, list):
+                    self._send_json({"ok": False, "error": "updates must be a list"}, status=400)
+                    return
+                res = ctx.item_editor.save_item(uid, fn, updates)
+                if not res.get("ok"):
+                    self._send_json(res, status=400)
+                    return
+                rebuild_manifest()
+                ctx.logs.append("Manager", f"Updated item #{uid} in {fn} & rebuilt patch manifest", source="manager")
+                self._send_json(res)
                 return
 
             if path == "/api/patch/rebuild":

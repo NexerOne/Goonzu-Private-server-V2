@@ -427,4 +427,20 @@ GM_COMMANDS: list[dict[str, Any]] = [
         "requires_target": False,
         "description": "Open the Collection Titles window in-game to equip unlocked stat-granting titles.",
     },
+    {
+        "command": "/reloadboxes",
+        "category": "System & Hot-Reload",
+        "syntax": "/reloadboxes",
+        "example": "/reloadboxes",
+        "requires_target": False,
+        "description": "Clear and reload all BoxInfo.txt, BoxUnique.txt, GachaBox.txt, and ServerData/Box/*.txt drop tables.",
+    },
+    {
+        "command": "/addskillexp",
+        "category": "Player & Character",
+        "syntax": "/addskillexp <char_name> <skill_unique> <exp_amount>",
+        "example": "/addskillexp <target> 23 10000",
+        "requires_target": True,
+        "description": "Add skill EXP directly to an online character's skill by SkillUnique ID.",
+    },
 ]

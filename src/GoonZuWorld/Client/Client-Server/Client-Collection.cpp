@@ -37,15 +37,21 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_COLLECTION_REGISTER(cltMsg* pclMsg, SI32 
 				? pclItemManager->GetName(pEntry->siItemUnique)
 				: NULL;
 			TCHAR szExplain[256] = {0,};
-			StringCchPrintf(szExplain, 256, TEXT("%s (+%d pts)\rTotal Collection Points: %d"),
+			StringCchPrintf(szExplain, 256, TEXT("%s (%s)\r+%d Collection Points  |  Total: %d pts"),
 				pszName ? pszName : TEXT("Collection Item"),
+				cltCollectionManager::GetCategoryName(pInfo->siType),
 				pEntry ? (SI32)pEntry->siPoint : 2,
 				pclCM->CR[1]->clCollectionInfo.GetTotalPoint(pclCollectionManager));
 
 			if (m_pDialog[NCOLLECTION_NOTICE_DLG] == NULL)
 				CreateInterface(NCOLLECTION_NOTICE_DLG);
 			if (m_pDialog[NCOLLECTION_NOTICE_DLG])
-				((CNCollectionNoticeDlg*)m_pDialog[NCOLLECTION_NOTICE_DLG])->ShowNotice(TEXT("Collection Registered!"), szExplain);
+				((CNCollectionNoticeDlg*)m_pDialog[NCOLLECTION_NOTICE_DLG])->ShowNotice(
+					TEXT("Collection Registered!"),
+					szExplain,
+					pEntry ? pEntry->siItemUnique : 0,
+					pInfo->siType,
+					pInfo->siIndex);
 		}
 	}
 	else
