@@ -274,6 +274,8 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LOGIN(cltMsg* pclMsg, SI32 id)
 	//--------------------------------------------------------
 	
 	// 지도가 마을인지 확인한다. 
+	if(pclMapManager == NULL || pclMapManager->pclCurrentMap == NULL)return;
+
 	if(pclMapManager->pclCurrentMap->siVillageUnique)
 	{
 		cltMsg clMsg(GAMEMSG_REQUEST_VILLAGESTRUCT, pclMapManager->pclCurrentMap->siVillageUnique);
