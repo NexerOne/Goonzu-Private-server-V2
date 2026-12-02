@@ -515,8 +515,8 @@ void CNCollectionSubDlg::DrawDialogLast(SI32 ScreenRX, SI32 ScreenRY)
 			(short)m_siPreviewAniType,
 			(char)CCD_SOUTH_EAST,
 			(short)m_clAniInfo.GetAniStep(),
-			stageX + m_pSelectedEntry->siAdjustX,
-			stageY + 25 + m_pSelectedEntry->siAdjustY);
+			(short)(stageX - (CHARACTER_TILE_WIDTH / 2) + m_pSelectedEntry->siAdjustX),
+			(short)(stageY - (CHARACTER_TILE_HEIGHT / 2) + m_pSelectedEntry->siAdjustY));
 		bDrawn = true;
 	}
 	else if (m_pSelectedEntry->siAniMode == COLLECTION_ANI_MODE_KIND &&

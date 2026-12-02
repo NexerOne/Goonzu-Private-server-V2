@@ -169,6 +169,7 @@ void CNWeddingCeremony::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI
 				pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
 			}
 		}
+		break;
 	case 2:
 		{
 			if ( m_pWeddingListDlg )
@@ -176,6 +177,7 @@ void CNWeddingCeremony::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI
 				m_pWeddingListDlg->RetMsgBox( RetValue, MsgIndex, pData, DataLen );
 			}
 		}
+		break;
 	}
 }
 

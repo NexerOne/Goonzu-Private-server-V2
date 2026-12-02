@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import subprocess
 import time
 from typing import Any
 
-from .config import load_manager_config, parse_serverinfo
+from .config import REPO_ROOT, RUNTIME_DIR, load_manager_config, parse_serverinfo
+from .content_manager import _load_village_names
 
 
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
@@ -38,6 +40,25 @@ class DbClient:
     def __init__(self) -> None:
         self._cached_health: dict[str, Any] | None = None
         self._cached_health_at = 0.0
+        self._cached_village_names: dict[int, str] | None = None
+
+    def _village_name_map(self) -> dict[int, str]:
+        """Load and cache VillageUnique -> English TownName mapping from Data/villageinfoE.txt."""
+        if self._cached_village_names is None:
+            cfg = load_manager_config()
+            client_dir = Path(cfg.get("client_dir") or (REPO_ROOT.parent / "Luminary_Client"))
+            self._cached_village_names = _load_village_names(RUNTIME_DIR / "GameServer", client_dir)
+        return self._cached_village_names
+
+    @staticmethod
+    def _resolve_town_name(village_unique: int, db_name: str, name_map: dict[int, str]) -> str:
+        """Replace empty or '?'–corrupted DB TownName values with English names from villageinfoE.txt."""
+        cleaned = (db_name or "").strip()
+        if village_unique in name_map and (not cleaned or "?" in cleaned):
+            return name_map[village_unique]
+        if cleaned:
+            return cleaned
+        return name_map.get(village_unique, f"Town #{village_unique}")
 
     def _connection_settings(self) -> dict[str, str]:
         cfg = load_manager_config()
@@ -542,8 +563,13 @@ ELSE
         res = self._run_ps_sql(db_name, sql)
         if not res.get("ok"):
             return {"ok": False, "error": res.get("error", "Town query failed"), "towns": [], "rank_types": []}
+        towns = res.get("tables", [[]])[0]
+        vnames = self._village_name_map()
+        for row in towns:
+            vu = int(row.get("village_unique") or 0)
+            row["name"] = self._resolve_town_name(vu, str(row.get("name") or ""), vnames)
         ranks = [{"type": k, "name": v} for k, v in TOWN_RANK_NAMES.items()]
-        return {"ok": True, "towns": res.get("tables", [[]])[0], "rank_types": ranks}
+        return {"ok": True, "towns": towns, "rank_types": ranks}
 
     def get_town_detail(self, village_unique: int) -> dict[str, Any]:
         """Return detailed holders, shareholders, and residents for a single town."""
@@ -598,6 +624,12 @@ ORDER BY res.Grade DESC, res.PersonID ASC;
         town_rows = tables[0] if len(tables) > 0 else []
         if not town_rows:
             return {"ok": False, "error": f"Town #{village_unique} not found"}
+        vnames = self._village_name_map()
+        town_rows[0]["name"] = self._resolve_town_name(
+            int(town_rows[0].get("village_unique") or village_unique),
+            str(town_rows[0].get("name") or ""),
+            vnames,
+        )
         ranks = tables[1] if len(tables) > 1 else []
         for row in ranks:
             row["rank_name"] = TOWN_RANK_NAMES.get(int(row["rank_type"]), f"Rank {row['rank_type']}")

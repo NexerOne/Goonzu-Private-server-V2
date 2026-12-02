@@ -13,6 +13,7 @@ import unittest
 
 from tools.server_manager.config import (
     CONFIG_FILES,
+    REPO_ROOT,
     SERVICE_SPECS,
     parse_latest_version,
     parse_serverinfo,
@@ -371,6 +372,11 @@ class HttpServerSmokeTests(unittest.TestCase):
             self.assertTrue(tdata.get("ok"), tdata)
             self.assertEqual(len(tdata.get("towns", [])), 42)
             self.assertEqual(len(tdata.get("rank_types", [])), 16)
+            for t in tdata.get("towns", []):
+                tname = str(t.get("name") or "")
+                self.assertTrue(tname and "?" not in tname, f"Corrupted town name: {t}")
+            self.assertEqual(tdata["towns"][0]["name"], "Ankaran")
+            self.assertEqual(tdata["towns"][1]["name"], "Trania")
 
             conn.request("GET", "/api/towns/detail?village_unique=2")
             resp = conn.getresponse()
@@ -378,6 +384,7 @@ class HttpServerSmokeTests(unittest.TestCase):
             self.assertEqual(resp.status, 200)
             self.assertTrue(tdet.get("ok"), tdet)
             self.assertEqual(tdet["town"]["village_unique"], 2)
+            self.assertEqual(tdet["town"]["name"], "Trania")
 
             conn.request("GET", "/api/towns/detail?village_unique=999")
             resp = conn.getresponse()
@@ -483,7 +490,7 @@ class HttpServerSmokeTests(unittest.TestCase):
         self.assertGreater(len(warranty_items), 100)
 
         with tempfile.TemporaryDirectory() as td:
-            src_sell = Path(r"C:\Users\abovevm\Documents\GZ Server Setup\Luminary_Client\Data\NPCSellList.txt")
+            src_sell = REPO_ROOT.parent / "Luminary_Client" / "Data" / "NPCSellList.txt"
             srv_copy = Path(td) / "server_NPCSellList.txt"
             cli_copy = Path(td) / "client_NPCSellList.txt"
             srv_copy.write_bytes(src_sell.read_bytes())
@@ -542,7 +549,7 @@ class HttpServerSmokeTests(unittest.TestCase):
         )
 
         # Verify cltMapHeader binary layout on real MainMap.map if present
-        main_map = Path(r"C:\Users\abovevm\Documents\GZ Server Setup\Luminary_Client\Map\MainMap\MainMap.map")
+        main_map = REPO_ROOT.parent / "Luminary_Client" / "Map" / "MainMap" / "MainMap.map"
         if main_map.is_file():
             hdr = read_map_header(main_map)
             self.assertIsNotNone(hdr)
@@ -551,7 +558,7 @@ class HttpServerSmokeTests(unittest.TestCase):
             self.assertEqual(hdr["height"], 800)
             self.assertEqual(hdr["tileset2"], 90)
 
-        src_gs = Path(r"C:\Users\abovevm\Documents\GZ Server Setup\Goonzu Private server V2\runtime\GameServer")
+        src_gs = REPO_ROOT / "runtime" / "GameServer"
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             srv_d = root / "srv"
@@ -623,6 +630,16 @@ class HttpServerSmokeTests(unittest.TestCase):
             mname = str(m["map_name"])
             self.assertNotEqual(mname.lower(), "noname", f"Unresolved NoName on {m['map_index']}")
             self.assertFalse(any("\uac00" <= ch <= "\ud7a3" for ch in mname), f"Hangul map name: {mname}")
+
+    def test_town_name_resolution_replaces_question_marks(self) -> None:
+        from tools.server_manager.db_client import DbClient
+
+        name_map = {1: "Ankaran", 2: "Trania"}
+        self.assertEqual(DbClient._resolve_town_name(1, "???", name_map), "Ankaran")
+        self.assertEqual(DbClient._resolve_town_name(2, "????", name_map), "Trania")
+        self.assertEqual(DbClient._resolve_town_name(1, "", name_map), "Ankaran")
+        self.assertEqual(DbClient._resolve_town_name(1, "Custom Town", name_map), "Custom Town")
+        self.assertEqual(DbClient._resolve_town_name(99, "", name_map), "Town #99")
 
 
 if __name__ == "__main__":
