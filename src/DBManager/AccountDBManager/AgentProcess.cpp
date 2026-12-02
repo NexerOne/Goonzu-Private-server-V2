@@ -26,7 +26,7 @@ AgentProcess::~AgentProcess()
 void AgentProcess::Init( char *szIP, UI16 usPort )
 {
 
-	strcpy( m_szIP, szIP );
+	StringCchCopyA( m_szIP, _countof( m_szIP ), szIP );
 	m_usPort = usPort;
 
 	m_sf.CreateFactory( &m_sm, 1, 50 * 1000, 50 * 1000 );
