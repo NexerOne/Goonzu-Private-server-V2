@@ -96,7 +96,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -107,7 +107,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -150,7 +150,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -161,7 +161,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -230,7 +230,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 				}
@@ -243,7 +243,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -305,7 +305,7 @@ void cltServer::MakeBonusTimeAction()
 					
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -318,7 +318,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -372,7 +372,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -383,7 +383,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -426,7 +426,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -437,7 +437,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -499,7 +499,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -510,7 +510,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -552,7 +552,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -563,7 +563,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -622,7 +622,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -633,7 +633,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -676,7 +676,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -687,7 +687,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -748,7 +748,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -759,7 +759,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -802,7 +802,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -813,7 +813,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -874,7 +874,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -885,7 +885,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -928,7 +928,7 @@ void cltServer::MakeBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR * pText = GetTxtFromMgr(5384);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -939,7 +939,7 @@ void cltServer::MakeBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR * pText = GetTxtFromMgr(5385);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -993,7 +993,7 @@ void cltServer::MakeBonusTimeAction()
 		{
 			// 전체 유저에게 알림 메시지를 보낸다. 
 			TCHAR* pText = GetTxtFromMgr(5385);
-			sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+			StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 			SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 			SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1026,7 +1026,7 @@ void cltServer::MakeBonusTimeAction()
 		else
 		{
 			TCHAR * pText = GetTxtFromMgr(5384);
-			sprintf(buffer,pText);
+			StringCchCopy(buffer, _countof(buffer), pText);
 
 			SendNoticeMsg( -1, 0, 0, buffer );
 		}
@@ -1181,7 +1181,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1193,7 +1193,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1234,7 +1234,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1246,7 +1246,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1302,7 +1302,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1314,7 +1314,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1356,7 +1356,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1368,7 +1368,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1429,7 +1429,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 				}
@@ -1439,7 +1439,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다.
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1479,7 +1479,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 				}
@@ -1489,7 +1489,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1530,7 +1530,7 @@ void cltServer::BattleBonusTimeAction()
 					//[진성] 중복 2회 출력으로 아래에서 출력하므로 여기는 삭제~ => 2008-5-7
 					/*
 						TCHAR* pText = GetTxtFromMgr(7971);
-						sprintf(buffer, pText);
+						StringCchCopy(buffer, _countof(buffer), pText);
 						SendNoticeMsg(-1, 0, 0, buffer);
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 					*/
@@ -1559,7 +1559,7 @@ void cltServer::BattleBonusTimeAction()
 
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(7971);
-						sprintf(buffer,pText);					//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);					//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);		//%가 나오지 않도록 추가. [2007.07.05 성웅]
 					}
 					else if(true == bBonusTimeGoonzu)
@@ -1584,7 +1584,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer, pText);				//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);				//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);	//%가 나오지 않도록 추가. [2007.07.05 성웅]
 					}
 
@@ -1632,7 +1632,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1644,7 +1644,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1701,7 +1701,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1713,7 +1713,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1755,7 +1755,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1767,7 +1767,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1829,7 +1829,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1841,7 +1841,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1882,7 +1882,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1894,7 +1894,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -1953,7 +1953,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -1965,7 +1965,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -2006,7 +2006,7 @@ void cltServer::BattleBonusTimeAction()
 
 					// 전체 유저에게 알림 메시지를 보낸다. 
 					TCHAR* pText = GetTxtFromMgr(3783);
-					sprintf(buffer,pText);
+					StringCchCopy(buffer, _countof(buffer), pText);
 					SendNoticeMsg(-1, 0, 0, buffer);
 					SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
@@ -2018,7 +2018,7 @@ void cltServer::BattleBonusTimeAction()
 					{
 						// 전체 유저에게 알림 메시지를 보낸다. 
 						TCHAR* pText = GetTxtFromMgr(3784);
-						sprintf(buffer,pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
+						StringCchCopy(buffer, _countof(buffer), pText);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, buffer);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 						SendNoticeMsg(-1, 0, 0, szservicetimetxt);//%가 나오지 않도록 추가. [2007.07.05 성웅]
 
@@ -2103,7 +2103,7 @@ void cltServer::BattleBonusTimeAction()
 		else
 		{
 			TCHAR * pText = GetTxtFromMgr(3783);
-			sprintf(buffer, pText);
+			StringCchCopy(buffer, _countof(buffer), pText);
 
 			SendNoticeMsg( -1, 0, 0, buffer );
 		}
@@ -2160,7 +2160,7 @@ void cltServer::BattleBonusTimeAction()
 
 	// 전체 유저에게 알림 메시지를 보낸다. 
 	TCHAR* pText = GetTxtFromMgr(3783);
-	sprintf(buffer,pText);
+	StringCchCopy(buffer, _countof(buffer), pText);
 	SendNoticeMsg(-1, 0, 0, buffer);
 	SendNoticeMsg(-1, 0, 0, szservicetimetxt);
 
