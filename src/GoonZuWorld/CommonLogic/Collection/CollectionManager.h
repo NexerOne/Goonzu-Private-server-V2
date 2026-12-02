@@ -28,6 +28,14 @@ enum
 	COLLECTION_ATB_ONLY_KIND    = 3,
 };
 
+enum
+{
+	COLLECTION_ANI_MODE_NONE  = 0,
+	COLLECTION_ANI_MODE_SPR   = 1,
+	COLLECTION_ANI_MODE_EQUIP = 2,
+	COLLECTION_ANI_MODE_KIND  = 3,
+};
+
 #define MAX_COLLECTION_INDEX         160
 #define MAX_COLLECTION_BYTE_LEN      (MAX_COLLECTION_INDEX / 8)
 #define MAX_COLLECTION_ITEM_COUNT    700
@@ -43,6 +51,11 @@ struct cltCollectionEntry
 	SI16 siAtb;
 	SI16 siPoint;
 	SI32 siExplainTextNum;
+	SI16 siAniMode;
+	SI16 siAdjustX;
+	SI16 siAdjustY;
+	SI16 siAniDelay;
+	TCHAR szSprFile[128];
 	TCHAR szDesc[64];
 
 	void Init() { ZeroMemory(this, sizeof(*this)); }
@@ -133,6 +146,7 @@ public:
 
 	static SI16 ParseCollectionType(const TCHAR* pszType);
 	static SI16 ParseCollectionAtb(const TCHAR* pszAtb);
+	static SI16 ParseCollectionAniMode(const TCHAR* pszMode);
 	static const TCHAR* GetCategoryName(SI16 siType);
 
 	SI32 GetEntryCount() const { return m_siEntryCount; }

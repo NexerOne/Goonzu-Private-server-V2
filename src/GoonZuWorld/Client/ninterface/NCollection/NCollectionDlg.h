@@ -4,6 +4,9 @@
 #include "../../InterfaceMgr/DialogController.h"
 #include "../../CommonLogic/Collection/CollectionManager.h"
 
+class CCharacterDrawing;
+class CNCollectionSubDlg;
+
 class CNCollectionDlg : public CDialogController
 {
 public:
@@ -40,11 +43,13 @@ public:
 	void Destroy();
 	void RefreshAll();
 	void SelectCategory(SI16 siType);
+	void ShowOverviewControls(bool bShow);
 
 	static void CALLBACK StaticCollectionDlgProc(CControllerMgr* pControllerMgr, UINT nEvent, int nControlID, CControllerObj* pControl);
 	void CALLBACK CollectionDlgProc(UINT nEvent, int nControlID, CControllerObj* pControl);
 
 	InterfaceFactory m_InterfaceFactory;
+	CNCollectionSubDlg* m_pSubDlg;
 	SI16 m_siCurrentTab;
 };
 
@@ -63,15 +68,27 @@ public:
 	~CNCollectionSubDlg();
 
 	void Create();
+	void Create(CControllerMgr* pParent);
 	void Destroy();
 	void SetCategory(SI16 siType);
 	void RefreshList();
+	void SelectPreviewEntry(SI16 colType, SI16 colIndex);
+	void DrawDialogLast(SI32 ScreenRX, SI32 ScreenRY);
 
 	static void CALLBACK StaticCollectionSubDlgProc(CControllerMgr* pControllerMgr, UINT nEvent, int nControlID, CControllerObj* pControl);
 	void CALLBACK CollectionSubDlgProc(UINT nEvent, int nControlID, CControllerObj* pControl);
 
 	InterfaceFactory m_InterfaceFactory;
 	SI16 m_siCategoryType;
+	SI16 m_siSelectedIndex;
+	const cltCollectionEntry* m_pSelectedEntry;
+	CCharacterDrawing* m_pCharDraw;
+	TSpr m_sprPreview;
+	TCHAR m_szLoadedSpr[128];
+	cltAniInfo m_clAniInfo;
+	SI32 m_siPreviewAniType;
+	SI32 m_siSprFrame;
+	DWORD m_dwLastSprTick;
 };
 
 class CNCollectionTitleDlg : public CDialogController

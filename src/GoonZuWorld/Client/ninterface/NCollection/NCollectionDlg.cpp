@@ -3,8 +3,23 @@
 #include "../../CommonLogic/CommonLogic.h"
 #include "../../CommonLogic/Msg/MsgType-Collection.h"
 #include "Char/CharManager/CharManager.h"
+#include "../../common/Char/CCD/CharacterDrawing.h"
 
 extern cltCommonLogic* pclClient;
+
+// Tab button visual order (left-to-right in DLG_NCollection.ddf & DLG_NCollectionTitle.ddf):
+// Cushion, Clothes, Hat, Cloak (Mantle), Mount (Horse), Spirit (Transform), Summon, Guardian (SoulGuard)
+static const SI16 s_TabToCategory[8] =
+{
+	COLLECTION_TYPE_CUSHION,
+	COLLECTION_TYPE_CLOTHES,
+	COLLECTION_TYPE_HAT,
+	COLLECTION_TYPE_MANTLE,
+	COLLECTION_TYPE_HORSE,
+	COLLECTION_TYPE_TRANSFORM,
+	COLLECTION_TYPE_SUMMON,
+	COLLECTION_TYPE_SOULGUARD,
+};
 
 static void FormatTitleStats(const cltCollectionTitle* pTitle, TCHAR* pszBuf, SI32 bufLen)
 {
@@ -27,6 +42,7 @@ static void FormatTitleStats(const cltCollectionTitle* pTitle, TCHAR* pszBuf, SI
 
 CNCollectionDlg::CNCollectionDlg()
 {
+	m_pSubDlg = NULL;
 	m_siCurrentTab = -1;
 	Initialize();
 }
@@ -38,6 +54,28 @@ CNCollectionDlg::~CNCollectionDlg()
 
 void CNCollectionDlg::Destroy()
 {
+	if (m_pSubDlg)
+	{
+		delete m_pSubDlg;
+		m_pSubDlg = NULL;
+	}
+}
+
+void CNCollectionDlg::ShowOverviewControls(bool bShow)
+{
+	for (SI32 i = 0; i < 3; ++i)
+	{
+		CStatic* pT = m_InterfaceFactory.GetStatic(CTRL_STATIC_TITLE0 + i);
+		CStatic* pE = m_InterfaceFactory.GetStatic(CTRL_STATIC_EXPLAIN0 + i);
+		CStatic* pF = m_InterfaceFactory.GetStatic(CTRL_STATIC_FLAG0 + i);
+		if (pT) pT->Show(bShow);
+		if (pE) pE->Show(bShow);
+		if (pF) pF->Show(bShow);
+	}
+	CList* pList = m_InterfaceFactory.GetList(CTRL_LIST_STATE);
+	if (pList) pList->Show(bShow);
+	CButton* pTitleBtn = m_InterfaceFactory.GetButton(CTRL_BUTTON_TITLELIST);
+	if (pTitleBtn) pTitleBtn->Show(bShow);
 }
 
 void CNCollectionDlg::Create()
@@ -61,23 +99,30 @@ void CNCollectionDlg::Create()
 
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_CLOSE, this), CTRL_BUTTON_CLOSE, TEXT("button_close"));
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TITLELIST, this), CTRL_BUTTON_TITLELIST, TEXT("button_titlelist"));
-	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB_OVERVIEW, this), CTRL_BUTTON_TAB_OVERVIEW, TEXT("button_tab09"));
-	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB0, this), CTRL_BUTTON_TAB0, TEXT("button_tab00"));
-	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB1, this), CTRL_BUTTON_TAB1, TEXT("button_tab01"));
-	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB2, this), CTRL_BUTTON_TAB2, TEXT("button_tab02"));
-	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB3, this), CTRL_BUTTON_TAB3, TEXT("button_tab03"));
-	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB4, this), CTRL_BUTTON_TAB4, TEXT("button_tab05"));
-	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB5, this), CTRL_BUTTON_TAB5, TEXT("button_tab06"));
-	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB6, this), CTRL_BUTTON_TAB6, TEXT("button_tab07"));
-	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB7, this), CTRL_BUTTON_TAB7, TEXT("button_tab08"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB0, this), CTRL_BUTTON_TAB0, TEXT("button_tab09"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB1, this), CTRL_BUTTON_TAB1, TEXT("button_tab00"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB2, this), CTRL_BUTTON_TAB2, TEXT("button_tab01"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB3, this), CTRL_BUTTON_TAB3, TEXT("button_tab02"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB4, this), CTRL_BUTTON_TAB4, TEXT("button_tab03"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB5, this), CTRL_BUTTON_TAB5, TEXT("button_tab05"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB6, this), CTRL_BUTTON_TAB6, TEXT("button_tab06"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB7, this), CTRL_BUTTON_TAB7, TEXT("button_tab07"));
+	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TAB_OVERVIEW, this), CTRL_BUTTON_TAB_OVERVIEW, TEXT("button_tab08"));
 
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(LIST, CTRL_LIST_STATE, this), CTRL_LIST_STATE, TEXT("listbox_collecte_state"));
+
+	CStatic* pTotal = m_InterfaceFactory.GetStatic(CTRL_STATIC_TOTALPOINT);
+	if (pTotal)
+	{
+		pTotal->MoveControl(210, 70);
+		pTotal->SetTextPrintOption(DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+	}
 
 	cltClient* pclclient = (cltClient*)pclClient;
 	if (pclclient)
 	{
-		SI16 cx = (SI16)(MAP_TILE_XSIZE + pclclient->GetScreenRX() + (pclclient->GetScreenXSize() - 804) / 2);
-		SI16 cy = (SI16)(MAP_TILE_YSIZE + pclclient->GetScreenRY() + (pclclient->GetScreenYSize() - 626) / 2);
+		SI16 cx = (SI16)(MAP_TILE_XSIZE + max(0, (pclclient->GetScreenXSize() - 804) / 2));
+		SI16 cy = (SI16)(MAP_TILE_YSIZE + max(0, (pclclient->GetScreenYSize() - 626) / 2));
 		SetDialogPos(cx, cy, 804, 626);
 	}
 
@@ -93,6 +138,10 @@ void CNCollectionDlg::Create()
 		pList->Refresh();
 	}
 
+	m_pSubDlg = new CNCollectionSubDlg();
+	m_pSubDlg->Create(this);
+	m_pSubDlg->Show(false);
+
 	cltGameMsgRequest_CollectionInfo req;
 	cltMsg clMsg(GAMEMSG_REQUEST_COLLECTION_INFO, sizeof(req), (BYTE*)&req);
 	pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
@@ -104,24 +153,20 @@ void CNCollectionDlg::Create()
 void CNCollectionDlg::SelectCategory(SI16 siType)
 {
 	m_siCurrentTab = siType;
-	cltClient* pclclient = (cltClient*)pclClient;
 	if (siType < 0)
 	{
-		if (pclclient->m_pDialog[NCOLLECTION_SUB_DLG])
-			pclclient->m_pDialog[NCOLLECTION_SUB_DLG]->DeleteDialog();
+		if (m_pSubDlg)
+			m_pSubDlg->Show(false);
+		ShowOverviewControls(true);
 		RefreshAll();
 		return;
 	}
 
-	if (pclclient->m_pDialog[NCOLLECTION_SUB_DLG] == NULL)
-		pclclient->CreateInterface(NCOLLECTION_SUB_DLG);
-
-	if (pclclient->m_pDialog[NCOLLECTION_SUB_DLG])
+	ShowOverviewControls(false);
+	if (m_pSubDlg)
 	{
-		CNCollectionSubDlg* pSub = (CNCollectionSubDlg*)pclclient->m_pDialog[NCOLLECTION_SUB_DLG];
-		pSub->SetDialogPos(GetX() + 51, GetY() + 152, 704, 442);
-		pSub->SetCategory(siType);
-		pSub->Show(true);
+		m_pSubDlg->SetCategory(siType);
+		m_pSubDlg->Show(true);
 	}
 }
 
@@ -192,6 +237,9 @@ void CNCollectionDlg::RefreshAll()
 			if (pEStatic) pEStatic->SetText(TEXT("Open Titles to equip your Collection Master bonus."));
 		}
 	}
+
+	if (m_pSubDlg && m_pSubDlg->IsShow())
+		m_pSubDlg->RefreshList();
 }
 
 void CALLBACK CNCollectionDlg::StaticCollectionDlgProc(CControllerMgr* pControllerMgr, UINT nEvent, int nControlID, CControllerObj* pControl)
@@ -206,8 +254,6 @@ void CALLBACK CNCollectionDlg::CollectionDlgProc(UINT nEvent, int nControlID, CC
 	{
 	case COMMON_DIALOG_CLOSEBUTTON:
 	case CTRL_BUTTON_CLOSE:
-		if (pclclient->m_pDialog[NCOLLECTION_SUB_DLG])
-			pclclient->m_pDialog[NCOLLECTION_SUB_DLG]->DeleteDialog();
 		DeleteDialog();
 		break;
 	case CTRL_BUTTON_TITLELIST:
@@ -236,7 +282,7 @@ void CALLBACK CNCollectionDlg::CollectionDlgProc(UINT nEvent, int nControlID, CC
 	default:
 		if (EVENT_BUTTON_CLICKED == nEvent && nControlID >= CTRL_BUTTON_TAB0 && nControlID <= CTRL_BUTTON_TAB7)
 		{
-			SelectCategory((SI16)(nControlID - CTRL_BUTTON_TAB0));
+			SelectCategory(s_TabToCategory[nControlID - CTRL_BUTTON_TAB0]);
 		}
 		break;
 	}
@@ -245,6 +291,15 @@ void CALLBACK CNCollectionDlg::CollectionDlgProc(UINT nEvent, int nControlID, CC
 CNCollectionSubDlg::CNCollectionSubDlg()
 {
 	m_siCategoryType = COLLECTION_TYPE_CUSHION;
+	m_siSelectedIndex = -1;
+	m_pSelectedEntry = NULL;
+	m_pCharDraw = NULL;
+	ZeroMemory(&m_sprPreview, sizeof(m_sprPreview));
+	m_szLoadedSpr[0] = 0;
+	m_clAniInfo.Init1();
+	m_siPreviewAniType = WT2U;
+	m_siSprFrame = 0;
+	m_dwLastSprTick = 0;
 	Initialize();
 }
 
@@ -255,20 +310,39 @@ CNCollectionSubDlg::~CNCollectionSubDlg()
 
 void CNCollectionSubDlg::Destroy()
 {
+	if (m_sprPreview.pImage)
+	{
+		GP.FreeSpr(m_sprPreview);
+		ZeroMemory(&m_sprPreview, sizeof(m_sprPreview));
+	}
+	m_szLoadedSpr[0] = 0;
+	SAFE_DELETE(m_pCharDraw);
 }
 
 void CNCollectionSubDlg::Create()
+{
+	Create(NULL);
+}
+
+void CNCollectionSubDlg::Create(CControllerMgr* pParent)
 {
 	if (IsCreate()) return;
 
 	CInterfaceFile file;
 	if (!file.LoadFile(TEXT("NInterface/Data/NCollection/DLG_NCollectionSub.ddf"))) return;
-	file.CreatePopupDialog(this, NCOLLECTION_SUB_DLG, TEXT("dialog_collection_sub"), StaticCollectionSubDlgProc);
+	if (pParent)
+		file.CreateChildDialog(this, NCOLLECTION_SUB_DLG, TEXT("dialog_collection_sub"), StaticCollectionSubDlgProc, pParent);
+	else
+		file.CreatePopupDialog(this, NCOLLECTION_SUB_DLG, TEXT("dialog_collection_sub"), StaticCollectionSubDlgProc);
 
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(STATIC, CTRL_STATIC_NAME, this), CTRL_STATIC_NAME, TEXT("statictext_name"));
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_APPLY, this), CTRL_BUTTON_APPLY, TEXT("button_apply"));
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(BUTTON, CTRL_BUTTON_TITLELIST, this), CTRL_BUTTON_TITLELIST, TEXT("button_titlelist"));
 	file.CreateControl(m_InterfaceFactory.CreateUserInterface(LIST, CTRL_LIST_ITEMS, this), CTRL_LIST_ITEMS, TEXT("listbox_itemlist"));
+
+	CStatic* pName = m_InterfaceFactory.GetStatic(CTRL_STATIC_NAME);
+	if (pName)
+		pName->SetTextPrintOption(DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
 	CList* pList = m_InterfaceFactory.GetList(CTRL_LIST_ITEMS);
 	if (pList)
@@ -283,13 +357,232 @@ void CNCollectionSubDlg::Create()
 	}
 
 	RefreshList();
-	Show(true);
 }
 
 void CNCollectionSubDlg::SetCategory(SI16 siType)
 {
+	if (m_siCategoryType != siType)
+	{
+		m_siSelectedIndex = -1;
+		m_pSelectedEntry = NULL;
+	}
 	m_siCategoryType = siType;
 	RefreshList();
+}
+
+void CNCollectionSubDlg::SelectPreviewEntry(SI16 colType, SI16 colIndex)
+{
+	cltCollectionManager* pclMgr = pclClient ? pclClient->pclCollectionManager : NULL;
+	cltCharCommon* pclCh = pclClient ? pclClient->pclCM->CR[1] : NULL;
+	if (!pclMgr || !pclCh) return;
+
+	m_siSelectedIndex = colIndex;
+	m_pSelectedEntry = pclMgr->GetEntry(colType, colIndex);
+	m_siSprFrame = 0;
+	m_dwLastSprTick = GetTickCount();
+	m_clAniInfo.Init1();
+
+	CStatic* pName = m_InterfaceFactory.GetStatic(CTRL_STATIC_NAME);
+	if (pName)
+	{
+		const TCHAR* pszItemName = (m_pSelectedEntry && pclClient->pclItemManager && m_pSelectedEntry->siItemUnique > 0)
+			? pclClient->pclItemManager->GetName(m_pSelectedEntry->siItemUnique)
+			: NULL;
+		TCHAR szTitle[160];
+		if (pszItemName && pszItemName[0] != 0)
+		{
+			StringCchPrintf(szTitle, 160, TEXT("%s  |  %s (%d / %d)"),
+				pszItemName,
+				cltCollectionManager::GetCategoryName(m_siCategoryType),
+				pclCh->clCollectionInfo.GetCategoryCount(pclMgr, m_siCategoryType),
+				pclMgr->GetCategoryTotalCount(m_siCategoryType));
+		}
+		else
+		{
+			StringCchPrintf(szTitle, 160, TEXT("%s (%d / %d)"),
+				cltCollectionManager::GetCategoryName(m_siCategoryType),
+				pclCh->clCollectionInfo.GetCategoryCount(pclMgr, m_siCategoryType),
+				pclMgr->GetCategoryTotalCount(m_siCategoryType));
+		}
+		pName->SetText(szTitle);
+	}
+
+	if (!m_pSelectedEntry) return;
+
+	if (m_pSelectedEntry->siAniMode == COLLECTION_ANI_MODE_SPR && m_pSelectedEntry->szSprFile[0] != 0)
+	{
+		if (_tcsicmp(m_szLoadedSpr, m_pSelectedEntry->szSprFile) != 0)
+		{
+			if (m_sprPreview.pImage)
+			{
+				GP.FreeSpr(m_sprPreview);
+				ZeroMemory(&m_sprPreview, sizeof(m_sprPreview));
+			}
+			StringCchCopy(m_szLoadedSpr, 128, m_pSelectedEntry->szSprFile);
+			GP.LoadSprFromFile(m_szLoadedSpr, &m_sprPreview);
+		}
+	}
+	else if (m_pSelectedEntry->siAniMode == COLLECTION_ANI_MODE_EQUIP && pclClient->pclItemManager)
+	{
+		if (!m_pCharDraw)
+			m_pCharDraw = new CCharacterDrawing(pclClient->GameMode);
+
+		if (m_pCharDraw)
+		{
+			char szHelmet[32] = "KOR01";
+			char szArmour[32] = "KOR01";
+			char szWeapon[32] = "KOR01";
+			char szMantle[32] = "";
+
+			SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(m_pSelectedEntry->siItemUnique);
+			const char* armcode = (ref > 0 && pclClient->pclItemManager->pclItemInfo[ref])
+				? pclClient->pclItemManager->pclItemInfo[ref]->GetArmCode()
+				: NULL;
+			if (armcode && armcode[0] != 0)
+			{
+				if (m_pSelectedEntry->siType == COLLECTION_TYPE_HAT)
+					StringCchCopyA(szHelmet, 32, armcode);
+				else if (m_pSelectedEntry->siType == COLLECTION_TYPE_CLOTHES)
+					StringCchCopyA(szArmour, 32, armcode);
+				else if (m_pSelectedEntry->siType == COLLECTION_TYPE_MANTLE)
+					StringCchCopyA(szMantle, 32, armcode);
+			}
+
+			SI32 tempKind = pclCh->GetKind();
+			if (tempKind <= 0 || tempKind >= MAX_KIND_NUMBER ||
+				tempKind == pclClient->GetUniqueFromHash(TEXT("KIND_GOONZUMASTER")))
+			{
+				tempKind = KIND_HERO1;
+			}
+
+			m_pCharDraw->LoadItemCodeData((SI16)tempKind, szHelmet, szArmour, szWeapon, szMantle, "", 0, NULL);
+			m_siPreviewAniType = WT2U;
+			SI32 delay = m_pCharDraw->GetDelayTime(m_siPreviewAniType, tempKind);
+			SI32 instant = m_pCharDraw->GetFrameNum(m_siPreviewAniType) - 1;
+			m_clAniInfo.SetAniDelay(delay > 0 ? delay : 3);
+			m_clAniInfo.SetAniInstant(instant >= 0 ? instant : 0);
+		}
+	}
+	else if (m_pSelectedEntry->siAniMode == COLLECTION_ANI_MODE_KIND)
+	{
+		m_clAniInfo.SetAniDelay(3);
+	}
+}
+
+void CNCollectionSubDlg::DrawDialogLast(SI32 ScreenRX, SI32 ScreenRY)
+{
+	if (!IsShow() || !m_pSelectedEntry || !pclClient) return;
+
+	SI32 stageX = ScreenRX + GetX() + 526;
+	SI32 stageY = ScreenRY + GetY() + 225;
+	bool bDrawn = false;
+
+	if (m_pSelectedEntry->siAniMode == COLLECTION_ANI_MODE_SPR &&
+		m_sprPreview.pImage != NULL && m_sprPreview.GetImageNum() > 0)
+	{
+		DWORD now = GetTickCount();
+		DWORD delayMs = (m_pSelectedEntry->siAniDelay > 0) ? (DWORD)m_pSelectedEntry->siAniDelay : 100;
+		if (now - m_dwLastSprTick >= delayMs)
+		{
+			m_dwLastSprTick = now;
+			m_siSprFrame = (m_siSprFrame + 1) % m_sprPreview.GetImageNum();
+		}
+		SI32 drawX = stageX - (m_sprPreview.GetXSize() / 2) + m_pSelectedEntry->siAdjustX;
+		SI32 drawY = stageY - (m_sprPreview.GetYSize() / 2) + m_pSelectedEntry->siAdjustY;
+		GP.PutSpr(&m_sprPreview, drawX, drawY, m_siSprFrame);
+		bDrawn = true;
+	}
+	else if (m_pSelectedEntry->siAniMode == COLLECTION_ANI_MODE_EQUIP && m_pCharDraw)
+	{
+		SI32 framenumber = m_pCharDraw->GetFrameNum(m_siPreviewAniType);
+		SI32 delay = (((cltClient*)pclClient)->GetFrameDelay() == 25)
+			? (m_clAniInfo.siAniDelay * 2)
+			: m_clAniInfo.siAniDelay;
+		if (delay <= 0) delay = 3;
+
+		m_clAniInfo.IncreaseAniDelayor(1);
+		if (m_clAniInfo.GetAniDelayor() >= delay)
+		{
+			m_clAniInfo.SetAniDelayor(0);
+			m_clAniInfo.IncreaseAniStep(1);
+			if (framenumber <= 0)
+				m_clAniInfo.SetAniStep(0);
+			else
+				m_clAniInfo.SetAniStep(m_clAniInfo.GetAniStep() % framenumber);
+		}
+
+		m_pCharDraw->DrawCharacterSelectMode(
+			(short)m_siPreviewAniType,
+			(char)CCD_SOUTH_EAST,
+			(short)m_clAniInfo.GetAniStep(),
+			stageX + m_pSelectedEntry->siAdjustX,
+			stageY + 25 + m_pSelectedEntry->siAdjustY);
+		bDrawn = true;
+	}
+	else if (m_pSelectedEntry->siAniMode == COLLECTION_ANI_MODE_KIND &&
+		m_pSelectedEntry->siKind > 0 && m_pSelectedEntry->siKind < MAX_KIND_NUMBER &&
+		pclClient->pclKindInfoSet)
+	{
+		cltKindInfo* pclKI = pclClient->pclKindInfoSet->pclKI[m_pSelectedEntry->siKind];
+		if (!pclKI && pclClient->IsCountrySwitch(Switch_Summon_Separate))
+			pclKI = pclClient->pclKindInfoSet->pclSummonKI[m_pSelectedEntry->siKind];
+
+		if (pclKI)
+		{
+			SI32 aniType = ANITYPE_WAIT0;
+			SI32 aniref = pclKI->clCharAniManager.FindRefFromAnitype(aniType);
+			if (aniref < 0)
+			{
+				aniType = ANITYPE_WAIT1;
+				aniref = pclKI->clCharAniManager.FindRefFromAnitype(aniType);
+			}
+			if (aniref >= 0)
+			{
+				SI32 framenumber = pclKI->clCharAniManager.GetFrameNum(aniref);
+				SI32 delay = (((cltClient*)pclClient)->GetFrameDelay() == 25)
+					? (m_clAniInfo.siAniDelay * 2)
+					: m_clAniInfo.siAniDelay;
+				if (delay <= 0) delay = 3;
+
+				m_clAniInfo.IncreaseAniDelayor(1);
+				if (m_clAniInfo.GetAniDelayor() >= delay)
+				{
+					m_clAniInfo.SetAniDelayor(0);
+					m_clAniInfo.IncreaseAniStep(1);
+					if (framenumber <= 0)
+						m_clAniInfo.SetAniStep(0);
+					else
+						m_clAniInfo.SetAniStep(m_clAniInfo.GetAniStep() % framenumber);
+				}
+
+				TSpr* pSpr = NULL;
+				SI32 siFont = 0;
+				bool bReverse = false;
+				SI32 siEffect = 0;
+				pclKI->clCharAniManager.DecideDrawImg(aniType, SOUTH | EAST, m_clAniInfo, TABS(pclClient->CurrentClock), &pSpr, &siFont, &bReverse, &siEffect);
+				if (pSpr)
+				{
+					SI32 drawX = stageX - (pSpr->GetXSize() / 2) + m_pSelectedEntry->siAdjustX;
+					SI32 drawY = stageY - (pSpr->GetYSize() / 2) + m_pSelectedEntry->siAdjustY;
+					GP.PutSpr(pSpr, drawX, drawY, siFont, bReverse);
+					bDrawn = true;
+				}
+			}
+		}
+	}
+
+	if (!bDrawn && m_pSelectedEntry->siItemUnique > 0 && pclClient->pclItemManager)
+	{
+		SI32 gImgIdx = -1, gFont = -1;
+		if (pclClient->pclItemManager->GetItemGImageFileIndexAndFont(m_pSelectedEntry->siItemUnique, &gImgIdx, &gFont))
+		{
+			TSpr* pItemSpr = pclClient->GetGlobalSpr(gImgIdx);
+			if (pItemSpr)
+			{
+				GP.PutSpr(pItemSpr, stageX - pItemSpr->GetXSize() / 2, stageY - pItemSpr->GetYSize() / 2, gFont);
+			}
+		}
+	}
 }
 
 void CNCollectionSubDlg::RefreshList()
@@ -298,23 +591,17 @@ void CNCollectionSubDlg::RefreshList()
 	cltCharCommon* pclCh = pclClient ? pclClient->pclCM->CR[1] : NULL;
 	if (!pclMgr || !pclCh) return;
 
-	CStatic* pName = m_InterfaceFactory.GetStatic(CTRL_STATIC_NAME);
-	if (pName)
-	{
-		TCHAR szTitle[96];
-		StringCchPrintf(szTitle, 96, TEXT("%s (%d / %d)"),
-			cltCollectionManager::GetCategoryName(m_siCategoryType),
-			pclCh->clCollectionInfo.GetCategoryCount(pclMgr, m_siCategoryType),
-			pclMgr->GetCategoryTotalCount(m_siCategoryType));
-		pName->SetText(szTitle);
-	}
-
 	CList* pList = m_InterfaceFactory.GetList(CTRL_LIST_ITEMS);
 	if (!pList) return;
 	pList->Clear();
 
 	stListBoxItemData row;
 	SI32 total = pclMgr->GetEntryCount();
+	SI16 rowIdx = 0;
+	SI16 selRow = -1;
+	SI16 firstColIdx = -1;
+	SI16 selColIdx = -1;
+
 	for (SI32 i = 0; i < total; ++i)
 	{
 		const cltCollectionEntry* pEntry = pclMgr->GetEntryByArrayIndex(i);
@@ -345,8 +632,42 @@ void CNCollectionSubDlg::RefreshList()
 		row.Set(1, (TCHAR*)pszItemName, (SI32)pEntry->siType);
 		row.Set(2, szPts);
 		pList->AddItem(&row);
+
+		if (firstColIdx < 0)
+			firstColIdx = pEntry->siIndex;
+		if (pEntry->siIndex == m_siSelectedIndex)
+		{
+			selRow = rowIdx;
+			selColIdx = pEntry->siIndex;
+		}
+		++rowIdx;
 	}
+
+	if (rowIdx > 0 && selRow < 0)
+	{
+		selRow = 0;
+		selColIdx = firstColIdx;
+	}
+	if (selRow >= 0)
+		pList->SetSelectIndex(selRow);
 	pList->Refresh();
+
+	if (selColIdx >= 0)
+		SelectPreviewEntry(m_siCategoryType, selColIdx);
+	else
+	{
+		m_pSelectedEntry = NULL;
+		CStatic* pName = m_InterfaceFactory.GetStatic(CTRL_STATIC_NAME);
+		if (pName)
+		{
+			TCHAR szTitle[96];
+			StringCchPrintf(szTitle, 96, TEXT("%s (%d / %d)"),
+				cltCollectionManager::GetCategoryName(m_siCategoryType),
+				pclCh->clCollectionInfo.GetCategoryCount(pclMgr, m_siCategoryType),
+				pclMgr->GetCategoryTotalCount(m_siCategoryType));
+			pName->SetText(szTitle);
+		}
+	}
 }
 
 void CALLBACK CNCollectionSubDlg::StaticCollectionSubDlgProc(CControllerMgr* pControllerMgr, UINT nEvent, int nControlID, CControllerObj* pControl)
@@ -387,7 +708,7 @@ void CALLBACK CNCollectionSubDlg::CollectionSubDlgProc(UINT nEvent, int nControl
 		}
 		break;
 	case CTRL_LIST_ITEMS:
-		if (EVENT_LISTBOX_ITEM_DBLCLK == nEvent)
+		if (EVENT_LISTBOX_SELECTION == nEvent)
 		{
 			CList* pList = m_InterfaceFactory.GetList(CTRL_LIST_ITEMS);
 			SI16 sel = pList ? pList->GetSelectedIndex() : -1;
@@ -395,6 +716,18 @@ void CALLBACK CNCollectionSubDlg::CollectionSubDlgProc(UINT nEvent, int nControl
 			{
 				SI16 colIndex = (SI16)pList->GetParam(sel, 0);
 				SI16 colType = (SI16)pList->GetParam(sel, 1);
+				SelectPreviewEntry(colType, colIndex);
+			}
+		}
+		else if (EVENT_LISTBOX_ITEM_DBLCLK == nEvent)
+		{
+			CList* pList = m_InterfaceFactory.GetList(CTRL_LIST_ITEMS);
+			SI16 sel = pList ? pList->GetSelectedIndex() : -1;
+			if (sel >= 0)
+			{
+				SI16 colIndex = (SI16)pList->GetParam(sel, 0);
+				SI16 colType = (SI16)pList->GetParam(sel, 1);
+				SelectPreviewEntry(colType, colIndex);
 				cltGameMsgRequest_CollectionRegister req(colType, colIndex);
 				cltMsg clMsg(GAMEMSG_REQUEST_COLLECTION_REGISTER, sizeof(req), (BYTE*)&req);
 				pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
@@ -448,8 +781,8 @@ void CNCollectionTitleDlg::Create()
 	cltClient* pclclient = (cltClient*)pclClient;
 	if (pclclient)
 	{
-		SI16 cx = (SI16)(MAP_TILE_XSIZE + pclclient->GetScreenRX() + (pclclient->GetScreenXSize() - 804) / 2);
-		SI16 cy = (SI16)(MAP_TILE_YSIZE + pclclient->GetScreenRY() + (pclclient->GetScreenYSize() - 626) / 2);
+		SI16 cx = (SI16)(MAP_TILE_XSIZE + max(0, (pclclient->GetScreenXSize() - 804) / 2));
+		SI16 cy = (SI16)(MAP_TILE_YSIZE + max(0, (pclclient->GetScreenYSize() - 626) / 2));
 		SetDialogPos(cx, cy, 804, 626);
 	}
 
@@ -579,7 +912,7 @@ void CALLBACK CNCollectionTitleDlg::CollectionTitleDlgProc(UINT nEvent, int nCon
 	default:
 		if (EVENT_BUTTON_CLICKED == nEvent && nControlID >= CTRL_BUTTON_TAB0 && nControlID <= CTRL_BUTTON_TAB7)
 		{
-			SelectTitleTab((SI16)(nControlID - CTRL_BUTTON_TAB0));
+			SelectTitleTab(s_TabToCategory[nControlID - CTRL_BUTTON_TAB0]);
 		}
 		break;
 	}
