@@ -238,4 +238,52 @@ The warning count is unchanged by this round (deletions never add warnings).
 
 ---
 
-**STOP — Step 2 complete. Awaiting senior review of the 5 `[T1-01]` commits before Step 3 fixes and `DOC-*` batches begin.**
+---
+
+## Step 3 — Safety fixes
+
+### [T1-12] Guard `pclMapManager` / `pclCurrentMap` before dereference — `5780310`
+- **Tier / Risk:** Tier 1 (Low)
+- **Category:** Bug / Safety Fix
+- **Files & Symbols:** `Client\Client-Login.cpp` (`cltClient::DoMsg_GAMEMSG_RESPONSE_LOGIN`, +2),
+  `CommonLogic\CommonLogic.cpp` (`cltCommonLogic::Village`, +2),
+  `Client\ninterface\NSelectItemCountDlg\NSelectItemCountDlg.cpp` (`CNSelectItemCountDlg::DropItem`, +3)
+- **Summary:** Adds `if(pclMapManager == NULL || pclMapManager->pclCurrentMap == NULL)return;` before the first
+  `pclCurrentMap` dereference in each function. `pclCurrentMap` is NULL while the client is loading/holding a map;
+  `DoMsg_GAMEMSG_RESPONSE_LOGIN` can arrive in exactly that window. `Village()` deletes and re-creates
+  `pclVillageManager` and attaches/detaches the village on the current map, so it must not run without one.
+  `DropItem()` reaches the map through `pclClient->pclMapManager`. Insertions only; no existing line altered.
+- **Wire / Cross-Target Impact:** None. No packet, struct or DB touched. Function names, parameters and return types unchanged.
+- **Verification:** Client `Release|Win32` **0 errors** (44.9s); Server `Release|Win32` **0 errors** (52.9s);
+  files still CP949/CRLF (`LF == CRLF`, no BOM, byte round-trip `True`); added lines are guards only (6/6).
+
+### [T1-12] Guard `pclMapManager` / `pclCurrentMap` in MouseOperation — `cb5ddca`
+- **Tier / Risk:** Tier 1 (Low)
+- **Category:** Bug / Safety Fix
+- **Files & Symbols:** `Client\MouseOperation\MouseOperation.cpp` (`cltClient::GameOverHead` 2 sites incl. the
+  `INV_DROP_ITEM` case at ~2757 and ~1968; `cltClient::GetMouseMode` 1 site, +6 lines)
+- **Summary:** Both functions return `BOOL`, so the guard returns `FALSE` (the same value their existing early-exit path
+  returns), never a bare `return;`. `GameOverHead` runs from inventory drag/drop and can fire during a map change.
+- **Wire / Cross-Target Impact:** None.
+- **Verification:** Client `Release|Win32` 0 errors; Server `Release|Win32` 0 errors; CP949/CRLF preserved.
+
+### [T1-12] Correction recorded: `Client.cpp:6499` is dead code
+- `Client.cpp` `PlayBackgroundMusic()` lines 6493-6538 are inside a `/* ... */` block. The apparent unguarded
+  dereference at 6499 is not compiled. Line 6552 already guards both pointers. **No change made.**
+
+### [T1-13] Not needed as a separate fix
+- `	NMiniMapDlg.cpp:942` is inside the `/*` block opened at line 941 (dead code), and `VDirectDrawToBackScreen`
+  already NULL-checks the cast map result at line 935. **No change made.**
+
+### [T1-12] Excluded: `CommonLogic.cpp` is shared with `GoonZuWorld_Server`
+- `cltCommonLogic::Village()` is compiled into the **Server** as well (it is in `GoonZuWorld_Server.vcxproj`),
+  so this guard was verified with BOTH `-Only Client` and `-Only GameServer`.
+
+### Still outstanding in the `T1-12` family (deferred, not silently skipped)
+- 68 of the 81 live `pclCurrentMap` dereferences are in the **Map Editor** (`mapedit.cpp` 54,
+  `mapedit-headermanager.cpp` 7, `mapedit-geoinfo.cpp` 3, `mapedit-deleteunique.cpp` 1), not the game client. They are
+  editor-tool code and out of scope for this round.
+
+---
+
+**STOP — Step 3 in progress (`T1-12` complete). Awaiting senior review before `T1-09`/`T1-10`, `T1-08` and `T1-15`-`T1-19`.**
