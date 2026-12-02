@@ -168,8 +168,11 @@ void CNSelectItemCountDlg::SplitItem()
 		pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
 	}
 }
+
 void CNSelectItemCountDlg::DropItem()//  갯수가 있는 아이템드롭했을때
 {
+	if(pclClient->pclMapManager == NULL || pclClient->pclMapManager->pclCurrentMap == NULL)return;
+
 	if(pclClient->pclMapManager->pclCurrentMap->IsInMapArea(pclClient->pclCM->CR[1]->GetX(), pclClient->pclCM->CR[1]->GetY()) == false)
 	{
 		TCHAR* pText = GetTxtFromMgr(1056);

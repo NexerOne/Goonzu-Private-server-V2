@@ -2352,6 +2352,8 @@ void cltCommonLogic::Village()
 {
 	if(pclVillageManager)
 	{
+		if(pclMapManager == NULL || pclMapManager->pclCurrentMap == NULL)return;
+
 		pclMapManager->pclCurrentMap->DeattachVillage();
 
 		delete pclVillageManager;
