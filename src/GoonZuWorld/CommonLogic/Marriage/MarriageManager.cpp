@@ -505,7 +505,7 @@ BOOL cltMarriageManager::ComeInMarriagePersons( SI32 siMate1_PersonID, SI32 siMa
 	if ( MAPINDEX_WEDDINGHALL != pclMate2Char->GetMapIndex() )
 	{
 		pclMate2Char->SetWarpInfo( &clWarpInfo, 3102 );
-		pclMate1Char->Warp();
+		pclMate2Char->Warp();
 	}
 
 	if ( (MAPINDEX_WEDDINGHALL != pclMate1Char->GetMapIndex()) || (MAPINDEX_WEDDINGHALL != pclMate2Char->GetMapIndex()) )
