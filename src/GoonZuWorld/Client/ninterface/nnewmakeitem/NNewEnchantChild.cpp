@@ -958,6 +958,29 @@ bool CNNewEnchantChild::IsCheckMaterial()
 
 
 
+	if (m_clMatEnchantItem.siUnique <= 0)
+	{
+		const TCHAR* pOrgName = pclClient->pclItemManager->GetName(m_clOrgEnchantItem.siUnique);
+		if (pOrgName && pOrgName[0] != 0)
+			StringCchPrintf(szBuffer, 256, TEXT("Please add [%s] to the \"Normal\" window before enchanting."), pOrgName);
+		else
+			StringCchCopy(szBuffer, 256, TEXT("Please add a matching item to the \"Normal\" window before enchanting."));
+
+		pclclient->m_pDialog[NOTIFYMSG_DLG]->SetText(pTitleText, szBuffer);
+		return false;
+	}
+	if (EnchantNeed.siElementUnique[0] != 0 && EnchantNeed.siElementUnique[0] != m_clMatEnchantItem.siUnique)
+	{
+		const TCHAR* pNeedName = pclClient->pclItemManager->GetName(EnchantNeed.siElementUnique[0]);
+		if (pNeedName && pNeedName[0] != 0)
+			StringCchPrintf(szBuffer, 256, TEXT("You must add [%s] to the \"Normal\" window to enchant this item."), pNeedName);
+		else
+			StringCchCopy(szBuffer, 256, GetTxtFromMgr(5931));
+
+		pclclient->m_pDialog[NOTIFYMSG_DLG]->SetText(pTitleText, szBuffer);
+		return false;
+	}
+
 	SI32 siGrade = m_clOrgEnchantItem.Element.siPower;
 
 	if(siGrade ==0  &&EnchantNeed.siElementUnique[0]!=0 &&EnchantNeed.siElementUnique[0] == m_clMatEnchantItem.siUnique  )
@@ -1017,12 +1040,15 @@ bool CNNewEnchantChild::IsCheckMaterial()
 	
 		pclclient->m_pDialog[NOTIFYMSG_DLG ]->SetText(pTitleText, szBuffer );
 	}
-	else 
+	else
 	{
-		pExplainText = GetTxtFromMgr(6185 );
-		StringCchPrintf( szBuffer , 256 , pExplainText , siGrade +1 );
+		const TCHAR* pOrgName = pclClient->pclItemManager->GetName(m_clOrgEnchantItem.siUnique);
+		if (pOrgName && pOrgName[0] != 0)
+			StringCchPrintf(szBuffer, 256, TEXT("Please add [%s] to the \"Normal\" window to enchant to level %d."), pOrgName, siGrade + 1);
+		else
+			StringCchPrintf(szBuffer, 256, TEXT("Please add a matching item to the \"Normal\" window to enchant to level %d."), siGrade + 1);
 
-		pclclient->m_pDialog[NOTIFYMSG_DLG ]->SetText(pTitleText, szBuffer );
+		pclclient->m_pDialog[NOTIFYMSG_DLG]->SetText(pTitleText, szBuffer);
 	}
 
 	return false;

@@ -86,10 +86,7 @@ BOOL cltCommonLogic::CreateDevServerInfoDlg()
 		BOOL bRet = FALSE;
 
 		// 대화상자가 없으면 만들고 있으면 없앤다. 
-		if(IsWhereServiceArea(ConstServiceArea_USA))
-			bRet = pclDevTool[DEV_TOOL_SERVERINFO]->Create(GetInstance(), GetHwnd(), IDD_DIALOG_DEV_SERVERINFO, StaticDevServerDlgProc, false);
-		else
-			bRet = pclDevTool[DEV_TOOL_SERVERINFO]->Create(GetInstance(), GetHwnd(), IDD_DIALOG_DEV_SERVERINFO, StaticDevServerDlgProc);
+		bRet = pclDevTool[DEV_TOOL_SERVERINFO]->Create(GetInstance(), GetHwnd(), IDD_DIALOG_DEV_SERVERINFO, StaticDevServerDlgProc, false);
 
 		return bRet;
 	}

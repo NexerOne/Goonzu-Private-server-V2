@@ -92,6 +92,15 @@ SI16 cltCollectionManager::ParseCollectionAtb(const TCHAR* pszAtb)
 	return COLLECTION_ATB_NONE;
 }
 
+SI16 cltCollectionManager::ParseCollectionAniMode(const TCHAR* pszMode)
+{
+	if (!pszMode) return COLLECTION_ANI_MODE_NONE;
+	if (_tcsicmp(pszMode, TEXT("COLLECTION_ANI_MODE_SPR")) == 0)   return COLLECTION_ANI_MODE_SPR;
+	if (_tcsicmp(pszMode, TEXT("COLLECTION_ANI_MODE_EQUIP")) == 0) return COLLECTION_ANI_MODE_EQUIP;
+	if (_tcsicmp(pszMode, TEXT("COLLECTION_ANI_MODE_KIND")) == 0)  return COLLECTION_ANI_MODE_KIND;
+	return COLLECTION_ANI_MODE_NONE;
+}
+
 const TCHAR* cltCollectionManager::GetCategoryName(SI16 siType)
 {
 	switch (siType)
@@ -165,8 +174,8 @@ BOOL cltCollectionManager::LoadCollectionInfo()
 
 	while (!dataloader.IsEndOfData())
 	{
-		szType[0] = 0; szKind[0] = 0; szAtb[0] = 0; szDesc[0] = 0;
-		siIndex = 0; siItemUnique = 0; siPoint = 0; siExplainTextNum = 0;
+		szType[0] = 0; szKind[0] = 0; szAtb[0] = 0; szAniMode[0] = 0; szSpr[0] = 0; szDesc[0] = 0;
+		siIndex = 0; siItemUnique = 0; siPoint = 0; siAdjustX = 0; siAdjustY = 0; siDrawDir = 0; siExplainTextNum = 0;
 		if (dataloader.ReadData())
 		{
 			SI16 colType = ParseCollectionType(szType);
@@ -183,6 +192,11 @@ BOOL cltCollectionManager::LoadCollectionInfo()
 			e.siAtb = ParseCollectionAtb(szAtb);
 			e.siPoint = (SI16)(siPoint > 0 ? siPoint : 2);
 			e.siExplainTextNum = siExplainTextNum;
+			e.siAniMode = ParseCollectionAniMode(szAniMode);
+			e.siAdjustX = (SI16)siAdjustX;
+			e.siAdjustY = (SI16)siAdjustY;
+			e.siAniDelay = (SI16)(siDrawDir > 0 ? siDrawDir : 100);
+			StringCchCopy(e.szSprFile, 128, szSpr);
 			StringCchCopy(e.szDesc, 64, szDesc);
 		}
 	}
