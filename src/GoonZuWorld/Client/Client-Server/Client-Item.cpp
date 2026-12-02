@@ -53,9 +53,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_NPCREPAIRPRICE(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_NPCRepairPrice* pclInfo = (cltGameMsgResponse_NPCRepairPrice*)pclMsg->cData;
 
-
-
-
 	if ( g_SoundOnOffDlg.m_bFullScreenMode )
 	{
 		if(( m_pDialog[ NNPCREPAIR_DLG  ])==NULL)
@@ -78,13 +75,9 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_EXCHANGECLOTHES(cltMsg* pclMsg, SI32 id)
 	SI16 siUnique = pclCM->CR[id]->pclCI->clCharItem.clItem[pclInfo->siActiveClothes].siUnique;	
 	pclCM->CR[id]->ChangeArmCode(pclInfo->siActiveClothes, siUnique);
 
-
 	pclCM->CR[id]->ActiveHat =  pclInfo->siActiveHat;
 	siUnique = pclCM->CR[id]->pclCI->clCharItem.clItem[pclInfo->siActiveHat].siUnique;
 	pclCM->CR[id]->ChangeArmCode(pclInfo->siActiveHat, siUnique);
-
-
-
 
 }
 
@@ -129,7 +122,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_EXCHANGEWEAPON(cltMsg* pclMsg, SI32 id)
 		pclchar->m_clMagicBufMgr.Init();
 	}
 
-
 }
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_UPGRADEITEM(cltMsg* pclMsg, SI32 id)
@@ -161,7 +153,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_UPGRADEITEM(cltMsg* pclMsg, SI32 id)
 	//	}
 	//}
 
-
 	//pclCM->CR[id]->pclCI->clCharItem.clItem[ pclInfo->siFromPos ].Set( &pclInfo->clFromItem );
 	//pclCM->CR[id]->pclCI->clCharItem.clItem[ pclInfo->siToPos ].Set( &pclInfo->clToItem );
 
@@ -171,8 +162,9 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_UPGRADEITEM(cltMsg* pclMsg, SI32 id)
 // 아이템 성능 향상 시킴 ( 부적 붙혀서 )
 void cltClient::DoMsg_GAMEMSG_RESPONSE_PERFORMANCEUPGRADEITEM(cltMsg* pclMsg, SI32 id)
 {
-	cltGameMsgResponse_PerformanceUpgradeItem* pclInfo = (cltGameMsgResponse_PerformanceUpgradeItem*)pclMsg->cData;	
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
 
+	cltGameMsgResponse_PerformanceUpgradeItem* pclInfo = (cltGameMsgResponse_PerformanceUpgradeItem*)pclMsg->cData;	
 
 	//if ( g_SoundOnOffDlg.m_bFullScreenMode )
 	//{
@@ -199,18 +191,17 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_MAKEITEMDLG(cltMsg* pclMsg, SI32 id)
 	cltMsg clMsg(GAMEMSG_REQUEST_MAKEITEMSWITCH,sizeof(clMakeItemSwitch), (BYTE*)&clMakeItemSwitch);
 	SendMsgToServer((sPacketHeader*)&clMsg);
 
-
 	if(m_pDialog[ NMAKEITEM_DLG ] == NULL)
 		CreateInterface( NMAKEITEM_DLG );	
 	((CNMakeItemDlg*)m_pDialog[NMAKEITEM_DLG ])->Set(&pclInfo->clItem,pclInfo->siBaseExp,pclInfo->siSkillUnique,pclInfo->siSkillExp,pclInfo->siMonsterCorp);
 
 }
 
-
-
-
 void cltClient::DoMsg_GAMEMSG_RESPONSE_ENCHANTITEMDLG(cltMsg* pclMsg, SI32 id)
 {
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
+
+
   	cltGameMsgResponse_EnchantItemDlg* pclInfo = (cltGameMsgResponse_EnchantItemDlg*)pclMsg->cData;
 
 	if( pclInfo == NULL )				return;
@@ -282,7 +273,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ENCHANTITEMDLG(cltMsg* pclMsg, SI32 id)
 	{
 		NTCHARString256		kMessage		= GetTxtFromMgr(7951);
 
-		
 		strcpy(sz_element, ((cltItemManagerClient*)pclItemManager)->GetEnchantTypeName(buf, pclInfo->clItem.Element.siType));
 
 		if( pclInfo->clItem.GetFullName( pclItemManager , sz_item , 128 ) == false ) return;
@@ -314,14 +304,11 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ENCHANTITEMDLG(cltMsg* pclMsg, SI32 id)
 
 	SendChatMessage(CHATMODE_SYSTEM, Nbuffer);
 
-
-
 	if(m_pDialog[ NNEWENCHANTOTHER_DLG ] )
 		((CNNewEnchantOther*)m_pDialog[NNEWENCHANTOTHER_DLG ])->PushCancel();
 
 	//((CNMakeItemDlg*)m_pDialog[NMAKEITEM_DLG ])->Set(&pclInfo->clItem,pclInfo->siBaseExp,pclInfo->siSkillUnique,pclInfo->siSkillExp,pclInfo->siMonsterCorp);
 }
-
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_ISSKILLITEM(cltMsg* pclMsg, SI32 id)
 {
@@ -345,6 +332,9 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ISSKILLITEM(cltMsg* pclMsg, SI32 id)
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_PREMIUM_INFO(cltMsg* pclMsg, SI32 id)
 {
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
+
+
 	cltGameMsgResponse_Premium_Info* pclinfo = (cltGameMsgResponse_Premium_Info*)pclMsg->cData;
 
 	if ( pclinfo->siType == SETPREMIUM_EXP )
@@ -381,6 +371,9 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_PREMIUM_INFO(cltMsg* pclMsg, SI32 id)
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_SETITEMTYPEINFO( cltMsg* pclMsg, SI32 id )
 {
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
+
+
 	cltGameMsgResponse_SetItemTypeInfo* pclinfo = (cltGameMsgResponse_SetItemTypeInfo*)pclMsg->cData;
 
 	pclCM->CR[1]->m_siSetItemType = pclinfo->GetSetItemTypeInfo();
@@ -393,6 +386,9 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_SETITEMTYPEINFO( cltMsg* pclMsg, SI32 id 
 //[추가 : 황진성 2008. 1. 29 =>  공간 상자 리스트 설정 메시지 처리. S->C]
 void cltClient::DoMsg_GAMEMSG_RESPONSE_SPACE_BOX_LIST( cltMsg* pclMsg, SI32 id )
 {
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
+
+
 	cltGameMsgResponse_Space_Box_List* pclinfo = (cltGameMsgResponse_Space_Box_List*)pclMsg->cData;
 
 	if(pclCM->CR[1]->pclSpaceBoxItem == NULL)		return;
@@ -401,7 +397,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_SPACE_BOX_LIST( cltMsg* pclMsg, SI32 id )
 	pclCM->CR[1]->pclSpaceBoxItem->Set(&pclinfo->m_SpaceBoxItem);
 	pclCM->CR[1]->pclTreasureBoxItem->Set(&pclinfo->m_TreasureBoxItem);
 
-	
 	CNSpaceBoxDlg* pNSpaceBoxDlg = (CNSpaceBoxDlg*)m_pDialog[ NSPACE_BOX ];	
 	if(NULL == pNSpaceBoxDlg)
 		return;
@@ -416,10 +411,12 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_TRESURE_BOX_LIST( cltMsg* pclMsg, SI32 id
 	
 }
 
-
 //[추가 : 황진성 2008. 1. 30 =>  공간 상자 이동 메시지 처리. S->C]
 void cltClient::DoMsg_GAMEMSG_RESPONSE_KEEP_SPACE_BOX_MOVE_ITEM( cltMsg* pclMsg, SI32 id )
 {
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
+
+
 	cltGameMsgResponse_Keep_Box_Move_Item* pclinfo = (cltGameMsgResponse_Keep_Box_Move_Item*)pclMsg->cData;
 	
 	cltItem* InvenItem = &pclCM->CR[1]->pclCI->clCharItem.clItem[pclinfo->m_siInvenPos];	
@@ -466,6 +463,8 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_KEEP_SPACE_BOX_MOVE_ITEM( cltMsg* pclMsg,
 //[추가 : 황진성 2008. 1. 30 =>  공간 상자 이동 메시지 처리. S->C]
 void cltClient::DoMsg_GAMEMSG_RESPONSE_RECOVERY_SPACE_BOX_MOVE_ITEM( cltMsg* pclMsg, SI32 id )
 {
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
+
 	cltGameMsgResponse_Recovery_Box_Move_Item* pclinfo = (cltGameMsgResponse_Recovery_Box_Move_Item*)pclMsg->cData;
 
 	cltItem* InvenItem = &pclCM->CR[1]->pclCI->clCharItem.clItem[pclinfo->m_siInvenPos];	
@@ -692,7 +691,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_NEWSELECTBOX_GETITEM(cltMsg* pclMsg, SI32
 	}
 }
 
-
 void cltClient::DoMsg_GAMEMSG_RESPONSE_NEWNPCREPAIR(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_NewNpcRepair* pclInfo = (cltGameMsgResponse_NewNpcRepair*)pclMsg->cData;
@@ -892,7 +890,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_NEWITEMREPAIRREQUESTINFO(cltMsg* pclMsg, 
 
 			pclNewMakeItemDlg->ShowRepairTab();
 
-
 			if(pclchar_me->GetCharUnique() != pclInfo->m_siItemCharUnique || pclchar_me->pclCI->GetPersonID()	!= pclInfo->m_siItemPersonID)
 			{
 				// 위 2사람과 해당 사항이 없을경우에는 창이 떠 있을 것이다. 그럴땐 한번더 창을 호출해서 창을 죽인다
@@ -905,4 +902,3 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_NEWITEMREPAIRREQUESTINFO(cltMsg* pclMsg, 
 		}
 	}
 }
-

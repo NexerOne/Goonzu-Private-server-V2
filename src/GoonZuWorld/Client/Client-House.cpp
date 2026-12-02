@@ -6,7 +6,6 @@
 #include "Music\Music.h"
 #include "..\CommonLogic\MsgType.h"
 
-
 //-----------------------------
 // Common
 //-----------------------------
@@ -28,7 +27,6 @@
 
 #include "./NInterface/NCharStatus/NCharStatus.h"
 #include "./NInterface/NCharStatus/NCharHorse.h"
-
 
 // 자신의 시전의 정보를 받았다. 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_MYHOUSEUNITLIST(cltMsg* pclMsg, SI32 id)
@@ -104,7 +102,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSEUNITLIST(cltMsg* pclMsg, SI32 id)
 	}
 }
 
-
 // 시전의 상세정보를 받았다. 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSEUNITLIST_DETAIL(cltMsg* pclMsg, SI32 id)
 {
@@ -126,7 +123,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSECANCELLATIONPENALTYMONEY(cltMsg* pcl
 	
 	GMONEY siPenaltyMoney = pclinfo->siPenaltyMoney;
 	
-
 	cltClient *pclclient = (cltClient *)pclClient;
 	TCHAR * pTitle = GetTxtFromMgr(5831);		
 	TCHAR * pTextSrc = GetTxtFromMgr( 5833);
@@ -134,7 +130,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSECANCELLATIONPENALTYMONEY(cltMsg* pcl
 
 	StringCchPrintf(pTextDest,256,pTextSrc, siPenaltyMoney );
 	
-
 	stMsgBox MsgBox;
 	MsgBox.Set( pclclient->m_pDialog[NHOUSE_DLG]
 			, pTitle , pTextDest, MSGBOX_TYPE_YESNO, 0 );
@@ -143,12 +138,12 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSECANCELLATIONPENALTYMONEY(cltMsg* pcl
 
 }
 
-
-
-
 // 고물상 생성
 void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSEUNITUSEDGOODSBUILDINGCREATE(cltMsg* pclMsg, SI32 id)
 {
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
+
+
 	cltGameMsgResponse_HouseUnitUsedGoodsBuildingCreate *pclinfo = ( cltGameMsgResponse_HouseUnitUsedGoodsBuildingCreate * )pclMsg->cData;
 
 	pclCM->CR[1]->pclCI->clCharItem.clItem[ pclinfo->siItemPos ].Set( &pclinfo->clLeftItem );
@@ -251,10 +246,12 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSEUNITMAKEITEMFROMUSEDGOODSNOTIFY(cltM
 	}
 }
 
-
 // 사용자의 말을 시전에 넣는다. 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSEUNITHORSEIN(cltMsg* pclMsg, SI32 id)
 {
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
+
+
 	cltGameMsgResponse_HouseUnitHorseIn *pclinfo = (cltGameMsgResponse_HouseUnitHorseIn *)pclMsg->cData;
 	
 	if(pclHouseManager->siVillageUnique == pclinfo->siVillageUnique)
@@ -275,6 +272,8 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSEUNITHORSEIN(cltMsg* pclMsg, SI32 id)
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSEUNITHORSEOUT(cltMsg* pclMsg, SI32 id)
 {
+	if(pclCM == NULL || pclCM->CR[1] == NULL)return;
+
 	cltGameMsgResponse_HouseUnitHorseOut *pclinfo = (cltGameMsgResponse_HouseUnitHorseOut*)pclMsg->cData;
 	
 	if(pclHouseManager->siVillageUnique == pclinfo->siVillageUnique)

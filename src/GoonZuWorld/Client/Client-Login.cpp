@@ -113,7 +113,10 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LOGIN(cltMsg* pclMsg, SI32 id)
 	// 주인공 캐릭터 정보가 넘어온 것이라면, 
 	if((SI32)pclinfo->uiMakeCharUnique != MyCharUnique)return ;
 
-	pclCM->CR[id]->clPB.clShapeEquip.Set(&pclinfo->clShapeEquip);
+	if(pclCM && pclCM->IsValidID(id))
+	{
+		pclCM->CR[id]->clPB.clShapeEquip.Set(&pclinfo->clShapeEquip);
+	}
 	
 	//--------------------------
 	// 총알, 연기등을 모두 지운다.
@@ -129,7 +132,7 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LOGIN(cltMsg* pclMsg, SI32 id)
 	//---------------------------------
 	// 주인공 캐릭터의 정보를 백업한다. 
 	//---------------------------------
-	if(bReceiveMyCharAllInfoSwitch == true)
+	if(bReceiveMyCharAllInfoSwitch == true && pclCM && pclCM->CR[1] != NULL)
 	{
 		// 캐릭터 정보를 백업했다. 
 		bBackUpSwitch	= true;
@@ -249,7 +252,8 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LOGIN(cltMsg* pclMsg, SI32 id)
 	SetCharReservedChar();
 
 	// 주인공 캐릭터의 정보가 완전하지 않기 때문에 다시 처리하도록 설정한다. - by LEEKH 2009-03-20
-	pclCM->GetCharClient(1)->clPB.bSetTotalBA	= false;
+	cltCharClient* pclchar = pclCM->GetCharClient(1);
+	if(pclchar) pclchar->clPB.bSetTotalBA = false;
 
 	// 미니맵을 보고 있었으면 계속보여준다.
 	bSmallMapSwitch = bTempSmallMapSwitch; // 지도들을 제거하기전의 상태로 복원한다.
@@ -318,7 +322,10 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LOGIN(cltMsg* pclMsg, SI32 id)
 	
 	// 아이템 몰 아이템이 있는지 요청한다.
 	{
-		pclCM->CR[1]->pclCI->clItemMall.Init();
+		if(pclCM && pclCM->CR[1] != NULL)
+		{
+			pclCM->CR[1]->pclCI->clItemMall.Init();
+		}
 		cltMsg clMsg(GAMEMSG_REQUEST_ITEMMALLEXISTENCE,0);
 		SendMsgToServer((sPacketHeader*)&clMsg);
 	}
