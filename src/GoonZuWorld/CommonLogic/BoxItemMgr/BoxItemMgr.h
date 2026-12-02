@@ -137,6 +137,7 @@ public:
 public:
 	BOOL			LoadBoxItemInfo( void );
 	void			LoadAllBoxItemSet( void );
+	BOOL			Reload( void );
 
 	CBoxItemUnit*	GetRandItemFromUnique( const SI32 siBoxItemUnique );
 

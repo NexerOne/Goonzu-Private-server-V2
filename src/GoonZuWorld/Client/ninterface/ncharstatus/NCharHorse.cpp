@@ -1256,8 +1256,18 @@ void cltNHorseStatus::UpdateHorseStatusInfo()
 
 		if(pclhorse->siHorseUnique == 12)		//KHY - 0717 - ¸Á¾ÆÁö¸¸ 
 			tmpSelectedIndex = 49;
+		else if(pclhorse->siHorseUnique > 0 && pclhorse->siHorseUnique < MAX_HORSE_TYPE_INFO &&
+			pclClient->pclHorseManager && pclClient->pclHorseManager->pclHorseTypeInfo[pclhorse->siHorseUnique] &&
+			pclClient->pclHorseManager->pclHorseTypeInfo[pclhorse->siHorseUnique]->siKind > 0 &&
+			pclhorse->siHorseUnique > HORSEUNIQUE_SASURI)
+			tmpSelectedIndex = (SI16)pclClient->pclHorseManager->pclHorseTypeInfo[pclhorse->siHorseUnique]->siKind;
 		else
-			tmpSelectedIndex = pclClient->pclKindInfoSet->FindKindFromName( strFileName );			
+		{
+			tmpSelectedIndex = pclClient->pclKindInfoSet->FindKindFromName( strFileName );
+			if (tmpSelectedIndex <= 0 && pclhorse->siHorseUnique > 0 && pclhorse->siHorseUnique < MAX_HORSE_TYPE_INFO &&
+				pclClient->pclHorseManager && pclClient->pclHorseManager->pclHorseTypeInfo[pclhorse->siHorseUnique])
+				tmpSelectedIndex = (SI16)pclClient->pclHorseManager->pclHorseTypeInfo[pclhorse->siHorseUnique]->siKind;
+		}			
 
 		TCHAR szPortrait[256];
 		SI32 siPortraitFont;

@@ -800,7 +800,7 @@ BOOL cltCharClient::OperateWaitClient()
 						SI32 siRand = 0;
 
 						// 사수리의 경우 날개짓 모양이 멈춰 있는 것처럼 보임으로 WAIT0을 줄인다.
-						if( siHorseUnique == HORSEUNIQUE_SASURI)
+						if( pclClient->pclHorseManager && pclClient->pclHorseManager->GetFlyHeight(siHorseUnique) > 0 )
 						{
 							siRand = 1000;
 						}
@@ -1233,7 +1233,7 @@ void cltCharClient::CharClientAction()
 			//			if(pclCI->clHorseInfo.siCurrentHorseIndex != 0)
 			if(pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == false) // siCurrentHorseRIDEHORSE == false
 			{
-				if(pclhorse != NULL && pclhorse->siHorseUnique > 0 && pclhorse->siHorseUnique < MAX_HORSE_TYPE_INFO)
+				if(pclhorse != NULL && pclhorse->siHorseUnique > 0 && pclhorse->siHorseUnique < MAX_HORSE_TYPE_INFO && pclClient->pclHorseManager && pclClient->pclHorseManager->pclHorseTypeInfo[pclhorse->siHorseUnique] != NULL)
 				{
 					SI32 id		= pclCM->pclIDManager->GetID(0);
 					SI32 charunique		= 0;

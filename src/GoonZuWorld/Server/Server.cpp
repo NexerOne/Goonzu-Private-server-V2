@@ -7714,7 +7714,7 @@ pclNoticeManager->OnOffLogInNotice();
 		SI32 siReloaded = 0;
 		if (bAll || _tcsicmp(szTarget, TEXT("boxitem")) == 0)
 		{
-			if (m_pclBoxItemMgr) { m_pclBoxItemMgr->LoadBoxItemInfo(); m_pclBoxItemMgr->LoadAllBoxItemSet(); siReloaded++; }
+			if (m_pclBoxItemMgr && m_pclBoxItemMgr->Reload()) { siReloaded++; }
 		}
 		if (bAll || _tcsicmp(szTarget, TEXT("reward")) == 0)
 		{
@@ -8059,6 +8059,29 @@ pclNoticeManager->OnOffLogInNotice();
 		if (!pclCM->IsValidID(id) || !IsPC(id) || exp <= 0) return FALSE;
 		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
 		pclchar->IncreaseExp(exp);
+	}
+	else if(_tcscmp(cmd, TEXT("/reloadboxes")) == 0)
+	{
+		if (!m_pclBoxItemMgr || !m_pclBoxItemMgr->Reload())
+			return FALSE;
+		pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("HotReload:[boxes]"));
+	}
+	else if(_tcscmp(cmd, TEXT("/addskillexp")) == 0)
+	{
+		TCHAR szPersonName[ConstPersonNameSize] = {0,};
+		SI32 siSkillUnique = 0;
+		SI32 siAddExp = 0;
+		if (_stscanf(&szOrder[1], TEXT("%s %s %d %d"), order, szPersonName, &siSkillUnique, &siAddExp) < 4) return FALSE;
+		ConvertUnderLineToSpace(szPersonName, ConstPersonNameSize);
+		if (siSkillUnique <= 0 || siSkillUnique >= MAX_SKILL_NUMBER) return FALSE;
+		if (!pclSkillManager || pclSkillManager->pclSkillInfo[siSkillUnique] == NULL) return FALSE;
+		if (siAddExp <= 0) return FALSE;
+		SI32 id = pclCM->GetIDFromName(szPersonName);
+		if (!pclCM->IsValidID(id) || !IsPC(id)) return FALSE;
+		cltCharServer* pclchar = pclCM->GetCharServer(id);
+		if (!pclchar) return FALSE;
+		pclchar->SetSkillUpdate(siSkillUnique, siAddExp);
+		pclLog->FilePrint(TEXT("Config\\GameMaster.log"), TEXT("AddSkillExp:[%s] skill=%d exp=%d"), szPersonName, siSkillUnique, siAddExp);
 	}
 	else if(_tcscmp(cmd, TEXT("/heal")) == 0)
 	{

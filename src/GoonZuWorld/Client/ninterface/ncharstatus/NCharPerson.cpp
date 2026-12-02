@@ -2533,13 +2533,12 @@ SI32 cltNPersonStatus::GetTotalMinDamage(cltParametaBox* pclPB, cltItem* pclitem
 	// PCK : 불해치를 타고 있으면 공격력 증가되게 추가
 	// PCK : 바포메트 추가 (09.07.30)
 	// PCK : 사수리 추가 (09.12.31)
-	if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE))
+	if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE) && pclClient->pclHorseManager)
 	{
-		if( pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_FIREHATCH ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_BAPHOMET ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_SASURI )
+		SI32 siHorseAtk = pclClient->pclHorseManager->GetAddPhyAtk(pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique);
+		if(siHorseAtk > 0)
 		{
-			siRetTotalMinDamage += 100;
+			siRetTotalMinDamage += siHorseAtk;
 		}
 	}
 
@@ -2756,13 +2755,12 @@ SI32 cltNPersonStatus::GetTotalMaxDamage(cltParametaBox* pclPB, cltItem* pclitem
 	// PCK : 불해치를 타고 있으면 공격력 증가되게 추가
 	// PCK : 바포메트 추가 (09.07.30)
 	// PCK : 사수리 추가 (09.12.31)
-	if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE))
+	if((pclchar) && (IsPC(pclchar->GetID())) && (pclchar->pclCI->clHorseInfo.siCurrentHorseRIDEHORSE == TRUE) && pclClient->pclHorseManager)
 	{
-		if( pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_FIREHATCH ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_BAPHOMET ||
-			pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique == HORSEUNIQUE_SASURI )
+		SI32 siHorseAtk = pclClient->pclHorseManager->GetAddPhyAtk(pclchar->pclCI->clHorseInfo.GetCurrentShowHorse()->siHorseUnique);
+		if(siHorseAtk > 0)
 		{
-			siRetTotalMaxDamage += 100;
+			siRetTotalMaxDamage += siHorseAtk;
 		}
 	}
 	return     siRetTotalMaxDamage;

@@ -41,6 +41,8 @@
         <button class="nav-item" data-tab="events">Events &amp; Schedule</button>
         <button class="nav-item" data-tab="admin">Admin &amp; GM</button>
         <button class="nav-item" data-tab="shops">NPC Shops</button>
+        <button class="nav-item" data-tab="boxes">Box Drops</button>
+        <button class="nav-item" data-tab="itemeditor">Item Editor</button>
         <button class="nav-item" data-tab="towns">Towns &amp; Ranks</button>
         <button class="nav-item" data-tab="visibility">Content Visibility</button>
         <button class="nav-item" data-tab="mapeditor">Map Editor</button>
@@ -574,6 +576,42 @@
               <button class="btn btn-sm reload-btn" data-target="global">GlobalValue</button>
               <button class="btn btn-sm reload-btn" data-target="npcitem">NPC Shops</button>
               <button class="btn btn-sm reload-btn" data-target="master">Master IPs/Ver</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Add Skill EXP</h2>
+              <span class="badge-muted" id="skill-exp-mode-badge">Live GMOrder + Offline DB Fallback</span>
+            </div>
+            <div class="form-row-inline">
+              <input type="text" id="skill-char-name" placeholder="Character name (defaults to Target Character)">
+              <button class="btn btn-sm" id="btn-skill-load">Load Player Skills</button>
+            </div>
+            <div class="form-grid">
+              <label>Skill
+                <select id="skill-select"><option value="">Loading skills...</option></select>
+              </label>
+              <label>EXP Amount to Add
+                <input type="number" id="skill-exp-amount" value="10000" min="1">
+              </label>
+            </div>
+            <div class="preset-row">
+              <button class="btn btn-xs skill-preset" data-amt="1000">+1k</button>
+              <button class="btn btn-xs skill-preset" data-amt="10000">+10k</button>
+              <button class="btn btn-xs skill-preset" data-amt="100000">+100k</button>
+              <button class="btn btn-xs skill-preset" data-amt="1000000">+1M</button>
+              <button class="btn btn-primary btn-sm" id="btn-skill-add-exp" style="margin-left:auto;">Add Skill EXP</button>
+            </div>
+            <div class="table-wrap compact-table" style="max-height:185px;">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Skill</th><th>Category</th><th>Level</th><th>EXP</th></tr>
+                </thead>
+                <tbody id="skill-char-body">
+                  <tr><td colspan="5" class="empty-cell">Enter a character name and click Load Player Skills</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -1129,6 +1167,153 @@
                 <tr><td colspan="6" class="empty-cell">Loading gates...</td></tr>
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: BOX DROPS -->
+      <section class="tab-panel" id="tab-boxes">
+        <header class="page-header">
+          <div>
+            <h1>Box Drop &amp; Open Tables</h1>
+            <p class="muted">Configure drop tables for premium boxes, event boxes, Gacha boxes, and SelectBoxes with live reload (/reloadboxes)</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btn-boxes-refresh">Refresh Boxes</button>
+            <button class="btn btn-primary btn-sm" id="btn-boxes-reload-live">Live Reload Server (/reloadboxes)</button>
+          </div>
+        </header>
+
+        <div class="shop-layout">
+          <div class="panel">
+            <div class="form-row">
+              <input type="text" id="box-search" placeholder="Search box name or ID (e.g. 13496, Knucker)...">
+            </div>
+            <div class="btn-row" id="box-filter-pills">
+              <button class="cat-pill active" data-box-filter="all">All (<span id="box-cnt-all">0</span>)</button>
+              <button class="cat-pill" data-box-filter="premium">Premium (<span id="box-cnt-premium">0</span>)</button>
+              <button class="cat-pill" data-box-filter="configured">Has Drops (<span id="box-cnt-configured">0</span>)</button>
+              <button class="cat-pill" data-box-filter="missing">No Table (<span id="box-cnt-missing">0</span>)</button>
+              <button class="cat-pill" data-box-filter="gacha">Gacha (<span id="box-cnt-gacha">0</span>)</button>
+              <button class="cat-pill" data-box-filter="select">Select (<span id="box-cnt-select">0</span>)</button>
+            </div>
+            <div class="shop-vendor-list" id="box-list" style="max-height:560px; overflow-y:auto;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 id="box-editor-title">Select a Box</h2>
+                <p class="muted" id="box-editor-meta">Choose a box on the left to inspect or customize its drop table</p>
+              </div>
+              <span class="badge-muted" id="box-prob-sum-badge">Sum: 0 / 10000 (0.00%)</span>
+            </div>
+
+            <div class="form-row-inline">
+              <label class="label-inline">Box Type (BoxInfo.txt):
+                <select id="box-edit-type">
+                  <option value="1">1 — Normal Box</option>
+                  <option value="2">2 — Amber Box</option>
+                  <option value="3">3 — Special Box</option>
+                </select>
+              </label>
+              <button class="btn btn-sm" id="btn-box-balance">Auto-Balance to 10000</button>
+              <button class="btn btn-danger btn-sm hidden" id="btn-box-delete">Delete Custom File</button>
+              <button class="btn btn-primary btn-sm" id="btn-box-save" style="margin-left:auto;">Save Drop Table &amp; Live Reload</button>
+            </div>
+
+            <div id="box-select-panel" class="alert-box hidden">
+              <strong>2-Choice SelectBox (Data/BoxUnique.txt)</strong>
+              <div class="form-row-inline" style="margin-top:8px;">
+                <label>Choice 1 Item ID <input type="number" id="box-sel-opt1" min="1" style="width:120px;"></label>
+                <label>Choice 2 Item ID <input type="number" id="box-sel-opt2" min="1" style="width:120px;"></label>
+                <button class="btn btn-primary btn-sm" id="btn-box-select-save">Save Select Options</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item ID</th>
+                    <th>Item Name</th>
+                    <th>Min Qty</th>
+                    <th>Max Qty</th>
+                    <th>Use Days</th>
+                    <th>Weight (/10000)</th>
+                    <th>Chance</th>
+                    <th>Notice</th>
+                    <th>Remove</th>
+                  </tr>
+                </thead>
+                <tbody id="box-entries-body">
+                  <tr><td colspan="9" class="empty-cell">Select a box to edit its drop entries...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="shop-add-box">
+              <strong>Add Item to Drop Table</strong>
+              <div class="form-row-inline">
+                <input type="text" id="box-add-search" placeholder="Search English item by name or ID (e.g. Knucker, 5761)...">
+                <input type="number" id="box-add-id" min="1" placeholder="Item ID" style="width:105px;">
+                <input type="number" id="box-add-prob" value="1000" min="1" max="10000" style="width:105px;" title="Probability weight out of 10000">
+                <button class="btn btn-primary btn-sm" id="btn-box-add-entry">Add Entry</button>
+              </div>
+              <span class="badge-muted" id="box-add-selected" style="align-self:flex-start;">No item selected</span>
+              <div class="item-picker-list" id="box-add-results"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ITEM STAT EDITOR -->
+      <section class="tab-panel" id="tab-itemeditor">
+        <header class="page-header">
+          <div>
+            <h1>Item Stat &amp; Attribute Editor</h1>
+            <p class="muted">Edit stats, durability, duration, level requirements, and ATB flags across ItemType*E.txt (synced to Server, Client &amp; Patch)</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btn-ie-refresh">Refresh</button>
+            <button class="btn btn-warn btn-sm" id="btn-ie-rebuild-patch">Rebuild Patch Manifest</button>
+          </div>
+        </header>
+
+        <div class="shop-layout">
+          <div class="panel">
+            <div class="form-row">
+              <select id="ie-cat-select"><option value="">All Categories</option></select>
+            </div>
+            <div class="form-row">
+              <select id="ie-file-select"><option value="">All Item Files</option></select>
+            </div>
+            <div class="form-row-inline">
+              <input type="text" id="ie-search" placeholder="Search item name or ID...">
+              <label class="checkbox-inline"><input type="checkbox" id="ie-premium-only" checked> Premium Only</label>
+            </div>
+            <div class="shop-vendor-list" id="ie-item-list" style="max-height:540px; overflow-y:auto;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 id="ie-editor-title">Select an Item</h2>
+                <p class="muted" id="ie-editor-meta">Choose an item on the left to inspect and edit its stats</p>
+              </div>
+              <div class="btn-row">
+                <label class="checkbox-inline"><input type="checkbox" id="ie-show-advanced"> Show All Columns</label>
+                <button class="btn btn-primary btn-sm" id="btn-ie-save" disabled>Save &amp; Sync Item</button>
+              </div>
+            </div>
+
+            <div id="ie-atb-wrap" class="hidden">
+              <strong style="font-size:12px;color:var(--muted);">ATB Flags</strong>
+              <div class="btn-wrap" id="ie-atb-flags" style="margin-top:6px;"></div>
+            </div>
+
+            <div id="ie-fields-primary" class="ie-fields-grid"></div>
+            <div id="ie-fields-advanced" class="ie-fields-grid hidden" style="border-top:1px solid var(--border);padding-top:12px;"></div>
           </div>
         </div>
       </section>

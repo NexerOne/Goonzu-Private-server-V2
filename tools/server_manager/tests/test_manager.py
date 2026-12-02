@@ -139,7 +139,7 @@ class HttpServerSmokeTests(unittest.TestCase):
         t = threading.Thread(target=httpd.serve_forever, daemon=True)
         t.start()
         try:
-            conn = HTTPConnection("127.0.0.1", port, timeout=5)
+            conn = HTTPConnection("127.0.0.1", port, timeout=15)
             for path in ("/api/status", "/api/logs", "/api/db/health", "/api/config", "/", "/styles.css", "/app.js"):
                 conn.request("GET", path)
                 resp = conn.getresponse()
@@ -256,6 +256,48 @@ class HttpServerSmokeTests(unittest.TestCase):
             kinds = {v["kind"]: v for v in sdata.get("vendors", [])}
             self.assertIn("KIND_WAITINGWOMAN", kinds)
             self.assertIn("KIND_INVESTMENT", kinds)
+
+            # Skills, Boxes, and Item Editor endpoints
+            conn.request("GET", "/api/skills")
+            resp = conn.getresponse()
+            sk = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertTrue(sk.get("ok"))
+            self.assertGreaterEqual(len(sk.get("skills", [])), 31)
+
+            conn.request("GET", "/api/boxes?q=13496")
+            resp = conn.getresponse()
+            bx = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertTrue(any(b["unique"] == 13496 for b in bx.get("boxes", [])))
+
+            conn.request("GET", "/api/boxes/detail?box_unique=13496")
+            resp = conn.getresponse()
+            bd = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(bd["box"]["entries"][0]["item_unique"], 5761)
+
+            conn.request("GET", "/api/item-editor/files")
+            resp = conn.getresponse()
+            ief = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertGreater(len(ief.get("files", [])), 10)
+
+            conn.request("GET", "/api/item-editor/items?premium_only=1&limit=10")
+            resp = conn.getresponse()
+            iei = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(resp.status, 200)
+            self.assertGreater(len(iei.get("items", [])), 0)
+
+            conn.request(
+                "POST",
+                "/api/admin/add-skill-exp",
+                body=json.dumps({"char_name": "", "skill_unique": 23, "amount": 100}),
+                headers={"Content-Type": "application/json"},
+            )
+            resp = conn.getresponse()
+            resp.read()
+            self.assertEqual(resp.status, 400)
 
             conn.request(
                 "POST",
@@ -445,9 +487,9 @@ class HttpServerSmokeTests(unittest.TestCase):
     def test_dormancy_ini_and_gm_catalog_entries(self) -> None:
         self.assertEqual(len(DORMANCY_CATALOG), 22)
         cmds = {c["command"] for c in GM_COMMANDS}
-        for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock", "/gm", "/gmmode", "/restoreorgans", "/organs", "/collection", "/title"):
+        for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock", "/gm", "/gmmode", "/restoreorgans", "/organs", "/collection", "/title", "/reloadboxes", "/addskillexp"):
             self.assertIn(req, cmds)
-        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-01-v9")
+        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-02-v10")
 
         orig_runtime = mgr_server.RUNTIME_DIR
         with tempfile.TemporaryDirectory() as td:
@@ -523,7 +565,7 @@ class HttpServerSmokeTests(unittest.TestCase):
         t = threading.Thread(target=patch_srv.serve_forever, daemon=True)
         t.start()
         try:
-            conn = HTTPConnection("127.0.0.1", port, timeout=5)
+            conn = HTTPConnection("127.0.0.1", port, timeout=15)
             for mpath in ("/manifest.json", "/patch/manifest.json"):
                 conn.request("GET", mpath)
                 resp = conn.getresponse()
@@ -640,6 +682,73 @@ class HttpServerSmokeTests(unittest.TestCase):
         self.assertEqual(DbClient._resolve_town_name(1, "", name_map), "Ankaran")
         self.assertEqual(DbClient._resolve_town_name(1, "Custom Town", name_map), "Custom Town")
         self.assertEqual(DbClient._resolve_town_name(99, "", name_map), "Town #99")
+
+    def test_skill_catalog_loads_all_skills(self) -> None:
+        from tools.server_manager.game_data import SkillCatalog
+
+        cat = SkillCatalog()
+        skills = cat.list_skills()
+        self.assertGreaterEqual(len(skills), 31)
+        fish = cat.get(23)
+        self.assertIsNotNone(fish)
+        self.assertEqual(fish["code"], "FISH")
+        self.assertTrue(fish["name"])
+
+    def test_box_manager_and_item_editor_roundtrip(self) -> None:
+        import shutil
+        from tools.server_manager.box_manager import BoxDropManager
+        from tools.server_manager.item_editor import ItemStatEditor
+
+        src_gs = REPO_ROOT / "runtime" / "GameServer"
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            srv_d = troot / "GameServer"
+            cli_d = troot / "Luminary_Client"
+            pat_d = troot / "patch_files"
+            for sub in ("Data", "Item/Data", "TextMgr", "ServerData/Box"):
+                (srv_d / sub).mkdir(parents=True, exist_ok=True)
+            (cli_d / "Data").mkdir(parents=True, exist_ok=True)
+            (cli_d / "Item/Data").mkdir(parents=True, exist_ok=True)
+
+            for df in ("BoxInfo.txt", "BoxUnique.txt", "GachaBox.txt"):
+                shutil.copy2(src_gs / "Data" / df, srv_d / "Data" / df)
+            for tf in ("TextMgr_Item_ENG.ntx", "TextMgr_Text_ENG.ntx"):
+                shutil.copy2(src_gs / "TextMgr" / tf, srv_d / "TextMgr" / tf)
+            for itf in ("ItemTypeBoxE.txt", "ItemTypeItemBoxE.txt", "ItemTypeAnimalE.txt", "ItemTypeAvatarRingE.txt", "ItemTypeDressE.txt"):
+                shutil.copy2(src_gs / "Item/Data" / itf, srv_d / "Item/Data" / itf)
+
+            catalog = ItemCatalog([srv_d / "Item/Data"])
+            bm = BoxDropManager(server_dir=srv_d, client_dir=cli_d, patch_dir=pat_d, item_catalog=catalog)
+
+            # Reject bad probability sum
+            bad = bm.save_box_table(13496, [{"item_unique": 5761, "min_num": 1, "max_num": 1, "use_date": 0, "probability": 500, "can_notice": 0}])
+            self.assertFalse(bad["ok"])
+
+            # Save valid Knucker Dragon Box drop table
+            good = bm.save_box_table(13496, [{"item_unique": 5761, "min_num": 1, "max_num": 1, "use_date": 0, "probability": 10000, "can_notice": 1}], box_type=1)
+            self.assertTrue(good["ok"], good)
+            detail = bm.get_box_detail(13496)
+            self.assertTrue(detail["ok"])
+            self.assertEqual(detail["box"]["source"], "custom")
+            self.assertEqual(detail["box"]["entries"][0]["item_unique"], 5761)
+            self.assertEqual(detail["box"]["entries"][0]["probability"], 10000)
+
+            # ItemStatEditor handles duplicate AddLuk header in ItemTypeAvatarRingE.txt cleanly
+            ie = ItemStatEditor(server_dir=srv_d, client_dir=cli_d, patch_dir=pat_d, item_catalog=catalog)
+            ring_items = ie.list_items(file_name="ItemTypeAvatarRingE.txt", limit=5)["items"]
+            self.assertGreater(len(ring_items), 0)
+            uid = ring_items[0]["unique"]
+            ring_detail = ie.get_item(uid, file_name="ItemTypeAvatarRingE.txt")
+            self.assertTrue(ring_detail["ok"])
+            cols = ring_detail["item"]["columns"]
+            # Find disambiguated second AddLuk column (AddHnd)
+            hnd_col = next(c for c in cols if "AddHnd" in c["label"])
+            self.assertEqual(hnd_col["header"], "AddLuk")
+            save_res = ie.save_item(uid, "ItemTypeAvatarRingE.txt", [{"col_index": hnd_col["col_index"], "value": "99"}])
+            self.assertTrue(save_res["ok"], save_res)
+            self.assertTrue((pat_d / "Item/Data/ItemTypeAvatarRingE.txt").is_file())
+            reloaded = ie.get_item(uid, file_name="ItemTypeAvatarRingE.txt")["item"]["columns"]
+            self.assertEqual(next(c for c in reloaded if c["col_index"] == hnd_col["col_index"])["value"], "99")
 
 
 if __name__ == "__main__":

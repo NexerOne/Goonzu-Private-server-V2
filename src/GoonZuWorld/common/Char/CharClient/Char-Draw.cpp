@@ -764,7 +764,7 @@ void cltCharClient::DrawRankMark(SI32 font)
 
 	// 말을 타고 있으면 좀더 위에다 출력한다. 
 	SI32 siHorseUnique = 0;
-	if( (siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) == HORSEUNIQUE_SASURI)
+	if( ((siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) > 0) && pclClient->pclHorseManager && pclClient->pclHorseManager->GetFlyHeight(siHorseUnique) > 0 )
 	{
 		starty -= HORSE_EFFECTHIGHT_NORMAL_SASURI;
 	}
@@ -855,7 +855,7 @@ void cltCharClient::DrawMakeMasterMark(SI32 skillunique)
 
 	// 말을 타고 있으면 좀더 위에다 출력한다. 
 	SI32 siHorseUnique = 0;
-	if( (siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) == HORSEUNIQUE_SASURI)
+	if( ((siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) > 0) && pclClient->pclHorseManager && pclClient->pclHorseManager->GetFlyHeight(siHorseUnique) > 0 )
 	{
 		starty -= HORSE_EFFECTHIGHT_NORMAL_SASURI;
 	}
@@ -918,7 +918,7 @@ void cltCharClient::DrawGMMark()
 
 	// 말을 타고 있으면 좀더 위에다 출력한다. 
 	SI32 siHorseUnique = 0;
-	if( (siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) == HORSEUNIQUE_SASURI)
+	if( ((siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) > 0) && pclClient->pclHorseManager && pclClient->pclHorseManager->GetFlyHeight(siHorseUnique) > 0 )
 	{
 		starty -= HORSE_EFFECTHIGHT_NORMAL_SASURI;
 	}
@@ -983,7 +983,7 @@ void cltCharClient::DrawBestGuildMark(void)
 
 	// 말을 타고 있으면 좀더 위에다 출력한다. 
 	SI32 siHorseUnique = 0;
-	if( (siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) == HORSEUNIQUE_SASURI)
+	if( ((siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) > 0) && pclClient->pclHorseManager && pclClient->pclHorseManager->GetFlyHeight(siHorseUnique) > 0 )
 	{
 		starty -= HORSE_EFFECTHIGHT_NORMAL_SASURI;
 	}
@@ -1027,7 +1027,7 @@ void cltCharClient::DrawPCRoomMark( void )
 
 	// 말을 타고 있으면 좀더 위에다 출력한다. 
 	SI32 siHorseUnique = 0;
-	if( (siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) == HORSEUNIQUE_SASURI)
+	if( ((siHorseUnique = pclCI->clHorseInfo.GetCurrentRideHorseUnique()) > 0) && pclClient->pclHorseManager && pclClient->pclHorseManager->GetFlyHeight(siHorseUnique) > 0 )
 	{
 		starty -= HORSE_EFFECTHIGHT_NORMAL_SASURI;
 	}
@@ -3227,10 +3227,10 @@ bool cltCharClient::DrawHero()
 		{ 
 			siMotorCycleStartY = 13;
 		}
-		// 사수리는 날고 있는 것처럼 보여야 한다.
-		else if(pclHorse && pclHorse->siHorseUnique == HORSEUNIQUE_SASURI)
-		{ 
-			siMotorCycleStartY = -50;
+		// Flying mounts hover above ground according to HorseTypeInfo Fly height
+		else if(pclHorse && pclClient->pclHorseManager && pclClient->pclHorseManager->GetFlyHeight(pclHorse->siHorseUnique) > 0)
+		{
+			siMotorCycleStartY = -pclClient->pclHorseManager->GetFlyHeight(pclHorse->siHorseUnique);
 		}
 
 	}

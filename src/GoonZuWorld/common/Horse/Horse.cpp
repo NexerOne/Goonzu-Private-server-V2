@@ -89,8 +89,22 @@ cltHorseTypeInfo::cltHorseTypeInfo(SI32 unique, TCHAR* pcode, TCHAR* pspecies, S
 	StringCchCopy(szSpecies, 64, pspecies);
 	siKind	= kind;
 
-    siServiceArea	= ServiceArea;
+	siServiceArea	= ServiceArea;
 	bNotTrade		= NotTrade;
+
+	siItemUnique	= 0;
+	siFlyHeight		= 0;
+	siAddPhyAtk		= 0;
+	siAddMagAtk		= 0;
+	siBeginSpeed	= 0;
+	siBeginStr		= 0;
+	siBeginDex		= 0;
+	siBeginMag		= 0;
+	siMaxSpeed		= 0;
+	siMaxStr		= 0;
+	siMaxDex		= 0;
+	siMaxMag		= 0;
+	siMaxLife		= 0;
 }
 
 cltHorseTypeInfo::~cltHorseTypeInfo()
@@ -107,6 +121,11 @@ cltHorseManager::cltHorseManager()
 	for(i = 0;i < MAX_HORSE_TYPE_INFO;i++)
 	{
 		pclHorseTypeInfo[i] = NULL;
+	}
+
+	if ( LoadHorseTypeInfo() )
+	{
+		return;
 	}
 
 	TCHAR* pText = GetTxtFromMgr(667);
@@ -272,6 +291,196 @@ bool cltHorseManager::AddHorseType(SI32 unique, TCHAR* pcode, TCHAR* pspecies, S
 	return true;
 }
 
+BOOL cltHorseManager::LoadHorseTypeInfo()
+{
+	NDataLoader dataloader;
+	BOOL bLoadFile = FALSE;
+	TCHAR* szFileName = TEXT("Data/HorseTypeInfo.txt");
+
+	if ( pclClient && pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
+	{
+		bLoadFile = dataloader.LoadDataFromCryptFile( szFileName );
+	}
+	else
+	{
+		bLoadFile = dataloader.LoadDataFromFile( szFileName );
+	}
+
+	if ( !bLoadFile )
+	{
+		return FALSE;
+	}
+
+	SI32  siNameText = 0;
+	TCHAR szHorseUnique[64] = {0,};
+	TCHAR szHorseCode[64] = {0,};
+	TCHAR szHorseKind[64] = {0,};
+	SI32  siMedalItemUnique = 0;
+	SI32  siTrade = 0;
+	SI32  siFly = 0;
+	SI32  siAddPhyAtk = 0;
+	SI32  siAddMagAtk = 0;
+	SI32  siBeginSpeed = 0, siBeginStr = 0, siBeginDex = 0, siBeginMag = 0, siBeginWis = 0, siBeginHnd = 0, siBeginLife2 = 0;
+	SI32  siMaxSpeed = 0, siMaxStr = 0, siMaxDex = 0, siMaxMag = 0, siMaxWis = 0, siMaxHnd = 0, siMaxLife2 = 0;
+	SI32  siLuck = 0;
+	SI32  siLife = 0;
+	TCHAR szMoveSound[64] = {0,};
+	TCHAR szHungrySound[64] = {0,};
+	SI32  siOld = 0;
+	TCHAR szDesc[64] = {0,};
+
+	NDataTypeInfo pDataTypeInfo[] =
+	{
+		NDATA_INT32,    &siNameText,        4,
+		NDATA_MBSTRING, szHorseUnique,      sizeof(szHorseUnique),
+		NDATA_MBSTRING, szHorseCode,        sizeof(szHorseCode),
+		NDATA_MBSTRING, szHorseKind,        sizeof(szHorseKind),
+		NDATA_INT32,    &siMedalItemUnique, 4,
+		NDATA_INT32,    &siTrade,           4,
+		NDATA_INT32,    &siFly,             4,
+		NDATA_INT32,    &siAddPhyAtk,       4,
+		NDATA_INT32,    &siAddMagAtk,       4,
+		NDATA_INT32,    &siBeginSpeed,      4,
+		NDATA_INT32,    &siBeginStr,        4,
+		NDATA_INT32,    &siBeginDex,        4,
+		NDATA_INT32,    &siBeginMag,        4,
+		NDATA_INT32,    &siBeginWis,        4,
+		NDATA_INT32,    &siBeginHnd,        4,
+		NDATA_INT32,    &siBeginLife2,      4,
+		NDATA_INT32,    &siMaxSpeed,        4,
+		NDATA_INT32,    &siMaxStr,          4,
+		NDATA_INT32,    &siMaxDex,          4,
+		NDATA_INT32,    &siMaxMag,          4,
+		NDATA_INT32,    &siMaxWis,          4,
+		NDATA_INT32,    &siMaxHnd,          4,
+		NDATA_INT32,    &siMaxLife2,        4,
+		NDATA_INT32,    &siLuck,            4,
+		NDATA_INT32,    &siLife,            4,
+		NDATA_MBSTRING, szMoveSound,        sizeof(szMoveSound),
+		NDATA_MBSTRING, szHungrySound,      sizeof(szHungrySound),
+		NDATA_INT32,    &siOld,             4,
+		NDATA_MBSTRING, szDesc,             sizeof(szDesc),
+		0, 0, 0
+	};
+	dataloader.RegDataType( pDataTypeInfo );
+
+	SI32 allServiceArea = SERVICEAREA_ATB_KOREA | SERVICEAREA_ATB_CHINA | SERVICEAREA_ATB_JAPAN |
+		SERVICEAREA_ATB_ENGLISH | SERVICEAREA_ATB_TAIWAN | SERVICEAREA_ATB_USA |
+		SERVICEAREA_ATB_NHNCHINA | SERVICEAREA_ATB_EUROPE;
+
+	SI32 horseUnique = 1;
+	while ( !dataloader.IsEndOfData() )
+	{
+		siNameText = 0; siMedalItemUnique = 0; siTrade = 0; siFly = 0;
+		siAddPhyAtk = 0; siAddMagAtk = 0;
+		siBeginSpeed = 0; siBeginStr = 0; siBeginDex = 0; siBeginMag = 0;
+		siMaxSpeed = 0; siMaxStr = 0; siMaxDex = 0; siMaxMag = 0; siLife = 0;
+		szHorseUnique[0] = 0; szHorseCode[0] = 0; szHorseKind[0] = 0; szDesc[0] = 0;
+
+		if ( dataloader.ReadData() )
+		{
+			if ( szHorseUnique[0] == 0 ) continue;
+			if ( horseUnique >= MAX_HORSE_TYPE_INFO ) break;
+
+			TCHAR* pSpecies = (siNameText > 0) ? GetTxtFromMgr( siNameText ) : NULL;
+			if ( pSpecies == NULL || pSpecies[0] == 0 )
+				pSpecies = (szDesc[0] != 0) ? szDesc : szHorseCode;
+
+			SI32 siKind = (pclClient && szHorseKind[0] != 0) ? pclClient->GetUniqueFromHash( szHorseKind ) : 0;
+			bool bNotTrade = (siTrade == 0);
+
+			if ( AddHorseType( horseUnique, szHorseCode, pSpecies, siKind, allServiceArea, bNotTrade ) )
+			{
+				cltHorseTypeInfo* pInfo = pclHorseTypeInfo[horseUnique];
+				pInfo->siItemUnique = siMedalItemUnique;
+				pInfo->siFlyHeight  = max(0, siFly);
+				pInfo->siAddPhyAtk  = max(0, siAddPhyAtk);
+				pInfo->siAddMagAtk  = max(0, siAddMagAtk);
+				// Clamp stats to SI16/tbl_Horse smallint safe range (<= 32000; speed <= 3000)
+				pInfo->siBeginSpeed = min(max(0, siBeginSpeed), 3000);
+				pInfo->siBeginStr   = min(max(0, siBeginStr), 32000);
+				pInfo->siBeginDex   = min(max(0, siBeginDex), 32000);
+				pInfo->siBeginMag   = min(max(0, siBeginMag), 32000);
+				pInfo->siMaxSpeed   = min(max(0, siMaxSpeed), 3000);
+				pInfo->siMaxStr     = min(max(0, siMaxStr), 32000);
+				pInfo->siMaxDex     = min(max(0, siMaxDex), 32000);
+				pInfo->siMaxMag     = min(max(0, siMaxMag), 32000);
+				pInfo->siMaxLife    = (siLife >= MAX_UNLIMITEDHORSE_LIFE) ? MAX_UNLIMITEDHORSE_LIFE : min(max(1, siLife), 30000);
+			}
+			++horseUnique;
+		}
+	}
+
+	return (horseUnique > 1);
+}
+
+SI32 cltHorseManager::FindHorseUniqueFromItemUnique(SI32 itemUnique)
+{
+	if ( itemUnique <= 0 ) return 0;
+	for ( SI32 i = 1; i < MAX_HORSE_TYPE_INFO; ++i )
+	{
+		if ( pclHorseTypeInfo[i] && pclHorseTypeInfo[i]->siItemUnique == itemUnique )
+			return i;
+	}
+	return 0;
+}
+
+SI32 cltHorseManager::GetBeginStr(SI32 unique)
+{
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] && pclHorseTypeInfo[unique]->siBeginStr > 0 )
+		return pclHorseTypeInfo[unique]->siBeginStr;
+	return GetFullStr(unique);
+}
+
+SI32 cltHorseManager::GetBeginDex(SI32 unique)
+{
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] && pclHorseTypeInfo[unique]->siBeginDex > 0 )
+		return pclHorseTypeInfo[unique]->siBeginDex;
+	return GetFullDex(unique);
+}
+
+SI32 cltHorseManager::GetBeginMag(SI32 unique)
+{
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] && pclHorseTypeInfo[unique]->siBeginMag > 0 )
+		return pclHorseTypeInfo[unique]->siBeginMag;
+	return GetFullMag(unique);
+}
+
+SI32 cltHorseManager::GetBeginSpeed(SI32 unique)
+{
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] && pclHorseTypeInfo[unique]->siBeginSpeed > 0 )
+		return pclHorseTypeInfo[unique]->siBeginSpeed;
+	return GetFullSpeed(unique);
+}
+
+SI32 cltHorseManager::GetAddPhyAtk(SI32 unique)
+{
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] )
+		return pclHorseTypeInfo[unique]->siAddPhyAtk;
+	return 0;
+}
+
+SI32 cltHorseManager::GetAddMagAtk(SI32 unique)
+{
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] )
+		return pclHorseTypeInfo[unique]->siAddMagAtk;
+	return 0;
+}
+
+SI32 cltHorseManager::GetFlyHeight(SI32 unique)
+{
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] )
+		return pclHorseTypeInfo[unique]->siFlyHeight;
+	return 0;
+}
+
+bool cltHorseManager::IsNotTrade(SI32 unique)
+{
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] )
+		return pclHorseTypeInfo[unique]->bNotTrade;
+	return true;
+}
+
 // 말의 유니크를 근거로 말의 이름을 구한다. 
 TCHAR* cltHorseManager::GetHorseName(SI32 horseunique)
 {
@@ -365,6 +574,9 @@ SI32 cltHorseManager::GetHorseUniqueFromString( TCHAR *szSpecies )
 
 SI32 cltHorseManager::GetFullStr(SI32 unique)
 {
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] && pclHorseTypeInfo[unique]->siMaxStr > 0 )
+		return pclHorseTypeInfo[unique]->siMaxStr;
+
 	SI32 data;
 	switch(unique)
 	{
@@ -437,6 +649,9 @@ SI32 cltHorseManager::GetFullStr(SI32 unique)
 
 SI32 cltHorseManager::GetFullDex(SI32 unique)
 {
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] && pclHorseTypeInfo[unique]->siMaxDex > 0 )
+		return pclHorseTypeInfo[unique]->siMaxDex;
+
 	SI32 data;
 	switch(unique)
 	{
@@ -509,6 +724,9 @@ SI32 cltHorseManager::GetFullDex(SI32 unique)
 
 SI32 cltHorseManager::GetFullMag(SI32 unique)
 {
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] && pclHorseTypeInfo[unique]->siMaxMag > 0 )
+		return pclHorseTypeInfo[unique]->siMaxMag;
+
 	SI32 data;
 	switch(unique)
 	{
@@ -578,6 +796,9 @@ SI32 cltHorseManager::GetFullMag(SI32 unique)
 
 SI32 cltHorseManager::GetFullSpeed(SI32 unique)
 {
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] && pclHorseTypeInfo[unique]->siMaxSpeed > 0 )
+		return pclHorseTypeInfo[unique]->siMaxSpeed;
+
 	SI32 data;
 	switch(unique)
 	{
@@ -645,6 +866,9 @@ SI32 cltHorseManager::GetFullSpeed(SI32 unique)
 
 SI32 cltHorseManager::GetFullLife(SI32 unique)
 {
+	if ( unique > 0 && unique < MAX_HORSE_TYPE_INFO && pclHorseTypeInfo[unique] && pclHorseTypeInfo[unique]->siMaxLife > 0 )
+		return pclHorseTypeInfo[unique]->siMaxLife;
+
 	SI32 data;
 	switch(unique)
 	{
