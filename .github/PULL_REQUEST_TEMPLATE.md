@@ -12,5 +12,6 @@
 
 ## Checklist
 - [ ] Legacy C++ files (`src/GoonZuWorld/`, `src/DBManager/`) preserve **CP949 + CRLF** encoding
-- [ ] No machine-specific runtime files (`runtime/MasterServer/serverinfo.txt`, logs, crash dumps, compiled `.exe`/`.pdb`, or copyrighted client assets) are included
+- [ ] If shared headers/structs (`CommonHeader.h`, `cltItem.h`, `NPC.h`, `MapTypeManager.h`, `MsgType*.h`) changed, all matching binaries (`GameDBManager`, `GameServer`, `Client`) were rebuilt
+- [ ] No machine-specific runtime files (`runtime/MasterServer/serverinfo.txt`, `runtime/AuthServer/`, `tools/server_manager/visibility_state.json`, logs, crash dumps, compiled `.exe`/`.pdb`, or copyrighted client assets) are included
 - [ ] Relevant tests (`python -m unittest tools/server_manager/tests/test_manager.py`) or build checks (`scripts/build.ps1`) pass
