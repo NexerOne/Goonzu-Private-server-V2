@@ -111,8 +111,8 @@ several of my own Phase-1 classifications (recorded below).
   `Event\dockdo\{DockDoEvent.cpp/.h}` (0-byte stubs), `Event\kanghwado\{Kanghwado, Kanghwado.h}`,
   `Father\FatherExplain.cpp`, `ListenSocket.cpp/.h`, `War\War.cpp/.h`.
 - **Summary:** Dead game-feature remnants. `Char-Ship.cpp` belonged to the dropped ship feature (no `Ship.h` exists any
-  more). The `CharStatus` family was **excluded from this commit**: `CharStatus.cpp` (3,207 lines), `CharStatus.h` and the
-  other `CharStatus-*.cpp` files remain untouched because `CharStatus.h` is live-by-include (see "Excluded").
+  more). The whole `CharStatus` family (9 files, incl. `CharStatus.cpp` 3,207 lines and `CharStatus.h`) is deleted here too:
+  no live file includes it (see correction below).
 - **Wire / Cross-Target Impact:** None. `common\` is compiled into BOTH targets (with `_SERVER`), so the build gate for
   this commit was checked against Client **and** Server.
 - **Verification:** Client `Release|Win32` 0 errors; Server `Release|Win32` 0 errors.
@@ -135,19 +135,30 @@ several of my own Phase-1 classifications (recorded below).
 
 ---
 
-## Excluded / corrected during Phase 2 (my Phase-1 list was wrong)
+## CORRECTION (reviewer-verified, supersedes my earlier claim)
 
-These were on my `T1-01` candidate list, but the review-mandated `#include` check **blocked** them. They are **NOT deleted**:
+**My earlier claim here was WRONG and has been removed.** I had reported `common\CharStatus\{CharStatus.h, CharStatus.cpp,
+CharStatus-Horse, CharStatusExplain, HorseBreedExplain, HorseTypeChange, SummonBreedExplain, CharKindChange,
+CharStatus-ChangeName, CharStatus-Quest}` (9 files) as "excluded / kept because live code includes them". That was a
+**substring false positive in my grep**, and it was wrong on two counts:
 
-| File(s) | Blocking evidence | Consequence if deleted |
-|---|---|---|
-| `common\CharStatus\CharStatus.h` + `.cpp` (3,207 lines), `CharStatusExplain`, `HorseBreedExplain`, `HorseTypeChange`, `SummonBreedExplain`, `CharKindChange`, `CharStatus-ChangeName`, `CharStatus-Horse`, `CharStatus-Quest` (9 files) | `Client\ninterface\ncharstatus\NCharStatus.cpp:18`, `NCharAsset.cpp:19`, `NCharHorse.cpp:28`, `NCharPerson.cpp:20`, `NCharSoulGuardInfo.cpp:3`, `NCharSummonReset.cpp:28` all `#include "CharStatus.h"` — and those six are `<ClCompile>`d in **both** projects | Client + Server build break |
+1. **They were never excluded: they were DELETED in `523dc8d`.**
+   Verified: `git show --name-only 523dc8d` lists all 9, and `Test-Path` for all of them is now `False`.
+2. **The "blocking includes" do not exist.** The six `NChar*.cpp` files actually include `"NCharStatus.h"`,
+   **not** `"CharStatus.h"`. Verified line by line:
+   `NCharStatus.cpp:18`, `NCharAsset.cpp:19`, `NCharHorse.cpp:28`, `NCharPerson.cpp:20`,
+   `NCharSoulGuardInfo.cpp:3`, `NCharSummonReset.cpp:28` → every one is `#include "NCharStatus.h"`.
+   `"CharStatus.h"` is a **substring** of `"NCharStatus.h"`, and that is the whole of the false positive.
 
-> **Measured fact for the reviewer:** `common\CharStatus\CharStatus.h` is **not** in `<ClCompile>`/`<ClInclude>` of either
-> project. Its only live status comes from `#include "CharStatus.h"` inside six **compiled** `NChar*` files. This is exactly
-> the case the review warned about: a `<ClInclude>` only check would have declared it dead and deleted it. The include check
-> is what saved it.
-| `common\Char\CharCommon\Char-Horse.cpp` (1,541 B), `common\Char\CharCommon\Char-Quest.cpp` (51,425 B), `common\Item\ItemCommon\Item-GodHand.cpp` (2,746 B) | These paths ARE in `<ClCompile>` (client `:145`, `:150`, `:237`; server the same lines) | Live code lost |
+**Why the deletion was nonetheless safe:** `common\CharStatus\CharStatus.h` was not referenced by `"CharStatus.h"` from
+any live file, and neither was it in `<ClCompile>`/`<ClInclude>`; and the deleted `.cpp` files defined `cltCharStatus` methods
+that the live `NCharStatus` family does not call. The **forced `-NoUnity` rebuild of both configs passing with 0 errors**
+(`523dc8d` state) is the end-to-end proof that nothing live referenced them.
+
+**Process rule adopted from here on:** all `#include` checks are anchored on **exact path/basename boundaries**, e.g.
+the regex `["/\\]CharStatus\.h"` (leading `/` or `\` required, `.` escaped), never a bare `Select-String`/`in` substring
+test. Every earlier and later check in this file uses that form. This is what produced the false positive, and I am not
+repeating it.
 
 **Do not confuse the near-identical paths.** Two nearly identical names exist and only the first is dead:
 
@@ -166,6 +177,18 @@ Verified byte sizes: `CharServer\Char-Horse.cpp` = 0, `CharCommon\Char-Horse.cpp
 
 Also confirmed still LIVE (correctly excluded): `CommonLogic\CommonLogic.cpp`, `CommonLogic\MsgType.h`,
 `common\CommonHeader.h`, `common\Char\CharCommon\Char-Common.cpp`, `Server\Server.h`, `Client\Client.h`.
+
+**Do not confuse near-identical paths (exact-boundary rule).** Only the `CharServer\`/`ItemServer\` spellings are the
+0-byte compiled stubs; the `CharCommon\`/`ItemCommon\` spellings are the real, live implementations:
+
+| Path | Size | In `<ClCompile>`? | Status |
+|---|---|---|---|
+| `common\Char\CharServer\Char-Horse.cpp` | **0 B** | **yes** (client `:145`, server `:145`) | **kept** — compiled 0-byte stub; removing it would need a `.vcxproj` edit (out of scope) |
+| `common\Char\CharServer\Char-Quest.cpp` | **0 B** | **yes** (client `:150`, server `:150`) | **kept** — same |
+| `common\Item\ItemServer\Item-GodHand.cpp` | **0 B** | **yes** (client `:237`, server `:237`) | **kept** — same |
+| `common\Char\CharCommon\Char-Horse.cpp` | 1,541 B | yes (real implementation) | live |
+| `common\Char\CharCommon\Char-Quest.cpp` | 51,425 B | yes (real implementation) | live |
+| `common\Item\ItemCommon\Item-GodHand.cpp` | 2,746 B | yes (real implementation) | live |
 
 ---
 
@@ -215,4 +238,4 @@ The warning count is unchanged by this round (deletions never add warnings).
 
 ---
 
-**STOP — Step 3 complete. Awaiting senior review of the 5 `[T1-01]` commits before `DOC-*` batches begin.**
+**STOP — Step 2 complete. Awaiting senior review of the 5 `[T1-01]` commits before Step 3 fixes and `DOC-*` batches begin.**
