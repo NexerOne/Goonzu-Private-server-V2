@@ -3489,6 +3489,7 @@ BOOL cltServer::ServerAction()
 				SI32 userindex = 0;
 				SI32 userid;
 
+				if(pclCM == NULL)return TRUE;
 				while(userid = pclCM->GetCharOrder(userindex))
 				{
 					userindex++;
@@ -3497,10 +3498,9 @@ BOOL cltServer::ServerAction()
 					if ( IsPC(userid) == false )
 						continue;
 
-					if(pclCM->CR[userid]->GetSession() == NULL)
+					cltCharServer* pclchar = pclCM->GetCharServer(userid);
+					if(pclchar == NULL || pclchar->GetSession() == NULL)
 						continue;
-
-					cltCharServer* pclchar = (cltCharServer*)pclCM->CR[userid];
 
 					//-------------------------------------
 					// 게임 시간을 구한다. 
