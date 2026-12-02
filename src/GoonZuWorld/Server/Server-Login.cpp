@@ -286,7 +286,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_MAKENEWCHAR(cltMsg* pclMsg, SI32 id)
 
 	// 영문, 한글, 숫자만 가능하다. 
 	//cyj 서버쪽 캐릭명 체크 부분 임시로 주석
-	if(IsCorrectID( clPersonInfo.clBI.clPerson.szName ) == FALSE || m_pCAbuseFilter->CheckAbuse(clPersonInfo.clBI.clPerson.szName) == TRUE) return ;
+	if(IsCorrectID( clPersonInfo.clBI.clPerson.szName ) == FALSE || m_pCAbuseFilter->CheckAbuseWord(clPersonInfo.clBI.clPerson.szName) == true) return ;
 
 
 	//----------------------------------------------------------
