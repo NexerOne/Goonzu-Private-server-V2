@@ -385,19 +385,19 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_CHECK_ACCOUNTID(cltMsg* pclMsg, SI32 id)
 		
 		if( true == IsWhereServiceArea( ConstServiceArea_Japan ) )
 		{
-			sprintf(szText, pSource, pGetServerName ,pclinfo->szGetCharName );
+			_snprintf_s(szText, _countof(szText), _TRUNCATE, pSource, pGetServerName ,pclinfo->szGetCharName );
 		}
 		else if( true == IsWhereServiceArea( ConstServiceArea_China ) )
 		{
-			sprintf(szText, pSource, pclinfo->szGetCharName );
+			_snprintf_s(szText, _countof(szText), _TRUNCATE, pSource, pclinfo->szGetCharName );
 		}
 		else if (true == IsWhereServiceArea( ConstServiceArea_Korea)) 
 		{
-			sprintf(szText, pSource, pclinfo->szGetCharName );//국가 예외처리가 빠저서 국가 추가.[2007.07.11 성웅]
+			_snprintf_s(szText, _countof(szText), _TRUNCATE, pSource, pclinfo->szGetCharName );//국가 예외처리가 빠저서 국가 추가.[2007.07.11 성웅]
 		}
 		else if (true == IsWhereServiceArea( ConstServiceArea_USA)) 
 		{
-			sprintf(szText, pSource, pclinfo->szGetCharName );
+			_snprintf_s(szText, _countof(szText), _TRUNCATE, pSource, pclinfo->szGetCharName );
 		}
 
 		m_pDialog[ NOTIFYMSG_DLG ]->SetText(pTitle, szText );
@@ -413,23 +413,23 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_CHECK_ACCOUNTID(cltMsg* pclMsg, SI32 id)
 
 	if( true == IsWhereServiceArea( ConstServiceArea_Japan ) )
 	{
-		sprintf(szText, pSource, pGetServerName , pclinfo->szGetCharName );
+		_snprintf_s(szText, _countof(szText), _TRUNCATE, pSource, pGetServerName , pclinfo->szGetCharName );
 	}
 	else if( true == IsWhereServiceArea( ConstServiceArea_China ) )
 	{
-		sprintf(szText, pSource, pclinfo->szGetCharName );
+		_snprintf_s(szText, _countof(szText), _TRUNCATE, pSource, pclinfo->szGetCharName );
 	}
 	else if (true == IsWhereServiceArea( ConstServiceArea_Korea)) 
 	{
-		sprintf(szText, pSource, pclinfo->szGetCharName );//국가 예외처리가 빠저서 국가 추가.[2007.07.11 성웅]
+		_snprintf_s(szText, _countof(szText), _TRUNCATE, pSource, pclinfo->szGetCharName );//국가 예외처리가 빠저서 국가 추가.[2007.07.11 성웅]
 	}
 	else if (true == IsWhereServiceArea( ConstServiceArea_USA)) 
 	{
-		sprintf(szText, pSource, pclinfo->szGetCharName );
+		_snprintf_s(szText, _countof(szText), _TRUNCATE, pSource, pclinfo->szGetCharName );
 	}
 	else
 	{
-		sprintf(szText, "%s", pclinfo->szGetCharName );
+		_snprintf_s(szText, _countof(szText), _TRUNCATE, "%s", pclinfo->szGetCharName );
 	}	
 
 	m_pDialog[ NOTIFYMSG_DLG ]->SetText(pTitle, szText );

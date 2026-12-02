@@ -229,8 +229,9 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ENCHANTITEMDLG(cltMsg* pclMsg, SI32 id)
 	TCHAR *pText = GetTxtFromMgr(5921);
 	if(pclInfo->siSucess == ENCHANT_SUCCESS ) 
 	{		
-		strcpy(sz_element, ((cltItemManagerClient*)pclItemManager)->GetEnchantTypeName(buf, pclInfo->clItem.Element.siType));
-		strcpy(sz_item, pclItemManager->GetName(pclInfo->clItem.siUnique));
+		StringCchCopy(sz_element, _countof(sz_element),
+			((cltItemManagerClient*)pclItemManager)->GetEnchantTypeName(buf, pclInfo->clItem.Element.siType));
+		StringCchCopy(sz_item, _countof(sz_item), pclItemManager->GetName(pclInfo->clItem.siUnique));
 		sprintf(sz_grade, "%d",siItemGrade );
 		Nsprintf(Nbuffer,pText,"item", sz_item   ,"element", sz_element, "grade", sz_grade ,NULL);
 		m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, Nbuffer);
@@ -273,7 +274,8 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ENCHANTITEMDLG(cltMsg* pclMsg, SI32 id)
 	{
 		NTCHARString256		kMessage		= GetTxtFromMgr(7951);
 
-		strcpy(sz_element, ((cltItemManagerClient*)pclItemManager)->GetEnchantTypeName(buf, pclInfo->clItem.Element.siType));
+		StringCchCopy(sz_element, _countof(sz_element),
+			((cltItemManagerClient*)pclItemManager)->GetEnchantTypeName(buf, pclInfo->clItem.Element.siType));
 
 		if( pclInfo->clItem.GetFullName( pclItemManager , sz_item , 128 ) == false ) return;
 

@@ -45,7 +45,8 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_MYHOUSEUNITLIST(cltMsg* pclMsg, SI32 id)
 		{
 			siHouseIndex = pclinfo->clMyHouseInfo[i].m_siIndex;
 			pclHouseManager->clClientUnit[siHouseIndex].clContract.Set(&pclinfo->clMyHouseInfo[i].m_clRentContract);
-			_tcscpy(pclHouseManager->clClientUnit[siHouseIndex].m_szName, pclinfo->clMyHouseInfo[i].m_szName);
+			StringCchCopy(pclHouseManager->clClientUnit[siHouseIndex].m_szName,
+				_countof(pclHouseManager->clClientUnit[siHouseIndex].m_szName), pclinfo->clMyHouseInfo[i].m_szName);
 		}
 	}
 
@@ -59,7 +60,8 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HOUSEUNITNAMECHANGE(cltMsg* pclMsg, SI32 
 	// 받은 정보를 확인한다. 
 	cltGameMsgResponse_ChangeHouseUnitName* pclinfo = (cltGameMsgResponse_ChangeHouseUnitName*)pclMsg->cData;
 
-	_tcscpy(pclHouseManager->clClientUnit[pclinfo->m_siHouseIndex].m_szName, pclinfo->m_szHouseName);
+	StringCchCopy(pclHouseManager->clClientUnit[pclinfo->m_siHouseIndex].m_szName,
+		_countof(pclHouseManager->clClientUnit[pclinfo->m_siHouseIndex].m_szName), pclinfo->m_szHouseName);
 
 	pclHouseManager->bUpdateHouseUnitListShowChiefSwitch = true;
 	pclHouseManager->bUpdateHouseUnitListShowSwitch		= true;
