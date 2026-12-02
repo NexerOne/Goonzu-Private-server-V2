@@ -2350,10 +2350,10 @@ bool cltCommonLogic::IsCountrySwitch( SI32 siSwitchCountry )
 //------------------------------------------------------
 void cltCommonLogic::Village()
 {
+	if(pclMapManager == NULL || pclMapManager->pclCurrentMap == NULL)return;
+
 	if(pclVillageManager)
 	{
-		if(pclMapManager == NULL || pclMapManager->pclCurrentMap == NULL)return;
-
 		pclMapManager->pclCurrentMap->DeattachVillage();
 
 		delete pclVillageManager;
