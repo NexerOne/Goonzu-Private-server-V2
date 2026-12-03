@@ -56,7 +56,6 @@
 #include "../CommonLogic/Guild/Guild.h"
 #include "../CommonLogic/Guild/GuildWar.h"
 
-#include "../CommonLogic/KoinoboryFamily/KoinoboryFamily.h"
 
 #include "../CommonLogic/CityHall/CityHall.h"
 #include "../CommonLogic/BlackArmy/BlackArmy.h"
@@ -1635,13 +1634,6 @@ void cltCharServer::CharServerAction_NPC()
 			{
 				siMonsterLifeTime = 3000000;
 			}
-		}
-		// 골든위크 이벤트 : 보이노리코 패밀리는 50분동안 살아있는다.
-		else if( NpcKind == pclClient->pclKoinoboryFamilyManager->GetKoinoboryRedKind() ||
-			NpcKind == pclClient->pclKoinoboryFamilyManager->GetKoinoboryBlueKind() ||
-			NpcKind == pclClient->pclKoinoboryFamilyManager->GetKoinoboryYellowKind() )
-		{
-			siMonsterLifeTime = 50 * 60 * 1000;
 		}
 		// [진성] 추석 이벤트. 달, 우주토끼 30분동안만 살기. => 2008-8-7
 		else if (	 NpcKind == pclClient->GetUniqueFromHash(TEXT("KIND_MOON"))	

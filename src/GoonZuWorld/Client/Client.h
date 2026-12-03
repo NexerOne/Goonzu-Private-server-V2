@@ -1743,7 +1743,6 @@ public:
 	void DoMsg_GAMEMSG_RESPONSE_DISASSEMBLEITEM_RECIEVE(cltMsg* pclMsg, SI32 id);	// PersonID를 가지고 Person 이름을 받아옴
 	void DoMsg_GAMEMSG_RESPONSE_OPENTREASUREBOX(cltMsg* pclMsg, SI32 id);
 
-	void DoMsg_GAMEMSG_RESPONSE_KINGGURIINFO(cltMsg* pclMsg, SI32 id);
 	void DoMsg_GAMEMSG_RESPONSE_SANTARACCOONINFO(cltMsg* pclMsg, SI32 id);		//[추가 : 황진성 2007. 11. 29 산타라쿤 이벤트 메시지.]
 	void DoMsg_GAMEMSG_RESPONSE_KITERACCOONINFO(cltMsg* pclMsg, SI32 id);		// [영훈] 2008.01.13 설날 이벤트 카이트 라쿤 메시지
 	void DoMsg_GAMEMSG_RESPONSE_RAREITEMFROMTREASUREBOX(cltMsg* pclMsg, SI32 id);	// [영훈] 렌덤 상자를 열었을때 레어아이템이 나왔다

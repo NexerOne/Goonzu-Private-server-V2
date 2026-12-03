@@ -34,7 +34,6 @@
 #include "..\..\commonLogic\MsgType-Person.h"
 #include "../../CommonLogic/MsgType-System.h"
 #include "../../CommonLogic/MsgType-Item.h"
-#include "../../CommonLogic/KoinoboryFamily/KoinoboryFamily.h"
 #include "../../CommonLogic/MsgRval-Define.h"
 
 

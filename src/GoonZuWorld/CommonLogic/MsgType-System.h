@@ -9,7 +9,6 @@
 #include "../Server/Minister/Minister-Yezo.h"
 #include "../Server/Minister/Minister-Hozo.h"
 #include "../Server/Minister/Minister-Hyungzo.h"
-#include "../Server/Event/KingGuri/KingGuri.h"
 #include "../Server/Event/SantaRaccoon/SantaRaccoonEvent.h"
 
 #include "../Server/ServerEvent/ServerEvent_Manager.h"
@@ -25,7 +24,6 @@
 #include "../../Client/ninterface/nchatbardlg/NChatBarDlg.h"
 #include "DBMsg-System.h"
 
-#include "../Server/Event/GoonzuKingGuri/GoonzuKingGuri.h"
 
 //-----------------------------
 // PersonID로 귓말 채널 만들기. 
@@ -2881,56 +2879,6 @@ public :
 		clDotDestPos.Set( pDotDestPos->siX, pDotDestPos->siY );
 	}
 };
-
-class cltGameMsgResponse_KingGuriInfo
-{
-public:
-
-	SI32	siCmd;	// 현재의 상황 0:시작 1: 진행 2:끝
-	DWORD	dwLeftTime;
-	TCHAR	szAreaNmae[MAX_KINGGURI_NUM][32];
-	TCHAR	szUserName[MAX_PLAYER_NAME];
-	
-	/// 나올 좌표
-	POINT m_ptPosition[MAX_POSITION_NUM];
-	
-	//[추가 : 황진성 2007. 11. 13 대왕 구리댁이 나온 지역의 인덱스번호]
-	SI32 m_siAreaIndex[MAX_KINGGURI_NUM];
-
-	//[추가 : 황진성 2007. 11. 13 대왕 구리댁을 죽이고 나온 아이템 정보와 유저 정보.]
-	TCHAR szBuffer[MAX_MESSAGE_SIZE];
-
-	cltGameMsgResponse_KingGuriInfo( SI32 CMD, DWORD LeftTime, TCHAR AreaName[MAX_KINGGURI_NUM][32], TCHAR* UserName, POINT ptPosition[MAX_POSITION_NUM], SI32 siAreaIndex[MAX_KINGGURI_NUM])
-	{
-
-		siCmd = CMD;
-		dwLeftTime = LeftTime;
-		for( SI32 i = 0; i < MAX_KINGGURI_NUM; ++i )
-		{
-			StringCchCopy( szAreaNmae[i], 32, AreaName[i] );
-		}
-
-		if( NULL == UserName)
-		{
-			StringCchCopy( szUserName, MAX_PLAYER_NAME, "" );
-		}
-		else
-		{
-			StringCchCopy( szUserName, MAX_PLAYER_NAME, UserName );
-		}
-		
-		memcpy(m_ptPosition,  ptPosition,  sizeof(m_ptPosition));
-		memcpy(m_siAreaIndex, siAreaIndex, sizeof(m_siAreaIndex));
-
-	}
-
-	cltGameMsgResponse_KingGuriInfo( SI32 _CMD, TCHAR _Buffer[MAX_MESSAGE_SIZE])
-	{
-		siCmd = _CMD;
-		StringCchCopy( szBuffer, MAX_MESSAGE_SIZE, _Buffer );
-	}
-};
-
 //[추가 : 황진성 2007. 11. 29 산타라쿤 이벤트 메시지 추가.]
 class cltGameMsgResponse_SantaRaccoonInfo
 {

@@ -2,6 +2,7 @@
 
 #include "CommonLogic/CommonLogic.h"
 #include "Server/Server.h"
+#include "Server/GameDBCore/DBMsg-Item.h"
 
 #include <stdio.h>
 #include <string.h>

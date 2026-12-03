@@ -122,9 +122,7 @@ class cltDiseaseManager;
 class cltQuestManager;
 class cltNPCManagerCommon;
 class cltBlackArmyManager;
-class cltKoinoboryManager;
 class cltSantaRaccoonManager;
-class cltKoinoboryFamilyManager;
 class CGachaManager;
 class CGacha2Manager;
 class CArtifactRestoreManager;		//[추가 : 황진성 2008. 3. 3 => 아티펙트 환원 아이템 정보.]
@@ -577,9 +575,7 @@ public:
 
 	CBlackWarManager*			pclBlackWarManager;				// 흑의군단 전쟁이벤트( 광명 )
 	cltBlackArmyManager*		pclBlackArmyManager;			// 흑의군대 이벤트 매니저
-	cltKoinoboryManager*		pclKoinoboryManager;			// 코이노보리 이벤트 매니저.
 	cltSantaRaccoonManager*		pclSantaRaccoonManager;			// 산타구리댁 이벤트 매니저
-	cltKoinoboryFamilyManager*  pclKoinoboryFamilyManager;		// 코이노보리 가족 이벤트 매니저.
 
 	CGachaManager*				pclGachaManager;				// 가챠 레어 아이템 목록 메니져
 	CGacha2Manager*				pclGacha2Manager;			//KHY - 1104 -  갓차2 -라쿤 보물 상자. 

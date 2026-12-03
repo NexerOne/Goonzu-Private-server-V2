@@ -23,6 +23,7 @@
 #include "../CommonLogic/MagicMgr/MagicAttribute/MagicAttribute.h"
 
 #include "../CommonLogic/BlackArmy/BlackArmy.h"
+#include "Event/GiantRaccoon/GiantRaccoonEvent.h"
 
 #include "../CommonLogic/Marriage/MarriageManager.h"
 
@@ -5786,28 +5787,14 @@ void cltServer::WarItemOperate(SI32 myid, SI32 enemyid)
 
 				InputItem(pclchar, &clfromitem, INPUTITEMPERSON_OPTION_WAR);
 
-				//[추가 : 황진성 2007. 11. 13 대왕 구리댁 죽이면 얻는 아이템 공지를 위한.]
+				// Giant Raccoon death: notify the event and roll its drop table.
 				if(pclCM->CR[enemyid]->GetKind() == pclClient->GetUniqueFromHash(TEXT("KIND_BIGRACCOON")))
 				{
-					TCHAR  buffer[MAX_MESSAGE_SIZE] = {'\0', };
-					TCHAR* text					    = GetTxtFromMgr( 7610 );
-
-					StringCchPrintf(buffer, sizeof(buffer), text, pclCM->CR[waritemid]->pclCI->clBI.clPerson.szName, pclItemManager->GetName(clfromitem.siUnique), clfromitem.siItemNum);
-
-					cltGameMsgResponse_KingGuriInfo clKingGuriInfo(CKingGuriEvent::ITEM, buffer);
-					cltMsg clMsg( GAMEMSG_RESPONSE_KINGGURIINFO, sizeof(clKingGuriInfo), (BYTE*)&clKingGuriInfo );
-
-					SI32 index = 0;
-					SI32 id	   = 0;
-					while(id = pclClient->pclCM->GetCharOrder(index))
+					cltServer* pclServer = (cltServer*)pclClient;
+					if( pclServer && pclServer->pclGiantRaccoonEvent )
 					{
-						index++;
-
-						// 사용자인 컴에게만 전달한다. 
-						if( true == pclClient->pclCM->CR[id]->IsValidConnection() )
-						{
-							pclClient->pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-						}
+						pclServer->pclGiantRaccoonEvent->OnRaccoonDie( enemyid, waritemid );
+						pclServer->pclGiantRaccoonEvent->RollHitDrop( pclServer, (cltCharServer*)pclCM->CR[waritemid] );
 					}
 				}
 				// [영훈] 2008.01.13 - 설날 이벤트 추가
@@ -7136,15 +7123,12 @@ void cltServer::DeadChar_NPC(SI32 myid, SI32 enemyid)
 	//--------------------------------------------------------------------------------------------------------------------------------
 	if ( pclchar->siCharMode == CHARMODE_KINGGURI )
 	{
-		if(pclClient->IsCountrySwitch(Switch_RaccoonEvent_Change_Goonzu))// [성웅] 라쿤이벤트 군주 이벤트로 변경 2009-10
+		cltServer* pclServer = (cltServer*)pclClient;
+		if( pclServer && pclServer->pclGiantRaccoonEvent )
 		{
-			cltCharServer *pclHostchar = pclenemychar->GetHostChar();
-			pclGoonzuKingGuriEventManager->SetDieKingGuri( true, pclchar->GetID(), pclHostchar->GetID() );
-		}
-		else
-		{
-			cltCharServer *pclHostchar = pclenemychar->GetHostChar();
-			pclKingGuriEventManager->SetDieKingGuri( true, pclchar->GetID(), pclHostchar->GetID() );
+			cltCharServer* pclHostChar = pclenemychar->GetHostChar();
+			pclServer->pclGiantRaccoonEvent->OnRaccoonDie( pclchar->GetID(),
+				pclHostChar ? pclHostChar->GetID() : 0 );
 		}
 	}
 
