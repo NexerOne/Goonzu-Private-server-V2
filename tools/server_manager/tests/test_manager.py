@@ -491,9 +491,20 @@ class HttpServerSmokeTests(unittest.TestCase):
     def test_dormancy_ini_and_gm_catalog_entries(self) -> None:
         self.assertEqual(len(DORMANCY_CATALOG), 22)
         cmds = {c["command"] for c in GM_COMMANDS}
-        for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock", "/gm", "/gmmode", "/restoreorgans", "/organs", "/collection", "/title", "/reloadboxes", "/addskillexp"):
+        # Only commands that exist as real GM orders on the server and act on a target.
+        # /townopen, /dormancy, /syncrank, /syncstock, /collection, /title,
+        # /reloadboxes and /addskillexp were never implemented server-side.
+        for req in ("/cityhallon", "/cityhalloff", "/gm", "/gmmode",
+                    "/restoreorgans", "/organs", "/refreshstock", "/refreshinvest",
+                    "/setStockoffer", "/endStockoffer", "/lotterystock",
+                    "/clearinv", "/questclear", "/incskillexp", "/addvillagescore"):
             self.assertIn(req, cmds)
-        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-03-v12")
+        for gone in ("/townopen", "/dormancy", "/syncrank", "/syncstock",
+                     "/collection", "/title", "/reloadboxes", "/addskillexp",
+                     "/wipeinv", "/questskip", "/townfunds", "/setlevel",
+                     "/heal", "/warp", "/giveitemall"):
+            self.assertNotIn(gone, cmds)
+        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-03-v13")
 
         orig_runtime = mgr_server.RUNTIME_DIR
         with tempfile.TemporaryDirectory() as td:

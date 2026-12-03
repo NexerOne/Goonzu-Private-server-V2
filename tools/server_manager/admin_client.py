@@ -140,8 +140,13 @@ class AdminApiClient:
         try:
             status, data = self._request("POST", "/v1/gm-order", body={"order": cmd}, timeout=5.0)
             if status == 200 and data.get("ok"):
-                self._logs.append("Manager", f"Sent GM order (HTTP): {cmd}", source="manager")
-                return True, f"Executed GM command: {cmd}"
+                # "ok" only means the simulation thread ran the order; "result" is the real outcome.
+                # The server returns FALSE for unknown orders and for insufficient GM level, so
+                # reporting success on "ok" alone claimed commands had executed when they had not.
+                if data.get("result") is True:
+                    self._logs.append("Manager", f"Sent GM order (HTTP): {cmd}", source="manager")
+                    return True, f"Executed GM command: {cmd}"
+                return False, f"Server rejected '{cmd}' (unknown order or GM level too low)"
             err = data.get("error") or f"HTTP {status}"
             return False, f"Unified Admin API rejected '{cmd}': {err}"
         except Exception as exc:
