@@ -9,16 +9,19 @@ For full installation, compilation, database provisioning, LAN configuration, an
 ## Key Achievements & Implemented Features
 
 ### Build System & Toolchain Modernization
-- **Visual Studio 2022 (`v143` / Win32):** Migrated `src/GoonZuServer.sln` (6 static libraries + 8 server executables) and added standalone projects for `GoonZuWorld_Client.vcxproj` and `LuminaryLauncher.vcxproj`.
+- **Visual Studio 2022 (`v143`, Hybrid x64 / Win32):** Migrated `src/GoonZuServer.sln` to build the unified server (`Goonzu_Server.exe` + `GameDBCore.lib`) in native **`Release|x64`**, while keeping `GoonZuWorld_Client.vcxproj` and `LuminaryLauncher.vcxproj` in **`Release|Win32`**.
+- **Consolidated Source Layout:** Reorganized `src/` from 21 scattered directories into 3 top-level folders (`GoonZuWorld/`, `Libs/`, `Launcher/`), with all server logic unified under `src/GoonZuWorld/Server/` (`Unified/`, `GameDBCore/`, `Protocols/`).
 - **Fast Parallel & Unity Builds:** Enabled `PreferredToolArchitecture=x64` (`Hostx64`), VS 2022 Unity (`Jumbo`) builds, multi-processor MSBuild (`/m`), and [`scripts/build.ps1`](scripts/build.ps1) with targeted `-Only` and `-Fast` incremental build flags.
 - **Clean English/Global Baseline:** Stripped unused publisher/anti-cheat SDKs and non-English compile-time branches from `GoonZuWorld`.
 
-### Server Stability, Performance, Security & Cleanup
-- **Headless 8-Service Cluster:** Eliminated blocking `MessageBox` dialogs (including ODBC errors and `KingGuri` / `SantaRaccoon` startup popups) so all 8 services run unattended.
-- **Unified Crash Diagnostics:** Integrated a MiniDump + PDB symbol stack-trace crash handler across all 8 servers (`runtime/<Service>/CrashDumps/`).
-- **Networking & Memory Fixes:** Fixed x86 session OOM limits, eliminated 100 KB per-send stack allocations, disabled Nagle/20 ms send stalls, removed startup log/cross-thread `SendMessage` bottlenecks, and enabled automatic world unblocking (`maintenance_state: 0`).
-- **Live Telemetry:** `GameServer` writes real-time metrics (FPS, DB latency, DB init completion, maintenance state, active events, Black Army timer, online player list) to `runtime/GameServer/Config/LiveTelemetry.json`.
-- **Security & Crash Hardening:** Fixed `RichODBC` `SQLGetDiagRec` loops & DBManager retry/`MessageBox` freezes, unsigned hash indexing & CP949 `IsCorrectID`, packet/opcode/format-string/auth guards, pre-ingame opcode allowlist & `MAKENEWCHAR` validation, zombie-sprite/order/animation bounds, and chat spam/mute/DBCS/`ChatEdit`/`AbuseFilter` hardening.
+### Unified Single-Process Server, Security & Performance
+- **Unified Native x64 Architecture (8 -> 1 Process):** Absorbed the legacy standalone daemons (`FrontServer`, `AuthServer`, `AccountDBManager`, `GameDBManager`, `LogDBManager`, `MasterServer`, `ServerAgent`) directly into `Goonzu_Server.exe` via `Unified::FrontGateway` (`:5700`), `AuthService` + `AccountDBPool`, `AdminHttpServer` (`127.0.0.1:9095` bearer-token HTTP API), and in-process `GameDBCore.lib` (`InProcessDBBus`).
+- **Forward-Secret Wire Encryption (ECDH P-256 + AES-256-GCM):** Replaced the legacy rolling XOR cipher in `ITZEncrypt` (`src/Libs/ITZNetLib/`) with Windows CNG ephemeral **ECDH P-256 + HKDF-SHA256 + AES-256-GCM** on both Front (`:5700`) and Game (`:4010`) links, dropping unencrypted or replayed/tampered packets.
+- **PBKDF2-HMAC-SHA256 Account Hashing & Rate Limiting:** Replaced plaintext `tbl_Account.UserPW` storage and authentication with Windows CNG / Python **PBKDF2-HMAC-SHA256** (`100,000` iterations, 16-byte CSPRNG salt, constant-time verify, transparent lazy upgrade on login) plus per-IP and per-account login failure rate limiting.
+- **Headless Operation & Crash Diagnostics:** Eliminated blocking `MessageBox` dialogs (including ODBC errors and `KingGuri` / `SantaRaccoon` startup popups) and integrated a MiniDump + PDB symbol stack-trace crash handler (`runtime/GameServer/CrashDumps/`).
+- **Networking & Memory Fixes:** Fixed session OOM limits, eliminated 100 KB per-send stack allocations, disabled Nagle/20 ms send stalls, removed startup log/cross-thread `SendMessage` bottlenecks, and enabled automatic world unblocking (`maintenance_state: 0`).
+- **Live Telemetry:** `Goonzu_Server.exe` writes real-time metrics (FPS, DB latency, DB init completion, maintenance state, active events, Black Army timer, online player list) to `runtime/GameServer/Config/LiveTelemetry.json`.
+- **Security & Crash Hardening:** Bound internal/admin ports to localhost, blocked unauthenticated/RCE admin vectors, fixed `RichODBC` `SQLGetDiagRec` loops & retry freezes, unsigned hash indexing & CP949 `IsCorrectID`, packet/opcode/format-string/auth guards, pre-ingame opcode allowlist & `MAKENEWCHAR` validation, zombie-sprite/order/animation bounds, and chat spam/mute/DBCS/`ChatEdit`/`AbuseFilter` hardening.
 - **Phase 1 Codebase Cleanup & Hardening (`refactor/deepseek-cleanup`):** Removed 160 verified dead source files (~34.7k lines of superseded pre-NInterface/legacy dialogs & stubs) plus unused `Client/Rain`, `Client/PCRoom`, and `Feast-Chief3.cpp`; added `pclMapManager`/`pclCurrentMap` and `CR[1]` null guards, fixed a null-then-deref in `ServerAction`, bounded item/house/ASI IP copies (`StringCchCopy`/`_snprintf_s`), and replaced 61 runtime format-string `sprintf` calls in `Server-BonusTime.cpp` (see [`docs/REFACTOR_AUDIT.md`](docs/REFACTOR_AUDIT.md) and [`docs/REFACTOR_CHANGELOG.md`](docs/REFACTOR_CHANGELOG.md)).
 
 ### Standalone Client, 2D Map Editor & Auto-Patcher
@@ -28,8 +31,8 @@ For full installation, compilation, database provisioning, LAN configuration, an
 - **LAN Patch Server (`0.0.0.0:8080`):** Built into Server Manager (`patch_files/manifest.json`), supporting SHA-256 verification and `delete_files` manifest cleanup of legacy Valofe/Steam leftovers (`Goonzu.exe`, `GoonzuLuminary.url`, `steam_api.dll`, `steam_appid.txt`, `sdkencryptedappticket.dll`).
 
 ### Unified Server Manager (`http://127.0.0.1:9090`)
-- **Zero External Python Dependencies:** Pure Python 3 standard library backend (`tools/server_manager/`, `MANAGER_BUILD` `2026-12-01-v9`) and dark-mode **10-tab** web UI, launchable via [`ServerManager.bat`](ServerManager.bat).
-- **Dashboard & Services/Logs:** Start, stop, restart, or gracefully restart all 8 services in dependency order with real-time aggregated log viewing, download, and online player kick/ban.
+- **Zero External Python Dependencies:** Pure Python 3 standard library backend (`tools/server_manager/`) with single-instance `SO_EXCLUSIVEADDRUSE` port binding and dark-mode **10-tab** web UI, launchable via [`ServerManager.bat`](ServerManager.bat).
+- **Dashboard & Services/Logs:** Start, stop, or gracefully restart the unified `GameServer` (`1/1`) via bearer-authenticated HTTP Admin API (`127.0.0.1:9095`, `AdminApiClient`), with real-time log viewing, download, and online player kick/ban.
 - **Events & Schedule (incl. Dormancy Event):**
   - **3x/day Event Scheduler** (`tools/server_manager/event_schedule.json`) for **Dark Army**, **Bonus Hunting EXP**, and **Bonus Manufacture EXP** with manual trigger controls.
   - **Dormancy Event (Returning Players):** Toggle, date window, 22-item catalog, and per-account Dormancy point/status management (`tbl_DormancyConfig`, `tbl_DormancyAccount`, `DormancyConfig.ini`, `/dormancy`, `/dormancyset`, `/dormancypoints`).
@@ -41,7 +44,7 @@ For full installation, compilation, database provisioning, LAN configuration, an
 - **Towns & Ranks:** Inspect and open all 42 towns, fund treasuries, manage stock IPOs and share adjustments (`tbl_StockItem`/`tbl_CityHall`), and assign/vacate all 16 `RANKTYPE_*` governance positions (`/townopen`, `/townfunds`, `/stockoffer`, `/stockofferend`, `/stocklottery`, `/syncstock`, `/syncrank`).
 - **Content Visibility (`tools/server_manager/content_manager.py`):** Pre-release hide/unhide toggles for **Items**, **Mobs**, and **Hunting Grounds / Dungeons** with automatic `.orig.bak` backups, `visibility_state.json` persistence, and LAN patch sync.
 - **Map Editor (`tools/server_manager/content_manager.py`):** Native 2D Tile & Collision Editor (`cltMapEdit`) launcher/sync, binary `.map` header reader, `mapinfoE.txt` settings editor, `GateInfoE.txt` portal/entrance CRUD, and 1-click dungeon map cloning.
-- **Database & Accounts + Config & Network:** SQL Server Express health checks, account creation, character/account browser, account status toggling, password reset (`/api/db/accounts/reset-password`), config file editor, IP/path sync, and LAN patch manifest rebuild.
+- **Database & Accounts + Config & Network:** SQL Server Express health checks, PBKDF2-SHA256 account creation/password reset (`/api/db/accounts/reset-password`) & `migrate_plaintext_passwords()`, character/account browser, account status toggling, `UnifiedServer.json` editor, IP sync, and LAN patch manifest rebuild.
 
 ### Gameplay & Content Fixes
 - **Level-Up & Horse Market Stability:** Fixed client level-up crash from unmapped Steam quest types and fixed the Horse Market crash in `cltHorseManager::GetText` (mismatched printf args vs Steam `.ntx` strings) with UI/order bounds guards.
@@ -56,16 +59,9 @@ For full installation, compilation, database provisioning, LAN configuration, an
 
 | Service / Component | Role | Default Ports | Location |
 |---|---|---|---|
-| **Unified Server Manager** | Web dashboard, SQL admin, event scheduler, content/map tools, MasterServer GM client | `127.0.0.1:9090` | [`tools/server_manager/`](tools/server_manager/) |
+| **Unified Server Manager** | Web dashboard, SQL admin, event scheduler, content/map tools | `127.0.0.1:9090` | [`tools/server_manager/`](tools/server_manager/) |
 | **LAN Patch Server** | HTTP client updater (`manifest.json` + payload files) | `0.0.0.0:8080` | [`tools/server_manager/patch_server.py`](tools/server_manager/patch_server.py) |
-| **ServerAgent** | Local IPC router between MasterServer and services | `6400`, `6500` | `runtime/ServerAgent/` |
-| **MasterServer** | Cluster coordinator, heartbeats, GM gateway | `8200` | `runtime/MasterServer/` |
-| **LogDBManager** | `GameLog` SQL persistence worker | `8300` | `runtime/LogDBManager/` |
-| **AccountDBManager** | `GZAccountDB` login/account broker | `9100`, `10001` | `runtime/AccountDBManager/` |
-| **GameDBManager** | `GoonzuSpecial01` character/world DB broker | `9001` | `runtime/GameDBManager/` |
-| **AuthServer** | Front/Game player authentication broker | `5600`, `8700` | `runtime/AuthServer/` |
-| **FrontServer** | Public client login gateway & world list | `5200`, `5700` | `runtime/FrontServer/` |
-| **GameServer** | Primary Luminary world simulation server | `4010` | `runtime/GameServer/` |
+| **Luminary Unified Server (`Goonzu_Server.exe` x64)** | All-in-one server: `FrontGateway` (ECDH/AES-GCM), `AuthService` + `AccountDBPool`, in-process `GameDBCore` (`InProcessDBBus`), `GameWorld`, & bearer-auth `AdminHttpServer` | `5700` (Front), `4010` (Game), `127.0.0.1:9095` (Admin API) | `runtime/GameServer/` |
 
 ---
 
@@ -80,17 +76,16 @@ For full installation, compilation, database provisioning, LAN configuration, an
 │   ├── REFACTOR_AUDIT.md       # Phase 1 refactor audit report
 │   └── REFACTOR_CHANGELOG.md   # Review ledger for dead-code cleanup & safety fixes
 ├── scripts/
-│   ├── build.ps1               # Targeted/parallel MSBuild script (Release/Debug Win32)
+│   ├── build.ps1               # Targeted/parallel MSBuild script (x64 Server + Win32 Client/Launcher)
 │   ├── setup_db.ps1            # Automated SQL Server Express DB provisioning script
-│   └── sync_gameserver_assets.ps1  # Links client assets into runtime/GameServer
-├── runtime/                    # Service working directories, configs & built EXEs (git-ignored)
+│   ├── migrate_password_hashing.sql # Widens UserPW & creates PBKDF2-SHA256 auth procedures
+│   └── sync_gameserver_assets.ps1   # Links client assets into runtime/GameServer
+├── runtime/                    # Unified GameServer/Client working dirs & configs (git-ignored)
 ├── src/
-│   ├── GoonZuServer.sln        # Main Visual Studio 2022 solution (libs + 8 server projects)
-│   ├── GoonZuWorld/            # Shared game logic, GameServer & standalone Client projects
-│   ├── DBManager/              # AccountDBManager, GameDBManager_World, LogDBManager
-│   ├── Server/                 # AuthServer, FrontServer
-│   ├── AdminSystem/            # MasterServer, ServerAgent
-│   └── Tools/LuminaryLauncher/ # Standalone Win32 auto-patching client launcher
+│   ├── GoonZuServer.sln        # Visual Studio 2022 solution (shared libs + x64 GameServer)
+│   ├── GoonZuWorld/            # Unified Server (`Server/Unified/`, `Server/GameDBCore/`, `Server/Protocols/`), shared logic & Client (`Release|Win32`)
+│   ├── Libs/                   # Shared libraries (`Common/`, `ITZNetLib/`, `NLib/`, `NStatistics/`, `RichODBC/`, `Unzip/`)
+│   └── Launcher/               # Standalone Win32 auto-patching client launcher (`LuminaryLauncher.vcxproj`)
 ├── tools/
 │   └── server_manager/         # Python 3 Unified Server Manager web app & unit tests
 ├── CONTRIBUTING.md             # PR workflow, encoding rules & verification steps
@@ -104,10 +99,10 @@ For full installation, compilation, database provisioning, LAN configuration, an
 > Full prerequisites, troubleshooting, and client distribution details are in **[`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md)**.
 
 ```powershell
-# 1. Provision SQL Server Express databases (Mixed Mode Auth must be enabled)
+# 1. Provision SQL Server Express databases & PBKDF2 auth SPs (Mixed Mode Auth must be enabled)
 .\scripts\setup_db.ps1 -ServerInstance ".\SQLEXPRESS"
 
-# 2. Build all 8 servers, standalone client, and Win32 launcher (Release|Win32)
+# 2. Build x64 Unified Server (GameDBCore + Goonzu_Server.exe), Win32 Client, and Win32 Launcher
 .\scripts\build.ps1 -Only All
 
 # 3. Link base Luminary English client assets into runtime\GameServer
@@ -119,14 +114,14 @@ For full installation, compilation, database provisioning, LAN configuration, an
 
 In the Server Manager UI:
 1. Open **Config & Network**, set your **Public IP** (`127.0.0.1` for local play or your LAN IP e.g. `192.168.1.x` for LAN clients), **Private IP** (`127.0.0.1`), and **DB IP** (`.\SQLEXPRESS`), then click **Sync IPs & Paths**.
-2. Click **Start Cluster** on the **Dashboard** and wait until all **8/8** services show `RUNNING`.
-3. Configure `launcher.ini` in your client folder (`ServerIP` and `PatchURL`) and run `LuminaryLauncher.exe`. Default seeded test accounts: `admin` / `admin123` (GM level 120) and `player1` / `player123`.
+2. Click **Start Cluster** on the **Dashboard** and wait until the unified `GameServer` (`1/1`) shows `RUNNING`.
+3. Configure `launcher.ini` in your client folder (`ServerIP` and `PatchURL`) and run `LuminaryLauncher.exe`. Default seeded test accounts: `admin` / `admin123` (GM level 120) and `player1` / `player123` (hashed with PBKDF2-HMAC-SHA256).
 
 ---
 
 ## Contributor Notes
 
 - **Contribution Guide & Codebase Map:** See [`CONTRIBUTING.md`](CONTRIBUTING.md) for PR rules and [`docs/FEATURE_MAP.md`](docs/FEATURE_MAP.md) to locate subsystems quickly.
-- **Legacy C++ Encoding:** Source files under `src/GoonZuWorld/` and `src/DBManager/` use **CP949 + CRLF** line endings. Preserve CP949 encoding and CRLF when modifying legacy C++ files to avoid corrupting Korean comments or string tables.
-- **Shared Header / ABI Rule:** Changes to shared headers (`CommonHeader.h`, `cltItem.h`, `NPC.h`, `MapTypeManager.h`, `MsgType*.h`) affect struct layouts across binaries—rebuild all matching consumers (`GameDBManager`, `GameServer`, `Client`) and distribute the new `Goonzu_Client.exe` via `patch_files/`.
-- **Machine-Specific Runtime Files:** Do not commit local edits to `runtime/MasterServer/serverinfo.txt`, `runtime/AuthServer/`, `runtime/logs/`, `runtime/**/CrashDumps/`, `runtime/MasterServer/GMCommand*.txt`, or `tools/server_manager/visibility_state.json`.
+- **Legacy C++ Encoding:** Source files under `src/GoonZuWorld/` and `src/Libs/` use **CP949 + CRLF** line endings. Preserve CP949 encoding and CRLF when modifying legacy C++ files to avoid corrupting Korean comments or string tables.
+- **Shared Header / ABI Rule:** Modifying shared headers (`CommonHeader.h`, `cltItem.h`, `NPC.h`, `MapTypeManager.h`, `MsgType*.h`, `FrontMsg.h`) affects struct layouts across binaries—rebuild matching consumers (`GameDBCore`, `GameServer`, `Client`) and distribute the new `Goonzu_Client.exe` via `patch_files/`.
+- **Machine-Specific Runtime Files:** Do not commit local edits to `runtime/GameServer/Config/UnifiedServer.json`, `runtime/logs/`, `runtime/**/CrashDumps/`, `runtime/GameServer/GMCommand*.txt`, or `tools/server_manager/visibility_state.json`.
