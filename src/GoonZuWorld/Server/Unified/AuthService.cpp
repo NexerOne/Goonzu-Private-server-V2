@@ -1,5 +1,6 @@
 #include "AuthService.h"
 
+#include <cctype>
 #include <cstdio>
 #include <cstring>
 
@@ -10,6 +11,16 @@ namespace {
 constexpr uint64_t kTicketTtlMs = 60000ULL;
 constexpr uint64_t kRateWindowMs = 60000ULL;
 constexpr int      kMaxFailsPerWindow = 12;
+constexpr int      kMaxFailsPerAccount = 10;
+
+std::string NormalizeAccountKey(const char* userid) {
+    std::string out;
+    if (!userid) return out;
+    for (const char* p = userid; *p; ++p) {
+        out.push_back(static_cast<char>(std::tolower(static_cast<unsigned char>(*p))));
+    }
+    return out;
+}
 
 template <size_t N>
 void CopySafe(char (&dst)[N], const char* src) {
@@ -36,43 +47,74 @@ void AuthService::Stop() {
     {
         std::lock_guard<std::mutex> lk(rateMutex_);
         rateMap_.clear();
+        accountRateMap_.clear();
     }
 }
 
-bool AuthService::IsRateLimited(const char* clientIP) {
-    if (!clientIP || !clientIP[0] || strcmp(clientIP, "127.0.0.1") == 0) {
-        return false;
-    }
+bool AuthService::IsRateLimited(const char* clientIP, const char* userid) {
     uint64_t now = GetTickCount64();
     std::lock_guard<std::mutex> lk(rateMutex_);
-    auto it = rateMap_.find(clientIP);
-    if (it == rateMap_.end()) return false;
-    if (now - it->second.windowStartMs > kRateWindowMs) {
-        rateMap_.erase(it);
-        return false;
+
+    if (clientIP && clientIP[0] && strcmp(clientIP, "127.0.0.1") != 0) {
+        auto it = rateMap_.find(clientIP);
+        if (it != rateMap_.end()) {
+            if (now - it->second.windowStartMs > kRateWindowMs) {
+                rateMap_.erase(it);
+            } else if (it->second.failCount >= kMaxFailsPerWindow) {
+                return true;
+            }
+        }
     }
-    return it->second.failCount >= kMaxFailsPerWindow;
+
+    std::string acct = NormalizeAccountKey(userid);
+    if (!acct.empty()) {
+        auto it = accountRateMap_.find(acct);
+        if (it != accountRateMap_.end()) {
+            if (now - it->second.windowStartMs > kRateWindowMs) {
+                accountRateMap_.erase(it);
+            } else if (it->second.failCount >= kMaxFailsPerAccount) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
-void AuthService::RecordFailure(const char* clientIP) {
-    if (!clientIP || !clientIP[0] || strcmp(clientIP, "127.0.0.1") == 0) {
-        return;
-    }
+void AuthService::RecordFailure(const char* clientIP, const char* userid) {
     uint64_t now = GetTickCount64();
     std::lock_guard<std::mutex> lk(rateMutex_);
-    auto& b = rateMap_[clientIP];
-    if (b.windowStartMs == 0 || (now - b.windowStartMs > kRateWindowMs)) {
-        b.windowStartMs = now;
-        b.failCount = 1;
-    } else {
-        b.failCount++;
+
+    if (clientIP && clientIP[0] && strcmp(clientIP, "127.0.0.1") != 0) {
+        auto& b = rateMap_[clientIP];
+        if (b.windowStartMs == 0 || (now - b.windowStartMs > kRateWindowMs)) {
+            b.windowStartMs = now;
+            b.failCount = 1;
+        } else {
+            b.failCount++;
+        }
+    }
+
+    std::string acct = NormalizeAccountKey(userid);
+    if (!acct.empty()) {
+        auto& ab = accountRateMap_[acct];
+        if (ab.windowStartMs == 0 || (now - ab.windowStartMs > kRateWindowMs)) {
+            ab.windowStartMs = now;
+            ab.failCount = 1;
+        } else {
+            ab.failCount++;
+        }
     }
 }
 
-void AuthService::ClearFailures(const char* clientIP) {
-    if (!clientIP || !clientIP[0]) return;
+void AuthService::ClearFailures(const char* clientIP, const char* userid) {
     std::lock_guard<std::mutex> lk(rateMutex_);
-    rateMap_.erase(clientIP);
+    if (clientIP && clientIP[0]) {
+        rateMap_.erase(clientIP);
+    }
+    std::string acct = NormalizeAccountKey(userid);
+    if (!acct.empty()) {
+        accountRateMap_.erase(acct);
+    }
 }
 
 void AuthService::PurgeExpiredLocked(uint64_t nowMs) {
@@ -101,7 +143,7 @@ int32_t AuthService::MintUniqueAuthKeyLocked() {
 }
 
 void AuthService::SubmitFrontLogin(const FrontLoginJob& job, FrontLoginReplyFn cb) {
-    if (IsRateLimited(job.userIP)) {
+    if (IsRateLimited(job.userIP, job.userid)) {
         printf("[Unified::AuthService] Rate-limited Front login for user=%s ip=%s\n", job.userid, job.userIP);
         FrontLoginResponseData resp;
         resp.usPacketUnique = job.usPacketUnique;
@@ -132,7 +174,7 @@ void AuthService::SubmitFrontLogin(const FrontLoginJob& job, FrontLoginReplyFn c
         resp.uiRealAge = out.uiRealAge;
 
         if (out.idnum > 0) {
-            ClearFailures(out.userIP);
+            ClearFailures(out.userIP, out.userid);
 
             PendingAuthTicket ticket;
             ticket.uiIDNum = static_cast<uint32_t>(out.idnum);
@@ -173,7 +215,7 @@ void AuthService::SubmitFrontLogin(const FrontLoginJob& job, FrontLoginReplyFn c
                 resp.siAuthKey = 0;
             }
         } else {
-            RecordFailure(out.userIP);
+            RecordFailure(out.userIP, out.userid);
             resp.usResult = (out.idnum < 0) ? static_cast<uint16_t>(-out.idnum) : 1;
             resp.siAuthKey = 0;
         }

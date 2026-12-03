@@ -39,6 +39,7 @@ cFrontGatewayClient::~cFrontGatewayClient() {
 void cFrontGatewayClient::Init() {
     EnterCriticalSection(&m_cs);
     m_usUnique = 0;
+    m_bKeyExchangeDone = false;
     m_dwLastTick = GetTickCount();
     m_dwRefreshTick = m_dwLastTick - 5000;
     LeaveCriticalSection(&m_cs);
@@ -58,6 +59,11 @@ void cFrontGatewayClient::Init() {
 
     if (GetSession() && GetSession()->GetEncrypt() && GetSendBuffer()) {
         GetSession()->GetEncrypt()->SetKey(sendMsg.ucKey1, sendMsg.ucKey2);
+        if (!GetSession()->GetEncrypt()->BeginEphemeralEcdh(sendMsg.ucServerPubKey, sendMsg.ucServerNonce)) {
+            GetSession()->CloseSocket();
+            return;
+        }
+        sendMsg.usCryptoVersion = ITZ_CRYPTO_VERSION_AES256GCM;
         GetSendBuffer()->Write(reinterpret_cast<BYTE*>(&sendMsg));
     }
 }
@@ -65,6 +71,7 @@ void cFrontGatewayClient::Init() {
 void cFrontGatewayClient::Close() {
     EnterCriticalSection(&m_cs);
     m_usUnique = 0;
+    m_bKeyExchangeDone = false;
     LeaveCriticalSection(&m_cs);
 }
 
@@ -174,6 +181,18 @@ void FrontGateway::DispatchLoginRequest(ITZSession* pSession, cFrontGatewayClien
     SecureZeroMemory(&job, sizeof(job));
 }
 
+void FrontGateway::SendPacket(ITZSession* pSession, BYTE* pMsg) {
+    if (!pSession || !pSession->GetSendBuffer() || !pMsg) return;
+    if (pSession->GetEncrypt2() && pSession->GetEncrypt2()->IsAesGcmActive()) {
+        pSession->GetEncrypt2()->Encode(reinterpret_cast<UI08*>(pMsg), sendEncBuf_);
+        if (*reinterpret_cast<UI16*>(sendEncBuf_) > 0) {
+            pSession->GetSendBuffer()->Write(sendEncBuf_);
+        }
+        return;
+    }
+    pSession->GetSendBuffer()->Write(pMsg);
+}
+
 void FrontGateway::Update() {
     std::deque<FrontLoginResponseData> local;
     {
@@ -214,7 +233,7 @@ void FrontGateway::Update() {
         sendMsg.siAccountStatus = resp.siAccountStatus;
         sendMsg.m_uiRealAge = resp.uiRealAge;
 
-        pClient->GetSendBuffer()->Write(reinterpret_cast<BYTE*>(&sendMsg));
+        SendPacket(pClient->GetSession(), reinterpret_cast<BYTE*>(&sendMsg));
     }
 }
 
@@ -223,7 +242,7 @@ void FrontGateway::SessionProc(ITZSession* pSession) {
     if (!pClient) return;
 
     DWORD now = GetTickCount();
-    if (now - pClient->m_dwRefreshTick >= 1000) {
+    if (pClient->m_bKeyExchangeDone && (now - pClient->m_dwRefreshTick >= 1000)) {
         pClient->m_dwRefreshTick = now;
 
         sNotify_WorldRefreshAll refreshMsg{};
@@ -238,7 +257,7 @@ void FrontGateway::SessionProc(ITZSession* pSession) {
         refreshMsg.packetHeader.usSize =
             static_cast<UI16>(sizeof(sPacketHeader) + sizeof(UI16) + sizeof(GAMESERVER_REFRESHINFO));
 
-        pSession->GetSendBuffer()->Write(reinterpret_cast<BYTE*>(&refreshMsg));
+        SendPacket(pSession, reinterpret_cast<BYTE*>(&refreshMsg));
     }
 
     if (now - pClient->m_dwLastTick >= 3 * 60 * 1000) {
@@ -251,15 +270,51 @@ void FrontGateway::SessionProc(ITZSession* pSession) {
         return;
     }
 
-    if (pPacket->usCmd == FRONTMSG_REQUEST_PINGTEST) {
-        pClient->m_dwLastTick = now;
-    } else {
-        if (pSession->GetEncrypt()->Decode(reinterpret_cast<UI08*>(pPacket), encrBuf_) == FALSE) {
+    if (!pClient->m_bKeyExchangeDone) {
+        if (pPacket->usCmd == FRONTMSG_REQUEST_PINGTEST) {
+            pClient->m_dwLastTick = now;
+            if (pPacket->usSize == sizeof(sRequest_PingTest)) {
+                auto* req = reinterpret_cast<sRequest_PingTest*>(pPacket);
+                sResponse_PingTest resp{};
+                resp.packetHeader.usCmd = FRONTMSG_RESPONSE_PINGTEST;
+                resp.packetHeader.usSize = sizeof(resp);
+                resp.m_uiIDCType = req->m_uiIDCType;
+                resp.m_siFrontServerIndex = req->m_siFrontServerIndex;
+                SendPacket(pSession, reinterpret_cast<BYTE*>(&resp));
+            }
+            pSession->GetRecvBuffer()->RemoveFirstPacket();
+            return;
+        }
+
+        if (pPacket->usCmd != FRONTMSG_REQUEST_KEYEXCHANGE || pPacket->usSize != sizeof(sRequest_KeyExchange)) {
             pSession->CloseSocket();
             return;
         }
+
+        const auto* req = reinterpret_cast<const sRequest_KeyExchange*>(pPacket);
+        if (req->usCryptoVersion != ITZ_CRYPTO_VERSION_AES256GCM ||
+            !pSession->GetEncrypt()->CompleteEphemeralEcdh(
+                req->ucClientPubKey, req->ucClientNonce, TRUE, "luminary-front-v1", pSession->GetEncrypt2())) {
+            pSession->CloseSocket();
+            return;
+        }
+
+        pClient->m_bKeyExchangeDone = true;
         pClient->m_dwLastTick = now;
-        pPacket = reinterpret_cast<sPacketHeader*>(encrBuf_);
+        pSession->GetRecvBuffer()->RemoveFirstPacket();
+        return;
+    }
+
+    if (pSession->GetEncrypt()->Decode(reinterpret_cast<UI08*>(pPacket), encrBuf_) == FALSE) {
+        pSession->CloseSocket();
+        return;
+    }
+    pClient->m_dwLastTick = now;
+    pPacket = reinterpret_cast<sPacketHeader*>(encrBuf_);
+
+    if (pPacket->usCmd == FRONTMSG_REQUEST_KEYEXCHANGE) {
+        pSession->CloseSocket();
+        return;
     }
 
     switch (pPacket->usCmd) {
@@ -271,7 +326,7 @@ void FrontGateway::SessionProc(ITZSession* pSession) {
             resp.packetHeader.usSize = sizeof(resp);
             resp.m_uiIDCType = req->m_uiIDCType;
             resp.m_siFrontServerIndex = req->m_siFrontServerIndex;
-            pSession->GetSendBuffer()->Write(reinterpret_cast<BYTE*>(&resp));
+            SendPacket(pSession, reinterpret_cast<BYTE*>(&resp));
         }
         break;
     }
@@ -320,7 +375,7 @@ void FrontGateway::SessionProc(ITZSession* pSession) {
         if (textLen < 16) textLen = 16;
         if (textLen > sizeof(resp.text)) textLen = sizeof(resp.text);
         resp.packetHeader.usSize = static_cast<UI16>(sizeof(sPacketHeader) + textLen);
-        pSession->GetSendBuffer()->Write(reinterpret_cast<BYTE*>(&resp));
+        SendPacket(pSession, reinterpret_cast<BYTE*>(&resp));
         break;
     }
 
@@ -351,7 +406,7 @@ void FrontGateway::SessionProc(ITZSession* pSession) {
         }
         resp.packetHeader.usSize =
             static_cast<UI16>(sizeof(sPacketHeader) + sizeof(UI16) + sizeof(WORLDINFO));
-        pSession->GetSendBuffer()->Write(reinterpret_cast<BYTE*>(&resp));
+        SendPacket(pSession, reinterpret_cast<BYTE*>(&resp));
         break;
     }
 
@@ -377,7 +432,7 @@ void FrontGateway::SessionProc(ITZSession* pSession) {
             }
         }
         resp.uiCount = count;
-        pSession->GetSendBuffer()->Write(reinterpret_cast<BYTE*>(&resp));
+        SendPacket(pSession, reinterpret_cast<BYTE*>(&resp));
         break;
     }
 
@@ -386,7 +441,7 @@ void FrontGateway::SessionProc(ITZSession* pSession) {
         resp.packetHeader.usCmd = FRONTMSG_RESPONSE_JOINGAME;
         resp.packetHeader.usSize = sizeof(resp);
         resp.siResult = 0;
-        pSession->GetSendBuffer()->Write(reinterpret_cast<BYTE*>(&resp));
+        SendPacket(pSession, reinterpret_cast<BYTE*>(&resp));
         break;
     }
 

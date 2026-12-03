@@ -2,14 +2,53 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 from pathlib import Path
+import secrets
 import subprocess
 import time
 from typing import Any
 
 from .config import REPO_ROOT, RUNTIME_DIR, load_manager_config, parse_serverinfo
 from .content_manager import _load_village_names
+
+
+PBKDF2_PREFIX = "$pbkdf2-sha256$"
+PBKDF2_DEFAULT_ITERATIONS = 100_000
+
+
+def hash_password_pbkdf2(password: str, iterations: int = PBKDF2_DEFAULT_ITERATIONS) -> str:
+    """Hash a password using PBKDF2-HMAC-SHA256 in the format shared with Unified::PasswordHash."""
+    if not password:
+        raise ValueError("Password must not be empty")
+    salt = secrets.token_bytes(16)
+    dk = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, int(iterations))
+    return f"{PBKDF2_PREFIX}{int(iterations)}${salt.hex()}${dk.hex()}"
+
+
+def verify_password_pbkdf2(password: str, stored: str) -> bool:
+    """Verify a plaintext password against a stored PBKDF2-HMAC-SHA256 hash or legacy plaintext."""
+    if not password or not stored:
+        return False
+    if not stored.startswith(PBKDF2_PREFIX):
+        return hmac.compare_digest(password, stored)
+    parts = stored.split("$")
+    if len(parts) != 5 or parts[1] != "pbkdf2-sha256":
+        return False
+    try:
+        iterations = int(parts[2])
+        if iterations < 1000 or iterations > 2_000_000:
+            return False
+        salt = bytes.fromhex(parts[3])
+        expected = bytes.fromhex(parts[4])
+    except ValueError:
+        return False
+    if len(salt) != 16 or len(expected) != 32:
+        return False
+    actual = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations)
+    return hmac.compare_digest(actual, expected)
 
 
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
@@ -332,7 +371,7 @@ BEGIN
     SELECT 1 AS code;
 END
 """
-        res = self._run_ps_sql(conn["account_db"], sql, {"id": uid, "pw": pw, "gm": int(gm_level)})
+        res = self._run_ps_sql(conn["account_db"], sql, {"id": uid, "pw": hash_password_pbkdf2(pw), "gm": int(gm_level)})
         if not res.get("ok"):
             return {"ok": False, "error": res.get("error", "Insert failed")}
         rows = res.get("tables", [[]])[0]
@@ -370,7 +409,7 @@ END
             if not (2 <= len(pw) <= 20) or any(ch.isspace() or ord(ch) < 32 for ch in password):
                 return {"ok": False, "error": "Password must be 2-20 characters without spaces"}
             sets.append("UserPW = @pw")
-            params["pw"] = pw
+            params["pw"] = hash_password_pbkdf2(pw)
         if not sets:
             return {"ok": False, "error": "No fields to update"}
         conn = self._connection_settings()

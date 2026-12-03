@@ -19,7 +19,9 @@
 #include "MsgType-System.h"
 
 #include "../../Server/AuthServer/AuthMsg.h"
+#ifdef _SERVER
 #include "Unified/UnifiedServerRuntime.h"
+#endif
 #include "..\..\DBManager\GameDBManager_World\DBMsg.h"
 #include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
 
@@ -68,6 +70,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_LOGIN(cltMsg* pclMsg, SI32 id)
 		break;
 	}
 	
+#ifdef _SERVER
 	if( pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled() ) {
 		sResponse_GameAuth resp{};
 		const char* pszClientIP = (pclCM->CR[id] && pclCM->CR[id]->GetSession()) ? pclCM->CR[id]->GetSession()->GetIP() : "";
@@ -80,6 +83,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_LOGIN(cltMsg* pclMsg, SI32 id)
 		DoMsg_AUTHMSG_RESPONSE_GAMEAUTH(reinterpret_cast<sPacketHeader*>(&resp));
 		return;
 	}
+#endif
 
 	// 인증서버로 인증을 요청한다. 
 	sRequest_GameAuth clMsg;

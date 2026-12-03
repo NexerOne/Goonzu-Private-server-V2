@@ -16,13 +16,16 @@
 
 #include "..\..\DBManager\GameDBManager_World\DBMsg.h"
 #include "../../AdminSystem/MasterServer/ServerInfo.h"
+#ifdef _SERVER
 #include "Unified/UnifiedServerRuntime.h"
+#endif
 
 void cltServer::InitNetwork()
 {
 	pclGameProtocol = new cltGameProtocol(this);
 	pclGameProtocol->CreateThread();
 
+#ifdef _SERVER
 	pclUnifiedRuntime = new Unified::UnifiedServerRuntime();
 	if( pclUnifiedRuntime->Init("Config\\UnifiedServer.json", [this]() {
 		if( GetHwnd() ) PostMessage( GetHwnd(), WM_KEYDOWN, (WPARAM)VK_ESCAPE, 0 );
@@ -52,6 +55,7 @@ void cltServer::InitNetwork()
 	}
 	delete pclUnifiedRuntime;
 	pclUnifiedRuntime = NULL;
+#endif
 
 	// AgentProcess »ý¼º. 
 	pclAgentProcess		= new AgentProcess();
@@ -95,6 +99,7 @@ bool cltServer::StartNetwork()
 {
 	if(bServerNetoworkStartSwitch == true)return true;
 
+#ifdef _SERVER
 	if(pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled()) {
 		if(pclGameDBProcess == NULL) return false;
 		if(pclGameDBProcess->IsEstablished() == TRUE) {
@@ -104,6 +109,7 @@ bool cltServer::StartNetwork()
 		}
 		return false;
 	}
+#endif
 
 	if(pclAgentProcess == NULL)return false;
 	if(pclAgentProcess->GetAgentSession() == NULL)return false;
@@ -188,6 +194,7 @@ void cltServer::GameDBAction()
 		pclBillProcess->Run();
 	}
 
+#ifdef _SERVER
 	if(pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled())
 	{
 		Unified::LiveMetricsSnapshot snap;
@@ -217,6 +224,7 @@ void cltServer::GameDBAction()
 				DoMsg_AUTHMSG_RESPONSE_GMTOOLAUTH(const_cast<sPacketHeader*>(reinterpret_cast<const sPacketHeader*>(&reply)));
 			});
 	}
+#endif
 }
 
 bool cltServer::SendDBMsg(SI32 siselect, sPacketHeader *pPacket)

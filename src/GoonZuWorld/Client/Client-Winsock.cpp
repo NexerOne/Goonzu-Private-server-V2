@@ -187,10 +187,42 @@ void cltClient::FrontServerOperation(sPacketHeader *pPacket)
 
 			ITZEncrypt* pencrypt = pFrontSession->GetEncrypt();
 
-			pencrypt->SetKey(pRecvMsg->ucKey1, pRecvMsg->ucKey2);
+			if( pPacket->usSize >= sizeof(sResponse_SecretKey) && pRecvMsg->usCryptoVersion == ITZ_CRYPTO_VERSION_AES256GCM )
+			{
+				if( pencrypt->IsAesGcmActive() )
+				{
+					pFrontSession->CloseSocket();
+					break;
+				}
 
-			// 암호화키를 프런트 서버로부터 받았음을 확인한다. 
-			bFrontServerSecretKeySwitch	= true;
+				sRequest_KeyExchange kxMsg = {};
+				kxMsg.packetHeader.usCmd = FRONTMSG_REQUEST_KEYEXCHANGE;
+				kxMsg.packetHeader.usSize = sizeof(kxMsg);
+				kxMsg.usCryptoVersion = ITZ_CRYPTO_VERSION_AES256GCM;
+
+				if( !pencrypt->BeginEphemeralEcdh(kxMsg.ucClientPubKey, kxMsg.ucClientNonce) )
+				{
+					pFrontSession->CloseSocket();
+					break;
+				}
+
+				pFrontSession->GetSendBuffer()->Write((BYTE*)&kxMsg);
+
+				if( !pencrypt->CompleteEphemeralEcdh(pRecvMsg->ucServerPubKey, pRecvMsg->ucServerNonce, FALSE, "luminary-front-v1", pFrontSession->GetEncrypt2()) )
+				{
+					pFrontSession->CloseSocket();
+					break;
+				}
+
+				bFrontServerSecretKeySwitch = true;
+			}
+			else
+			{
+				pencrypt->SetKey(pRecvMsg->ucKey1, pRecvMsg->ucKey2);
+
+				// 암호화키를 프런트 서버로부터 받았음을 확인한다. 
+				bFrontServerSecretKeySwitch	= true;
+			}
 		}
 		break;
 	case FRONTMSG_RESPONSE_JOINGAME:
@@ -645,6 +677,16 @@ bool cltClient::FrontServerAction()
 
 		if(pPacket != NULL)
 		{
+			if( pFrontSession->GetEncrypt2()->IsAesGcmActive() )
+			{
+				if( pFrontSession->GetEncrypt2()->Decode( (UI08*)pPacket, m_encRecvBuf ) == FALSE )
+				{
+					pFrontSession->CloseSocket();
+					return false;
+				}
+				pPacket = (sPacketHeader*)m_encRecvBuf;
+			}
+
 			FrontServerOperation(pPacket);
 
 			pFrontSession->GetRecvBuffer()->RemoveFirstPacket();

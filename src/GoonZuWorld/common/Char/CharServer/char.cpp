@@ -1,4 +1,6 @@
 #include "../Common/CommonHeader.h"
+#include "ITZEncrypt.h"
+#include <bcrypt.h>
 #include "../CommonLogic/CommonLogic.h"
 #include "../CommonLogic/Feast/Feast.h"
 //--------------------------------------
@@ -5142,15 +5144,31 @@ void cltCharServer::SecretNCharUniqueSendOperation()
 	if(bSendSecretNCHarUniqueSwitch == false)return ;
 	bSendSecretNCHarUniqueSwitch	= false;
 
-	// 암호화에 사용할 랜덤키를 생성한다. 
-	UI08 key1 = (UI08)rand();
-	UI08 key2 = (UI08)rand();
+	UI08 rnd[2] = {0, 0};
+	UI08 key1 = 0;
+	UI08 key2 = 0;
+	if( BCryptGenRandom(NULL, rnd, sizeof(rnd), BCRYPT_USE_SYSTEM_PREFERRED_RNG) >= 0 )
+	{
+		key1 = rnd[0];
+		key2 = rnd[1];
+	}
+	else
+	{
+		key1 = (UI08)rand();
+		key2 = (UI08)rand();
+	}
 
 	// 암호화키를 설정한다. 
 	GetSession()->GetEncrypt()->SetKey( key1, key2 );
 
 	// 암호화키값과 CharUnique값을 클라이언트에게 전달해야 한다. 
 	cltGameMsgResponse_ClientCharUnique clInfo(GetCharUnique(), key1, key2, pclClient->GetVersion());
+	if( !GetSession()->GetEncrypt()->BeginEphemeralEcdh(clInfo.ucServerPubKey, clInfo.ucServerNonce) )
+	{
+		GetSession()->CloseSocket();
+		return;
+	}
+	clInfo.uiCryptoVersion = ITZ_CRYPTO_VERSION_AES256GCM;
 	cltMsg clMsg(GAMEMSG_RESPONSE_CLIENTCHARUNIQUE, sizeof(clInfo), (BYTE*)&clInfo);
 
 	// 클라이언트로 메시지를 보낸다. 
