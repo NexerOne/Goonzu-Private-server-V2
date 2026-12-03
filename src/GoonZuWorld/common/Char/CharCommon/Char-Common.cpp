@@ -4423,25 +4423,25 @@ SI32 cltCharCommon::IsHaveCushionItem()
 
 	// 위치를 찾아 가장 작은 값을 리턴한다.(0이 아닌)
 	// 숫자가 작아야 앞선것이다.
-	SI16 temCushionPose1 = 0;
-	SI16 temCushionPoseOld = 10000; // 불가능한 위치.
+	SI32 siFoundSlot = -1;
+	SI32 siBestSlot  = 0x7fffffff;	// no slot chosen yet
 
 	for(SI16 x = 0; x < MAX_CUSHION_NUM ;x++)
 	{
-		if(cushionType[x] > 0) // 등록된 방석 종류만.
-		{
-			temCushionPose1 = pclCI->clCharItem.FindItemInv(cushionType[x]);
+		if(cushionType[x] <= 0)	continue;	// unregistered cushion type
 
-			if( temCushionPose1 > 0) // 가지고 있다면.
-			{
-				if(temCushionPose1 < temCushionPoseOld) // 가장 작은 값을 찾는다.
-				{
-					temCushionPoseOld = temCushionPose1; 
-					returnItemUnique =  cushionType[x];
-				}
-			}
-		}		
-	}		
+		// FindItemInv returns the inventory slot index and -1 when absent.
+		// PERSONITEM_INV0 is 0, so the old "> 0" test skipped a cushion that
+		// sat in the first inventory slot, which is why it was never drawn.
+		siFoundSlot = pclCI->clCharItem.FindItemInv(cushionType[x]);
+		if( siFoundSlot < 0 )	continue;
+
+		if( siFoundSlot < siBestSlot )	// prefer the earliest slot
+		{
+			siBestSlot			= siFoundSlot;
+			returnItemUnique	= cushionType[x];
+		}
+	}
 
 	if(returnItemUnique >0)
 		return returnItemUnique;
