@@ -49,6 +49,11 @@
 #include "Statistics/Statistics.h"
 
 #define ServerMessageMap(AAA,BBB) m_pServerMsgPtr[AAA].ServerMsgFunc = &cltServer::BBB
+// Same as ServerMessageMap(), and also declares the minimum payload size the
+// handler will read, so dispatch can reject a short body before the cast.
+#define ServerMessageMapSized(AAA,BBB,TYPE) \
+	m_pServerMsgPtr[AAA].ServerMsgFunc = &cltServer::BBB; \
+	m_pServerMsgPtr[AAA].siMinDataSize = (SI32)sizeof(TYPE)
 
 // 메시지맵을 등록한다.
 void cltServer::RegisterServerMsgMap()
@@ -67,6 +72,7 @@ void cltServer::RegisterServerMsgMap()
 		for(int i = 0; i < GAMEMSG_END; i++)
 		{
 			ServerMessageMap(i, ServerMsgNullFunc);
+			m_pServerMsgPtr[i].siMinDataSize = 0;
 			m_pbUseMsg[i] = true;
 		}
 
@@ -124,6 +130,7 @@ void cltServer::RegisterServerMsgMap()
 		ServerMessageMap(GAMEMSG_REQUEST_CAPTIONKINDCHANGE, DoMsg_GAMEMSG_REQUEST_CAPTIONKINDCHANGE);
 		ServerMessageMap(GAMEMSG_REQUEST_HEARTBEAT, DoMsg_GAMEMSG_REQUEST_HEARTBEAT);
 		ServerMessageMap(GAMEMSG_REQUEST_LOGIN, DoMsg_GAMEMSG_REQUEST_LOGIN);
+		m_pServerMsgPtr[GAMEMSG_REQUEST_LOGIN].siMinDataSize = (SI32)sizeof(cltLogInInfo);
 		ServerMessageMap(GAMEMSG_REQUEST_SELECTCHAR, DoMsg_GAMEMSG_REQUEST_SELECTCHAR);
 		ServerMessageMap(GAMEMSG_REQUEST_MAKENEWCHAR, DoMsg_GAMEMSG_REQUEST_MAKENEWCHAR);
 		ServerMessageMap(GAMEMSG_REQUEST_DELUSERCHAR, DoMsg_GAMEMSG_REQUEST_DELUSERCHAR);//케릭터삭제
@@ -145,6 +152,7 @@ void cltServer::RegisterServerMsgMap()
 		ServerMessageMap(GAMEMSG_REQUEST_ITEMSPLIT, DoMsg_GAMEMSG_REQUEST_ITEMSPLIT);
 
 		ServerMessageMap(GAMEMSG_REQUEST_HANAUTH_LOGIN, DoMsg_GAMEMSG_REQUEST_HANAUTH_LOGIN);
+		m_pServerMsgPtr[GAMEMSG_REQUEST_HANAUTH_LOGIN].siMinDataSize = (SI32)sizeof(cltLogIn_HanAuthInfo);
 		ServerMessageMap(GAMEMSG_REQUEST_TAIWAN_LOGIN, DoMsg_GAMEMSG_REQUEST_TAIWAN_LOGIN);
 		ServerMessageMap(GAMEMSG_REQUEST_HANAUTH_GAMERUNAUTH, DoMsg_GAMEMSG_REQUEST_HANAUTH_GAMERUNAUTH);
 		
@@ -1299,6 +1307,20 @@ BOOL cltServer::InBufferMessageOperation(cltMsg* pclMsg, SI32 id)
 		}
 		else
 		{
+			// A handler casts cData straight to its packet struct and few check usSize
+			// themselves, so enforce the per-opcode minimum here before the call.
+			SI32 siMinSize = m_pServerMsgPtr[pclMsg->clHead.usCmd].siMinDataSize;
+
+			if( siMinSize > 0 &&
+				pclMsg->clHead.usSize < (SI32)( sizeof(sPacketHeader) + siMinSize ) )
+			{
+				pclLog->FilePrint( TEXT("Config\\ErrorLog.log"),
+					TEXT("ShortMsgFromClient Cmd:%d Size:%d Need:%d PersonID:%d"),
+					pclMsg->clHead.usCmd, pclMsg->clHead.usSize, siMinSize,
+					pclCM->CR[id]->pclCI->GetPersonID() );
+				return FALSE;
+			}
+
 			(this->*(this->m_pServerMsgPtr[pclMsg->clHead.usCmd].ServerMsgFunc))(pclMsg, id);
 		}
 	}
