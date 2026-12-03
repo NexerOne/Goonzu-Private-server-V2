@@ -867,6 +867,23 @@ class MapEditorManager:
             self._active_map_file = ""
             self._started_at = None
 
+    def _first_map_file(self) -> str:
+        """Returns a real map path relative to Map/, preferring MainMap.
+
+        The editor was previously started with no map, so it fell back to a
+        "Map\\MainMap.map" that does not exist and blocked on an error box.
+        """
+        base = self.client_dir / "Map"
+        if not base.is_dir():
+            base = self.server_dir / "Map"
+        if not base.is_dir():
+            return ""
+        for preferred in ("MainMap/MainMap.map",):
+            if (base / preferred).is_file():
+                return preferred
+        files = self._scan_map_files()
+        return files[0] if files else ""
+
     def _scan_map_files(self) -> list[str]:
         base = self.client_dir / "Map"
         if not base.is_dir():
@@ -910,6 +927,13 @@ class MapEditorManager:
             if not target.is_file():
                 return {"ok": False, "error": f"Map file not found: Map/{safe}"}
             rel_map = f"Map\\{safe.replace('/', '\\')}"
+        else:
+            # The editor needs a map path. Started bare it falls back to
+            # "Map\\MainMap.map", which does not exist, so it blocks on a modal
+            # error and looks like the editor never opened. Pick a real one.
+            fallback = self._first_map_file()
+            if fallback:
+                rel_map = f"Map\\{fallback.replace('/', '\\')}"
 
         with self._lock:
             self._refresh_proc()
@@ -923,13 +947,14 @@ class MapEditorManager:
                 cmd.append(rel_map)
             proc = subprocess.Popen(cmd, cwd=str(self.client_dir))
             self._proc = proc
-            self._active_map_file = rel_map or "MainMap.map"
+            self._active_map_file = rel_map
             self._started_at = time.time()
+        shown = rel_map[(len("Map\\") if rel_map.startswith("Map\\") else 0):].replace("\\", "/") if rel_map else "(none)"
         return {
             "ok": True,
             "pid": proc.pid,
-            "map_file": rel_map or "MainMap.map",
-            "message": f"Launched Luminary Map Editor (PID {proc.pid})",
+            "map_file": shown,
+            "message": f"Launched Luminary Map Editor (PID {proc.pid}, map {shown})",
         }
 
     def stop(self) -> dict[str, Any]:
