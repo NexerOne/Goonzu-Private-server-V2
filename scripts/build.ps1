@@ -2,7 +2,7 @@ param(
     [ValidateSet("Release", "Debug")]
     [string]$Configuration = "Release",
     [string]$Target = "",
-    [ValidateSet("All", "Server", "GameServer", "GameDBCore", "Client", "Launcher", "GameDB", "Front", "Auth", "Master")]
+    [ValidateSet("All", "Server", "GameServer", "GameDBCore", "Client", "Launcher")]
     [string]$Only = "All",
     [ValidateSet("", "x64", "Win32")]
     [string]$Platform = "",
@@ -109,11 +109,9 @@ function Invoke-MsBuildStep {
 
 $serverPlat = if ($Platform -ne "") { $Platform } else { "x64" }
 $clientPlat = "Win32"
-$legacyPlat = if ($Platform -ne "") { $Platform } else { "Win32" }
 
 $serverLibsReady = (Test-StaticLibsExist -ConfigName $Configuration -PlatName $serverPlat) -and (-not $Rebuild)
 $clientLibsReady = (Test-StaticLibsExist -ConfigName $Configuration -PlatName $clientPlat) -and (-not $Rebuild)
-$legacyLibsReady = (Test-StaticLibsExist -ConfigName $Configuration -PlatName $legacyPlat) -and (-not $Rebuild)
 
 $clientProj = Join-Path $repoRoot "src\GoonZuWorld\GoonZuWorld_Client.vcxproj"
 $serverProj = Join-Path $repoRoot "src\GoonZuWorld\GoonZuWorld_Server.vcxproj"
@@ -145,22 +143,6 @@ switch ($Only) {
     }
     "Launcher" {
         Invoke-MsBuildStep -ProjectFile $launcherProj -DisplayLabel "LuminaryLauncher" -BuildPlatform $clientPlat -SkipProjectRefs:$false -AllowTargetOverride:$true
-    }
-    "GameDB" {
-        $p = Join-Path $repoRoot "src\DBManager\GameDBManager_World\GameDBManager.vcxproj"
-        Invoke-MsBuildStep -ProjectFile $p -DisplayLabel "GameDBManager" -BuildPlatform $legacyPlat -SkipProjectRefs:$legacyLibsReady -AllowTargetOverride:$true
-    }
-    "Front" {
-        $p = Join-Path $repoRoot "src\Server\FrontServer\FrontServer.vcxproj"
-        Invoke-MsBuildStep -ProjectFile $p -DisplayLabel "FrontServer" -BuildPlatform $legacyPlat -SkipProjectRefs:$legacyLibsReady -AllowTargetOverride:$true
-    }
-    "Auth" {
-        $p = Join-Path $repoRoot "src\Server\AuthServer\AuthServer.vcxproj"
-        Invoke-MsBuildStep -ProjectFile $p -DisplayLabel "AuthServer" -BuildPlatform $legacyPlat -SkipProjectRefs:$legacyLibsReady -AllowTargetOverride:$true
-    }
-    "Master" {
-        $p = Join-Path $repoRoot "src\AdminSystem\MasterServer\MasterServer.vcxproj"
-        Invoke-MsBuildStep -ProjectFile $p -DisplayLabel "MasterServer" -BuildPlatform $legacyPlat -SkipProjectRefs:$legacyLibsReady -AllowTargetOverride:$true
     }
 }
 

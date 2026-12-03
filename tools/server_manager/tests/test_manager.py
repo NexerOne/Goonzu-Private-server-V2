@@ -126,15 +126,14 @@ class ConfigParserTests(unittest.TestCase):
     def test_runtime_configs_parsed(self) -> None:
         self.assertEqual(len(SERVICE_SPECS), 1)
         self.assertEqual([s.name for s in SERVICE_SPECS], ["GameServer"])
-        si = parse_serverinfo(CONFIG_FILES["serverinfo"])
-        master = si["sections"]["masterserver"]
-        self.assertRegex(master["PublicIP"], r"^\d+\.\d+\.\d+\.\d+$")
-        self.assertEqual(master["ClientListenPort"], "8200")
-        self.assertEqual(master["ServiceArea"], "ENGLISH")
-        self.assertEqual(len(si["worlds"]), 1)
-        ini = parse_setting_ini(CONFIG_FILES["logdb_ini"])
-        self.assertEqual(ini["LOGDB"]["ServerIP"], r".\SQLEXPRESS")
-        self.assertEqual(parse_latest_version(CONFIG_FILES["versioninfo"]), 573)
+        self.assertEqual(list(CONFIG_FILES.keys()), ["unified_config"])
+        ucfg = ensure_unified_config()
+        self.assertTrue(ucfg["enabled"])
+        self.assertEqual(ucfg["front_port"], 5700)
+        self.assertEqual(ucfg["game_port"], 4010)
+        self.assertEqual(ucfg["admin_port"], 9095)
+        self.assertTrue(ucfg["in_process_gamedb"])
+        self.assertEqual(ucfg["account_db"]["database"], "GZAccountDB")
 
 
 class HttpServerSmokeTests(unittest.TestCase):
@@ -879,6 +878,32 @@ class PasswordHashTests(unittest.TestCase):
         self.assertFalse(verify_password_pbkdf2("WrongPass", h1))
         self.assertTrue(verify_password_pbkdf2("legacyPw", "legacyPw"))
         self.assertFalse(verify_password_pbkdf2("legacyPw", "other"))
+
+    def test_migrate_plaintext_passwords(self) -> None:
+        from unittest.mock import patch
+        from tools.server_manager.db_client import DbClient
+
+        client = DbClient()
+        hashed_existing = hash_password_pbkdf2("alreadyHashed1")
+        updates: list[dict[str, object]] = []
+
+        def fake_sql(db_name: str, sql: str, params=None):
+            if sql.strip().upper().startswith("SELECT"):
+                return {"ok": True, "tables": [[{"IDNum": 2, "ID": "player1", "UserPW": "123"}, {"IDNum": 3, "ID": "empty", "UserPW": ""}]]}
+            updates.append(dict(params or {}))
+            return {"ok": True, "tables": [[{"affected": 1}]]}
+
+        with patch.object(client, "_find_account_table", return_value=(True, "tbl_Account", "")), \
+             patch.object(client, "_run_ps_sql", side_effect=fake_sql):
+            res = client.migrate_plaintext_passwords()
+
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["migrated"], 1)
+        self.assertEqual(len(updates), 1)
+        self.assertEqual(updates[0]["idnum"], 2)
+        self.assertTrue(str(updates[0]["pw"]).startswith("$pbkdf2-sha256$100000$"))
+        self.assertTrue(verify_password_pbkdf2("123", str(updates[0]["pw"])))
+        self.assertFalse(verify_password_pbkdf2("123", hashed_existing))
 
 
 if __name__ == "__main__":

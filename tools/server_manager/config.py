@@ -60,11 +60,6 @@ SERVICE_BY_NAME: dict[str, ServiceSpec] = {s.name: s for s in SERVICE_SPECS}
 
 CONFIG_FILES: dict[str, Path] = {
     "unified_config": UNIFIED_CONFIG_PATH,
-    "serverinfo": RUNTIME_DIR / "MasterServer" / "serverinfo.txt",
-    "versioninfo": RUNTIME_DIR / "MasterServer" / "versioninfo.txt",
-    "accessip": RUNTIME_DIR / "MasterServer" / "accessip.txt",
-    "logdb_ini": RUNTIME_DIR / "LogDBManager" / "Setting.ini",
-    "patchinfo": RUNTIME_DIR / "FrontServer" / "PatchInfo.txt",
 }
 
 DEFAULT_MANAGER_CONFIG: dict[str, Any] = {
@@ -110,8 +105,8 @@ def save_manager_config(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def parse_serverinfo(path: Path | None = None) -> dict[str, Any]:
-    """Parse MasterServer/serverinfo.txt sections cleanly."""
-    target = path or CONFIG_FILES["serverinfo"]
+    """Parse MasterServer/serverinfo.txt sections cleanly if present."""
+    target = path or CONFIG_FILES.get("serverinfo") or (RUNTIME_DIR / "MasterServer" / "serverinfo.txt")
     if not target.exists():
         return {"sections": {}, "worlds": []}
     raw = target.read_bytes().decode("cp949", errors="replace")
@@ -147,8 +142,8 @@ def parse_serverinfo(path: Path | None = None) -> dict[str, Any]:
 
 
 def parse_setting_ini(path: Path | None = None) -> dict[str, dict[str, str]]:
-    """Parse LogDBManager/Setting.ini sections."""
-    target = path or CONFIG_FILES["logdb_ini"]
+    """Parse LogDBManager/Setting.ini sections if present."""
+    target = path or CONFIG_FILES.get("logdb_ini") or (RUNTIME_DIR / "LogDBManager" / "Setting.ini")
     if not target.exists():
         return {}
     raw = target.read_bytes().decode("cp949", errors="replace")
@@ -168,7 +163,11 @@ def parse_setting_ini(path: Path | None = None) -> dict[str, dict[str, str]]:
 
 
 def _parse_version_history(path: Path | None = None) -> list[int]:
-    target = path or CONFIG_FILES["versioninfo"]
+    if path is None and UNIFIED_CONFIG_PATH.exists():
+        versions = load_unified_config().get("versions")
+        if isinstance(versions, list) and versions:
+            return [int(v) for v in versions]
+    target = path or CONFIG_FILES.get("versioninfo") or (RUNTIME_DIR / "MasterServer" / "versioninfo.txt")
     if not target.exists():
         return [573]
     raw = target.read_bytes().decode("cp949", errors="replace")
@@ -177,7 +176,7 @@ def _parse_version_history(path: Path | None = None) -> list[int]:
 
 
 def parse_latest_version(path: Path | None = None) -> int | None:
-    """Return latest version number from versioninfo.txt or UnifiedServer.json."""
+    """Return latest version number from UnifiedServer.json or versioninfo.txt."""
     if path is None and UNIFIED_CONFIG_PATH.exists():
         ucfg = load_unified_config()
         versions = ucfg.get("versions") or []
@@ -186,7 +185,7 @@ def parse_latest_version(path: Path | None = None) -> int | None:
                 return max(int(v) for v in versions)
             except Exception:
                 pass
-    target = path or CONFIG_FILES["versioninfo"]
+    target = path or CONFIG_FILES.get("versioninfo") or (RUNTIME_DIR / "MasterServer" / "versioninfo.txt")
     if not target.exists():
         return None
     raw = target.read_bytes().decode("cp949", errors="replace")
@@ -333,8 +332,8 @@ def sync_ip_and_paths(public_ip: str, private_ip: str | None = None, db_ip: str 
         "gamedbmanager": str(RUNTIME_DIR / "GameDBManager" / "GameDBManager.exe"),
     }
 
-    si_path = CONFIG_FILES["serverinfo"]
-    if si_path.exists():
+    si_path = CONFIG_FILES.get("serverinfo")
+    if si_path and si_path.exists():
         shutil.copy2(si_path, si_path.with_suffix(".txt.bak"))
         lines = si_path.read_bytes().decode("cp949", errors="replace").splitlines()
         out: list[str] = []
@@ -363,8 +362,8 @@ def sync_ip_and_paths(public_ip: str, private_ip: str | None = None, db_ip: str 
             out.append(line)
         si_path.write_bytes(("\r\n".join(out) + "\r\n").encode("cp949", errors="replace"))
 
-    ini_path = CONFIG_FILES["logdb_ini"]
-    if ini_path.exists():
+    ini_path = CONFIG_FILES.get("logdb_ini")
+    if ini_path and ini_path.exists():
         shutil.copy2(ini_path, ini_path.with_suffix(".ini.bak"))
         lines = ini_path.read_bytes().decode("cp949", errors="replace").splitlines()
         out = []

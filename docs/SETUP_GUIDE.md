@@ -29,7 +29,7 @@ Back to overview: [`README.md`](../README.md)
 - **Microsoft SQL Server 2019 or 2022 Express** (default named instance `.\SQLEXPRESS`)
   - Must have **Mixed Mode Authentication** (SQL Server and Windows Authentication mode) enabled.
   - **`sqlcmd`** installed and available on `PATH` (used by `scripts/setup_db.ps1` and Server Manager's DB client).
-  - Windows' built-in 32-bit **`SQL Server` ODBC driver** (present by default on Windows; used by the C++ DB managers `AccountDBManager`, `GameDBManager`, and `LogDBManager`).
+  - **SQL Server ODBC driver** (present by default on Windows; used by `Goonzu_Server.exe` via `AccountDBPool` and in-process `GameDBCore.lib`).
 
 ### Runtime & Tooling
 - **Python 3.10+** (64-bit Windows installer including `python.exe` and `pythonw.exe`).
@@ -69,7 +69,7 @@ Run [`scripts/setup_db.ps1`](../scripts/setup_db.ps1) from an elevated or Window
 .\scripts\setup_db.ps1 -ServerInstance ".\SQLEXPRESS"
 ```
 
-This executes the 5 deduplicated scripts under `db/setup/` in order:
+This executes the 5 deduplicated scripts under `db/setup/` in order, followed by [`scripts/migrate_password_hashing.sql`](../scripts/migrate_password_hashing.sql) against `GZAccountDB`:
 1. `01_create_login_and_dbs.sql` — Creates SQL login `GZServer` (password `um7aZd/`), creates `GZAccountDB`, `GoonzuSpecial01`, and `GameLog` using SQL Server's `InstanceDefaultDataPath` / `InstanceDefaultLogPath`, sets compatibility/ANSI flags, adds `[GZServer]` as `db_owner` on all 3 databases, and configures loopback linked servers.
 2. `02_accountdb_schema.sql` — Provisions account tables, cross-DB procedures, Dormancy Event tables & stored procedures (`tbl_DormancyConfig`, `tbl_DormancyAccount`), and seeds default test accounts:
    - **`admin`** / **`admin123`** (`GameMasterLevel = 120`)
@@ -77,17 +77,18 @@ This executes the 5 deduplicated scripts under `db/setup/` in order:
 3. `03_gamedb_schema.sql` — Provisions world tables, indexes, Steam Collection & Title tables & stored procedures (`tbl_PersonCollection`, `tbl_PersonCollectionTitle`), and world stored procedures in `GoonzuSpecial01`.
 4. `04_gamedb_seed.sql` — Seeds initial game time and `tbl_System` baseline rows.
 5. `05_logdb_schema.sql` — Provisions logging tables and `rsp_LogInsert` in `GameLog`.
+6. `migrate_password_hashing.sql` — Widens `GZAccountDB.dbo.tbl_Account.UserPW` to `varchar(256)` and creates `rsp_AccountAuthFetch`, `rsp_AccountLoginSuccess`, and `rsp_ManagerAuthFetch` for Windows CNG **PBKDF2-HMAC-SHA256** verification (with transparent lazy upgrade on login; Server Manager's `DBClient.create_account`, `reset_password`, and `migrate_plaintext_passwords` also hash with `$pbkdf2-sha256$100000$`).
 
 The script finishes by printing object counts for all 3 databases and verifying `GZServer` SQL login connectivity on each database. Expected healthy summary:
 - `GZAccountDB`: **5** tables, **41** procedures (`OK: GZAccountDB GZServer`)
 - `GoonzuSpecial01`: **204** tables, **816** procedures (`OK: GoonzuSpecial01 GZServer`)
 - `GameLog`: **23** tables, **26** procedures (`OK: GameLog GZServer`)
 
-> **Security Note:** If you expose this server beyond a private LAN/test machine, change the `GZServer` SQL password (in SQL Server, `runtime/MasterServer/serverinfo.txt`, `runtime/LogDBManager/Setting.ini`, and `tools/server_manager/config.py`) and change the default `admin` / `player1` passwords via Server Manager or SQL.
+> **Security Note:** If you expose this server beyond a private LAN/test machine, change the `GZServer` SQL password (in SQL Server, `runtime/GameServer/Config/UnifiedServer.json`, and `tools/server_manager/config.py`) and change the default `admin` / `player1` passwords via Server Manager or SQL. Client <-> server traffic on ports `5700` (Front) and `4010` (Game) enforces ephemeral **ECDH P-256 + HKDF-SHA256 + AES-256-GCM** wire encryption.
 
 ---
 
-## 4. Build All Server Binaries, Client & Launcher
+## 4. Build the Unified Server, Client & Launcher
 
 Run the build script from the repository root:
 
@@ -95,45 +96,32 @@ Run the build script from the repository root:
 .\scripts\build.ps1 -Only All
 ```
 
-This compiles in **`Release|Win32`** using `PreferredToolArchitecture=x64` and Unity builds, outputting executables and `.pdb` symbol files directly into:
-- `runtime/ServerAgent/ServerAgent.exe`
-- `runtime/MasterServer/MasterServer.exe`
-- `runtime/LogDBManager/LogDBManager.exe`
-- `runtime/AccountDBManager/AccountDBManager.exe`
-- `runtime/GameDBManager/GameDBManager.exe`
-- `runtime/AuthServer/AuthServer.exe`
-- `runtime/FrontServer/FrontServer.exe`
-- `runtime/GameServer/Goonzu_Server.exe`
-- `runtime/Client/Goonzu_Client.exe`
-- `tools/launcher/LuminaryLauncher.exe`
+This compiles **`GameDBCore`** + **`GoonZuWorld_Server`** in **`Release|x64`**, and **`GoonZuWorld_Client`** + **`LuminaryLauncher`** in **`Release|Win32`** using Unity builds, outputting executables directly into:
+- `runtime/GameServer/Goonzu_Server.exe` (`x64` unified server: FrontGateway `:5700`, Auth+AccountDB, in-process `GameDBCore.lib`, World `:4010`, Admin HTTP `:9095`)
+- `runtime/Client/Goonzu_Client.exe` (`Win32` client)
+- `tools/launcher/LuminaryLauncher.exe` (`Win32` launcher)
 
 ### Targeted & Fast Rebuilds (During Development)
 Once static libraries are built once, you can rebuild individual components in seconds/minutes instead of rebuilding the full solution:
 
 ```powershell
-# Fast incremental GameServer rebuild
+# Fast incremental Unified GameServer (x64 + GameDBCore.lib) rebuild
 .\scripts\build.ps1 -Only GameServer -Fast
 
-# Standalone English Client only
+# Standalone English Client only (Win32)
 .\scripts\build.ps1 -Only Client -Fast
 
 # Win32 Launcher only
 .\scripts\build.ps1 -Only Launcher
-
-# Individual server daemons
-.\scripts\build.ps1 -Only GameDB -Fast
-.\scripts\build.ps1 -Only Front -Fast
-.\scripts\build.ps1 -Only Auth -Fast
-.\scripts\build.ps1 -Only Master -Fast
 
 # Build entire solution without Unity batching or force clean rebuild
 .\scripts\build.ps1 -Only All -NoUnity
 .\scripts\build.ps1 -Only All -Rebuild
 ```
 
-Valid `-Only` values: `All`, `Server`, `GameServer`, `Client`, `Launcher`, `GameDB`, `Front`, `Auth`, `Master`. Valid `-Configuration` values: `Release` (default), `Debug`.
+Valid `-Only` values: `All`, `Server`, `GameServer`, `GameDBCore`, `Client`, `Launcher`. Valid `-Configuration` values: `Release` (default), `Debug`.
 
-> **Shared Headers & ABI Compatibility:** Modifying shared headers (`CommonHeader.h`, `cltItem.h`, `NPC.h`, `MapTypeManager.h`, `MsgType*.h`) changes struct sizes/layouts across binaries. Always rebuild **all** matching consumers (`GameDBManager`, `GameServer`, `Client`) and push the new `Goonzu_Client.exe` via `patch_files/` + `LuminaryLauncher.exe`. Current raised engine limits: `MAX_CHAR_NUMBER=24000`, `MAX_NPC_NUMBER=15000`, `MAX_MAP_NUMBER=500`, `MAX_MAPTYPE_NUMBER=300`, `MAX_NPC_GROUP_NUMBER=2000`, `MAX_TRANSFORM_CHAR=80`, `MAX_ITEM_IMAGE_NUM=6000`.
+> **Shared Headers & ABI Compatibility:** Modifying shared headers (`CommonHeader.h`, `cltItem.h`, `NPC.h`, `MapTypeManager.h`, `MsgType*.h`, `FrontMsg.h`) changes struct sizes/layouts across binaries. Always rebuild **both** `GameServer` (`-Only Server`) and `Client` (`-Only Client`) and push the new `Goonzu_Client.exe` via `patch_files/` + `LuminaryLauncher.exe`. Current raised engine limits: `MAX_CHAR_NUMBER=24000`, `MAX_NPC_NUMBER=15000`, `MAX_MAP_NUMBER=500`, `MAX_MAPTYPE_NUMBER=300`, `MAX_NPC_GROUP_NUMBER=2000`, `MAX_TRANSFORM_CHAR=80`, `MAX_ITEM_IMAGE_NUM=6000`.
 
 ---
 
@@ -183,11 +171,11 @@ python -m tools.server_manager --open
      - `Private IP`: `127.0.0.1`
      - `DB IP`: `.\SQLEXPRESS`
 
-> **Keep `DB IP` as `.\SQLEXPRESS`:** Always leave `DB IP` set to `.\SQLEXPRESS` (not `127.0.0.1`) so `runtime/LogDBManager/Setting.ini` keeps `ServerIP = ".\SQLEXPRESS"` and `[AccountDB]`/`[GameDB]`/`[LogDB]` in `serverinfo.txt` resolve your named SQL Express instance cleanly.
+> **Keep `DB IP` as `.\SQLEXPRESS`:** Always leave `DB IP` set to `.\SQLEXPRESS` (not `127.0.0.1`) so `runtime/GameServer/Config/UnifiedServer.json` resolves your named SQL Express instance cleanly.
 
-> **Why `PublicIP` matters:** `MasterServer` gives `FrontServer` the `PublicIP` from `runtime/MasterServer/serverinfo.txt`. Remote clients connect to `FrontServer` on port `5700`, retrieve the world list, and then connect to the returned `PublicIP:4010` (`GameServer`). If `PublicIP` is `127.0.0.1`, remote LAN clients will try to connect to `127.0.0.1:4010` on their own machine and fail to reach character selection.
+> **Why `PublicIP` matters:** `FrontGateway` inside `Goonzu_Server.exe` listens on port `5700`, returns the `public_ip` from `runtime/GameServer/Config/UnifiedServer.json` in the world list, and clients then connect directly to `public_ip:4010`. If `PublicIP` is `127.0.0.1`, remote LAN clients will try to connect to `127.0.0.1:4010` on their own machine and fail to reach character selection.
 
-This action automatically updates `ExecFile` paths in `runtime/MasterServer/serverinfo.txt` to match your clone location and aligns `runtime/LogDBManager/Setting.ini`.
+This action automatically updates `runtime/GameServer/Config/UnifiedServer.json` to match your network configuration.
 
 ### 6.3 Open Windows Firewall Ports (Required for LAN Clients)
 Run in an elevated PowerShell prompt on the server machine:
@@ -200,31 +188,28 @@ New-NetFirewallRule -DisplayName "Luminary PatchServer (8080)" -Direction Inboun
 
 ---
 
-## 7. Start & Verify the 8-Service Cluster
+## 7. Start & Verify the Unified Server
 
 1. In Server Manager (`http://127.0.0.1:9090`), open **Dashboard** and click **Start Cluster** (or run `Invoke-RestMethod -Uri "http://127.0.0.1:9090/api/cluster/start" -Method Post -Body "{}" -ContentType "application/json"`).
-2. Wait ~20–30 seconds for tiered startup and DB initialization.
+2. Wait ~10–15 seconds for in-process `GameDBCore` + DB initialization.
 3. Verify health in PowerShell:
 
 ```powershell
-# Check 8/8 services are RUNNING and DB health is reachable
+# Check Unified GameServer (1/1) is RUNNING and DB health is reachable
 Invoke-RestMethod "http://127.0.0.1:9090/api/status" | Select-Object cluster_state, running_count, total_count
 
 # Check GameServer live telemetry (wait for db_init_complete: true and maintenance_state: 0)
 Get-Content ".\runtime\GameServer\Config\LiveTelemetry.json"
 
-# Confirm FrontServer (5700) and GameServer (4010) are listening
-Get-NetTCPConnection -State Listen -LocalPort 5700,4010 | Select-Object LocalAddress, LocalPort, OwningProcess
-
-# Confirm DB managers connected cleanly with zero ODBC errors
-Select-String -Path ".\runtime\logs\AccountDBManager.log",".\runtime\logs\GameDBManager.log",".\runtime\logs\LogDBManager.log" -Pattern "SQLDriverConnect failed"
+# Confirm FrontGateway (5700), GameWorld (4010), and Admin HTTP (9095) are listening
+Get-NetTCPConnection -State Listen -LocalPort 5700,4010,9095 | Select-Object LocalAddress, LocalPort, OwningProcess
 ```
 
 Expected healthy state:
-- `cluster_state: "ONLINE"`, `running_count: 8`, `total_count: 8`
+- `cluster_state: "ONLINE"`, `running_count: 1`, `total_count: 1`
 - `LiveTelemetry.json`: `db_init_complete: true`, `maintenance_state: 0`, `front_connected: true`, `auth_connected: true`, `db_connected: true`, `fps > 0`
-- Zero `[ERROR] [RichODBC] SQLDriverConnect failed` entries in `AccountDBManager.log`, `GameDBManager.log`, or `LogDBManager.log`
-- Zero crash dumps in `runtime/*/CrashDumps/`
+- Zero `[ERROR] [RichODBC] SQLDriverConnect failed` entries in `runtime/GameServer/` logs or `ErrorQuery_*.log`
+- Zero crash dumps in `runtime/GameServer/CrashDumps/`
 
 ### Optional: Run the Server Manager Unit Tests
 

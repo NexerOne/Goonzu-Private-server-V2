@@ -29,6 +29,19 @@ foreach ($s in $Scripts) {
     }
 }
 
+$migrateSql = Join-Path $PSScriptRoot "migrate_password_hashing.sql"
+if (-not (Test-Path $migrateSql)) {
+    throw "Missing migration script: $migrateSql"
+}
+Write-Host "Running migrate_password_hashing.sql against GZAccountDB on $ServerInstance ..."
+$migLog = Join-Path $env:TEMP "gz_sql_migrate_password_hashing.log"
+& sqlcmd -S $ServerInstance -E -d "GZAccountDB" -f 65001 -i $migrateSql -o $migLog
+if ($LASTEXITCODE -ne 0) {
+    Write-Warning "migrate_password_hashing.sql exited with code $LASTEXITCODE (see $migLog)"
+    Get-Content $migLog -First 30 | ForEach-Object { Write-Host $_ }
+    exit $LASTEXITCODE
+}
+
 Write-Host ""
 Write-Host "=== Database Object Summary ==="
 $summarySql = @"

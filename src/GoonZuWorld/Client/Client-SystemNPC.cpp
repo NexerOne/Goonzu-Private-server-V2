@@ -702,7 +702,12 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_CLIENTCHARUNIQUE(cltMsg* pclMsg, SI32 id)
 
 	pencrypt->SetKey(pclInfo->uiKey1, pclInfo->uiKey2);
 
-	if( pclInfo->uiCryptoVersion == ITZ_CRYPTO_VERSION_AES256GCM )
+	if( pclInfo->uiCryptoVersion != ITZ_CRYPTO_VERSION_AES256GCM )
+	{
+		pGameSession->CloseSocket();
+		return;
+	}
+
 	{
 		cltGameMsgRequest_KeyExchange clReq;
 		clReq.uiCryptoVersion = ITZ_CRYPTO_VERSION_AES256GCM;
