@@ -702,6 +702,28 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_CLIENTCHARUNIQUE(cltMsg* pclMsg, SI32 id)
 
 	pencrypt->SetKey(pclInfo->uiKey1, pclInfo->uiKey2);
 
+	if( pclInfo->uiCryptoVersion == ITZ_CRYPTO_VERSION_AES256GCM )
+	{
+		cltGameMsgRequest_KeyExchange clReq;
+		clReq.uiCryptoVersion = ITZ_CRYPTO_VERSION_AES256GCM;
+
+		if( !pencrypt->BeginEphemeralEcdh(clReq.ucClientPubKey, clReq.ucClientNonce) )
+		{
+			pGameSession->CloseSocket();
+			return;
+		}
+
+		cltMsg clKxMsg(GAMEMSG_REQUEST_KEYEXCHANGE, sizeof(clReq), (BYTE*)&clReq);
+		pencrypt->Encode((UI08*)&clKxMsg, cSecretBuffer);
+		pGameSession->GetSendBuffer()->Write((BYTE*)cSecretBuffer);
+
+		if( !pencrypt->CompleteEphemeralEcdh(pclInfo->ucServerPubKey, pclInfo->ucServerNonce, FALSE, "luminary-game-v1", pGameSession->GetEncrypt2()) )
+		{
+			pGameSession->CloseSocket();
+			return;
+		}
+	}
+
 	// 암호화키를 게임 서버로부터 받았음을 확인한다. 
 	bGameServerSecretKeySwitch	= true;
 

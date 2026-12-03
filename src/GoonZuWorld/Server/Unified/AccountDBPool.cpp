@@ -1,4 +1,5 @@
 #include "AccountDBPool.h"
+#include "PasswordHash.h"
 
 #include "RichODBC.h"
 
@@ -37,112 +38,104 @@ bool ExecFrontLoginSp(RichODBC& db, const DbConnConfig& cfg, const FrontLoginJob
     CopySafe(out.userid, job.userid);
     CopySafe(out.userIP, job.userIP);
 
-    char spCall[256] = {};
-    _snprintf_s(spCall, sizeof(spCall), _TRUNCATE, "{call %s.dbo.rsp_IDNumGet ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )}", cfg.database.c_str());
+    char spFetch[256] = {};
+    _snprintf_s(spFetch, sizeof(spFetch), _TRUNCATE, "{call %s.dbo.rsp_AccountAuthFetch ( ? )}", cfg.database.c_str());
 
     char userid[40] = {};
-    char userpw[40] = {};
-    char userip[20] = {};
-    char jumin[20] = {};
-    char mac[20] = {};
-    char reqtime[24] = {};
-    char mkey1[37] = {};
-    char mkey2[37] = {};
-    char key[261] = {};
-    int  acctStatus = job.accountStatus;
-
     CopySafe(userid, job.userid);
-    CopySafe(userpw, job.userpw);
-    CopySafe(userip, job.userIP);
-    CopySafe(mac, job.macaddress);
-    CopySafe(key, job.blackbox);
 
     db.Prepare();
-    if (db.SetQuery(spCall) < 0) return false;
+    if (db.SetQuery(spFetch) < 0) return false;
     db.SetParam(1, SQL_VARCHAR, userid, sizeof(userid) - 1);
-    db.SetParam(2, SQL_VARCHAR, userpw, sizeof(userpw) - 1);
-    db.SetParam(3, SQL_VARCHAR, userip, sizeof(userip) - 1);
-    db.SetParam(4, SQL_VARCHAR, jumin, sizeof(jumin) - 1);
-    db.SetParam(5, SQL_VARCHAR, mac, sizeof(mac) - 1);
-    db.SetParam(6, SQL_VARCHAR, reqtime, sizeof(reqtime) - 1);
-    db.SetParam(7, SQL_VARCHAR, mkey1, sizeof(mkey1) - 1);
-    db.SetParam(8, SQL_VARCHAR, mkey2, sizeof(mkey2) - 1);
-    db.SetParam(9, SQL_VARCHAR, key, sizeof(key) - 1);
-    db.SetParam(10, SQL_INTEGER, &acctStatus, sizeof(acctStatus));
 
     if (db.ExecSQL() < 0) {
         return false;
     }
 
+    char storedPW[256] = {};
     int32_t alreadyInt = 0;
-    int32_t realAgeInt = 0;
+    int32_t realAgeInt = 25;
+
     if (db.FetchData() > 0) {
         db.GetData(1, SQL_INTEGER, &out.idnum, sizeof(out.idnum));
-        db.GetData(2, SQL_SMALLINT, &out.siGameMasterLevel, sizeof(out.siGameMasterLevel));
-        db.GetData(3, SQL_INTEGER, &out.siBlockMode, sizeof(out.siBlockMode));
-        db.GetData(4, SQL_INTEGER, &out.siBlockYear, sizeof(out.siBlockYear));
-        db.GetData(5, SQL_INTEGER, &out.siBlockMonth, sizeof(out.siBlockMonth));
-        db.GetData(6, SQL_INTEGER, &out.siBlockDay, sizeof(out.siBlockDay));
-        db.GetData(7, SQL_INTEGER, &out.siBlockHour, sizeof(out.siBlockHour));
-        db.GetData(8, SQL_INTEGER, &out.siBlockMin, sizeof(out.siBlockMin));
-        db.GetData(9, SQL_VARCHAR, out.szBlockReason, sizeof(out.szBlockReason) - 1);
+        db.GetData(2, SQL_VARCHAR, storedPW, sizeof(storedPW) - 1);
+        storedPW[sizeof(storedPW) - 1] = '\0';
+        db.GetData(3, SQL_SMALLINT, &out.siGameMasterLevel, sizeof(out.siGameMasterLevel));
+        db.GetData(4, SQL_SMALLINT, &out.siSex, sizeof(out.siSex));
+        db.GetData(5, SQL_INTEGER, &out.siBlockMode, sizeof(out.siBlockMode));
+        db.GetData(6, SQL_INTEGER, &out.siBlockYear, sizeof(out.siBlockYear));
+        db.GetData(7, SQL_INTEGER, &out.siBlockMonth, sizeof(out.siBlockMonth));
+        db.GetData(8, SQL_INTEGER, &out.siBlockDay, sizeof(out.siBlockDay));
+        db.GetData(9, SQL_INTEGER, &out.siBlockHour, sizeof(out.siBlockHour));
+        db.GetData(10, SQL_INTEGER, &out.siBlockMin, sizeof(out.siBlockMin));
+        db.GetData(11, SQL_VARCHAR, out.szBlockReason, sizeof(out.szBlockReason) - 1);
         out.szBlockReason[sizeof(out.szBlockReason) - 1] = '\0';
-        db.GetData(10, SQL_INTEGER, &alreadyInt, sizeof(alreadyInt));
+        db.GetData(12, SQL_INTEGER, &alreadyInt, sizeof(alreadyInt));
         out.bAlreadyMakeCharSwitch = (alreadyInt != 0);
-        db.GetData(11, SQL_VARCHAR, out.szServerName, sizeof(out.szServerName) - 1);
+        db.GetData(13, SQL_VARCHAR, out.szServerName, sizeof(out.szServerName) - 1);
         out.szServerName[sizeof(out.szServerName) - 1] = '\0';
-        db.GetData(12, SQL_INTEGER, &out.siAccountStatus, sizeof(out.siAccountStatus));
-        db.GetData(13, SQL_VARCHAR, out.userid, sizeof(out.userid) - 1);
+        db.GetData(14, SQL_INTEGER, &out.siAccountStatus, sizeof(out.siAccountStatus));
+        db.GetData(15, SQL_INTEGER, &realAgeInt, sizeof(realAgeInt));
+        db.GetData(16, SQL_INTEGER, &out.siPlayingTime, sizeof(out.siPlayingTime));
+        db.GetData(17, SQL_SMALLINT, &out.siDormancyState, sizeof(out.siDormancyState));
+        db.GetData(18, SQL_VARCHAR, out.userid, sizeof(out.userid) - 1);
         out.userid[sizeof(out.userid) - 1] = '\0';
-        db.GetData(14, SQL_INTEGER, &realAgeInt, sizeof(realAgeInt));
+
         if (realAgeInt < 0) realAgeInt = 0;
         if (realAgeInt > 255) realAgeInt = 255;
         out.uiRealAge = static_cast<uint8_t>(realAgeInt);
     } else {
         out.idnum = -5;
+        SecureZeroMemory(storedPW, sizeof(storedPW));
         return true;
     }
 
-    // Fetch GameAuth metadata (Sex, PlayingTime, Dormancy) immediately while credentials are in scope
-    if (out.idnum > 0) {
-        char spGameAuth[256] = {};
-        _snprintf_s(spGameAuth, sizeof(spGameAuth), _TRUNCATE, "{call %s.dbo.rsp_GameAuth ( ?, ?, ? )}", cfg.database.c_str());
-
-        char gUser[30] = {};
-        char gPass[40] = {};
-        int32_t gIdNum = out.idnum;
-        CopySafe(gUser, out.userid);
-        CopySafe(gPass, job.userpw);
-
-        db.Prepare();
-        if (db.SetQuery(spGameAuth) >= 0) {
-            db.SetParam(1, SQL_VARCHAR, gUser, sizeof(gUser) - 1);
-            db.SetParam(2, SQL_VARCHAR, gPass, sizeof(gPass) - 1);
-            db.SetParam(3, SQL_INTEGER, &gIdNum, sizeof(gIdNum));
-            if (db.ExecSQL() >= 0 && db.FetchData() > 0) {
-                int32_t gaId = 0;
-                db.GetData(1, SQL_INTEGER, &gaId, sizeof(gaId));
-                db.GetData(2, SQL_SMALLINT, &out.siGameMasterLevel, sizeof(out.siGameMasterLevel));
-                db.GetData(3, SQL_SMALLINT, &out.siSex, sizeof(out.siSex));
-                db.GetData(4, SQL_INTEGER, &out.siBlockMode, sizeof(out.siBlockMode));
-                db.GetData(5, SQL_INTEGER, &out.siBlockYear, sizeof(out.siBlockYear));
-                db.GetData(6, SQL_INTEGER, &out.siBlockMonth, sizeof(out.siBlockMonth));
-                db.GetData(7, SQL_INTEGER, &out.siBlockDay, sizeof(out.siBlockDay));
-                db.GetData(8, SQL_INTEGER, &out.siBlockHour, sizeof(out.siBlockHour));
-                db.GetData(9, SQL_INTEGER, &out.siBlockMin, sizeof(out.siBlockMin));
-                db.GetData(10, SQL_VARCHAR, out.szBlockReason, sizeof(out.szBlockReason) - 1);
-                out.szBlockReason[sizeof(out.szBlockReason) - 1] = '\0';
-                db.GetData(11, SQL_INTEGER, &out.siAccountStatus, sizeof(out.siAccountStatus));
-                db.GetData(12, SQL_INTEGER, &out.siPlayingTime, sizeof(out.siPlayingTime));
-                db.GetData(13, SQL_SMALLINT, &out.siDormancyState, sizeof(out.siDormancyState));
-                if (gaId <= 0) {
-                    out.idnum = -5;
-                }
-            }
-        }
-        SecureZeroMemory(gPass, sizeof(gPass));
+    if (out.idnum <= 0) {
+        SecureZeroMemory(storedPW, sizeof(storedPW));
+        return true;
     }
-    SecureZeroMemory(userpw, sizeof(userpw));
+
+    bool needsUpgrade = false;
+    bool pwOk = VerifyPassword(job.userpw, storedPW, needsUpgrade);
+    SecureZeroMemory(storedPW, sizeof(storedPW));
+
+    if (!pwOk) {
+        out.idnum = -1;
+        out.siGameMasterLevel = 0;
+        return true;
+    }
+
+    char newHashBuf[256] = {};
+    if (needsUpgrade) {
+        std::string upgradedHash;
+        if (HashPassword(job.userpw, upgradedHash)) {
+            CopySafe(newHashBuf, upgradedHash.c_str());
+        }
+        if (!upgradedHash.empty()) {
+            SecureZeroMemory(&upgradedHash[0], upgradedHash.size());
+        }
+    }
+
+    char spSuccess[256] = {};
+    _snprintf_s(spSuccess, sizeof(spSuccess), _TRUNCATE, "{call %s.dbo.rsp_AccountLoginSuccess ( ?, ?, ?, ? )}", cfg.database.c_str());
+
+    char userip[20] = {};
+    char mac[20] = {};
+    int32_t gIdNum = out.idnum;
+    CopySafe(userip, job.userIP);
+    CopySafe(mac, job.macaddress);
+
+    db.Prepare();
+    if (db.SetQuery(spSuccess) >= 0) {
+        db.SetParam(1, SQL_INTEGER, &gIdNum, sizeof(gIdNum));
+        db.SetParam(2, SQL_VARCHAR, userip, sizeof(userip) - 1);
+        db.SetParam(3, SQL_VARCHAR, mac, sizeof(mac) - 1);
+        db.SetParam(4, SQL_VARCHAR, newHashBuf, sizeof(newHashBuf) - 1);
+        if (db.ExecSQL() >= 0 && db.FetchData() > 0) {
+            db.GetData(1, SQL_SMALLINT, &out.siDormancyState, sizeof(out.siDormancyState));
+        }
+    }
+    SecureZeroMemory(newHashBuf, sizeof(newHashBuf));
     return true;
 }
 
@@ -152,26 +145,60 @@ bool ExecGMToolSp(RichODBC& db, const DbConnConfig& cfg, const GMToolLoginJob& j
     out.siMasterLevel = 0;
 
     char spCall[256] = {};
-    _snprintf_s(spCall, sizeof(spCall), _TRUNCATE, "{call %s.dbo.rsp_IsManager ( ?, ? )}", cfg.database.c_str());
+    _snprintf_s(spCall, sizeof(spCall), _TRUNCATE, "{call %s.dbo.rsp_ManagerAuthFetch ( ? )}", cfg.database.c_str());
 
     char userid[20] = {};
-    char userpw[20] = {};
     CopySafe(userid, job.userid);
-    CopySafe(userpw, job.userpw);
 
     db.Prepare();
     if (db.SetQuery(spCall) < 0) {
-        SecureZeroMemory(userpw, sizeof(userpw));
         return false;
     }
     db.SetParam(1, SQL_VARCHAR, userid, sizeof(userid) - 1);
-    db.SetParam(2, SQL_VARCHAR, userpw, sizeof(userpw) - 1);
-    int execRc = db.ExecSQL();
-    SecureZeroMemory(userpw, sizeof(userpw));
-    if (execRc < 0) return false;
+    if (db.ExecSQL() < 0) return false;
 
+    int32_t idnum = -1;
+    char storedPW[256] = {};
+    int32_t gmLevel = 0;
     if (db.FetchData() > 0) {
-        db.GetData(1, SQL_INTEGER, &out.siMasterLevel, sizeof(out.siMasterLevel));
+        db.GetData(1, SQL_INTEGER, &idnum, sizeof(idnum));
+        db.GetData(2, SQL_VARCHAR, storedPW, sizeof(storedPW) - 1);
+        storedPW[sizeof(storedPW) - 1] = '\0';
+        db.GetData(3, SQL_INTEGER, &gmLevel, sizeof(gmLevel));
+    }
+
+    bool needsUpgrade = false;
+    bool pwOk = (idnum > 0 && gmLevel > 0) && VerifyPassword(job.userpw, storedPW, needsUpgrade);
+    SecureZeroMemory(storedPW, sizeof(storedPW));
+
+    if (!pwOk) {
+        out.siMasterLevel = 0;
+        return true;
+    }
+
+    out.siMasterLevel = gmLevel;
+    if (needsUpgrade) {
+        std::string upgradedHash;
+        if (HashPassword(job.userpw, upgradedHash)) {
+            char newHashBuf[256] = {};
+            CopySafe(newHashBuf, upgradedHash.c_str());
+            char emptyIp[20] = {};
+            char emptyMac[20] = {};
+            char spSuccess[256] = {};
+            _snprintf_s(spSuccess, sizeof(spSuccess), _TRUNCATE, "{call %s.dbo.rsp_AccountLoginSuccess ( ?, ?, ?, ? )}", cfg.database.c_str());
+            db.Prepare();
+            if (db.SetQuery(spSuccess) >= 0) {
+                db.SetParam(1, SQL_INTEGER, &idnum, sizeof(idnum));
+                db.SetParam(2, SQL_VARCHAR, emptyIp, sizeof(emptyIp) - 1);
+                db.SetParam(3, SQL_VARCHAR, emptyMac, sizeof(emptyMac) - 1);
+                db.SetParam(4, SQL_VARCHAR, newHashBuf, sizeof(newHashBuf) - 1);
+                db.ExecSQL();
+            }
+            SecureZeroMemory(newHashBuf, sizeof(newHashBuf));
+        }
+        if (!upgradedHash.empty()) {
+            SecureZeroMemory(&upgradedHash[0], upgradedHash.size());
+        }
     }
     return true;
 }

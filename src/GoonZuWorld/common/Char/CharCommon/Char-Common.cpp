@@ -33,6 +33,8 @@
 #include "../../../CommonLogic/Guild/GuildWar.h"
 #include "..\..\..\CommonLogic\MagicMgr\MagicAttribute\MagicAttribute.h"
 #include "..\..\CommonLogic\MsgRVal-Define.h"
+#include "ITZSession.h"
+#include "ITZEncrypt.h"
 #include "..\..\Common\SystemNPC\SystemNPC.h"
 
 #include "../../Map/MapManager/MapManager.h"
@@ -2651,6 +2653,14 @@ void cltCharCommon::SendNetMsg(sPacketHeader* pmsg)
 		{
 			MsgBox(TEXT("SendNetMsg Overflow"), TEXT("cmd:%d size:%d"), pclMsg->clHead.usCmd, pclMsg->GetTotalSize());
 			SI32 a = 0;
+		}
+
+		if( GetSession() && GetSession()->GetEncrypt2() && !GetSession()->GetEncrypt2()->IsAesGcmActive() )
+		{
+			if( (pmsg->usCmd & 0x7FFF) != GAMEMSG_RESPONSE_CLIENTCHARUNIQUE )
+			{
+				return;
+			}
 		}
 
 		UI32 uiCompSize = 0;

@@ -1,7 +1,9 @@
 #include "..\Server.h"
 
 #include "GameDBProcess2.h"
+#ifdef _SERVER
 #include "..\Unified\InProcessDBBus.h"
+#endif
 #include "ITZRecvBuffer.h"
 #include "ITZSendBuffer.h"
 
@@ -24,7 +26,9 @@ GameDBProcess2::~GameDBProcess2()
 
 void GameDBProcess2::InitInProcess( Unified::InProcessDBBus *pBus )
 {
+#ifdef _SERVER
 	m_pInProcBus = pBus;
+#endif
 }
 
 void GameDBProcess2::Init( TCHAR *ip, UI16 usPort )
@@ -41,12 +45,14 @@ void GameDBProcess2::Init( TCHAR *ip, UI16 usPort )
 
 void GameDBProcess2::Run()
 {
+#ifdef _SERVER
 	if( m_pInProcBus != NULL ) {
 		m_pInProcBus->DrainGame2Replies([](const sPacketHeader* pPacket) {
 			((cltServer *)pclClient)->DoDBMsg2(const_cast<sPacketHeader*>(pPacket));
 		});
 		return;
 	}
+#endif
 	if(m_pGameDBSession == NULL)return ;
 
 	m_sm.Update();	
@@ -91,7 +97,9 @@ void GameDBProcess2::Run()
 
 bool GameDBProcess2::SendMsg(sPacketHeader *pPacket)
 {
+#ifdef _SERVER
 	if( m_pInProcBus != NULL ) return m_pInProcBus->EnqueueGame2Request( pPacket );
+#endif
 	if(m_pGameDBSession == NULL) return false;
 	if(m_pGameDBSession->GetSendBuffer() == NULL) return false;
 

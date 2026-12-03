@@ -86,6 +86,33 @@ void cltGameProtocol::SessionProc(ITZSession *pSession)
 	// 받은 메시지를 처리한다. 
 	//-------------------------------------------
 	cltMsg* pclMsg = (cltMsg*)m_encrBuf;
+	static_assert(sizeof(cltGameMsgRequest_KeyExchange) == 98, "cltGameMsgRequest_KeyExchange must be packed 98 bytes");
+
+	if( !pSession->GetEncrypt()->IsAesGcmActive() )
+	{
+		if( (pclMsg->clHead.usCmd & 0x8000) != 0 ||
+			pclMsg->clHead.usCmd != GAMEMSG_REQUEST_KEYEXCHANGE ||
+			pclMsg->clHead.usSize != sizeof(sPacketHeader) + sizeof(cltGameMsgRequest_KeyExchange) )
+		{
+			pSession->CloseSocket();
+			return;
+		}
+		const cltGameMsgRequest_KeyExchange* pKx = reinterpret_cast<const cltGameMsgRequest_KeyExchange*>(pclMsg->cData);
+		if( pKx->uiCryptoVersion != ITZ_CRYPTO_VERSION_AES256GCM ||
+			!pSession->GetEncrypt()->CompleteEphemeralEcdh(pKx->ucClientPubKey, pKx->ucClientNonce, TRUE, "luminary-game-v1", pSession->GetEncrypt2()) )
+		{
+			pSession->CloseSocket();
+			return;
+		}
+		pSession->GetRecvBuffer()->RemoveFirstPacket();
+		return;
+	}
+	else if( (pclMsg->clHead.usCmd & 0x7FFF) == GAMEMSG_REQUEST_KEYEXCHANGE )
+	{
+		pSession->CloseSocket();
+		return;
+	}
+
 	cltServer* pclserver = (cltServer*)pclClient;
 
 	UI32 uiCompSize = 0;

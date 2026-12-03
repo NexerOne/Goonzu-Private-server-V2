@@ -37,6 +37,7 @@ enum eGameNetworkMsg{
 
 	GAMEMSG_REQUEST_APEXDATA = 77,			//[제완] APEX-
 	GAMEMSG_RESPONSE_APEXDATA,				//[제완] APEX-
+	GAMEMSG_REQUEST_KEYEXCHANGE = 79,
 
 	GAMEMSG_REQUEST_HANAUTH_LOGIN = 80,		//[강형] NHN HANAUTH 로그인
 	GAMEMSG_REQUEST_TAIWAN_LOGIN,			//[강형] TAIWAN 로그인
@@ -3025,6 +3026,9 @@ public:
 	UI08	uiKey1;
 	UI08	uiKey2;
 	SI16	siVersion;
+	UI16	uiCryptoVersion;
+	UI08	ucServerPubKey[64];
+	UI08	ucServerNonce[32];
 
 	cltGameMsgResponse_ClientCharUnique(SI32 charunique, UI08 key1, UI08 key2, SI16 version)
 	{
@@ -3032,6 +3036,24 @@ public:
 		uiKey1			= key1;
 		uiKey2			= key2;
 		siVersion		= version;
+		uiCryptoVersion	= 0;
+		memset(ucServerPubKey, 0, sizeof(ucServerPubKey));
+		memset(ucServerNonce, 0, sizeof(ucServerNonce));
+	}
+};
+
+class cltGameMsgRequest_KeyExchange
+{
+public:
+	UI16	uiCryptoVersion;
+	UI08	ucClientPubKey[64];
+	UI08	ucClientNonce[32];
+
+	cltGameMsgRequest_KeyExchange()
+	{
+		uiCryptoVersion = 0;
+		memset(ucClientPubKey, 0, sizeof(ucClientPubKey));
+		memset(ucClientNonce, 0, sizeof(ucClientNonce));
 	}
 };
 

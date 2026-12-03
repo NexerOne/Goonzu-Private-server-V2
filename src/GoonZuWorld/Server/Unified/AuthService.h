@@ -74,9 +74,9 @@ private:
         int      failCount = 0;
     };
 
-    bool IsRateLimited(const char* clientIP);
-    void RecordFailure(const char* clientIP);
-    void ClearFailures(const char* clientIP);
+    bool IsRateLimited(const char* clientIP, const char* userid);
+    void RecordFailure(const char* clientIP, const char* userid);
+    void ClearFailures(const char* clientIP, const char* userid);
     int32_t MintUniqueAuthKeyLocked();
     void PurgeExpiredLocked(uint64_t nowMs);
 
@@ -87,6 +87,7 @@ private:
 
     std::mutex                                  rateMutex_;
     std::unordered_map<std::string, RateBucket> rateMap_;
+    std::unordered_map<std::string, RateBucket> accountRateMap_;
 };
 
 } // namespace Unified

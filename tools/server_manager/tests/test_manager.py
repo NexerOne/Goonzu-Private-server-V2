@@ -12,6 +12,7 @@ import threading
 import unittest
 
 from tools.server_manager.admin_client import AdminApiClient
+from tools.server_manager.db_client import hash_password_pbkdf2, verify_password_pbkdf2
 from tools.server_manager.config import (
     CONFIG_FILES,
     REPO_ROOT,
@@ -865,6 +866,19 @@ class UnifiedAdminApiTests(unittest.TestCase):
                 logs.stop()
                 srv.shutdown()
                 srv.server_close()
+
+
+class PasswordHashTests(unittest.TestCase):
+    def test_pbkdf2_hashing_and_legacy_verification(self) -> None:
+        h1 = hash_password_pbkdf2("MySecret99!")
+        h2 = hash_password_pbkdf2("MySecret99!")
+        self.assertTrue(h1.startswith("$pbkdf2-sha256$100000$"))
+        self.assertNotEqual(h1, h2)
+        self.assertTrue(verify_password_pbkdf2("MySecret99!", h1))
+        self.assertTrue(verify_password_pbkdf2("MySecret99!", h2))
+        self.assertFalse(verify_password_pbkdf2("WrongPass", h1))
+        self.assertTrue(verify_password_pbkdf2("legacyPw", "legacyPw"))
+        self.assertFalse(verify_password_pbkdf2("legacyPw", "other"))
 
 
 if __name__ == "__main__":

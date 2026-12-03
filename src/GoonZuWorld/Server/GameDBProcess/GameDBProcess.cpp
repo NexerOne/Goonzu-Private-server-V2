@@ -1,7 +1,9 @@
 #include "..\Server.h"
 
 #include "GameDBProcess.h"
+#ifdef _SERVER
 #include "..\Unified\InProcessDBBus.h"
+#endif
 #include "ITZRecvBuffer.h"
 #include "ITZSendBuffer.h"
 
@@ -36,6 +38,7 @@ GameDBProcess::~GameDBProcess()
 
 void GameDBProcess::InitInProcess( Unified::InProcessDBBus *pBus )
 {
+#ifdef _SERVER
 	m_pInProcBus = pBus;
 	for( int i = 0; i < DBCONNECTION_NUMBER; ++i ) {
 		m_bPing[ i ] = FALSE;
@@ -43,6 +46,7 @@ void GameDBProcess::InitInProcess( Unified::InProcessDBBus *pBus )
 		m_dwDBLatency[ i ] = 0;
 	}
 	m_dwCurrentDBLatency = 0;
+#endif
 }
 
 void GameDBProcess::Init( TCHAR *ip, UI16 usPort )
@@ -61,6 +65,7 @@ void GameDBProcess::Init( TCHAR *ip, UI16 usPort )
 
 void GameDBProcess::Run()
 {
+#ifdef _SERVER
 	if( m_pInProcBus != NULL ) {
 		DWORD dwCurrentTick = GetTickCount();
 		DWORD dwMaxDBLatency = 0;
@@ -89,6 +94,7 @@ void GameDBProcess::Run()
 		InterlockedExchange( (LPLONG)&m_dwCurrentDBLatency, dwMaxDBLatency );
 		return;
 	}
+#endif
 
 	int a;
 
@@ -185,7 +191,9 @@ void GameDBProcess::Run()
 
 bool GameDBProcess::SendMsg(sPacketHeader *pPacket)
 {
+#ifdef _SERVER
 	if( m_pInProcBus != NULL ) return m_pInProcBus->EnqueueGameRequest( DBSELECT_BASE, pPacket );
+#endif
 
 	if( m_pGameDBSession[ DBSELECT_BASE ]->GetSendBuffer() == NULL ) return false;
 
@@ -200,7 +208,9 @@ bool GameDBProcess::SendMsg(sPacketHeader *pPacket)
 bool GameDBProcess::SendMsg( SI32 siSelect, sPacketHeader *pPacket )
 {
 	if( siSelect < 0 || siSelect >= DBCONNECTION_NUMBER ) return false;
+#ifdef _SERVER
 	if( m_pInProcBus != NULL ) return m_pInProcBus->EnqueueGameRequest( siSelect, pPacket );
+#endif
 
 	if( m_pGameDBSession[ siSelect ]->GetSendBuffer() == NULL ) return false;
 
@@ -216,7 +226,9 @@ bool GameDBProcess::SendMsg( SI32 siSelect, sPacketHeader *pPacket )
 
 BOOL GameDBProcess::IsEstablished()
 {
+#ifdef _SERVER
 	if( m_pInProcBus != NULL ) return m_pInProcBus->IsHealthy() ? TRUE : FALSE;
+#endif
 	for( int i = 0; i < DBCONNECTION_NUMBER; ++i ) {
 		if( m_pGameDBSession[ i ] == NULL ) return FALSE;
 		if( m_pGameDBSession[ i ]->GetState() != SESSION_STATE_ESTABLISHED ) return FALSE;

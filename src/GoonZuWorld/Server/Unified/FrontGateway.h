@@ -25,6 +25,7 @@ public:
     DWORD            m_dwLastTick = 0;
     DWORD            m_dwRefreshTick = 0;
     uint16_t         m_usUnique = 0;
+    bool             m_bKeyExchangeDone = false;
     CRITICAL_SECTION m_cs{};
 };
 
@@ -48,6 +49,7 @@ public:
     void LogOut(ITZSession* pSession) override;
 
 private:
+    void SendPacket(ITZSession* pSession, BYTE* pMsg);
     void EnqueueFrontReply(const FrontLoginResponseData& resp);
     void DispatchLoginRequest(ITZSession* pSession, cFrontGatewayClient* pClient,
                               const char* userid, const char* userpw,
@@ -61,6 +63,7 @@ private:
     bool                                   started_ = false;
     uint16_t                               uniqueSeq_ = 1;
     uint8_t                                encrBuf_[65536] = {};
+    uint8_t                                sendEncBuf_[65536] = {};
 
     mutable std::mutex         snapMutex_;
     UnifiedConfig              cfg_;

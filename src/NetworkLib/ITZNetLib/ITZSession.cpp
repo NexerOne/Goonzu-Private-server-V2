@@ -53,6 +53,8 @@ void ITZSession::Init()
 
 	m_bAttempting = FALSE;
 
+	m_pEncrypt->Reset();
+	m_pEncrypt2->Reset();
 	m_pEncrypt2->SetKey( 0x12, 0x34 );
 
 	if( m_pPerson ) m_pPerson->Init();
@@ -65,6 +67,8 @@ void ITZSession::Close()
 	EnterCriticalSection( &m_cs );
 
 	if( m_pPerson ) m_pPerson->Close();
+	m_pEncrypt->Reset();
+	m_pEncrypt2->Reset();
 
 	LeaveCriticalSection( &m_cs );
 }

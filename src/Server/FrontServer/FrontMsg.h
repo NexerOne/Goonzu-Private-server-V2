@@ -111,7 +111,8 @@ enum {
 
 	FRONTMSG_RESPONSE_PROMOTER_INFO = 11000,
 
-	FRONTMSG_RESPONSE_SECRETKEY = 30000
+	FRONTMSG_RESPONSE_SECRETKEY = 30000,
+	FRONTMSG_REQUEST_KEYEXCHANGE = 30001
 };
 
 #pragma pack(1)
@@ -138,6 +139,18 @@ struct sResponse_SecretKey
 	UI08				ucKey1;
 	UI08				ucTemp3;
 	UI08				ucKey2;
+	UI16				usCryptoVersion;
+	UI08				ucServerPubKey[64];
+	UI08				ucServerNonce[32];
+};
+
+struct sRequest_KeyExchange
+{
+	sPacketHeader		packetHeader;
+
+	UI16				usCryptoVersion;
+	UI08				ucClientPubKey[64];
+	UI08				ucClientNonce[32];
 };
 
 //-----------------------------------------------------------------------------
