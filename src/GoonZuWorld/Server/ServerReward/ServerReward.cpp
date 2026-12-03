@@ -36,6 +36,16 @@ void cltCreateCharReward::Init( void )
 
 bool cltCreateCharReward::LoadRewardItemList( void )
 {
+	// Free the previous list and reset the count first. The count was never
+	// reset, so a second load saw a full array: AddRewardItem() then always
+	// returned false and "/reload reward" reloaded nothing (and leaked every
+	// old entry).
+	for ( SI32 siIndex = 0; siIndex < Const_Max_CreateCharReward_Item; ++siIndex )
+	{
+		SAFE_DELETE( m_pclCreateCharReward[siIndex] );
+	}
+	m_siCreateCharRewardCount = 0;
+
 	TCHAR		szFileName[MAX_PATH] = { '\0', };
 	if( pclClient->siServiceArea == ConstServiceArea_Korea )	// ÇÑ±¹
 	{
@@ -293,6 +303,16 @@ void cltRecommendReward::Init( void )
 
 bool cltRecommendReward::LoadRewardItemList( void )
 {
+	// Clear the previous tables first, or a reload appended duplicate entries
+	// until the fixed arrays were full and the old items leaked.
+	for ( SI32 siIndex = 0; siIndex < Const_Max_RecommandReward_Item; ++siIndex )
+	{
+		SAFE_DELETE( m_pclRecommendReward[siIndex] );
+		SAFE_DELETE( m_pclRecommendeeReward[siIndex] );
+		SAFE_DELETE( m_pclRecommendRewardNoAuth[siIndex] );
+		SAFE_DELETE( m_pclRecommendeeRewardNoAuth[siIndex] );
+	}
+
 	if( false == LoadRecommendRewardItemList() )	return false;
 	if( false == LoadRecommendeeRewardItemList() )	return false;
 

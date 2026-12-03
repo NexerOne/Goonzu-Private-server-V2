@@ -7738,10 +7738,6 @@ pclNoticeManager->OnOffLogInNotice();
 		{
 			if (pclRewardMgr) { pclRewardMgr->LoadRewardList(); siReloaded++; }
 		}
-		if (bAll || _tcsicmp(szTarget, TEXT("kingguri")) == 0)
-		{
-			if (pclGoonzuKingGuriEventManager) { pclGoonzuKingGuriEventManager->LoadData(); siReloaded++; }
-		}
 		if (bAll || _tcsicmp(szTarget, TEXT("global")) == 0)
 		{
 			if (LoadGlobalValue()) { siReloaded++; }
