@@ -467,11 +467,23 @@
               <button class="btn btn-primary btn-sm" id="btn-gm-money">Give Gold</button>
             </div>
             <div class="form-row-inline">
+              <input type="number" id="gm-level-val" value="50" min="1" max="120" style="width:75px;">
+              <button class="btn btn-sm" id="btn-gm-setlevel">Set Level</button>
               <input type="number" id="gm-exp-val" value="50000" min="1" style="width:105px;">
               <button class="btn btn-sm" id="btn-gm-incexp">+EXP</button>
+              <button class="btn btn-sm" id="btn-gm-heal">Full Heal</button>
             </div>
             <div class="form-row-inline">
-              <button class="btn btn-sm" id="btn-gm-questskip" title="No per-character quest GM order exists on this server">Complete Quest Step</button>
+              <input type="number" id="gm-warp-map" value="0" min="0" style="width:70px;" title="Map Index">
+              <input type="number" id="gm-warp-x" value="100" min="0" style="width:70px;" title="X">
+              <input type="number" id="gm-warp-y" value="100" min="0" style="width:70px;" title="Y">
+              <button class="btn btn-sm" id="btn-gm-warp">Warp Map Coords</button>
+            </div>
+            <div class="form-row-inline">
+              <select id="gm-active-quest" title="Active Quest Step">
+                <option value="-1">Auto-detect first active quest</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-gm-questskip">Complete Quest Step</button>
             </div>
             <div class="form-row-inline">
               <select id="gm-wipe-scope" title="Wipe Inventory Scope">
@@ -495,8 +507,8 @@
             <div class="form-grid">
               <label>Recipient Scope
                 <select id="give-target-mode">
-                  <option value="player">One Player (/giveitemone)</option>
-                  <option value="all">All Online Players (/ciall)</option>
+                  <option value="player">Selected Target Player (/giveitem)</option>
+                  <option value="all">All Online Players (/giveitemall)</option>
                 </select>
               </label>
               <label>Quantity (1-1000)
@@ -510,12 +522,12 @@
                   <option value="master">Master Grade</option>
                   <option value="perfect">Perfect Grade</option>
                 </select>
-                <small class="muted" id="give-item-rarity-hint">No GM order sets grade; the base item is granted</small>
+                <small class="muted" id="give-item-rarity-hint">Not applicable for consumables/stackables</small>
               </label>
               <label class="checkbox-inline" style="align-self:end; padding-bottom:4px;">
                 <input type="checkbox" id="give-item-no-warranty" disabled>
                 <span>Remove Warranty Period</span>
-                <small class="muted" id="give-item-warranty-hint" style="display:block;">No GM order sets warranty</small>
+                <small class="muted" id="give-item-warranty-hint" style="display:block;">No default warranty on item</small>
               </label>
               <label>Element Type
                 <select id="give-item-element" disabled>
@@ -525,17 +537,12 @@
                   <option value="wind">Wind</option>
                   <option value="earth">Earth</option>
                 </select>
-                <small class="muted" id="give-item-element-hint">No GM order sets an element</small>
+                <small class="muted" id="give-item-element-hint">Not applicable</small>
               </label>
               <label>Element Rank (1-10)
                 <input type="number" id="give-item-element-level" value="1" min="1" max="10" disabled>
               </label>
             </div>
-            <p class="muted" style="margin:2px 0 8px;">
-              One Player posts the item to the named character; All Online grants it live. Both take the
-              item by name or ItemUnique. Grade, element and warranty are recorded in the log but
-              <strong>the server grants the base item only</strong>.
-            </p>
             <div class="form-row-inline">
               <input type="text" id="give-item-search" placeholder="Search English item by name or ID (e.g. sword, ginseng, 24000)...">
               <input type="number" id="give-item-id" value="24000" min="1" style="width:95px;" title="ItemUnique ID">
@@ -1169,10 +1176,11 @@
         <header class="page-header">
           <div>
             <h1>Box Drop &amp; Open Tables</h1>
-            <p class="muted">Configure drop tables for premium boxes, event boxes, Gacha boxes, and SelectBoxes. Changes apply to players on their next login (this server has no /reload GM order).</p>
+            <p class="muted">Configure drop tables for premium boxes, event boxes, Gacha boxes, and SelectBoxes with live reload (/reloadboxes)</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-sm" id="btn-boxes-refresh">Refresh Boxes</button>
+            <button class="btn btn-primary btn-sm" id="btn-boxes-reload-live">Live Reload Server (/reloadboxes)</button>
           </div>
         </header>
 
