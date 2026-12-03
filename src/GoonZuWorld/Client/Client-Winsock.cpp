@@ -218,10 +218,7 @@ void cltClient::FrontServerOperation(sPacketHeader *pPacket)
 			}
 			else
 			{
-				pencrypt->SetKey(pRecvMsg->ucKey1, pRecvMsg->ucKey2);
-
-				// 암호화키를 프런트 서버로부터 받았음을 확인한다. 
-				bFrontServerSecretKeySwitch	= true;
+				pFrontSession->CloseSocket();
 			}
 		}
 		break;

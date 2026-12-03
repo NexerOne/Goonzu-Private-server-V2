@@ -1,5 +1,7 @@
 # FEATURE MAP
 
+> **Unified Architecture Note (`feat/unified-server`):** Following Milestones 1–6, the 7 standalone legacy server daemons (`FrontServer`, `AuthServer`, `AccountDBManager`, `GameDBManager`, `LogDBManager`, `MasterServer`, `ServerAgent`) were decommissioned and absorbed into a single native **x64** process (`Goonzu_Server.exe`) via `GoonZuWorld/Server/Unified/` (`FrontGateway`, `AuthService`, `AccountDBPool`, `PasswordHash`, `AdminHttpServer`, `InProcessDBBus`, `GameDBCore.lib`). Client <-> server traffic enforces ephemeral **ECDH P-256 + HKDF-SHA256 + AES-256-GCM** wire encryption, and account credentials use **PBKDF2-HMAC-SHA256**. Only the shared wire-protocol headers (`FrontMsg.h`, `WorldList.h`, `AuthMsg.h`, `MasterMsg.h`, `ServerInfo.h`) remain under the old server folders for `GoonZuWorld` compilation. The legacy baseline inventory below reflects the original `main` @ `4edc01e` snapshot.
+
 Fast lookup index of every feature area in `src/`, generated from the working tree
 (`main` @ `4edc01e`, 3,701 source files).
 

@@ -11,7 +11,7 @@ import subprocess
 import time
 from typing import Any
 
-from .config import REPO_ROOT, RUNTIME_DIR, load_manager_config, parse_serverinfo
+from .config import REPO_ROOT, RUNTIME_DIR, load_manager_config, load_unified_config, parse_serverinfo
 from .content_manager import _load_village_names
 
 
@@ -101,6 +101,20 @@ class DbClient:
 
     def _connection_settings(self) -> dict[str, str]:
         cfg = load_manager_config()
+        ucfg = load_unified_config()
+        if isinstance(ucfg.get("account_db"), dict):
+            u_acc = ucfg["account_db"]
+            u_game = ucfg.get("game_db") if isinstance(ucfg.get("game_db"), dict) else {}
+            u_log = ucfg.get("log_db") if isinstance(ucfg.get("log_db"), dict) else {}
+            return {
+                "server": str(u_acc.get("server") or cfg.get("db_server", r".\SQLEXPRESS")),
+                "user": str(u_acc.get("user") or cfg.get("db_user", "GZServer")),
+                "password": str(u_acc.get("password") or cfg.get("db_password", "um7aZd/")),
+                "account_db": str(u_acc.get("database") or cfg.get("account_db", "GZAccountDB")),
+                "game_db": str(u_game.get("database") or cfg.get("game_db", "GoonzuSpecial01")),
+                "log_db": str(u_log.get("database") or cfg.get("log_db", "GameLog")),
+            }
+
         si = parse_serverinfo()
         sec = si.get("sections", {})
         worlds = si.get("worlds", [])
@@ -421,6 +435,36 @@ END
         if not rows or int(rows[0]["affected"]) == 0:
             return {"ok": False, "error": f"Account '{uid}' not found"}
         return {"ok": True}
+
+    def migrate_plaintext_passwords(self) -> dict[str, Any]:
+        """Hash any remaining non-PBKDF2 passwords in tbl_Account with PBKDF2-HMAC-SHA256."""
+        ok, table, reason = self._find_account_table()
+        if not ok or not table:
+            return {"ok": False, "migrated": 0, "error": reason}
+        conn = self._connection_settings()
+        select_sql = (
+            f"SELECT IDNum, ID, UserPW FROM dbo.[{table}] "
+            "WHERE UserPW IS NOT NULL AND UserPW NOT LIKE '$pbkdf2-sha256$%';"
+        )
+        res = self._run_ps_sql(conn["account_db"], select_sql, {})
+        if not res.get("ok"):
+            return {"ok": False, "migrated": 0, "error": res.get("error", "Query failed")}
+
+        migrated = 0
+        for row in res.get("tables", [[]])[0]:
+            plain = str(row.get("UserPW") or "")
+            if not plain or plain.startswith("$pbkdf2-sha256$"):
+                continue
+            hashed = hash_password_pbkdf2(plain)
+            upd = self._run_ps_sql(
+                conn["account_db"],
+                f"UPDATE dbo.[{table}] SET UserPW = @pw WHERE IDNum = @idnum; SELECT @@ROWCOUNT AS affected;",
+                {"idnum": int(row["IDNum"]), "pw": hashed},
+            )
+            if not upd.get("ok"):
+                return {"ok": False, "migrated": migrated, "error": upd.get("error", "Update failed")}
+            migrated += 1
+        return {"ok": True, "migrated": migrated}
 
     def list_characters(self, query: str = "", limit: int = 100) -> dict[str, Any]:
         conn = self._connection_settings()
