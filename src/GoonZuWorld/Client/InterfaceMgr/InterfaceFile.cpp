@@ -1178,7 +1178,7 @@ void CInterfaceFile::SetBaseInfo( int controlindex, int index, TCHAR *szText )
 		case 0:			
 			break;
 		case 1:
-			memcpy( m_control[ controlindex ].id, szText, 32 );
+			memcpy( m_control[ controlindex ].id, szText, 31 );
 			m_control[ controlindex ].id[ 31 ] = NULL;
 			break;
 		case 2:
@@ -1194,7 +1194,7 @@ void CInterfaceFile::SetBaseInfo( int controlindex, int index, TCHAR *szText )
 			m_control[ controlindex ].height = num;
 			break;
 		case 6:
-			memcpy( m_control[ controlindex ].imageFilename, szText, 256 );
+			memcpy( m_control[ controlindex ].imageFilename, szText, 255 );
 			m_control[ controlindex ].imageFilename[ 255 ] = NULL;
 			break;
 		case 7:
@@ -1219,7 +1219,7 @@ void CInterfaceFile::SetBaseInfo( int controlindex, int index, TCHAR *szText )
 			m_control[ controlindex ].textColor = num;
 			break;
 		case 13:
-			memcpy( m_control[ controlindex ].textFont, szText, 32 );
+			memcpy( m_control[ controlindex ].textFont, szText, 31 );
 			m_control[ controlindex ].textFont[ 31 ] = NULL;
 			break;
 		case 14:
@@ -1236,8 +1236,10 @@ void CInterfaceFile::SetDialogInfo( int controlindex, int index, TCHAR *szText )
 	switch( index ) {
 		
 		case 15:
-			memcpy( m_control[ controlindex ].dialog.title, szText, 64 );
-			m_control[ controlindex ].dialog.title[ 64 ] = NULL;
+			// dialog.title is TCHAR[64] (InterfaceFile.h:21). Writing index 64 was one
+			// past the end, and copying 64 bytes read one past the source field too.
+			memcpy( m_control[ controlindex ].dialog.title, szText, 63 );
+			m_control[ controlindex ].dialog.title[ 63 ] = NULL;
 			return;
 
 		case 16:
