@@ -48,7 +48,7 @@ bool ExecFrontLoginSp(RichODBC& db, const DbConnConfig& cfg, const FrontLoginJob
     if (db.SetQuery(spFetch) < 0) return false;
     db.SetParam(1, SQL_VARCHAR, userid, sizeof(userid) - 1);
 
-    if (db.ExecSQL() < 0) {
+    if (db.ExecSQL() <= 0) {
         return false;
     }
 
@@ -57,29 +57,35 @@ bool ExecFrontLoginSp(RichODBC& db, const DbConnConfig& cfg, const FrontLoginJob
     int32_t realAgeInt = 25;
 
     if (db.FetchData() > 0) {
-        db.GetData(1, SQL_INTEGER, &out.idnum, sizeof(out.idnum));
-        db.GetData(2, SQL_VARCHAR, storedPW, sizeof(storedPW) - 1);
+        db.GetData(1, SQL_C_SLONG, &out.idnum, sizeof(out.idnum));
+        db.GetData(2, SQL_C_CHAR, storedPW, sizeof(storedPW));
         storedPW[sizeof(storedPW) - 1] = '\0';
-        db.GetData(3, SQL_SMALLINT, &out.siGameMasterLevel, sizeof(out.siGameMasterLevel));
-        db.GetData(4, SQL_SMALLINT, &out.siSex, sizeof(out.siSex));
-        db.GetData(5, SQL_INTEGER, &out.siBlockMode, sizeof(out.siBlockMode));
-        db.GetData(6, SQL_INTEGER, &out.siBlockYear, sizeof(out.siBlockYear));
-        db.GetData(7, SQL_INTEGER, &out.siBlockMonth, sizeof(out.siBlockMonth));
-        db.GetData(8, SQL_INTEGER, &out.siBlockDay, sizeof(out.siBlockDay));
-        db.GetData(9, SQL_INTEGER, &out.siBlockHour, sizeof(out.siBlockHour));
-        db.GetData(10, SQL_INTEGER, &out.siBlockMin, sizeof(out.siBlockMin));
-        db.GetData(11, SQL_VARCHAR, out.szBlockReason, sizeof(out.szBlockReason) - 1);
+        db.GetData(3, SQL_C_SSHORT, &out.siGameMasterLevel, sizeof(out.siGameMasterLevel));
+        db.GetData(4, SQL_C_SSHORT, &out.siSex, sizeof(out.siSex));
+        db.GetData(5, SQL_C_SLONG, &out.siBlockMode, sizeof(out.siBlockMode));
+        db.GetData(6, SQL_C_SLONG, &out.siBlockYear, sizeof(out.siBlockYear));
+        db.GetData(7, SQL_C_SLONG, &out.siBlockMonth, sizeof(out.siBlockMonth));
+        db.GetData(8, SQL_C_SLONG, &out.siBlockDay, sizeof(out.siBlockDay));
+        db.GetData(9, SQL_C_SLONG, &out.siBlockHour, sizeof(out.siBlockHour));
+        db.GetData(10, SQL_C_SLONG, &out.siBlockMin, sizeof(out.siBlockMin));
+        db.GetData(11, SQL_C_CHAR, out.szBlockReason, sizeof(out.szBlockReason));
         out.szBlockReason[sizeof(out.szBlockReason) - 1] = '\0';
-        db.GetData(12, SQL_INTEGER, &alreadyInt, sizeof(alreadyInt));
+        db.GetData(12, SQL_C_SLONG, &alreadyInt, sizeof(alreadyInt));
         out.bAlreadyMakeCharSwitch = (alreadyInt != 0);
-        db.GetData(13, SQL_VARCHAR, out.szServerName, sizeof(out.szServerName) - 1);
+        db.GetData(13, SQL_C_CHAR, out.szServerName, sizeof(out.szServerName));
         out.szServerName[sizeof(out.szServerName) - 1] = '\0';
-        db.GetData(14, SQL_INTEGER, &out.siAccountStatus, sizeof(out.siAccountStatus));
-        db.GetData(15, SQL_INTEGER, &realAgeInt, sizeof(realAgeInt));
-        db.GetData(16, SQL_INTEGER, &out.siPlayingTime, sizeof(out.siPlayingTime));
-        db.GetData(17, SQL_SMALLINT, &out.siDormancyState, sizeof(out.siDormancyState));
-        db.GetData(18, SQL_VARCHAR, out.userid, sizeof(out.userid) - 1);
+        db.GetData(14, SQL_C_SLONG, &out.siAccountStatus, sizeof(out.siAccountStatus));
+        db.GetData(15, SQL_C_SLONG, &realAgeInt, sizeof(realAgeInt));
+        db.GetData(16, SQL_C_SLONG, &out.siPlayingTime, sizeof(out.siPlayingTime));
+        db.GetData(17, SQL_C_SSHORT, &out.siDormancyState, sizeof(out.siDormancyState));
+        db.GetData(18, SQL_C_CHAR, out.userid, sizeof(out.userid));
         out.userid[sizeof(out.userid) - 1] = '\0';
+
+        if (!db.IsSuccess()) {
+            printf("[Unified::AccountDBPool] rsp_AccountAuthFetch GetData failed for user=%s\n", job.userid);
+            SecureZeroMemory(storedPW, sizeof(storedPW));
+            return false;
+        }
 
         if (realAgeInt < 0) realAgeInt = 0;
         if (realAgeInt > 255) realAgeInt = 255;
@@ -100,7 +106,7 @@ bool ExecFrontLoginSp(RichODBC& db, const DbConnConfig& cfg, const FrontLoginJob
     SecureZeroMemory(storedPW, sizeof(storedPW));
 
     if (!pwOk) {
-        out.idnum = -1;
+        out.idnum = -2;
         out.siGameMasterLevel = 0;
         return true;
     }
@@ -131,8 +137,8 @@ bool ExecFrontLoginSp(RichODBC& db, const DbConnConfig& cfg, const FrontLoginJob
         db.SetParam(2, SQL_VARCHAR, userip, sizeof(userip) - 1);
         db.SetParam(3, SQL_VARCHAR, mac, sizeof(mac) - 1);
         db.SetParam(4, SQL_VARCHAR, newHashBuf, sizeof(newHashBuf) - 1);
-        if (db.ExecSQL() >= 0 && db.FetchData() > 0) {
-            db.GetData(1, SQL_SMALLINT, &out.siDormancyState, sizeof(out.siDormancyState));
+        if (db.ExecSQL() > 0 && db.FetchData() > 0) {
+            db.GetData(1, SQL_C_SSHORT, &out.siDormancyState, sizeof(out.siDormancyState));
         }
     }
     SecureZeroMemory(newHashBuf, sizeof(newHashBuf));
@@ -155,16 +161,21 @@ bool ExecGMToolSp(RichODBC& db, const DbConnConfig& cfg, const GMToolLoginJob& j
         return false;
     }
     db.SetParam(1, SQL_VARCHAR, userid, sizeof(userid) - 1);
-    if (db.ExecSQL() < 0) return false;
+    if (db.ExecSQL() <= 0) return false;
 
     int32_t idnum = -1;
     char storedPW[256] = {};
     int32_t gmLevel = 0;
     if (db.FetchData() > 0) {
-        db.GetData(1, SQL_INTEGER, &idnum, sizeof(idnum));
-        db.GetData(2, SQL_VARCHAR, storedPW, sizeof(storedPW) - 1);
+        db.GetData(1, SQL_C_SLONG, &idnum, sizeof(idnum));
+        db.GetData(2, SQL_C_CHAR, storedPW, sizeof(storedPW));
         storedPW[sizeof(storedPW) - 1] = '\0';
-        db.GetData(3, SQL_INTEGER, &gmLevel, sizeof(gmLevel));
+        db.GetData(3, SQL_C_SLONG, &gmLevel, sizeof(gmLevel));
+        if (!db.IsSuccess()) {
+            printf("[Unified::AccountDBPool] rsp_ManagerAuthFetch GetData failed for user=%s\n", job.userid);
+            SecureZeroMemory(storedPW, sizeof(storedPW));
+            return false;
+        }
     }
 
     bool needsUpgrade = false;
@@ -192,7 +203,9 @@ bool ExecGMToolSp(RichODBC& db, const DbConnConfig& cfg, const GMToolLoginJob& j
                 db.SetParam(2, SQL_VARCHAR, emptyIp, sizeof(emptyIp) - 1);
                 db.SetParam(3, SQL_VARCHAR, emptyMac, sizeof(emptyMac) - 1);
                 db.SetParam(4, SQL_VARCHAR, newHashBuf, sizeof(newHashBuf) - 1);
-                db.ExecSQL();
+                if (db.ExecSQL() <= 0) {
+                    printf("[Unified::AccountDBPool] rsp_AccountLoginSuccess (GM upgrade) failed for user=%s\n", job.userid);
+                }
             }
             SecureZeroMemory(newHashBuf, sizeof(newHashBuf));
         }
