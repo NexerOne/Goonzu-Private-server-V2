@@ -529,7 +529,7 @@ class HttpServerSmokeTests(unittest.TestCase):
 
         cat = ItemCatalog()
         cat.ensure_loaded()
-        self.assertLessEqual(len(cat._items), 2900)
+        self.assertLessEqual(len(cat._items), 3000)  # ItemTypeSoulGuardE (guardian items) is loaded now
         for it in cat._items:
             self.assertFalse(
                 any(

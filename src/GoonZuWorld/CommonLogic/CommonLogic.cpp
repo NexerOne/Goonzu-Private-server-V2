@@ -228,6 +228,10 @@ void NCRCFileCheckManager::Init()
 		AddFile("Item\\Data\\ItemTypeSwordE.txt");
 		AddFile("Item\\Data\\ItemTypeTicketE.txt");
 		AddFile("Item\\Data\\ItemTypeTreeE.txt");
+		// Guardian (SoulGuard) summon items. This file was compiled but never
+		// loaded, so every guardian item was missing: no name in the collection
+		// list and no summon item to use, which is why guardians looked unimplemented.
+		AddFile("Item\\Data\\ItemTypeSoulGuardE.txt");
 		//아이템 데이터 추가
 		/*AddFile("Item\\Data\\ItemTypeCrystalE.txt");
 		AddFile("Item\\Data\\ItemTypeCompositionMaterialE.txt");
