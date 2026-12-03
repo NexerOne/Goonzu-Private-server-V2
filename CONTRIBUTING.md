@@ -22,13 +22,13 @@ Thank you for your interest in contributing!
 
 ## Repository & Coding Rules
 
-- **Legacy C++ Encoding:** Source files under `src/GoonZuWorld/` and `src/DBManager/` use **CP949 + CRLF** line endings. Preserve CP949 encoding and CRLF line endings when editing legacy C++ files so Korean comments and string tables are not corrupted.
-- **Shared Header / ABI Rule:** Modifying shared headers (`CommonHeader.h`, `cltItem.h`, `NPC.h`, `MapTypeManager.h`, `MsgType*.h`) alters struct layouts across binaries. Always rebuild all matching consumers (`GameDBManager`, `GameServer`, `Client`) together and stage the updated `Goonzu_Client.exe` for patching.
+- **Legacy C++ Encoding:** Source files under `src/GoonZuWorld/` and `src/Libs/` use **CP949 + CRLF** line endings. Preserve CP949 encoding and CRLF line endings when editing legacy C++ files so Korean comments and string tables are not corrupted.
+- **Shared Header / ABI Rule:** Modifying shared headers (`CommonHeader.h`, `cltItem.h`, `NPC.h`, `MapTypeManager.h`, `MsgType*.h`, `FrontMsg.h`) alters struct layouts across binaries. Always rebuild all matching consumers (`GameDBCore`, `GameServer`, `Client`) together and stage the updated `Goonzu_Client.exe` for patching.
 - **No Unrelated Runtime / Asset Files:** Never commit:
-  - Machine-specific configs such as `runtime/MasterServer/serverinfo.txt`
-  - Local runtime state such as `runtime/AuthServer/` or `tools/server_manager/visibility_state.json`
+  - Machine-specific configs or secrets such as `runtime/GameServer/Config/UnifiedServer.json`
+  - Local runtime state such as `tools/server_manager/visibility_state.json`
   - Compiled binaries or symbols (`.exe`, `.dll`, `.pdb`)
-  - Runtime logs or crash dumps (`runtime/logs/`, `runtime/**/CrashDumps/`, `runtime/MasterServer/GMCommand*.txt`)
+  - Runtime logs or crash dumps (`runtime/logs/`, `runtime/**/CrashDumps/`, `runtime/GameServer/GMCommand*.txt`)
   - Copyrighted Luminary client assets
 - **Verification:**
   - If you modify C++ sources, verify compilation using `.\scripts\build.ps1` (e.g., `.\scripts\build.ps1 -Only GameServer -Fast` or `-Only All`).

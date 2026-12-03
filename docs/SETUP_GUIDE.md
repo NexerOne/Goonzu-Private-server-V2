@@ -16,14 +16,14 @@ Back to overview: [`README.md`](../README.md)
 ### Build Toolchain (for compiling C++ binaries)
 1. **Visual Studio 2022 Build Tools** (or Visual Studio 2022 Community/Professional/Enterprise) with:
    - Workload: **Desktop development with C++**
-   - Platform Toolset: **`v143`** (`x64/x86` build tools; `scripts/build.ps1` invokes `Hostx64` tools targeting `Win32`)
+   - Platform Toolset: **`v143`** (`x64` for `GameDBCore` and `Goonzu_Server.exe`; `Win32` for `Goonzu_Client.exe` and `LuminaryLauncher.exe`)
    - **Windows 10 / 11 SDK (`10.0`)**
    - > **Note:** `scripts/build.ps1` expects `MSBuild.exe` at:
      > `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe`
      > If you use VS Community/Professional/Enterprise instead of Build Tools, update `$msbuild` on line 15 of [`scripts/build.ps1`](../scripts/build.ps1).
 2. **Microsoft DirectX SDK (June 2010)** installed at the default path:
    - `C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\`
-   - Required by `GoonZuWorld_Server.vcxproj` and `GoonZuWorld_Client.vcxproj` (`Include` and `Lib\x86` for `ddraw`, `dsound`, `DxErr`, etc.).
+   - Required by `GoonZuWorld_Server.vcxproj` (`Lib\x64`) and `GoonZuWorld_Client.vcxproj` (`Lib\x86` for `ddraw`, `dsound`, `DxErr`, etc.).
 
 ### Database Engine
 - **Microsoft SQL Server 2019 or 2022 Express** (default named instance `.\SQLEXPRESS`)
@@ -80,7 +80,7 @@ This executes the 5 deduplicated scripts under `db/setup/` in order, followed by
 6. `migrate_password_hashing.sql` — Widens `GZAccountDB.dbo.tbl_Account.UserPW` to `varchar(256)` and creates `rsp_AccountAuthFetch`, `rsp_AccountLoginSuccess`, and `rsp_ManagerAuthFetch` for Windows CNG **PBKDF2-HMAC-SHA256** verification (with transparent lazy upgrade on login; Server Manager's `DBClient.create_account`, `reset_password`, and `migrate_plaintext_passwords` also hash with `$pbkdf2-sha256$100000$`).
 
 The script finishes by printing object counts for all 3 databases and verifying `GZServer` SQL login connectivity on each database. Expected healthy summary:
-- `GZAccountDB`: **5** tables, **41** procedures (`OK: GZAccountDB GZServer`)
+- `GZAccountDB`: **5** tables, **44** procedures (`OK: GZAccountDB GZServer`, including `rsp_AccountAuthFetch`, `rsp_AccountLoginSuccess`, and `rsp_ManagerAuthFetch`)
 - `GoonzuSpecial01`: **204** tables, **816** procedures (`OK: GoonzuSpecial01 GZServer`)
 - `GameLog`: **23** tables, **26** procedures (`OK: GameLog GZServer`)
 
@@ -267,7 +267,7 @@ You can open the client's native 2D Tile & Collision Editor alongside a live cli
 - **Content Visibility:** Hide or unhide pre-release **Items**, **Mobs**, and **Hunting Grounds / Dungeons** with automatic `.orig.bak` backups, `visibility_state.json` tracking, and LAN patch sync.
 - **Map Editor:** Launch/sync the native 2D `cltMapEdit` editor, inspect binary `.map` headers, edit `mapinfoE.txt` map settings, create/edit/delete `GateInfoE.txt` portals & dungeon entrances, and 1-click clone existing dungeon maps.
 - **Database & Accounts:** Inspect SQL health, create new accounts, search accounts/characters, reset account passwords, and inspect character inventories.
-- **Config & Network:** Sync IPs/paths across configs, edit config files (`serverinfo.txt`, `versioninfo.txt`, `accessip.txt`, `Setting.ini`, `PatchInfo.txt`), and rebuild the LAN patch manifest.
+- **Config & Network:** Sync IPs across `UnifiedServer.json`, edit `UnifiedServer.json` cleanly, and rebuild the LAN patch manifest.
 
 ---
 
@@ -275,15 +275,15 @@ You can open the client's native 2D Tile & Collision Editor alongside a live cli
 
 | Symptom | Likely Cause | Fix |
 |---|---|---|
-| Login & World list work, but selecting **Global** never reaches Character Selection (especially from another PC) | `serverinfo.txt` has `PublicIP = 127.0.0.1` instead of the host's LAN IP, or firewall blocks port `4010` | Set **Public IP** to your server LAN IP in **Config & Network -> Sync IPs & Paths**, restart the cluster, and allow TCP `4010` in Windows Firewall. |
-| World Selection works, but Character Selection / entering world fails or disconnects after a rebuild | Client PC is running an outdated `Goonzu_Client.exe` (struct/constant mismatch such as `MAX_TRANSFORM_CHAR`) | Stage the new `Goonzu_Client.exe` into `patch_files/`, rebuild the manifest, and launch via `LuminaryLauncher.exe` -> **Update & Play**. |
-| `AccountDBManager` / `GameDBManager` / `LogDBManager` fails to connect to SQL | SQL Server Mixed Mode Authentication is disabled, `.\SQLEXPRESS` is stopped, or `db/setup` wasn't run | Enable Mixed Mode Auth, restart `MSSQL$SQLEXPRESS`, and re-run `.\scripts\setup_db.ps1`. |
-| DB managers log `[RichODBC] SQLDriverConnect failed (ret=-1)` and `GameServer` hangs before port `4010` / `LiveTelemetry.json`, even though `/api/db/health` says `reachable: true` | `/api/db/health` uses Windows Auth (`-E`), while C++ services use SQL login `GZServer`; `GZServer` lacks `db_owner` mappings or the 3 DBs were overwritten/recreated without GoonZu schemas | Test with `sqlcmd -S .\SQLEXPRESS -U GZServer -P um7aZd/ -d GZAccountDB`; if login fails or tables are missing, drop empty DBs if appropriate and re-run `.\scripts\setup_db.ps1 -ServerInstance ".\SQLEXPRESS"`. |
+| Login & World list work, but selecting **Global** never reaches Character Selection (especially from another PC) | `UnifiedServer.json` has `public_ip: "127.0.0.1"` instead of the host's LAN IP, or firewall blocks port `4010` | Set **Public IP** to your server LAN IP in **Config & Network -> Sync IPs & Paths**, restart the server, and allow TCP `4010` in Windows Firewall. |
+| World Selection works, or Front/Game handshake immediately disconnects after a rebuild | Client PC is running an outdated `Goonzu_Client.exe` (struct mismatch or missing mandatory ECDH P-256 / AES-256-GCM support) | Stage the new `Goonzu_Client.exe` into `patch_files/`, rebuild the manifest, and launch via `LuminaryLauncher.exe` -> **Update & Play**. |
+| `Goonzu_Server.exe` fails to connect to SQL or account logins hang | SQL Server Mixed Mode Authentication is disabled, `.\SQLEXPRESS` is stopped, or `migrate_password_hashing.sql` / `setup_db.ps1` wasn't run | Enable Mixed Mode Auth, restart `MSSQL$SQLEXPRESS`, and re-run `.\scripts\setup_db.ps1`. |
+| Unified `AccountDBPool` or `GameDBCore` logs `[RichODBC] SQLDriverConnect failed (ret=-1)` and `Goonzu_Server.exe` stalls before port `4010` / `LiveTelemetry.json`, even though `/api/db/health` says `reachable: true` | `/api/db/health` uses Windows Auth (`-E`), while C++ services use SQL login `GZServer`; `GZServer` lacks `db_owner` mappings or the 3 DBs were overwritten/recreated without GoonZu schemas | Test with `sqlcmd -S .\SQLEXPRESS -U GZServer -P um7aZd/ -d GZAccountDB`; if login fails or tables are missing, drop empty DBs if appropriate and re-run `.\scripts\setup_db.ps1 -ServerInstance ".\SQLEXPRESS"`. |
 | `FileNotFoundError` in Server Manager tools or unit tests reading `runtime/GameServer/Data/*` | Repository or client folder was moved/renamed and NTFS junctions still point to the old path | Re-run `.\scripts\sync_gameserver_assets.ps1 -ClientDir "<NewPath>"` and click **Sync IPs & Paths** in Server Manager. |
 | `scripts/build.ps1` says `MSBuild.exe not found` | Using VS 2022 Community/Pro/Enterprise instead of VS Build Tools | Update `$msbuild` path on line 15 of [`scripts/build.ps1`](../scripts/build.ps1). |
 | Compiler/linker errors on `ddraw.h`, `dsound.h`, or `DxErr.lib` | Missing DirectX SDK (June 2010) | Install Microsoft DirectX SDK (June 2010) to `C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\`. |
-| A service exits unexpectedly | Runtime exception | Check `runtime/logs/<Service>.log` and the symbolicated stack trace in `runtime/<Service>/CrashDumps/*.crash.txt`. |
-| Garbled Korean comments or failed edits when contributing C++ code | Legacy `.cpp`/`.h` files saved as UTF-8 instead of CP949 | Edit legacy `src/GoonZuWorld/` and `src/DBManager/` files preserving **CP949 + CRLF** encoding. |
+| Server exits unexpectedly | Runtime exception | Check Server Manager logs and the symbolicated stack trace in `runtime/GameServer/CrashDumps/*.crash.txt`. |
+| Garbled Korean comments or failed edits when contributing C++ code | Legacy `.cpp`/`.h` files saved as UTF-8 instead of CP949 | Edit legacy `src/GoonZuWorld/` and `src/Libs/` files preserving **CP949 + CRLF** encoding. |
 
 ---
 
