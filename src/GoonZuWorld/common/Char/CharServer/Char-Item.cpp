@@ -4745,7 +4745,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 				cltValuesRange* pValuesRange = (cltValuesRange*)ItemUnique_7860_Values;
 
 				bool bSantaRacoon = false;
-				bool bKoinobory	= false;
 
 					// 크리스마스 이벤트때는 소환알 확률이 변경된다
 					if ( true == pclserver->pclEventTimeManager->InEventTime(TEXT("ChristmasEvent"), &pclserver->sTime) )
@@ -4764,23 +4763,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 						//pValuesRange = ItemUnique_7860_Values_Christmas;
 						//siCount = sizeof(ItemUnique_7860_Values_Christmas) / sizeof(cltUniqueRange);
 					}
-					// [영훈] 골든 위크때는 소환알 확률이 변경된다
-					else if ( true == pclserver->pclEventTimeManager->InEventTime(TEXT("GoldenWeekEvent"), &pclserver->sTime) )
-					{
-						SI16 siKoinoboryPercent = 0;
-						siKoinoboryPercent = rand() % 10;
-						// 1/10의 확률이니까 0이 나오면 이벤트 라쿤 등장
-						if ( 0 == siKoinoboryPercent )
-						{
-							bKoinobory = true;
-						}
-
-						cltValuesRange* pValuesRange = (cltValuesRange*)ItemUnique_7860_Values;
-						siCount = sizeof(ItemUnique_7860_Values) / sizeof(cltUniqueRange);
-
-						//pValuesRange = (cltValuesRange*)ItemUnique_7860_Values_GoldenWeek;
-						//siCount = sizeof(ItemUnique_7860_Values_GoldenWeek) / sizeof(cltUniqueRange);
-					}
 
 					// 산타라쿤, 코이노보리가 아닌 일반적인 몬스터 소트레벨 구간이 선택됐을때
 					cltValuesRange* pValues = GetValuesWithRange(pValuesRange, siCount, 100);
@@ -4797,12 +4779,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 						maxSort = 1002;   // 이벤트 라쿤 소트 레벨
 					}
 
-					// 코이노보리가 선택 됬을때
-					if( true == bKoinobory)
-					{
-						minSort = 1000;   // 코이노보리 소트 레벨
-						maxSort = 1001;   // 코이노보리 소트 레벨
-					}
 
 					SI32 ValidKindCnt = 0;
 					SI32 ValidKindArray[MAX_KINDINFO_NUMBER]= {0, };
