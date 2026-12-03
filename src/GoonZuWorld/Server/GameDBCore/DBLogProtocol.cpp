@@ -32,7 +32,9 @@ void DBLogProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *szU
 
 	m_odbc.Connect( "SQL Server", szDBIP, szDatabase, szUserID, szUserPW );
 
-	strcpy(m_szProcudure, szProcedure);
+	// m_szProcudure is char[40]; an over-long SP name from config used
+	// to overrun it. Bound the copy and keep it NUL-terminated.
+	StringCchCopyA(m_szProcudure, sizeof(m_szProcudure), szProcedure);
 
 	m_SF.CreateFactory( GetSessionManager(), 1, 5000 * 1000, 5000 * 1000 );
 	
@@ -46,7 +48,7 @@ void DBLogProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *szU
 BOOL DBLogProtocol::InitInProcess( GameDBCore::IDBReplySink *pSink, const char *szDBIP, const char *szDatabase, const char *szUserID, const char *szUserPW, const char *szProcedure )
 {
 	m_pReplySink = pSink;
-	strcpy( m_szProcudure, szProcedure ? szProcedure : "rsp_LogInsert" );
+	StringCchCopyA( m_szProcudure, sizeof(m_szProcudure), szProcedure ? szProcedure : "rsp_LogInsert" );
 	return m_odbc.Connect( "SQL Server", const_cast<char*>(szDBIP), const_cast<char*>(szDatabase), const_cast<char*>(szUserID), const_cast<char*>(szUserPW) );
 }
 
@@ -146,9 +148,11 @@ void DBLogProtocol::MessageProc()
 			CHAR szServerID[20];
 			CHAR szLoginTime[25];
 			CHAR szLogoutTime[25];
-			sprintf(szServerID, "GoonzuSpecial_%02d", pRecvMsg->siServerID);
-			sprintf(szLoginTime, "%d/%02d/%02d %02d:%02d:%02d.%03d", pRecvMsg->sTime_Login.wYear, pRecvMsg->sTime_Login.wMonth, pRecvMsg->sTime_Login.wDay, pRecvMsg->sTime_Login.wHour, pRecvMsg->sTime_Login.wMinute, pRecvMsg->sTime_Login.wSecond, pRecvMsg->sTime_Login.wMilliseconds);
-			sprintf(szLogoutTime, "%d/%02d/%02d %02d:%02d:%02d.%03d", pRecvMsg->sTime_LogOut.wYear, pRecvMsg->sTime_LogOut.wMonth, pRecvMsg->sTime_LogOut.wDay, pRecvMsg->sTime_LogOut.wHour, pRecvMsg->sTime_LogOut.wMinute, pRecvMsg->sTime_LogOut.wSecond, pRecvMsg->sTime_LogOut.wMilliseconds);
+			// siServerID is a full SI32 and "%02d" only means "at least two digits",
+			// so a large id overflowed the 20-byte buffer. Bounded formatting.
+			StringCchPrintfA(szServerID, sizeof(szServerID), "GoonzuSpecial_%02d", pRecvMsg->siServerID);
+			StringCchPrintfA(szLoginTime, sizeof(szLoginTime), "%04d/%02d/%02d %02d:%02d:%02d.%03d", pRecvMsg->sTime_Login.wYear, pRecvMsg->sTime_Login.wMonth, pRecvMsg->sTime_Login.wDay, pRecvMsg->sTime_Login.wHour, pRecvMsg->sTime_Login.wMinute, pRecvMsg->sTime_Login.wSecond, pRecvMsg->sTime_Login.wMilliseconds);
+			StringCchPrintfA(szLogoutTime, sizeof(szLogoutTime), "%04d/%02d/%02d %02d:%02d:%02d.%03d", pRecvMsg->sTime_LogOut.wYear, pRecvMsg->sTime_LogOut.wMonth, pRecvMsg->sTime_LogOut.wDay, pRecvMsg->sTime_LogOut.wHour, pRecvMsg->sTime_LogOut.wMinute, pRecvMsg->sTime_LogOut.wSecond, pRecvMsg->sTime_LogOut.wMilliseconds);
 			CHAR szPCRoomGrade[2];
 			szPCRoomGrade[0] = pRecvMsg->sPCRoomGrade;
 			szPCRoomGrade[1] = 0;
