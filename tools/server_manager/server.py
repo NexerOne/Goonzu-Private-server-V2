@@ -40,7 +40,11 @@ from .config import (
 from .box_manager import BoxDropManager
 from .content_manager import ContentVisibilityManager, MapEditorManager
 from .db_client import DbClient
-from .event_scheduler import EventScheduler
+from .event_scheduler import (
+    EventScheduler,
+    read_giant_raccoon_drop,
+    save_giant_raccoon_drop,
+)
 from .game_data import GameDataService
 from .gm_catalog import GM_COMMANDS
 from .item_editor import ItemStatEditor
@@ -56,7 +60,7 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-12-03-v13"  # v13: GM order result honoured; unreachable GM orders pruned
+MANAGER_BUILD = "2026-12-03-v14"  # v14: Giant Raccoon rewritten; world mob drop table editor
 
 DORMANCY_CATALOG: tuple[dict[str, Any], ...] = (
     # Welcome Boxes (SystemReward / SelectBox, 30d claim window)
@@ -373,6 +377,12 @@ def make_handler(ctx: ManagerContext):
                 self._send_json({"ok": True, **ctx.events.get_status(read_live_telemetry())})
                 return
 
+            if path == "/api/events/drops":
+                # Drop tables for the world mob events. The Giant Raccoon reads its own
+                # plain-text table; Dark Army mobs use the box tables.
+                self._send_json({"ok": True, "giant_raccoon": read_giant_raccoon_drop()})
+                return
+
             if path == "/api/game/items":
                 q = (qs.get("q") or [""])[0]
                 limit = int((qs.get("limit") or ["80"])[0] or 80)
@@ -671,6 +681,19 @@ def make_handler(ctx: ManagerContext):
                     self._send_json({"ok": False, "error": str(res)}, status=400)
                     return
                 self._send_json({"ok": True, **res})
+                return
+
+            if path == "/api/events/drops":
+                rows = body.get("giant_raccoon")
+                if not isinstance(rows, list):
+                    self._send_json({"ok": False, "error": "giant_raccoon must be a list of drop rows"}, status=400)
+                    return
+                ok, msg = save_giant_raccoon_drop(rows)
+                if not ok:
+                    self._send_json({"ok": False, "error": msg}, status=400)
+                    return
+                ctx.logs.append("Manager", f"Giant Raccoon drop table saved: {msg}", source="manager")
+                self._send_json({"ok": True, "message": msg, "giant_raccoon": read_giant_raccoon_drop()})
                 return
 
             if path == "/api/events/trigger":

@@ -244,6 +244,24 @@
 
           <div class="panel">
             <div class="panel-header">
+              <h2>Giant Raccoon</h2>
+              <span class="status-tag stopped" id="ev-giant_raccoon-badge">IDLE</span>
+            </div>
+            <p class="muted" id="ev-giant_raccoon-meta">Status: Inactive</p>
+            <p class="muted">Open-world mob. Takes 1 damage per hit; every hit rolls its drop table.</p>
+            <div class="form-row">
+              <label>Duration (minutes, 5-360)
+                <input type="number" id="ev-giant_raccoon-dur" value="30" min="5" max="360">
+              </label>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="ev-giant_raccoon-start">Start Giant Raccoon</button>
+              <button class="btn btn-danger btn-sm" id="ev-giant_raccoon-stop">End Event</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
               <h2>Bonus Hunting EXP</h2>
               <span class="status-tag stopped" id="ev-hunt_exp-badge">100%</span>
             </div>
@@ -336,12 +354,47 @@
                   <td><input type="time" id="sched-manu_exp-t2" value="20:00"></td>
                   <td><input type="time" id="sched-manu_exp-t3" value="00:00"></td>
                   <td><input type="number" id="sched-manu_exp-dur" value="60" min="5" max="360" class="num-sm"></td>
-                  <td><input type="number" id="sched-manu_exp-pct" value="200" min="110" max="300" class="num-sm"></td>
-                  <td class="muted" id="sched-manu_exp-next">--</td>
-                </tr>
+                  <td><input type="number" id="sched-manu_exp-pct" value="200" min="110" max="300" class="num-sm"></td>                <td class="muted" id="sched-manu_exp-next">--</td>
+              </tr>
+              <tr>
+                <td><strong>Giant Raccoon</strong></td>
+                <td><input type="checkbox" id="sched-giant_raccoon-enabled" checked></td>
+                <td><input type="time" id="sched-giant_raccoon-t1" value="12:00"></td>
+                <td><input type="time" id="sched-giant_raccoon-t2" value="18:00"></td>
+                <td><input type="time" id="sched-giant_raccoon-t3" value="22:00"></td>
+                <td><input type="number" id="sched-giant_raccoon-dur" value="30" min="5" max="360" class="num-sm"></td>
+                <td class="muted">-</td>
+                <td class="muted" id="sched-giant_raccoon-next">--</td>
+              </tr>
               </tbody>
             </table>
           </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>World Mob Drop Tables</h2>
+              <p class="muted">Chance per hit, out of 10000. Applies to the Giant Raccoon (1 damage per hit).
+                Dark Army mob drops are the box tables in Box Drops.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm" id="btn-drops-refresh">Refresh</button>
+              <button class="btn btn-primary btn-sm" id="btn-drops-add">Add Row</button>
+              <button class="btn btn-primary btn-sm" id="btn-drops-save">Save Drop Table</button>
+            </div>
+          </div>
+          <div class="table-wrap compact-table" style="max-height:220px;">
+            <table>
+              <thead>
+                <tr><th>Item Unique</th><th>Item</th><th>Chance /10000</th><th>Min</th><th>Max</th><th></th></tr>
+              </thead>
+              <tbody id="drops-body">
+                <tr><td colspan="6" class="empty-cell">Loading drop table...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" id="drops-summary">Total chance: --</p>
         </div>
 
         <div class="panel">

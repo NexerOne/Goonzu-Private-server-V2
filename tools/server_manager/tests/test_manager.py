@@ -503,7 +503,7 @@ class HttpServerSmokeTests(unittest.TestCase):
         # These three exist in neither dispatcher and were removed.
         for gone in ("/collection", "/title", "/reload_master"):
             self.assertNotIn(gone, cmds)
-        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-03-v13")
+        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-03-v14")
 
         orig_runtime = mgr_server.RUNTIME_DIR
         with tempfile.TemporaryDirectory() as td:
