@@ -4,7 +4,7 @@
 #include "Cityhall/Cityhall.h"
 #include "HiredNPCMgr/HiredNPCMgr.h"
 #include "NStructureDlg/Cityhall/NStructureMessageDlg.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Cityhall.h"
+#include "DBMsg-Cityhall.h"
 #include "../server/Event/ContributionEvent_Common/ContributionEvent_Common.h"
 
 //-------------------------------------------

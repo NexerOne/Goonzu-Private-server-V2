@@ -1,7 +1,7 @@
 #include "../../CommonLogic/CommonLogic.h"
 
 #include "TextMgr.h"
-#include "../../NLib/NTextManager.h"
+#include "NLib/NTextManager.h"
 
 extern cltCommonLogic* pclClient;
 

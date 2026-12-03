@@ -3,7 +3,7 @@
 
 #include "../../InterfaceMgr/DialogController.h"
 #include "../../common/Item/ItemCommon/ItemUnit.h"
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 
 /*

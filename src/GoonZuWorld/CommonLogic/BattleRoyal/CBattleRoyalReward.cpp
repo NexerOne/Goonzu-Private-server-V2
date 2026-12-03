@@ -1,7 +1,7 @@
 #include "./CBattleRoyalReward.h"
 #include "../common/Char/CharManager/CharManager.h"
 #include "../../Server/Server.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 
 CBattleRoyalReward::CBattleRoyalReward()
 {

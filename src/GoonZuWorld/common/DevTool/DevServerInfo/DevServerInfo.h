@@ -8,7 +8,7 @@
 #include <directives.h>
 
 #include <stdio.h>
-#include "../../NLib/NProfile.h"
+#include "NLib/NProfile.h"
 #include "DevTool\DevTool.h"
 
 class cltDevServerInfo : public cltDevTool{

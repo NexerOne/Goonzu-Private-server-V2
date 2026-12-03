@@ -18,19 +18,19 @@
 #include "msgType-Person.h"
 #include "MsgType-System.h"
 
-#include "../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 #ifdef _SERVER
 #include "Unified/UnifiedServerRuntime.h"
 #endif
-#include "..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
 
 #include "JwLib\IsCorrectID\IsCorrectID.h"
 
 #include "MsgRval-Define.h"
 
 //케릭터 삭제예정을위해 시스템 시간관련 추가.
-#include "../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_LOGIN(cltMsg* pclMsg, SI32 id)

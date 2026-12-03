@@ -312,9 +312,9 @@
 #include "Interface/DecreePasswdDlg/DecreePasswdDlg.h"
 
 // DB 메지시 
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../DBManager/GameDBManager_World/DBGameLogMsg.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-System.h"
+#include "DBGameLogMsg.h"
+#include "DBMsg-Person.h"
 
 #include "InterfaceMgr/InterfaceMgr.h"
 #include "InterfaceMgr/NMsgBoxDlg.h"
@@ -776,7 +776,7 @@ class CItemPeriodMgr;
 
 
 
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 extern cltCommonLogic* pclClient;
 extern	RECT				ScreenRect;							// 지도가 표시되는 영역 

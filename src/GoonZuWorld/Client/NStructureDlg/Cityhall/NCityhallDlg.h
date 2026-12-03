@@ -6,7 +6,7 @@
 
 #include "../StrBaseDlg/StrBaseDlg.h"
 #include "../../CommonLogic/Cityhall/Cityhall.h"
-#include "../../../../DBManager/GameDBManager_World/DBMsg-Cityhall.h"
+#include "DBMsg-Cityhall.h"
 #include "../../../Server/Empire/EmpireManager.h"
 
 

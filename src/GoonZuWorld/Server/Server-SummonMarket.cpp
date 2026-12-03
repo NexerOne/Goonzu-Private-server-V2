@@ -4,7 +4,7 @@
 #include "../Server/Minister/Minister-Izo.h"
 #include "..\Server\Server.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-SummonMarket.h"
+#include "DBMsg-SummonMarket.h"
 
 #include "MsgRval-Define.h"
 #include "..\CommonLogic\Msg\MsgType-SummonMarket.h"	

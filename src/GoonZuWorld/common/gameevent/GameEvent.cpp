@@ -16,8 +16,8 @@
 #include "Char/CharManager/CharManager.h"
 #include "Char/CharServer/Char-Server.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-item.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-item.h"
+#include "DBMsg-Person.h"
 
 extern cltCommonLogic* pclClient;
 

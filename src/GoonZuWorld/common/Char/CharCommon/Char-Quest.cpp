@@ -10,8 +10,8 @@
 #include "..\Client\Interface\DrawChat\DrawChatSurface.h"
 #include "..\Client\Interface\DrawChat\DrawChat.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 #include "..\Server\GameDBProcess\GameDBProcess.h"
 
 #include "../CommonLogic//Feast/Feast.h"

@@ -1,7 +1,7 @@
 #include "NamingQuest.h"
 
 #include "../../CommonLogic/CommonLogic.h"
-#include "../NLib/NDataLoader.h"
+#include "NLib/NDataLoader.h"
 #include "../../Lib/EtcTool/EtcTool.h"
 
 extern cltCommonLogic* pclClient;

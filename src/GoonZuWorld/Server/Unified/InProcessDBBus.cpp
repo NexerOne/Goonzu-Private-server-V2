@@ -1,8 +1,8 @@
 #include "InProcessDBBus.h"
 
-#include "../../../DBManager/GameDBManager_World/DBGameProtocol.h"
-#include "../../../DBManager/GameDBManager_World/DBGameProtocol2.h"
-#include "../../../DBManager/GameDBManager_World/DBLogProtocol.h"
+#include "DBGameProtocol.h"
+#include "DBGameProtocol2.h"
+#include "DBLogProtocol.h"
 
 #include <cstdio>
 #include <cstring>

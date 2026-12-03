@@ -4,9 +4,9 @@
 #ifndef _GAMEPROTOCOL_H
 #define _GAMEPROTOCOL_H
 
-#include "..\..\NetworkLib\ITZNetLib\ITZNetworkThread.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZPerson.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZListen.h"
+#include "ITZNetLib/ITZNetworkThread.h"
+#include "ITZNetLib/ITZPerson.h"
+#include "ITZNetLib/ITZListen.h"
 
 #include "Char\CharServer\Char-Server.h"
 

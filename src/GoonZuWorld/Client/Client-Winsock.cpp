@@ -1,14 +1,14 @@
 #include "Client.h"
 
-#include "..\..\NetworkLib\ITZNetLib\ITZNetworkThread.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZSessionFactory.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZSessionManager.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZSession.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZNetOverlapped.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZPerson.h"
+#include "ITZNetLib/ITZNetworkThread.h"
+#include "ITZNetLib/ITZSessionFactory.h"
+#include "ITZNetLib/ITZSessionManager.h"
+#include "ITZNetLib/ITZSession.h"
+#include "ITZNetLib/ITZNetOverlapped.h"
+#include "ITZNetLib/ITZPerson.h"
 
-#include "..\..\NetworkLib\ITZNetLib\ITZRecvBuffer.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZSendBuffer.h"
+#include "ITZNetLib/ITZRecvBuffer.h"
+#include "ITZNetLib/ITZSendBuffer.h"
 
 #include "..\Server\Gameprotocol\GameProtocol.h"
 
@@ -34,7 +34,7 @@
 #include "../Apex/gamecode.h"
 
 // LZF 압축
-#include "../../NetworkLib/ITZNetLib/NLZF.h"
+#include "ITZNetLib/NLZF.h"
 
 // 군주S는 FRONTSERVER PORT 가 11000 이다.
 	#define FRONTSERVER_PORT	5700

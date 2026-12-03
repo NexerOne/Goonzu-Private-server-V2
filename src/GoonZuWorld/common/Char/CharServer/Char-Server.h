@@ -9,7 +9,7 @@
 
 #include "../../Agriculture/Agriculture.h"
 
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 #define CHAT_INPUT_MIN_CLOCK	400				// 채팅 입력의 최소 간격. 
 

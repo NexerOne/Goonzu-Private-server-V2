@@ -7,8 +7,8 @@
 #include "Minister-Hozo.h"
 
 #include "..\..\CommonLogic\MsgRval-Define.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-System.h"
+#include "DBMsg.h"
+#include "DBMsg-System.h"
 #include "..\CommonLogic\MsgType-System.h"
 
 //-------------------------------------

@@ -8,19 +8,19 @@
 
 #include "..\..\Common\Map\Map.h"
 
-#include "..\../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 
 #include "..\Minister\Minister-Goonzu.h"
 #include "..\Minister\MinisterMgr.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Market.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg-Market.h"
+#include "DBMsg-Person.h"
 
 #include "MsgRval-Define.h"
 #include "DevTool/DevServerInfo/DevServerInfo.h"
 #include "../../CommonLogic/CommonLogic.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 #include "../../CommonLogic/Bank/Bank-Manager.h"
 
 signed short UserMoneyCapsule(__int64 Money)

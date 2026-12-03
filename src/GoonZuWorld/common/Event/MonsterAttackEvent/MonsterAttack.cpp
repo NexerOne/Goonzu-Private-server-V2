@@ -7,10 +7,10 @@
 #include "../CommonLogic/MsgType-Person.h"
 #include "../CommonLogic/Msg/MsgType-Village.h"
 
-#include "../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Village.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Village.h"
 #include "../common/Util/Util.h"
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 #include "../common/Event/event.h"
 

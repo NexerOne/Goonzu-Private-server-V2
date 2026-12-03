@@ -3,7 +3,7 @@
 
 #include <Directives.h>
 #include "CommonLogic.h"
-#include "../../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 #define MAX_FOREIGNMERCHANTNPC_NUM			30			// 교역 상인은 몇 명인가?
 #define MAX_FOREIGNMERCHANTNPC_NAME_LENGTH	64			// 교역 상인 이름 길이

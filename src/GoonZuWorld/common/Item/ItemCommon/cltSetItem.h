@@ -1,6 +1,6 @@
 #pragma once
 #include "Directives.h"
-#include "../../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 //#include "../../../common/Item/ItemCommon/cltSetItem.h"
 #include "../../../common/Item/ItemCommon/cltItem.h"
 

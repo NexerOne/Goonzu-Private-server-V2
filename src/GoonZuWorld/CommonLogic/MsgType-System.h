@@ -20,10 +20,10 @@
 
 #include "../../CommonLogic/WarRank/WarRank.h"
 
-#include "../../DBManager/GameDBManager_World/DBGameLogMsg.h"
+#include "DBGameLogMsg.h"
 
 #include "../../Client/ninterface/nchatbardlg/NChatBarDlg.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "DBMsg-System.h"
 
 #include "../Server/Event/GoonzuKingGuri/GoonzuKingGuri.h"
 

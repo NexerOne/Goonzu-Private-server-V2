@@ -5,7 +5,7 @@
 #include <CommonLogic.h>
 #include "MapManager.h"
 
-#include "../../../NLib/NTextManager.h"
+#include "NLib/NTextManager.h"
 
 #include "SmallMap\SmallMap.h"
 #include "MapTypeManager.h"
@@ -23,9 +23,9 @@
 #include "../../../Common/PartyMgr/PartyObj.h"
 #include "../../../Common/PartyMgr/PartyMgr.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-System.h"
 
 #include "../../NPCManager/NPC.h"
 

@@ -8,7 +8,7 @@
 #include <directives.h>
 
 #include "Char\CharCommon\Char-Common.h"
-#include "../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 #define MAX_NPC_KIND_PER_GROUP	5	// KKM 2007 / 08 / 22 NPC설정 파일에서 최대 5개	
 #define MAX_NPC_PER_GROUP		1000

@@ -6,8 +6,8 @@
 #include "..\Server\Server.h"
 #include "..\Server\Candidate\Candidate.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Cityhall.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
+#include "DBMsg-Cityhall.h"
+#include "DBMsg-Structure.h"
 #include "..\CommonLogic\MsgType-Structure.h"
 #include "..\CommonLogic\Msg\MsgType-Village.h"
 #include "..\CommonLogic\Msg\MsgType-Rank.h"

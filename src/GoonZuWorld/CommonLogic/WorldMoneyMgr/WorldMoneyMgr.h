@@ -3,7 +3,7 @@
 
 #include <Directives.h>
 
-#include "../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 #include <Stdio.h>
 
 #define MAX_WORLDMONEY_TRADELIST_NUM		500

@@ -1,6 +1,6 @@
 #include "PICAManagerCheck.h"
 #include "Directives.h"
-#include "../NLib/NDataTypes.h"
+#include "NLib/NDataTypes.h"
 
 cltPICAManagerCheck::cltPICAManagerCheck()
 {

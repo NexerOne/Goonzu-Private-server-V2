@@ -2,7 +2,7 @@
 #define _NSTOCKDLG_H
 
 #include "../StrBaseDlg/StrBaseDlg.h"
-#include "../NLib/NUpdateTimer.h"//주식공모시 5초 딜레이위한 헤더
+#include "NLib/NUpdateTimer.h"//주식공모시 5초 딜레이위한 헤더
 
 class CComboBox;
 

@@ -5,8 +5,8 @@
 #include "..\Server\Statistics\Statistics.h"
 #include "..\Common\Letter\Letter.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Feast.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-item.h"
+#include "DBMsg-Feast.h"
+#include "DBMsg-item.h"
 
 #include "Msg\MsgType-Feast.h"
 #include "MsgRval-Define.h"
@@ -14,7 +14,7 @@
 
 #include "PersonInfo.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Structure.h"
+#include "DBMsg-Structure.h"
 
 // 내자시에 신청자가 예약을 한다
 void cltServer::DoMsg_DBMSG_RESPONSE_FEAST_RESERVE(sPacketHeader* pPacket)

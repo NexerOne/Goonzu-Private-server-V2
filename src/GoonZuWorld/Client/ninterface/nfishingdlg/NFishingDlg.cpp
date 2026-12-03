@@ -29,7 +29,7 @@
 
 
 #include "../../../lib/WebHTML/WebHTML.h"
-#include "../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 //-----------------------------
 // Common

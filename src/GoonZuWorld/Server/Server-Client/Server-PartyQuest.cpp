@@ -3,7 +3,7 @@
 
 #include "../../common/Order/order.h"
 #include "../../common/JWLib/IsCorrectID/IsCorrectID.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
+#include "DBMsg.h"
 
 #include "MsgRval-Define.h"
 #include "MsgType-Person.h"

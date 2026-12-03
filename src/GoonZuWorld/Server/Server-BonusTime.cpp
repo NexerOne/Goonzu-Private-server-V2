@@ -23,7 +23,7 @@
 //---------------------------------
 // DBManager
 //---------------------------------
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 
 
 // 제조 보너스 타임 

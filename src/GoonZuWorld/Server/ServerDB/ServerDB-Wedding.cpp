@@ -5,9 +5,9 @@
 #include "../../CommonLogic/Marriage/MarriageManager.h"
 #include "../../CommonLogic/Marriage/WeddingManager.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Wedding.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg.h"
+#include "DBMsg-Wedding.h"
+#include "DBMsg-Item.h"
 
 #include "MsgRval-Define.h"
 #include "Msg/MsgType-Wedding.h"

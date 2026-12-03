@@ -10,8 +10,8 @@
 
 #include "MsgType-System.h"
 
-#include "../../Server/AuthServer/AuthMsg.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "AuthMsg.h"
+#include "DBMsg-Person.h"
 
 #include "MsgRval-Define.h"
 

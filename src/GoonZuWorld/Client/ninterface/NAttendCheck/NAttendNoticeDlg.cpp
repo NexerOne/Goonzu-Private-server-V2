@@ -8,7 +8,7 @@
 #include "../../InterfaceMgr/InterfaceFile.h"
 #include "../../InterfaceMgr/InterfaceImgMgr/InterfaceImgMgr.h"
 
-#include "../../NLib/NTCHARString.h"
+#include "NLib/NTCHARString.h"
 #include "../../CommonLogic/TextMgr/TextMgr.h"
 #include "../../Client/Client.h"
 

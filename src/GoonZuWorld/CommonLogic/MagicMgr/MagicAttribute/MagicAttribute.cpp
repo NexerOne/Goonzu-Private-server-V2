@@ -4,8 +4,8 @@
 
 #include "Char\CharManager\CharManager.h"
 
-#include "../NLib/NDataTypes.h"
-#include "../NLib/NDataLoader.h"
+#include "NLib/NDataTypes.h"
+#include "NLib/NDataLoader.h"
 
 extern cltCommonLogic* pclClient;
 

@@ -20,8 +20,8 @@
 
 #include "../../Client/Client.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 
 #include "../../../lib/HashTable/HashTable_IntInt.h"
 #include "../../../lib/HashTable/HashTable_StringInt.h"

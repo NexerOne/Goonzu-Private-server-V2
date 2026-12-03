@@ -16,11 +16,11 @@
 #include "../Server/Statistics/Statistics.h"
 
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-CityHall.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Stock.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Bank.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
+#include "DBMsg-CityHall.h"
+#include "DBMsg-Stock.h"
+#include "DBMsg-Bank.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Structure.h"
 
 #include "..\Common\StockDistributionMgr\StockDistributionMgr.h"
 

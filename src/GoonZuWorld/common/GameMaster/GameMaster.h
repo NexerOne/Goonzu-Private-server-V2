@@ -6,7 +6,7 @@
 
 #include <Directives.h>
 #include "../Item/ItemCommon/ItemUnit.h"
-#include "../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 #define MAX_GMINFO_NUMBER			200
 #define MAX_GM_ORDER_NAME_LENGTH	256

@@ -1,8 +1,8 @@
 #include "../Common/CommonHeader.h"
 #include "../Server/Server.h"
 #include "../Common/Letter/Letter.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-HorseMarket.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-HorseMarket.h"
+#include "DBMsg-Person.h"
 #include "Statistics/Statistics.h"
 //-------------------------------------
 // Common

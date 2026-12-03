@@ -10,7 +10,7 @@
 #include "..\..\Resource.h"
 
 #include "Market.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Market.h"
+#include "DBMsg-Market.h"
 
 //-------------------------------------
 // CommonLogic

@@ -1,7 +1,7 @@
 #ifndef _MSGTYPEGUILD_H
 #define _MSGTYPEGUILD_H
 
-#include "../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 #include "../CommonLogic/Guild/Guild.h"
 #include "../CommonLogic/Guild/GuildWar.h"

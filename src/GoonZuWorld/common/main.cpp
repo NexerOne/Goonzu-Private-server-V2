@@ -17,7 +17,7 @@
 #include "../Lib/WebHTML/WebHTML.h"
 #include "Main.h"
 #include "../Client/DLGPositionSave/DLGPositionSave.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 #include "../Client/MiniHomeUpdates/PopupCheck.h"
 
 #include <crtdbg.h>
@@ -27,7 +27,7 @@
 
 // BugTrap includes //////////////////////////////////////////////////////////////
 #include <process.h>
-#include "../../Common/CrashHandler.h"
+#include "Common/CrashHandler.h"
 #include <stdio.h>
 #include <tchar.h>
 #include <eh.h>                 // include set_terminate() declaration
@@ -37,7 +37,7 @@
 #include "../BugTrap/BugTrap.h"
 #endif
 
-#include "../NLib/NUpdateTimer.h"//딜레이위한 헤더
+#include "NLib/NUpdateTimer.h"//딜레이위한 헤더
 
 #if !defined(_SERVER) && !defined(_WIN64)
 // Link with one of BugTrap libraries.
@@ -48,7 +48,7 @@
 #endif
 #endif
 
-#include "../../NLib/NTech/sdk/nkcore/Include/NkCore.h"
+#include "NLib/NTech/sdk/nkcore/Include/NkCore.h"
 NkCoreInitImplement( NkStaticDataInitor, 0 );
 
 INT_PTR g_iLogHandle = -1;

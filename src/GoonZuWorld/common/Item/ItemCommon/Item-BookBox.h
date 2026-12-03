@@ -1,7 +1,7 @@
 #pragma once 
 
 #include "../../../Lib/Directives.h"
-#include "../../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 #define MAX_BOOK_NUM	30
 

@@ -3,21 +3,21 @@
 #include "../Common/CommonHeader.h"
 #include "../CommonLogic/CommonLogic.h"
 #include "../../Server/Server.h"
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 #include "../common/Char/CharServer/Char-Server.h"
 #include "../common/Char/CharManager/CharManager.h"
 #include "../common/Char/CharCommon/Char-Common.h"
 
 #include "../common/Event/event.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 #include "../../CommonLogic/MsgType-Person.h"
 #include "../../CommonLogic/MsgRval-Define.h"
 #include "MsgType-System.h"
 
 #include "GuildWar.h"
 #include "../CommonLogic/MsgType-Guild.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Guild.h"
+#include "DBMsg-Guild.h"
 
 #include "../Client/MarkManager/MarkManager.h"
 #include "../Server/ServerEvent/ServerEvent_Manager.h"

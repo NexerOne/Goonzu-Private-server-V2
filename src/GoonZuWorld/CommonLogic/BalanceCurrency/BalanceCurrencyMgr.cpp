@@ -4,7 +4,7 @@
 #include "../../CommonLogic/CommonLogic.h"
 #include "../../CommonLogic/MsgType-System.h"
 #include "../../CommonLogic/MsgRval-Define.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 #include "../../Lib/dxutil.h"
 #include "../../Server/Server.h"
 

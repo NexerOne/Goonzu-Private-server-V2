@@ -9,7 +9,7 @@
 #include <windowsx.h>
 
 #include "TSpr.h"
-#include "../../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 class HashStringInt;
 class cltFieldObjectManager;

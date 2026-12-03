@@ -1,7 +1,7 @@
 #pragma once 
-#include "../../NLib/NDataTypes.h"
+#include "NLib/NDataTypes.h"
 #include "Quest.h"
-#include "../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 
 #define NAMINGQUEST_TYPE_HUNT		1		// »ç³É

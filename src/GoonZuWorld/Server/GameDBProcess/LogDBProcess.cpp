@@ -5,7 +5,7 @@
 #include "ITZRecvBuffer.h"
 #include "ITZSendBuffer.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBGameLogMsg.h"
+#include "DBGameLogMsg.h"
 
 extern cltCommonLogic* pclClient;
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "UnifiedConfig.h"
-#include "../../../DBManager/GameDBManager_World/IDBTransport.h"
+#include "IDBTransport.h"
 
 #include <atomic>
 #include <condition_variable>

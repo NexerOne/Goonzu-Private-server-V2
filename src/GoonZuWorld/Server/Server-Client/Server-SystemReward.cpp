@@ -2,7 +2,7 @@
 
 #include "../Server/Server.h"
 #include "Char/CharManager/CharManager.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_SYSTEMREWARDLIST(cltMsg* pclMsg, SI32 id)
 {

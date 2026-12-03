@@ -4,8 +4,8 @@
 #include "../CommonLogic/Msg/MsgType-BattleRoyal.h"
 #include "../CommonLogic/MsgType-Person.h"
 #include "../Server/server.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
 
 CBattleRoyalGameMode::CBattleRoyalGameMode()
 {

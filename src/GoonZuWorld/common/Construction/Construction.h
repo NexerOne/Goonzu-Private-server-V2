@@ -3,7 +3,7 @@
 
 #include "../CommonHeader.h"
 
-#include "../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 class CConstruction
 {

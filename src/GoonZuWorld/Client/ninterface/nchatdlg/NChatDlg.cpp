@@ -38,7 +38,7 @@
 #include "../NResidentsDlg/NResidentsDlg.h"
 //#include "../../Interface/RichEditChatMgrDlg/RichEditChatMgrDlg.h"
 
-#include "../../../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 extern cltCommonLogic* pclClient;
 

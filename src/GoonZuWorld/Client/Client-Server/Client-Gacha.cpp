@@ -4,7 +4,7 @@
 #include "../Server/Server.h"
 
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Gacha.h"
+#include "DBMsg-Gacha.h"
 
 #include "../Server/GachaManager/GachaManager.h"
 #include "../Server/Gacha2Manager/Gacha2Manager.h"

@@ -1,9 +1,9 @@
 #include "Char\CharManager\CharManager.h"
 #include "..\Server\Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Empire.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-CityHall.h"
+#include "DBMsg.h"
+#include "DBMsg-Empire.h"
+#include "DBMsg-CityHall.h"
 
 #include "MsgRval-Define.h"
 #include "Msg\MsgType-Empire.h"

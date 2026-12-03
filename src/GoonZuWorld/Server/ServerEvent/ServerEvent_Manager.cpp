@@ -1,8 +1,8 @@
 #include "Char/CharManager/CharManager.h"
 #include "ServerEvent_Manager.h"
 #include "MsgType-System.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-item.h"
+#include "DBMsg-System.h"
+#include "DBMsg-item.h"
 
 extern cltCommonLogic* pclClient;
 

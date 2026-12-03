@@ -5,8 +5,8 @@
 #include "../Server/Server.h"
 
 
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Gacha.h"
+#include "DBMsg.h"
+#include "DBMsg-Gacha.h"
 
 #include "MsgRval-Define.h"
 

@@ -1,8 +1,8 @@
 #include ".\dormancyequipitemreward.h"
 
 #include "../CommonLogic/MsgRval-Define.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Person.h"
 #include "../../Server/Server.h"
 
 CDormancyEquipItemRewardServer::CDormancyEquipItemRewardServer(void) : CDormancyEquipItemReward()

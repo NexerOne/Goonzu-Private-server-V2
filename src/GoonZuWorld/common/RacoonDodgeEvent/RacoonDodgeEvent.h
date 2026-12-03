@@ -12,7 +12,7 @@
 #define _RACOONDODGEEVENT_H_
 
 #include "../common/CommonHeader.h"
-#include "../NLib/NUpdateTimer.h"	//5초 딜레이위한 헤더
+#include "NLib/NUpdateTimer.h"	//5초 딜레이위한 헤더
 
 #define MAX_RESERVER_NUM				40			// 최대 예약가능 한 숫자
 #define EVENT_START_NUM					5			// 이벤트시작 가능 숫자 

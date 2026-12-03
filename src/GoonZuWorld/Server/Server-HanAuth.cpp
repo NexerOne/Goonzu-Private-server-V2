@@ -7,9 +7,9 @@
 
 #include "Char\CharManager\CharManager.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-System.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-ItemMall.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-System.h"
+#include "DBMsg-ItemMall.h"
 
 extern cltCommonLogic* pclClient;
 

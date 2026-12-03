@@ -5,9 +5,9 @@
 #include "..\Common\CommonHeader.h"
 #include "..\Server\Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 
 //------------------------------------
 // CommonLogic

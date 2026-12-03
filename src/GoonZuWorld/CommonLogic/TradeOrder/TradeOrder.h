@@ -7,7 +7,7 @@
 #include <Directives.h>
 #include "../../Lib/EtcTool/EtcTool.h"
 
-#include "../../../NLib/NDataTypes.h"
+#include "NLib/NDataTypes.h"
 #include "../../common/Item/ItemCommon/ItemUnit.h"
 
 #define TRADEORDER_DATASIZE 16		// cltItem의 사이즈가 이 데이터 사이즈가 된다. 

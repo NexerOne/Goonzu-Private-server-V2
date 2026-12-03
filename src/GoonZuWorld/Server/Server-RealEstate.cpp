@@ -6,8 +6,8 @@
 #include "..\Server\Server.h"
 
 
-#include "../../Server/AuthServer/AuthMsg.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-House.h"
+#include "AuthMsg.h"
+#include "DBMsg-House.h"
 
 #include "..\CommonLogic\MsgType-RealEstate.h"
 

@@ -3,7 +3,7 @@
 #include "../server/server.h"
 #include "../Common/Char/CharManager/CharManager.h"
 #include "../CommonLogic/MsgType-Guild.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Guild.h"
+#include "DBMsg-Guild.h"
 
 extern cltCommonLogic* pclClient;
 

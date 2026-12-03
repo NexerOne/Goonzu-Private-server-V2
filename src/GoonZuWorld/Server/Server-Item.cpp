@@ -21,12 +21,12 @@
 #include "../Server/GachaManager/GachaManager.h"
 #include "../Server/ArtifactRestoreManager/ArtifactRestoreManager.h"
 #include "../Server/ServerBoxItem/ServerBoxItem.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-System.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Person.h"
 //데일리 퀘스트 3
-#include "../../../DBManager/GameDBManager_World/DBMsg-DailyQuest3.h"
+#include "DBMsg-DailyQuest3.h"
 
 #include "..\CommonLogic\MsgType-Item.h"
 #include "../CommonLogic/Msg/MsgType-DailyQuest3.h"

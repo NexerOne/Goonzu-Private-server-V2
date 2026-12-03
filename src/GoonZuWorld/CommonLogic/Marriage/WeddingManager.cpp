@@ -4,7 +4,7 @@
 #include "../CommonLogic/CommonLogic.h"
 #include "../CommonLogic/MsgRval-Define.h"
 
-#include "../DBManager/GameDBManager_World/DBMsg-Wedding.h"
+#include "DBMsg-Wedding.h"
 
 extern cltCommonLogic* pclClient;
 

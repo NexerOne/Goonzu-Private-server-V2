@@ -8,7 +8,7 @@
 
 #include "../../CommonLogic/MsgType-Person.h"
 
-#include "../NLib/NTCHARString.h"
+#include "NLib/NTCHARString.h"
 
 #include "../../Client/InterfaceMgr/InterfaceMgr.h"
 

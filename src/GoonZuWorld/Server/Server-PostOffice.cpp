@@ -5,10 +5,10 @@
 #include "Msg\MsgType-PostOffice.h"
 #include "MsgRval-Define.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-PostOffice.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h "
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
+#include "DBMsg-PostOffice.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Person.h "
+#include "DBMsg-Structure.h"
 
 //-------------------------------------
 // Common

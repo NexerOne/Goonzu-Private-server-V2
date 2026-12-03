@@ -15,9 +15,9 @@
 #include "MsgType-Person.h"
 #include "MsgRval-Define.h"
 
-#include "..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\DBManager\GameDBManager_World\DBMsg-System.h"
-#include "..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Person.h"
 #include "NDataLoader.h"
 
 #include "WarRank\WarRank.h"

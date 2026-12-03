@@ -4,7 +4,7 @@
 
 #include "Statistics.h"
 #include "../CommonLogic/CommonLogic.h"
-#include "../../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 extern cltCommonLogic* pclClient;
 

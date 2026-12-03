@@ -10,7 +10,7 @@
 #include "..\Server\Server.h"
 extern cltCommonLogic *pclClient;
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Stock.h"
+#include "DBMsg-Stock.h"
 
 #define MAX_STOCKDISTRIBUTIONMGR_OBJ_NUM		128
 

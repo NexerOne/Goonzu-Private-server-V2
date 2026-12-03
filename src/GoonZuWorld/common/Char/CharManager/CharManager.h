@@ -13,7 +13,7 @@ class cltStatistics;
 class cltStatisticsManager;
 class cltMonsterGroupManager;
 
-#include "../NetworkLib/ITZNetLib/itzbase.h"
+#include "ITZNetLib/itzbase.h"
 #include "../../../common/CommonHeader.h"
 
 

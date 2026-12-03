@@ -19,9 +19,9 @@
 //--------------------------------------
 // DBManager
 //--------------------------------------
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Summon.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Summon.h"
 
 extern cltCommonLogic* pclClient;
 

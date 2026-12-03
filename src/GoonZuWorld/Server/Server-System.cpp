@@ -23,14 +23,14 @@
 #include "Skill\Skill-Manager.h"
 #include "Char\CharManager\CharManager.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Person.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Structure.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-CityHall.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-ItemMall.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-CityHall.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-ItemMall.h"
 
 #include "../Client/Interface/NPC1/NPCTradeBaseInfo.h"
 

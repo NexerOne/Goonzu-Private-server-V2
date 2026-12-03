@@ -9,9 +9,9 @@
 //-----------------------------------------
 #include "../Server/Statistics/Statistics.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Hunt.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Hunt.h"
 
 #include "..\Common\Order\Order.h"
 #include "..\CommonLogic\Hunt\Hunt.h"

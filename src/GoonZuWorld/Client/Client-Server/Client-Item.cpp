@@ -40,7 +40,7 @@
 
 #include "../ninterface/nnpcrepairdlg/NNewNPCRepair.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 
 //-------------------------------------
 // Common

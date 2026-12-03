@@ -6,9 +6,9 @@
 
 #include "..\..\Server\Rank\Rank.h"
 #include "..\..\Client\Client.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Land.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Mine.h"
+#include "DBMsg.h"
+#include "DBMsg-Land.h"
+#include "DBMsg-Mine.h"
 #include "..\Father\Father.h"
 #include "Map\FieldObject\FieldObject.h"
 #include "../Client/NStructureDlg/summonmarket/NSummonMarketDlg.h"

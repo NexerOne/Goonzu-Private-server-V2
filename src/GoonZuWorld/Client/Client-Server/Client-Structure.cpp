@@ -18,7 +18,7 @@
 #include "Father/Father.h"
 #include "School/School.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 
 #include "../Interface/ErrorMsgDlg/ErrorMsgDlg.h"
 #include "../Interface/SoundOnOffDlg/SoundOnOffDlg.h"

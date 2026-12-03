@@ -1,7 +1,7 @@
 #ifndef _MSGTYPEWORLDMONEY_H
 #define _MSGTYPEWORLDMONEY_H
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-WorldMoney.h"
+#include "DBMsg-WorldMoney.h"
 #include "../../CommonLogic/WorldMoneyMgr/WorldMoneyMgr.h"
 
 //-------------------------------------------

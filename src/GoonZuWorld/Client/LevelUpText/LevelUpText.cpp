@@ -1,7 +1,7 @@
 #include "LevelUpText.h"
-#include "../../../NLib/NDataLoader.h"
-#include "../../../NLib/NFile.h"
-#include "../../../NLib/NUtil.h"
+#include "NLib/NDataLoader.h"
+#include "NLib/NFile.h"
+#include "NLib/NUtil.h"
 #include "../../CommonLogic/CommonLogic.h"
 
 extern cltCommonLogic* pclClient;

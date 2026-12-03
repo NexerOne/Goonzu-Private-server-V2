@@ -12,7 +12,7 @@
 
 extern cltCommonLogic* pclClient;
 
-#include "../NLib/NTCHARString.h"
+#include "NLib/NTCHARString.h"
 
 #include "../../Client/InterfaceMgr/InterfaceMgr.h"
 

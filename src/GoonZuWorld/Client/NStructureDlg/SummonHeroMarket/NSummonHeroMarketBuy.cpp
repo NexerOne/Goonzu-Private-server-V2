@@ -1,6 +1,6 @@
 #include "..\..\Server\Server.h"
 #include "Char\CharManager\CharManager.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Market.h"
+#include "DBMsg-Market.h"
 #include "MsgRval-Define.h"
 #include "../../CommonLogic/MsgType-Structure.h"
 #include "../../CommonLogic/Msg/MsgType-SummonHeroMarket.h"

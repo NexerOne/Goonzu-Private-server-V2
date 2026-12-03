@@ -14,10 +14,10 @@
 
 #include "../../Client/Music/Music.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Village.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Village.h"
 
 #include <MsgType-Person.h>
 

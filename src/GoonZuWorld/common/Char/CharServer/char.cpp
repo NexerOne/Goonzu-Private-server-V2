@@ -25,25 +25,25 @@
 #include "../../Order/Order.h"
 #include "../CharManager/CharManager.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Summon.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-DailyQuest.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-DailyQuest2.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Summon.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-DailyQuest.h"
+#include "DBMsg-DailyQuest2.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-DailyQuest3.h"
+#include "DBMsg-DailyQuest3.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-ItemMall.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Village.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-PostOffice.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Agriculture.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Guild.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Cityhall.h"
+#include "DBMsg-ItemMall.h"
+#include "DBMsg-Village.h"
+#include "DBMsg-PostOffice.h"
+#include "DBMsg-Agriculture.h"
+#include "DBMsg-Guild.h"
+#include "DBMsg-Cityhall.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Summon.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-SoulGuard.h"
+#include "DBMsg-Summon.h"
+#include "DBMsg-System.h"
+#include "DBMsg-SoulGuard.h"
 
 #include "../CommonLogic/MsgType-System.h"
 #include "../CommonLogic/MsgType-Person.h"
@@ -66,7 +66,7 @@
 #include "../../CommonLogic/MagicMgr/MagicMgr.h"
 #include "../../CommonLogic/MsgRval-Define.h."
 
-#include "../../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 // NUtil.cpp에 선언된 변수
 extern UI64	uiSec; // 시간 계산을 위한 기준 변수
 

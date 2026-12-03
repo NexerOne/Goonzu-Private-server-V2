@@ -6,7 +6,7 @@
 #define _ITEMUNIT_H
 
 #include "../../../Lib/Directives.h"
-#include "../../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 #include "../../GoonZuWorld/common/Skill/Skill.h"
 
 #include "../../../GMSystem/GMSectionData.h"

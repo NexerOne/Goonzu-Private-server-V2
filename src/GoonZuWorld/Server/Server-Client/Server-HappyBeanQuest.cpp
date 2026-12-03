@@ -6,7 +6,7 @@
 
 #include "Char/CharManager/CharManager.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 
 //KHY - 0822 - ÇØÇÇºó Äù½ºÆ® Ãß°¡.
 void cltServer::DoMsg_GAMEMSG_REQUEST_HAPPYBEANQUEST_START(cltMsg* clMsg, SI32 id)

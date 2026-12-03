@@ -38,9 +38,9 @@
 
 
 // 네트워크용 헤더. 
-#include "..\..\NetworkLib\ITZNetLib\ITZNetworkThread.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZPerson.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZListen.h"
+#include "ITZNetLib/ITZNetworkThread.h"
+#include "ITZNetLib/ITZPerson.h"
+#include "ITZNetLib/ITZListen.h"
 
 // 조합형 캐릭터용 헤더. 
 #include "../../Char\CCD\BaseDefinition.h"
@@ -57,8 +57,8 @@
 #include "../../../CommonLogic/Collection/CollectionManager.h"
 
 //시간비교를위해서 추가. 삭제예정을 위해 추가
-#include "../NLib/NUtil.h"
-#include "../../../../NLib/NTech/sdk/nkcore/Include/NkList.h"
+#include "NLib/NUtil.h"
+#include "NLib/NTech/sdk/nkcore/Include/NkList.h"
 
 //----------------------------
 // 캐릭터 이동 리턴값. 

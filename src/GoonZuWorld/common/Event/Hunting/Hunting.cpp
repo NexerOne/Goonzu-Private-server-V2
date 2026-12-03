@@ -20,8 +20,8 @@
 #include "..\..\Server\Server.h"
 #include "..\..\Server\Statistics\Statistics.h"
 
-#include "..\DBManager\GameDBManager_World\DBMsg-Village.h"
-#include "..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg-Village.h"
+#include "DBMsg-Item.h"
 
 #include "../common/Event/event.h"
 

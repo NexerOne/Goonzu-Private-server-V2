@@ -8,7 +8,7 @@
 
 #include <stdio.h>
 #include "ParametaBox.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 #include "Char/CharManager/CharManager.h"
 
 #include "..\..\..\GoonZuWorld\CommonLogic\Cityhall\Cityhall.h"

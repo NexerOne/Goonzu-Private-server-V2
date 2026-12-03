@@ -1,8 +1,8 @@
 #pragma once
 
 #include "../CommonLogic.h"
-#include "../../NLib/NTech/sdk/nkcore/Include/NkVector.h"
-#include "../../NLib/NTech/sdk/nkcore/Include/NkRbTreeMap.h"
+#include "NLib/NTech/sdk/nkcore/Include/NkVector.h"
+#include "NLib/NTech/sdk/nkcore/Include/NkRbTreeMap.h"
 #include <map>
 #include <utility>
 

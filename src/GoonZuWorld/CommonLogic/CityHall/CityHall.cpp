@@ -19,8 +19,8 @@
 #include "..\..\CommonLogic\Hunt\Hunt.h"
 #include "..\..\CommonLogic\PostOffice\PostOffice.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-CityHall.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-CityHall.h"
 
 #include "..\..\Server\Time\MyTime.h"
 #include "..\..\Server\Server.h"

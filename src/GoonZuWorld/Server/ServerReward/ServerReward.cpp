@@ -4,8 +4,8 @@
 #include "../../CommonLogic/MsgRval-Define.h"
 #include "../../common/Char/CharManager/CharManager.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 
 #include "../../Lib/dxutil.h"
 

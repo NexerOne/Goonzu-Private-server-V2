@@ -2,7 +2,7 @@
 #pragma once
 
 #include "../../InterfaceMgr/DialogController.h"
-#include "../../../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 /*
 ,PCROOM_DISPLAY_DLG_BUTTON_OPEN

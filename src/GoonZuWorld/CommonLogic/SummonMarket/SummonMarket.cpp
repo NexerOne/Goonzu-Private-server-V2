@@ -10,7 +10,7 @@
 #include "../CityHall/TaxpaymentListDlg.h"
 #include "../Server/Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-SummonMarket.h"
+#include "DBMsg-SummonMarket.h"
 #include "..\..\Client\Music\Music.h"
 
 extern cltCommonLogic* pclClient;

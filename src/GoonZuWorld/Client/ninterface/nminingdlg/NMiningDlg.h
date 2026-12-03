@@ -3,7 +3,7 @@
 
 #include <Directives.h>
 #include "../../InterfaceMgr/DialogController.h"
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 #define MAX_MINE_NUMBER	20
 #define MAX_MINE_NAME_LENGTH	60

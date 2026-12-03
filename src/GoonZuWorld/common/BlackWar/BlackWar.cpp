@@ -17,12 +17,12 @@
 #include "../../Client/Music/Music.h"
 #include "../../Client/Interface/SoundOnOffDlg/SoundOnOffDlg.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Village.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Structure.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Cityhall.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Village.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-Cityhall.h"
 #include "..\CommonLogic\Msg\MsgType-Village.h"
 
 #include <MsgType-Person.h>

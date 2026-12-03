@@ -14,9 +14,9 @@
 #include "MsgRval-Define.h"
 #include "MsgType-Person.h"
 #include "Msg/MsgType-Summon.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Summon.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Summon.h"
 #include "Statistics/Statistics.h"
 
 #include "Minister/MinisterBase.h"

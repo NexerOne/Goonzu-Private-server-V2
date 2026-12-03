@@ -6,7 +6,7 @@
 #include "ITZNetIOCP.h"
 #include "ITZPerson.h"
 
-#include "../../Server/FrontServer/FrontMsg.h"
+#include "FrontMsg.h"
 
 
 #define BILL_HEARTBEAT_INTERVAL	5000							// 빌 서버로 보내는 허트비트 주기 (3초)

@@ -22,22 +22,22 @@
 
 #include "Char\CharManager\CharManager.h"
 
-#include "..\..\..\Server\AuthServer\AuthMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-System.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Market.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Vote.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Stock.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Summon.h"
-#include "..\..\DBManager\GameDBManager_World\DBGameLogMsg.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-IPGClient.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Guild.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Cityhall.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-PostOffice.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Village.h"
+#include "AuthMsg.h"
+#include "DBMsg.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Market.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Vote.h"
+#include "DBMsg-Stock.h"
+#include "DBMsg-Summon.h"
+#include "DBGameLogMsg.h"
+#include "DBMsg-IPGClient.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-Guild.h"
+#include "DBMsg-Cityhall.h"
+#include "DBMsg-PostOffice.h"
+#include "DBMsg-Village.h"
 
 #include "../CommonLogic/Msg/MsgType-Village.h"
 
@@ -58,7 +58,7 @@
 
 #include "Minister/MinisterMgr.h"
 
-#include "../../AdminSystem/MasterServer/MasterMsg.h"
+#include "MasterMsg.h"
 
 #include "../CommonLogic/Msg/MsgType-AutoMacro.h"
 #include "GachaManager/GachaManager.h"

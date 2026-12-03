@@ -18,7 +18,7 @@
 #include "../NDailyQuest2/NDailyQuest2SelectDlg.h"
 #include "../NDailyQuest3/NDailyQuest3SelectDlg.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 
 #include "../CommonLogic/Msg/MsgType-ItemMall.h"
 #include "../CommonLogic/msg/MsgType-Quest.h"

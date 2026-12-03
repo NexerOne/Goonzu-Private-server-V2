@@ -45,7 +45,7 @@
 //----------------------------
 // DBManager
 //----------------------------
-#include "../../../../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "DBMsg-System.h"
 
 #include "../../InterfaceMgr/interface/Static.h"
 #include "../../InterfaceMgr/Interface/Button.h"

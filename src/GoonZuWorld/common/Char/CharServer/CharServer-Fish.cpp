@@ -11,9 +11,9 @@
 #include "Util\Util.h"
 #include "Skill\Skill-Manager.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Fishing.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Fishing.h"
 #include <MsgType-Person.h>
 #include <MsgType-Item.h>
 #include <MsgType-System.h>

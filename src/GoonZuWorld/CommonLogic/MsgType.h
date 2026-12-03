@@ -4,7 +4,7 @@
 #ifndef _MSGTYPE_H
 #define _MSGTYPE_H
 
-#include "../NetworkLib/ITZNetLib/ITZBase.h"
+#include "ITZNetLib/ITZBase.h"
 #include "../../CommonLogic/Market/Market.h"
 
 // 패킷 데이터를 보낸때 사용하려고 ㅋ

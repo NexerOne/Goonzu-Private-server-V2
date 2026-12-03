@@ -58,7 +58,7 @@
     <ClCompile>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;GOONZU;_ENGLISH;USE_MINIDUMP;_SAFE_MEMORY;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>.;../NLib;./Client;./Server;./Common;./CommonLogic;./Lib;./Lib/Graphic;../NetworkLib/ITZNetLib;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;./Client;./Server;./Server/GameDBCore;./Server/Protocols;./Common;./CommonLogic;./Lib;./Lib/Graphic;../Libs;../Libs/NLib;../Libs/ITZNetLib;../Libs/RichODBC/ODBC;../Libs/Common;../Libs/Unzip;../Libs/NStatistics;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>GoonZuPCH.h</PrecompiledHeaderFile>
@@ -79,7 +79,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>DebugFastLink</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>./LIB/SCREENSHOT;./Lib/Sound;./Lib/NLua/lib;./BugTrap;../PATCH;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>./LIB/SCREENSHOT;./Lib/Sound;./Lib/NLua/lib;./BugTrap;../Libs/Unzip;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>ijl15.lib;Advapi32.lib;Oleaut32.lib;ddraw.lib;dsound.lib;dxguid.lib;ws2_32.lib;DxErr.lib;comCtl32.lib;winmm.lib;Comdlg32.lib;Wininet.lib;netapi32.lib;Dbghelp.lib;legacy_stdio_definitions.lib;quartz.lib;strmiids.lib;imm32.lib;iphlpapi.lib;ALut.lib;ogg_static.lib;OpenAL32.lib;vorbis_static.lib;vorbisfile_static.lib;BugTrap.lib;zlibstat.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
@@ -90,7 +90,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <PreprocessorDefinitions>WIN32;NDEBUG;ENGLISHNDEBUG;_WINDOWS;GOONZU;_ENGLISH;USE_MINIDUMP;_SAFE_MEMORY;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>.;../NLib;./Client;./Server;./Common;./CommonLogic;./Lib;./Lib/Graphic;../NetworkLib/ITZNetLib;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;./Client;./Server;./Server/GameDBCore;./Server/Protocols;./Common;./CommonLogic;./Lib;./Lib/Graphic;../Libs;../Libs/NLib;../Libs/ITZNetLib;../Libs/RichODBC/ODBC;../Libs/Common;../Libs/Unzip;../Libs/NStatistics;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>GoonZuPCH.h</PrecompiledHeaderFile>
@@ -111,7 +111,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>./LIB/SCREENSHOT;./Lib/Sound;./Lib/NLua/lib;./BugTrap;../PATCH;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>./LIB/SCREENSHOT;./Lib/Sound;./Lib/NLua/lib;./BugTrap;../Libs/Unzip;C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>ijl15.lib;Advapi32.lib;Oleaut32.lib;ddraw.lib;dsound.lib;dxguid.lib;ws2_32.lib;DxErr.lib;comCtl32.lib;winmm.lib;Comdlg32.lib;Wininet.lib;netapi32.lib;Dbghelp.lib;legacy_stdio_definitions.lib;quartz.lib;strmiids.lib;imm32.lib;iphlpapi.lib;ALut.lib;ogg_static.lib;OpenAL32.lib;vorbis_static.lib;vorbisfile_static.lib;BugTrap.lib;zlibstat.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>LIBC.lib;LIBCD.lib;LIBCMT.lib;LIBCMTD.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
@@ -128,7 +128,7 @@
     <ClCompile Include="common\main.cpp">
       <IncludeInUnityFile>false</IncludeInUnityFile>
     </ClCompile>
-    <ClCompile Include="..\Common\CrashHandler.cpp" />
+    <ClCompile Include="..\Libs\Common\CrashHandler.cpp" />
     <ClCompile Include="common\mainfunction.cpp" />
     <ClCompile Include="common\mouse.cpp" />
     <ClCompile Include="common\movemark.cpp" />
@@ -1298,26 +1298,26 @@
     <ClCompile Include="CommonLogic\ValentineEvent\ValentineStore.cpp" />
     <ClCompile Include="CommonLogic\BoxItemMgr\BoxItemMgr.cpp" />
     <ClCompile Include="CommonLogic\HuntQuestItemMgr\HuntQuestItemMgr.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZButton2.cpp" />
-    <ClCompile Include="..\networklib\itznetlib\ITZCell.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZEncrypt.cpp" />
-    <ClCompile Include="..\NetworkLib\ITZNetLib\ITZHttpConnect.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZListen.cpp" />
-    <ClCompile Include="..\networklib\itznetlib\ITZMap.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZNetIOCP.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZNetOverlapped.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZNetworkThread.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZPerson.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZQList.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZRecvBuffer.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZSendBuffer.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZServer.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZSession.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZSessionManager.cpp" />
-    <ClCompile Include="..\NetworkLib\itznetlib\ITZWinApp.cpp" />
-    <ClCompile Include="..\networklib\itznetlib\ITZWorld.cpp" />
-    <ClCompile Include="..\NetworkLib\ITZNetLib\NLZF.cpp" />
-    <ClCompile Include="..\Server\FrontServer\WorldList.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZButton2.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZCell.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZEncrypt.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZHttpConnect.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZListen.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZMap.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZNetIOCP.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZNetOverlapped.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZNetworkThread.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZPerson.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZQList.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZRecvBuffer.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZSendBuffer.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZServer.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZSession.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZSessionManager.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZWinApp.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\ITZWorld.cpp" />
+    <ClCompile Include="..\Libs\ITZNetLib\NLZF.cpp" />
+    <ClCompile Include="Server\Protocols\WorldList.cpp" />
     <ClCompile Include="mapEdit\MapEdit-CustomCollision.cpp" />
     <ClCompile Include="mapEdit\MapEdit-DeleteUnique.cpp" />
     <ClCompile Include="mapedit\MapEdit-GeoInfo.cpp" />
@@ -1325,38 +1325,38 @@
     <ClCompile Include="mapEdit\MapEdit-SelectTerrain.Cpp" />
     <ClCompile Include="mapEdit\mapedit.cpp" />
     <ClCompile Include="mapEdit\MapEdit_Draw\MapEdit_Draw.cpp" />
-    <ClCompile Include="..\NetworkLib\ITZNetLib\libLZF\lzf_c.c">
+    <ClCompile Include="..\Libs\ITZNetLib\libLZF\lzf_c.c">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <ForcedIncludeFiles></ForcedIncludeFiles>
       <IncludeInUnityFile>false</IncludeInUnityFile>
     </ClCompile>
-    <ClCompile Include="..\NetworkLib\ITZNetLib\libLZF\lzf_d.c">
+    <ClCompile Include="..\Libs\ITZNetLib\libLZF\lzf_d.c">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <ForcedIncludeFiles></ForcedIncludeFiles>
       <IncludeInUnityFile>false</IncludeInUnityFile>
     </ClCompile>
-    <ClCompile Include="..\NLib\NApplicationDirectory.cpp" />
-    <ClCompile Include="..\NLib\NBuffer.cpp" />
-    <ClCompile Include="..\NLib\NDataLoader.cpp" />
-    <ClCompile Include="..\NLib\NDataTypes.cpp" />
-    <ClCompile Include="..\NLib\NDate.cpp" />
-    <ClCompile Include="..\NLib\NDIB.cpp" />
-    <ClCompile Include="..\NLib\NDraw.cpp" />
-    <ClCompile Include="..\NLib\NDraw_PutSpr16T.cpp" />
-    <ClCompile Include="..\NLib\NFile.cpp" />
-    <ClCompile Include="..\NLib\NLogFile.cpp" />
-    <ClCompile Include="..\NLib\NLua.cpp" />
-    <ClCompile Include="..\NLib\NMsgShareBuffer.cpp" />
-    <ClCompile Include="..\NLib\NPathString.cpp" />
-    <ClCompile Include="..\NLib\NProfile.cpp" />
-    <ClCompile Include="..\NLib\NSpr.cpp" />
-    <ClCompile Include="..\NLib\NTCHARString.cpp" />
-    <ClCompile Include="..\NLib\NTextManager.cpp" />
-    <ClCompile Include="..\NLib\NTimer.cpp" />
-    <ClCompile Include="..\NLib\NUtil.cpp" />
-    <ClCompile Include="..\NLib\NVirtualArray.cpp" />
-    <ClCompile Include="..\NLib\NVirtualBuffer.cpp" />
-    <ClCompile Include="..\NLib\TSpr.cpp" />
+    <ClCompile Include="..\Libs\NLib\NApplicationDirectory.cpp" />
+    <ClCompile Include="..\Libs\NLib\NBuffer.cpp" />
+    <ClCompile Include="..\Libs\NLib\NDataLoader.cpp" />
+    <ClCompile Include="..\Libs\NLib\NDataTypes.cpp" />
+    <ClCompile Include="..\Libs\NLib\NDate.cpp" />
+    <ClCompile Include="..\Libs\NLib\NDIB.cpp" />
+    <ClCompile Include="..\Libs\NLib\NDraw.cpp" />
+    <ClCompile Include="..\Libs\NLib\NDraw_PutSpr16T.cpp" />
+    <ClCompile Include="..\Libs\NLib\NFile.cpp" />
+    <ClCompile Include="..\Libs\NLib\NLogFile.cpp" />
+    <ClCompile Include="..\Libs\NLib\NLua.cpp" />
+    <ClCompile Include="..\Libs\NLib\NMsgShareBuffer.cpp" />
+    <ClCompile Include="..\Libs\NLib\NPathString.cpp" />
+    <ClCompile Include="..\Libs\NLib\NProfile.cpp" />
+    <ClCompile Include="..\Libs\NLib\NSpr.cpp" />
+    <ClCompile Include="..\Libs\NLib\NTCHARString.cpp" />
+    <ClCompile Include="..\Libs\NLib\NTextManager.cpp" />
+    <ClCompile Include="..\Libs\NLib\NTimer.cpp" />
+    <ClCompile Include="..\Libs\NLib\NUtil.cpp" />
+    <ClCompile Include="..\Libs\NLib\NVirtualArray.cpp" />
+    <ClCompile Include="..\Libs\NLib\NVirtualBuffer.cpp" />
+    <ClCompile Include="..\Libs\NLib\TSpr.cpp" />
     <ClCompile Include="Client\Client-Server\Client-Agriculture.cpp" />
     <ClCompile Include="Client\Client-Server\Client-AutoMacro.cpp" />
     <ClCompile Include="Client\Client-Server\Client-BattleRoyal.cpp" />
@@ -2447,7 +2447,7 @@
     <ClInclude Include="CommonLogic\BattleRoyal\CBattleRoyalStadium.h" />
     <ClInclude Include="CommonLogic\BattleRoyal\CGrandMabriumBattleRoyalStadium.h" />
     <ClInclude Include="CommonLogic\BattleRoyal\CMabriumBattleRoyalStadium.h" />
-    <ClInclude Include="..\Server\AuthServer\AuthMsg.h" />
+    <ClInclude Include="Server\Protocols\AuthMsg.h" />
     <ClInclude Include="Server\IDNumTable.h" />
     <ClInclude Include="Server\Server.h" />
     <ClInclude Include="Server\Rank\Rank.h" />
@@ -2455,13 +2455,13 @@
     <ClInclude Include="server\Time\mytime.h" />
     <ClInclude Include="Server\GameProtocol\GameProtocol.h" />
     <ClInclude Include="Server\FrontAuthProcess\FrontAuthProcess.h" />
-    <ClInclude Include="..\Server\FrontServer\FrontMsg.h" />
+    <ClInclude Include="Server\Protocols\FrontMsg.h" />
     <ClInclude Include="Server\GameDBProcess\GameDBProcess.h" />
     <ClInclude Include="Server\GameDBProcess\GameDBProcess2.h" />
     <ClInclude Include="Server\GameDBProcess\LogDBProcess.h" />
     <ClInclude Include="Server\AgentProcess\AgentProcess.h" />
-    <ClInclude Include="..\AdminSystem\MasterServer\MasterMsg.h" />
-    <ClInclude Include="..\AdminSystem\MasterServer\ServerInfo.h" />
+    <ClInclude Include="Server\Protocols\MasterMsg.h" />
+    <ClInclude Include="Server\Protocols\ServerInfo.h" />
     <ClInclude Include="server\ServerMap\ServerMap.h" />
     <ClInclude Include="Server\ItemList\ItemList.h" />
     <ClInclude Include="Server\Notice\Notice.h" />
@@ -2477,7 +2477,7 @@
     <ClInclude Include="Server\Statistics\Statistics.h" />
     <ClInclude Include="Server\Statistics\MoneyStatistics\MoneyStatistics.h" />
     <ClInclude Include="Server\BillProcess\BillProcess.h" />
-    <ClInclude Include="..\NBillServer\NBillMsg.h" />
+    <ClInclude Include="Server\Protocols\NBillMsg.h" />
     <ClInclude Include="Server\IPToCountry\IPToCountry.h" />
     <ClInclude Include="Server\NTradeServerProcess\NTradeServerProcess.h" />
     <ClInclude Include="Server\NTradeServerProcess\TradeServerMsg.h" />
@@ -2517,64 +2517,64 @@
     <ClInclude Include="CommonLogic\ValentineEvent\ValentineStore.h" />
     <ClInclude Include="CommonLogic\BoxItemMgr\BoxItemMgr.h" />
     <ClInclude Include="CommonLogic\HuntQuestItemMgr\HuntQuestItemMgr.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\itzbase.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZButton2.h" />
-    <ClInclude Include="..\networklib\itznetlib\ITZCell.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZEncrypt.h" />
-    <ClInclude Include="..\NetworkLib\ITZNetLib\ITZHttpConnect.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZList.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZListen.h" />
-    <ClInclude Include="..\networklib\itznetlib\ITZMap.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZNetIOCP.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZNetOverlapped.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZNetwork.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZNetworkThread.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZObject.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZPerson.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZQList.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZQueue.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZRecvBuffer.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZSendBuffer.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZServer.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZSession.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZSessionFactory.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZSessionManager.h" />
-    <ClInclude Include="..\NetworkLib\itznetlib\ITZWinApp.h" />
-    <ClInclude Include="..\networklib\itznetlib\ITZWorld.h" />
-    <ClInclude Include="..\NetworkLib\ITZNetLib\NLZF.h" />
-    <ClInclude Include="..\Server\FrontServer\WorldList.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\itzbase.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZButton2.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZCell.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZEncrypt.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZHttpConnect.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZList.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZListen.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZMap.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZNetIOCP.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZNetOverlapped.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZNetwork.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZNetworkThread.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZObject.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZPerson.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZQList.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZQueue.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZRecvBuffer.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZSendBuffer.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZServer.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZSession.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZSessionFactory.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZSessionManager.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZWinApp.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\ITZWorld.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\NLZF.h" />
+    <ClInclude Include="Server\Protocols\WorldList.h" />
     <ClInclude Include="mapEdit\mapedit.h" />
-    <ClInclude Include="..\NetworkLib\ITZNetLib\libLZF\lzf.h" />
-    <ClInclude Include="..\NetworkLib\ITZNetLib\libLZF\lzfP.h" />
-    <ClInclude Include="..\NLib\NApplicationDirectory.h" />
-    <ClInclude Include="..\NLib\NArray.h" />
-    <ClInclude Include="..\NLib\NBitArray.h" />
-    <ClInclude Include="..\NLib\NBuffer.h" />
-    <ClInclude Include="..\NLib\NDataLoader.h" />
-    <ClInclude Include="..\NLib\NDataTypes.h" />
-    <ClInclude Include="..\NLib\NDate.h" />
-    <ClInclude Include="..\NLib\NDIB.h" />
-    <ClInclude Include="..\NLib\NDraw.h" />
-    <ClInclude Include="..\NLib\NFile.h" />
-    <ClInclude Include="..\NLib\NHashTable.h" />
-    <ClInclude Include="..\NLib\NHashTableString.h" />
-    <ClInclude Include="..\NLib\NList.h" />
-    <ClInclude Include="..\NLib\NLogFile.h" />
-    <ClInclude Include="..\NLib\NLua.h" />
-    <ClInclude Include="..\NLib\NMap.h" />
-    <ClInclude Include="..\NLib\NMsgShareBuffer.h" />
-    <ClInclude Include="..\NLib\NPathString.h" />
-    <ClInclude Include="..\NLib\NProfile.h" />
-    <ClInclude Include="..\NLib\NSpr.h" />
-    <ClInclude Include="..\NLib\NString.h" />
-    <ClInclude Include="..\NLib\NTCHARString.h" />
-    <ClInclude Include="..\NLib\NTextManager.h" />
-    <ClInclude Include="..\NLib\NTimer.h" />
-    <ClInclude Include="..\NLib\NUpdateTimer.h" />
-    <ClInclude Include="..\NLib\NUtil.h" />
-    <ClInclude Include="..\NLib\NVirtualArray.h" />
-    <ClInclude Include="..\NLib\NVirtualBuffer.h" />
-    <ClInclude Include="..\NLib\TSpr.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\libLZF\lzf.h" />
+    <ClInclude Include="..\Libs\ITZNetLib\libLZF\lzfP.h" />
+    <ClInclude Include="..\Libs\NLib\NApplicationDirectory.h" />
+    <ClInclude Include="..\Libs\NLib\NArray.h" />
+    <ClInclude Include="..\Libs\NLib\NBitArray.h" />
+    <ClInclude Include="..\Libs\NLib\NBuffer.h" />
+    <ClInclude Include="..\Libs\NLib\NDataLoader.h" />
+    <ClInclude Include="..\Libs\NLib\NDataTypes.h" />
+    <ClInclude Include="..\Libs\NLib\NDate.h" />
+    <ClInclude Include="..\Libs\NLib\NDIB.h" />
+    <ClInclude Include="..\Libs\NLib\NDraw.h" />
+    <ClInclude Include="..\Libs\NLib\NFile.h" />
+    <ClInclude Include="..\Libs\NLib\NHashTable.h" />
+    <ClInclude Include="..\Libs\NLib\NHashTableString.h" />
+    <ClInclude Include="..\Libs\NLib\NList.h" />
+    <ClInclude Include="..\Libs\NLib\NLogFile.h" />
+    <ClInclude Include="..\Libs\NLib\NLua.h" />
+    <ClInclude Include="..\Libs\NLib\NMap.h" />
+    <ClInclude Include="..\Libs\NLib\NMsgShareBuffer.h" />
+    <ClInclude Include="..\Libs\NLib\NPathString.h" />
+    <ClInclude Include="..\Libs\NLib\NProfile.h" />
+    <ClInclude Include="..\Libs\NLib\NSpr.h" />
+    <ClInclude Include="..\Libs\NLib\NString.h" />
+    <ClInclude Include="..\Libs\NLib\NTCHARString.h" />
+    <ClInclude Include="..\Libs\NLib\NTextManager.h" />
+    <ClInclude Include="..\Libs\NLib\NTimer.h" />
+    <ClInclude Include="..\Libs\NLib\NUpdateTimer.h" />
+    <ClInclude Include="..\Libs\NLib\NUtil.h" />
+    <ClInclude Include="..\Libs\NLib\NVirtualArray.h" />
+    <ClInclude Include="..\Libs\NLib\NVirtualBuffer.h" />
+    <ClInclude Include="..\Libs\NLib\TSpr.h" />
     <ClInclude Include="CommonLogic\MsgRval-Define.h" />
     <ClInclude Include="CommonLogic\MsgType-Bank.h" />
     <ClInclude Include="CommonLogic\MsgType-GawiBawiBo.h" />
@@ -2637,55 +2637,55 @@
     <ClInclude Include="CommonLogic\Msg\MsgType-Web.h" />
     <ClInclude Include="CommonLogic\Msg\MsgType-Wedding.h" />
     <ClInclude Include="CommonLogic\Msg\MsgType-WorldMoney.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Agriculture.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-AutoMacro.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Bank.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Cityhall.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-DailyQuest.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-DailyQuest2.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-DailyQuest3.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Dormancy.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Collection.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Empire.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Family.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Farming.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Feast.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Fishing.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-ForeignMerchantNPC.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Friend.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Gacha.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Guild.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-HorseMarket.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-House.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Hunt.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-IPGClient.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Item.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-ItemMall.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Land.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Log.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Market.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Mine.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Mining.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-MofuMofuEvent.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Person.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-PersonalShop.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-PostOffice.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-PVP_League.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-RealEstateMarket.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-SoulGuard.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Stock.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Structure.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Summon.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-SummonHeroMarket.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-SummonMarket.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-System.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-TradeMerchant.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Village.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Vote.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Web.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-Wedding.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg-WorldMoney.h" />
-    <ClInclude Include="..\DBManager\GameDBManager_World\DBMsg.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Agriculture.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-AutoMacro.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Bank.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Cityhall.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-DailyQuest.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-DailyQuest2.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-DailyQuest3.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Dormancy.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Collection.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Empire.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Family.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Farming.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Feast.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Fishing.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-ForeignMerchantNPC.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Friend.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Gacha.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Guild.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-HorseMarket.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-House.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Hunt.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-IPGClient.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Item.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-ItemMall.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Land.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Log.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Market.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Mine.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Mining.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-MofuMofuEvent.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Person.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-PersonalShop.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-PostOffice.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-PVP_League.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-RealEstateMarket.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-SoulGuard.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Stock.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Structure.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Summon.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-SummonHeroMarket.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-SummonMarket.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-System.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-TradeMerchant.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Village.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Vote.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Web.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-Wedding.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg-WorldMoney.h" />
+    <ClInclude Include="Server\GameDBCore\DBMsg.h" />
     <ClInclude Include="Apex\des.h" />
     <ClInclude Include="Apex\dhkey.h" />
     <ClInclude Include="Apex\gamecode.h" />
@@ -2698,19 +2698,19 @@
     <ClInclude Include="GMSystem\GMProtocol.h" />
     <ClInclude Include="GMSystem\GMProtocol_Updata.h" />
     <ClInclude Include="GMSystem\GMSectionData.h" />
-    <ClInclude Include="..\PATCH\unzip.h" />
+    <ClInclude Include="..\Libs\Unzip\unzip.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="BeTheRich.rc" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\NLib\NTech\Src_NkCore\NkCommon\NkCommon.vcxproj">
+    <ProjectReference Include="..\Libs\NLib\NTech\Src_NkCore\NkCommon\NkCommon.vcxproj">
       <Project>{4F37D343-F6D3-59C1-A808-B5E5A883664E}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\NStatistics\NStatistics.vcxproj">
+    <ProjectReference Include="..\Libs\NStatistics\NStatistics.vcxproj">
       <Project>{243E346E-87EA-53C9-96F0-E53C790322F9}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\NLib\lua\lua513.vcxproj">
+    <ProjectReference Include="..\Libs\NLib\lua\lua513.vcxproj">
       <Project>{4A430907-34BE-5B5F-90B2-AA6570DD7D75}</Project>
     </ProjectReference>
   </ItemGroup>

@@ -16,12 +16,12 @@
 
 #include "../CommonLogic/CommonLogic.h"
 #include "../../Client/ninterface/ncharstatus/NCharPerson.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Log.h"
+#include "DBMsg-Log.h"
 
-#include "../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../DBManager/GameDBManager_World/DBMsg-WorldMoney.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Stock.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-WorldMoney.h"
+#include "DBMsg-Stock.h"
+#include "DBMsg-Item.h"
 
 #include "GMProtocol_Updata.h"
 #include "GMDefine.h"

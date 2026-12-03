@@ -6,9 +6,9 @@
 #include "../../server/server.h"
 
 #include "../../CommonLogic/MsgType-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Dormancy.h"
+#include "DBMsg-Dormancy.h"
 #include "../MsgRval-Define.h"
-#include "../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 #include "../common/Letter/Letter.h"
 
 CDormancyPointRewardServer::CDormancyPointRewardServer(void) : CDormancyPointReward()

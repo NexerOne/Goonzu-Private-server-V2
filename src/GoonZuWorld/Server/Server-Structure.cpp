@@ -9,8 +9,8 @@
 #include "..\Common\Map\Map.h"
 #include "Char\CharManager\CharManager.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-Item.h"
 
 //-----------------------------------------
 // CommonLogic

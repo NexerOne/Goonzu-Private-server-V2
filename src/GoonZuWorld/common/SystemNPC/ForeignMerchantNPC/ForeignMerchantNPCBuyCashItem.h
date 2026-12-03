@@ -3,7 +3,7 @@
 
 #include "ForeignMerchantNPC.h"
 
-#include "../../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 // 한번에 6만원 까지만 거래 가능
 #define MAX_AVAILABLE_CASHMONEY			60000

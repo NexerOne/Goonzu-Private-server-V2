@@ -5,7 +5,7 @@
 #include "../common/item/ItemCommon/ItemMallData.h"
 #include "../common/Item/ItemCommon/cltItem.h"
 #include "../common/Char/CharCommon/Char-Common.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-ItemMall.h"
+#include "DBMsg-ItemMall.h"
 
 #include <vector>
 

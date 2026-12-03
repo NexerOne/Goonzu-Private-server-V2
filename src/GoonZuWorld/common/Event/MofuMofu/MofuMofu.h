@@ -5,7 +5,7 @@
 #define _MOFUMOFU_H
 
 #include "..\Event.h"
-#include "../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 #define MOFUMOFUEVENT_MAPINDEX	0
 

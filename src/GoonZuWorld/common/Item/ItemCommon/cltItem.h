@@ -8,8 +8,8 @@
 #include "ItemCommon.h"
 #include "ItemUnit.h"
 
-#include "../../NLib/NDataLoader.h"
-#include "../../NLib/NArray.h"
+#include "NLib/NDataLoader.h"
+#include "NLib/NArray.h"
 #include "../../../common/Char/PersonNameManager/PersonNameManager.h"
 #include "../../../common/Item/ItemCommon/cltSetItem.h"
 //-------------------------------------------

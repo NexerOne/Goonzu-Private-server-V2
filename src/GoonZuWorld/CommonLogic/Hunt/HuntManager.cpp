@@ -16,9 +16,9 @@
 #include "..\..\Resource.h"
 
 #include "Hunt.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Market.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Hunt.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
+#include "DBMsg-Market.h"
+#include "DBMsg-Hunt.h"
+#include "DBMsg-Structure.h"
 
 #include "MsgRval-Define.h"
 #include "../../CommonLogic/MsgType-Structure.h"
@@ -31,7 +31,7 @@
 #include "../../Client/Interface/ErrorMsgDlg/ErrorMsgDlg.h"
 #include "../../Client/Interface/NotifyMsgDlg/NotifyMsgDlg.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg-Person.h"
 #include "../../common/Event/event.h"
 
 extern cltCommonLogic* pclClient;

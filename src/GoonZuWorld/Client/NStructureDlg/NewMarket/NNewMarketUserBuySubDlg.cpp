@@ -20,7 +20,7 @@
 #include "../../../common/skill/skill-manager.h"
 #include "../../../common/Item/ItemCommon/ItemMallData.h"
 
-#include "../../../../NLib/NTCHARString.h"
+#include "NLib/NTCHARString.h"
 
 
 extern cltCommonLogic* pclClient;

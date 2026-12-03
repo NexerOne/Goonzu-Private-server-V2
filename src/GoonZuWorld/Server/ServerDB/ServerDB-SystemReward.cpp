@@ -2,7 +2,7 @@
 
 #include "Char/CharManager/CharManager.h"
 #include "../Server/Server.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 #include "../../CommonLogic/MsgRval-Define.h"
 #include "../../CommonLogic/Msg/MsgType-SystemReward.h"
 

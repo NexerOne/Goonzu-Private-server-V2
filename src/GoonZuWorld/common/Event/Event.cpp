@@ -2,7 +2,7 @@
 // 2004/8/13 ±èÅÂ°ï
 //---------------------------------
 
-#include "../../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 #include "Event.h"
 
 #include "../../Server/Server.h"
@@ -11,9 +11,9 @@
 #include "../Char\CharManager\CharManager.h"
 
 #include "../../CommonLogic/MsgType-System.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../DBManager/GameDBManager_World/DBMsg-PostOffice.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-PostOffice.h"
+#include "DBMsg-Person.h"
 
 
 extern cltCommonLogic* pclClient;

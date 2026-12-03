@@ -11,7 +11,7 @@
 #include "../CityHall/TaxpaymentListDlg.h"
 #include "../Server/Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-SummonHeroMarket.h"
+#include "DBMsg-SummonHeroMarket.h"
 #include "..\..\Client\Music\Music.h"
 
 extern cltCommonLogic* pclClient;

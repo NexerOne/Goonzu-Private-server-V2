@@ -10,12 +10,12 @@
 #include "../../Common/Order/Order.h"
 #include "../../Common/Event/Event.h"
 
-#include "../../../Server/AuthServer/AuthMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Structure.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-ItemMall.h"
+#include "AuthMsg.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-ItemMall.h"
 #include "Skill/Skill-Manager.h"
 
 #include "MsgType-Person.h"

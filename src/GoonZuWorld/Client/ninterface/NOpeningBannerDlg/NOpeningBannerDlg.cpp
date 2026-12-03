@@ -1,6 +1,6 @@
 #include "NOpeningBannerDlg.h"
 #include "../../InterfaceMgr/InterfaceFile.h"
-#include "../../NLib/NDataLoader.h"
+#include "NLib/NDataLoader.h"
 #include "../../CommonLogic/CommonLogic.h"
 #include "../Client/Client.h"
 

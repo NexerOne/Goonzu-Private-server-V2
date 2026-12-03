@@ -6,9 +6,9 @@
 #include "..\CommonLogic\Msg\MsgType-Agriculture.h"
 #include "..\CommonLogic\MsgType-Person.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Agriculture.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg-Agriculture.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 
 #include "../CommonLogic/Land/Land.h"
 #include "../CommonLogic/Mine/Mine.h"

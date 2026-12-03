@@ -52,11 +52,11 @@
 //----------------------------------------
 // DBManager
 //----------------------------------------
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-PostOffice.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-PostOffice.h"
 
-#include "../../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 
 #include "../Server/FourLeafManager/ForleafManager.h"
 

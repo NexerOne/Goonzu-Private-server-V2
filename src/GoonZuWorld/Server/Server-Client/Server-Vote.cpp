@@ -1,10 +1,10 @@
 #include "Char\CharManager\CharManager.h"
 #include "..\Server\Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Vote.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Vote.h"
+#include "DBMsg-Item.h"
 
 #include "MsgRval-Define.h"
 #include "Msg\MsgType-Vote.h"

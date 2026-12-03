@@ -1,6 +1,6 @@
 #include "../../../common/Event/event.h"
 #include "../Server/Server.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Structure.h"
+#include "DBMsg-Structure.h"
 #include "dxutil.h"
 
 

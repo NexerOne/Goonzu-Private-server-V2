@@ -1,8 +1,8 @@
 #include <memory.h>
 #include "MissionGameData.h"
 
-#include "../../../NLib/NUtil.h"
-#include "../../../NLib/NDataLoader.h"
+#include "NLib/NUtil.h"
+#include "NLib/NDataLoader.h"
 
 #include "../../CommonLogic/CommonLogic.h"
 

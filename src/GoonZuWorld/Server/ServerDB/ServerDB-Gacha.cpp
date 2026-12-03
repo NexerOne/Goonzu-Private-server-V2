@@ -6,7 +6,7 @@
 
 #include "../Server/Server.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Gacha.h"
+#include "DBMsg-Gacha.h"
 
 #include "../../CommonLogic/Msg/MsgType-Gacha.h"
 #include "../../CommonLogic/MsgType-System.h"

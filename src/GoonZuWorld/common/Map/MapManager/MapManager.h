@@ -10,8 +10,8 @@
 
 #include "../../../common/CommonHeader.h"
 
-#include "../NetworkLib/ITZNetLib/ITZWorld.h"
-#include "../NLib/NUpdateTimer.h"
+#include "ITZNetLib/ITZWorld.h"
+#include "NLib/NUpdateTimer.h"
 #include "..\..\..\Server\ServerMap\ServerMap.h"
 
 

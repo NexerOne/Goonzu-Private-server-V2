@@ -2,7 +2,7 @@
 #include "..\Common\CommonHeader.h"
 #include "..\Server\Server.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Land.h"
+#include "DBMsg-Land.h"
 
 #include "MsgRval-Define.h"
 #include "..\CommonLogic\Msg\\MsgType-Land.h"

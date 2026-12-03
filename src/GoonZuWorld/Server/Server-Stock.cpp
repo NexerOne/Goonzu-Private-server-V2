@@ -11,8 +11,8 @@
 #include "PersonInfo.h"
 #include "Char\CharManager\CharManager.h"
 
-#include "..\../../Server/AuthServer/AuthMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Stock.h"
+#include "AuthMsg.h"
+#include "DBMsg-Stock.h"
 #include "MsgType-Stock.h"
 #include "MsgRval-Define.h"
 

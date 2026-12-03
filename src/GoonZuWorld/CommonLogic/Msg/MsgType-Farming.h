@@ -6,7 +6,7 @@
 #include "../../Common/Item/ItemCommon/cltItem.h"
 #include "../../Common/Farming/FarmingMgr.h"
 
-#include "../../../DBManager/GameDBManager_World/dbMsg.h"
+#include "dbMsg.h"
 
 class cltGameMsgRequest_FarmingStart
 {

@@ -29,22 +29,22 @@
 
 #include "../lib/commonutil.h"
 #include "../CommonLogic/TextMgr/TextMgr.h"
-#include "../../NLib/NDataTypes.h"
-#include "../../NLib/NTCHARString.h"
-#include "../../NLib/NArray.h"
+#include "NLib/NDataTypes.h"
+#include "NLib/NTCHARString.h"
+#include "NLib/NArray.h"
 
-#include "../../NLib/NProfile.h"
-#include "../../NLib/NBitArray.h"
+#include "NLib/NProfile.h"
+#include "NLib/NBitArray.h"
 
 #include "../GMSystem/GMSectionData.h"
 
-#include "../../NLib/NLua.h"
+#include "NLib/NLua.h"
 
-#include "../../NStatistics/NStatistics.h"
+#include "NStatistics/NStatistics.h"
 
-#include "../../NLib/NTech/sdk/nkcore/Include/NkCore.h"
-#include "../../NLib/NTech/sdk/nkcore/Include/NkVector.h"
-#include "../../NLib/NTech/sdk/nkcore/Include/NkRbTreeMap.h"
+#include "NLib/NTech/sdk/nkcore/Include/NkCore.h"
+#include "NLib/NTech/sdk/nkcore/Include/NkVector.h"
+#include "NLib/NTech/sdk/nkcore/Include/NkRbTreeMap.h"
 
 
 #if defined(GOONZU)

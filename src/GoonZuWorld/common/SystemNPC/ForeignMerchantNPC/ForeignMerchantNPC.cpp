@@ -4,7 +4,7 @@
 
 #include "..\..\..\Server\Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-ForeignMerchantNPC.h"
+#include "DBMsg-ForeignMerchantNPC.h"
 
 #include "..\..\..\CommonLogic\CommonLogic.h"
 extern cltCommonLogic *pclClient;

@@ -1,6 +1,6 @@
 #include "VoteStatusMgr.h"
 #include "Msg/MsgType-Vote.h"
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 #include "Char\CharManager\CharManager.h"
 
 

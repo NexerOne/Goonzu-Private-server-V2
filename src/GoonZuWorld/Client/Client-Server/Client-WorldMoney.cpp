@@ -6,9 +6,9 @@
 
 #include "../Server/Server.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-WorldMoney.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-WorldMoney.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 
 #include "../../CommonLogic/WorldMoneyMgr/WorldMoneyMgr.h"
 #include "../../CommonLogic/WorldTraderMgr/WorldTraderManager.h"

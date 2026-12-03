@@ -2,14 +2,14 @@
 #include "../Common/CommonHeader.h"
 #include "../CommonLogic/CommonLogic.h"
 #include "../Server/Server.h"
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 #include "../CommonLogic/MsgType.h"
 
 #include "../Char/CharServer/Char-Server.h"
 #include "../Char/CharManager/CharManager.h"
 #include "../Char/CharCommon/Char-Common.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 
 #include "../common/Event/event.h"
 

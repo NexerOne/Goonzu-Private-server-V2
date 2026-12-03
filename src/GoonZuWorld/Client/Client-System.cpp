@@ -127,8 +127,8 @@
 //--------------------------------------
 // DBManager
 //--------------------------------------
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-System.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-System.h"
 
 
 #include "../Client/ninterface/NBlackWarReformDlg/NBlackWarReformRewardDlg.h"
@@ -154,7 +154,7 @@
 
 #include "../Client/CheckProcess/CheckProcess.h"
 
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 #include "../Client/ninterface/ngoonzudlg/NGoonzuRaccoonEventDlg.h"
 
