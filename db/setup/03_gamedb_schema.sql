@@ -34704,7 +34704,9 @@ BEGIN TRAN rsp_GuildDungeonTransfer
 -- 기존길드에게 보상을 한다.
 IF @ErrCode = 0
 begin
-	UPDATE a SET a.[GuildPoint] = a.[GuildPoint] + b.[AddExp]
+	UPDATE a SET a.[GuildPoint] = CASE
+			WHEN a.[GuildPoint] > (2000000000 - b.[AddExp]) THEN 2000000000
+			ELSE a.[GuildPoint] + b.[AddExp] END
 		FROM [dbo].[tbl_GuildUnit] a JOIN @Imsi_Table b ON a.[GuildUnique] = b.[OldGuildUnique]
 	IF @@ERROR <> 0
 		SET @ErrCode = -1

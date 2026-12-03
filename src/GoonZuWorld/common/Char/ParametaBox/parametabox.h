@@ -921,7 +921,7 @@ SI32 GetRequiredFameExpForLevel(SI32 level);
 SI32 GetFameLevelFromExp(SI32 exp);
 
 // 경험치를 근거로 이 경험치의 레벨을 구한다.
-SI32 GetLevelFromExp(SI32 exp, SI32 siType = EXPFORLEVEL_TYPE_CHARACTOR);
+SI32 GetLevelFromExp(SI64 exp, SI32 siType = EXPFORLEVEL_TYPE_CHARACTOR);// SI32->SI64 : SI32 exp could go negative and return level 1
 
 // 레벨업에 따른 보상 아이템 - 2007.02.06 아이템 - by LEEKH
 BOOL GetLevelUpRewardItem(SI32* pItemUnique, SI32* pItemCount, SI16* psiNotice);

@@ -1714,7 +1714,17 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GUILDDUNGEON_TRANSFEROWNERSHIP(sPacketHeade
 						//--------------------------------------------------------------------------
 						//--------------------------------------------------------------------------					
 						// 길드 포인트 를 올린다.
-						pGuild->clGPoint.siPoint += AddExp ;
+						// Clamp GP so the SI32 cannot wrap negative. Past INT_MAX it used
+						// to go negative, which made GetLevelFromExp() return level 1 and
+						// silently drop a high-level guild back to level 1.
+						if( pGuild->clGPoint.siPoint > (MAX_GUILD_POINT - AddExp) )
+						{
+							pGuild->clGPoint.siPoint = MAX_GUILD_POINT;
+						}
+						else
+						{
+							pGuild->clGPoint.siPoint += AddExp ;
+						}
 						// 경험치가 올라가면 레벨도 업시킨다.
 						SI32 level = pGuild->clGPoint.siLevel ;
 						SI32 nextlevel = GetLevelFromExp( pGuild->clGPoint.siPoint, EXPFORLEVEL_TYPE_GUILD );
@@ -2025,7 +2035,15 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GUILDHUNTMAPWAR_RESULT(sPacketHeader* pPack
 	{
 		cltGuildInfo* pclGuild = pclGuildManager->GetGuildInfo( pclMsg->siGuildunique );
 		if ( pclGuild == NULL ) return ;
-		pclGuild->clGPoint.siBattleGP	=	pclGuild->clGPoint.siBattleGP+pclMsg->siBGP	;	// bgp갱신
+		// Clamp battle GP the same way so it cannot wrap negative.
+		if( pclGuild->clGPoint.siBattleGP > (MAX_GUILD_POINT - pclMsg->siBGP) )
+		{
+			pclGuild->clGPoint.siBattleGP = MAX_GUILD_POINT;
+		}
+		else
+		{
+			pclGuild->clGPoint.siBattleGP	=	pclGuild->clGPoint.siBattleGP+pclMsg->siBGP	;	// bgp갱신
+		}
 
 		for ( SI32 i = 0 ; i < MAX_GUILD_MEMBER_NUM ; i ++ )
 		{
