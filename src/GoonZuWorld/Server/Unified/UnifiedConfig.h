@@ -36,6 +36,7 @@ struct UnifiedConfig {
     std::string          admin_token;
     std::string          gamedb_host = "127.0.0.1";
     uint16_t             gamedb_port = 9001;
+    bool                 in_process_gamedb = true;
     std::string          service_area = "ENGLISH";
     std::string          service_mode = "REAL";
     std::string          notice_text;

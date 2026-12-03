@@ -3,18 +3,20 @@
 #include "AdminControlServer.h"
 #include "AuthService.h"
 #include "FrontGateway.h"
+#include "InProcessDBBus.h"
 #include "UnifiedConfig.h"
 #include "../../../Server/AuthServer/AuthMsg.h"
 
 #include <atomic>
 #include <deque>
 #include <functional>
+#include <memory>
 #include <mutex>
 #include <string>
 
 namespace Unified {
 
-/// Coordinates UnifiedConfig, AccountDBPool, AuthService, FrontGateway, and AdminControlServer
+/// Coordinates UnifiedConfig, AccountDBPool, AuthService, FrontGateway, InProcessDBBus, and AdminControlServer
 /// inside Goonzu_Server.exe.
 class UnifiedServerRuntime {
 public:
@@ -31,6 +33,7 @@ public:
 
     bool IsEnabled() const { return enabled_; }
     const UnifiedConfig& GetConfig() const { return cfg_; }
+    InProcessDBBus* GetDBBus() { return dbBus_.get(); }
 
     void SetMaintenanceState(int32_t state);
     int32_t GetMaintenanceState() const;
@@ -59,7 +62,8 @@ private:
     bool                 started_ = false;
     std::atomic<int32_t> maintenanceState_{2}; // 2=maintenance until DB init finishes
 
-    AuthService          authService_;
+    std::unique_ptr<InProcessDBBus> dbBus_;
+    AuthService                     authService_;
     FrontGateway         frontGateway_;
     AdminControlServer   adminServer_;
     ShutdownFn           shutdownFn_;

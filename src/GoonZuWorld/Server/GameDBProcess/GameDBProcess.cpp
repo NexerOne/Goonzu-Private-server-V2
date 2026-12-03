@@ -1,6 +1,7 @@
 #include "..\Server.h"
 
 #include "GameDBProcess.h"
+#include "..\Unified\InProcessDBBus.h"
 #include "ITZRecvBuffer.h"
 #include "ITZSendBuffer.h"
 
@@ -11,6 +12,7 @@ extern cltCommonLogic* pclClient;
 
 GameDBProcess::GameDBProcess()
 {
+	m_pInProcBus = NULL;
 	for( int i = 0; i < DBCONNECTION_NUMBER; ++i ) {
 		m_pGameDBSession[ i ] = NULL;
 		m_bPing[ i ] = FALSE;
@@ -32,6 +34,17 @@ GameDBProcess::~GameDBProcess()
 
 }	
 
+void GameDBProcess::InitInProcess( Unified::InProcessDBBus *pBus )
+{
+	m_pInProcBus = pBus;
+	for( int i = 0; i < DBCONNECTION_NUMBER; ++i ) {
+		m_bPing[ i ] = FALSE;
+		m_dwPingTick[ i ] = 0;
+		m_dwDBLatency[ i ] = 0;
+	}
+	m_dwCurrentDBLatency = 0;
+}
+
 void GameDBProcess::Init( TCHAR *ip, UI16 usPort )
 {
 	m_sf.CreateFactory( &m_sm, DBCONNECTION_NUMBER, 10000 * 1000, 10000 * 1000 );
@@ -48,6 +61,35 @@ void GameDBProcess::Init( TCHAR *ip, UI16 usPort )
 
 void GameDBProcess::Run()
 {
+	if( m_pInProcBus != NULL ) {
+		DWORD dwCurrentTick = GetTickCount();
+		DWORD dwMaxDBLatency = 0;
+		for( int a = 0; a < DBCONNECTION_NUMBER; ++a ) {
+			if( m_bPing[ a ] == TRUE ) {
+				m_dwDBLatency[ a ] = dwCurrentTick - m_dwPingTick[ a ];
+				if( m_dwDBLatency[ a ] > dwMaxDBLatency ) dwMaxDBLatency = m_dwDBLatency[ a ];
+			} else if( dwCurrentTick - m_dwPingTick[ a ] > 1000 ) {
+				m_bPing[ a ] = TRUE;
+				m_dwPingTick[ a ] = dwCurrentTick;
+				sDBRequest_Ping sendMsg( a, dwCurrentTick );
+				SendMsg( a, (sPacketHeader *)&sendMsg );
+			}
+			m_pInProcBus->DrainGameReplies( a, [this](const sPacketHeader* pPacket) {
+				if( pPacket->usCmd == DBMSG_RESPONSE_PING ) {
+					const sDBResponse_Ping *pPing = reinterpret_cast<const sDBResponse_Ping *>(pPacket);
+					if( pPing->siSelect >= 0 && pPing->siSelect < DBCONNECTION_NUMBER ) {
+						m_bPing[ pPing->siSelect ] = FALSE;
+						m_dwDBLatency[ pPing->siSelect ] = GetTickCount() - m_dwPingTick[ pPing->siSelect ];
+					}
+				} else {
+					((cltServer *)pclClient)->DoDBMsg(const_cast<sPacketHeader*>(pPacket));
+				}
+			});
+		}
+		InterlockedExchange( (LPLONG)&m_dwCurrentDBLatency, dwMaxDBLatency );
+		return;
+	}
+
 	int a;
 
 	for( a = 0; a < DBCONNECTION_NUMBER; ++a ) {
@@ -143,6 +185,7 @@ void GameDBProcess::Run()
 
 bool GameDBProcess::SendMsg(sPacketHeader *pPacket)
 {
+	if( m_pInProcBus != NULL ) return m_pInProcBus->EnqueueGameRequest( DBSELECT_BASE, pPacket );
 
 	if( m_pGameDBSession[ DBSELECT_BASE ]->GetSendBuffer() == NULL ) return false;
 
@@ -157,6 +200,7 @@ bool GameDBProcess::SendMsg(sPacketHeader *pPacket)
 bool GameDBProcess::SendMsg( SI32 siSelect, sPacketHeader *pPacket )
 {
 	if( siSelect < 0 || siSelect >= DBCONNECTION_NUMBER ) return false;
+	if( m_pInProcBus != NULL ) return m_pInProcBus->EnqueueGameRequest( siSelect, pPacket );
 
 	if( m_pGameDBSession[ siSelect ]->GetSendBuffer() == NULL ) return false;
 
@@ -172,6 +216,7 @@ bool GameDBProcess::SendMsg( SI32 siSelect, sPacketHeader *pPacket )
 
 BOOL GameDBProcess::IsEstablished()
 {
+	if( m_pInProcBus != NULL ) return m_pInProcBus->IsHealthy() ? TRUE : FALSE;
 	for( int i = 0; i < DBCONNECTION_NUMBER; ++i ) {
 		if( m_pGameDBSession[ i ] == NULL ) return FALSE;
 		if( m_pGameDBSession[ i ]->GetState() != SESSION_STATE_ESTABLISHED ) return FALSE;

@@ -17,6 +17,11 @@ extern void RichODBC_ErroyQuery(const char* pszErrorQuery);
 
 DBGameProtocol::DBGameProtocol()
 {
+	m_pSession = NULL;
+	m_pPacket = NULL;
+	m_pReplySink = NULL;
+	m_siChannel = 0;
+	m_nRetryCount = 0;
 	ZeroMemory( givecashbuffer, sizeof( givecashbuffer ) );
 	givecashcount = 0;
 
@@ -1015,6 +1020,32 @@ void DBGameProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *sz
 	InitBillingProcess();
 }
 
+BOOL DBGameProtocol::InitInProcess( int siChannel, GameDBCore::IDBReplySink *pSink, const char *szDBIP, const char *szDatabase, const char *szUserID, const char *szUserPW, GameDBCore::ErrorQueryFn pfnErr )
+{
+	m_siChannel = siChannel;
+	m_pReplySink = pSink;
+	m_nRetryCount = 0;
+	BOOL bOk = m_odbc.Connect( "SQL Server", const_cast<char*>(szDBIP), const_cast<char*>(szDatabase), const_cast<char*>(szUserID), const_cast<char*>(szUserPW) );
+	m_odbc.SetErroyQueryFunc( pfnErr ? pfnErr : RichODBC_ErroyQuery );
+	SetDefinedNumber();
+	InitBillingProcess();
+	return bOk;
+}
+
+void DBGameProtocol::ProcessInProcessPacket( const sPacketHeader *pPacket )
+{
+	if( pPacket == NULL ) return;
+	m_pPacket = const_cast<sPacketHeader*>(pPacket);
+	MessageProc();
+	InterlockedIncrement( (LPLONG)&g_requestCount );
+	if( m_odbc.GetReconnectStat() ) {
+		if( m_odbc.Reconnect() ) {
+			m_pPacket = const_cast<sPacketHeader*>(pPacket);
+			MessageProc();
+		}
+	}
+}
+
 void DBGameProtocol::InitBillingProcess( )
 {
 }
@@ -1136,12 +1167,11 @@ void DBGameProtocol::SessionProc( ITZSession *pSession )
 
 		InterlockedIncrement( (LPLONG)&g_requestCount );
 
-		static int s_retryCount = 0;
-		if(!m_odbc.GetReconnectStat() || ++s_retryCount > 1)
+		if(!m_odbc.GetReconnectStat() || ++m_nRetryCount > 1)
 		{
 			if(m_odbc.GetReconnectStat())
 				OutputDebugString("DBGameProtocol: dropping poison packet after reconnect retry\n");
-			s_retryCount = 0;
+			m_nRetryCount = 0;
 			pSession->GetRecvBuffer()->RemoveFirstPacket();
 		}
 
@@ -1151,6 +1181,11 @@ void DBGameProtocol::SessionProc( ITZSession *pSession )
 
 void DBGameProtocol::SendPacket( BYTE *pPacket )
 {
+	if( m_pReplySink != NULL ) {
+		m_pReplySink->OnGameDBReply( m_siChannel, reinterpret_cast<const sPacketHeader*>(pPacket) );
+		InterlockedIncrement( (LPLONG)&g_responseCount );
+		return;
+	}
 	if( m_pSession->GetSendBuffer()->Write( pPacket ) == FALSE )
 	{
 		OutputDebugString("!!!!!! ---- Write Buffer is Full ---- !!!!!!");

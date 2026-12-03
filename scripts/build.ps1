@@ -2,7 +2,7 @@ param(
     [ValidateSet("Release", "Debug")]
     [string]$Configuration = "Release",
     [string]$Target = "",
-    [ValidateSet("All", "Server", "GameServer", "Client", "Launcher", "GameDB", "Front", "Auth", "Master")]
+    [ValidateSet("All", "Server", "GameServer", "GameDBCore", "Client", "Launcher", "GameDB", "Front", "Auth", "Master")]
     [string]$Only = "All",
     [switch]$Fast,
     [switch]$NoUnity,
@@ -96,10 +96,12 @@ function Invoke-MsBuildStep {
 $libsReady = (Test-StaticLibsExist -ConfigName $Configuration) -and (-not $Rebuild)
 $clientProj = Join-Path $repoRoot "src\GoonZuWorld\GoonZuWorld_Client.vcxproj"
 $serverProj = Join-Path $repoRoot "src\GoonZuWorld\GoonZuWorld_Server.vcxproj"
+$gameDbCoreProj = Join-Path $repoRoot "src\DBManager\GameDBManager_World\GameDBCore.vcxproj"
 $launcherProj = Join-Path $repoRoot "src\Tools\LuminaryLauncher\LuminaryLauncher.vcxproj"
 
 switch ($Only) {
     "All" {
+        Invoke-MsBuildStep -ProjectFile $gameDbCoreProj -DisplayLabel "GameDBCore" -SkipProjectRefs:$libsReady -AllowTargetOverride:$true
         Invoke-MsBuildStep -ProjectFile $slnPath -DisplayLabel "GoonZuServer.sln" -SkipProjectRefs:$false -AllowTargetOverride:$true
         if ($Target -eq "") {
             Invoke-MsBuildStep -ProjectFile $clientProj -DisplayLabel "GoonZuWorld_Client" -SkipProjectRefs:$true -AllowTargetOverride:$false
@@ -107,9 +109,14 @@ switch ($Only) {
         }
     }
     "Server" {
+        Invoke-MsBuildStep -ProjectFile $gameDbCoreProj -DisplayLabel "GameDBCore" -SkipProjectRefs:$libsReady -AllowTargetOverride:$true
         Invoke-MsBuildStep -ProjectFile $slnPath -DisplayLabel "GoonZuServer.sln" -SkipProjectRefs:$false -AllowTargetOverride:$true
     }
+    "GameDBCore" {
+        Invoke-MsBuildStep -ProjectFile $gameDbCoreProj -DisplayLabel "GameDBCore" -SkipProjectRefs:$libsReady -AllowTargetOverride:$true
+    }
     "GameServer" {
+        Invoke-MsBuildStep -ProjectFile $gameDbCoreProj -DisplayLabel "GameDBCore" -SkipProjectRefs:$libsReady -AllowTargetOverride:$true
         Invoke-MsBuildStep -ProjectFile $serverProj -DisplayLabel "GoonZuWorld_Server" -SkipProjectRefs:$libsReady -AllowTargetOverride:$true
     }
     "Client" {

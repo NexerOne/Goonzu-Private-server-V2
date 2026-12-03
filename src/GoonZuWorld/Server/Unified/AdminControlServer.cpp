@@ -290,6 +290,10 @@ void AdminControlServer::HandleClient(SOCKET clientSock) {
             << "\"front_gateway_ok\":" << (snap.front_gateway_ok ? "true" : "false") << ","
             << "\"auth_db_ok\":" << (snap.auth_db_ok ? "true" : "false") << ","
             << "\"game_db_ok\":" << (snap.game_db_ok ? "true" : "false") << ","
+            << "\"in_process_gamedb\":" << (snap.in_process_gamedb ? "true" : "false") << ","
+            << "\"db_queue_depth\":" << snap.db_queue_depth << ","
+            << "\"db_requests_total\":" << snap.db_requests_total << ","
+            << "\"db_responses_total\":" << snap.db_responses_total << ","
             << "\"front_sessions\":" << snap.front_sessions << ","
             << "\"pending_auth_tickets\":" << snap.pending_auth_tickets << ","
             << "\"frame\":" << snap.frame

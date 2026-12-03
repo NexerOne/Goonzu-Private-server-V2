@@ -1,6 +1,7 @@
 #include "..\Server.h"
 
 #include "GameDBProcess2.h"
+#include "..\Unified\InProcessDBBus.h"
 #include "ITZRecvBuffer.h"
 #include "ITZSendBuffer.h"
 
@@ -10,6 +11,7 @@ extern cltCommonLogic* pclClient;
 
 GameDBProcess2::GameDBProcess2()
 {
+	m_pInProcBus = NULL;
 	m_pGameDBSession = NULL;
 
 	m_gameDBManagerIP[ 0 ] = NULL;
@@ -18,6 +20,11 @@ GameDBProcess2::GameDBProcess2()
 GameDBProcess2::~GameDBProcess2()
 {
 
+}
+
+void GameDBProcess2::InitInProcess( Unified::InProcessDBBus *pBus )
+{
+	m_pInProcBus = pBus;
 }
 
 void GameDBProcess2::Init( TCHAR *ip, UI16 usPort )
@@ -34,6 +41,12 @@ void GameDBProcess2::Init( TCHAR *ip, UI16 usPort )
 
 void GameDBProcess2::Run()
 {
+	if( m_pInProcBus != NULL ) {
+		m_pInProcBus->DrainGame2Replies([](const sPacketHeader* pPacket) {
+			((cltServer *)pclClient)->DoDBMsg2(const_cast<sPacketHeader*>(pPacket));
+		});
+		return;
+	}
 	if(m_pGameDBSession == NULL)return ;
 
 	m_sm.Update();	
@@ -78,6 +91,7 @@ void GameDBProcess2::Run()
 
 bool GameDBProcess2::SendMsg(sPacketHeader *pPacket)
 {
+	if( m_pInProcBus != NULL ) return m_pInProcBus->EnqueueGame2Request( pPacket );
 	if(m_pGameDBSession == NULL) return false;
 	if(m_pGameDBSession->GetSendBuffer() == NULL) return false;
 

@@ -8,13 +8,16 @@
 #include "ITZRecvBuffer.h"
 #include "ITZSendBuffer.h"
 
+#ifndef _GAMEDBCORE_LIB
 extern DBGameProtocol	g_dgp[ DBCONNECTION_NUMBER ];
+#endif
 extern char				g_GameServerName[ 50 ];
 
 DBLogProtocol::DBLogProtocol()
 {
 	m_pSession = NULL;
 	m_pPacket = NULL;
+	m_pReplySink = NULL;
 }
 
 DBLogProtocol::~DBLogProtocol()
@@ -25,7 +28,7 @@ DBLogProtocol::~DBLogProtocol()
 void DBLogProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *szUserID, char *szUserPW, char* szProcedure )
 {
 
-	printf( "DBLogProtocol::Init(%d, %s, %s, %s, %s, %s)\n", usPort, szDBIP, szDatabase, szUserID, szUserPW, szProcedure);
+	printf( "DBLogProtocol::Init(%d, %s, %s, %s, [REDACTED], %s)\n", usPort, szDBIP, szDatabase, szUserID, szProcedure);
 
 	m_odbc.Connect( "SQL Server", szDBIP, szDatabase, szUserID, szUserPW );
 
@@ -38,6 +41,37 @@ void DBLogProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *szU
 	GetListen()->CreateListen( GetSessionManager(), usPort, "127.0.0.1" );
 
 	SetFPS( 15 );
+}
+
+BOOL DBLogProtocol::InitInProcess( GameDBCore::IDBReplySink *pSink, const char *szDBIP, const char *szDatabase, const char *szUserID, const char *szUserPW, const char *szProcedure )
+{
+	m_pReplySink = pSink;
+	strcpy( m_szProcudure, szProcedure ? szProcedure : "rsp_LogInsert" );
+	return m_odbc.Connect( "SQL Server", const_cast<char*>(szDBIP), const_cast<char*>(szDatabase), const_cast<char*>(szUserID), const_cast<char*>(szUserPW) );
+}
+
+void DBLogProtocol::ProcessInProcessPacket( const sPacketHeader *pPacket )
+{
+	if( pPacket == NULL ) return;
+	m_pPacket = const_cast<sPacketHeader*>(pPacket);
+	MessageProc();
+	if( m_odbc.GetReconnectStat() ) {
+		if( m_odbc.Reconnect() ) {
+			m_pPacket = const_cast<sPacketHeader*>(pPacket);
+			MessageProc();
+		}
+	}
+}
+
+void DBLogProtocol::SendGameChannel3Reply( const sPacketHeader *pPacket )
+{
+	if( m_pReplySink != NULL ) {
+		m_pReplySink->OnGameDBReply( 3, pPacket );
+		return;
+	}
+#ifndef _GAMEDBCORE_LIB
+	g_dgp[3].SendPacket( reinterpret_cast<BYTE*>(const_cast<sPacketHeader*>(pPacket)) );
+#endif
 }
 
 void DBLogProtocol::Update()
@@ -173,7 +207,7 @@ void DBLogProtocol::MessageProc()
 			// send
 			//KHY - 0822 - 해피빈 퀘스트 추가. 
 			if(pRecvMsg->siQuestState == QUEST_HAPPYBEAN_STEP_START) // NON이나 COMPLETE일때는 보내서는 안됩니다.
-				g_dgp[3].SendPacket( (BYTE *)&sendMsg );
+				SendGameChannel3Reply( reinterpret_cast<const sPacketHeader*>(&sendMsg) );
 
 		}
 		break;
@@ -209,7 +243,7 @@ void DBLogProtocol::MessageProc()
 			END_FETCHDATA()
 
 			// send
-			g_dgp[3].SendPacket( (BYTE *)&sendMsg );
+			SendGameChannel3Reply( reinterpret_cast<const sPacketHeader*>(&sendMsg) );
 		}
 		break;
 
@@ -218,7 +252,16 @@ void DBLogProtocol::MessageProc()
 			sDBLogMsg_NewLog	*pRecvMsg = (sDBLogMsg_NewLog*)m_pPacket;
 
 			TIMESTAMP_STRUCT stTimeStamp;
-			g_dgp[0].Convert_TIMESTAMP_from_SYSTEMTIME(&stTimeStamp, &pRecvMsg->m_stTime);
+			{
+				stTimeStamp.year = pRecvMsg->m_stTime.wYear;
+				stTimeStamp.month = pRecvMsg->m_stTime.wMonth;
+				stTimeStamp.day = pRecvMsg->m_stTime.wDay;
+				stTimeStamp.hour = pRecvMsg->m_stTime.wHour;
+				stTimeStamp.minute = pRecvMsg->m_stTime.wMinute;
+				stTimeStamp.second = pRecvMsg->m_stTime.wSecond;
+				stTimeStamp.fraction = (SQLUINTEGER)pRecvMsg->m_stTime.wMilliseconds * 1000000;
+				if( stTimeStamp.year == 0 ) { stTimeStamp.year = 9999; stTimeStamp.month = 12; stTimeStamp.day = 31; }
+			}
 
 			bool bUseItemNull = true;
 			bool bUseSummonNull = true;

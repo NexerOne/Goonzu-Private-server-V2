@@ -6,6 +6,7 @@
 #endif // _MSC_VER > 1000
 
 #include "GameDB.h"
+#include "IDBTransport.h"
 #include "DBMsg-System.h"
 #include "ITZNetworkThread.h"
 #include "..\..\GoonzuWorld\CommonLogic\House\House.h"
@@ -71,6 +72,9 @@ public:
 
 public:
 	void			Init( UI16 usPort, char *szDBIP, char *szDatabase, char *szUserID, char *szUserPW );
+	BOOL			InitInProcess( int siChannel, GameDBCore::IDBReplySink *pSink, const char *szDBIP, const char *szDatabase, const char *szUserID, const char *szUserPW, GameDBCore::ErrorQueryFn pfnErr = NULL );
+	void			ProcessInProcessPacket( const sPacketHeader *pPacket );
+	bool			IsOdbcConnected() { return !m_odbc.GetReconnectStat(); }
 	void			InitBillingProcess( );
 
 	virtual void	Update();
@@ -87,6 +91,9 @@ private:
 private:
 	ITZSession		*m_pSession;
 	sPacketHeader	*m_pPacket;
+	GameDBCore::IDBReplySink *m_pReplySink;
+	int				m_siChannel;
+	int				m_nRetryCount;
 
 
 //#ifdef USE_DBGW

@@ -6,6 +6,7 @@
 #endif // _MSC_VER > 1000
 
 #include "GameDB.h"
+#include "IDBTransport.h"
 #include "ITZNetworkThread.h"
 
 extern char						g_logdbname[];
@@ -20,6 +21,9 @@ public:
 
 public:
 	void			Init( UI16 usPort, char *szDBIP, char *szDatabase, char *szUserID, char *szUserPW, char* szProcedure );
+	BOOL			InitInProcess( GameDBCore::IDBReplySink *pSink, const char *szDBIP, const char *szDatabase, const char *szUserID, const char *szUserPW, const char *szProcedure );
+	void			ProcessInProcessPacket( const sPacketHeader *pPacket );
+	void			SendGameChannel3Reply( const sPacketHeader *pPacket );
 
 	virtual void	Update();
 	virtual void	SessionProc( ITZSession *pSession );
@@ -33,6 +37,7 @@ private:
 private:
 	ITZSession		*m_pSession;
 	sPacketHeader	*m_pPacket;
+	GameDBCore::IDBReplySink *m_pReplySink;
 
 //#ifdef USE_DBGW
 //	DBGW			m_odbc;

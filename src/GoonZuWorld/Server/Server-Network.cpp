@@ -33,15 +33,21 @@ void cltServer::InitNetwork()
 		pclBillProcess = new BillProcess();
 		pclBillProcess->Init(TEXT("127.0.0.1"), 3800);
 		pclGameProtocol->Init(ucfg.game_port);
+		pclUnifiedRuntime->Start();
 		pclGameDBProcess = new GameDBProcess();
-		pclGameDBProcess->Init(const_cast<TCHAR*>(ucfg.gamedb_host.c_str()), ucfg.gamedb_port);
 		pclGameDBProcess2 = new GameDBProcess2();
-		pclGameDBProcess2->Init(const_cast<TCHAR*>(ucfg.gamedb_host.c_str()), ucfg.gamedb_port - 1);
 		pclLogDBProcess = new LogDBProcess();
-		pclLogDBProcess->Init(const_cast<TCHAR*>(ucfg.gamedb_host.c_str()), ucfg.gamedb_port - 2);
+		if( pclUnifiedRuntime->GetDBBus() ) {
+			pclGameDBProcess->InitInProcess(pclUnifiedRuntime->GetDBBus());
+			pclGameDBProcess2->InitInProcess(pclUnifiedRuntime->GetDBBus());
+			pclLogDBProcess->InitInProcess();
+		} else {
+			pclGameDBProcess->Init(const_cast<TCHAR*>(ucfg.gamedb_host.c_str()), ucfg.gamedb_port);
+			pclGameDBProcess2->Init(const_cast<TCHAR*>(ucfg.gamedb_host.c_str()), ucfg.gamedb_port - 1);
+			pclLogDBProcess->Init(const_cast<TCHAR*>(ucfg.gamedb_host.c_str()), ucfg.gamedb_port - 2);
+		}
 		pclNTradeServerProcess = new NTradeServerProcess();
 		pclNTradeServerProcess->Init();
-		pclUnifiedRuntime->Start();
 		return;
 	}
 	delete pclUnifiedRuntime;

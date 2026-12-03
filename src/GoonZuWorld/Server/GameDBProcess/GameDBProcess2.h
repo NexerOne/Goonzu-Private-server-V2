@@ -6,6 +6,8 @@
 #include "ITZNetIOCP.h"
 #include "ITZPerson.h"
 
+namespace Unified { class InProcessDBBus; }
+
 class cGameDB2 : public ITZPerson
 {
 public:
@@ -24,6 +26,7 @@ public:
 
 public:
 	void			Init( TCHAR *ip, UI16 usPort );
+	void			InitInProcess( Unified::InProcessDBBus *pBus );
 	void			Run();
 
 	bool			SendMsg(sPacketHeader *pPacket);
@@ -31,6 +34,7 @@ public:
 	ITZSession*		GetSession() { return m_pGameDBSession; };
 
 private:
+	Unified::InProcessDBBus*		m_pInProcBus;
 	ITZSessionFactory< cGameDB2 >	m_sf;							// 技记 蒲配府
 	ITZSessionManager				m_sm;							// 技记 概聪历
 	ITZNetIOCP						m_iocp;							// IOCP 

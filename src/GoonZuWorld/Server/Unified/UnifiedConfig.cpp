@@ -238,6 +238,7 @@ public:
             else if (key == "admin_token") { if (!ParseString(cfg.admin_token)) return false; }
             else if (key == "gamedb_host") { if (!ParseString(cfg.gamedb_host)) return false; }
             else if (key == "gamedb_port") { int64_t v = 9001; if (!ParseInt(v)) return false; cfg.gamedb_port = static_cast<uint16_t>(v); }
+            else if (key == "in_process_gamedb") { if (!ParseBool(cfg.in_process_gamedb)) return false; }
             else if (key == "service_area") { if (!ParseString(cfg.service_area)) return false; }
             else if (key == "service_mode") { if (!ParseString(cfg.service_mode)) return false; }
             else if (key == "notice_text") { if (!ParseString(cfg.notice_text)) return false; }
@@ -288,6 +289,7 @@ std::string SerializeUnifiedConfig(const UnifiedConfig& cfg) {
         << "  \"admin_token\": \"" << EscapeJsonString(cfg.admin_token) << "\",\n"
         << "  \"gamedb_host\": \"" << EscapeJsonString(cfg.gamedb_host) << "\",\n"
         << "  \"gamedb_port\": " << cfg.gamedb_port << ",\n"
+        << "  \"in_process_gamedb\": " << (cfg.in_process_gamedb ? "true" : "false") << ",\n"
         << "  \"service_area\": \"" << EscapeJsonString(cfg.service_area) << "\",\n"
         << "  \"service_mode\": \"" << EscapeJsonString(cfg.service_mode) << "\",\n"
         << "  \"notice_text\": \"" << EscapeJsonString(cfg.notice_text) << "\",\n"

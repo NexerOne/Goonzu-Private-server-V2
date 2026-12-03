@@ -1,4 +1,4 @@
-"""Dynamic paths, unified 2-service cluster topology, and runtime config parsers."""
+"""Dynamic paths, single-process unified server topology, and runtime config parsers."""
 
 from __future__ import annotations
 
@@ -45,23 +45,14 @@ class ServiceSpec:
 
 SERVICE_SPECS: tuple[ServiceSpec, ...] = (
     ServiceSpec(
-        name="GameDBManager",
-        display_name="Game DB Manager",
-        exe_rel="GameDBManager/GameDBManager.exe",
-        work_rel="GameDBManager",
-        ports=(9001,),
-        tier=1,
-        description="World character, item, village, and economy DB broker",
-    ),
-    ServiceSpec(
         name="GameServer",
-        display_name="Unified Game Server",
+        display_name="Luminary Unified Server",
         exe_rel="GameServer/Goonzu_Server.exe",
         work_rel="GameServer",
         ports=(4010, 5700, 9095),
-        tier=2,
+        tier=1,
         is_gui=True,
-        description="Unified FrontGateway (:5700), Auth+AccountDB, World (:4010), & Admin API (:9095)",
+        description="All-in-one server: FrontGateway (:5700), Auth+AccountDB, In-Process GameDB/LogDB, World (:4010), & Admin API (:9095)",
     ),
 )
 
@@ -258,6 +249,7 @@ def ensure_unified_config(path: Path | None = None) -> dict[str, Any]:
         "admin_token": str(existing.get("admin_token") or "") or secrets.token_hex(32),
         "gamedb_host": str(existing.get("gamedb_host") or "127.0.0.1"),
         "gamedb_port": int(existing.get("gamedb_port") or gdb_mgr.get("GameServerListenPort") or 9001),
+        "in_process_gamedb": bool(existing.get("in_process_gamedb", True)),
         "service_area": str(existing.get("service_area") or m_sec.get("ServiceArea") or "ENGLISH"),
         "service_mode": str(existing.get("service_mode") or m_sec.get("ServiceMode") or "REAL"),
         "notice_text": str(existing.get("notice_text") or ""),
@@ -287,7 +279,7 @@ def ensure_unified_config(path: Path | None = None) -> dict[str, Any]:
             "pool_size": 1,
         },
     }
-    if not target.exists() or not existing.get("admin_token"):
+    if not target.exists() or not existing.get("admin_token") or "in_process_gamedb" not in existing:
         save_unified_config(merged, target)
     return merged
 
@@ -338,7 +330,7 @@ def sync_ip_and_paths(public_ip: str, private_ip: str | None = None, db_ip: str 
 
     exec_map = {
         "gameserver": str(SERVICE_BY_NAME["GameServer"].exe_path),
-        "gamedbmanager": str(SERVICE_BY_NAME["GameDBManager"].exe_path),
+        "gamedbmanager": str(RUNTIME_DIR / "GameDBManager" / "GameDBManager.exe"),
     }
 
     si_path = CONFIG_FILES["serverinfo"]

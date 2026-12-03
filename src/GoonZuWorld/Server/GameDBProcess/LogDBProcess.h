@@ -24,6 +24,7 @@ public:
 
 public:
 	void			Init( TCHAR *ip, UI16 usPort );
+	void			InitInProcess();
 	void			Run();
 
 	bool			SendMsg(sPacketHeader *pPacket);
@@ -31,6 +32,7 @@ public:
 	ITZSession*		GetSession() { return m_pGameDBSession; };
 
 private:
+	bool							m_bInProcess;
 	ITZSessionFactory< cLogDB >		m_sf;							// 技记 蒲配府
 	ITZSessionManager				m_sm;							// 技记 概聪历
 	ITZNetIOCP						m_iocp;							// IOCP 
