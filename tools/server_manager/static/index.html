@@ -375,26 +375,46 @@
           <div class="panel-header">
             <div>
               <h2>World Mob Drop Tables</h2>
-              <p class="muted">Chance per hit, out of 10000. Applies to the Giant Raccoon (1 damage per hit).
-                Dark Army mob drops are the box tables in Box Drops.</p>
+              <p class="muted">Dark Army rolls once per player when the war ends (out of 100).
+                Giant Raccoon rolls on every hit; it takes 1 damage per hit (out of 10000).</p>
             </div>
             <div class="btn-row">
               <button class="btn btn-sm" id="btn-drops-refresh">Refresh</button>
-              <button class="btn btn-primary btn-sm" id="btn-drops-add">Add Row</button>
-              <button class="btn btn-primary btn-sm" id="btn-drops-save">Save Drop Table</button>
+              <button class="btn btn-primary btn-sm" id="btn-drops-save">Save Drop Tables</button>
             </div>
           </div>
-          <div class="table-wrap compact-table" style="max-height:220px;">
+
+          <h3 class="section-title">Dark Army</h3>
+          <div class="table-wrap compact-table" style="max-height:180px;">
             <table>
               <thead>
-                <tr><th>Item Unique</th><th>Item</th><th>Chance /10000</th><th>Min</th><th>Max</th><th></th></tr>
+                <tr><th>Item Unique</th><th>Item</th><th>Chance /100</th><th>Min</th><th>Max</th><th></th></tr>
               </thead>
-              <tbody id="drops-body">
+              <tbody id="drops-black_army-body">
                 <tr><td colspan="6" class="empty-cell">Loading drop table...</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="muted" id="drops-summary">Total chance: --</p>
+          <div class="form-row-inline">
+            <button class="btn btn-sm" id="drops-black_army-add">Add Dark Army Row</button>
+            <span class="muted" id="drops-black_army-summary">Total chance: --</span>
+          </div>
+
+          <h3 class="section-title">Giant Raccoon</h3>
+          <div class="table-wrap compact-table" style="max-height:180px;">
+            <table>
+              <thead>
+                <tr><th>Item Unique</th><th>Item</th><th>Chance /10000</th><th>Min</th><th>Max</th><th></th></tr>
+              </thead>
+              <tbody id="drops-giant_raccoon-body">
+                <tr><td colspan="6" class="empty-cell">Loading drop table...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="form-row-inline">
+            <button class="btn btn-sm" id="drops-giant_raccoon-add">Add Giant Raccoon Row</button>
+            <span class="muted" id="drops-giant_raccoon-summary">Total chance: --</span>
+          </div>
         </div>
 
         <div class="panel">

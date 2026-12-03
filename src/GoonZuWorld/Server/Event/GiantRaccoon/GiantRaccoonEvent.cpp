@@ -3,6 +3,7 @@
 #include "CommonLogic/CommonLogic.h"
 #include "Server/Server.h"
 #include "Server/GameDBCore/DBMsg-Item.h"
+#include "CommonLogic/MsgType-System.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -49,6 +50,12 @@ void CGiantRaccoonEvent::Action()
 		else if ( true == AllRaccoonsDead() )
 		{
 			End();
+		}
+		else if ( pclClient->CurrentClock - dwLastInfoClock >= GIANTRACCOON_LOCATION_INTERVAL )
+		{
+			// Re-announce where it currently is, as a world banner only.
+			dwLastInfoClock = pclClient->CurrentClock;
+			AnnounceLocation();
 		}
 		return;
 	}
@@ -114,7 +121,12 @@ void CGiantRaccoonEvent::Start()
 	bEventSwitch	= true;
 
 	SpawnRaccoons();
-	Broadcast( TEXT("[Event] A Giant Raccoon has appeared in the world!") );
+
+	// The initial announcement carries the spawn coordinates and goes to the chat
+	// bar; later updates are world banners only.
+	TCHAR szMsg[MAX_GIANTRACCOON_MESSAGE] = {0,};
+	BuildLocation( szMsg, MAX_GIANTRACCOON_MESSAGE, TEXT("[Event] A Giant Raccoon has appeared at") );
+	Broadcast( szMsg );
 	pclClient->pclLog->FileConfigPrint( "GiantRaccoon", "Start" );
 }
 
@@ -152,6 +164,11 @@ void CGiantRaccoonEvent::SpawnRaccoons()
 
 		cltCharServer* pclChar = (cltCharServer*)pclClient->pclCM->CR[siID];
 		if ( NULL != pclChar )	pclChar->siCharMode = CHARMODE_KINGGURI;
+
+		// Keep the map display name so the periodic announcement can print it.
+		const TCHAR* pszMapName = GetTxtFromMgr( MAPINDEX_MAINFIELD );
+		m_szAreaName[i][0] = 0;
+		if ( pszMapName )	StringCchCopy( m_szAreaName[i], 32, pszMapName );
 	}
 }
 
@@ -278,6 +295,7 @@ void CGiantRaccoonEvent::RollHitDrop( cltServer* pclServer, cltCharServer* pclAt
 	}
 }
 
+// Chat-bar notice (used once, for the spawn announcement).
 void CGiantRaccoonEvent::Broadcast( const TCHAR* pszMsg )
 {
 	if ( NULL == pszMsg || NULL == pclClient || NULL == pclClient->pclCM )	return;
@@ -285,4 +303,58 @@ void CGiantRaccoonEvent::Broadcast( const TCHAR* pszMsg )
 	cltGameMsgResponse_Notice clNotice( const_cast<TCHAR*>(pszMsg), const_cast<TCHAR*>(pszMsg), true );
 	cltMsg clMsg( GAMEMSG_RESPONSE_NOTICE, clNotice.siDataSize, (BYTE*)&clNotice );
 	pclClient->pclCM->SendAllPersonMsg( (sPacketHeader*)&clMsg );
+}
+
+// World banner only, no chat-bar line (used for the periodic location updates).
+void CGiantRaccoonEvent::BroadcastWorld( const TCHAR* pszMsg )
+{
+	if ( NULL == pszMsg || NULL == pclClient || NULL == pclClient->pclCM )	return;
+
+	cltGameMsgResponse_NoticeAdmin clNotice( const_cast<TCHAR*>(pszMsg) );
+	cltMsg clMsg( GAMEMSG_RESPONSE_NOTICEADMIN, sizeof( clNotice ), (BYTE*)&clNotice );
+	pclClient->pclCM->SendAllPersonMsg( (sPacketHeader*)&clMsg );
+}
+
+// Builds "<prefix> <map name> (<x>, <y>)" from the live raccoons. When several
+// are up, each one is listed.
+void CGiantRaccoonEvent::BuildLocation( TCHAR* pDest, size_t destSize, const TCHAR* pszPrefix )
+{
+	if ( NULL == pDest || destSize == 0 )	return;
+
+	StringCchCopy( pDest, destSize, pszPrefix ? pszPrefix : TEXT("") );
+	StringCchCat( pDest, destSize, TEXT(" ") );
+
+	bool bAny = false;
+
+	for ( SI32 i = 0; i < MAX_GIANTRACCOON_NUM; ++i )
+	{
+		if ( m_siRaccoonID[i] <= 0 )	continue;
+		if ( false == pclClient->pclCM->IsValidID( m_siRaccoonID[i] ) )	continue;
+
+		cltCharServer* pclChar = (cltCharServer*)pclClient->pclCM->CR[m_siRaccoonID[i]];
+		if ( NULL == pclChar )	continue;
+
+		// The map name is captured at spawn in SpawnRaccoons() from the map text
+		// manager, which is how the old event resolved its area names too.
+		TCHAR szName[64] = {0,};
+		StringCchCopy( szName, 64, m_szAreaName[i] );
+
+		TCHAR szOne[128] = {0,};
+		StringCchPrintf( szOne, 128, TEXT("%s%s(%d, %d)"),
+			bAny ? TEXT(", ") : TEXT(""),
+			szName[0] ? szName : TEXT("Main Field"),
+			pclChar->GetX(), pclChar->GetY() );
+		StringCchCat( pDest, destSize, szOne );
+
+		bAny = true;
+	}
+
+	if ( false == bAny )	StringCchCat( pDest, destSize, TEXT("an unknown location") );
+}
+
+void CGiantRaccoonEvent::AnnounceLocation()
+{
+	TCHAR szMsg[MAX_GIANTRACCOON_MESSAGE] = {0,};
+	BuildLocation( szMsg, MAX_GIANTRACCOON_MESSAGE, TEXT("[Event] Giant Raccoon is at") );
+	BroadcastWorld( szMsg );
 }
