@@ -614,6 +614,12 @@ public:
 	{
 	public:
 		void (cltServer::*ServerMsgFunc)(cltMsg* pclMsg, SI32 id);
+
+		// Minimum payload size (bytes after sPacketHeader) the handler reads.
+		// Handlers cast cltMsg::cData straight to a packet struct, so a client
+		// could send a valid opcode with a short body and make the handler
+		// read past the end of the received data. 0 = undeclared, no check.
+		SI32 siMinDataSize;
 	};
 
 	stServerMsgPtr	*m_pServerMsgPtr;
