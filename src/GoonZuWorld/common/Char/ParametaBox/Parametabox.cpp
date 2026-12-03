@@ -8331,8 +8331,21 @@ BOOL LoadExpData()
 		pHeader->id[ 2 ] == 'R' ) 
 	{
 
-		NLoadCryptFile( TEXT("LevelUpExp.dat"),  (BYTE*)buffer );
-		buffer[ pHeader->dwDataSize ] = NULL;
+		// dwDataSize comes from the file and used to be used as a raw index
+		// into buffer[1024*100] with no bound check, so a malformed file
+		// wrote out of bounds (a stack overflow in the 102400-TCHAR buffers).
+		if( NLoadCryptFile( TEXT("LevelUpExp.dat"),  (BYTE*)buffer ) == false )
+		{
+			pHeader = NULL;
+		}
+		else if( pHeader->dwDataSize < sizeof( buffer ) )
+		{
+			buffer[ pHeader->dwDataSize ] = NULL;
+		}
+		else
+		{
+			buffer[ ( sizeof( buffer ) / sizeof( TCHAR ) ) - 1 ] = NULL;
+		}
 
 		TCHAR *pStart = &buffer[ 0 ];
 		int pos = 0;
@@ -8399,8 +8412,21 @@ BOOL LoadExpData()
 		pHeader->id[ 2 ] == 'R' ) 
 	{
 
-		NLoadCryptFile( TEXT("LevelUpFame.dat"),  (BYTE*)buffer );
-		buffer[ pHeader->dwDataSize ] = NULL;
+		// dwDataSize comes from the file and used to be used as a raw index
+		// into buffer[1024*100] with no bound check, so a malformed file
+		// wrote out of bounds (a stack overflow in the 102400-TCHAR buffers).
+		if( NLoadCryptFile( TEXT("LevelUpFame.dat"),  (BYTE*)buffer ) == false )
+		{
+			pHeader = NULL;
+		}
+		else if( pHeader->dwDataSize < sizeof( buffer ) )
+		{
+			buffer[ pHeader->dwDataSize ] = NULL;
+		}
+		else
+		{
+			buffer[ ( sizeof( buffer ) / sizeof( TCHAR ) ) - 1 ] = NULL;
+		}
 
 		TCHAR *pStart = &buffer[ 0 ];
 		int pos = 0;
