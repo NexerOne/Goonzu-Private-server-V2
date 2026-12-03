@@ -22,7 +22,7 @@ cltDevProfileInfo::~cltDevProfileInfo()
 	NProfileSystem::Release_Iterator(pkProfileIterator);
 }
 
-BOOL CALLBACK cltDevProfileInfo::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltDevProfileInfo::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	TCHAR buffer[256] = TEXT("");
 

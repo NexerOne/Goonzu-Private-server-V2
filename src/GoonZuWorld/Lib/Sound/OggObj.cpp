@@ -2,6 +2,31 @@
 #include "Directives.h"
 #include <ddraw.h>
 
+#if defined(_SERVER) || defined(_WIN64)
+COggObj::COggObj()
+{
+	pDS = NULL;
+	bInitialized = false;
+	bReleaseDS = false;
+	m_lVolume = BASE_BACKGROUND_SOUND_VOLUME;
+	ZeroMemory(&sound, sizeof(sound));
+	ZeroMemory(&vf, sizeof(vf));
+	ZeroMemory(m_strFileName, sizeof(m_strFileName));
+	m_hWnd = NULL;
+}
+COggObj::~COggObj() {}
+bool COggObj::InitDirectSound( HWND ) { return false; }
+bool COggObj::OpenOgg( TCHAR* ) { return false; }
+void COggObj::Close() {}
+void COggObj::Play( int, bool ) {}
+void COggObj::Stop() {}
+bool COggObj::IsPlaying() { return false; }
+long COggObj::GetSoundVolume() { return m_lVolume; }
+void COggObj::SetSoundVolume( int siVolume ) { m_lVolume = siVolume; }
+bool COggObj::IsSameFile( TCHAR* ) { return false; }
+#else
+
+
 COggObj::COggObj()
 {
     pDS					  = NULL;
@@ -354,3 +379,5 @@ bool COggObj::IsSameFile( TCHAR *strFileName )
 
 	return false;
 }
+
+#endif

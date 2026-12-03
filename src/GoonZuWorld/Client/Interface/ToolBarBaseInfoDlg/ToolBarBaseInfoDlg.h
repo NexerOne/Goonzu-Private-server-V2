@@ -18,8 +18,8 @@ public:
 
 	void Create( HINSTANCE hInst, HWND hWnd );
 
-	static	BOOL CALLBACK StaticToolBaseInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK ToolBaseInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticToolBaseInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK ToolBaseInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	void	SetDate( TCHAR *strDate );
 

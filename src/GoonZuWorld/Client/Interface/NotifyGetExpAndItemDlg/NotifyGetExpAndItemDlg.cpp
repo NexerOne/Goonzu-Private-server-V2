@@ -31,13 +31,13 @@ void CNotifyGetExpAndItemDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CNotifyGetExpAndItemDlg::StaticNotifyGetExpAndItem( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CNotifyGetExpAndItemDlg::StaticNotifyGetExpAndItem( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	return pclclient->m_pNotifyGetExpAndItemDlg->NotifyGetExpAndItem( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CNotifyGetExpAndItemDlg::NotifyGetExpAndItem( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CNotifyGetExpAndItemDlg::NotifyGetExpAndItem( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch ( iMsg )
 	{

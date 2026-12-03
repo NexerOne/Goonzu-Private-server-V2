@@ -32,16 +32,20 @@
 #include <tchar.h>
 #include <eh.h>                 // include set_terminate() declaration
 
+#if !defined(_SERVER) && !defined(_WIN64)
 // Include main BugTrap header.
 #include "../BugTrap/BugTrap.h"
+#endif
 
 #include "../NLib/NUpdateTimer.h"//딜레이위한 헤더
 
+#if !defined(_SERVER) && !defined(_WIN64)
 // Link with one of BugTrap libraries.
 #ifdef _UNICODE
 #pragma comment(lib, "BugTrap\\BugTrapU.lib")
 #else
 #pragma comment(lib, "BugTrap\\BugTrap.lib")
+#endif
 #endif
 
 #include "../../NLib/NTech/sdk/nkcore/Include/NkCore.h"

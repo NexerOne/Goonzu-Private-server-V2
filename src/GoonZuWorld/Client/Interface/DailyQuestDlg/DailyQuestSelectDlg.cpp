@@ -54,13 +54,13 @@ void CDailyQuestSelectDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CDailyQuestSelectDlg::StaticDailyQuestSelectDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CDailyQuestSelectDlg::StaticDailyQuestSelectDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	return pclclient->m_pDailyQuestSelectDlg->DailyQuestSelectDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CDailyQuestSelectDlg::DailyQuestSelectDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CDailyQuestSelectDlg::DailyQuestSelectDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	switch( iMsg )

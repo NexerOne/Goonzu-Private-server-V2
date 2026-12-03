@@ -85,8 +85,8 @@ public:
 	void Update();
 
 	BOOL CreateDlg(HINSTANCE hinst, HWND hwnd);
-	static BOOL CALLBACK StaticAskDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK AskDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticAskDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK AskDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 };
 

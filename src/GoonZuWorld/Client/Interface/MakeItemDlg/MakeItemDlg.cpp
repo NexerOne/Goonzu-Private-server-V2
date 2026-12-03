@@ -47,13 +47,13 @@ void CMakeItemDlg::CreateDlg()
 	Hide();
 }
 
-BOOL CALLBACK CMakeItemDlg::StaticMakeItemDlgMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CMakeItemDlg::StaticMakeItemDlgMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pMakeItemDlg->MakeItemDlgMsgDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CMakeItemDlg::MakeItemDlgMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMakeItemDlg::MakeItemDlgMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

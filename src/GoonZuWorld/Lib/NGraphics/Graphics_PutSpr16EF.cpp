@@ -889,8 +889,7 @@ void NGraphics::PutSpr16CREFT( int x, int y, UI08 *pSrcImage, int width, int hei
 						++psrc; j -= *psrc; ++psrc;
 					} else {
 						if( i >= trim_y1 && j >= trim_x ) {
-							pdest[ j ] = pSrceffectfTable[ pColorTable[ *psrc ] ] +
-										 pDesteffectfTable[ pdest[ j ] ];
+							pdest[ j ] = pEffectTable[ pColorTable[ *psrc ] ];
 						}
 						++psrc; --j;
 					}
@@ -907,8 +906,7 @@ void NGraphics::PutSpr16CREFT( int x, int y, UI08 *pSrcImage, int width, int hei
 						++psrc; j -= *psrc; ++psrc;
 					} else {
 						if( j >= trim_x ) {
-							pdest[ j ] = pSrceffectfTable[ pColorTable[ *psrc ] ] +
-										 pDesteffectfTable[ pdest[ j ] ];
+							pdest[ j ] = pEffectTable[ pColorTable[ *psrc ] ];
 						}
 						++psrc; --j;
 					}
@@ -932,8 +930,7 @@ void NGraphics::PutSpr16CREFT( int x, int y, UI08 *pSrcImage, int width, int hei
 						++psrc; j -= *psrc; ++psrc;				
 					} else {
 						if( i >= trim_y1 && j <= trim_x ) {
-							pdest[ j ] = pSrceffectfTable[ pColorTable[ *psrc ] ] +
-										 pDesteffectfTable[ pdest[ j ] ];
+							pdest[ j ] = pEffectTable[ pColorTable[ *psrc ] ];
 						}
 						++psrc; --j;
 					}
@@ -950,8 +947,7 @@ void NGraphics::PutSpr16CREFT( int x, int y, UI08 *pSrcImage, int width, int hei
 						++psrc; j -= *psrc; ++psrc;				
 					} else {
 						if( j <= trim_x ) {
-							pdest[ j ] = pSrceffectfTable[ pColorTable[ *psrc ] ] +
-										 pDesteffectfTable[ pdest[ j ] ];
+							pdest[ j ] = pEffectTable[ pColorTable[ *psrc ] ];
 						}
 						++psrc; --j;
 					}

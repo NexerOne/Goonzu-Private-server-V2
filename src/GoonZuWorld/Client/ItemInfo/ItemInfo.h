@@ -32,8 +32,8 @@ public:
 	
 	BOOL Create(HINSTANCE hinst, HWND hwnd);
 
-	static BOOL CALLBACK StaticItemInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK ItemInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticItemInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK ItemInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 
 	void ShowItemInfo(char * pStrname);

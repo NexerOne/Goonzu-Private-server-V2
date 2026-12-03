@@ -17,8 +17,8 @@ public:
 	void Initialize();
 	void Destroy();
 
-	static BOOL CALLBACK StaticUserInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK UserInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticUserInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK UserInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	bool	IsShow();
 	void	Show();

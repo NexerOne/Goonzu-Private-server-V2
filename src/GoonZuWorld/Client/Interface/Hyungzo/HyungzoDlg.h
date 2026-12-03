@@ -27,21 +27,21 @@ public:
 	CHyungzoDlg();
 	virtual ~CHyungzoDlg();
 
-	static BOOL CALLBACK	StatiCHyungzoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			HyungzoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCHyungzoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			HyungzoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StatiCHyungzoMainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			HyungzoMainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCHyungzoMainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			HyungzoMainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StatiCHyungzoUserProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			HyungzoUserProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCHyungzoUserProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			HyungzoUserProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StatiCHyungzoAnnouncementProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			HyungzoAnnouncementProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCHyungzoAnnouncementProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			HyungzoAnnouncementProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	// Æ÷±³
-	static BOOL CALLBACK	StatiCHyungzoPoliceProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			HyungzoPoliceProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCHyungzoPoliceProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			HyungzoPoliceProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 
 	void Create( HINSTANCE hInst, HWND hParent );

@@ -25,8 +25,8 @@ public:
 
 	void					CreateDlg();
 
-	static BOOL CALLBACK	StaticRareItemMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			RareItemMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StaticRareItemMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			RareItemMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void					Show();
 	void					Hide();

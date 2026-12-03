@@ -20,8 +20,8 @@ public:
 	bool IsInventoryChanged();
 	void LoadDish();
 
-	static	BOOL CALLBACK StaticTradeMerchantDishDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL CALLBACK TradeMerchantDishDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticTradeMerchantDishDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR CALLBACK TradeMerchantDishDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	bool IsShow();
 	void Show( SI32 NPCCharID );

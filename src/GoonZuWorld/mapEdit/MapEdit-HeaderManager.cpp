@@ -21,12 +21,12 @@ BOOL cltMapEdit::OpenMapEditHeaderManager()
 		(DLGPROC)StaticHeaderManagerDlgProc);
 }
 
-BOOL CALLBACK cltMapEdit::StaticHeaderManagerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapEdit::StaticHeaderManagerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return ((cltMapEdit*)pclClient)->HeaderManagerDlgProc(hDlg, iMsg, wParam, lParam);
 }
 
-BOOL CALLBACK cltMapEdit::HeaderManagerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapEdit::HeaderManagerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 
 	TCHAR buffer[256];

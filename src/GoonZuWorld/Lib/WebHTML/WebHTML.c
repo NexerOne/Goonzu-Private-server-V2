@@ -107,7 +107,7 @@ void NewWindow2(IDispatch ** ppDisp,VARIANT_BOOL * Cancel)
 		IWebBrowser2	*webBrowser2;
 		IOleObject		*browserObject;
 
-		browserObject = *((IOleObject **)GetWindowLong( hWnd, GWL_USERDATA ) );
+		browserObject = *((IOleObject **)GetWindowLongPtr( hWnd, GWLP_USERDATA ) );
 		if (!browserObject->lpVtbl->QueryInterface(browserObject, &IID_IWebBrowser2, (void**)&webBrowser2))
 		{
 			webBrowser2->lpVtbl->put_RegisterAsBrowser( webBrowser2, TRUE );
@@ -1575,7 +1575,7 @@ void WINAPI UnEmbedBrowserObject(HWND hwnd)
 	// may have failed the EmbedBrowserObject() call in WM_CREATE, in which case, our window
 	// may get a WM_DESTROY which could call this a second time (ie, since we may call
 	// UnEmbedBrowserObject in EmbedBrowserObject).
-	if ((browserHandle = (IOleObject **)GetWindowLong(hwnd, GWL_USERDATA)))
+	if ((browserHandle = (IOleObject **)GetWindowLongPtr(hwnd, GWLP_USERDATA)))
 	{
 		// Unembed the browser object, and release its resources.
 		browserObject = *browserHandle;
@@ -1583,7 +1583,7 @@ void WINAPI UnEmbedBrowserObject(HWND hwnd)
 		browserObject->lpVtbl->Release(browserObject);
 
 		// Zero out the pointer just in case UnEmbedBrowserObject is called again for this window
-		SetWindowLong(hwnd, GWL_USERDATA, 0);
+		SetWindowLongPtr(hwnd, GWLP_USERDATA, 0);
 	}
 }
 
@@ -1618,7 +1618,7 @@ long WINAPI DisplayHTMLStr(HWND hwnd, LPCTSTR string)
 
 	// Retrieve the browser object's pointer we stored in our window's GWL_USERDATA when
 	// we initially attached the browser object to this window.
-	browserObject = *((IOleObject **)GetWindowLong(hwnd, GWL_USERDATA));
+	browserObject = *((IOleObject **)GetWindowLongPtr(hwnd, GWLP_USERDATA));
 
 	// Assume an error.
 	bstr = 0;
@@ -1757,7 +1757,7 @@ long WINAPI DisplayHTMLPage(HWND hwnd, LPCTSTR webPageName)
 	
 	// Retrieve the browser object's pointer we stored in our window's GWL_USERDATA when
 	// we initially attached the browser object to this window.
-	browserObject = *((IOleObject **)GetWindowLong(hwnd, GWL_USERDATA));
+	browserObject = *((IOleObject **)GetWindowLongPtr(hwnd, GWLP_USERDATA));
 
 	// We want to get the base address (ie, a pointer) to the IWebBrowser2 object embedded within the browser
 	// object, so we can call some of the functions in the former's table.
@@ -1878,7 +1878,7 @@ void WINAPI DoPageAction(HWND hwnd, DWORD action)
 
 	// Retrieve the browser object's pointer we stored in our window's GWL_USERDATA when
 	// we initially attached the browser object to this window.
-	browserObject = *((IOleObject **)GetWindowLong(hwnd, GWL_USERDATA));
+	browserObject = *((IOleObject **)GetWindowLongPtr(hwnd, GWLP_USERDATA));
 
 	// We want to get the base address (ie, a pointer) to the IWebBrowser2 object embedded within the browser
 	// object, so we can call some of the functions in the former's table.
@@ -1961,7 +1961,7 @@ void WINAPI ResizeBrowser(HWND hwnd, DWORD width, DWORD height)
 
 	// Retrieve the browser object's pointer we stored in our window's GWL_USERDATA when
 	// we initially attached the browser object to this window.
-	browserObject = *((IOleObject **)GetWindowLong(hwnd, GWL_USERDATA));
+	browserObject = *((IOleObject **)GetWindowLongPtr(hwnd, GWLP_USERDATA));
 
 	// We want to get the base address (ie, a pointer) to the IWebBrowser2 object embedded within the browser
 	// object, so we can call some of the functions in the former's table.
@@ -2091,7 +2091,7 @@ long WINAPI EmbedBrowserObject(HWND hwnd)
 		// call EmbedBrowserObject() for each one, and easily associate the appropriate browser object with
 		// its matching window and its own objects containing per-window data.
 		*((IOleObject **)ptr) = browserObject;
-		SetWindowLong(hwnd, GWL_USERDATA, (LONG)ptr);
+		SetWindowLongPtr(hwnd, GWLP_USERDATA, (LONG_PTR)ptr);
 
 		// We can now call the browser object's SetHostNames function. SetHostNames lets the browser object know our
 		// application's name and the name of the document in which we're embedding the browser. (Since we have no
@@ -2189,7 +2189,7 @@ DWORD InitializeWebEvents( HWND hWnd )
 
 	// Retrieve the browser object's pointer we stored in our window's GWL_USERDATA when
 	// we initially attached the browser object to this window.
-	browserObject = *((IOleObject **)GetWindowLong(hWnd, GWL_USERDATA));
+	browserObject = *((IOleObject **)GetWindowLongPtr(hWnd, GWLP_USERDATA));
 
 
 	// Allocate memory for our event sink object
@@ -2236,7 +2236,7 @@ BOOL DestroyWebEvents(HWND hwnd, DWORD dwAdviseCookie)
 	IConnectionPointContainer  *pConnectionPointContainer;
 
 	// Get browser object
-	browserObject = *((IOleObject **)GetWindowLong(hwnd, GWL_USERDATA));
+	browserObject = *((IOleObject **)GetWindowLongPtr(hwnd, GWLP_USERDATA));
 
 	// Get the connection point container
 	hret = browserObject->lpVtbl->QueryInterface(browserObject,&IID_IConnectionPointContainer, (void**)(&pConnectionPointContainer));

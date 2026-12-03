@@ -25,8 +25,8 @@ public:
 
 	
 
-	static BOOL CALLBACK	StatiCTotalChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			TotalChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCTotalChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			TotalChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 
 	void ComboSetting(HWND hDlg);

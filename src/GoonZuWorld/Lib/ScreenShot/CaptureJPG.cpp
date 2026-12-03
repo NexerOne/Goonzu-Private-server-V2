@@ -12,7 +12,9 @@
 #include <stdio.h>
 #include <sys/timeb.h>
 #include <time.h>
+#if !defined(_SERVER) && !defined(_WIN64)
 #include "ijl.h"
+#endif
 #include "CaptureJPG.h"
 #include "Client.h"
 
@@ -197,6 +199,9 @@ void CaptureJPG::CaptureToJPG(TCHAR *Path)	//[¿µÁø¼Õ´ï] 2005-12-7
 //=============================================================================
 BOOL CaptureJPG::SaveAsJPEG()
 {
+#if defined(_SERVER) || defined(_WIN64)
+	return FALSE;
+#else
 	JPEG_CORE_PROPERTIES image;
 	ZeroMemory( &image, sizeof( JPEG_CORE_PROPERTIES ) );
 
@@ -246,6 +251,7 @@ BOOL CaptureJPG::SaveAsJPEG()
 	}
 
 	return TRUE;
+#endif
 }
 
 //=============================================================================
@@ -261,7 +267,7 @@ BOOL CALLBACK FindGoonzuWindowsProc(HWND hwnd,LPARAM lParam)
 	CaptureJPG *pCapture = (CaptureJPG *) lParam;
 
 	if((pCapture->GetWindowHandle()  == hwnd || 
-		pCapture->GetWindowHandle() == (HWND)GetWindowLong(hwnd, GWL_HWNDPARENT))
+		pCapture->GetWindowHandle() == (HWND)GetWindowLongPtr(hwnd, GWLP_HWNDPARENT))
 		&& IsWindowVisible(hwnd))
 	{
 		GetClientRect(hwnd, &pCapture->m_WindowRect);

@@ -19,6 +19,7 @@ void NGraphics::PutSpr16ST( int drawx, int drawy, UI08 *pSrcImage, int Width, in
 	if (768  < Height)		return;
 	memset(SourceBuffer, 254, 1024 * 768);
 	UI08*	pSrcBuffer = SourceBuffer;
+#ifdef _GRAPHICS_ASMCODE
 	__asm
 	{
 		mov		esi, pSrcImage
@@ -63,6 +64,32 @@ end_xloop:
 end_yloop:
 
 	}
+#else
+	{
+		UI08* pSrc = pSrcImage;
+		UI08* pDst = pSrcBuffer;
+		for (int line = 0; line < Height; ++line)
+		{
+			int col = 0;
+			while (col < Width)
+			{
+				if (*pSrc == COLOR_TRANS)
+				{
+					++pSrc;
+					col += *pSrc;
+					++pSrc;
+				}
+				else
+				{
+					pDst[col] = *pSrc;
+					++pSrc;
+					++col;
+				}
+			}
+			pDst += 1024;
+		}
+	}
+#endif
 	//=============================================================================
 
 	RGB16 *pColorTable;
@@ -145,7 +172,7 @@ end_yloop:
 			int srcv = v >> 16;
 			if(srcu >= 0 && srcv >= 0 && srcu < Width && srcv < Height)
 			{   
-				BYTE color = psrc[srcv * SPIN_BUFFER_XSIZE + srcu];
+				BYTE color = psrc[srcv * 1024 + srcu];
 				if (color != COLOR_TRANS)		pdest[ x ] = pColorTable[color];
 			}
 			u += duRow;
@@ -264,6 +291,7 @@ void NGraphics::PutSpr16SRT( int drawx, int drawy, UI08 *pSrcImage, int Width, i
 	if (768  < Height)		return;
 	memset(SourceBuffer, 254, 1024 * 768);
 	UI08*	pSrcBuffer = SourceBuffer;
+#ifdef _GRAPHICS_ASMCODE
 	__asm
 	{
 		mov		esi, pSrcImage
@@ -308,6 +336,32 @@ end_xloop:
 end_yloop:
 
 	}
+#else
+	{
+		UI08* pSrc = pSrcImage;
+		UI08* pDst = pSrcBuffer;
+		for (int line = 0; line < Height; ++line)
+		{
+			int col = 0;
+			while (col < Width)
+			{
+				if (*pSrc == COLOR_TRANS)
+				{
+					++pSrc;
+					col += *pSrc;
+					++pSrc;
+				}
+				else
+				{
+					pDst[col] = *pSrc;
+					++pSrc;
+					++col;
+				}
+			}
+			pDst += 1024;
+		}
+	}
+#endif
 	//=============================================================================
 
 	RGB16 *pColorTable;
@@ -390,7 +444,7 @@ end_yloop:
 			int srcv = v >> 16;
 			if(srcu >= 0 && srcv >= 0 && srcu < Width && srcv < Height)
 			{   
-				BYTE color = psrc[srcv * SPIN_BUFFER_XSIZE + (Width - srcu)];
+				BYTE color = psrc[srcv * 1024 + (Width - srcu)];
 				if (color != COLOR_TRANS)		pdest[ x ] = pColorTable[color];
 			}
 			u += duRow;

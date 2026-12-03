@@ -16,6 +16,7 @@
 */
 //MAX_REFERENCE_DISTANCE : 4131
 
+#if !defined(_SERVER) && !defined(_WIN64)
 #pragma comment( lib, "dsound" )
 
 #pragma comment( lib, "ALut" )
@@ -24,6 +25,7 @@
 #pragma comment( lib, "ogg_static" )
 #pragma comment( lib, "vorbis_static" )
 #pragma comment( lib, "vorbisfile_static" )
+#endif
 
 class CSoundObj;
 class COggObj;

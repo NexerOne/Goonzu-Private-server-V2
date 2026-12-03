@@ -23,7 +23,7 @@ public:
 
 	virtual SI32 GetCharUnique(){return 0;}
 
-	virtual BOOL CALLBACK DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam) = 0;
+	virtual INT_PTR CALLBACK DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam) = 0;
 
 	// 대화상자가 없으면 만들고 있으면 없앤다. 
 	bool Create(HINSTANCE hinst, HWND hwnd, SI32 dlgitem, DLGPROC dlgproc, bool bShow = true);

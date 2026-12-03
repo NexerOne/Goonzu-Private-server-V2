@@ -25,14 +25,14 @@ public:
 	CIzoDlg();
 	virtual ~CIzoDlg();
 
-	static BOOL CALLBACK	StatiCIzoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			IzoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCIzoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			IzoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StatiCIzoPriceValueProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			IzoPriceValueProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCIzoPriceValueProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			IzoPriceValueProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StatiCIzoShipValueProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			IzoShipValueProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCIzoShipValueProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			IzoShipValueProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void Create( HINSTANCE hInst, HWND hParent );
 	void Set();

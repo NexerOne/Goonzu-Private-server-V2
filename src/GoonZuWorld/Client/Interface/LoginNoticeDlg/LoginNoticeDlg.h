@@ -36,8 +36,8 @@ public:
 	void					Create( HINSTANCE hInst, HWND hParent );
 	void					Set(TCHAR *url, int width, int height, SI32 Type = OTHER_DLG, TCHAR* Name = NULL );
 
-	static BOOL CALLBACK	StatiCLoginNoticeDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			LoginNoticeDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCLoginNoticeDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			LoginNoticeDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void					Show();
 	void					Hide();

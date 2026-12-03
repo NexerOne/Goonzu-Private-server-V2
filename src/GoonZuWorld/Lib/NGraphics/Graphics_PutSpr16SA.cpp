@@ -19,6 +19,7 @@ void NGraphics::PutSpr16SAT( int drawx, int drawy, UI08 *pSrcImage, int Width, i
 	if (768  < Height)		return;
 	memset(SourceBuffer, 254, 1024 * 768);
 	UI08*	pSrcBuffer = SourceBuffer;
+#ifdef _GRAPHICS_ASMCODE
 	__asm
 	{
 		mov		esi, pSrcImage
@@ -63,6 +64,32 @@ end_xloop:
 end_yloop:
 
 	}
+#else
+	{
+		UI08* pSrc = pSrcImage;
+		UI08* pDst = pSrcBuffer;
+		for (int line = 0; line < Height; ++line)
+		{
+			int col = 0;
+			while (col < Width)
+			{
+				if (*pSrc == COLOR_TRANS)
+				{
+					++pSrc;
+					col += *pSrc;
+					++pSrc;
+				}
+				else
+				{
+					pDst[col] = *pSrc;
+					++pSrc;
+					++col;
+				}
+			}
+			pDst += 1024;
+		}
+	}
+#endif
 	//=============================================================================
 
 	RGB16 *pSrcAlphaTable;
@@ -151,7 +178,7 @@ end_yloop:
 			int srcv = v >> 16;
 			if(srcu >= 0 && srcv >= 0 && srcu < Width && srcv < Height)
 			{   
-				BYTE color = psrc[srcv * SPIN_BUFFER_XSIZE + srcu];
+				BYTE color = psrc[srcv * 1024 + srcu];
 				RGB16 resultcolor = pSrcAlphaTable[pColorTable[color]] + pDestAlphaTable[ pdest[ x ] ];
 				if (color != COLOR_TRANS)		pdest[ x ] = resultcolor;
 			}
@@ -287,6 +314,7 @@ void NGraphics::PutSpr16SRAT( int drawx, int drawy, UI08 *pSrcImage, int Width, 
 	if (768  < Height)		return;
 	memset(SourceBuffer, 254, 1024 * 768);
 	UI08*	pSrcBuffer = SourceBuffer;
+#ifdef _GRAPHICS_ASMCODE
 	__asm
 	{
 		mov		esi, pSrcImage
@@ -331,6 +359,32 @@ end_xloop:
 end_yloop:
 
 	}
+#else
+	{
+		UI08* pSrc = pSrcImage;
+		UI08* pDst = pSrcBuffer;
+		for (int line = 0; line < Height; ++line)
+		{
+			int col = 0;
+			while (col < Width)
+			{
+				if (*pSrc == COLOR_TRANS)
+				{
+					++pSrc;
+					col += *pSrc;
+					++pSrc;
+				}
+				else
+				{
+					pDst[col] = *pSrc;
+					++pSrc;
+					++col;
+				}
+			}
+			pDst += 1024;
+		}
+	}
+#endif
 	//=============================================================================
 
 	RGB16 *pSrcAlphaTable;
@@ -419,7 +473,7 @@ end_yloop:
 			int srcv = v >> 16;
 			if(srcu >= 0 && srcv >= 0 && srcu < Width && srcv < Height)
 			{   
-				BYTE color = psrc[srcv * SPIN_BUFFER_XSIZE + (Width - srcu)];
+				BYTE color = psrc[srcv * 1024 + (Width - srcu)];
 				RGB16 resultcolor = pSrcAlphaTable[pColorTable[color]] + pDestAlphaTable[ pdest[ x ] ];
 				if (color != COLOR_TRANS)		pdest[ x ] = resultcolor;
 			}

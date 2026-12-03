@@ -92,13 +92,13 @@ void CTradeMerchantHorse::LoadHorse()
 	return;
 }
 
-BOOL CALLBACK CTradeMerchantHorse::StaticTradeMerchantHorseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CTradeMerchantHorse::StaticTradeMerchantHorseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = ( cltClient * )pclClient;
 	return pclclient->m_pTradeMerchantHorse->TradeMerchantHorseDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CTradeMerchantHorse::TradeMerchantHorseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CTradeMerchantHorse::TradeMerchantHorseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch ( iMsg )
 	{

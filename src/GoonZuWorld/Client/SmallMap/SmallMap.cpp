@@ -141,7 +141,7 @@ BOOL cltSmallMap::IncreaseDrawStartY(SI32 inc)
 }
 
 
-BOOL CALLBACK cltSmallMap::SMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltSmallMap::SMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 
 	HWND hwnd;

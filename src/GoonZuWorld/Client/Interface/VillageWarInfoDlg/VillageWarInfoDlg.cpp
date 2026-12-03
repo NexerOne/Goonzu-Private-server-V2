@@ -44,13 +44,13 @@ void CVillageWarInfoDlg::Create(HINSTANCE hInst, HWND hParent )
 	m_hWnd = hParent ;
 }
 
-BOOL CALLBACK CVillageWarInfoDlg::StatiCVillageWarInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CVillageWarInfoDlg::StatiCVillageWarInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pVillageWarInfoDlg->VillageWarInfoDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CVillageWarInfoDlg::VillageWarInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CVillageWarInfoDlg::VillageWarInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

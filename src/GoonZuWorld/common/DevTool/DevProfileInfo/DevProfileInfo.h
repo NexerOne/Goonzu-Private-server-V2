@@ -26,7 +26,7 @@ public:
 	cltDevProfileInfo();
 	~cltDevProfileInfo();
 
-	BOOL CALLBACK DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 
 };

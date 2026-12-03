@@ -23,8 +23,8 @@
 //
 //	void ShowWebEventButton(HWND hParent, HINSTANCE hInst,SI32 wx,SI32 wy);
 //
-//	static BOOL CALLBACK StaticWebEventButtonMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-//	BOOL CALLBACK WebEventButtonButtonMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	static INT_PTR CALLBACK StaticWebEventButtonMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	INT_PTR CALLBACK WebEventButtonButtonMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 //
 //private:
 //	HWND		m_hWndButton;
@@ -46,8 +46,8 @@
 //	CWebEventDlg();
 //	virtual ~CWebEventDlg();
 //
-//	static BOOL CALLBACK	StatiCWebEventDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-//	BOOL CALLBACK			WebEventDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	static INT_PTR CALLBACK	StatiCWebEventDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	INT_PTR CALLBACK			WebEventDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 //
 //	void Create( HINSTANCE hInst, HWND hParent );
 //	BOOL Set(TCHAR * url,SI32 xsize,SI32 ysize);

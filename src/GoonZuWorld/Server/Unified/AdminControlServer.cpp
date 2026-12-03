@@ -275,6 +275,7 @@ void AdminControlServer::HandleClient(SOCKET clientSock) {
         std::ostringstream oss;
         oss << "{"
             << "\"ok\":true,"
+            << "\"arch\":\"" << (sizeof(void*) == 8 ? "x64" : "x86") << "\","
             << "\"unified_mode\":true,"
             << "\"connected\":true,"
             << "\"pid\":" << GetCurrentProcessId() << ","

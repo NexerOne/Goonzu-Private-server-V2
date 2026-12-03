@@ -27,7 +27,7 @@ public:
 	cltDevCharInfo(cltCharManager* pclCM);
 	~cltDevCharInfo();
 
-	BOOL CALLBACK DevCharInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK DevCharInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 };
 

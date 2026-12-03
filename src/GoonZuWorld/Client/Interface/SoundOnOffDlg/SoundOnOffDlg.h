@@ -20,8 +20,8 @@ public:
 
 	void Create( HINSTANCE hInst, HWND hWnd );
 
-	static	BOOL CALLBACK StaticSoundOnOffDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK SoundOnOffDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticSoundOnOffDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK SoundOnOffDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 	
 	bool IsShow();
 	void Show();

@@ -6,7 +6,9 @@
 #include <ddraw.h>
 #include <d3d.h>
 
+#ifdef _M_IX86
 #define _GRAPHICS_ASMCODE
+#endif
 
 typedef unsigned short		RGB16;
 

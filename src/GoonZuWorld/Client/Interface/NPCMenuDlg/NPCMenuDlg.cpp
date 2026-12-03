@@ -150,13 +150,13 @@ void CNPCMenuDlg::CreateDlg(SI32 charkind,SI32 charunique,char * txt1 , char * t
 	ShowWindow(m_hDlg,SW_SHOW);
 }
 
-BOOL CALLBACK CNPCMenuDlg::StatiCNPCMenuProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CNPCMenuDlg::StatiCNPCMenuProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pNPCMenuDlg->NPCMenuProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CNPCMenuDlg::NPCMenuProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CNPCMenuDlg::NPCMenuProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

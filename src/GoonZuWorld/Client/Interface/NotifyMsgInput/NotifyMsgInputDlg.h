@@ -20,8 +20,8 @@
 //	void Initialize();
 //	void Destroy();
 //
-//	static	BOOL CALLBACK StaticNotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-//	BOOL	CALLBACK NotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	static	INT_PTR CALLBACK StaticNotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	INT_PTR	CALLBACK NotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 //
 //	void Show();
 //	void Hide();

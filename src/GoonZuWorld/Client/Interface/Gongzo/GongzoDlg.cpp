@@ -76,13 +76,13 @@ void CGongzoDlg::Create(HINSTANCE hInst, HWND hParent )
 	m_hWnd = hParent ;
 }
 
-BOOL CALLBACK CGongzoDlg::StatiCGongzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CGongzoDlg::StatiCGongzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pGongzoDlg->GongzoDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CGongzoDlg::GongzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CGongzoDlg::GongzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

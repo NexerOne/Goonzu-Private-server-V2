@@ -1,6 +1,38 @@
 #include "SoundObj.h"
 #include "Directives.h"
 
+#if defined(_SERVER) || defined(_WIN64)
+CSoundObj::CSoundObj() { Initialize(); }
+CSoundObj::~CSoundObj() {}
+void CSoundObj::Initialize()
+{
+	ZeroMemory(m_strFileName, sizeof(m_strFileName));
+	m_Source = 0;
+	m_Buffer = 0;
+	ZeroMemory(m_fSourcePos, sizeof(m_fSourcePos));
+	ZeroMemory(m_fSourceVel, sizeof(m_fSourceVel));
+	m_fSoundVolume = BASE_SOUND_VOLUME_RATE;
+}
+void CSoundObj::Destroy() {}
+void CSoundObj::GenerateBuffer() {}
+void CSoundObj::DeleteBuffer() {}
+void CSoundObj::DeleteBufferAndSource() {}
+bool CSoundObj::LoadWavFile( TCHAR* ) { return false; }
+bool CSoundObj::PlayPosWavFile( TCHAR*, bool, float, float ) { return false; }
+void CSoundObj::PlayPos( bool, float, float ) {}
+void CSoundObj::ReWind() {}
+void CSoundObj::Pause() {}
+void CSoundObj::Stop() {}
+bool CSoundObj::IsPlaying() { return false; }
+bool CSoundObj::IsSameFile( TCHAR* ) { return false; }
+float CSoundObj::GetSoundVolume() { return m_fSoundVolume; }
+void CSoundObj::SetSoundVolume( float fVolumeRate ) { m_fSoundVolume = fVolumeRate; }
+#ifdef _DEBUG
+TCHAR *CSoundObj::GetFileName() { return m_strFileName; }
+#endif
+#else
+
+
 //--------------------------------------------------------------------------------------------
 //	Name : Sang Min, Lee (duryzip@hotmail.com) - CSoundObj::CSoundObj()
 //	Desc : »ý ¼º ÀÚ
@@ -504,4 +536,5 @@ TCHAR *CSoundObj::GetFileName()
 {
 	return m_strFileName;
 }
+#endif
 #endif

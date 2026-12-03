@@ -49,7 +49,7 @@ BOOL cltQuitConfirm::CreateDlg(HINSTANCE hinst, HWND hwnd)
 	return 0;
 }
 
-BOOL CALLBACK cltQuitConfirm::StaticQuitConfirmDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltQuitConfirm::StaticQuitConfirmDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient* pclclient = (cltClient*)pclClient;
 
@@ -57,7 +57,7 @@ BOOL CALLBACK cltQuitConfirm::StaticQuitConfirmDlgProc(HWND hDlg, UINT iMsg, WPA
 }
 
 
-BOOL CALLBACK cltQuitConfirm::QuitConfirmDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltQuitConfirm::QuitConfirmDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient* pclclient = (cltClient*)pclClient;
 

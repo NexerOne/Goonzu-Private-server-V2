@@ -35,7 +35,7 @@ void AgentProcess::Init( TCHAR *szIP, UI16 usPort )
 
 	ITZSession *pSession = m_sm.GetSession( 0 );
 
-	InterlockedExchange( (LPLONG)&m_pAgentSession, (LONG)pSession );
+	InterlockedExchangePointer( (PVOID volatile*)&m_pAgentSession, pSession );
 
 	m_iocp.CreateIOCP( &m_sm, 1 );
 

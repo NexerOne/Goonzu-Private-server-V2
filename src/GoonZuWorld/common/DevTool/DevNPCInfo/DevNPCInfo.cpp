@@ -20,7 +20,7 @@ cltDevNPCInfo::~cltDevNPCInfo()
 
 }
 
-BOOL CALLBACK cltDevNPCInfo::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltDevNPCInfo::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	TCHAR buffer[256] = TEXT("");
 

@@ -33,13 +33,13 @@ void CSiegeWinDlg::Create( HINSTANCE hInst, HWND hParent )
 	Hide();
 }
 
-BOOL CALLBACK CSiegeWinDlg::StatiCSiegeWinProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CSiegeWinDlg::StatiCSiegeWinProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pSiegeWinDlg->SiegeWinProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CSiegeWinDlg::SiegeWinProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CSiegeWinDlg::SiegeWinProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

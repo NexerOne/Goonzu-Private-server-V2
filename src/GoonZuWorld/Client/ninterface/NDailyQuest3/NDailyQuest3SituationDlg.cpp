@@ -52,14 +52,14 @@ void CNDailyQuest3SituationDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CNDailyQuest3SituationDlg::StatiCNDailyQuest3SituationDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CNDailyQuest3SituationDlg::StatiCNDailyQuest3SituationDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	//return pclclient->m_pDailyQuestSituationDlg->DailyQuestSituationDlgProc( hDlg, iMsg, wParam, lParam );
 	return FALSE;
 }
 
-BOOL CALLBACK CNDailyQuest3SituationDlg::DailyQuest3SituationDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CNDailyQuest3SituationDlg::DailyQuest3SituationDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

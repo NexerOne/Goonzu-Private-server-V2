@@ -23,8 +23,8 @@ public:
 	CGoonzuDlg();
 	virtual ~CGoonzuDlg();
 
-	static BOOL CALLBACK	StatiCGoonzuDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			GoonzuDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCGoonzuDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			GoonzuDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void Create( HINSTANCE hInst, HWND hParent );
 	void Set();

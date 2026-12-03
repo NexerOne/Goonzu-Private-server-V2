@@ -102,12 +102,12 @@ void CPartyDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CPartyDlg::StaticPartyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CPartyDlg::StaticPartyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	return g_PartyDlg.PartyDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CPartyDlg::PartyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CPartyDlg::PartyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

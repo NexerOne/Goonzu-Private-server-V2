@@ -52,12 +52,12 @@ void CToolBarBaseInfoDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CToolBarBaseInfoDlg::StaticToolBaseInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CToolBarBaseInfoDlg::StaticToolBaseInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	return g_ToolBarBaseInfoDlg.ToolBaseInfoDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CToolBarBaseInfoDlg::ToolBaseInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CToolBarBaseInfoDlg::ToolBaseInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {	
 	static HBITMAP hBackGroundBitmap = NULL;
 

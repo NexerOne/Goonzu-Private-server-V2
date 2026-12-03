@@ -119,13 +119,20 @@ static void WriteStackTrace(HMODULE hDbgHelp, FILE* fp, PCONTEXT ctx) {
         ZeroMemory(&lineInfo, sizeof(lineInfo));
         lineInfo.SizeOfStruct = sizeof(IMAGEHLP_LINE64);
         DWORD dispLine = 0;
+#ifdef _M_X64
+        const char* addrFmtLine = "  #%02d 0x%016llX %s + 0x%llX (%s:%lu)\n";
+        const char* addrFmtNoLine = "  #%02d 0x%016llX %s + 0x%llX\n";
+#else
+        const char* addrFmtLine = "  #%02d 0x%08llX %s + 0x%llX (%s:%lu)\n";
+        const char* addrFmtNoLine = "  #%02d 0x%08llX %s + 0x%llX\n";
+#endif
         if (symOk && pSymGetLine && pSymGetLine(hProc, frame.AddrPC.Offset, &dispLine, &lineInfo)) {
-            fprintf(fp, "  #%02d 0x%08llX %s + 0x%llX (%s:%lu)\n",
+            fprintf(fp, addrFmtLine,
                     depth, (unsigned long long)frame.AddrPC.Offset,
                     symName, (unsigned long long)disp64,
                     lineInfo.FileName, (unsigned long)lineInfo.LineNumber);
         } else {
-            fprintf(fp, "  #%02d 0x%08llX %s + 0x%llX\n",
+            fprintf(fp, addrFmtNoLine,
                     depth, (unsigned long long)frame.AddrPC.Offset,
                     symName, (unsigned long long)disp64);
         }
@@ -209,6 +216,16 @@ static LONG WINAPI GoonZuUnhandledExceptionFilter(EXCEPTION_POINTERS* pExInfo) {
             PCONTEXT c = pExInfo->ContextRecord;
             fprintf(fp, "Registers (x86): EIP=0x%08lX ESP=0x%08lX EBP=0x%08lX EAX=0x%08lX EBX=0x%08lX ECX=0x%08lX EDX=0x%08lX ESI=0x%08lX EDI=0x%08lX\n",
                     c->Eip, c->Esp, c->Ebp, c->Eax, c->Ebx, c->Ecx, c->Edx, c->Esi, c->Edi);
+#elif defined(_M_X64)
+            PCONTEXT c = pExInfo->ContextRecord;
+            fprintf(fp, "Registers (x64): RIP=0x%016llX RSP=0x%016llX RBP=0x%016llX RAX=0x%016llX RBX=0x%016llX RCX=0x%016llX RDX=0x%016llX RSI=0x%016llX RDI=0x%016llX\n",
+                    (unsigned long long)c->Rip, (unsigned long long)c->Rsp, (unsigned long long)c->Rbp,
+                    (unsigned long long)c->Rax, (unsigned long long)c->Rbx, (unsigned long long)c->Rcx,
+                    (unsigned long long)c->Rdx, (unsigned long long)c->Rsi, (unsigned long long)c->Rdi);
+            fprintf(fp, "                 R8 =0x%016llX R9 =0x%016llX R10=0x%016llX R11=0x%016llX R12=0x%016llX R13=0x%016llX R14=0x%016llX R15=0x%016llX\n",
+                    (unsigned long long)c->R8, (unsigned long long)c->R9, (unsigned long long)c->R10,
+                    (unsigned long long)c->R11, (unsigned long long)c->R12, (unsigned long long)c->R13,
+                    (unsigned long long)c->R14, (unsigned long long)c->R15);
 #endif
             WriteStackTrace(hDbgHelp, fp, pExInfo->ContextRecord);
         }

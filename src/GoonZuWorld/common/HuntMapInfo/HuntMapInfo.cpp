@@ -67,13 +67,13 @@ CHuntMapInfo::~CHuntMapInfo()
 {
 }
 
-BOOL CALLBACK CHuntMapInfo::StatiCHuntMapInfoProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHuntMapInfo::StatiCHuntMapInfoProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->pclHuntMapInfoManager->HuntMapInfoProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHuntMapInfo::HuntMapInfoProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHuntMapInfo::HuntMapInfoProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

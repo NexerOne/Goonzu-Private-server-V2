@@ -18,8 +18,8 @@ public:
 
 	void	Create( HWND hWnd, HINSTANCE hInst );
 	
-	static	BOOL CALLBACK StaticLetterDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK LetterDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticLetterDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK LetterDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	//void	DeleteLetter();
 

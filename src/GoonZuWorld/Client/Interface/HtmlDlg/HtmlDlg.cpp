@@ -48,13 +48,13 @@
 //	m_hInst = hInst ;
 //}
 //
-//BOOL CALLBACK CHtmlDlg::StatiCHtmlDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CHtmlDlg::StatiCHtmlDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	cltClient *pclclient = (cltClient*)pclClient;
 //	return pclclient->m_pHtmlDlgManager->m_pCHtmlDlg[m_siIndex]->HtmlDlgProc( hDlg, iMsg, wParam, lParam );
 //}
 //
-//BOOL CALLBACK CHtmlDlg::HtmlDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+//INT_PTR CALLBACK CHtmlDlg::HtmlDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 //{
 //	cltClient *pclclient = (cltClient*)pclClient;
 //

@@ -14,12 +14,12 @@ BOOL cltCommonLogic::About()
 	return DialogBox(GetInstance(), MAKEINTRESOURCE(IDD_ABOUT), GetHwnd(), (DLGPROC)StaticAboutDlgProc);
 }
 
-BOOL CALLBACK cltCommonLogic::StaticAboutDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltCommonLogic::StaticAboutDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return pclClient->AboutDlgProc(hDlg, iMsg, wParam, lParam);
 }
 
-BOOL CALLBACK cltCommonLogic::AboutDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltCommonLogic::AboutDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 
 	switch(iMsg)

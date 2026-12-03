@@ -34,12 +34,12 @@
 //	return;
 //}
 //
-//BOOL CALLBACK CNotifyMsgInputDlg::StaticNotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CNotifyMsgInputDlg::StaticNotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	return g_NotifyMsgInputDlg.NotifyMsgInputDlgProc( hDlg, iMsg, wParam, lParam );
 //}
 //
-//BOOL CALLBACK CNotifyMsgInputDlg::NotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CNotifyMsgInputDlg::NotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	switch( iMsg )
 //	{

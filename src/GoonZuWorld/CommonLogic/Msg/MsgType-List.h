@@ -18,14 +18,15 @@ class cltGameMsgResponse_ListDelItem
 {
 public:
 	SI32	siListID;
-	LPARAM	lParam;
+	SI32	lParam;
 
 	cltGameMsgResponse_ListDelItem( SI32 listid, LPARAM lparam )
 	{
 		siListID = listid;
-		lParam = lparam;
+		lParam = (SI32)lparam;
 	}
 
 };
+static_assert(sizeof(cltGameMsgResponse_ListDelItem) == 8, "ListDelItem must be 8 bytes on Win32 and x64");
 
 #endif

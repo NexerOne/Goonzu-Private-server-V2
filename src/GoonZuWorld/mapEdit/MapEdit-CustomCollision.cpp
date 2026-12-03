@@ -21,12 +21,12 @@ BOOL cltMapEdit::OpenCustomCollision()
 		(DLGPROC)StaticCustomCollisionDlgProc);
 }
 
-BOOL CALLBACK cltMapEdit::StaticCustomCollisionDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapEdit::StaticCustomCollisionDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return ((cltMapEdit*)pclClient)->CustomCollisionDlgProc(hDlg, iMsg, wParam, lParam);
 }
 
-BOOL CALLBACK cltMapEdit::CustomCollisionDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapEdit::CustomCollisionDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 
 	TCHAR buffer[256] = TEXT("") ;

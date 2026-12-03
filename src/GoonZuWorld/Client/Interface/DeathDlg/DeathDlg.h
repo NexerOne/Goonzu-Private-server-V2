@@ -17,8 +17,8 @@ public:
 	void					Create( HINSTANCE hInst, HWND hParent );
 	void					set(SI32 money , SI32 exp, SI16 killmode, char* pname );
 
-	static BOOL CALLBACK	StatiCDeathDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			DeathDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCDeathDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			DeathDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void					Show();
 	void					Hide();

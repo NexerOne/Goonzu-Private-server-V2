@@ -23,8 +23,8 @@
 //	CHtmlDlg();
 //	virtual ~CHtmlDlg();
 //
-//	static BOOL CALLBACK	StatiCHtmlDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-//	BOOL CALLBACK			HtmlDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	static INT_PTR CALLBACK	StatiCHtmlDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	INT_PTR CALLBACK			HtmlDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 //
 //	void Create( HINSTANCE hInst, HWND hParent,SI32 index );
 //	void Set(TCHAR * Url,TCHAR * Txt,bool bWeb,SI32 x,SI32 y,SI32 xsize,SI32 ysize);

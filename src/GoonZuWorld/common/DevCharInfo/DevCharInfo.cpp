@@ -30,7 +30,7 @@ cltDevCharInfo::~cltDevCharInfo()
 
 }
 
-BOOL CALLBACK cltDevCharInfo::DevCharInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltDevCharInfo::DevCharInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	char buffer[128];
 

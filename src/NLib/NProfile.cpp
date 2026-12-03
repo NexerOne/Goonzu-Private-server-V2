@@ -8,6 +8,7 @@
 **
 ***************************************************************************************************/
 #include <windows.h>
+#include <intrin.h>
 #include "./NProfile.h"
 
 
@@ -15,6 +16,7 @@ BOOL	bProfileCalculateON = FALSE;
 
 inline void Profile_Get_Ticks(_int64 * ticks)
 {
+#ifdef _M_IX86
 	__asm
 	{
 		push edx;
@@ -27,6 +29,9 @@ inline void Profile_Get_Ticks(_int64 * ticks)
 		pop ecx;
 		pop edx;
 	}
+#else
+	*ticks = (signed __int64)__rdtsc();
+#endif
 }
 
 inline float Profile_Get_Tick_Rate(void)

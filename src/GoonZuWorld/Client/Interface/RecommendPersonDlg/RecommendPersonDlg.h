@@ -15,8 +15,8 @@ public:
 
 	void Create( HINSTANCE hInst, HWND hWnd );
 
-	static	BOOL CALLBACK StaticRecommendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK RecommendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticRecommendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK RecommendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	static	LRESULT CALLBACK StaticOKButtonSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	LRESULT CALLBACK OKButtonSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);

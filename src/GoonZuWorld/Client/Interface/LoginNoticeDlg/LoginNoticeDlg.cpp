@@ -44,12 +44,12 @@ void CLoginNoticeDlg::Create( HINSTANCE hInst, HWND hParent )
 	Hide();
 }
 
-BOOL CALLBACK CLoginNoticeDlg::StatiCLoginNoticeDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CLoginNoticeDlg::StatiCLoginNoticeDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return g_LoginNoticeDlg.LoginNoticeDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CLoginNoticeDlg::LoginNoticeDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CLoginNoticeDlg::LoginNoticeDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

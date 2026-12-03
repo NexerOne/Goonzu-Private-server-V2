@@ -14,16 +14,16 @@ public:
 
 	BOOL CreateTabDlg(HWND hDlg, SI32 page, SI32 dlg, DLGPROC proc);
 	
-	static	BOOL CALLBACK StaticMuDangDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	static	BOOL CALLBACK MuDangReviveStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	static	BOOL CALLBACK MuDangScrollStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	static	BOOL CALLBACK MuDangEvolveStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticMuDangDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK MuDangReviveStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK MuDangScrollStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK MuDangEvolveStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 	
 
-	BOOL CALLBACK MuDangDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL CALLBACK MuDangDlgReviveProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL CALLBACK MuDangDlgScrollProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL CALLBACK MuDangDlgEvolveProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR CALLBACK MuDangDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR CALLBACK MuDangDlgReviveProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR CALLBACK MuDangDlgScrollProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR CALLBACK MuDangDlgEvolveProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	BOOL GetComboSummonNameIndex(HWND hDlg, char *CurrSummonName, SI32 *siSummonIndex);
 	

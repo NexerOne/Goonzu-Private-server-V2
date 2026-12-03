@@ -55,14 +55,14 @@ void CUserInventoryDlg::Destroy()
 {
 }
 
-BOOL CALLBACK CUserInventoryDlg::StaticUserInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CUserInventoryDlg::StaticUserInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = ( cltClient *)pclClient;
 	return pclclient->m_pItemInventoryDlg->m_pUserInventoryDlg->UserInventoryDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
 LVBKIMAGE lv1;		// 이 변수 계속 살아 있어야 되넹... 죽으면 리스트뷰 배경도 가라지뿌고... ㅡㅡ
-BOOL CALLBACK CUserInventoryDlg::UserInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CUserInventoryDlg::UserInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch( iMsg )
 	{

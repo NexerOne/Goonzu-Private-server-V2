@@ -17,8 +17,8 @@ public:
 	CRightMouseMenu();
 	~CRightMouseMenu();
 
-	static	BOOL CALLBACK StaticRightMouseMenuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK RightMouseMenuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticRightMouseMenuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK RightMouseMenuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	void Create( HINSTANCE hInst, HWND hWnd );
 

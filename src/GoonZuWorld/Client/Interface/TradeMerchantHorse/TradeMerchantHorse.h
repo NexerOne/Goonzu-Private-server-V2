@@ -17,8 +17,8 @@ public:
 
 	void LoadHorse();
 
-	static	BOOL CALLBACK StaticTradeMerchantHorseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL CALLBACK TradeMerchantHorseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticTradeMerchantHorseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR CALLBACK TradeMerchantHorseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	bool IsShow();
 	void Show( SI32 NPCCharID );

@@ -47,14 +47,14 @@ void CRareItemMsgDlg::CreateDlg()
 	Hide();
 }
 
-BOOL CALLBACK CRareItemMsgDlg::StaticRareItemMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CRareItemMsgDlg::StaticRareItemMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
 	return pclclient->m_pRareItemMsgDlg->RareItemMsgDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CRareItemMsgDlg::RareItemMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CRareItemMsgDlg::RareItemMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	HWND hwnd = NULL;
 	cltClient *pclclient = (cltClient*)pclClient;

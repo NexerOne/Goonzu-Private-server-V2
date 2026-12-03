@@ -892,39 +892,39 @@ public:
 	// DevCharInfo
 	//---------------------------------------------
 	virtual BOOL CreateDevCharInfoDlg();
-	static BOOL CALLBACK StaticDevCharInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticDevCharInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	//---------------------------------------------
 	// DevNPCInfo
 	//---------------------------------------------
 	virtual BOOL CreateDevNPCInfoDlg();
-	static BOOL CALLBACK StaticDevNPCInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticDevNPCInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	//---------------------------------------------
 	// DevProfileInfo
 	//---------------------------------------------
 	virtual BOOL CreateDevProfileInfoDlg();
-	static BOOL CALLBACK StaticDevProfileDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticDevProfileDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	//---------------------------------------------
 	// DevServerInfo
 	//---------------------------------------------
 	virtual BOOL CreateDevServerInfoDlg();
-	static BOOL CALLBACK StaticDevServerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticDevServerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	//---------------------------------------------
 	// DevInHereMapChar
 	//---------------------------------------------
 	virtual BOOL CreateDevInHereMapCharDlg();
-	static BOOL CALLBACK StaticDevInHereMapCharDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticDevInHereMapCharDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 
 	//-------------------------------------------
 	// About ฐüทร 
 	//-------------------------------------------
 	BOOL About();
-	static BOOL CALLBACK StaticAboutDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK AboutDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticAboutDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK AboutDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 
 	//----------------------------------------

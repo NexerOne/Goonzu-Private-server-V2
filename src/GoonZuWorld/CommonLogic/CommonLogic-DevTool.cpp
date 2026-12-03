@@ -29,7 +29,7 @@ BOOL cltCommonLogic::CreateDevCharInfoDlg()
 
 }
 
-BOOL CALLBACK cltCommonLogic::StaticDevCharInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltCommonLogic::StaticDevCharInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return pclClient->pclDevTool[DEV_TOOL_CHARINFO]->DlgProc(hDlg, iMsg, wParam, lParam);
 }
@@ -48,7 +48,7 @@ BOOL cltCommonLogic::CreateDevNPCInfoDlg()
 
 }
 
-BOOL CALLBACK cltCommonLogic::StaticDevNPCInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltCommonLogic::StaticDevNPCInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return pclClient->pclDevTool[DEV_TOOL_NPCINFO]->DlgProc(hDlg, iMsg, wParam, lParam);
 }
@@ -69,7 +69,7 @@ BOOL cltCommonLogic::CreateDevProfileInfoDlg()
 
 }
 
-BOOL CALLBACK cltCommonLogic::StaticDevProfileDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltCommonLogic::StaticDevProfileDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return pclClient->pclDevTool[DEV_TOOL_PROFILEINFO]->DlgProc(hDlg, iMsg, wParam, lParam);
 }
@@ -94,7 +94,7 @@ BOOL cltCommonLogic::CreateDevServerInfoDlg()
 	return FALSE;
 }
 
-BOOL CALLBACK cltCommonLogic::StaticDevServerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltCommonLogic::StaticDevServerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	if(pclClient->GameMode == GAMEMODE_SERVER)
 	{
@@ -123,7 +123,7 @@ BOOL cltCommonLogic::CreateDevInHereMapCharDlg()
 	return pclDevTool[DEV_TOOL_INHEREMAPCHAR]->Create(GetInstance(), GetHwnd(), IDD_DIALOG_DEV_INHEREMAPCHAR, StaticDevInHereMapCharDlgProc);
 }
 
-BOOL CALLBACK cltCommonLogic::StaticDevInHereMapCharDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltCommonLogic::StaticDevInHereMapCharDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	if ( GAMEMODE_CLIENT != pclClient->GameMode )
 	{

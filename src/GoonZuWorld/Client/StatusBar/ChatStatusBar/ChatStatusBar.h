@@ -33,8 +33,8 @@ public:
 	static	LRESULT CALLBACK StaticEditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	LRESULT CALLBACK EditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static	BOOL CALLBACK StaticChatStatusBarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL	CALLBACK ChatStatusBarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static	INT_PTR CALLBACK StaticChatStatusBarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR	CALLBACK ChatStatusBarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	SI32	GetXsize();
 	SI32	GetYsize();

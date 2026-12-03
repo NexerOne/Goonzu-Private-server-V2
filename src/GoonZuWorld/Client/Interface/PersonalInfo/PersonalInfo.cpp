@@ -34,12 +34,12 @@ void CPersoanlInfoDlg::Create( HINSTANCE hInst, HWND hParent )
 	Hide();
 }
 
-BOOL CALLBACK CPersoanlInfoDlg::StatiCPersoanlInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CPersoanlInfoDlg::StatiCPersoanlInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return g_PersoanlInfoMsg.PersoanlInfoMsgDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CPersoanlInfoDlg::PersoanlInfoMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CPersoanlInfoDlg::PersoanlInfoMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

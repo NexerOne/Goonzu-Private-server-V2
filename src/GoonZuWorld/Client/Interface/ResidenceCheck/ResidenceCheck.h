@@ -28,8 +28,8 @@ public:
 	inline void SetCheck(){m_bCheck = FALSE;};
 	inline TCHAR* GetResidenceNum(){return m_szResidenceNum;};
 
-	static BOOL CALLBACK	StatiCResidenceCheckProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			ResidenceCheckProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCResidenceCheckProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			ResidenceCheckProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	static	LRESULT CALLBACK StaticEditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	LRESULT CALLBACK EditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);

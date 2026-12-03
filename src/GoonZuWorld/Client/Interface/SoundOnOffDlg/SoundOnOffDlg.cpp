@@ -295,12 +295,12 @@ void CSoundOnOffDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CSoundOnOffDlg::StaticSoundOnOffDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CSoundOnOffDlg::StaticSoundOnOffDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	return g_SoundOnOffDlg.SoundOnOffDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CSoundOnOffDlg::SoundOnOffDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CSoundOnOffDlg::SoundOnOffDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

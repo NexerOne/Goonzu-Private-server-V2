@@ -54,13 +54,13 @@ void CFanPriestDlg::Create(HINSTANCE hInst, HWND hParent )
 	m_hWnd = hParent ;
 }
 
-BOOL CALLBACK CFanPriestDlg::StatiCFanPriestDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CFanPriestDlg::StatiCFanPriestDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pFanPriestDlg->FanPriestDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CFanPriestDlg::FanPriestDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CFanPriestDlg::FanPriestDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

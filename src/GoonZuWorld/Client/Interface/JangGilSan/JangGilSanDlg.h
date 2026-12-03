@@ -23,8 +23,8 @@ public:
 
 	void Create( HINSTANCE hInst, HWND hParent );
 
-	static BOOL CALLBACK	StatiCJangGilSanSBSProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			JangGilSanSBSProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCJangGilSanSBSProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			JangGilSanSBSProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void ShowSBS(bool bWaitingMan);
 

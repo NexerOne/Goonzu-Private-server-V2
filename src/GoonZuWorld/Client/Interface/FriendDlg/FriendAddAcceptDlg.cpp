@@ -49,14 +49,14 @@ void CFriendAddAcceptDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CFriendAddAcceptDlg::StaticFriendAddAcceptDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CFriendAddAcceptDlg::StaticFriendAddAcceptDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	pclclient->m_pFriendAddAcceptDlg->FriendAddAcceptDlgProc( hDlg, iMsg, wParam, lParam );
 	return FALSE;
 }
 
-BOOL CALLBACK CFriendAddAcceptDlg::FriendAddAcceptDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CFriendAddAcceptDlg::FriendAddAcceptDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

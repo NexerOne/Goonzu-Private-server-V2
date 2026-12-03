@@ -56,13 +56,13 @@ void CGoonzuDlg::Create(HINSTANCE hInst, HWND hParent )
 	m_hWnd = hParent ;
 }
 
-BOOL CALLBACK CGoonzuDlg::StatiCGoonzuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CGoonzuDlg::StatiCGoonzuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pGoonzuDlg->GoonzuDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CGoonzuDlg::GoonzuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CGoonzuDlg::GoonzuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

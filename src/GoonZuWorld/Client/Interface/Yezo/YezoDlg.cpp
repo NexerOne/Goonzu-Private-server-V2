@@ -72,13 +72,13 @@ void CYezoDlg::Create(HINSTANCE hInst, HWND hParent )
 	m_hWnd = hParent ;
 }
 
-BOOL CALLBACK CYezoDlg::StatiCYezoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CYezoDlg::StatiCYezoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pYezoDlg->YezoDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CYezoDlg::YezoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CYezoDlg::YezoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -427,13 +427,13 @@ BOOL CALLBACK CYezoDlg::YezoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM
 	return FALSE;
 }
 
-BOOL CALLBACK CYezoDlg::StatiCYezoJapanwarProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CYezoDlg::StatiCYezoJapanwarProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pYezoDlg->YezoJapanwarProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CYezoDlg::YezoJapanwarProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CYezoDlg::YezoJapanwarProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -452,13 +452,13 @@ BOOL CALLBACK CYezoDlg::YezoJapanwarProc( HWND hDlg, UINT iMsg, WPARAM wParam, L
 	return FALSE;
 }
 
-BOOL CALLBACK CYezoDlg::StatiCYezoAngelProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CYezoDlg::StatiCYezoAngelProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pYezoDlg->YezoAngelProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CYezoDlg::YezoAngelProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CYezoDlg::YezoAngelProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -503,13 +503,13 @@ BOOL CALLBACK CYezoDlg::YezoAngelProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPAR
 	return FALSE;
 }
 
-BOOL CALLBACK CYezoDlg::StatiCYezoAngelApplyerProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CYezoDlg::StatiCYezoAngelApplyerProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pYezoDlg->YezoAngelApplyerProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CYezoDlg::YezoAngelApplyerProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CYezoDlg::YezoAngelApplyerProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -547,13 +547,13 @@ BOOL CALLBACK CYezoDlg::YezoAngelApplyerProc( HWND hDlg, UINT iMsg, WPARAM wPara
 	return FALSE;
 }
 
-BOOL CALLBACK CYezoDlg::StatiCYezoAngelListProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CYezoDlg::StatiCYezoAngelListProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pYezoDlg->YezoAngelistProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CYezoDlg::YezoAngelistProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CYezoDlg::YezoAngelistProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

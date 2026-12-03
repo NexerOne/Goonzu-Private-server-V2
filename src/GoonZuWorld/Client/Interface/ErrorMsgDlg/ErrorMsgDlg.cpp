@@ -52,12 +52,12 @@ void CErrorMsgDlg::Create( HINSTANCE hInst, HWND hParent )
 	Hide1();
 }
 
-BOOL CALLBACK CErrorMsgDlg::StaticErrorMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CErrorMsgDlg::StaticErrorMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return g_ErrorMsg.ErrorMsgDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CErrorMsgDlg::ErrorMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CErrorMsgDlg::ErrorMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{
@@ -117,12 +117,12 @@ BOOL CALLBACK CErrorMsgDlg::ErrorMsgDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam
 	return FALSE;
 }
 
-BOOL CALLBACK CErrorMsgDlg::StaticErrorMsgDlgProc1(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CErrorMsgDlg::StaticErrorMsgDlgProc1(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return g_ErrorMsg.ErrorMsgDlgProc1( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CErrorMsgDlg::ErrorMsgDlgProc1(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CErrorMsgDlg::ErrorMsgDlgProc1(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	
 	switch( iMsg )

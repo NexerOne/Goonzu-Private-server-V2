@@ -25,8 +25,8 @@ public:
 	bool IsInventoryChanged();
 	void LoadInventoryData();
 
-	static	BOOL CALLBACK StaticTradeMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL CALLBACK TradeMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticTradeMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR CALLBACK TradeMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	bool IsShow();
 	void Show( SI32 NPCCharID );

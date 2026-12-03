@@ -162,14 +162,14 @@ BOOL cltAskManager::CreateDlg(HINSTANCE hinst, HWND hwnd)
 	return 0;
 }
 
-BOOL CALLBACK cltAskManager::StaticAskDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltAskManager::StaticAskDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 
 	return pclClient->pclAskManager->AskDlgProc(hDlg, iMsg, wParam, lParam);
 }
 
 
-BOOL CALLBACK cltAskManager::AskDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltAskManager::AskDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	SI32 id = 1;
 

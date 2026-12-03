@@ -1202,7 +1202,7 @@ public:
 
 	cltStructureRepairDlg* pclStructureRepairDlg;
 
-	BOOL CALLBACK DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	// 서버로부터 받은 건물 정보를 가지고 클라이언트의 건물을  설정한다. 
 	void SetClientStrInfo(cltStrInfo* pclinfo);

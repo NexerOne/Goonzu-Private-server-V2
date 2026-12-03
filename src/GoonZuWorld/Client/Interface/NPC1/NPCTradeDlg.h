@@ -18,8 +18,8 @@ public:
 	void	Create( HINSTANCE hInst, HWND hWnd, cltPItemInfo *pPersonItemInfo, cltNPCItemInfo *pNPCItemInfo );
 
 	
-	static BOOL CALLBACK StaticNPCTradeDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK NPCTradeDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticNPCTradeDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK NPCTradeDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	bool	IsUserInventoryChanged();						// 유저 인벤토리가 바뀐 것이 있는지 체크
 	bool	IsNPCInventoryChanged();						// NPC 인벤토리가 바뀐 것이 있는지 체크

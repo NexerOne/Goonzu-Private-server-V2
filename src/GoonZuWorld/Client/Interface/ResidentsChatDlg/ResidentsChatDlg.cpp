@@ -114,12 +114,12 @@ LRESULT CALLBACK CResidentsChatDlg::EditSubProc(HWND hWnd, UINT msg, WPARAM wPar
     return CallWindowProc( m_OldEditProc, hWnd, msg, wParam, lParam );
 }
 
-BOOL CALLBACK CResidentsChatDlg::StaticResidentsChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CResidentsChatDlg::StaticResidentsChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return g_ResidentsChatDlg.ResidentsChatDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CResidentsChatDlg::ResidentsChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CResidentsChatDlg::ResidentsChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch( iMsg )
 	{

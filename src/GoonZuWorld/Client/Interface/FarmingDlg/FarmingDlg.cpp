@@ -59,13 +59,13 @@ void CFarmingDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CFarmingDlg::StaticFarmingDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CFarmingDlg::StaticFarmingDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = ( cltClient *)pclClient;
 	return pclclient->m_pFarmingDlg->FarmingDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CFarmingDlg::FarmingDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CFarmingDlg::FarmingDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch ( iMsg )
 	{

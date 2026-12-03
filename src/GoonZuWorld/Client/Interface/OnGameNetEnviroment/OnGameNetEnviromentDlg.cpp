@@ -71,13 +71,13 @@ COnGameNetEnviromentDlg::~COnGameNetEnviromentDlg()
 	}
 }
 
-BOOL CALLBACK COnGameNetEnviromentDlg::StaticOnGameNetMainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK COnGameNetEnviromentDlg::StaticOnGameNetMainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pOnGameNetEnviromentDlg->OnGameNetMainDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK COnGameNetEnviromentDlg::OnGameNetMainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK COnGameNetEnviromentDlg::OnGameNetMainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	SI32 i;
 	HWND hwnd;
@@ -193,14 +193,14 @@ BOOL CALLBACK COnGameNetEnviromentDlg::OnGameNetMainDlgProc(HWND hDlg, UINT iMsg
 	return FALSE;
 }
 
-BOOL CALLBACK COnGameNetEnviromentDlg::StaticOnGameNetTugOfWarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK COnGameNetEnviromentDlg::StaticOnGameNetTugOfWarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient* pclclient = (cltClient*)pclClient;
 
 	return pclclient->m_pOnGameNetEnviromentDlg->OnGameNetTugOfWarDlgProc(hDlg, iMsg, wParam, lParam);
 }
 
-BOOL CALLBACK COnGameNetEnviromentDlg::OnGameNetTugOfWarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK COnGameNetEnviromentDlg::OnGameNetTugOfWarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	SI32 i;
 	HWND hwnd;
@@ -328,13 +328,13 @@ BOOL  COnGameNetEnviromentDlg::CreateTabDlg(HWND hDlg, SI32 page, SI32 dlg, DLGP
 
 }
 	
-BOOL CALLBACK COnGameNetEnviromentDlg::StaticOnGameNetEnviromentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK COnGameNetEnviromentDlg::StaticOnGameNetEnviromentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pOnGameNetEnviromentDlg->OnGameNetEnviromentDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK COnGameNetEnviromentDlg::OnGameNetEnviromentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK COnGameNetEnviromentDlg::OnGameNetEnviromentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient* pclclient = (cltClient*)pclClient;
 
