@@ -248,7 +248,7 @@ GM_COMMANDS: list[dict[str, Any]] = [
         "syntax": "/reload all",
         "example": "/reload all",
         "requires_target": False,
-        "description": "Hot-reload BoxItem, Reward, KingGuri, and GlobalValue tables.",
+        "description": "Hot-reload BoxItem, Reward, and GlobalValue tables.",
     },
     {
         "command": "/reload boxitem",
@@ -265,14 +265,6 @@ GM_COMMANDS: list[dict[str, Any]] = [
         "example": "/reload reward",
         "requires_target": False,
         "description": "Hot-reload GameServer reward list tables.",
-    },
-    {
-        "command": "/reload kingguri",
-        "category": "Hot-Reload",
-        "syntax": "/reload kingguri",
-        "example": "/reload kingguri",
-        "requires_target": False,
-        "description": "Hot-reload KingGuri event spawn data.",
     },
     {
         "command": "/reload global",

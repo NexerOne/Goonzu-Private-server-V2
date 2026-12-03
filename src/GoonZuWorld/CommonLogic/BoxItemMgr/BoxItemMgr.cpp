@@ -105,12 +105,18 @@ CBoxItemSet::CBoxItemSet( UI16 uiBoxItemUnique, UI16 uiBoxItemType, NkVec_BoxIte
 {
 }
 
+// The copy used to copy the raw m_pclVecBoxItemUnit pointer, but NkRbTreeMap::
+// Insert() stores a CBoxItemSet *by value*, so every insert made a second owner
+// of the same vector and both destructors deleted it. That double free is what
+// crashed the server on "/reload boxitem", which removes the whole map and
+// rebuilds it. Copying now leaves the new object with its own empty vector, so the
+// temporary that Insert() copies is safe to destroy. The map is only ever filled
+// by LoadAllBoxItemSet(), which writes into the stored node in place.
 CBoxItemSet::CBoxItemSet( const CBoxItemSet& rclBoxItemSet )
 	: m_uiBoxItemUnique(rclBoxItemSet.m_uiBoxItemUnique)
 	, m_uiBoxItemType(rclBoxItemSet.m_uiBoxItemType)
-	, m_pclVecBoxItemUnit(rclBoxItemSet.m_pclVecBoxItemUnit)
+	, m_pclVecBoxItemUnit(NULL)
 {
-
 }
 
 CBoxItemSet::~CBoxItemSet( void )

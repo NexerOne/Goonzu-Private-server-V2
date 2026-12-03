@@ -727,7 +727,7 @@ def make_handler(ctx: ManagerContext):
                 if target == "master":
                     ok, msg = ctx.master.reload_config()
                 else:
-                    allowed = {"all", "boxitem", "reward", "kingguri", "global", "npcitem"}
+                    allowed = {"all", "boxitem", "reward", "global", "npcitem"}
                     if target not in allowed:
                         self._send_json({"ok": False, "error": f"Unknown reload target: {target}"}, status=400)
                         return
