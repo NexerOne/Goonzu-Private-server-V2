@@ -16,6 +16,8 @@
 #include "GameDBProcess\GameDBProcess.h"
 #include "GameDBProcess\GameDBProcess2.h"
 #include "AgentProcess\AgentProcess.h"
+
+namespace Unified { class UnifiedServerRuntime; }
 #include "BillProcess\BillProcess.h"
 #include "NTradeServerProcess/NTradeServerProcess.h"
 #include "../CommonLogic/Guild/GuildWar.h"
@@ -500,6 +502,7 @@ public:
 	cltGameProtocol*	pclGameProtocol;
 	FrontAuthProcess*	pclFrontAuthProcess;
 	AgentProcess*		pclAgentProcess;
+	Unified::UnifiedServerRuntime* pclUnifiedRuntime;
 	BillProcess*		pclBillProcess;
 	GameDBProcess*		pclGameDBProcess;
 	GameDBProcess2*		pclGameDBProcess2;
@@ -1043,6 +1046,8 @@ public:
 	void Create();
 
 	BOOL GMOrder( TCHAR *pOrder );
+	void SetMaintenanceState( SI32 state );
+	SI32 GetMaintenanceState() const;
 	void ExportLiveTelemetry();
 	void RestartTradeServer();
 

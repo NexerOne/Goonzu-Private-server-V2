@@ -1,4 +1,4 @@
-#include <windows.h>
+#include "../../GoonZuWorld/Server/Unified/UnifiedConfig.h"
 #include "../../Common/CrashHandler.h"
 #include <stdio.h>
 #include <conio.h>
@@ -331,8 +331,21 @@ void main()
 
 	// init
 	g_bInitComplete = FALSE;
-
-	g_agent.Init( "127.0.0.1", 6400 );
+	BOOL bStandaloneUnified = FALSE;
+	Unified::UnifiedConfig ucfg;
+	const char* cfgCandidates[] = {
+		"..\\GameServer\\Config\\UnifiedServer.json",
+		"UnifiedServer.json"
+	};
+	for( int ci = 0; ci < 2; ++ci ) {
+		if( Unified::LoadUnifiedConfig( cfgCandidates[ci], ucfg ) && ucfg.enabled ) {
+			bStandaloneUnified = TRUE;
+			break;
+		}
+	}
+	if( !bStandaloneUnified ) {
+		g_agent.Init( "127.0.0.1", 6400 );
+	}
 
 //	BOOL bRun = TRUE;
 
@@ -344,6 +357,31 @@ void main()
 	g_hMainView = CreateConsoleScreenBuffer( GENERIC_READ | GENERIC_WRITE, 0, NULL, CONSOLE_TEXTMODE_BUFFER, 0 );
 
 	dispInitView();
+
+	if( bStandaloneUnified ) {
+		strncpy_s( g_szServiceArea, sizeof(g_szServiceArea), ucfg.service_area.c_str(), _TRUNCATE );
+		strncpy_s( g_szServiceMode, sizeof(g_szServiceMode), ucfg.service_mode.c_str(), _TRUNCATE );
+		strncpy_s( g_BillingServerIP, sizeof(g_BillingServerIP), "127.0.0.1", _TRUNCATE );
+		g_BillingServerPort = 12201;
+		g_BillingTimeOut = 10000;
+		InitServer(
+			ucfg.gamedb_port,
+			const_cast<char*>(ucfg.game_db.server.c_str()),
+			const_cast<char*>(ucfg.game_db.database.c_str()),
+			const_cast<char*>(ucfg.game_db.user.c_str()),
+			const_cast<char*>(ucfg.game_db.password.c_str()),
+			const_cast<char*>(ucfg.log_db.server.c_str()),
+			const_cast<char*>(ucfg.log_db.database.c_str()),
+			const_cast<char*>(ucfg.log_db.user.c_str()),
+			const_cast<char*>(ucfg.log_db.password.c_str()),
+			const_cast<char*>(ucfg.log_db.procedure.c_str())
+		);
+		for( int i = 0; i < DBCONNECTION_NUMBER; ++i ) {
+			g_dgp[ i ].GetListen()->Start();
+		}
+		g_dgp2.GetListen()->Start();
+		printf( "[GameDBManager] Standalone unified boot active (127.0.0.1:%u)\n", ucfg.gamedb_port );
+	}
 
 	DWORD	dwScreenMode = 0;
 	DWORD	dwLastScreenSwitchTick;
@@ -359,11 +397,13 @@ void main()
 
 		g_dbLogProcess.Run();
  
-		g_agent.Run();
+		if( !bStandaloneUnified ) {
+			g_agent.Run();
+		}
 
 		if( g_bInitComplete == FALSE ) {
 
-			if( g_agent.IsInitReady() == TRUE ) {
+			if( bStandaloneUnified || g_agent.IsInitReady() == TRUE ) {
 
 //				g_dglp.GetListen()->Start();
 

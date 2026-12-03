@@ -1,4 +1,4 @@
-"""Dynamic paths, 8-service cluster topology, and runtime config parsers."""
+"""Dynamic paths, unified 2-service cluster topology, and runtime config parsers."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 from typing import Any
 
@@ -17,6 +18,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 STATIC_DIR = TOOLS_DIR / "static"
 LOG_DIR = RUNTIME_DIR / "logs"
 MANAGER_CONFIG_PATH = TOOLS_DIR / "manager_config.json"
+UNIFIED_CONFIG_PATH = RUNTIME_DIR / "GameServer" / "Config" / "UnifiedServer.json"
 
 
 @dataclass(frozen=True)
@@ -43,83 +45,30 @@ class ServiceSpec:
 
 SERVICE_SPECS: tuple[ServiceSpec, ...] = (
     ServiceSpec(
-        name="ServerAgent",
-        display_name="Server Agent",
-        exe_rel="ServerAgent/ServerAgent.exe",
-        work_rel="ServerAgent",
-        ports=(6400, 6500),
-        tier=1,
-        description="Local IPC router between MasterServer and all services",
-    ),
-    ServiceSpec(
-        name="MasterServer",
-        display_name="Master Server",
-        exe_rel="MasterServer/MasterServer.exe",
-        work_rel="MasterServer",
-        ports=(8200,),
-        tier=1,
-        description="Cluster coordinator, heartbeats, and GM/monitor gateway",
-    ),
-    ServiceSpec(
-        name="LogDBManager",
-        display_name="Log DB Manager",
-        exe_rel="LogDBManager/LogDBManager.exe",
-        work_rel="LogDBManager",
-        ports=(8300,),
-        tier=2,
-        description="Game & audit log persistence worker",
-    ),
-    ServiceSpec(
-        name="AccountDBManager",
-        display_name="Account DB Manager",
-        exe_rel="AccountDBManager/AccountDBManager.exe",
-        work_rel="AccountDBManager",
-        ports=(9100, 10001),
-        tier=2,
-        description="Account & admin login database broker",
-    ),
-    ServiceSpec(
         name="GameDBManager",
         display_name="Game DB Manager",
         exe_rel="GameDBManager/GameDBManager.exe",
         work_rel="GameDBManager",
         ports=(9001,),
-        tier=2,
+        tier=1,
         description="World character, item, village, and economy DB broker",
     ),
     ServiceSpec(
-        name="AuthServer",
-        display_name="Auth Server",
-        exe_rel="AuthServer/AuthServer.exe",
-        work_rel="AuthServer",
-        ports=(5600, 8700),
-        tier=3,
-        description="Player authentication & session verification",
-    ),
-    ServiceSpec(
-        name="FrontServer",
-        display_name="Front Server",
-        exe_rel="FrontServer/FrontServer.exe",
-        work_rel="FrontServer",
-        ports=(5200, 5700),
-        tier=3,
-        description="Public client login gateway & world directory",
-    ),
-    ServiceSpec(
         name="GameServer",
-        display_name="Game Server",
+        display_name="Unified Game Server",
         exe_rel="GameServer/Goonzu_Server.exe",
         work_rel="GameServer",
-        ports=(4010,),
-        tier=4,
+        ports=(4010, 5700, 9095),
+        tier=2,
         is_gui=True,
-        description="Primary Luminary world simulation server",
+        description="Unified FrontGateway (:5700), Auth+AccountDB, World (:4010), & Admin API (:9095)",
     ),
 )
 
 SERVICE_BY_NAME: dict[str, ServiceSpec] = {s.name: s for s in SERVICE_SPECS}
 
 CONFIG_FILES: dict[str, Path] = {
+    "unified_config": UNIFIED_CONFIG_PATH,
     "serverinfo": RUNTIME_DIR / "MasterServer" / "serverinfo.txt",
     "versioninfo": RUNTIME_DIR / "MasterServer" / "versioninfo.txt",
     "accessip": RUNTIME_DIR / "MasterServer" / "accessip.txt",
@@ -132,6 +81,8 @@ DEFAULT_MANAGER_CONFIG: dict[str, Any] = {
     "port": 9090,
     "patch_host": "0.0.0.0",
     "patch_port": 8080,
+    "admin_host": "127.0.0.1",
+    "admin_port": 9095,
     "master_host": "127.0.0.1",
     "master_port": 8200,
     "world_id": 1,
@@ -225,14 +176,120 @@ def parse_setting_ini(path: Path | None = None) -> dict[str, dict[str, str]]:
     return result
 
 
+def _parse_version_history(path: Path | None = None) -> list[int]:
+    target = path or CONFIG_FILES["versioninfo"]
+    if not target.exists():
+        return [573]
+    raw = target.read_bytes().decode("cp949", errors="replace")
+    versions = [int(m.group(1)) for m in re.finditer(r"^\s*version\s*=\s*(\d+)", raw, re.I | re.M)]
+    return versions or [573]
+
+
 def parse_latest_version(path: Path | None = None) -> int | None:
-    """Return latest version number from versioninfo.txt."""
+    """Return latest version number from versioninfo.txt or UnifiedServer.json."""
+    if path is None and UNIFIED_CONFIG_PATH.exists():
+        ucfg = load_unified_config()
+        versions = ucfg.get("versions") or []
+        if isinstance(versions, list) and versions:
+            try:
+                return max(int(v) for v in versions)
+            except Exception:
+                pass
     target = path or CONFIG_FILES["versioninfo"]
     if not target.exists():
         return None
     raw = target.read_bytes().decode("cp949", errors="replace")
     versions = [int(m.group(1)) for m in re.finditer(r"^\s*version\s*=\s*(\d+)", raw, re.I | re.M)]
     return versions[-1] if versions else None
+
+
+def load_unified_config(path: Path | None = None) -> dict[str, Any]:
+    """Load UnifiedServer.json if present."""
+    target = path or UNIFIED_CONFIG_PATH
+    if not target.exists():
+        return {}
+    try:
+        data = json.loads(target.read_text(encoding="utf-8", errors="replace"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_unified_config(data: dict[str, Any], path: Path | None = None) -> dict[str, Any]:
+    """Atomically write UnifiedServer.json."""
+    target = path or UNIFIED_CONFIG_PATH
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp = target.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, target)
+    return data
+
+
+def ensure_unified_config(path: Path | None = None) -> dict[str, Any]:
+    """Create or normalize UnifiedServer.json from existing serverinfo.txt & manager defaults."""
+    target = path or UNIFIED_CONFIG_PATH
+    existing = load_unified_config(target)
+    si = parse_serverinfo()
+    secs = si.get("sections") or {}
+    worlds = si.get("worlds") or []
+    w0 = worlds[0] if worlds else {}
+    m_sec = secs.get("masterserver", {})
+    f_sec = secs.get("frontserver", {})
+    a_db = secs.get("accountdb", {})
+    g_sec = w0.get("gameserver", {})
+    w_sec = w0.get("worldinfo", {})
+    gdb_mgr = w0.get("gamedbmanager", {})
+    g_db = w0.get("gamedb", {})
+    l_db = w0.get("logdb", {})
+    mcfg = load_manager_config()
+
+    merged: dict[str, Any] = {
+        "enabled": bool(existing.get("enabled", True)),
+        "world_id": int(existing.get("world_id") or w_sec.get("WorldID") or 1),
+        "world_name": str(existing.get("world_name") or w_sec.get("WorldName") or "Global"),
+        "world_open_date": str(existing.get("world_open_date") or w_sec.get("WorldOpenDate") or "2026-01-01"),
+        "server_id": int(existing.get("server_id") or g_sec.get("ServerID") or 100),
+        "server_unique": int(existing.get("server_unique") or g_sec.get("ServerUnique") or 1),
+        "public_ip": str(existing.get("public_ip") or g_sec.get("PublicIP") or f_sec.get("PublicIP") or "127.0.0.1"),
+        "front_port": int(existing.get("front_port") or f_sec.get("ClientListenPort") or 5700),
+        "game_port": int(existing.get("game_port") or g_sec.get("ClientListenPort") or 4010),
+        "admin_bind": str(existing.get("admin_bind") or mcfg.get("admin_host") or "127.0.0.1"),
+        "admin_port": int(existing.get("admin_port") or mcfg.get("admin_port") or 9095),
+        "admin_token": str(existing.get("admin_token") or "") or secrets.token_hex(32),
+        "gamedb_host": str(existing.get("gamedb_host") or "127.0.0.1"),
+        "gamedb_port": int(existing.get("gamedb_port") or gdb_mgr.get("GameServerListenPort") or 9001),
+        "service_area": str(existing.get("service_area") or m_sec.get("ServiceArea") or "ENGLISH"),
+        "service_mode": str(existing.get("service_mode") or m_sec.get("ServiceMode") or "REAL"),
+        "notice_text": str(existing.get("notice_text") or ""),
+        "versions": existing.get("versions") if isinstance(existing.get("versions"), list) and existing.get("versions") else _parse_version_history(),
+        "account_db": existing.get("account_db") or {
+            "server": a_db.get("PrivateIP") or str(mcfg.get("db_server", r".\SQLEXPRESS")),
+            "database": a_db.get("Database") or str(mcfg.get("account_db", "GZAccountDB")),
+            "user": a_db.get("UserID") or str(mcfg.get("db_user", "GZServer")),
+            "password": a_db.get("UserPW") or str(mcfg.get("db_password", "")),
+            "procedure": "rsp_IDNumGet",
+            "pool_size": 4,
+        },
+        "game_db": existing.get("game_db") or {
+            "server": g_db.get("PrivateIP") or str(mcfg.get("db_server", r".\SQLEXPRESS")),
+            "database": g_db.get("Database") or str(mcfg.get("game_db", "GoonzuSpecial01")),
+            "user": g_db.get("UserID") or str(mcfg.get("db_user", "GZServer")),
+            "password": g_db.get("UserPW") or str(mcfg.get("db_password", "")),
+            "procedure": "",
+            "pool_size": 5,
+        },
+        "log_db": existing.get("log_db") or {
+            "server": l_db.get("PrivateIP") or str(mcfg.get("db_server", r".\SQLEXPRESS")),
+            "database": l_db.get("Database") or str(mcfg.get("log_db", "GameLog")),
+            "user": l_db.get("UserID") or str(mcfg.get("db_user", "GZServer")),
+            "password": l_db.get("UserPW") or str(mcfg.get("db_password", "")),
+            "procedure": l_db.get("LogProcedure") or "rsp_LogInsert",
+            "pool_size": 1,
+        },
+    }
+    if not target.exists() or not existing.get("admin_token"):
+        save_unified_config(merged, target)
+    return merged
 
 
 def read_config_file(key: str) -> tuple[str, str]:
@@ -242,6 +299,8 @@ def read_config_file(key: str) -> tuple[str, str]:
         raise KeyError(f"Unknown config file key: {key}")
     if not path.exists():
         return str(path), ""
+    if path.suffix.lower() == ".json":
+        return str(path), path.read_text(encoding="utf-8", errors="replace")
     return str(path), path.read_bytes().decode("cp949", errors="replace")
 
 
@@ -253,25 +312,31 @@ def write_config_file(key: str, content: str) -> str:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         shutil.copy2(path, path.with_suffix(path.suffix + ".bak"))
+    if path.suffix.lower() == ".json":
+        json.loads(content)
+        path.write_text(content.replace("\r\n", "\n"), encoding="utf-8")
+        return str(path)
     normalized = content.replace("\r\n", "\n").replace("\n", "\r\n")
     path.write_bytes(normalized.encode("cp949", errors="replace"))
     return str(path)
 
 
 def sync_ip_and_paths(public_ip: str, private_ip: str | None = None, db_ip: str | None = None) -> dict[str, Any]:
-    """Rewrite IPs and validate runtime ExecFile paths in serverinfo.txt and Setting.ini."""
+    """Rewrite IPs and validate runtime ExecFile paths in UnifiedServer.json, serverinfo.txt, and Setting.ini."""
     pub = public_ip.strip()
     priv = (private_ip or pub).strip()
     db_host = (db_ip or priv).strip()
     if not pub:
         raise ValueError("public_ip must not be empty")
 
-    # Mapping of section -> target ExecFile
+    ucfg = ensure_unified_config()
+    ucfg["public_ip"] = pub
+    for dbk in ("account_db", "game_db", "log_db"):
+        if isinstance(ucfg.get(dbk), dict):
+            ucfg[dbk]["server"] = db_host
+    save_unified_config(ucfg)
+
     exec_map = {
-        "masterserver": str(SERVICE_BY_NAME["MasterServer"].exe_path),
-        "frontserver": str(SERVICE_BY_NAME["FrontServer"].exe_path),
-        "authserver": str(SERVICE_BY_NAME["AuthServer"].exe_path),
-        "accountdbmanager": str(SERVICE_BY_NAME["AccountDBManager"].exe_path),
         "gameserver": str(SERVICE_BY_NAME["GameServer"].exe_path),
         "gamedbmanager": str(SERVICE_BY_NAME["GameDBManager"].exe_path),
     }

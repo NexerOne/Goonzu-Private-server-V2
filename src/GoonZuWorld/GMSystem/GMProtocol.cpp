@@ -4,6 +4,7 @@
 
 #include "../Client/Client.h"
 #include "../Server/Server.h"
+#include "../Server/Unified/UnifiedServerRuntime.h"
 #include "../Server/AuthServer/AuthMsg.h"
 
 #include "../CommonLogic/House/House.h"
@@ -196,7 +197,11 @@ void GMProtocol::Do_GMMSG_REQUEST_LOGIN(ITZSession* pSession)
 
 	clMsg.usCharID = pSession->GetPerson()->GetCharID();
 
-	pclserver->pclFrontAuthProcess->SendMsg( (sPacketHeader*)&clMsg );
+	if( pclserver->pclUnifiedRuntime && pclserver->pclUnifiedRuntime->IsEnabled() ) {
+		pclserver->pclUnifiedRuntime->SubmitGMToolAuth( clMsg.usCharID, clMsg.userid, clMsg.userpw );
+	} else if( pclserver->pclFrontAuthProcess ) {
+		pclserver->pclFrontAuthProcess->SendMsg( (sPacketHeader*)&clMsg );
+	}
 }
 
 // 페이지 요청

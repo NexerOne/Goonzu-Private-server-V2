@@ -17,13 +17,16 @@ import time
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
+from .admin_client import AdminApiClient
 from .config import (
     CONFIG_FILES,
     LOG_DIR,
     REPO_ROOT,
     RUNTIME_DIR,
     STATIC_DIR,
+    ensure_unified_config,
     load_manager_config,
+    load_unified_config,
     parse_latest_version,
     parse_serverinfo,
     parse_setting_ini,
@@ -41,7 +44,6 @@ from .game_data import GameDataService
 from .gm_catalog import GM_COMMANDS
 from .item_editor import ItemStatEditor
 from .log_aggregator import LogAggregator
-from .master_client import MasterProtocolClient
 from .patch_server import (
     MANIFEST_PATH,
     create_patch_http_server,
@@ -53,7 +55,7 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-12-02-v10"
+MANAGER_BUILD = "2026-12-03-v11"
 
 DORMANCY_CATALOG: tuple[dict[str, Any], ...] = (
     # Welcome Boxes (SystemReward / SelectBox, 30d claim window)
@@ -103,12 +105,14 @@ class ManagerContext:
 
     def __init__(self, master_host: str | None = None, master_port: int | None = None) -> None:
         cfg = load_manager_config()
+        ucfg = ensure_unified_config()
         self.logs = LogAggregator(LOG_DIR, RUNTIME_DIR)
-        self.master = MasterProtocolClient(
-            host=master_host or str(cfg.get("master_host", "127.0.0.1")),
-            port=int(master_port or cfg.get("master_port", 8200)),
+        self.master = AdminApiClient(
+            host=master_host or str(ucfg.get("admin_bind") or cfg.get("admin_host") or "127.0.0.1"),
+            port=int(master_port or ucfg.get("admin_port") or cfg.get("admin_port") or 9095),
+            token_getter=lambda: str(load_unified_config().get("admin_token") or ""),
             logs=self.logs,
-            world_id=int(cfg.get("world_id", 1)),
+            world_id=int(ucfg.get("world_id", cfg.get("world_id", 1))),
         )
         self.procs = ProcessManager(self.logs, self.master)
         self.db = DbClient()
@@ -720,7 +724,7 @@ def make_handler(ctx: ManagerContext):
             if path == "/api/admin/reload":
                 target = str(body.get("target", "all")).strip().lower()
                 if target == "master":
-                    ok, msg = ctx.master.send_gm_order("/reload_master")
+                    ok, msg = ctx.master.reload_config()
                 else:
                     allowed = {"all", "boxitem", "reward", "kingguri", "global", "npcitem"}
                     if target not in allowed:

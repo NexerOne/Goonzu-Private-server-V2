@@ -126,7 +126,7 @@
 
     const mConn = Boolean(data.master_protocol && data.master_protocol.connected);
     $("master-dot").className = "mini-dot " + (mConn ? "online" : "offline");
-    $("master-link-text").textContent = mConn ? "Master TCP: Connected" : "Master TCP: Disconnected";
+    $("master-link-text").textContent = mConn ? "Admin API: Connected" : "Admin API: Disconnected";
 
     $("side-services-up").textContent = `${data.running_count} / ${data.total_count}`;
     const tel = data.telemetry || {};
