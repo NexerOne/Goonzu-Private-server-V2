@@ -843,9 +843,13 @@ def make_handler(ctx: ManagerContext):
                 return
 
             if path == "/api/admin/gm-mode":
-                # /gmmode only ever acts on the character that issues it (the server reads
-                # serverid, never a name) and takes a numeric GM mode, not "<name> <0|1>".
-                # The old call sent "/gmmode <name> <flag>", which never executed.
+                # /gmmode parses only a mode number and always reads serverid, so it can
+                # only ever change the GM mode of the character that issues it. The old
+                # call sent "/gmmode <name> <flag>", which is not that signature.
+                #
+                # /god and /onekill DO take a charunique, but charunique is a live
+                # session index that is not stored in the database, so a name cannot be
+                # resolved to it. The UI says the change lands on the issuing character.
                 if not bool(body.get("enabled", True)):
                     ok, msg = ctx.master.send_gm_order("/gmmode 0")
                     target = "the character that issued the order"
@@ -863,7 +867,16 @@ def make_handler(ctx: ManagerContext):
                     target = "the character that issued the order"
                 if ok:
                     ctx.logs.append("Manager", f"GM Mode change sent for {target}", source="manager")
-                self._send_json({"ok": ok, "target": target, "message": msg}, status=200 if ok else 400)
+                self._send_json(
+                    {
+                        "ok": ok,
+                        "target": target,
+                        "message": msg,
+                        "note": "GM Mode applies to the character that issues the order; "
+                                "the same order as typing /gmmode in game.",
+                    },
+                    status=200 if ok else 400,
+                )
                 return
 
             if path == "/api/admin/restore-organs":

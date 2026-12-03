@@ -5336,8 +5336,18 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 
 					if (gmmode < 0 || gmmode > 2)
 						gmmode = 0;
-					//[추가 : 황진성 2007. 11. 30 gmmode 5 에서 god이 되면 풀기위해 추가.]
-					if(0 == gmmode)
+					// /gmmode used to switch the GM banner only: only gmmode 0 cleared
+					// God Mode and One-Kill, and 1/2 set neither. So "/gmmode 1" put the
+					// banner up with no God Mode and no 1-Hit Kill, which is why it looked
+					// like the command did nothing while /gm did work. Match /gm now: the
+					// GM-show banner also turns God Mode and One-Kill on, and every other
+					// mode turns them off.
+					if(GMMODE_ATB_GMSHOW == gmmode)
+					{
+						pclCM->CR[serverid]->bGodMode = true;
+						pclCM->CR[serverid]->bOneKill = true;
+					}
+					else
 					{
 						pclCM->CR[serverid]->bGodMode = false;
 						pclCM->CR[serverid]->bOneKill = false;
