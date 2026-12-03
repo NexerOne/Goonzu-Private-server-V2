@@ -24,10 +24,10 @@ public:
 	virtual ~ITZListen();
     
 public:
-	void				SetListenPort( UI16 usPort );
+	void				SetListenPort( UI16 usPort, const char *szBindIP = NULL );
 	UI16				GetListenPort() { return m_usPort; };
 
-	void				CreateListen( ITZSessionManager *pssmgr, UI16 usPort );
+	void				CreateListen( ITZSessionManager *pssmgr, UI16 usPort, const char *szBindIP = NULL );
 	void				Destroy();
 	
 	void				Start();

@@ -193,7 +193,7 @@ ITZListen::~ITZListen()
 }
 
 
-void ITZListen::CreateListen( ITZSessionManager *pssmgr, UI16 usPort ) 
+void ITZListen::CreateListen( ITZSessionManager *pssmgr, UI16 usPort, const char *szBindIP ) 
 {
 
 	if( m_bInitOk ) return;
@@ -205,7 +205,7 @@ void ITZListen::CreateListen( ITZSessionManager *pssmgr, UI16 usPort )
 	HANDLE hThread = (HANDLE) _beginthreadex( NULL, 0, listen_worker, (LPVOID)this, 0, &uiThreadID );
 	CloseHandle( hThread );
 
-	SetListenPort( usPort );
+	SetListenPort( usPort, szBindIP );
 
 	m_uiState = ITZLISTEN_STATE_CLOSE;
 
@@ -226,13 +226,18 @@ void ITZListen::Destroy()
 	m_bInitOk = FALSE;
 }
 
-void ITZListen::SetListenPort( UI16 usPort )
+void ITZListen::SetListenPort( UI16 usPort, const char *szBindIP )
 {
 
 	memset( &m_sockaddr, 0, sizeof( m_sockaddr ) );
 
 	m_sockaddr.sin_family = AF_INET;
-	m_sockaddr.sin_addr.s_addr = htonl( INADDR_ANY );
+	if( szBindIP != NULL && szBindIP[0] != '\0' ) {
+		unsigned long addr = inet_addr( szBindIP );
+		m_sockaddr.sin_addr.s_addr = ( addr != INADDR_NONE ) ? addr : htonl( INADDR_LOOPBACK );
+	} else {
+		m_sockaddr.sin_addr.s_addr = htonl( INADDR_ANY );
+	}
 	m_sockaddr.sin_port = htons( usPort );
 
 	m_usPort = usPort;

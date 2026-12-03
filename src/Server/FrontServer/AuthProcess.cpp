@@ -93,7 +93,7 @@ void AuthProcess::Run()
 
 						// 넥슨 채널링을 위한 ID체크 -넥슨은 DB에서 ID가 변환되어 들어와야 한다.
 						memcpy( sendMsg.userid, pRecvMsg->userid, 20 );
-						sendMsg.szBlockReason[ 19 ] = NULL;
+						sendMsg.userid[ 19 ] = NULL;
 						
 						sendMsg.siGameMasterLevel	= pRecvMsg->siGameMasterLevel;
 						sendMsg.siAccountStatus		= pRecvMsg->siAccountStatus;
@@ -167,7 +167,7 @@ void AuthProcess::Run()
 
 						UI16 usUnique = 0;
 
-						LeaveCriticalSection( &pClient->m_cs );
+						EnterCriticalSection( &pClient->m_cs );
 
 						usUnique = pClient->m_siUnique;
 

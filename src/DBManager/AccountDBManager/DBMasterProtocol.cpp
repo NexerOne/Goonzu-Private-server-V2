@@ -19,7 +19,7 @@ void DBMasterProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *
 	
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 	
-	GetListen()->CreateListen( GetSessionManager(), usPort );
+	GetListen()->CreateListen( GetSessionManager(), usPort, "127.0.0.1" );
 
 	SetFPS( 80 );
 }

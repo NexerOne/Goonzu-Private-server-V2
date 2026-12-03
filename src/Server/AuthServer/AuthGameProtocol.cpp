@@ -35,7 +35,7 @@ void AuthGameProtocol::Init(UI16 usGameServerListenPort)
 	
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 
-	GetListen()->CreateListen( GetSessionManager(), usGameServerListenPort );
+	GetListen()->CreateListen( GetSessionManager(), usGameServerListenPort, "127.0.0.1" );
 	
 	SetFPS( 200 );
 
@@ -97,7 +97,7 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 
 				g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-				printf( "IDNUM:%d, ID:%s, PW:%s\n", sendMsg.idnum, sendMsg.userid, sendMsg.userpw );
+				printf( "IDNUM:%d, ID:%s, PW:[REDACTED]\n", sendMsg.idnum, sendMsg.userid );
 			}
 			break;
 
@@ -169,7 +169,7 @@ void AuthGameProtocol::SessionProc( ITZSession *pSession )
 
 				g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-				printf( "ID:%s, PW:%s, CharID:%d \n", sendMsg.userid, sendMsg.userpw, sendMsg.usCharID );
+				printf( "ID:%s, PW:[REDACTED], CharID:%d \n", sendMsg.userid, sendMsg.usCharID );
 			}
 			break;
 		}

@@ -2,6 +2,8 @@
 #define _FRONTSERVER_H
 
 #include "ITZPerson.h"
+#include <bcrypt.h>
+#pragma comment(lib, "bcrypt.lib")
 #include "WorldList.h"
 #include "FrontMsg.h"
 
@@ -80,7 +82,7 @@ class cClient : public ITZPerson
 {
 public:
 	cClient() { InitializeCriticalSection( &m_cs ); }
-	~cClient() { LeaveCriticalSection( &m_cs); }
+	~cClient() { DeleteCriticalSection( &m_cs ); }
 
 public:
 	virtual void Init() { 
@@ -101,8 +103,14 @@ public:
 						  sendMsg.packetHeader.usCmd = FRONTMSG_RESPONSE_SECRETKEY;
 						  sendMsg.packetHeader.usSize = sizeof( sendMsg );
 
-						  sendMsg.ucKey1 = (UI08)rand();
-						  sendMsg.ucKey2 = (UI08)rand();
+						  BYTE rndBytes[2] = { 0, 0 };
+						  if( BCryptGenRandom( NULL, rndBytes, sizeof(rndBytes), BCRYPT_USE_SYSTEM_PREFERRED_RNG ) == 0 ) {
+							  sendMsg.ucKey1 = rndBytes[0];
+							  sendMsg.ucKey2 = rndBytes[1];
+						  } else {
+							  sendMsg.ucKey1 = (UI08)rand();
+							  sendMsg.ucKey2 = (UI08)rand();
+						  }
 
 						  GetSession()->GetEncrypt()->SetKey( sendMsg.ucKey1, sendMsg.ucKey2 );
 						  GetSendBuffer()->Write( (BYTE*)&sendMsg );

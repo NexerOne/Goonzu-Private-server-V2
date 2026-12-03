@@ -99,7 +99,7 @@ void GMProtocol::Init( UI16 usPort )
 
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 
-	GetListen()->CreateListen( GetSessionManager(), usPort );
+	GetListen()->CreateListen( GetSessionManager(), usPort, "127.0.0.1" );
 
 	SetFPS( 200 );
 

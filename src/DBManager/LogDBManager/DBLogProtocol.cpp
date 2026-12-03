@@ -55,7 +55,7 @@ void DBLogProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *szU
 
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 
-	GetListen()->CreateListen( GetSessionManager(), usPort );                                                      
+	GetListen()->CreateListen( GetSessionManager(), usPort, "127.0.0.1" );                                                      
 
 	SetFPS( 20 );
 }

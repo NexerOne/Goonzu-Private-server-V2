@@ -23,7 +23,7 @@ void AgentServerProtocol::Init()
 	
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 
-	GetListen()->CreateListen( GetSessionManager(), 6400 );
+	GetListen()->CreateListen( GetSessionManager(), 6400, "127.0.0.1" );
 
 }
 

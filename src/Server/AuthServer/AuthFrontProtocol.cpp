@@ -44,7 +44,7 @@ void AuthFrontProtocol::Init(UI16 usFrontServerListenPort)
 
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 
-	GetListen()->CreateListen( GetSessionManager(), usFrontServerListenPort );
+	GetListen()->CreateListen( GetSessionManager(), usFrontServerListenPort, "127.0.0.1" );
 
 	SetFPS( 200 );
 
@@ -104,7 +104,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 				
 				g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-				printf( "ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
+				printf( "ID:%s, PW:[REDACTED], IP:%s\n", sendMsg.userid, sendMsg.userIP );
 
 			}
 			break;
@@ -142,7 +142,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 				g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-				printf( "ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
+				printf( "ID:%s, PW:[REDACTED], IP:%s\n", sendMsg.userid, sendMsg.userIP );
 
 			}
 			break;
@@ -181,7 +181,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 				
 				g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-				printf( "ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
+				printf( "ID:%s, PW:[REDACTED], IP:%s\n", sendMsg.userid, sendMsg.userIP );
 
 			}
 			break;
@@ -328,7 +328,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 				
 				g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-				printf( "ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
+				printf( "ID:%s, PW:[REDACTED], IP:%s\n", sendMsg.userid, sendMsg.userIP );
 
 			}
 			break;
@@ -372,7 +372,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 				printf( "[%s] [%s] [%s] [%s] [%s] \n",sendMsg.userid,sendMsg.requestTime,sendMsg.mkey1,sendMsg.mkey2,sendMsg.key);
 
 
-				//printf( "ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
+				//printf( "ID:%s, PW:[REDACTED], IP:%s\n", sendMsg.userid, sendMsg.userIP );
 
 			}
 			break;
@@ -432,7 +432,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 				g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-				printf( "ID:%s\n, PW:%s\n, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
+				printf( "ID:%s\n, PW:[REDACTED]\n, IP:%s\n", sendMsg.userid, sendMsg.userIP );
 			}
 			break;
 		case AUTHMSG_REQUEST_USA_FRONTAUTH:
@@ -511,7 +511,7 @@ void AuthFrontProtocol::SessionProc( ITZSession *pSession )
 
 				g_accountDB.SendMsg( (sPacketHeader *)&sendMsg );
 
-				printf( "ID:%s, PW:%s, IP:%s\n", sendMsg.userid, sendMsg.userpw, sendMsg.userIP );
+				printf( "ID:%s, PW:[REDACTED], IP:%s\n", sendMsg.userid, sendMsg.userIP );
 
 
 			}
