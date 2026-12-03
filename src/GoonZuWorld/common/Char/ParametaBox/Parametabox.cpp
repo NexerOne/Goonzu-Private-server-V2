@@ -8277,7 +8277,7 @@ SI32 GetFameLevelFromExp(SI32 exp)
 }
 
 // 경험치를 근거로 이 경험치의 레벨을 구한다.
-SI32 GetLevelFromExp(SI32 exp, SI32 siType)
+SI32 GetLevelFromExp(SI64 exp, SI32 siType)
 {
 	if ( exp <= 0 ) return 1 ;
 
