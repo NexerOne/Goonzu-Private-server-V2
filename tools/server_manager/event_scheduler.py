@@ -74,6 +74,15 @@ DEFAULT_EVENT_SCHEDULE: dict[str, dict[str, Any]] = {
 
 GIANT_RACCOON_SCHEDULE_PATH = Path(__file__).resolve().parents[2] / "runtime" / "GameServer" / "ServerData" / "GiantRaccoon" / "GiantRaccoonSchedule.txt"
 GIANT_RACCOON_DROP_PATH = GIANT_RACCOON_SCHEDULE_PATH.with_name("GiantRaccoonDrop.txt")
+BLACK_ARMY_DROP_PATH = (Path(__file__).resolve().parents[2] / "runtime" / "GameServer"
+                        / "ServerData" / "BlackArmy" / "BlackArmyDrop.txt")
+
+# Giant Raccoon rolls per hit (out of 10000); Dark Army rolls once per player
+# at the end of the war (out of 100).
+DROP_TABLES: dict[str, dict[str, Any]] = {
+    "black_army": {"label": "Dark Army", "path": BLACK_ARMY_DROP_PATH, "max_total": 100},
+    "giant_raccoon": {"label": "Giant Raccoon", "path": GIANT_RACCOON_DROP_PATH, "max_total": 10000},
+}
 
 # Spawn points the schedule writes. Real maps are 24..800 per axis; these sit in
 # the main field near the town fields.
@@ -153,11 +162,12 @@ def clear_giant_raccoon_window() -> tuple[bool, str]:
     return True, "cleared GiantRaccoonSchedule.txt"
 
 
-def read_giant_raccoon_drop() -> dict[str, Any]:
-    """Returns the drop rows for the Server Manager drop-table editor."""
+def _read_drop(key: str) -> dict[str, Any]:
+    spec = DROP_TABLES[key]
     rows: list[dict[str, Any]] = []
-    if GIANT_RACCOON_DROP_PATH.is_file():
-        for raw in GIANT_RACCOON_DROP_PATH.read_text(encoding="utf-8", errors="replace").splitlines():
+    path = spec["path"]
+    if path.is_file():
+        for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
             line = raw.strip()
             if not line or line.startswith("#"):
                 continue
@@ -171,11 +181,17 @@ def read_giant_raccoon_drop() -> dict[str, Any]:
             lo = int(parts[2]) if len(parts) > 2 and parts[2].lstrip("-").isdigit() else 1
             hi = int(parts[3]) if len(parts) > 3 and parts[3].lstrip("-").isdigit() else lo
             rows.append({"item_unique": item, "chance": chance, "min": max(1, lo), "max": max(lo, hi)})
-    return {"rows": rows, "total_chance": sum(r["chance"] for r in rows), "path": str(GIANT_RACCOON_DROP_PATH)}
+    return {
+        "rows": rows,
+        "total_chance": sum(r["chance"] for r in rows),
+        "max_total": spec["max_total"],
+        "path": str(path),
+    }
 
 
-def save_giant_raccoon_drop(rows: list[dict[str, Any]]) -> tuple[bool, str]:
-    """Validates and writes the drop table. Total chance must be <= 10000."""
+def _write_drop(key: str, rows: list[dict[str, Any]]) -> tuple[bool, str]:
+    spec = DROP_TABLES[key]
+    max_total = spec["max_total"]
     cleaned: list[str] = []
     total = 0
     for row in rows:
@@ -188,22 +204,41 @@ def save_giant_raccoon_drop(rows: list[dict[str, Any]]) -> tuple[bool, str]:
             return False, "item_unique, chance, min and max must be integers"
         if item <= 0:
             return False, "item_unique must be > 0"
-        if not (0 < chance <= 10000):
-            return False, "chance must be 1..10000"
+        if not (0 < chance <= max_total):
+            return False, f"chance must be 1..{max_total}"
         total += chance
-        if total > 10000:
-            return False, "total chance must not exceed 10000"
+        if total > max_total:
+            return False, f"total chance must not exceed {max_total}"
         cleaned.append(f"{item} {chance} {lo} {hi}")
     lines = [
-        "# Giant Raccoon drop table (rolled once per hit)",
-        "# <item_unique> <chance_in_10000> [min] [max]",
+        f"# {spec['label']} drop table",
+        f"# <item_unique> <chance_in_{max_total}> [min] [max]",
     ] + cleaned
     try:
-        GIANT_RACCOON_DROP_PATH.parent.mkdir(parents=True, exist_ok=True)
-        GIANT_RACCOON_DROP_PATH.write_text("\n".join(lines) + "\n", encoding="ascii")
+        spec["path"].parent.mkdir(parents=True, exist_ok=True)
+        spec["path"].write_text("\n".join(lines) + "\n", encoding="ascii")
     except OSError as exc:
-        return False, f"Cannot write GiantRaccoonDrop.txt: {exc}"
-    return True, f"{len(cleaned)} rows saved (total chance {total}/10000)"
+        return False, f"Cannot write {spec['path'].name}: {exc}"
+    return True, f"{len(cleaned)} rows saved (total {total}/{max_total})"
+
+
+def read_drop_tables() -> dict[str, Any]:
+    """Both world mob drop tables, Dark Army first."""
+    return {key: _read_drop(key) for key in DROP_TABLES}
+
+
+def save_drop_table(key: str, rows: list[dict[str, Any]]) -> tuple[bool, str]:
+    if key not in DROP_TABLES:
+        return False, f"Unknown drop table: {key}"
+    return _write_drop(key, rows)
+
+
+def read_giant_raccoon_drop() -> dict[str, Any]:
+    return _read_drop("giant_raccoon")
+
+
+def save_giant_raccoon_drop(rows: list[dict[str, Any]]) -> tuple[bool, str]:
+    return _write_drop("giant_raccoon", rows)
 
 
 def _compute_next_run(times: list[str], now: datetime | None = None) -> str | None:

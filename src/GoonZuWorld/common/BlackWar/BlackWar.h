@@ -5,11 +5,20 @@
 
 #define MAX_BLACKWAR_UNIT			10
 
+// Drop table rows loaded from ServerData/BlackArmy/BlackArmyDrop.txt.
+#define MAX_BLACKARMY_DROP_ROWS		64
+
+// Built-in fallback reward table, used only when BlackArmyDrop.txt is absent.
 const SI32 REWARD_ITEMUNIQUE[] = { 5090, 5100, 5056, 5200, 5057, 5010, 5050, 5075, 5017, 
 5065, 5080, 5030, 5070, 5000, 5040, 5060, 5020, 5025 };
 
 const SI32 REWARD_ITEMUNIQUE_PERCENT[] = { 12, 12, 11, 11, 10, 7, 7, 6, 3,
 3,   3,  3,  2,  2, 2, 2, 2, 1 };
+
+// Loads ServerData/BlackArmy/BlackArmyDrop.txt into the given arrays and returns
+// the row count. Layout: <item_unique> <chance_in_100> [min] [max]. Returns 0
+// when the file is missing, so the caller falls back to the built-in table.
+SI32 LoadBlackArmyDropTable( SI32* psiItem, SI32* psiChance, SI32* psiMin, SI32* psiMax );
 
 //***************************************************************************************************
 //

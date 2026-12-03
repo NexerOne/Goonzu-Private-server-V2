@@ -8,7 +8,9 @@
     gmCatalog: [],
     gmCategory: "ALL",
     scheduleLoadedOnce: false,
-    dropRows: [],
+    dropTables: {},
+    itemNames: {},
+    itemNamesLoaded: false,
     resetPwAccount: "",
     shopsData: null,
     selectedShopKind: "KIND_WAITINGWOMAN",
@@ -96,7 +98,7 @@
     document.querySelectorAll(".tab-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `tab-${tabId}`);
     });
-    if (tabId === "events") { loadEventSchedule(); loadDormancyEvent(); loadDropTable(); }
+    if (tabId === "events") { loadEventSchedule(); loadDormancyEvent(); loadDropTables(); }
     if (tabId === "admin" && state.gmCatalog.length === 0) loadGmCatalog();
     if (tabId === "admin") {
       searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected");
@@ -790,76 +792,142 @@
         } catch (e) { toast(e.message, false); }
       });
     });
-    // World mob drop table (Giant Raccoon). Rows are held in state and saved
-    // as a whole table, so the total chance can be validated before writing.
-    async function loadDropTable() {
-      const body = $("drops-body");
+    // World mob drop tables. Rows are held in state and written as a whole table,
+    // so an invalid edit cannot half-write the file. Item names come from the item
+    // catalog by ItemUnique.
+    const DROP_TABLES = [
+      { key: "black_army", maxTotal: 100 },
+      { key: "giant_raccoon", maxTotal: 10000 },
+    ];
+
+    async function loadDropTables() {
       try {
         const res = await api("/api/events/drops");
-        const table = res.giant_raccoon || {};
-        state.dropRows = (table.rows || []).map((r) => ({ ...r }));
-        renderDropRows();
+        DROP_TABLES.forEach((t) => {
+          const src = res[t.key] || {};
+          state.dropTables[t.key] = (src.rows || []).map((r) => ({ ...r }));
+        });
+        await ensureItemNames();
+        DROP_TABLES.forEach(renderDropTable);
       } catch (e) {
-        if (body) body.innerHTML = `<tr><td colspan="6" class="empty-cell">${esc(e.message)}</td></tr>`;
+        DROP_TABLES.forEach((t) => {
+          const body = $(`drops-${t.key}-body`);
+          if (body) body.innerHTML = `<tr><td colspan="6" class="empty-cell">${esc(e.message)}</td></tr>`;
+        });
       }
     }
 
-    function renderDropRows() {
-      const body = $("drops-body");
+    // The item catalog already drives the Give Items search; reuse it so names
+    // resolve without another endpoint.
+    async function ensureItemNames() {
+      if (state.itemNamesLoaded) return;
+      try {
+        const res = await api("/api/game/items?limit=200");
+        (res.items || []).forEach((it) => {
+          if (it && it.unique) state.itemNames[it.unique] = it.name;
+        });
+      } catch (_) { /* names are cosmetic; keep going without them */ }
+    }
+
+    async function resolveItemName(unique) {
+      if (!unique) return "";
+      if (state.itemNames[unique]) return state.itemNames[unique];
+      try {
+        const res = await api(`/api/game/items?q=${encodeURIComponent(unique)}&limit=5`);
+        const hit = (res.items || []).find((it) => Number(it.unique) === Number(unique));
+        if (hit) {
+          state.itemNames[unique] = hit.name;
+          return hit.name;
+        }
+      } catch (_) { /* ignore */ }
+      return "";
+    }
+
+    function renderDropTable(def) {
+      const body = $(`drops-${def.key}-body`);
       if (!body) return;
-      const rows = state.dropRows || [];
+      const rows = state.dropTables[def.key] || [];
       if (!rows.length) {
         body.innerHTML = '<tr><td colspan="6" class="empty-cell">No drop rows. Click Add Row.</td></tr>';
       } else {
         body.innerHTML = rows.map((r, idx) => `
           <tr>
-            <td><input type="number" min="1" value="${Number(r.item_unique) || 0}" data-drop-idx="${idx}" data-drop-field="item_unique" class="num-sm"></td>
-            <td class="muted">${esc(state.itemNames && state.itemNames[r.item_unique] ? state.itemNames[r.item_unique] : "")}</td>
-            <td><input type="number" min="1" max="10000" value="${Number(r.chance) || 0}" data-drop-idx="${idx}" data-drop-field="chance" class="num-sm"></td>
-            <td><input type="number" min="1" value="${Number(r.min) || 1}" data-drop-idx="${idx}" data-drop-field="min" class="num-sm"></td>
-            <td><input type="number" min="1" value="${Number(r.max) || 1}" data-drop-idx="${idx}" data-drop-field="max" class="num-sm"></td>
-            <td><button class="btn btn-danger btn-xs" data-drop-del="${idx}">Remove</button></td>
+            <td><input type="number" min="1" value="${Number(r.item_unique) || 0}" data-drop-table="${def.key}" data-drop-idx="${idx}" data-drop-field="item_unique" class="num-sm"></td>
+            <td class="muted" data-drop-name="${def.key}-${idx}">${esc(state.itemNames[r.item_unique] || "")}</td>
+            <td><input type="number" min="1" max="${def.maxTotal}" value="${Number(r.chance) || 0}" data-drop-table="${def.key}" data-drop-idx="${idx}" data-drop-field="chance" class="num-sm"></td>
+            <td><input type="number" min="1" value="${Number(r.min) || 1}" data-drop-table="${def.key}" data-drop-idx="${idx}" data-drop-field="min" class="num-sm"></td>
+            <td><input type="number" min="1" value="${Number(r.max) || 1}" data-drop-table="${def.key}" data-drop-idx="${idx}" data-drop-field="max" class="num-sm"></td>
+            <td><button class="btn btn-danger btn-xs" data-drop-del="${def.key}-${idx}">Remove</button></td>
           </tr>`).join("");
+        rows.forEach(async (r, idx) => {
+          if (state.itemNames[r.item_unique]) return;
+          const name = await resolveItemName(r.item_unique);
+          const cell = document.querySelector(`[data-drop-name="${def.key}-${idx}"]`);
+          if (cell && name) cell.textContent = name;
+        });
       }
-      const total = rows.reduce((a, r) => a + (Number(r.chance) || 0), 0);
-      const sum = $("drops-summary");
-      if (sum) sum.textContent = `Total chance: ${total} / 10000 (${(total / 100).toFixed(1)}% per hit)`;
+      const summary = $(`drops-${def.key}-summary`);
+      if (summary) {
+        const total = rows.reduce((a, r) => a + (Number(r.chance) || 0), 0);
+        const unit = def.maxTotal === 100 ? "1%" : "0.01%";
+        summary.textContent = `Total chance: ${total} / ${def.maxTotal} (${(total * (def.maxTotal === 100 ? 1 : 0.01)).toFixed(2)}% ${unit} per roll)`;
+      }
     }
 
-    async function saveDropTable() {
-      try {
-        const res = await api("/api/events/drops", "POST", { giant_raccoon: state.dropRows || [] });
-        if (res.ok) {
-          state.dropRows = (res.giant_raccoon && res.giant_raccoon.rows) || [];
-          renderDropRows();
+    async function saveDropTables() {
+      let okAll = true;
+      for (const def of DROP_TABLES) {
+        try {
+          const res = await api("/api/events/drops", "POST", {
+            table: def.key,
+            [def.key]: state.dropTables[def.key] || [],
+          });
+          if (!res.ok) {
+            okAll = false;
+            toast(`${def.key}: ${res.error || res.message}`, false);
+          } else {
+            state.dropTables[def.key] = (res[def.key] && res[def.key].rows) || state.dropTables[def.key];
+          }
+        } catch (e) {
+          okAll = false;
+          toast(`${def.key}: ${e.message}`, false);
         }
-        toast(res.message || res.error, res.ok);
-      } catch (e) { toast(e.message, false); }
+      }
+      if (okAll) {
+        DROP_TABLES.forEach(renderDropTable);
+        toast("Drop tables saved", true);
+      }
     }
 
-    $("btn-drops-refresh").addEventListener("click", loadDropTable);
-    $("btn-drops-add").addEventListener("click", () => {
-      state.dropRows = state.dropRows || [];
-      state.dropRows.push({ item_unique: 24000, chance: 100, min: 1, max: 1 });
-      renderDropRows();
-    });
-    $("btn-drops-save").addEventListener("click", saveDropTable);
-    $("drops-body").addEventListener("input", (ev) => {
-      const inp = ev.target.closest("input[data-drop-idx]");
-      if (!inp) return;
-      const idx = Number(inp.dataset.dropIdx);
-      const field = inp.dataset.dropField;
-      if (!state.dropRows || !state.dropRows[idx]) return;
-      state.dropRows[idx][field] = Number(inp.value || 0);
-      const total = state.dropRows.reduce((a, r) => a + (Number(r.chance) || 0), 0);
-      const sum = $("drops-summary");
-      if (sum) sum.textContent = `Total chance: ${total} / 10000 (${(total / 100).toFixed(1)}% per hit)`;
-    });
-    $("drops-body").addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button[data-drop-del]");
-      if (!btn) return;
-      state.dropRows = (state.dropRows || []).filter((_, i) => i !== Number(btn.dataset.dropDel));
-      renderDropRows();
+    $("btn-drops-refresh").addEventListener("click", loadDropTables);
+    $("btn-drops-save").addEventListener("click", saveDropTables);
+    DROP_TABLES.forEach((def) => {
+      $(`drops-${def.key}-add`).addEventListener("click", () => {
+        state.dropTables[def.key] = state.dropTables[def.key] || [];
+        state.dropTables[def.key].push({ item_unique: 24000, chance: 100, min: 1, max: 1 });
+        renderDropTable(def);
+      });
+      $(`drops-${def.key}-body`).addEventListener("input", async (ev) => {
+        const inp = ev.target.closest("input[data-drop-idx]");
+        if (!inp) return;
+        const rows = state.dropTables[def.key] || [];
+        const idx = Number(inp.dataset.dropIdx);
+        if (!rows[idx]) return;
+        rows[idx][inp.dataset.dropField] = Number(inp.value || 0);
+        if (inp.dataset.dropField === "item_unique") {
+          const name = await resolveItemName(rows[idx].item_unique);
+          const cell = document.querySelector(`[data-drop-name="${def.key}-${idx}"]`);
+          if (cell) cell.textContent = name;
+        }
+        renderDropTable(def);
+      });
+      $(`drops-${def.key}-body`).addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-drop-del]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.dropDel.split("-").pop());
+        state.dropTables[def.key] = (state.dropTables[def.key] || []).filter((_, i) => i !== idx);
+        renderDropTable(def);
+      });
     });
 
     $("btn-sched-refresh").addEventListener("click", loadEventSchedule);

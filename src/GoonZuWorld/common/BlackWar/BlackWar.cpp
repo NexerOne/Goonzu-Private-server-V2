@@ -929,7 +929,31 @@ void CBlackWarManager::BlackWarReward( bool Flag )
 	}
 	else
 	{
-		SI32 loopCount = sizeof(REWARD_ITEMUNIQUE_PERCENT)/sizeof(REWARD_ITEMUNIQUE_PERCENT[0]);
+		// The reward table used to be the two const SI32 arrays in BlackWar.h. It now
+		// loads from ServerData/BlackArmy/BlackArmyDrop.txt so the Server Manager can
+		// edit it, in the same layout as the Giant Raccoon table:
+		//   <item_unique> <chance_in_100> [min] [max]
+		SI32 siDropItem[MAX_BLACKARMY_DROP_ROWS]   = {0,};
+		SI32 siDropChance[MAX_BLACKARMY_DROP_ROWS] = {0,};
+		SI32 siDropMin[MAX_BLACKARMY_DROP_ROWS]    = {1,};
+		SI32 siDropMax[MAX_BLACKARMY_DROP_ROWS]    = {1,};
+
+		SI32 loopCount = LoadBlackArmyDropTable( siDropItem, siDropChance, siDropMin, siDropMax );
+
+		if ( loopCount <= 0 )
+		{
+			// No table on disk: fall back to the built-in defaults.
+			loopCount = (SI32)( sizeof( REWARD_ITEMUNIQUE_PERCENT ) / sizeof( REWARD_ITEMUNIQUE_PERCENT[0] ) );
+
+			for ( SI32 r = 0; r < loopCount; ++r )
+			{
+				siDropItem[r]   = REWARD_ITEMUNIQUE[r];
+				siDropChance[r] = REWARD_ITEMUNIQUE_PERCENT[r];
+				siDropMin[r]    = 1;
+				siDropMax[r]    = 1;
+			}
+		}
+
 		SI32 index = 0;
 		SI32 id;
 
@@ -951,7 +975,7 @@ void CBlackWarManager::BlackWarReward( bool Flag )
 
 			for( SI32 i = 0; i < loopCount; ++i)
 			{
-				checkValue += REWARD_ITEMUNIQUE_PERCENT[i];
+				checkValue += siDropChance[i];
 				if( randValue <= checkValue )
 				{
 					findIndex = i;
@@ -962,6 +986,13 @@ void CBlackWarManager::BlackWarReward( bool Flag )
 			if( findIndex >= 0 &&  findIndex < loopCount )
 			{
 				SI32 itemNum = pclchar->siBlackWarEnemyKillNumber;
+
+				// A row can carry its own min/max stack, like the Giant Raccoon table.
+				if ( siDropMax[findIndex] > siDropMin[findIndex] )
+				{
+					SI32 siSpan = siDropMax[findIndex] - siDropMin[findIndex] + 1;
+					itemNum = siDropMin[findIndex] + ( rand() % siSpan );
+				}
 
 				if( true == Flag )
 				{
@@ -1014,13 +1045,13 @@ void CBlackWarManager::BlackWarReward( bool Flag )
 
 				if ( itemNum > 0 )
 				{
-					if ( pclchar->GiveItem( REWARD_ITEMUNIQUE[findIndex], itemNum, INPUTITEMPERSON_OPTION_BLACKWAR,0) == false )
+					if ( pclchar->GiveItem( siDropItem[findIndex], itemNum, INPUTITEMPERSON_OPTION_BLACKWAR,0) == false )
 					{
-						pclserver->SendLog_InventoryFull(pclchar->pclCI->GetPersonID(),REWARD_ITEMUNIQUE[findIndex], pclchar->siBlackWarEnemyKillNumber, INPUTITEMPERSON_OPTION_BLACKWAR);
+						pclserver->SendLog_InventoryFull(pclchar->pclCI->GetPersonID(),siDropItem[findIndex], pclchar->siBlackWarEnemyKillNumber, INPUTITEMPERSON_OPTION_BLACKWAR);
 					}
 				}
 
-				cltGameMsgResponse_WinWarPrize clinfo(-1, 0, 0, 0, 0, REWARD_ITEMUNIQUE[findIndex], itemNum, true);
+				cltGameMsgResponse_WinWarPrize clinfo(-1, 0, 0, 0, 0, siDropItem[findIndex], itemNum, true);
 				cltMsg clMsg(GAMEMSG_RESPONSE_WINWARPRIZE, sizeof(clinfo), (BYTE*)&clinfo);
 				pclchar->SendNetMsg((sPacketHeader*)&clMsg);
 			}
@@ -1104,3 +1135,36 @@ void CBlackWarManager::Draw(LPDIRECTDRAWSURFACE7 lpsurface, SI32 rx, SI32 ry)
 	}
 }
 
+// Loads ServerData/BlackArmy/BlackArmyDrop.txt into the given arrays and returns
+// the row count. Layout: <item_unique> <chance_in_100> [min] [max]. Returns 0
+// when the file is missing, so the caller falls back to the built-in table.
+SI32 LoadBlackArmyDropTable( SI32* psiItem, SI32* psiChance, SI32* psiMin, SI32* psiMax )
+{
+	if ( NULL == psiItem || NULL == psiChance )	return 0;
+
+	FILE* fp = _tfopen( TEXT("ServerData\\BlackArmy\\BlackArmyDrop.txt"), TEXT("rt") );
+	if ( NULL == fp )	return 0;
+
+	SI32 siCount = 0;
+	TCHAR szLine[256];
+
+	while ( NULL != _fgetts( szLine, 256, fp ) && siCount < MAX_BLACKARMY_DROP_ROWS )
+	{
+		TCHAR* p = szLine;
+		while ( *p == TEXT(' ') || *p == TEXT('\t') )	++p;
+		if ( *p == 0 || *p == TEXT('#') || *p == TEXT('\r') || *p == TEXT('\n') )	continue;
+
+		SI32 siItem = 0, siChance = 0, siMin = 1, siMax = 1;
+		if ( _stscanf( p, TEXT("%d %d %d %d"), &siItem, &siChance, &siMin, &siMax ) < 2 )	continue;
+		if ( siItem <= 0 || siChance <= 0 )	continue;
+
+		psiItem[siCount]   = siItem;
+		psiChance[siCount] = siChance;
+		psiMin[siCount]    = ( siMin > 0 ) ? siMin : 1;
+		psiMax[siCount]    = ( siMax >= psiMin[siCount] ) ? siMax : psiMin[siCount];
+		++siCount;
+	}
+
+	fclose( fp );
+	return siCount;
+}
