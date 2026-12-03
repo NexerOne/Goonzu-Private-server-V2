@@ -38,6 +38,12 @@ EVENT_META: dict[str, dict[str, Any]] = {
         "min_pct": 110,
         "max_pct": 300,
     },
+    "giant_raccoon": {
+        "label": "Giant Raccoon",
+        "has_pct": False,
+        "min_pct": 100,
+        "max_pct": 100,
+    },
 }
 
 DEFAULT_EVENT_SCHEDULE: dict[str, dict[str, Any]] = {
@@ -58,7 +64,146 @@ DEFAULT_EVENT_SCHEDULE: dict[str, dict[str, Any]] = {
         "duration_min": 60,
         "bonus_pct": 200,
     },
+    "giant_raccoon": {
+        "enabled": True,
+        "times": ["12:00", "18:00", "22:00"],
+        "duration_min": 30,
+    },
 }
+
+
+GIANT_RACCOON_SCHEDULE_PATH = Path(__file__).resolve().parents[2] / "runtime" / "GameServer" / "ServerData" / "GiantRaccoon" / "GiantRaccoonSchedule.txt"
+GIANT_RACCOON_DROP_PATH = GIANT_RACCOON_SCHEDULE_PATH.with_name("GiantRaccoonDrop.txt")
+
+# Spawn points the schedule writes. Real maps are 24..800 per axis; these sit in
+# the main field near the town fields.
+GIANT_RACCOON_SPAWNS: tuple[tuple[int, int], ...] = ((100, 150), (200, 200), (150, 120))
+
+
+def _read_giant_raccoon_slots() -> list[tuple[str, int, int, int]]:
+    """Returns the parsed (HH:MM, x, y, duration) slots currently in the file."""
+    if not GIANT_RACCOON_SCHEDULE_PATH.is_file():
+        return []
+    slots: list[tuple[str, int, int, int]] = []
+    for raw in GIANT_RACCOON_SCHEDULE_PATH.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) < 4:
+            continue
+        try:
+            hh, mm, x, y = (int(v) for v in parts[:4])
+        except ValueError:
+            continue
+        if not (0 <= hh <= 23 and 0 <= mm <= 59):
+            continue
+        dur = 0
+        if len(parts) >= 5:
+            try:
+                dur = int(parts[4])
+            except ValueError:
+                dur = 0
+        slots.append((f"{hh:02d}:{mm:02d}", x, y, dur))
+    return slots
+
+
+def giant_raccoon_is_active(now: datetime | None = None) -> bool:
+    """True when the schedule has a slot for the current HH:MM."""
+    cur = now or datetime.now()
+    hhmm = cur.strftime("%H:%M")
+    return any(slot[0] == hhmm for slot in _read_giant_raccoon_slots())
+
+
+def write_giant_raccoon_window(duration_min: int, logs: Any = None) -> tuple[bool, str]:
+    """Writes the schedule with a slot starting now and the next two spread out.
+
+    The server reads the file every tick and starts the event when the wall clock
+    matches a slot's hour and minute, so a "now" slot starts it on the next tick.
+    """
+    now = datetime.now()
+    times = [now]
+    for step in (6, 12):
+        times.append((now + timedelta(hours=step)).replace(minute=now.minute))
+    lines = [
+        "# Giant Raccoon spawn schedule",
+        "# <hour> <minute> <x> <y> [duration_minutes]",
+        "# Written by the Server Manager; the server re-reads it every tick.",
+    ]
+    for idx, slot_time in enumerate(times):
+        x, y = GIANT_RACCOON_SPAWNS[idx % len(GIANT_RACCOON_SPAWNS)]
+        lines.append(
+            f"{slot_time.hour:02d} {slot_time.minute:02d} {x} {y} {max(5, min(360, duration_min))}"
+        )
+    try:
+        GIANT_RACCOON_SCHEDULE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        GIANT_RACCOON_SCHEDULE_PATH.write_text("\n".join(lines) + "\n", encoding="ascii")
+    except OSError as exc:
+        return False, f"Cannot write GiantRaccoonSchedule.txt: {exc}"
+    return True, f"wrote {len(times)} slots to GiantRaccoonSchedule.txt"
+
+
+def clear_giant_raccoon_window() -> tuple[bool, str]:
+    """Removes every slot so the event cannot start from the schedule."""
+    try:
+        if GIANT_RACCOON_SCHEDULE_PATH.is_file():
+            GIANT_RACCOON_SCHEDULE_PATH.unlink()
+    except OSError as exc:
+        return False, f"Cannot clear GiantRaccoonSchedule.txt: {exc}"
+    return True, "cleared GiantRaccoonSchedule.txt"
+
+
+def read_giant_raccoon_drop() -> dict[str, Any]:
+    """Returns the drop rows for the Server Manager drop-table editor."""
+    rows: list[dict[str, Any]] = []
+    if GIANT_RACCOON_DROP_PATH.is_file():
+        for raw in GIANT_RACCOON_DROP_PATH.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split()
+            if len(parts) < 2:
+                continue
+            try:
+                item, chance = int(parts[0]), int(parts[1])
+            except ValueError:
+                continue
+            lo = int(parts[2]) if len(parts) > 2 and parts[2].lstrip("-").isdigit() else 1
+            hi = int(parts[3]) if len(parts) > 3 and parts[3].lstrip("-").isdigit() else lo
+            rows.append({"item_unique": item, "chance": chance, "min": max(1, lo), "max": max(lo, hi)})
+    return {"rows": rows, "total_chance": sum(r["chance"] for r in rows), "path": str(GIANT_RACCOON_DROP_PATH)}
+
+
+def save_giant_raccoon_drop(rows: list[dict[str, Any]]) -> tuple[bool, str]:
+    """Validates and writes the drop table. Total chance must be <= 10000."""
+    cleaned: list[str] = []
+    total = 0
+    for row in rows:
+        try:
+            item = int(row.get("item_unique") or 0)
+            chance = int(row.get("chance") or 0)
+            lo = max(1, int(row.get("min") or 1))
+            hi = max(lo, int(row.get("max") or lo))
+        except (TypeError, ValueError):
+            return False, "item_unique, chance, min and max must be integers"
+        if item <= 0:
+            return False, "item_unique must be > 0"
+        if not (0 < chance <= 10000):
+            return False, "chance must be 1..10000"
+        total += chance
+        if total > 10000:
+            return False, "total chance must not exceed 10000"
+        cleaned.append(f"{item} {chance} {lo} {hi}")
+    lines = [
+        "# Giant Raccoon drop table (rolled once per hit)",
+        "# <item_unique> <chance_in_10000> [min] [max]",
+    ] + cleaned
+    try:
+        GIANT_RACCOON_DROP_PATH.parent.mkdir(parents=True, exist_ok=True)
+        GIANT_RACCOON_DROP_PATH.write_text("\n".join(lines) + "\n", encoding="ascii")
+    except OSError as exc:
+        return False, f"Cannot write GiantRaccoonDrop.txt: {exc}"
+    return True, f"{len(cleaned)} rows saved (total chance {total}/10000)"
 
 
 def _compute_next_run(times: list[str], now: datetime | None = None) -> str | None:
@@ -195,6 +340,20 @@ class EventScheduler:
         else:
             dur = 0
 
+        if event_key == "giant_raccoon":
+            # The server reads GiantRaccoonSchedule.txt every tick, so this event
+            # is started by writing the file rather than by a GM order. Writing the
+            # current HH:MM spawns it within the next tick.
+            ok, msg = write_giant_raccoon_window(dur, self._logs)
+            if not ok:
+                return False, msg
+            until = (time.time() + dur * 60) if dur > 0 else None
+            with self._lock:
+                self._active_until[event_key] = until
+            prefix = "Scheduled" if scheduled else "Manual"
+            self._logs.append("EventScheduler", f"{prefix} start: {meta['label']} ({msg})", source="ipc")
+            return True, f"{meta['label']} started ({msg})"
+
         if event_key == "dark_army":
             cmd = f"/blackwar {dur}" if dur > 0 else "/blackwar"
             notice = "/nt [Event] Dark Army Invasion has begun!"
@@ -225,6 +384,17 @@ class EventScheduler:
         if event_key not in EVENT_META:
             return False, f"Unknown event: {event_key}"
         meta = EVENT_META[event_key]
+        if event_key == "giant_raccoon":
+            # Clearing the schedule file is what ends it; the server also ends it
+            # on its own when the duration runs out or every raccoon is dead.
+            ok, msg = clear_giant_raccoon_window()
+            with self._lock:
+                self._active_until[event_key] = None
+            if not ok:
+                return False, msg
+            self._logs.append("EventScheduler", f"{reason}: {meta['label']} ({msg})", source="ipc")
+            return True, f"{meta['label']} stopped ({msg})"
+
         cmd_map = {
             "dark_army": "/blackwarend",
             "hunt_exp": "/ebonus",
@@ -251,7 +421,9 @@ class EventScheduler:
                 until = self._active_until.get(key)
                 remaining_sec = max(0, int(until - now_epoch)) if until and until > now_epoch else 0
 
-                if key == "dark_army":
+                if key == "giant_raccoon":
+                    live_active = bool(giant_raccoon_is_active())
+                elif key == "dark_army":
                     live_active = bool(tel.get("black_war_active", False))
                     live_rem = int(tel.get("black_war_left_sec", 0) or 0)
                     if live_rem > 0:

@@ -8,6 +8,7 @@
     gmCatalog: [],
     gmCategory: "ALL",
     scheduleLoadedOnce: false,
+    dropRows: [],
     resetPwAccount: "",
     shopsData: null,
     selectedShopKind: "KIND_WAITINGWOMAN",
@@ -95,7 +96,7 @@
     document.querySelectorAll(".tab-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `tab-${tabId}`);
     });
-    if (tabId === "events") { loadEventSchedule(); loadDormancyEvent(); }
+    if (tabId === "events") { loadEventSchedule(); loadDormancyEvent(); loadDropTable(); }
     if (tabId === "admin" && state.gmCatalog.length === 0) loadGmCatalog();
     if (tabId === "admin") {
       searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected");
@@ -307,7 +308,7 @@
       const nextEl = $(`sched-${key}-next`);
       if (badge) {
         badge.className = `status-tag ${ev.live_active ? "running" : "stopped"}`;
-        if (key === "dark_army") {
+        if (key === "dark_army" || key === "giant_raccoon") {
           badge.textContent = ev.live_active ? "ACTIVE" : "IDLE";
         } else if (key === "hunt_exp") {
           badge.textContent = ev.live_active ? `${(tel && tel.bonus_exp_pct) || ev.bonus_pct || 200}%` : "100%";
@@ -338,7 +339,7 @@
 
   function applyScheduleInputs(schedData) {
     const events = (schedData && schedData.events) || {};
-    ["dark_army", "hunt_exp", "manu_exp"].forEach((key) => {
+    ["dark_army", "giant_raccoon", "hunt_exp", "manu_exp"].forEach((key) => {
       const ev = events[key];
       if (!ev) return;
       const en = $(`sched-${key}-enabled`);
@@ -365,7 +366,7 @@
 
   async function saveEventSchedule() {
     const payload = {};
-    ["dark_army", "hunt_exp", "manu_exp"].forEach((key) => {
+    ["dark_army", "giant_raccoon", "hunt_exp", "manu_exp"].forEach((key) => {
       payload[key] = {
         enabled: $(`sched-${key}-enabled`).checked,
         times: [
@@ -768,7 +769,7 @@
     $("btn-goto-events").addEventListener("click", () => switchTab("events"));
 
     // Events & 3x/Day Schedule tab actions
-    ["dark_army", "hunt_exp", "manu_exp"].forEach((key) => {
+    ["dark_army", "giant_raccoon", "hunt_exp", "manu_exp"].forEach((key) => {
       $(`ev-${key}-start`).addEventListener("click", async () => {
         try {
           const payload = {
@@ -789,6 +790,78 @@
         } catch (e) { toast(e.message, false); }
       });
     });
+    // World mob drop table (Giant Raccoon). Rows are held in state and saved
+    // as a whole table, so the total chance can be validated before writing.
+    async function loadDropTable() {
+      const body = $("drops-body");
+      try {
+        const res = await api("/api/events/drops");
+        const table = res.giant_raccoon || {};
+        state.dropRows = (table.rows || []).map((r) => ({ ...r }));
+        renderDropRows();
+      } catch (e) {
+        if (body) body.innerHTML = `<tr><td colspan="6" class="empty-cell">${esc(e.message)}</td></tr>`;
+      }
+    }
+
+    function renderDropRows() {
+      const body = $("drops-body");
+      if (!body) return;
+      const rows = state.dropRows || [];
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="6" class="empty-cell">No drop rows. Click Add Row.</td></tr>';
+      } else {
+        body.innerHTML = rows.map((r, idx) => `
+          <tr>
+            <td><input type="number" min="1" value="${Number(r.item_unique) || 0}" data-drop-idx="${idx}" data-drop-field="item_unique" class="num-sm"></td>
+            <td class="muted">${esc(state.itemNames && state.itemNames[r.item_unique] ? state.itemNames[r.item_unique] : "")}</td>
+            <td><input type="number" min="1" max="10000" value="${Number(r.chance) || 0}" data-drop-idx="${idx}" data-drop-field="chance" class="num-sm"></td>
+            <td><input type="number" min="1" value="${Number(r.min) || 1}" data-drop-idx="${idx}" data-drop-field="min" class="num-sm"></td>
+            <td><input type="number" min="1" value="${Number(r.max) || 1}" data-drop-idx="${idx}" data-drop-field="max" class="num-sm"></td>
+            <td><button class="btn btn-danger btn-xs" data-drop-del="${idx}">Remove</button></td>
+          </tr>`).join("");
+      }
+      const total = rows.reduce((a, r) => a + (Number(r.chance) || 0), 0);
+      const sum = $("drops-summary");
+      if (sum) sum.textContent = `Total chance: ${total} / 10000 (${(total / 100).toFixed(1)}% per hit)`;
+    }
+
+    async function saveDropTable() {
+      try {
+        const res = await api("/api/events/drops", "POST", { giant_raccoon: state.dropRows || [] });
+        if (res.ok) {
+          state.dropRows = (res.giant_raccoon && res.giant_raccoon.rows) || [];
+          renderDropRows();
+        }
+        toast(res.message || res.error, res.ok);
+      } catch (e) { toast(e.message, false); }
+    }
+
+    $("btn-drops-refresh").addEventListener("click", loadDropTable);
+    $("btn-drops-add").addEventListener("click", () => {
+      state.dropRows = state.dropRows || [];
+      state.dropRows.push({ item_unique: 24000, chance: 100, min: 1, max: 1 });
+      renderDropRows();
+    });
+    $("btn-drops-save").addEventListener("click", saveDropTable);
+    $("drops-body").addEventListener("input", (ev) => {
+      const inp = ev.target.closest("input[data-drop-idx]");
+      if (!inp) return;
+      const idx = Number(inp.dataset.dropIdx);
+      const field = inp.dataset.dropField;
+      if (!state.dropRows || !state.dropRows[idx]) return;
+      state.dropRows[idx][field] = Number(inp.value || 0);
+      const total = state.dropRows.reduce((a, r) => a + (Number(r.chance) || 0), 0);
+      const sum = $("drops-summary");
+      if (sum) sum.textContent = `Total chance: ${total} / 10000 (${(total / 100).toFixed(1)}% per hit)`;
+    });
+    $("drops-body").addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button[data-drop-del]");
+      if (!btn) return;
+      state.dropRows = (state.dropRows || []).filter((_, i) => i !== Number(btn.dataset.dropDel));
+      renderDropRows();
+    });
+
     $("btn-sched-refresh").addEventListener("click", loadEventSchedule);
     $("btn-sched-save").addEventListener("click", saveEventSchedule);
     $("btn-dorm-refresh").addEventListener("click", loadDormancyEvent);
