@@ -161,13 +161,13 @@ LRESULT CALLBACK CRichEditChatMgrDlg::EditSubProc(HWND hWnd, UINT msg, WPARAM wP
     return CallWindowProc( m_OldEditProc, hWnd, msg, wParam, lParam );
 }
 
-BOOL CALLBACK CRichEditChatMgrDlg::StaticRichEditChatMgrDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CRichEditChatMgrDlg::StaticRichEditChatMgrDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {	
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pRichEditChatMgrDlg->RichEditChatMgrDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CRichEditChatMgrDlg::RichEditChatMgrDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CRichEditChatMgrDlg::RichEditChatMgrDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{
@@ -340,13 +340,13 @@ BOOL CALLBACK CRichEditChatMgrDlg::RichEditChatMgrDlgProc( HWND hDlg, UINT iMsg,
 	return FALSE;
 }
 
-BOOL CALLBACK CRichEditChatMgrDlg::StaticRichEditChatViewDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CRichEditChatMgrDlg::StaticRichEditChatViewDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pRichEditChatMgrDlg->RichEditChatViewDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CRichEditChatMgrDlg::RichEditChatViewDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CRichEditChatMgrDlg::RichEditChatViewDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

@@ -35,12 +35,12 @@ void cltMapEdit::OpenMapEditTerrainTool()
 
 }
 
-BOOL CALLBACK cltMapEdit::StaticSelectTerrainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapEdit::StaticSelectTerrainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return ((cltMapEdit*)pclClient)->SelectTerrainDlgProc(hDlg, iMsg, wParam, lParam);
 }
 
-BOOL CALLBACK cltMapEdit::SelectTerrainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapEdit::SelectTerrainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	TCHAR buffer[FILE_NAME_SIZE] = TEXT("");
 	HWND hwnd;

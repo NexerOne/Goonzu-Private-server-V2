@@ -22,8 +22,8 @@ public:
 
 	void	Create( HWND hWnd, HINSTANCE hInst );
 	
-	static	BOOL CALLBACK StaticForeignMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK ForeignMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticForeignMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK ForeignMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	void	CreateForeignMerchantDlg( SI16 siForeignMerchantKind, SI32 npcccharunique);
 

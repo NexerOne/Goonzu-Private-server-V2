@@ -63,11 +63,11 @@ public:
 
 	void Create( HINSTANCE hInst, HWND hWnd );
 
-	static	BOOL CALLBACK StaticPartyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK PartyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticPartyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK PartyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
-	static	BOOL CALLBACK StaticRichEditChatViewDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK RichEditChatViewDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticRichEditChatViewDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK RichEditChatViewDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	static	LRESULT CALLBACK StaticEditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	LRESULT CALLBACK EditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);

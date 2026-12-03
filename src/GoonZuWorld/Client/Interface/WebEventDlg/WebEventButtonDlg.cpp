@@ -86,13 +86,13 @@
 //	*/
 //}
 //
-//BOOL CALLBACK CWebEventButtonDlg::StaticWebEventButtonMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CWebEventButtonDlg::StaticWebEventButtonMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	cltClient *pclclient = (cltClient*)pclClient;
 //	return pclclient->m_pWebEventDlg->m_pWebEventButtonDlg->WebEventButtonButtonMsgProc( hDlg, iMsg, wParam, lParam );
 //}
 //
-//BOOL CALLBACK CWebEventButtonDlg::WebEventButtonButtonMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CWebEventButtonDlg::WebEventButtonButtonMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	cltClient *pclclient = (cltClient*)pclClient;
 //

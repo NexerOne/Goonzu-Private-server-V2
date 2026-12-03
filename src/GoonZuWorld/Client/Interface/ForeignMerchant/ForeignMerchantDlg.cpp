@@ -93,13 +93,13 @@ void CForeignMerchantDlg::Create( HWND hWnd, HINSTANCE hInst )
 	return;
 }
 
-BOOL CALLBACK CForeignMerchantDlg::StaticForeignMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CForeignMerchantDlg::StaticForeignMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	return pclclient->m_pForeignMerchantDlg->ForeignMerchantDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CForeignMerchantDlg::ForeignMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CForeignMerchantDlg::ForeignMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch ( iMsg )
 	{

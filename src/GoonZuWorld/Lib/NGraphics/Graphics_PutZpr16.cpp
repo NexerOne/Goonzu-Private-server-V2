@@ -21,7 +21,7 @@ void NGraphics::PutZpr16T( int x, int y, UI08 *pSrcImage, int width, int height,
 	
 	pColorTable = (RGB16 *)m_pCurrentColorTablePtr;
 
-#ifdef _GRAPHICS_ASMCODE
+#ifndef _GRAPHICS_ASMCODE
 
 	int i, j, k;
 	UI16 c;
@@ -192,6 +192,7 @@ void NGraphics::PutZpr16CT( int x, int y, UI08 *pSrcImage, int width, int height
 #ifndef _GRAPHICS_ASMCODE
 
 	int i, j;
+	UI16 c;
 
 	if( x < clip_x1 ) {
 

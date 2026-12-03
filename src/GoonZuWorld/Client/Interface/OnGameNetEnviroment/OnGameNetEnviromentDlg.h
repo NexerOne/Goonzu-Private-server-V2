@@ -15,15 +15,15 @@ public:
 
 	void Create( HINSTANCE hInst, HWND hParent );
 	
-	static BOOL CALLBACK StaticOnGameNetEnviromentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK OnGameNetEnviromentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticOnGameNetEnviromentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK OnGameNetEnviromentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	//_LEON_TUGOFWAR----------------------------------------------------------------------------------------
-	static BOOL CALLBACK StaticOnGameNetMainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK OnGameNetMainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticOnGameNetMainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK OnGameNetMainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK StaticOnGameNetTugOfWarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK OnGameNetTugOfWarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticOnGameNetTugOfWarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK OnGameNetTugOfWarDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	BOOL CreateTabDlg(HWND hDlg, SI32 page, SI32 dlg, DLGPROC proc);
 	
 	HWND TabDlg[MAX_ONGAMENETENVIROMENT_PAGE_NUM];

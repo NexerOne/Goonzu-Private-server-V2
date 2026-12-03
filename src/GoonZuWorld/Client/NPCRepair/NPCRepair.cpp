@@ -92,14 +92,14 @@ BOOL cltNPCRepairManager::CreateDlg(HINSTANCE hinst, HWND hwnd, SI32 CharUnique 
 	return 0;
 }
 
-BOOL CALLBACK cltNPCRepairManager::StaticDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltNPCRepairManager::StaticDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient* pclclient = (cltClient*)pclClient;
 
 	return pclclient->pclNPCRepairManager->DlgProc(hDlg, iMsg, wParam, lParam);
 }
 
-BOOL CALLBACK cltNPCRepairManager::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltNPCRepairManager::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient* pclclient = (cltClient*)pclClient;
 

@@ -20,13 +20,13 @@ extern	RECT				ScreenRect;							// 지도가 표시되는 영역
 // 지도 캡쳐 관련 
 //-------------------------------------------------
 
-BOOL CALLBACK cltMapClient::StaticMapCaptureDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapClient::StaticMapCaptureDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltMapClient* pclmap = (cltMapClient*)pclClient->pclMapManager->pclCurrentMap;
 	return pclmap->MapCaptureDlgProc(hDlg, iMsg, wParam, lParam);
 }
 
-BOOL CALLBACK cltMapClient::MapCaptureDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapClient::MapCaptureDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 
 	static SI32 tilerate = 2;

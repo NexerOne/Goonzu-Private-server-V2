@@ -79,13 +79,13 @@ void CWennyOldMan::Create(HINSTANCE hInst, HWND hParent )
 	ShowWindow( m_hDlg, SW_HIDE );
 }
 
-BOOL CALLBACK CWennyOldMan::StaticWennyOldManUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CWennyOldMan::StaticWennyOldManUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pWennyOldMan->WennyOldManUpgradeItemProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CWennyOldMan::WennyOldManUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CWennyOldMan::WennyOldManUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	switch( iMsg )
@@ -231,13 +231,13 @@ BOOL CALLBACK CWennyOldMan::WennyOldManUpgradeItemProc(HWND hDlg, UINT iMsg, WPA
 	return FALSE;
 }
 
-BOOL CALLBACK CWennyOldMan::StaticWennyOldManPerformanceUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CWennyOldMan::StaticWennyOldManPerformanceUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pWennyOldMan->WennyOldManPerformanceUpgradeItemProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CWennyOldMan::WennyOldManPerformanceUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CWennyOldMan::WennyOldManPerformanceUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	char Nbuffer[512]=" ";
@@ -523,13 +523,13 @@ BOOL CALLBACK CWennyOldMan::WennyOldManPerformanceUpgradeItemProc(HWND hDlg, UIN
 	return FALSE;
 }
 
-BOOL CALLBACK CWennyOldMan::StaticWennyOldManProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CWennyOldMan::StaticWennyOldManProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pWennyOldMan->WennyOldManProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CWennyOldMan::WennyOldManProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CWennyOldMan::WennyOldManProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

@@ -68,13 +68,13 @@ void CPersonalShopSearchDlg::Create( HINSTANCE hInst, HWND hWnd )
 }
 
 
-BOOL CALLBACK CPersonalShopSearchDlg::StaticPersonalShopSearchDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CPersonalShopSearchDlg::StaticPersonalShopSearchDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return g_PersonalShopSearchDlg.PersonalShopSearchDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CPersonalShopSearchDlg::PersonalShopSearchDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CPersonalShopSearchDlg::PersonalShopSearchDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

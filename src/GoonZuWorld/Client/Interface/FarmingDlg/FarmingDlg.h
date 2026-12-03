@@ -15,8 +15,8 @@ public:
 
 	void Create( HINSTANCE hInst, HWND hWnd );
 
-	static	BOOL CALLBACK StaticFarmingDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL CALLBACK FarmingDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticFarmingDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR CALLBACK FarmingDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	bool IsShow();
 	void Show();

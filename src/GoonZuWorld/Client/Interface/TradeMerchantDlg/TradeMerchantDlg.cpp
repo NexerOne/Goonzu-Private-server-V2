@@ -135,13 +135,13 @@ void CTradeMerchantDlg::LoadInventoryData()
 	return;
 }
 
-BOOL CALLBACK CTradeMerchantDlg::StaticTradeMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CTradeMerchantDlg::StaticTradeMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = ( cltClient *)pclClient;
 	return pclclient->m_pTradeMerchantDlg->TradeMerchantDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CTradeMerchantDlg::TradeMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CTradeMerchantDlg::TradeMerchantDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch ( iMsg )
 	{

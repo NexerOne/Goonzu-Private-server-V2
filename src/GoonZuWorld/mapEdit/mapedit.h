@@ -110,15 +110,15 @@ public:
 	// 맵 에디터 각종 인터페이스 생성 관련 
 	//-------------------------------------------
 	void CreateNewMapTool();
-	static BOOL CALLBACK StaticNewMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK NewMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticNewMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK NewMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	//------------------------------------------
 	// 지형 안내 설정 툴 
 	//------------------------------------------
 	void CreateGeoInfoTool();
-	static BOOL CALLBACK StaticGeoInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK GeoInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticGeoInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK GeoInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	// 지형 정보 리스트 박스에 값을 설정한다. 
 	void SetGeoInfoListBox(HWND hDlg);
 
@@ -126,8 +126,8 @@ public:
 	// 해당 유니크 삭제 툴
 	//------------------------------------------
 	void DeleteUniqueTool();
-	static BOOL CALLBACK StaticDeleteUniqueDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK DeleteUniqueDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticDeleteUniqueDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK DeleteUniqueDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 
 
@@ -136,8 +136,8 @@ public:
 	// Terrain Select Tool
 	//------------------------------------------
 	void OpenMapEditTerrainTool();
-	static BOOL CALLBACK StaticSelectTerrainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK SelectTerrainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticSelectTerrainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK SelectTerrainDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	
 	// FOShape를 조절하기 위한 컨트롤을 설정한다. 
 	void InitFOShape(HWND hDlg);
@@ -164,8 +164,8 @@ public:
 	//----------------------------------
 	// 맵 헤더 수정용 대화 상화를 보여준다.
 	BOOL OpenMapEditHeaderManager();
-	static BOOL CALLBACK StaticHeaderManagerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK HeaderManagerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticHeaderManagerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK HeaderManagerDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 
 	//----------------------------------
@@ -173,8 +173,8 @@ public:
 	//----------------------------------
 	// 임의 충돌체크 설정대화상자 
 	BOOL OpenCustomCollision();
-	static BOOL CALLBACK StaticCustomCollisionDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK CustomCollisionDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticCustomCollisionDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK CustomCollisionDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	//-----------------------------------
 	// 모다리스 대화 상자 처리 관련 

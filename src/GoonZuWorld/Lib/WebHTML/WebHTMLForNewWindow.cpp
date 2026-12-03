@@ -51,7 +51,7 @@ LRESULT CALLBACK WindowProc1(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		{
 			// Detach the browser object from this window, and free resources.
 			//UnEmbedBrowserObject(hwnd);
-			SetWindowLong(hwnd, GWL_USERDATA, 0);
+			SetWindowLongPtr(hwnd, GWLP_USERDATA, 0);
 			
 			// One less window
 			//--WindowCount;

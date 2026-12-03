@@ -20,8 +20,8 @@
 //	static	LRESULT CALLBACK StaticEditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 //	LRESULT CALLBACK EditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 //
-//	static	BOOL CALLBACK StaticChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-//	BOOL	CALLBACK ChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	static	INT_PTR CALLBACK StaticChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	INT_PTR	CALLBACK ChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 //
 //	void	LoadData();
 //

@@ -48,7 +48,7 @@ HRESULT CBrowser::CreateBrowserWindow()
 		goto Exit;
 	// If the window is created successfully, store this object so the 
 	//static wrapper can pass calls to the real BrowseWndProc.
-	SetWindowLong(_hWnd, GWL_USERDATA, (DWORD)this);
+	SetWindowLongPtr(_hWnd, GWLP_USERDATA, (LONG_PTR)this);
 	hr = S_OK;
 Exit:
     return hr;

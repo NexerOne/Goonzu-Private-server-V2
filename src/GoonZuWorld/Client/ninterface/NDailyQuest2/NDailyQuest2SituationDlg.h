@@ -30,8 +30,8 @@ public:
 
 	void Create( HINSTANCE hInst, HWND hWnd );
 
-	static	BOOL CALLBACK StatiCNDailyQuest2SituationDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK DailyQuest2SituationDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StatiCNDailyQuest2SituationDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK DailyQuest2SituationDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	bool IsShow();
 	void Show();

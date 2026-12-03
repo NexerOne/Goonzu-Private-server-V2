@@ -42,13 +42,13 @@
 //	m_hWnd = hParent ;
 //}
 //
-//BOOL CALLBACK CEventNotice::StatiCEventNoticeProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CEventNotice::StatiCEventNoticeProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	cltClient *pclclient = (cltClient*)pclClient;
 //	return pclclient->m_pEventNotice->EventNoticeProc( hDlg, iMsg, wParam, lParam );
 //}
 //
-//BOOL CALLBACK CEventNotice::EventNoticeProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+//INT_PTR CALLBACK CEventNotice::EventNoticeProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 //{
 //	cltClient *pclclient = (cltClient*)pclClient;
 //

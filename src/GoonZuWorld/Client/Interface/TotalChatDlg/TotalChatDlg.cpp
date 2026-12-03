@@ -52,14 +52,14 @@ void CTotalChatDlg::Create(HINSTANCE hInst, HWND hParent )
 }
 
 
-BOOL CALLBACK CTotalChatDlg::StatiCTotalChatDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CTotalChatDlg::StatiCTotalChatDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pTotalChatDlg->TotalChatDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
 
-BOOL CALLBACK CTotalChatDlg::TotalChatDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CTotalChatDlg::TotalChatDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 
 	switch( iMsg )

@@ -29,12 +29,12 @@ void CPartyInviteDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CPartyInviteDlg::StaticPartyInviteDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CPartyInviteDlg::StaticPartyInviteDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	return g_PartyInviteDlg.PartyInviteDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CPartyInviteDlg::PartyInviteDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CPartyInviteDlg::PartyInviteDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

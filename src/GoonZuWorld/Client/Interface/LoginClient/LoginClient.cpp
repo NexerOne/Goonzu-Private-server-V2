@@ -795,14 +795,14 @@
 //
 //
 //
-//BOOL CALLBACK CLoginClient::StaticLoginClientDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CLoginClient::StaticLoginClientDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	return g_LoginClient.LoginClientDlgProc( hDlg, iMsg, wParam, lParam );
 //}
 //
 //
 //
-//BOOL CALLBACK CLoginClient::LoginClientDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CLoginClient::LoginClientDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	HDC hdcMem; 
 //    LPDRAWITEMSTRUCT lpdis; 

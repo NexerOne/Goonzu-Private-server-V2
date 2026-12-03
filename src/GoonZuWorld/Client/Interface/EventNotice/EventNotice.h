@@ -21,8 +21,8 @@
 //	CEventNotice();
 //	virtual ~CEventNotice();
 //
-//	static BOOL CALLBACK	StatiCEventNoticeProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-//	BOOL CALLBACK			EventNoticeProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	static INT_PTR CALLBACK	StatiCEventNoticeProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+//	INT_PTR CALLBACK			EventNoticeProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 //
 //	void Create( HINSTANCE hInst, HWND hParent );
 //	void Set(TCHAR * szGift,TCHAR * Txt);

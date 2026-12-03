@@ -25,20 +25,20 @@ public:
 	CYezoDlg();
 	virtual ~CYezoDlg();
 
-	static BOOL CALLBACK	StatiCYezoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			YezoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCYezoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			YezoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StatiCYezoJapanwarProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			YezoJapanwarProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCYezoJapanwarProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			YezoJapanwarProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StatiCYezoAngelProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			YezoAngelProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCYezoAngelProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			YezoAngelProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StatiCYezoAngelApplyerProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			YezoAngelApplyerProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCYezoAngelApplyerProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			YezoAngelApplyerProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StatiCYezoAngelListProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			YezoAngelistProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCYezoAngelListProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			YezoAngelistProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	bool SetListDlg(SI32 index);
 	void ShowListDlg(YezoAngelList yezoangellist []);

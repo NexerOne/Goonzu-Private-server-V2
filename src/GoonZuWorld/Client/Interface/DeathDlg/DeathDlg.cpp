@@ -38,12 +38,12 @@ void CDeathDlg::Create( HINSTANCE hInst, HWND hParent )
 	Hide();
 }
 
-BOOL CALLBACK CDeathDlg::StatiCDeathDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CDeathDlg::StatiCDeathDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return g_DeathDlg.DeathDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CDeathDlg::DeathDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CDeathDlg::DeathDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

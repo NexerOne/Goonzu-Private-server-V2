@@ -41,8 +41,8 @@ public:
 
 	void			Create( HINSTANCE hInst, HWND hWnd, CRememberWindowPosMgr *pRememberWindowPosMgr );
 
-	static	BOOL	CALLBACK StaticNotifyGetItemFromMonsterDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL			CALLBACK NotifyGetItemFromMonsterDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static	INT_PTR	CALLBACK StaticNotifyGetItemFromMonsterDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR			CALLBACK NotifyGetItemFromMonsterDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void			Show( cltItem *pclItem, SI64 pricevalue = 0 ,SI32 siCenterPosX = 512, SI32 siCenterPosY = 384 );
 	void			Hide();

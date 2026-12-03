@@ -24,12 +24,12 @@ public:
 	void	Initialize();
 	void	Destroy();	
 
-	static BOOL CALLBACK StaticItemInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK ItemInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticItemInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK ItemInventoryDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 
-	static	BOOL CALLBACK StaticNotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL	CALLBACK NotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static	INT_PTR CALLBACK StaticNotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR	CALLBACK NotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	
 	void	LoadDataAndSetting( HWND hDlg );

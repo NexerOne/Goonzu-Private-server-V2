@@ -56,10 +56,12 @@
 #endif
 
 
+#if !defined(_WIN64)
 #ifdef _DEBUG
 	#pragma comment(lib, NKCOMMON_DEBUG_LIB)
 #else
 	#pragma comment(lib, NKCOMMON_RELEASE_LIB)
+#endif
 #endif
 
 class cGMClient;

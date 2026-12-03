@@ -19,8 +19,8 @@ public:
 								SI32 wealthrank,cltMoney money, char* guildname, char* guildranktype,
 								SI32 battlewin,SI32 totalkill,SI32 timekill,SI32 winrank,SI32 killrank);
 
-	static BOOL CALLBACK	StatiCPersoanlInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			PersoanlInfoMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCPersoanlInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			PersoanlInfoMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void					Show();
 	void					Hide();

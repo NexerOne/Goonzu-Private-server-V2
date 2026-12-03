@@ -138,7 +138,7 @@ BOOL RichODBC::ConnectProcess()
 
 	if( IsPooling )
 	{
-		m_retcode = SQLSetEnvAttr(NULL, SQL_ATTR_CONNECTION_POOLING, (PTR)SQL_CP_ONE_PER_DRIVER , SQL_IS_UINTEGER );
+		m_retcode = SQLSetEnvAttr(NULL, SQL_ATTR_CONNECTION_POOLING, (SQLPOINTER)(UINT_PTR)SQL_CP_ONE_PER_DRIVER , SQL_IS_UINTEGER );
 		if(!IsSuccess())
 		{
 			CheckError( SQL_HANDLE_ENV, m_henv );
@@ -157,7 +157,7 @@ BOOL RichODBC::ConnectProcess()
 
 	// ODBC 환경 속성 설정 (ODBC버전 3.0)
 	// Notify ODBC that this is an ODBC 3.0 app.
-	m_retcode = SQLSetEnvAttr(m_henv, SQL_ATTR_ODBC_VERSION, (SQLPOINTER) SQL_OV_ODBC3, SQL_IS_INTEGER);
+	m_retcode = SQLSetEnvAttr(m_henv, SQL_ATTR_ODBC_VERSION, (SQLPOINTER)(UINT_PTR)SQL_OV_ODBC3, SQL_IS_INTEGER);
 	if(!IsSuccess())
 	{
 		CheckError( SQL_HANDLE_ENV, m_henv );
@@ -175,7 +175,7 @@ BOOL RichODBC::ConnectProcess()
 
 	// ODBC를 이용한 데이터베이스와의 연결속성 설정
 	//Make sure that autocommit is set to ON.
-	m_retcode = SQLSetConnectAttr(m_hdbc,SQL_ATTR_AUTOCOMMIT,(void *)SQL_AUTOCOMMIT_ON,0);
+	m_retcode = SQLSetConnectAttr(m_hdbc,SQL_ATTR_AUTOCOMMIT,(SQLPOINTER)(UINT_PTR)SQL_AUTOCOMMIT_ON,0);
 
 
 	// Connect.
@@ -288,7 +288,7 @@ Desc	  : 쿼리 실행으로 얻어온 데이터를 받는다.
 			////////////////////////////////////////////////////////////////////*/
 			int RichODBC::GetData(int iColNo, void* pvData, long lDataSize)
 {
-	long ntd;
+	SQLLEN ntd = 0;
 	if(IsSuccess())
 		m_retcode = SQLGetData(m_hstmt, iColNo, SQL_C_DEFAULT, pvData, lDataSize, &ntd);
 	else
@@ -309,7 +309,7 @@ Desc : 쿼리 실행으로 얻어온 데이터를 받는다.
 	   ////////////////////////////////////////////////////////////////////*/
 	   int RichODBC::GetData(int iColNo, int iType, void* pvData, long lDataSize)
 {
-	long ntd;
+	SQLLEN ntd = 0;
 	if(IsSuccess())
 		m_retcode = SQLGetData(m_hstmt, iColNo, iType, pvData, lDataSize, &ntd);
 	else
@@ -477,7 +477,7 @@ Desc : 에러 발생시 발생된 에러를 표시한다.
 
 BOOL RichODBC::CheckMDAC(char *cRequire)
 {
-	HKEY hKey;
+	HKEY hKey = NULL;
 	char cData[256]= "";
 	char msg[1024];
 	LONG result = 0;
@@ -488,6 +488,7 @@ BOOL RichODBC::CheckMDAC(char *cRequire)
 	if(result != ERROR_SUCCESS)
 	{
 		printf("Registry Open Failed : %d\n", result);
+		return FALSE;
 	}
 
 	result = RegQueryValueEx(hKey, "FullInstallVer", 0, NULL, (BYTE*)cData, &size);
@@ -539,7 +540,7 @@ Desc : 리턴된 결과의 최대 줄 수를 얻는다.
 	   ////////////////////////////////////////////////////////////////////*/
 	   int RichODBC::GetRowcount()
 {
-	return m_siRowcount;
+	return (int)m_siRowcount;
 }
 
 
@@ -570,7 +571,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 					 char buffer[100];
 	ZeroMemory(buffer, sizeof(buffer));
 
-	SQLINTEGER *pStrLen_or_IndPtr;
+	SQLLEN *pStrLen_or_IndPtr;
 
 
 	switch(siType)
@@ -719,7 +720,7 @@ SQL_TYPE_TIMESTAMP : TIMESTAMP_STRUCT	(16byte)
 					MessageBox(NULL, err, "데이터 타입이 틀리다", MB_OK);
 			}
 #endif
-			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_DOUBLE, SQL_FLOAT, 0, 0, pData, 0, &m_siZero);
+			m_retcode = SQLBindParameter(m_hstmt, siParamNo, siParamType, SQL_C_DOUBLE, SQL_FLOAT, 0, 0, pData, 0, pStrLen_or_IndPtr);
 			PrintParam(buffer);
 		}
 		break;

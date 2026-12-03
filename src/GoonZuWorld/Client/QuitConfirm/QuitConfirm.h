@@ -20,8 +20,8 @@ public:
 	
 	BOOL CreateDlg(HINSTANCE hinst, HWND hwnd);
 
-	static BOOL CALLBACK StaticQuitMenuDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK QuitMenuDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticQuitMenuDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK QuitMenuDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 };
 
 // 종료 확인자. 
@@ -37,8 +37,8 @@ public:
 	
 	BOOL CreateDlg(HINSTANCE hinst, HWND hwnd);
 
-	static BOOL CALLBACK StaticQuitConfirmDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK QuitConfirmDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK StaticQuitConfirmDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK QuitConfirmDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 };
 
 

@@ -23,8 +23,8 @@ public:
 	CHuntMapInfo();
 	virtual ~CHuntMapInfo();
 
-	static BOOL CALLBACK	StatiCHuntMapInfoProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			HuntMapInfoProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCHuntMapInfoProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			HuntMapInfoProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void Set( HINSTANCE hInst, HWND hParent );
 

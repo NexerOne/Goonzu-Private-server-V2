@@ -178,13 +178,13 @@ LRESULT CALLBACK CResidentsViewDlg::EditSubProc(HWND hWnd, UINT msg, WPARAM wPar
     return CallWindowProc( m_OldEditProc, hWnd, msg, wParam, lParam );
 }
 
-BOOL CALLBACK CResidentsViewDlg::StaticResidentsViewDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CResidentsViewDlg::StaticResidentsViewDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pResidentsViewDlg->ResidentsViewDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CResidentsViewDlg::ResidentsViewDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CResidentsViewDlg::ResidentsViewDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	switch( iMsg )

@@ -116,14 +116,14 @@ void CForeignMerchantBuyCashItemDlg::LoadUserInventory()
 	return;
 }
 
-BOOL CALLBACK CForeignMerchantBuyCashItemDlg::StaticForeignMerchantBuyCashItemDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CForeignMerchantBuyCashItemDlg::StaticForeignMerchantBuyCashItemDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = ( cltClient * )pclClient;
 	return pclclient->m_pForeignMerchantBuyCashItemDlg->ForeignMerchantBuyCashItemDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
 
-BOOL CALLBACK CForeignMerchantBuyCashItemDlg::ForeignMerchantBuyCashItemDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CForeignMerchantBuyCashItemDlg::ForeignMerchantBuyCashItemDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	switch( iMsg )

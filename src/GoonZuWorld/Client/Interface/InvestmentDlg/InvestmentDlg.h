@@ -23,8 +23,8 @@ public:
 	CInvestmentDlg();
 	virtual ~CInvestmentDlg();
 
-	static BOOL CALLBACK	StatiCInvestmentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			InvestmentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCInvestmentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			InvestmentDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void Create( HINSTANCE hInst, HWND hParent );
 	void Set(SI32 npcunique);

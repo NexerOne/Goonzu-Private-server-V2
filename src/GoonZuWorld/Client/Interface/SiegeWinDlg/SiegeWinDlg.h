@@ -21,8 +21,8 @@ public:
 	CSiegeWinDlg();
 	virtual ~CSiegeWinDlg();
 
-	static BOOL CALLBACK	StatiCSiegeWinProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			SiegeWinProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCSiegeWinProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			SiegeWinProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void Create( HINSTANCE hInst, HWND hParent );
 	void Set(TCHAR* ptext);

@@ -46,13 +46,13 @@ void CStockDistributionDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CStockDistributionDlg::StaticStockDistributionDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CStockDistributionDlg::StaticStockDistributionDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pStockDistributionDlg->StockDistributionDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CStockDistributionDlg::StockDistributionDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CStockDistributionDlg::StockDistributionDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	switch( iMsg )

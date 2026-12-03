@@ -21,11 +21,11 @@ public:
 	void					BigSet( TCHAR *strTitleData, TCHAR *strPrintData, ... );
 	void					BigAppend( TCHAR *strPrintData );
 
-	static BOOL CALLBACK	StaticErrorMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			ErrorMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StaticErrorMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			ErrorMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StaticErrorMsgDlgProc1(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			ErrorMsgDlgProc1(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StaticErrorMsgDlgProc1(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			ErrorMsgDlgProc1(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void					Show( bool Activate );
 	void					Hide();

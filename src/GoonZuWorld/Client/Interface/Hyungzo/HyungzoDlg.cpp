@@ -82,13 +82,13 @@ void CHyungzoDlg::Create(HINSTANCE hInst, HWND hParent )
 	m_hWnd = hParent ;
 }
 
-BOOL CALLBACK CHyungzoDlg::StatiCHyungzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHyungzoDlg::StatiCHyungzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHyungzoDlg->HyungzoDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHyungzoDlg::HyungzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHyungzoDlg::HyungzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -399,13 +399,13 @@ BOOL CALLBACK CHyungzoDlg::HyungzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, 
 	return FALSE;
 }
 
-BOOL CALLBACK CHyungzoDlg::StatiCHyungzoMainProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHyungzoDlg::StatiCHyungzoMainProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHyungzoDlg->HyungzoMainProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHyungzoDlg::HyungzoMainProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHyungzoDlg::HyungzoMainProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -467,13 +467,13 @@ BOOL CALLBACK CHyungzoDlg::HyungzoMainProc( HWND hDlg, UINT iMsg, WPARAM wParam,
 	return FALSE;
 }
 
-BOOL CALLBACK CHyungzoDlg::StatiCHyungzoUserProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHyungzoDlg::StatiCHyungzoUserProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHyungzoDlg->HyungzoUserProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHyungzoDlg::HyungzoUserProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHyungzoDlg::HyungzoUserProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -610,13 +610,13 @@ BOOL CALLBACK CHyungzoDlg::HyungzoUserProc( HWND hDlg, UINT iMsg, WPARAM wParam,
 	return FALSE;
 }
 
-BOOL CALLBACK CHyungzoDlg::StatiCHyungzoAnnouncementProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHyungzoDlg::StatiCHyungzoAnnouncementProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHyungzoDlg->HyungzoAnnouncementProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHyungzoDlg::HyungzoAnnouncementProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHyungzoDlg::HyungzoAnnouncementProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -664,13 +664,13 @@ BOOL CALLBACK CHyungzoDlg::HyungzoAnnouncementProc( HWND hDlg, UINT iMsg, WPARAM
 	return FALSE;
 }
 
-BOOL CALLBACK CHyungzoDlg::StatiCHyungzoPoliceProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHyungzoDlg::StatiCHyungzoPoliceProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHyungzoDlg->HyungzoPoliceProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHyungzoDlg::HyungzoPoliceProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHyungzoDlg::HyungzoPoliceProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

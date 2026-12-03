@@ -108,7 +108,7 @@ BOOL cltDevInHereMapChar::OnButtonRefresh(HWND hDlg)
 	return TRUE;
 }
 
-BOOL CALLBACK cltDevInHereMapChar::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltDevInHereMapChar::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch(iMsg)
 	{

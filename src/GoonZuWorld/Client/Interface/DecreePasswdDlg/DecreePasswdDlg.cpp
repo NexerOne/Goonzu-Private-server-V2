@@ -44,13 +44,13 @@ void CDecreePasswdDlg::Create(HINSTANCE hInst, HWND hParent,SI32 xsize,SI32 ysiz
 	m_siYsize = ysize ;
 }
 
-BOOL CALLBACK CDecreePasswdDlg::StatiCDecreePasswdProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CDecreePasswdDlg::StatiCDecreePasswdProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pDecreePassWdDlg->DecreePasswdProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CDecreePasswdDlg::DecreePasswdProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CDecreePasswdDlg::DecreePasswdProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

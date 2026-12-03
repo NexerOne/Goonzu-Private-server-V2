@@ -24,14 +24,14 @@ public:
 	CWennyOldMan();
 	virtual ~CWennyOldMan();
 
-	static BOOL CALLBACK	StaticWennyOldManProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			WennyOldManProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StaticWennyOldManProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			WennyOldManProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static BOOL CALLBACK	StaticWennyOldManUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			WennyOldManUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StaticWennyOldManUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			WennyOldManUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	
-	static BOOL CALLBACK	StaticWennyOldManPerformanceUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			WennyOldManPerformanceUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StaticWennyOldManPerformanceUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			WennyOldManPerformanceUpgradeItemProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void Create( HINSTANCE hInst, HWND hParent );
 	void Set();

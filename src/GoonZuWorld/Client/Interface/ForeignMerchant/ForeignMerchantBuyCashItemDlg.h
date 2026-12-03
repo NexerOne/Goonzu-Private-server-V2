@@ -20,8 +20,8 @@ public:
 	bool IsUserInventoryChanged();
 	void LoadUserInventory();
 	
-	static	BOOL CALLBACK StaticForeignMerchantBuyCashItemDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL CALLBACK ForeignMerchantBuyCashItemDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticForeignMerchantBuyCashItemDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR CALLBACK ForeignMerchantBuyCashItemDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	bool IsShow();
 	void Show();

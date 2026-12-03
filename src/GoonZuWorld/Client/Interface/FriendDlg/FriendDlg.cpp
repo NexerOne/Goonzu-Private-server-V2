@@ -60,14 +60,14 @@ void CFriendDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CFriendDlg::StaticFriendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CFriendDlg::StaticFriendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	pclclient->m_pFriendDlg->FriendDlgProc( hDlg, iMsg, wParam, lParam );
 	return FALSE;
 }
 
-BOOL CALLBACK CFriendDlg::FriendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CFriendDlg::FriendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 

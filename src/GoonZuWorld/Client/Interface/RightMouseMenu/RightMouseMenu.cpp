@@ -55,12 +55,12 @@ void CRightMouseMenu::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CRightMouseMenu::StaticRightMouseMenuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CRightMouseMenu::StaticRightMouseMenuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	return g_RightMouseMenu.RightMouseMenuDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CRightMouseMenu::RightMouseMenuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CRightMouseMenu::RightMouseMenuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	TRACKMOUSEEVENT tme;
 	HBITMAP hOldBitmap = NULL;

@@ -82,12 +82,12 @@ void CNotifyGetItemFromMonsterDlg::Create( HINSTANCE hInst, HWND hWnd, CRemember
 	return;
 }
 
-BOOL CALLBACK CNotifyGetItemFromMonsterDlg::StaticNotifyGetItemFromMonsterDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CNotifyGetItemFromMonsterDlg::StaticNotifyGetItemFromMonsterDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return g_NotifyGetItemFromMonsterDlg.NotifyGetItemFromMonsterDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CNotifyGetItemFromMonsterDlg::NotifyGetItemFromMonsterDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CNotifyGetItemFromMonsterDlg::NotifyGetItemFromMonsterDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch( iMsg )
 	{

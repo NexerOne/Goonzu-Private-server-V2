@@ -60,13 +60,13 @@ void cltHintDlgExplain::Show(TCHAR * szFileName)
 	ShowWindow(m_hDlg, SW_SHOW);
 }
 
-BOOL CALLBACK cltHintDlgExplain::HintDlgExplainStaticProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltHintDlgExplain::HintDlgExplainStaticProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient* pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHintDlg->HintDlgExplainProc(hDlg, iMsg, wParam, lParam);
 }
 
-BOOL CALLBACK cltHintDlgExplain::HintDlgExplainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltHintDlgExplain::HintDlgExplainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch(iMsg)
 	{

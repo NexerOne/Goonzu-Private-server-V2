@@ -109,12 +109,12 @@ void cltMapEdit::CreateNewMapTool()
 }
 
 
-BOOL CALLBACK cltMapEdit::StaticNewMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapEdit::StaticNewMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return ((cltMapEdit*)pclClient)->NewMapDlgProc(hDlg, iMsg, wParam, lParam);
 }
 
-BOOL CALLBACK cltMapEdit::NewMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltMapEdit::NewMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	
 	HWND hwnd;

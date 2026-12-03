@@ -112,12 +112,12 @@
 //    return CallWindowProc( m_OldEditProc, hWnd, msg, wParam, lParam );
 //}
 //
-//BOOL CALLBACK CChatDlg::StaticChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CChatDlg::StaticChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	return g_ChatDlg.ChatDlgProc( hDlg, iMsg, wParam, lParam );
 //}
 //
-//BOOL CALLBACK CChatDlg::ChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+//INT_PTR CALLBACK CChatDlg::ChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 //{
 //	switch( iMsg )
 //	{

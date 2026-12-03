@@ -25,7 +25,7 @@ public:
 	// 持失切
 	CDormancyInfo();
 	// 社瑚切
-	virtual ~CDormancyInfo(void);
+	~CDormancyInfo(void);
 
 	VOID	Set( CDormancyInfo	*pclDormancyInfo );
 

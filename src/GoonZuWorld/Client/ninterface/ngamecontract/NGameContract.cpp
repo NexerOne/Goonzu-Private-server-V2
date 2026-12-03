@@ -62,7 +62,7 @@ BOOL cltGameContract::CreateDlg(HINSTANCE hinst, HWND hwnd)
 	return 0;
 }
 
-BOOL CALLBACK cltGameContract::StaticDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltGameContract::StaticDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 
 	cltClient* pclclient = (cltClient*)pclClient;
@@ -70,7 +70,7 @@ BOOL CALLBACK cltGameContract::StaticDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam
 }
 
 
-BOOL CALLBACK cltGameContract::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltGameContract::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	SI32 id = 1;
 

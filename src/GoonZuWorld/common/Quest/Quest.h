@@ -1099,7 +1099,7 @@ public:
 	SI32 GetUniqueFromBit(SI32 questtype, SI32 bit);
 
 	
-	BOOL CALLBACK QuestDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK QuestDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	
 	// 퀘스트의 유니크와 비트를 연결한다.
 	bool ConnectBitWithUnique();

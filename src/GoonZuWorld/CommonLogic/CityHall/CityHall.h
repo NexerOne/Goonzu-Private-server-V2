@@ -149,8 +149,8 @@ public:
 	~cltCityHallMoneyExplain();
 
 	bool CreateDlg(HINSTANCE hinst, HWND hwnd);
-	static BOOL CALLBACK CityHallMoneyExplainStaticProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK CityHallMoneyExplainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK CityHallMoneyExplainStaticProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK CityHallMoneyExplainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	SI32 GetCityHallMoneyExplainType(TCHAR* pExplainType);
 	void ShowCityHallMoneyExplainHit(HWND hDlg, SI32 siExplainType);

@@ -17,8 +17,8 @@ public:
 	
 	void Create( HINSTANCE hInst, HWND hWnd );
 
-	static	BOOL CALLBACK StaticNotifyGetExpAndItem( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK NotifyGetExpAndItem( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticNotifyGetExpAndItem( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK NotifyGetExpAndItem( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 
 	void Show( cltItem *pclItem, SI32 Exp );
 	void Hide();

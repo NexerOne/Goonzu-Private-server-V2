@@ -1,7 +1,51 @@
 #include "SoundMgr.h"
 #include "SoundObj.h"
-
 #include "OggObj.h"
+
+#if defined(_SERVER) || defined(_WIN64)
+CSoundMgr::CSoundMgr()
+{
+	m_bEffectSoundOn = false;
+	m_bBackGroundSoundOn = false;
+	m_cSoundIndexLoop = 0;
+	m_cBackGroundSoundIndexLoop = 0;
+	m_pOggObjList = NULL;
+	m_pSoundObjList = NULL;
+	m_srEffSoundVolumeLate = 1.0f;
+	m_siBGMSoundVolume = BASE_BACKGROUND_SOUND_VOLUME;
+	m_hSrch = INVALID_HANDLE_VALUE;
+	ZeroMemory(&m_wfd, sizeof(m_wfd));
+	ZeroMemory(m_fListenerPos, sizeof(m_fListenerPos));
+	ZeroMemory(m_fListenerVelocity, sizeof(m_fListenerVelocity));
+	ZeroMemory(m_fListenerOrientation, sizeof(m_fListenerOrientation));
+	ZeroMemory(&m_SoundListCrit, sizeof(m_SoundListCrit));
+}
+CSoundMgr::~CSoundMgr() {}
+void CSoundMgr::Initialize() {}
+void CSoundMgr::Destroy() {}
+bool CSoundMgr::Create( HWND ) { return false; }
+bool CSoundMgr::SoundDeviceInitialize() { return false; }
+int  CSoundMgr::IncrementEnv() { return 0; }
+bool CSoundMgr::PlayFile( char*, bool, bool, float, float, bool ) { return false; }
+bool CSoundMgr::PlayBackGroundFile( char*, bool, bool ) { return false; }
+bool CSoundMgr::GetSoundVolume( char*, float* ) { return false; }
+bool CSoundMgr::GetBackGroundSoundVolume( char*, long* ) { return false; }
+char CSoundMgr::IsFileAlreadyExist( char* ) { return -1; }
+char CSoundMgr::IsBackGroundFileAlreadyExist( char* ) { return -1; }
+bool CSoundMgr::IsBackGroundFilePlaying() { return false; }
+void CSoundMgr::SoundStop( char ) {}
+void CSoundMgr::AllSoundStop() {}
+void CSoundMgr::BackGroundSoundStop() {}
+void CSoundMgr::EffectSoundOn( bool b ) { m_bEffectSoundOn = b; }
+void CSoundMgr::BackGroundSoundOn( bool b ) { m_bBackGroundSoundOn = b; }
+void CSoundMgr::SetSoundVolume( float v ) { m_srEffSoundVolumeLate = v; }
+void CSoundMgr::SetBackGroundSoundVolume( int v ) { m_siBGMSoundVolume = v; }
+#ifdef _DEBUG
+bool CSoundMgr::IsPlaying( int ) { return false; }
+void CSoundMgr::PrintAllFileName() {}
+#endif
+#else
+
 
 /*
 #ifdef AC3BACKGROUND
@@ -818,4 +862,5 @@ void CSoundMgr::PrintAllFileName()
 	}
 }
 
+#endif
 #endif

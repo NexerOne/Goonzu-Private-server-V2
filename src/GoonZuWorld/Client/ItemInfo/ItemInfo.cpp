@@ -151,7 +151,7 @@ void cltItemDetailInfo::ShowItemInfo(char* pStrname)
 	}
 }
 
-BOOL CALLBACK cltItemDetailInfo::StaticItemInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltItemDetailInfo::StaticItemInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient* pclclient = (cltClient*)pclClient;
 
@@ -181,7 +181,7 @@ LRESULT CALLBACK EditProc(HWND hWnd, UINT iMessage, WPARAM wParam, LPARAM lParam
 
 	return CallWindowProc(OldEditProc, hWnd, iMessage, wParam, lParam);
 }
-BOOL CALLBACK cltItemDetailInfo::ItemInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltItemDetailInfo::ItemInfoDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	static HWND hEdit;
 	static HWND hCombo;

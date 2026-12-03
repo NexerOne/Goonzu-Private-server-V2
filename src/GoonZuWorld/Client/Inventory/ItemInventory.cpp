@@ -739,7 +739,7 @@ void CItemInventory::LoadSummonInfo( HWND hDlg )
 
 LVBKIMAGE lv;		// 이 변수 계속 살아 있어야 되넹... 죽으면 리스트뷰 배경도 가라지뿌고... ㅡㅡ
 
-BOOL CALLBACK CItemInventory::ItemInventoryDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CItemInventory::ItemInventoryDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	INITCOMMONCONTROLSEX iccex;	
 	cltClient *pclclient = (cltClient *)pclClient;
@@ -2660,19 +2660,19 @@ void CItemInventory::MoveInventoryItem( HWND hDlg )
 }
 
 
-BOOL CALLBACK CItemInventory::StaticItemInventoryDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CItemInventory::StaticItemInventoryDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = ( cltClient *)pclClient;
 	return pclclient->m_pItemInventoryDlg->ItemInventoryDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CItemInventory::StaticNotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CItemInventory::StaticNotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = ( cltClient *)pclClient;
 	return pclclient->m_pItemInventoryDlg->NotifyMsgInputDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CItemInventory::NotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CItemInventory::NotifyMsgInputDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch ( iMsg )
 	{

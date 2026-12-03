@@ -21,8 +21,8 @@ public:
 
 	void Create(HINSTANCE hinst, HWND hwnd);
 
-	static BOOL CALLBACK HintDlgExplainStaticProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK HintDlgExplainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK HintDlgExplainStaticProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK HintDlgExplainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	SI32 GetExplainType(TCHAR* pExplainType);
 	void ShowExplainHint(HWND hDlg, SI32 siHintType);

@@ -120,12 +120,12 @@ void cltAutoHuntingManager::Hide()
 	ShowWindow(m_hDlg,SW_HIDE);
 }
 
-BOOL CALLBACK cltAutoHuntingManager::StaticAutoHuntingDlgMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltAutoHuntingManager::StaticAutoHuntingDlgMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	return pclClient->pclAutoHuntingManager->AutoHuntingDlgMsgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK cltAutoHuntingManager::AutoHuntingDlgMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltAutoHuntingManager::AutoHuntingDlgMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

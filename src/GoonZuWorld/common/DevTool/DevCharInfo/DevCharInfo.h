@@ -23,7 +23,7 @@ public:
 	cltDevCharInfo(cltCharManager* pclCM);
 	~cltDevCharInfo();
 
-	BOOL CALLBACK DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	SI32 GetCharUnique(){return CharUnique;}
 

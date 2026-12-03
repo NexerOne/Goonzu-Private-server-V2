@@ -66,13 +66,13 @@ void CIzoDlg::Create(HINSTANCE hInst, HWND hParent )
 	m_hWnd = hParent ;
 }
 
-BOOL CALLBACK CIzoDlg::StatiCIzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CIzoDlg::StatiCIzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pIzoDlg->IzoDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CIzoDlg::IzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CIzoDlg::IzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -395,13 +395,13 @@ BOOL CALLBACK CIzoDlg::IzoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM l
 	return FALSE;
 }
 
-BOOL CALLBACK CIzoDlg::StatiCIzoPriceValueProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CIzoDlg::StatiCIzoPriceValueProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pIzoDlg->IzoPriceValueProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CIzoDlg::IzoPriceValueProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CIzoDlg::IzoPriceValueProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -435,13 +435,13 @@ BOOL CALLBACK CIzoDlg::IzoPriceValueProc( HWND hDlg, UINT iMsg, WPARAM wParam, L
 	return FALSE;
 }
 
-BOOL CALLBACK CIzoDlg::StatiCIzoShipValueProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CIzoDlg::StatiCIzoShipValueProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pIzoDlg->IzoShipValueProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CIzoDlg::IzoShipValueProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CIzoDlg::IzoShipValueProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

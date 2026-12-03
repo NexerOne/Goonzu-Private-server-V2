@@ -55,13 +55,13 @@ void CVoteDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CVoteDlg::StaticVoteAdvertiseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CVoteDlg::StaticVoteAdvertiseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pVoteDlg->VoteAdvertiseDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CVoteDlg::VoteAdvertiseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CVoteDlg::VoteAdvertiseDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{
@@ -116,13 +116,13 @@ BOOL CALLBACK CVoteDlg::VoteAdvertiseDlgProc( HWND hDlg, UINT iMsg, WPARAM wPara
 	return FALSE;
 }
 
-BOOL CALLBACK CVoteDlg::StaticVoteDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CVoteDlg::StaticVoteDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pVoteDlg->VoteDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CVoteDlg::VoteDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CVoteDlg::VoteDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

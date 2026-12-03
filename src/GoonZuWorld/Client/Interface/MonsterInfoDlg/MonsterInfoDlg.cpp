@@ -54,12 +54,12 @@ void CMonsterInfoDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CMonsterInfoDlg::StaticMonsterInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMonsterInfoDlg::StaticMonsterInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	return g_MonsterInfoDlg.MonsterInfoDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CMonsterInfoDlg::MonsterInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMonsterInfoDlg::MonsterInfoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch ( iMsg )
 	{

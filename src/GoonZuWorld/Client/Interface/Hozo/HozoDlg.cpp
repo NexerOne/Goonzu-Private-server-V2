@@ -74,13 +74,13 @@ void CHozoDlg::Create(HINSTANCE hInst, HWND hParent )
 	m_hWnd = hParent ;
 }
 
-BOOL CALLBACK CHozoDlg::StatiCHozoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHozoDlg::StatiCHozoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHozoDlg->HozoDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHozoDlg::HozoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHozoDlg::HozoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -476,13 +476,13 @@ BOOL CALLBACK CHozoDlg::HozoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM
 	return FALSE;
 }
 
-BOOL CALLBACK CHozoDlg::StatiCHozoResidentProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHozoDlg::StatiCHozoResidentProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHozoDlg->HozoResidentProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHozoDlg::HozoResidentProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHozoDlg::HozoResidentProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -501,13 +501,13 @@ BOOL CALLBACK CHozoDlg::HozoResidentProc( HWND hDlg, UINT iMsg, WPARAM wParam, L
 	return FALSE;
 }
 
-BOOL CALLBACK CHozoDlg::StatiCHozoPrizeProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHozoDlg::StatiCHozoPrizeProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHozoDlg->HozoPrizeProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHozoDlg::HozoPrizeProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHozoDlg::HozoPrizeProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -526,13 +526,13 @@ BOOL CALLBACK CHozoDlg::HozoPrizeProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPAR
 	return FALSE;
 }
 
-BOOL CALLBACK CHozoDlg::StatiCHozoFixationProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHozoDlg::StatiCHozoFixationProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHozoDlg->HozoFixationProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHozoDlg::HozoFixationProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHozoDlg::HozoFixationProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -551,13 +551,13 @@ BOOL CALLBACK CHozoDlg::HozoFixationProc( HWND hDlg, UINT iMsg, WPARAM wParam, L
 	return FALSE;
 }
 
-BOOL CALLBACK CHozoDlg::StatiCHozoChangedNameListProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHozoDlg::StatiCHozoChangedNameListProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHozoDlg->HozoChangedNameListProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHozoDlg::HozoChangedNameListProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHozoDlg::HozoChangedNameListProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 
@@ -618,13 +618,13 @@ BOOL CALLBACK CHozoDlg::HozoChangedNameListProc( HWND hDlg, UINT iMsg, WPARAM wP
 	return FALSE;
 }
 
-BOOL CALLBACK CHozoDlg::StatiCHozoNewCharRateProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CHozoDlg::StatiCHozoNewCharRateProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pHozoDlg->HozoNewCharRateProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CHozoDlg::HozoNewCharRateProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CHozoDlg::HozoNewCharRateProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 

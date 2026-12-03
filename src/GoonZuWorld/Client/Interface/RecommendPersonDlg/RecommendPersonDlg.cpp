@@ -45,14 +45,14 @@ void CRecommendPersonDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CRecommendPersonDlg::StaticRecommendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CRecommendPersonDlg::StaticRecommendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	pclclient->m_pRecommendPersonDlg->RecommendDlgProc( hDlg, iMsg, wParam, lParam );
 	return FALSE;
 }
 
-BOOL CALLBACK CRecommendPersonDlg::RecommendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CRecommendPersonDlg::RecommendDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = ( cltClient* ) pclClient;
 

@@ -25,8 +25,8 @@ public:
 	void CreateDlg(SI32 charkind,SI32 charunique,char * txt1 , char * txt2 ,
 				   bool button1,bool button2,char * txt);
 
-	static BOOL CALLBACK	StatiCNPCMenuProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			NPCMenuProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCNPCMenuProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			NPCMenuProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	HWND GetHwnd(){return m_hDlg;}
 	void Close();

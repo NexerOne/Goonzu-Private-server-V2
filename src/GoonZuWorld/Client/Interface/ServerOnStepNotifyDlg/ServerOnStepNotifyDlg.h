@@ -16,8 +16,8 @@ public:
 
 	void Create( HINSTANCE hInst, HWND hWnd, SI16 GameMode, SI16 GameScreenMode, SI16 siServiceArea );
 	
-	static	BOOL CALLBACK StaticServerOnStepNotifyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
-	BOOL	CALLBACK ServerOnStepNotifyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	static	INT_PTR CALLBACK StaticServerOnStepNotifyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
+	INT_PTR	CALLBACK ServerOnStepNotifyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam );
 	
 	void	LoadSpr(SI32 siServiceArea);
 

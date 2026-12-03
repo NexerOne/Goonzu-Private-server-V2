@@ -84,15 +84,15 @@ public:
 	BOOL		IsSuccess(void);
 
 	int			m_siParamNo;
-	SQLINTEGER	m_siParamSize;
+	SQLLEN		m_siParamSize;
 
 	//protected:
 	SQLHDBC		m_hdbc;
 	SQLHSTMT	m_hstmt;
 	SQLHENV		m_henv;
 
-	SQLUINTEGER	m_siRowcount;
-	SQLINTEGER	m_siNTS, m_siZero, m_siNULL;
+	SQLULEN		m_siRowcount;
+	SQLLEN		m_siNTS, m_siZero, m_siNULL;
 	char		m_cConnectionString[1024];
 	//char		*m_pszQuery;
 	NTCHARString<MAX_QUERY_SIZE>	m_kQuery;
@@ -100,7 +100,7 @@ public:
 
 private:
 	RETCODE		m_retcode;
-	long		m_lbytes;
+	SQLLEN		m_lbytes;
 	BOOL		IsPooling;
 
 	RICHODBC_ERRORQUERY		m_pErrorQueryFunc;

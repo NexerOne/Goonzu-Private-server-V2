@@ -52,8 +52,8 @@ public:
 	static	LRESULT CALLBACK StaticRegistButtonSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	LRESULT CALLBACK RegistButtonSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static	BOOL CALLBACK StaticLoginClientDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL	CALLBACK LoginClientDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static	INT_PTR CALLBACK StaticLoginClientDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR	CALLBACK LoginClientDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	bool	GetExistLoginID();
 

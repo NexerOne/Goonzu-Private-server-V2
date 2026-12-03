@@ -78,13 +78,13 @@ void CFishingDlg::Create( HINSTANCE hInst, HWND hWnd )
 	return;
 }
 
-BOOL CALLBACK CFishingDlg::StaticFishingtDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CFishingDlg::StaticFishingtDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = ( cltClient *)pclClient;
 	return pclclient->m_pFishingDlg->FishingtDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CFishingDlg::FishingtDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CFishingDlg::FishingtDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

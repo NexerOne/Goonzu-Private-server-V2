@@ -113,12 +113,12 @@ void CServerOnStepNotifyDlg::LoadSpr(SI32 siServiceArea)
 	}
 }
 
-BOOL CALLBACK CServerOnStepNotifyDlg::StaticServerOnStepNotifyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CServerOnStepNotifyDlg::StaticServerOnStepNotifyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	return g_ServerOnStepNotifyDlg.ServerOnStepNotifyDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CServerOnStepNotifyDlg::ServerOnStepNotifyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CServerOnStepNotifyDlg::ServerOnStepNotifyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

@@ -101,25 +101,25 @@ BOOL CMuDangDlg::CreateTabDlg(HWND hDlg, SI32 page, SI32 dlg, DLGPROC proc)
 }
 
 
-BOOL CALLBACK CMuDangDlg::StaticMuDangDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMuDangDlg::StaticMuDangDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pMuDangDlg->MuDangDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CMuDangDlg::MuDangReviveStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMuDangDlg::MuDangReviveStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pMuDangDlg->MuDangDlgReviveProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CMuDangDlg::MuDangScrollStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMuDangDlg::MuDangScrollStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pMuDangDlg->MuDangDlgScrollProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CMuDangDlg::MuDangEvolveStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMuDangDlg::MuDangEvolveStaticProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pMuDangDlg->MuDangDlgEvolveProc( hDlg, iMsg, wParam, lParam );
@@ -127,7 +127,7 @@ BOOL CALLBACK CMuDangDlg::MuDangEvolveStaticProc( HWND hDlg, UINT iMsg, WPARAM w
 
 
 
-BOOL CALLBACK CMuDangDlg::MuDangDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMuDangDlg::MuDangDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	HWND hwnd = NULL;
 	
@@ -309,7 +309,7 @@ BOOL CALLBACK CMuDangDlg::MuDangDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LP
 	return FALSE;
 }
 
-BOOL CALLBACK CMuDangDlg::MuDangDlgReviveProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMuDangDlg::MuDangDlgReviveProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	HWND hwnd = NULL;
 	
@@ -367,7 +367,7 @@ BOOL CALLBACK CMuDangDlg::MuDangDlgReviveProc( HWND hDlg, UINT iMsg, WPARAM wPar
 }
 
 
-BOOL CALLBACK CMuDangDlg::MuDangDlgScrollProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMuDangDlg::MuDangDlgScrollProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	HWND hwnd = NULL;
 	
@@ -458,7 +458,7 @@ BOOL CALLBACK CMuDangDlg::MuDangDlgScrollProc( HWND hDlg, UINT iMsg, WPARAM wPar
 	return FALSE;
 }
 
-BOOL CALLBACK CMuDangDlg::MuDangDlgEvolveProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CMuDangDlg::MuDangDlgEvolveProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	HWND hwnd = NULL;
 	

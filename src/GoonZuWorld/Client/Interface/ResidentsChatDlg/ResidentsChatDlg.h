@@ -19,8 +19,8 @@ public:
 	static	LRESULT CALLBACK StaticEditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 	LRESULT CALLBACK EditSubProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
-	static	BOOL CALLBACK StaticResidentsChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL	CALLBACK ResidentsChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static	INT_PTR CALLBACK StaticResidentsChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR	CALLBACK ResidentsChatDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void	LoadData();
 

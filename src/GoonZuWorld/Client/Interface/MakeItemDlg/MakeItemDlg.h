@@ -27,8 +27,8 @@ public:
 
 	void					CreateDlg();
 
-	static BOOL CALLBACK	StaticMakeItemDlgMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			MakeItemDlgMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StaticMakeItemDlgMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			MakeItemDlgMsgDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void					Show();
 	void					Hide();

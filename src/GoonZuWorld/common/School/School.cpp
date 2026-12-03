@@ -312,7 +312,7 @@ BOOL cltSchoolManager::CreateDlg(HINSTANCE hinst, HWND hwnd)
 	return 0;
 }
 
-BOOL CALLBACK cltSchoolManager::StaticDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltSchoolManager::StaticDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 
 	return pclClient->pclSchoolManager->DlgProc(hDlg, iMsg, wParam, lParam);
@@ -345,7 +345,7 @@ void cltSchoolManager::ShowSchoolList()
 }
 
 
-BOOL CALLBACK cltSchoolManager::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK cltSchoolManager::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	SI32 i;
 	SI32 id = 1;

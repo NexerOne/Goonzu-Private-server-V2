@@ -125,13 +125,13 @@ void CTradeMerchantDish::LoadDish()
 	return;
 }
 
-BOOL CALLBACK CTradeMerchantDish::StaticTradeMerchantDishDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CTradeMerchantDish::StaticTradeMerchantDishDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = ( cltClient * )pclClient;
 	return pclclient->m_pTradeMerchantDish->TradeMerchantDishDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CTradeMerchantDish::TradeMerchantDishDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CTradeMerchantDish::TradeMerchantDishDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch ( iMsg )
 	{

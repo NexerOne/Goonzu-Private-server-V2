@@ -1289,7 +1289,7 @@ public:
 //----------------------------------------------------------------
 class cltGameMsgResponse_GetByungzoInfo{
 public:
-	CMinisterBase		MinisterBase;
+	CMinisterBaseWire	MinisterBase;
 	SI32				siVillageWarTime;	// 전쟁시간 
 
 	SI32				siSetTime;				// 전쟁설정시간
@@ -1314,7 +1314,7 @@ public:
 
 class cltGameMsgResponse_GetYezoInfo{
 public:
-	CMinisterBase		MinisterBase;
+	CMinisterBaseWire	MinisterBase;
 	SI32				siJapanSwordSolNum;	// 이도왜구 설정 수	KIND_JAPANSWORDSOL
 	SI32				siJapanGunSolNum;	// 조총왜구 설정 수	KIND_JAPANGUNSOL
 	SI32				siJapanCommanderNum;// 왜구장수 설정 수 KIND_JAPANCOMMANDER
@@ -1336,7 +1336,7 @@ public:
 
 class cltGameMsgResponse_GetHozoInfo{
 public:
-	CMinisterBase		MinisterBase;
+	CMinisterBaseWire	MinisterBase;
 	SI32				siResidentNum;	// 주민수 
 	SI32				siMaxShop;		// 마을 내 총 개인상점수
 
@@ -1382,7 +1382,7 @@ public:
 
 class cltGameMsgResponse_GetGoonzuInfo{
 public:
-	CMinisterBase		MinisterBase;
+	CMinisterBaseWire	MinisterBase;
 	
 	INT64				iTotalFinances;
 
@@ -1399,7 +1399,7 @@ public:
 
 class cltGameMsgResponse_GetIzoInfo{
 public:
-	CMinisterBase		MinisterBase;
+	CMinisterBaseWire	MinisterBase;
 
 	SI32				siPriceTime;	// 설정 시간
 
@@ -1442,7 +1442,7 @@ public:
 
 class cltGameMsgResponse_GetGongzoInfo{
 public:
-	CMinisterBase		MinisterBase;
+	CMinisterBaseWire	MinisterBase;
 
 	SI32				siPriceTime;
 	SI16				siLeftOverValue;
@@ -1467,7 +1467,7 @@ public:
 
 class cltGameMsgResponse_GetHyungzoInfo{
 public:
-	CMinisterBase		MinisterBase;
+	CMinisterBaseWire	MinisterBase;
 
 	SI16				siLimitStealNum;
 	SI16				siSuspectTime;

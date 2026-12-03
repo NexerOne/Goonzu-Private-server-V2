@@ -60,7 +60,7 @@ public:
 	~cltSmallMap();
 
 	
-	BOOL CALLBACK SMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK SMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	BOOL DrawSmallMap(HWND hDlg);
 

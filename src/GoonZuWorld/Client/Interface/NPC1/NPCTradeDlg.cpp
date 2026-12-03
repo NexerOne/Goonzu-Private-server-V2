@@ -67,13 +67,13 @@ void CNPCTradeDlg::Create( HINSTANCE hInst, HWND hWnd, cltPItemInfo *pPersonItem
 	LoadBuyCashItemInfo();
 }
 
-BOOL CALLBACK CNPCTradeDlg::StaticNPCTradeDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CNPCTradeDlg::StaticNPCTradeDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient *)pclClient;
 	return pclclient->m_pNPCTradeDlg->NPCTradeDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CNPCTradeDlg::NPCTradeDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CNPCTradeDlg::NPCTradeDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	switch( iMsg )

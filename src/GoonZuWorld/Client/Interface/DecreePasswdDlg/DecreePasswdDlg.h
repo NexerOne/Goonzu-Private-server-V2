@@ -21,8 +21,8 @@ public:
 	CDecreePasswdDlg();
 	virtual ~CDecreePasswdDlg();
 
-	static BOOL CALLBACK	StatiCDecreePasswdProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	BOOL CALLBACK			DecreePasswdProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	static INT_PTR CALLBACK	StatiCDecreePasswdProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
+	INT_PTR CALLBACK			DecreePasswdProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 
 	void Create( HINSTANCE hInst, HWND hParent,SI32 xsize,SI32 ysize );
 	BOOL Set(char * accountID , char * passwd);

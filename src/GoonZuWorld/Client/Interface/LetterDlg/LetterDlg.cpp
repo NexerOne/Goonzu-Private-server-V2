@@ -62,12 +62,12 @@ void CLetterDlg::Create( HWND hWnd, HINSTANCE hInst )
 	return;
 }
 
-BOOL CALLBACK CLetterDlg::StaticLetterDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CLetterDlg::StaticLetterDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	return g_LetterDlg.LetterDlgProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CLetterDlg::LetterDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CLetterDlg::LetterDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch ( iMsg )
 	{

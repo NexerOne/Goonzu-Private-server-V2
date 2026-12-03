@@ -117,7 +117,7 @@ unsigned __stdcall iocp_worker_completion( LPVOID param )
 	while( loop ) {
 
 
-		bSuccess = GetQueuedCompletionStatus( pClass->m_hIOCP, &dwIoSize, (LPDWORD)&pSession, (LPOVERLAPPED *)&pPerIoData, INFINITE );
+		bSuccess = GetQueuedCompletionStatus( pClass->m_hIOCP, &dwIoSize, (PULONG_PTR)&pSession, (LPOVERLAPPED *)&pPerIoData, INFINITE );
 		
 		if( !bSuccess ) {
 			dwError = GetLastError();
@@ -253,7 +253,7 @@ void ITZNetIOCP::_beginSession( ITZSession *pSession )
 
 	WSABUF	wsabuf;
 
-	HANDLE hiocp = CreateIoCompletionPort( (HANDLE) pSession->GetSocket(), m_hIOCP, (DWORD)pSession, 0 );
+	HANDLE hiocp = CreateIoCompletionPort( (HANDLE) pSession->GetSocket(), m_hIOCP, (ULONG_PTR)pSession, 0 );
 
 	if( hiocp == NULL ) {
 

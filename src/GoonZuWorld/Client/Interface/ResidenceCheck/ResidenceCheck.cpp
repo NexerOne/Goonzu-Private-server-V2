@@ -43,18 +43,18 @@ void CResidenceCheck::Create( HINSTANCE hInst, HWND hParent )
 	m_hResidenceCheck = CreateDialog( hInst, MAKEINTRESOURCE( IDD_DIALOG_RESIDENCE ), hParent, StatiCResidenceCheckProc );
 	m_hResidenceEdit = GetDlgItem(m_hResidenceCheck,IDC_EDIT_RESIDENCE);
 	SendMessage( m_hResidenceEdit, EM_LIMITTEXT, (WPARAM)7, 0 );
-	m_OldEditProc = (WNDPROC)SetWindowLong( m_hResidenceEdit, GWL_WNDPROC, (LONG)StaticEditSubProc);
+	m_OldEditProc = (WNDPROC)SetWindowLongPtr( m_hResidenceEdit, GWLP_WNDPROC, (LONG_PTR)StaticEditSubProc);
 
 	Hide();
 }
 
-BOOL CALLBACK CResidenceCheck::StatiCResidenceCheckProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK CResidenceCheck::StatiCResidenceCheckProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam)
 {
 	cltClient *pclclient = (cltClient*)pclClient;
 	return pclclient->m_pResidenceCheck->ResidenceCheckProc( hDlg, iMsg, wParam, lParam );
 }
 
-BOOL CALLBACK CResidenceCheck::ResidenceCheckProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
+INT_PTR CALLBACK CResidenceCheck::ResidenceCheckProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 {
 	switch( iMsg )
 	{

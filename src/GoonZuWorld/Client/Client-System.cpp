@@ -2183,18 +2183,22 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_GETBYUNGZOINFO(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_GetByungzoInfo* pclinfo = (cltGameMsgResponse_GetByungzoInfo*)pclMsg->cData;
 
-	if( m_pDialog[ NBYUNGZO_DLG ] )
-		((CNByungzoDlg*)m_pDialog[ NBYUNGZO_DLG ])->SetByungzo(&pclinfo->MinisterBase,pclinfo->siVillageWarTime, 
+	if( m_pDialog[ NBYUNGZO_DLG ] ) {
+		CMinisterBase tmpMinister;
+		((CNByungzoDlg*)m_pDialog[ NBYUNGZO_DLG ])->SetByungzo(ResolveMinisterBasePtr(&pclinfo->MinisterBase, tmpMinister),pclinfo->siVillageWarTime, 
 		pclinfo->siSetTime, pclinfo->siWarStartTime, pclinfo->siSetWarCount, pclinfo->siBlackArmyNum );
+	}
 }
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_GETGONGZOINFO(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_GetGongzoInfo* pclinfo = (cltGameMsgResponse_GetGongzoInfo*)pclMsg->cData;
 
-	if( m_pDialog[ NGONGZO_DLG ] )
-		((CNGongzoDlg*)m_pDialog[ NGONGZO_DLG ])->SetGongzo(&pclinfo->MinisterBase,pclinfo->siPriceTime,pclinfo->siLeftOverValue,
+	if( m_pDialog[ NGONGZO_DLG ] ) {
+		CMinisterBase tmpMinister;
+		((CNGongzoDlg*)m_pDialog[ NGONGZO_DLG ])->SetGongzo(ResolveMinisterBasePtr(&pclinfo->MinisterBase, tmpMinister),pclinfo->siPriceTime,pclinfo->siLeftOverValue,
 		&pclinfo->stGongzoMember, pclinfo->siLeftOverValue_Armor);
+	}
 
 }
 
@@ -2202,17 +2206,20 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_GETHYUNGZOINFO(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_GetHyungzoInfo* pclinfo = ( cltGameMsgResponse_GetHyungzoInfo*)pclMsg->cData;
 
-	if( m_pDialog[ NHYUNGZOBASE_DLG ] )
-		((CNHyungzoBaseDlg*)m_pDialog[ NHYUNGZOBASE_DLG ])->SetHyungzo(&pclinfo->MinisterBase,pclinfo->siLimitStealNum,pclinfo->siSuspectTime,
+	if( m_pDialog[ NHYUNGZOBASE_DLG ] ) {
+		CMinisterBase tmpMinister;
+		((CNHyungzoBaseDlg*)m_pDialog[ NHYUNGZOBASE_DLG ])->SetHyungzo(ResolveMinisterBasePtr(&pclinfo->MinisterBase, tmpMinister),pclinfo->siLimitStealNum,pclinfo->siSuspectTime,
 		pclinfo->siPrisonTime,pclinfo->siPrisonerPenalty,pclinfo->stHyungzoMember);
+	}
 }
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_GETHOZOINFO(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_GetHozoInfo* pclinfo = (cltGameMsgResponse_GetHozoInfo*)pclMsg->cData;
 
-	if( m_pDialog[ NHOZOBASE_DLG ] )
-		((CNHozoBaseDlg*)m_pDialog[ NHOZOBASE_DLG ])->SetHozoDlg( &pclinfo->MinisterBase,pclinfo->siResidentNum,
+	if( m_pDialog[ NHOZOBASE_DLG ] ) {
+		CMinisterBase tmpMinister;
+		((CNHozoBaseDlg*)m_pDialog[ NHOZOBASE_DLG ])->SetHozoDlg( ResolveMinisterBasePtr(&pclinfo->MinisterBase, tmpMinister),pclinfo->siResidentNum,
 		                                                          pclinfo->siMaxShop,
 		                                                          pclinfo->siTotalCharNum,
 																  pclinfo->siCalcTime,
@@ -2223,17 +2230,20 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_GETHOZOINFO(cltMsg* pclMsg, SI32 id)
 																  pclinfo->siBankruptcyVillageNumber, 
 																  pclinfo->siSetBankruptcyVillageDate,
 																  pclinfo->siTutorialVillageDivideend );
+	}
 }
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_GETIZOINFO(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_GetIzoInfo* pclinfo = (cltGameMsgResponse_GetIzoInfo*)pclMsg->cData;
 
-	if( m_pDialog[ NIZOBASE_DLG ] )
-		((CNIzoBaseDlg*)m_pDialog[ NIZOBASE_DLG ])->SetIzoBase(&pclinfo->MinisterBase,pclinfo->siPriceTime,pclinfo->siPriceInx,pclinfo->siPriceValue,
+	if( m_pDialog[ NIZOBASE_DLG ] ) {
+		CMinisterBase tmpMinister;
+		((CNIzoBaseDlg*)m_pDialog[ NIZOBASE_DLG ])->SetIzoBase(ResolveMinisterBasePtr(&pclinfo->MinisterBase, tmpMinister),pclinfo->siPriceTime,pclinfo->siPriceInx,pclinfo->siPriceValue,
 		pclinfo->siTotalMoney,pclinfo->siCalcTime,pclinfo->siTradeTax,pclinfo->siTradeLimitMoney,
 		pclinfo->bWorldTradeTax, pclinfo->siSpecialTaxRange, pclinfo->siSpecialTaxRate, pclinfo->siMarketDownRate,
 		pclinfo->siTinTin);
+	}
 
 }
 
@@ -2241,17 +2251,21 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_GETYEZOINFO(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_GetYezoInfo* pclinfo = (cltGameMsgResponse_GetYezoInfo*)pclMsg->cData;
 
-	if(m_pDialog[ NYEZOBASE_DLG ])
-		((CNYezoBaseDlg*)m_pDialog[ NYEZOBASE_DLG ])->SetYezoBase(&pclinfo->MinisterBase,pclinfo->siJapanSwordSolNum,pclinfo->siJapanGunSolNum,
+	if(m_pDialog[ NYEZOBASE_DLG ]) {
+		CMinisterBase tmpMinister;
+		((CNYezoBaseDlg*)m_pDialog[ NYEZOBASE_DLG ])->SetYezoBase(ResolveMinisterBasePtr(&pclinfo->MinisterBase, tmpMinister),pclinfo->siJapanSwordSolNum,pclinfo->siJapanGunSolNum,
 		pclinfo->siJapanCommanderNum,pclinfo->siJapanPorterNum,pclinfo->siWarVillageUnique);
+	}
 }
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_GETGOONZUINFO(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgResponse_GetGoonzuInfo* pclinfo = (cltGameMsgResponse_GetGoonzuInfo*)pclMsg->cData;
 
-	if(m_pDialog[ NGOONZU_DLG ])
-		((CNGoonzuDlg*)m_pDialog[ NGOONZU_DLG ])->SetGoonzu(&pclinfo->MinisterBase,pclinfo->iTotalFinances,pclinfo->siLiquidationVillageNumber);
+	if(m_pDialog[ NGOONZU_DLG ]) {
+		CMinisterBase tmpMinister;
+		((CNGoonzuDlg*)m_pDialog[ NGOONZU_DLG ])->SetGoonzu(ResolveMinisterBasePtr(&pclinfo->MinisterBase, tmpMinister),pclinfo->iTotalFinances,pclinfo->siLiquidationVillageNumber);
+	}
 }
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_GOONZU_GETBONUSTIME(cltMsg* pclMsg, SI32 id)
