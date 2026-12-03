@@ -1009,12 +1009,28 @@ bool CInterfaceFile::LoadFile( TCHAR *szFilename )
 			continue;
 		} 
 
+		// buf is TCHAR[4096]. A line longer than that, or a file with no final
+		// newline, used to walk straight off the end of this stack buffer, so a
+		// malformed .ddf crashed the client instead of being rejected.
+		if( bufPos >= (int)( sizeof( buf ) / sizeof( TCHAR ) ) - 1 )
+		{
+			CloseHandle( hFile );
+			return false;
+		}
+
 		buf[ bufPos++ ] = ch;
 	}
 
 
 	CloseHandle( hFile );
 
+	// Flush the last line when the file does not end with a newline; it used
+	// to be dropped silently.
+	if( bufPos > 0 )
+	{
+		buf[ bufPos ] = NULL;
+		ReadControlInfo( buf );
+	}
 
 	return true;
 }
@@ -1062,6 +1078,15 @@ void CInterfaceFile::ReadControlInfo( TCHAR *szText )
 
 			if( nCount == 0 ) 
 			{
+				// m_control is NFControl[100] and m_controlNum was incremented
+				// with no cap, so a .ddf with more than 100 rows wrote past
+				// the end of the array. Reject the extra row instead.
+				if( m_controlNum >= (int)( sizeof( m_control ) / sizeof( m_control[ 0 ] ) ) )
+				{
+					loop = false;
+					break;
+				}
+
 				m_control[ m_controlNum ].type = GetControlKind( buffer );
 			} 
 			else 
