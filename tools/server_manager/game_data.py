@@ -84,9 +84,10 @@ ARMOR_ELEMENT_CATEGORIES: set[str] = {
     "avatarring",
 }
 
+# ItemTypeSoulGuardE.txt is deliberately NOT excluded: it holds the guardian
+# (SoulGuard) summon items, which the collection list and the summon flow need.
 EXCLUDED_ITEM_FILES: set[str] = {
     "ItemTypeItemBoxE.txt",
-    "ItemTypeSoulGuardE.txt",
 }
 
 
