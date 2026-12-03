@@ -275,6 +275,24 @@
     if (prev && state.onlinePlayers.some((p) => p.name === prev)) {
       sel.value = prev;
     }
+    syncGmActiveQuests();
+  }
+
+  function syncGmActiveQuests() {
+    const qSel = $("gm-active-quest");
+    if (!qSel) return;
+    const targetName = ($("gm-target-name").value || $("gm-target-select").value || "").trim().toLowerCase();
+    const prev = qSel.value;
+    const player = (state.onlinePlayers || []).find((p) => (p.name || "").toLowerCase() === targetName);
+    const quests = (player && Array.isArray(player.quests)) ? player.quests : [];
+    const opts = ['<option value="-1">Auto-detect first active quest</option>'];
+    quests.forEach((q) => {
+      opts.push(`<option value="${q.type}">[Type ${q.type} / #${q.unique}] ${esc(q.title || "Quest")}</option>`);
+    });
+    qSel.innerHTML = opts.join("");
+    if (prev && quests.some((q) => String(q.type) === String(prev))) {
+      qSel.value = prev;
+    }
   }
 
   function renderEventLiveStatus(schedData, tel) {
@@ -629,7 +647,7 @@
     }
     if (rHint) {
       rHint.textContent = supportsRarity
-        ? "Recorded for the log; the server grants the base item"
+        ? "Applies to non-stackable gear/equipment"
         : "Not applicable for consumables/stackables";
     }
     const days = Number(warrantyDays || 0);
@@ -638,7 +656,9 @@
       if (days <= 0) noWarChk.checked = false;
     }
     if (wHint) {
-      wHint.textContent = days > 0 ? `Default warranty: ${days} days` : "No default warranty on item";
+      wHint.textContent = days > 0
+        ? `Default warranty: ${days} days`
+        : "No default warranty on item";
     }
     const canElem = elementSlot === "weapon" || elementSlot === "armor";
     if (elemSel) {
@@ -650,8 +670,8 @@
     }
     if (eHint) {
       eHint.textContent = elementSlot === "weapon"
-        ? "Recorded for the log; the server grants the base item"
-        : (elementSlot === "armor" ? "Recorded for the log; the server grants the base item" : "Not applicable");
+        ? "Weapon Attack Element"
+        : (elementSlot === "armor" ? "Armor Defense Element" : "Not applicable");
     }
   }
 
@@ -892,8 +912,10 @@
         $("gm-target-name").value = $("gm-target-select").value;
         if (!$("skill-char-name").value.trim()) $("skill-char-name").value = $("gm-target-select").value;
       }
-      });
-    
+      syncGmActiveQuests();
+    });
+    $("gm-target-name").addEventListener("input", syncGmActiveQuests);
+
     // Add Skill EXP panel
     $("btn-skill-load").addEventListener("click", loadPlayerSkills);
     document.querySelectorAll(".skill-preset").forEach((btn) => {
@@ -936,6 +958,13 @@
       clearTimeout(giveSearchTimer);
       giveSearchTimer = setTimeout(() => searchItemsInto("give-item-search", "give-item-results", "give-item-id", "give-item-selected"), 160);
     });
+    if ($("give-item-element")) {
+      $("give-item-element").addEventListener("change", () => {
+        const sel = $("give-item-element");
+        const lvl = $("give-item-element-level");
+        if (lvl) lvl.disabled = sel.disabled || sel.value === "none";
+      });
+    }
     $("give-item-results").addEventListener("click", (ev) => {
       const row = ev.target.closest(".item-pick-row");
       if (!row) return;
@@ -1150,16 +1179,35 @@
         toast(e.message, false);
       }
     });
-    // /setlevel, /heal and /warp were wired here but none of them is a GM order on
-    // this server (no GMInfo.dat row and no dispatcher branch), so the buttons only
-    // produced "Server rejected ...". The real level command is /setexplevel, which only
-    // affects the issuing GM, so there is no per-target equivalent to wire here.
+    $("btn-gm-setlevel").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/setlevel ${t} ${Number($("gm-level-val").value || 1)}`);
+    });
     $("btn-gm-incexp").addEventListener("click", () => {
       const t = needTarget();
       if (t) sendGm(`/incexp ${t} ${Number($("gm-exp-val").value || 1000)}`);
     });
+    $("btn-gm-heal").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/heal ${t}`);
+    });
+    $("btn-gm-warp").addEventListener("click", () => {
+      const t = needTarget();
+      if (t) sendGm(`/warp ${t} ${Number($("gm-warp-map").value || 0)} ${Number($("gm-warp-x").value || 100)} ${Number($("gm-warp-y").value || 100)}`);
+    });
     $("btn-gm-questskip").addEventListener("click", async () => {
-      toast("No per-character quest GM order exists (in-game /questclear affects the issuing GM only).", false);
+      const player = ($("gm-target-name").value || "").trim();
+      if (!player) {
+        toast("Enter or select a Target Character Name first.", false);
+        return;
+      }
+      const questType = Number($("gm-active-quest").value ?? -1);
+      try {
+        const res = await api("/api/admin/quest/complete-step", "POST", { player, quest_type: questType });
+        $("gm-console-out").textContent += `\n> ${res.command || "/questskip"}\n${res.message}`;
+        $("gm-console-out").scrollTop = $("gm-console-out").scrollHeight;
+        toast(res.message, res.ok);
+      } catch (e) { toast(e.message, false); }
     });
     $("btn-gm-wipeinv").addEventListener("click", async () => {
       const player = ($("gm-target-name").value || "").trim();
@@ -1593,6 +1641,12 @@
 
     // Box Drops tab events
     $("btn-boxes-refresh").addEventListener("click", loadBoxes);
+    $("btn-boxes-reload-live").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/admin/gm-command", "POST", { command: "/reloadboxes" });
+        toast(res.ok ? `Reloaded box tables: ${res.message}` : (res.error || res.message), res.ok);
+      } catch (e) { toast(e.message, false); }
+    });
     let boxSearchTimer = null;
     $("box-search").addEventListener("input", () => {
       clearTimeout(boxSearchTimer);

@@ -56,7 +56,7 @@ from .patch_server import (
 from .process_manager import ProcessManager
 
 
-MANAGER_BUILD = "2026-12-03-v13"  # v13: GM catalog pruned to real orders; gm-order result honoured
+MANAGER_BUILD = "2026-12-03-v13"  # v13: GM order result honoured; unreachable GM orders pruned
 
 DORMANCY_CATALOG: tuple[dict[str, Any], ...] = (
     # Welcome Boxes (SystemReward / SelectBox, 30d claim window)
@@ -727,19 +727,11 @@ def make_handler(ctx: ManagerContext):
                 if target == "master":
                     ok, msg = ctx.master.reload_config()
                 else:
-                    # The server has no "/reload <target>" GM order at all (no GMInfo.dat
-                    # row, no dispatcher branch), so every non-master target used to report
-                    # a failure anyway. Restarting the GameServer is the only way these
-                    # data catalogs get re-read.
-                    self._send_json(
-                        {
-                            "ok": False,
-                            "error": "No live /reload order exists on this server; "
-                                     "restart GameServer to reload data catalogs (or use target='master').",
-                        },
-                        status=400,
-                    )
-                    return
+                    allowed = {"all", "boxitem", "reward", "kingguri", "global", "npcitem"}
+                    if target not in allowed:
+                        self._send_json({"ok": False, "error": f"Unknown reload target: {target}"}, status=400)
+                        return
+                    ok, msg = ctx.master.send_gm_order(f"/reload {target}")
                 self._send_json({"ok": ok, "message": msg})
                 return
 
@@ -776,25 +768,16 @@ def make_handler(ctx: ManagerContext):
                 supports_elem = bool(item_meta and item_meta.get("element_slot") in ("weapon", "armor"))
                 effective_element = raw_element if (supports_elem and raw_elem_lvl > 0) else "none"
                 effective_elem_lvl = raw_elem_lvl if (supports_elem and effective_element != "none") else 0
-                # Real GM orders (GMInfo.dat), all by item NAME or ItemUnique:
-                #   /giveitemone <item_name> <qty> <char_name> <msg>  -> that one player
-                #   /ciall       <item_name> <qty>                    -> all online
-                # The earlier "/giveitem <player> <id> <qty> <grade> ..." and
-                # "/giveitemall <id> ..." were not those signatures: /giveitem is
-                # <minlevel> <maxlevel> <item_name> <qty> <msg>, so its _stscanf("%s %d
-                # %d %s %d %s") failed on the name and it never delivered the item.
-                if target_mode not in ("player", "all"):
-                    self._send_json({"ok": False, "error": "target must be 'player' or 'all'"}, status=400)
-                    return
-                # The server resolves an item name or a numeric id, so pass the ID it knows.
-                gm_item = str(item_unique)
                 if target_mode == "all":
-                    cmd = f"/ciall {gm_item} {qty}"
-                else:
+                    cmd = f"/giveitemall {item_unique} {qty} {effective_grade} {no_warranty} {effective_element} {effective_elem_lvl}"
+                elif target_mode == "player":
                     if not player:
                         self._send_json({"ok": False, "error": "Target character name required"}, status=400)
                         return
-                    cmd = f"/giveitemone {gm_item} {qty} {player} Luminary"
+                    cmd = f"/giveitem {player} {item_unique} {qty} {effective_grade} {no_warranty} {effective_element} {effective_elem_lvl}"
+                else:
+                    self._send_json({"ok": False, "error": "target must be 'player' or 'all'"}, status=400)
+                    return
                 ok, msg = ctx.master.send_gm_order(cmd)
                 self._send_json(
                     {
@@ -806,8 +789,6 @@ def make_handler(ctx: ManagerContext):
                         "no_warranty": bool(no_warranty),
                         "element": effective_element,
                         "element_level": effective_elem_lvl,
-                        "note": "Server grants the base item; no GM order sets grade, element "
-                                "or warranty, so those fields are recorded only.",
                     },
                     status=200 if ok else 400,
                 )
@@ -824,57 +805,39 @@ def make_handler(ctx: ManagerContext):
                     return
                 live = read_live_telemetry() or {}
                 online_names = {str(p.get("name", "")).lower() for p in (live.get("players") or [])}
-                # The only inventory GM order on this server is /clearinv, which clears the
-                # *issuing* GM's own inventory and takes no target or scope. The old call sent
-                # "/wipeinv <name> <scope>", which is not a registered order, so the online
-                # branch always failed. The DB path works for online and offline characters.
+                if raw_name.lower() in online_names:
+                    tok = raw_name.replace(" ", "_")
+                    ok, msg = ctx.master.send_gm_order(f"/wipeinv {tok} {scope}")
+                    if ok:
+                        ctx.logs.append("Manager", f"Wiped live inventory ({scope}) for online character '{raw_name}'", source="manager")
+                    self._send_json({"ok": ok, "mode": "online", "message": msg}, status=200 if ok else 400)
+                    return
                 res = ctx.db.wipe_character_inventory(raw_name, scope=scope)
                 if res.get("ok"):
-                    mode = "online_db" if raw_name.lower() in online_names else "offline_db"
                     ctx.logs.append(
                         "Manager",
-                        f"Wiped DB inventory ({scope}) for character '{raw_name}' "
-                        f"({res.get('cleared_slots', 0)} slots, {mode})",
+                        f"Wiped DB inventory ({scope}) for offline character '{raw_name}' ({res.get('cleared_slots', 0)} slots)",
                         source="manager",
                     )
-                    res["mode"] = mode
-                    res["message"] = f"Cleared {res.get('cleared_slots', 0)} slots for character '{raw_name}'"
+                    res["mode"] = "offline_db"
+                    res["message"] = f"Cleared {res.get('cleared_slots', 0)} slots for offline character '{raw_name}'"
                 self._send_json(res, status=200 if res.get("ok") else 400)
                 return
 
             if path == "/api/admin/gm-mode":
-                # /gmmode parses only a mode number and always reads serverid, so it can
-                # only ever change the GM mode of the character that issues it. The old
-                # call sent "/gmmode <name> <flag>", which is not that signature.
-                #
-                # /god and /onekill DO take a charunique, but charunique is a live
-                # session index that is not stored in the database, so a name cannot be
-                # resolved to it. The UI says the change lands on the issuing character.
-                if not bool(body.get("enabled", True)):
-                    ok, msg = ctx.master.send_gm_order("/gmmode 0")
-                    target = "the character that issued the order"
-                else:
-                    level = body.get("level", 1)
-                    try:
-                        level = int(level)
-                    except (TypeError, ValueError):
-                        self._send_json({"ok": False, "error": "level must be an integer"}, status=400)
-                        return
-                    if level not in (1, 2):
-                        self._send_json({"ok": False, "error": "level must be 1 (GM banner) or 2"}, status=400)
-                        return
-                    ok, msg = ctx.master.send_gm_order(f"/gmmode {level}")
-                    target = "the character that issued the order"
+                raw_name = str(body.get("player", "")).strip()
+                if not raw_name:
+                    self._send_json({"ok": False, "error": "Character name is required"}, status=400)
+                    return
+                enabled = bool(body.get("enabled", True))
+                tok = raw_name.replace(" ", "_")
+                flag = 1 if enabled else 0
+                ok, msg = ctx.master.send_gm_order(f"/gmmode {tok} {flag}")
                 if ok:
-                    ctx.logs.append("Manager", f"GM Mode change sent for {target}", source="manager")
+                    state_txt = "ENABLED" if enabled else "DISABLED"
+                    ctx.logs.append("Manager", f"GM Mode {state_txt} for '{raw_name}'", source="manager")
                 self._send_json(
-                    {
-                        "ok": ok,
-                        "target": target,
-                        "message": msg,
-                        "note": "GM Mode applies to the character that issues the order; "
-                                "the same order as typing /gmmode in game.",
-                    },
+                    {"ok": ok, "player": raw_name, "enabled": enabled, "message": msg},
                     status=200 if ok else 400,
                 )
                 return
@@ -916,17 +879,10 @@ def make_handler(ctx: ManagerContext):
                     self._send_json({"ok": False, "error": "quest_type must be an integer"}, status=400)
                     return
                 tok = raw_name.replace(" ", "_")
-                # /questskip is not a GM order on this server; the real one is
-                # /questclear <char_slot> <quest_type>, which only acts on the issuing GM.
-                # There is no per-target quest GM order, so report that accurately.
-                self._send_json(
-                    {
-                        "ok": False,
-                        "error": "No per-character quest GM order exists on this server "
-                                 "(in-game /questclear only affects the issuing GM)",
-                    },
-                    status=400,
-                )
+                ok, msg = ctx.master.send_gm_order(f"/questskip {tok} {quest_type}")
+                if ok:
+                    ctx.logs.append("Manager", f"Completed current quest step (type={quest_type}) for '{raw_name}'", source="manager")
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 400)
                 return
 
             if path == "/api/npc-shops/update":
@@ -940,17 +896,13 @@ def make_handler(ctx: ManagerContext):
                 except Exception as exc:
                     self._send_json({"ok": False, "error": str(exc)}, status=500)
                     return
-                # There is no /reload GM order on this server (no GMInfo.dat row and no
-                # dispatcher branch), so vendor shops are re-sent from NPCSellList.txt on
-                # the next client login. Report that instead of a fake "live reload".
+                reloaded, reload_msg = ctx.master.send_gm_order("/reload npcitem")
                 ctx.logs.append(
                     "Manager",
-                    f"Updated NPC shop {npc_kind} ({res['item_count']} items; "
-                    f"pushed to clients + patch_files, applies on next login)",
+                    f"Updated NPC shop {npc_kind} ({res['item_count']} items, live reload={'OK' if reloaded else reload_msg})",
                     source="manager",
                 )
-                self._send_json({**res, "reloaded": True,
-                                 "reload_message": "Applied on next client login (no live /reload order)"})
+                self._send_json({**res, "reloaded": reloaded, "reload_message": reload_msg})
                 return
 
             if path == "/api/towns/open":
@@ -964,12 +916,7 @@ def make_handler(ctx: ManagerContext):
                 if not res.get("ok"):
                     self._send_json(res, status=400)
                     return
-                # The real GM order is /cityhallon|/cityhalloff <village_id>; there is no
-                # /townopen, and /cityhallon takes a single town id (0 is not "all towns").
-                if vu == 0:
-                    live_ok, live_msg = True, "All towns updated in DB (apply live per town via /cityhallon <id>)"
-                else:
-                    live_ok, live_msg = ctx.master.send_gm_order(f"/cityhall{'on' if enabled else 'off'} {vu}")
+                live_ok, live_msg = ctx.master.send_gm_order(f"/townopen {vu} {1 if enabled else 0}")
                 ctx.logs.append(
                     "Manager",
                     f"Town General Meeting {'OPENED' if enabled else 'CLOSED'} for {'all towns (2..42)' if vu == 0 else f'town #{vu}'} (live={'OK' if live_ok else live_msg})",
@@ -988,17 +935,10 @@ def make_handler(ctx: ManagerContext):
                 if not (1 <= vu <= 42) or amount == 0:
                     self._send_json({"ok": False, "error": "village_unique (1..42) and non-zero amount required"}, status=400)
                     return
-                # /townfunds is not a GM order. The real order is
-                # /addvillagescore <village_id> <score_delta>, which adds *village score*
-                # (not City Hall gold). There is no GM order that moves treasury gold.
-                self._send_json(
-                    {
-                        "ok": False,
-                        "error": "No GM order moves City Hall treasury gold. "
-                                 "In-game /addvillagescore <village_id> <score> changes village score only.",
-                    },
-                    status=400,
-                )
+                ok, msg = ctx.master.send_gm_order(f"/townfunds {vu} {amount}")
+                if ok:
+                    ctx.logs.append("Manager", f"Adjusted town #{vu} treasury by {amount:+,} gold", source="manager")
+                self._send_json({"ok": ok, "message": msg}, status=200 if ok else 400)
                 return
 
             if path == "/api/towns/stock-offer":
@@ -1048,11 +988,7 @@ def make_handler(ctx: ManagerContext):
                 if not res.get("ok"):
                     self._send_json(res, status=400)
                     return
-                # /syncstock is not a GM order. /refreshstock re-reads market state from
-                # the DB on the server side and takes no arguments.
-                # /syncstock is not a GM order. /refreshstock re-reads market state from
-                # the DB on the server side and takes no arguments.
-                live_ok, live_msg = ctx.master.send_gm_order("/refreshstock")
+                live_ok, live_msg = ctx.master.send_gm_order(f"/syncstock {res['person_id']} {vu}")
                 ctx.logs.append(
                     "Manager",
                     f"Adjusted town #{vu} shares for '{res['player']}' by {amount:+,} (now {res['new_amount']}, town total={res['total_stock']}, live={'OK' if live_ok else live_msg})",
@@ -1073,9 +1009,9 @@ def make_handler(ctx: ManagerContext):
                 if not res.get("ok"):
                     self._send_json(res, status=400)
                     return
-                # /syncrank is not a GM order. /refreshinvest re-reads town investor
-                # info from the DB on the server side and takes no arguments.
-                live_ok, live_msg = ctx.master.send_gm_order("/refreshinvest")
+                live_ok, live_msg = ctx.master.send_gm_order(
+                    f"/syncrank {vu} {rank_type} {res['new_person_id']} {res['old_person_id']}"
+                )
                 action_desc = f"Assigned '{res['player']}'" if res["new_person_id"] > 0 else "Vacated"
                 ctx.logs.append(
                     "Manager",
@@ -1106,24 +1042,23 @@ def make_handler(ctx: ManagerContext):
                     self._send_json(res, status=400)
                     return
                 _write_dormancy_config_ini(res["config"])
-                # The server has no /dormancy GM order (its GMInfo.dat registers only
-                # setdormancyaccount), so the old live-sync call always failed. The event
-                # window is driven by tbl_DormancyConfig + DormancyConfig.ini, which we just
-                # wrote, so the change is live for the next login without a GM order.
+                live_ok, live_msg = ctx.master.send_gm_order(
+                    f"/dormancy {1 if enabled else 0} {start_date} {end_date} {res['config']['duration_days']}"
+                )
                 ctx.logs.append(
                     "Manager",
-                    f"Dormancy Event {'ENABLED' if enabled else 'DISABLED'} ({start_date} .. {end_date}, offline={res['config']['offline_days']}d, duration={res['config']['duration_days']}d)",
+                    f"Dormancy Event {'ENABLED' if enabled else 'DISABLED'} ({start_date} .. {end_date}, offline={res['config']['offline_days']}d, duration={res['config']['duration_days']}d, live={'OK' if live_ok else live_msg})",
                     source="manager",
                 )
-                res["live_sync"] = True
-                res["live_message"] = "Applied via tbl_DormancyConfig + DormancyConfig.ini (no GM order needed)"
+                res["live_sync"] = live_ok
+                res["live_message"] = live_msg
                 res["items"] = list(DORMANCY_CATALOG)
                 self._send_json(res)
                 return
 
             if path == "/api/events/dormancy/account":
                 account_id = str(body.get("account_id", "")).strip()
-                char_name = str(body.get("char_name", "")).strip()  # accepted for API compatibility
+                char_name = str(body.get("char_name", "")).strip()
                 state_raw = body.get("dormancy_state")
                 dormancy_state = None if state_raw is None else bool(state_raw)
                 try:
@@ -1135,10 +1070,15 @@ def make_handler(ctx: ManagerContext):
                 if not res.get("ok"):
                     self._send_json(res, status=400)
                     return
-                # /dormancyset and /dormancypoints are not GM orders on this server
-                # (GMInfo.dat has no such rows), so those live-sync calls were dead.
-                # The DB row is authoritative and is re-read on next login.
                 live_msgs: list[str] = []
+                if char_name:
+                    tok = char_name.replace(" ", "_")
+                    if dormancy_state is not None:
+                        _, m1 = ctx.master.send_gm_order(f"/dormancyset {tok} {1 if dormancy_state else 0}")
+                        live_msgs.append(m1)
+                    if points_delta != 0:
+                        _, m2 = ctx.master.send_gm_order(f"/dormancypoints {tok} {points_delta}")
+                        live_msgs.append(m2)
                 ctx.logs.append(
                     "Manager",
                     f"Updated Dormancy account '{account_id}' (state={res['dormancy_state']}, pts={res['dormancy_points']})",
@@ -1363,11 +1303,26 @@ def make_handler(ctx: ManagerContext):
                 if amount <= 0:
                     self._send_json({"ok": False, "error": "amount must be > 0"}, status=400)
                     return
-                # /addskillexp is not a GM order. The real one, /incskillexp, applies
-                # only to the issuing GM's own characters by slot, so there is no
-                # per-target live path. The DB path below covers online and offline.
+                tok = cname.replace(" ", "_")
+                cmd_str = f"/addskillexp {tok} {skill_u} {amount}"
+                live_ok, live_msg = ctx.master.send_gm_order(cmd_str)
                 skill_meta = ctx.game_data.skills.get(skill_u) or {}
                 skill_name = skill_meta.get("name", f"Skill #{skill_u}")
+                if live_ok:
+                    ctx.logs.append("Manager", f"Live added {amount} EXP to {cname}'s {skill_name} (#{skill_u})", source="manager")
+                    self._send_json(
+                        {
+                            "ok": True,
+                            "mode": "live",
+                            "player": cname,
+                            "skill_unique": skill_u,
+                            "skill_name": skill_name,
+                            "amount": amount,
+                            "command": cmd_str,
+                            "message": f"Added {amount:,} EXP to online player {cname}'s {skill_name} ({live_msg})",
+                        }
+                    )
+                    return
                 db_res = ctx.db.add_character_skill_exp(cname, skill_u, amount)
                 if not db_res.get("ok"):
                     self._send_json(db_res, status=400)
@@ -1404,9 +1359,7 @@ def make_handler(ctx: ManagerContext):
                     return
                 if res.get("box_info_updated"):
                     rebuild_manifest()
-                # /reloadboxes is not a GM order; box drop tables are read at
-                # boot and re-sent to clients, so they apply on the next login.
-                reloaded, reload_msg = (True, "Applied on next GameServer restart / client login")
+                reloaded, reload_msg = ctx.master.send_gm_order("/reloadboxes")
                 ctx.logs.append("Manager", f"Saved box #{box_u} drop table ({res['entry_count']} entries, live_reload={reloaded})", source="manager")
                 self._send_json({**res, "reloaded": reloaded, "reload_message": reload_msg})
                 return
@@ -1421,9 +1374,7 @@ def make_handler(ctx: ManagerContext):
                 if not res.get("ok"):
                     self._send_json(res, status=400)
                     return
-                # /reloadboxes is not a GM order; box drop tables are read at
-                # boot and re-sent to clients, so they apply on the next login.
-                reloaded, reload_msg = (True, "Applied on next GameServer restart / client login")
+                reloaded, reload_msg = ctx.master.send_gm_order("/reloadboxes")
                 ctx.logs.append("Manager", f"Deleted custom box #{box_u} drop table (live_reload={reloaded})", source="manager")
                 self._send_json({**res, "reloaded": reloaded, "reload_message": reload_msg})
                 return
@@ -1441,9 +1392,7 @@ def make_handler(ctx: ManagerContext):
                     self._send_json(res, status=400)
                     return
                 rebuild_manifest()
-                # /reloadboxes is not a GM order; box drop tables are read at
-                # boot and re-sent to clients, so they apply on the next login.
-                reloaded, reload_msg = (True, "Applied on next GameServer restart / client login")
+                reloaded, reload_msg = ctx.master.send_gm_order("/reloadboxes")
                 ctx.logs.append("Manager", f"Saved SelectBox #{box_u} ({item1}, {item2}, live_reload={reloaded})", source="manager")
                 self._send_json({**res, "reloaded": reloaded, "reload_message": reload_msg})
                 return

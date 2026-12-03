@@ -491,18 +491,17 @@ class HttpServerSmokeTests(unittest.TestCase):
     def test_dormancy_ini_and_gm_catalog_entries(self) -> None:
         self.assertEqual(len(DORMANCY_CATALOG), 22)
         cmds = {c["command"] for c in GM_COMMANDS}
-        # Only commands that exist as real GM orders on the server and act on a target.
-        # /townopen, /dormancy, /syncrank, /syncstock, /collection, /title,
-        # /reloadboxes and /addskillexp were never implemented server-side.
-        for req in ("/cityhallon", "/cityhalloff", "/gm", "/gmmode",
-                    "/restoreorgans", "/organs", "/refreshstock", "/refreshinvest",
-                    "/setStockoffer", "/endStockoffer", "/lotterystock",
-                    "/clearinv", "/questclear", "/incskillexp", "/addvillagescore"):
+        # Every catalog command must be served by one of the two server dispatchers:
+        # cltServer::GMOrder() (Server.cpp) or the older OperateGameMasterOrder()
+        # (Server-GameMaster.cpp). In-game chat now tries GMOrder() first.
+        for req in ("/reload boxitem", "/giveitem", "/giveitemall", "/reloadboxes",
+                    "/townopen", "/townfunds", "/stockoffer", "/syncstock",
+                    "/syncrank", "/wipeinv", "/questskip", "/setlevel", "/heal",
+                    "/warp", "/addskillexp", "/dormancy", "/gmmode",
+                    "/restoreorgans", "/organs", "/gm"):
             self.assertIn(req, cmds)
-        for gone in ("/townopen", "/dormancy", "/syncrank", "/syncstock",
-                     "/collection", "/title", "/reloadboxes", "/addskillexp",
-                     "/wipeinv", "/questskip", "/townfunds", "/setlevel",
-                     "/heal", "/warp", "/giveitemall"):
+        # These three exist in neither dispatcher and were removed.
+        for gone in ("/collection", "/title", "/reload_master"):
             self.assertNotIn(gone, cmds)
         self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-03-v13")
 
