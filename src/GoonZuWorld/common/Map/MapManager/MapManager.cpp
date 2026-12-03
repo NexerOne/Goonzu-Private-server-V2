@@ -591,9 +591,23 @@ cltMapCommon* cltMapManager::Load(SI32 mapindex, SI32 mapunique, TCHAR* filename
 		return pclMap;
 	}
 
-	fread(&MH, sizeof(cltMapHeader), 1, fp);
+	if( fread(&MH, sizeof(cltMapHeader), 1, fp) != 1 )
+	{
+		fclose(fp);
+		return pclMap;
+	}
 
 	fclose(fp);
+
+	// MapXsize/MapYsize come straight out of the .map file and sized every
+	// map buffer as (short * short). An out-of-range value made that product
+	// overflow or wrap, so a corrupt or truncated .map could under-allocate the
+	// map and then read past it. Real maps are 24..800 per axis.
+	if( MH.MapXsize < MIN_MAP_SIZE || MH.MapXsize > MAX_MAP_SIZE ||
+		MH.MapYsize < MIN_MAP_SIZE || MH.MapYsize > MAX_MAP_SIZE )
+	{
+		return pclMap;
+	}
 
 	// 지도를 초기화한한다. 
 	if(GameMode == GAMEMODE_SERVER)

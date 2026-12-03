@@ -217,11 +217,16 @@ void cltMapCommon::AllocMap(SHORT xsize, SHORT ysize)
 
 	YOff = new SI32[ MH.MapYsize ];
 
-	pIDMap = new short[ xsize * ysize ];
-	if( pIDMap ) ZeroMemory(pIDMap, sizeof(short) * xsize * ysize );
+	// xsize and ysize are SHORT, so "xsize * ysize" was an int product that
+	// could overflow; widen to size_t before multiplying to size every buffer
+	// (and the matching ZeroMemory) consistently.
+	size_t cellCount = (size_t)xsize * (size_t)ysize;
 
-	pCollMap = new short[ xsize * ysize ];
-	if( pCollMap ) ZeroMemory(pCollMap, sizeof(short) * xsize * ysize );
+	pIDMap = new short[ cellCount ];
+	if( pIDMap ) ZeroMemory(pIDMap, sizeof(short) * cellCount );
+
+	pCollMap = new short[ cellCount ];
+	if( pCollMap ) ZeroMemory(pCollMap, sizeof(short) * cellCount );
 
 	for( i = 0;i < MAX_MAP_LAYER; ++i )
 	{
@@ -229,14 +234,14 @@ void cltMapCommon::AllocMap(SHORT xsize, SHORT ysize)
 	}
 		
 
-	pFieldObjectMap = new DWORD[ xsize * ysize ];
-	if( pFieldObjectMap ) ZeroMemory( pFieldObjectMap, sizeof(DWORD) * xsize * ysize );
+	pFieldObjectMap = new DWORD[ cellCount ];
+	if( pFieldObjectMap ) ZeroMemory( pFieldObjectMap, sizeof(DWORD) * cellCount );
 
-	pFieldObjectMapPara = new DWORD[xsize * ysize];
-	if( pFieldObjectMapPara ) ZeroMemory( pFieldObjectMapPara, sizeof(DWORD) * xsize * ysize );
+	pFieldObjectMapPara = new DWORD[cellCount];
+	if( pFieldObjectMapPara ) ZeroMemory( pFieldObjectMapPara, sizeof(DWORD) * cellCount );
 
-	pclItemMap			= new cltItemMapInfo[xsize*ysize];
-	if(pclItemMap)ZeroMemory(pclItemMap, sizeof(cltItemMapInfo)*xsize*ysize);
+	pclItemMap			= new cltItemMapInfo[cellCount];
+	if(pclItemMap)ZeroMemory(pclItemMap, sizeof(cltItemMapInfo)*cellCount);
 
 
 }

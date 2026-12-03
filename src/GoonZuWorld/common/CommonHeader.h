@@ -72,6 +72,9 @@ class cGMClient;
 
 #define MAX_GUILD_LEVEL						100			// 길드 레벨의 단계. 
 #define MAX_GUILD_POINT						2000000000	// GP/BP upper bound; keeps SI32 from wrapping negative
+// Map dimensions come from the .map header; real maps are 24..800 per axis.
+#define MIN_MAP_SIZE							24
+#define MAX_MAP_SIZE							800
 #define MAX_FAME_LEVEL						100			// 명성등급의 단계.
 
 #define MAX_MACROACTION_SAMENAME_COUNT		1000		// 매크로 액션을 받을때 최대 1000개 까지 동일 케릭 네임으로 파일을 저장 할수 있다 .
