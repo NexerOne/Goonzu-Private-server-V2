@@ -55,6 +55,13 @@ bool UnifiedServerRuntime::Start() {
         return false;
     }
 
+    if (cfg_.in_process_gamedb) {
+        dbBus_ = std::make_unique<InProcessDBBus>();
+        dbBus_->Start(cfg_);
+    } else {
+        dbBus_.reset();
+    }
+
     frontGateway_.StartGateway(cfg_, &authService_);
 
     adminServer_.Start(
@@ -65,8 +72,9 @@ bool UnifiedServerRuntime::Start() {
         shutdownFn_);
 
     started_ = true;
-    printf("[UnifiedServer] Core started (world_id=%u, front=:%u, game=:%u, admin=%s:%u)\n",
-           cfg_.world_id, cfg_.front_port, cfg_.game_port, cfg_.admin_bind.c_str(), cfg_.admin_port);
+    printf("[UnifiedServer] Core started (world_id=%u, front=:%u, game=:%u, inproc_db=%s, admin=%s:%u)\n",
+           cfg_.world_id, cfg_.front_port, cfg_.game_port, cfg_.in_process_gamedb ? "true" : "false",
+           cfg_.admin_bind.c_str(), cfg_.admin_port);
     return true;
 }
 
@@ -78,6 +86,10 @@ void UnifiedServerRuntime::Stop() {
     adminServer_.Stop();
     frontGateway_.StopGateway();
     authService_.Stop();
+    if (dbBus_) {
+        dbBus_->Stop();
+        dbBus_.reset();
+    }
 
     std::lock_guard<std::mutex> lk(gmAuthMutex_);
     gmAuthReplies_.clear();
@@ -113,6 +125,13 @@ void UnifiedServerRuntime::UpdateMetrics(const LiveMetricsSnapshot& snap, const 
     enriched.maintenance_state = maintenanceState_.load();
     enriched.front_gateway_ok = true;
     enriched.auth_db_ok = authService_.IsDbHealthy();
+    enriched.in_process_gamedb = (dbBus_ != nullptr);
+    if (dbBus_) {
+        enriched.game_db_ok = dbBus_->IsHealthy();
+        enriched.db_queue_depth = dbBus_->GetTotalQueueDepth();
+        enriched.db_requests_total = dbBus_->GetTotalRequests();
+        enriched.db_responses_total = dbBus_->GetTotalResponses();
+    }
     enriched.front_sessions = frontGateway_.GetActiveSessionCount();
     enriched.pending_auth_tickets = authService_.GetPendingTicketCount();
 

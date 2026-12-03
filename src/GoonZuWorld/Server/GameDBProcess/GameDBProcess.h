@@ -15,6 +15,8 @@
 #include "ITZNetIOCP.h"
 #include "ITZPerson.h"
 
+namespace Unified { class InProcessDBBus; }
+
 enum LOGCOMMAND_TYPE
 {
 	LOGCOMMAND_TYPE_LOGIN			= 1,
@@ -857,6 +859,7 @@ public:
 
 public:
 	void			Init( TCHAR *ip, UI16 usPort );
+	void			InitInProcess( Unified::InProcessDBBus *pBus );
 	void			Run();
 
 	bool			SendMsg(sPacketHeader *pPacket);
@@ -867,6 +870,7 @@ public:
 	SI32			m_siWorkSlot;
 
 private:
+	Unified::InProcessDBBus*		m_pInProcBus;
 	ITZSessionFactory< cGameDB >	m_sf;										// 技记 蒲配府
 	ITZSessionManager				m_sm;										// 技记 概聪历
 	ITZNetIOCP						m_iocp;										// IOCP 

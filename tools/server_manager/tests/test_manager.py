@@ -123,8 +123,8 @@ class Win32ProcTests(unittest.TestCase):
 
 class ConfigParserTests(unittest.TestCase):
     def test_runtime_configs_parsed(self) -> None:
-        self.assertEqual(len(SERVICE_SPECS), 2)
-        self.assertEqual([s.name for s in SERVICE_SPECS], ["GameDBManager", "GameServer"])
+        self.assertEqual(len(SERVICE_SPECS), 1)
+        self.assertEqual([s.name for s in SERVICE_SPECS], ["GameServer"])
         si = parse_serverinfo(CONFIG_FILES["serverinfo"])
         master = si["sections"]["masterserver"]
         self.assertRegex(master["PublicIP"], r"^\d+\.\d+\.\d+\.\d+$")
@@ -493,7 +493,7 @@ class HttpServerSmokeTests(unittest.TestCase):
         cmds = {c["command"] for c in GM_COMMANDS}
         for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock", "/gm", "/gmmode", "/restoreorgans", "/organs", "/collection", "/title", "/reloadboxes", "/addskillexp"):
             self.assertIn(req, cmds)
-        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-03-v11")
+        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-03-v12")
 
         orig_runtime = mgr_server.RUNTIME_DIR
         with tempfile.TemporaryDirectory() as td:
@@ -764,6 +764,7 @@ class UnifiedAdminApiTests(unittest.TestCase):
             ucfg = ensure_unified_config(cfg_path)
             self.assertTrue(cfg_path.is_file())
             self.assertTrue(ucfg["enabled"])
+            self.assertTrue(ucfg["in_process_gamedb"])
             self.assertGreaterEqual(len(ucfg["admin_token"]), 64)
             token = ucfg["admin_token"]
             seen_orders: list[str] = []

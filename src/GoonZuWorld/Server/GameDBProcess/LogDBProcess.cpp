@@ -11,6 +11,7 @@ extern cltCommonLogic* pclClient;
 
 LogDBProcess::LogDBProcess()
 {
+	m_bInProcess = false;
 	m_pGameDBSession = NULL;
 
 	m_gameDBManagerIP[ 0 ] = NULL;
@@ -19,6 +20,11 @@ LogDBProcess::LogDBProcess()
 LogDBProcess::~LogDBProcess()
 {
 
+}
+
+void LogDBProcess::InitInProcess()
+{
+	m_bInProcess = true;
 }
 
 void LogDBProcess::Init( TCHAR *ip, UI16 usPort )
@@ -35,6 +41,7 @@ void LogDBProcess::Init( TCHAR *ip, UI16 usPort )
 
 void LogDBProcess::Run()
 {
+	if( m_bInProcess ) return;
 	if(m_pGameDBSession == NULL)return ;
 
 	m_sm.Update();	
@@ -79,6 +86,7 @@ void LogDBProcess::Run()
 
 bool LogDBProcess::SendMsg(sPacketHeader *pPacket)
 {
+	if( m_bInProcess ) return true;
 	if(m_pGameDBSession == NULL) return false;
 	if(m_pGameDBSession->GetSendBuffer() == NULL) return false;
 

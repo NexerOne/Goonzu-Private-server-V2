@@ -27,6 +27,10 @@ struct LiveMetricsSnapshot {
     bool     front_gateway_ok = false;
     bool     auth_db_ok = false;
     bool     game_db_ok = false;
+    bool     in_process_gamedb = true;
+    size_t   db_queue_depth = 0;
+    uint64_t db_requests_total = 0;
+    uint64_t db_responses_total = 0;
     uint16_t front_sessions = 0;
     size_t   pending_auth_tickets = 0;
     uint64_t frame = 0;

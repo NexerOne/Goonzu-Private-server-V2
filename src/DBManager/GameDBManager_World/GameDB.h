@@ -37,7 +37,9 @@ enum
 	HANGAME_BILLINGMODE_NEVERBILL,
 };
 
+#ifndef DBCONNECTION_NUMBER
 #define DBCONNECTION_NUMBER		5
+#endif
 
 //#ifdef USE_DBGW
 //	#define BEGIN_SP(a)				sprintf( m_szSPName, "goonzu_%s", a ); m_odbc.BeginSP( m_szSPName );
@@ -106,7 +108,7 @@ public:
 //--------------------------------------------------------------------------------------------------
 // MINI DUMP - by LEEKH 2007.11.15 - 아틀란티카팀에서 가르쳐준 덤프 생성
 //--------------------------------------------------------------------------------------------------
-#if defined (USE_MINIDUMP)
+#if defined (USE_MINIDUMP) && !defined(_GAMEDBCORE_LIB) && !defined(_SERVER)
 
 #include "dbghelp.h"
 

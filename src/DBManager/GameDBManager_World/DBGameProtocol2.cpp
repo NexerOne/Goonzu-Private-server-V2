@@ -6,6 +6,9 @@
 
 DBGameProtocol2::DBGameProtocol2()
 {
+	m_pSession = NULL;
+	m_pPacket = NULL;
+	m_pReplySink = NULL;
 	m_pDBMsgPtr = new stDBMsgPtr[DBMSG_END];
 	if(m_pDBMsgPtr == NULL)
 		MessageBox(NULL, "함수포인터 할당 실패", NULL, MB_OK);
@@ -38,6 +41,20 @@ void DBGameProtocol2::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *s
 	GetListen()->CreateListen( GetSessionManager(), usPort, "127.0.0.1" );
 
 	SetFPS( 80 );
+}
+
+BOOL DBGameProtocol2::InitInProcess( GameDBCore::IDBReplySink *pSink, const char *szDBIP, const char *szDatabase, const char *szUserID, const char *szUserPW )
+{
+	m_pReplySink = pSink;
+	return m_odbc.Connect( "SQL Server", const_cast<char*>(szDBIP), const_cast<char*>(szDatabase), const_cast<char*>(szUserID), const_cast<char*>(szUserPW) );
+}
+
+void DBGameProtocol2::ProcessInProcessPacket( const sPacketHeader *pPacket )
+{
+	if( pPacket == NULL ) return;
+	m_pPacket = const_cast<sPacketHeader*>(pPacket);
+	MessageProc();
+	InterlockedIncrement( (LPLONG)&g_requestCount );
 }
 
 void DBGameProtocol2::Update()
@@ -93,6 +110,11 @@ void DBGameProtocol2::SessionProc( ITZSession *pSession )
 
 void DBGameProtocol2::SendPacket( BYTE *pPacket )
 {
+	if( m_pReplySink != NULL ) {
+		m_pReplySink->OnGameDB2Reply( reinterpret_cast<const sPacketHeader*>(pPacket) );
+		InterlockedIncrement( (LPLONG)&g_responseCount );
+		return;
+	}
 	m_pSession->GetSendBuffer()->Write( pPacket );
 
 	InterlockedIncrement( (LPLONG)&g_responseCount );
