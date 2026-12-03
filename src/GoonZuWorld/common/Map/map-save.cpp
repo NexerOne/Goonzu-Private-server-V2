@@ -16,9 +16,17 @@ BOOL GetMapInfo(TCHAR* filename, cltMapHeader* header)
 		return FALSE;
 	}
 
-	numread = fread(header, sizeof(cltMapHeader), 1, fp);
+	numread = (int)fread(header, sizeof(cltMapHeader), 1, fp);
 
 	fclose(fp);
+
+	// A short or missing header used to be reported as success, and the
+	// caller then sized every map buffer from uninitialised dimensions.
+	if( numread != 1 )	return FALSE;
+
+	if( header->MapXsize < MIN_MAP_SIZE || header->MapXsize > MAX_MAP_SIZE ||
+		header->MapYsize < MIN_MAP_SIZE || header->MapYsize > MAX_MAP_SIZE )
+		return FALSE;
 
 	return TRUE;
 
@@ -70,8 +78,10 @@ BOOL cltMapCommon::WriteIDMap(FILE* fp)
 BOOL cltMapCommon::ReadIDMap(FILE*fp)
 {
 
-	fread(pIDMap, sizeof(short), MH.MapXsize * MH.MapYsize, fp);
-	return TRUE;
+	// Cell count is widened to size_t: MapXsize/MapYsize are SHORT, so an
+	// int product could overflow and under-read the buffer.
+	return fread(pIDMap, sizeof(short), (size_t)MH.MapXsize * (size_t)MH.MapYsize, fp)
+		== (size_t)MH.MapXsize * (size_t)MH.MapYsize;
 }
 
 BOOL cltMapCommon::WriteCollMap(FILE* fp)
@@ -84,8 +94,8 @@ BOOL cltMapCommon::WriteCollMap(FILE* fp)
 
 BOOL cltMapCommon::ReadCollMap(FILE*fp)
 {
-	fread(pCollMap, sizeof(short), MH.MapXsize * MH.MapYsize, fp);
-	return TRUE;
+	return fread(pCollMap, sizeof(short), (size_t)MH.MapXsize * (size_t)MH.MapYsize, fp)
+		== (size_t)MH.MapXsize * (size_t)MH.MapYsize;
 }
 
 BOOL cltMapCommon::WriteFieldObjectMap(FILE* fp)
@@ -98,8 +108,8 @@ BOOL cltMapCommon::WriteFieldObjectMap(FILE* fp)
 
 BOOL cltMapCommon::ReadFieldObjectMap(FILE *fp)
 {
-	fread(pFieldObjectMap, sizeof(DWORD), MH.MapXsize * MH.MapYsize, fp);
-	return TRUE;
+	return fread(pFieldObjectMap, sizeof(DWORD), (size_t)MH.MapXsize * (size_t)MH.MapYsize, fp)
+		== (size_t)MH.MapXsize * (size_t)MH.MapYsize;
 }
 
 
@@ -113,8 +123,8 @@ BOOL cltMapCommon::WriteFieldObjectMapPara(FILE* fp)
 
 BOOL cltMapCommon::ReadFieldObjectMapPara(FILE *fp)
 {
-	fread(pFieldObjectMapPara, sizeof(DWORD), MH.MapXsize * MH.MapYsize, fp);
-	return TRUE;
+	return fread(pFieldObjectMapPara, sizeof(DWORD), (size_t)MH.MapXsize * (size_t)MH.MapYsize, fp)
+		== (size_t)MH.MapXsize * (size_t)MH.MapYsize;
 }
 
 
