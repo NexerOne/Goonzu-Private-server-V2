@@ -2141,7 +2141,7 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 	// 특정 사용자에게 돈을 준다. 
 	else if(_tcscmp(order, TEXT("money")) == 0)
 	{
-		SI32 charunique;
+		SI32 charunique = 0;
 		GMONEY money;
 		_stscanf(&pstring[1], TEXT("%s %d %I64d"), order, &charunique, &money);
 
@@ -6493,7 +6493,7 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 	}
 	else if(_tcscmp(order, TEXT("givefp")) == 0)
 	{
-		SI32 charunique;
+		SI32 charunique = 0;
 		SI32 recommandPoint;
 		_stscanf(&pstring[1], TEXT("%s %d %d"), order, &charunique, &recommandPoint);
 
