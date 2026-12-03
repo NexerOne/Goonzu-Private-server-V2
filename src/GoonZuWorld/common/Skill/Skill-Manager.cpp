@@ -1240,8 +1240,21 @@ BOOL LoadSkillExpData()
 		pHeader->id[ 2 ] == 'R' ) 
 	{
 
-		NLoadCryptFile( TEXT("SkillLevelUpExp.dat"),  (BYTE*)buffer );
-		buffer[ pHeader->dwDataSize ] = NULL;
+		// dwDataSize comes from the file and used to be used as a raw index
+		// into buffer[1024*100] with no bound check, so a malformed file
+		// wrote out of bounds (a stack overflow in the 102400-TCHAR buffers).
+		if( NLoadCryptFile( TEXT("SkillLevelUpExp.dat"),  (BYTE*)buffer ) == false )
+		{
+			pHeader = NULL;
+		}
+		else if( pHeader->dwDataSize < sizeof( buffer ) )
+		{
+			buffer[ pHeader->dwDataSize ] = NULL;
+		}
+		else
+		{
+			buffer[ ( sizeof( buffer ) / sizeof( TCHAR ) ) - 1 ] = NULL;
+		}
 
 		TCHAR *pStart = &buffer[ 0 ];
 		DWORD pos = 0;

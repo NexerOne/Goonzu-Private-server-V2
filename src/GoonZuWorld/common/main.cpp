@@ -1239,8 +1239,21 @@ bool GetGameModeInFile( SI32* pgamemode, SI32* pres, BOOL* bFullScreen, SI32* si
 		pHeader->id[ 2 ] == 'R' ) 
 	{
 
-		NLoadCryptFile( TEXT("GameMode.dat"),  (BYTE*)buffer );
-		buffer[ pHeader->dwDataSize ] = NULL;
+		// dwDataSize comes from the file and used to be used as a raw index
+		// into buffer[1024*100] with no bound check, so a malformed file
+		// wrote out of bounds (a stack overflow in the 102400-TCHAR buffers).
+		if( NLoadCryptFile( TEXT("GameMode.dat"),  (BYTE*)buffer ) == false )
+		{
+			pHeader = NULL;
+		}
+		else if( pHeader->dwDataSize < sizeof( buffer ) )
+		{
+			buffer[ pHeader->dwDataSize ] = NULL;
+		}
+		else
+		{
+			buffer[ ( sizeof( buffer ) / sizeof( TCHAR ) ) - 1 ] = NULL;
+		}
 
 
 	} else {
@@ -1364,8 +1377,21 @@ SI32 GetGameVersionInFile()
 		pHeader->id[ 2 ] == 'R' ) 
 	{
 
-		NLoadCryptFile( TEXT("Version.dat"),  (BYTE*)buffer );
-		buffer[ pHeader->dwDataSize ] = NULL;
+		// dwDataSize comes from the file and used to be used as a raw index
+		// into buffer[1024*100] with no bound check, so a malformed file
+		// wrote out of bounds (a stack overflow in the 102400-TCHAR buffers).
+		if( NLoadCryptFile( TEXT("Version.dat"),  (BYTE*)buffer ) == false )
+		{
+			pHeader = NULL;
+		}
+		else if( pHeader->dwDataSize < sizeof( buffer ) )
+		{
+			buffer[ pHeader->dwDataSize ] = NULL;
+		}
+		else
+		{
+			buffer[ ( sizeof( buffer ) / sizeof( TCHAR ) ) - 1 ] = NULL;
+		}
 
 
 	} else {

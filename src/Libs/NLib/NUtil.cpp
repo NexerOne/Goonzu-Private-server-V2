@@ -260,20 +260,49 @@ bool NWriteDeCryptFile( const TCHAR *basefilename, TCHAR *newfilename )
 
 }
 ////////////////////////////////////////////////////////////////////////////
+// Validates an NCR file before its header payload size is trusted.
+// dwDataSize is read straight from the file, so a malformed or truncated file used
+// to drive a decrypt copy (and a new BYTE[]) far past the real buffer.
+static bool NValidateCryptFile( NFile& file, int& sizeOut, BYTE& keyOut )
+{
+	if( file.GetBuffer() == NULL )					return false;
+	if( file.m_dwFileSize < sizeof( NCryptHeader ) )	return false;
+
+	NCryptHeader *pHeader = (NCryptHeader *)file.GetBuffer();
+
+	if( pHeader->id[ 0 ] != 'N' ||
+		pHeader->id[ 1 ] != 'C' ||
+		pHeader->id[ 2 ] != 'R' )					return false;
+
+	// The payload must fit inside (file size - header size).
+	DWORD dwAvailable = file.m_dwFileSize - (DWORD)sizeof( NCryptHeader );
+
+	if( pHeader->dwDataSize == 0 || pHeader->dwDataSize > dwAvailable )
+		return false;
+
+	sizeOut	= (int)pHeader->dwDataSize;
+	keyOut	= pHeader->key;
+	return true;
+}
+
 bool NLoadCryptFile( TCHAR *filename, BYTE **pDest, int* pSize )
 {
 	NFile file;
 
 	if( file.LoadFile( filename ) == false ) return false;
 
+	int size = 0;
+	BYTE key = 0;
+	if( NValidateCryptFile( file, size, key ) == false ) return false;
+
+	*pDest = new BYTE[size + 10];
+	if(*pDest == NULL)		return false;
+
 	NCryptHeader *pHeader = (NCryptHeader *)file.GetBuffer();
 	BYTE *pData = (BYTE*)pHeader + sizeof( NCryptHeader );
 
-	*pDest = new BYTE[pHeader->dwDataSize + 10];
-	if(*pDest == NULL)		return false;
-
-	int size = pHeader->dwDataSize;
-	BYTE key = pHeader->key;
+	// Clear the slack so a shorter payload cannot expose stale heap bytes.
+	memset( *pDest, 0, size + 10 );
 
 	*pSize = size;
 	NByteDecrypt( pData, *pDest, size, key );
@@ -286,12 +315,17 @@ bool NLoadCryptFile( TCHAR *filename, BYTE *pDest )
 	NFile file;
 
 	if( file.LoadFile( filename ) == false ) return false;
-	
+
+	// See NValidateCryptFile(): dwDataSize is untrusted file content. This overload
+	// cannot know the caller's buffer size, so callers still size it for the largest
+	// legitimate file, but a truncated or corrupt file can no longer drive the
+	// decrypt past the end of the file buffer.
+	int size = 0;
+	BYTE key = 0;
+	if( NValidateCryptFile( file, size, key ) == false ) return false;
+
 	NCryptHeader *pHeader = (NCryptHeader *)file.GetBuffer();
 	BYTE *pData = (BYTE*)pHeader + sizeof( NCryptHeader );
-
-	int size = pHeader->dwDataSize;
-	BYTE key = pHeader->key;
 
 	NByteDecrypt( pData, pDest, size, key );
 
