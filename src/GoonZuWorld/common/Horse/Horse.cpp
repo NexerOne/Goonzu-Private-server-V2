@@ -1423,16 +1423,25 @@ bool cltHorseManager::MakeHorseNeed(SI32 npcpricerate, SI32 skilllevel, cltHorse
 		}
 	}
 
-	if(rewardlistindex)
-	{
-		pclhorse->siRewardType		= rewardlist[rand() % rewardlistindex];
-		pclhorse->siRewardAmount	= rewardamount;
-	}
-	else
+	// A horse that has nothing left to raise is not given a need at all. The old
+	// code left siRewardAmount at 0 but still set siNeed to HORSE_NEED_FEED, so a
+	// maxed horse kept demanding food that could raise nothing, and automatic
+	// feeding kept consuming that food for no gain.
+	if ( 0 == rewardlistindex )
 	{
 		pclhorse->siRewardType		= 0;
-		pclhorse->siRewardAmount	= 0;	
+		pclhorse->siRewardAmount	= 0;
+		pclhorse->siRate			= 0;
+		pclhorse->siNeed			= 0;
+		pclhorse->siPara1			= 0;
+		pclhorse->siPara2			= 0;
+		pclhorse->siSupply			= 0;
+		pclhorse->siDueTime			= 0;
+		return true;
 	}
+
+	pclhorse->siRewardType		= rewardlist[rand() % rewardlistindex];
+	pclhorse->siRewardAmount	= rewardamount;
 
 	pclhorse->siRate			= 1;
 
