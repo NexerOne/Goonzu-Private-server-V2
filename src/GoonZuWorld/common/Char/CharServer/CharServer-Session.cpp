@@ -711,7 +711,7 @@ void cltCharServer::Close()
 		memcpy( sendMsg.szAccountID, pclCI->clBI.szAccountID, 20 );
 		sendMsg.szAccountID[ 19 ] = NULL;
 
-		ITZSession *pSession = pclServer->pclFrontAuthProcess->GetAuthSession();
+		ITZSession *pSession = pclServer->pclFrontAuthProcess ? pclServer->pclFrontAuthProcess->GetAuthSession() : NULL;
 
 
 		//KHY - 0218 - 중국 NHN 피로도 모듈 적용

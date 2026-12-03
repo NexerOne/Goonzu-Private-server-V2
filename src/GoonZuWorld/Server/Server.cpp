@@ -7,6 +7,7 @@
 #include "../NLib/NUtil.h"
 #include "../common/Util/Util.h"
 #include "DevTool/DevServerInfo/DevServerInfo.h"
+#include "Unified/UnifiedServerRuntime.h"
 // HanAuth_Lib
 // HanAuth_Lib
 
@@ -196,6 +197,7 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	pclGameDBProcess2	= NULL;
 	pclLogDBProcess		= NULL;
 	pclAgentProcess		= NULL;
+	pclUnifiedRuntime	= NULL;
 	pclBillProcess		= NULL; 
 	pclNTradeServerProcess = NULL;
 	pclGMProtocol = NULL;
@@ -1079,6 +1081,7 @@ cltServer::~cltServer()
 	NDelete( pclFrontAuthProcess );
 	NDelete( pclGameProtocol );
 	NDelete( pclAgentProcess );
+	if( pclUnifiedRuntime ) { pclUnifiedRuntime->Stop(); delete pclUnifiedRuntime; pclUnifiedRuntime = NULL; }
 	NDelete( pclGameDBProcess );
 	NDelete( pclGameDBProcess2 );
 	NDelete( pclLogDBProcess );
@@ -1824,11 +1827,7 @@ BOOL cltServer::ServerAction()
 			pclserverinfoDlg->CloseStartLog();
 		}
 		pclGameProtocol->Start();
-		if( pclFrontAuthProcess )
-		{
-			pclFrontAuthProcess->m_refreshInfo.state = 0;
-			pclFrontAuthProcess->ForceHeartbeat();
-		}
+		SetMaintenanceState( 0 );
 	}
 
 	WRITE_MEMLOG( 120, 1, 0, 0 );
@@ -1990,8 +1989,7 @@ BOOL cltServer::ServerAction()
 			SaveAutoUnblockToFile( true, siNowGameVersion );
 			bAutoUnblock = true;
 
-			pclFrontAuthProcess->m_refreshInfo.state = 0;
-			pclFrontAuthProcess->ForceHeartbeat();
+			SetMaintenanceState( 0 );
 		}
 
 		SendServerInfo(0);
@@ -5266,7 +5264,12 @@ void  cltServer::DrawServerInfo(HDC hdc)
 
 	refreshinfo.usFrontServerConnection = 0;
 
-	if(pclFrontAuthProcess && pclFrontAuthProcess->GetFrontSession())
+	if( pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled() )
+	{
+		refreshinfo.usFrontServerConnection = 1;
+		StringCchCopy(temp, 256, TEXT("UNIFIED_IN_PROCESS"));
+	}
+	else if(pclFrontAuthProcess && pclFrontAuthProcess->GetFrontSession())
 	{
 		switch(pclFrontAuthProcess->GetFrontSession()->GetState())
 		{
@@ -5292,7 +5295,12 @@ void  cltServer::DrawServerInfo(HDC hdc)
 
 	// Auth Server
 	refreshinfo.usAuthServerConnection = 0;
-	if(pclFrontAuthProcess && pclFrontAuthProcess->GetAuthSession())
+	if( pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled() )
+	{
+		refreshinfo.usAuthServerConnection = 1;
+		StringCchCopy(temp, 256, TEXT("UNIFIED_IN_PROCESS"));
+	}
+	else if(pclFrontAuthProcess && pclFrontAuthProcess->GetAuthSession())
 	{
 		switch(pclFrontAuthProcess->GetAuthSession()->GetState())
 		{
@@ -7494,8 +7502,7 @@ BOOL cltServer::GMOrder( TCHAR *pOrder )
 	}
 
 	else if( _tcscmp( cmd, TEXT("/block") ) == 0 ) {
-		pclFrontAuthProcess->m_refreshInfo.state = 2;
-		pclFrontAuthProcess->ForceHeartbeat();
+		SetMaintenanceState( 2 );
 	}
 
 	else if( _tcscmp( cmd, TEXT("/out") ) == 0 ) {
@@ -7503,8 +7510,7 @@ BOOL cltServer::GMOrder( TCHAR *pOrder )
 	}
 
 	else if( _tcscmp( cmd, TEXT("/unblock") ) == 0 ) {
-		pclFrontAuthProcess->m_refreshInfo.state = 0;
-		pclFrontAuthProcess->ForceHeartbeat();
+		SetMaintenanceState( 0 );
 	}
 
 
@@ -8473,7 +8479,7 @@ void cltServer::ExportLiveTelemetry()
 	FILE* fp = fopen( "Config\\LiveTelemetry.json.tmp", "wb" );
 	if( !fp ) return;
 
-	SI32 maintState = pclFrontAuthProcess ? pclFrontAuthProcess->m_refreshInfo.state : -1;
+	SI32 maintState = GetMaintenanceState();
 	fprintf( fp, "{\n" );
 	fprintf( fp, "  \"timestamp_ms\": %lu,\n", (unsigned long)dwNow );
 	fprintf( fp, "  \"pid\": %lu,\n", (unsigned long)GetCurrentProcessId() );
@@ -8494,8 +8500,9 @@ void cltServer::ExportLiveTelemetry()
 	fprintf( fp, "  \"user_count\": %u,\n", (unsigned int)snap.usCurrentUserNum );
 	fprintf( fp, "  \"max_user_count\": %u,\n", (unsigned int)snap.usMaxUserNum );
 	fprintf( fp, "  \"npc_count\": %u,\n", (unsigned int)snap.usCurrentNPCNum );
-	fprintf( fp, "  \"front_connected\": %s,\n", snap.usFrontServerConnection ? "true" : "false" );
-	fprintf( fp, "  \"auth_connected\": %s,\n", snap.usAuthServerConnection ? "true" : "false" );
+	bool unifiedOn = (pclUnifiedRuntime != NULL && pclUnifiedRuntime->IsEnabled());
+	fprintf( fp, "  \"front_connected\": %s,\n", (unifiedOn || snap.usFrontServerConnection) ? "true" : "false" );
+	fprintf( fp, "  \"auth_connected\": %s,\n", (unifiedOn || snap.usAuthServerConnection) ? "true" : "false" );
 	fprintf( fp, "  \"db_connected\": %s,\n", snap.usDBManagerConnection ? "true" : "false" );
 	fprintf( fp, "  \"players\": [" );
 
@@ -8555,6 +8562,32 @@ void cltServer::ExportLiveTelemetry()
 	fclose( fp );
 	MoveFileExA( "Config\\LiveTelemetry.json.tmp", "Config\\LiveTelemetry.json", MOVEFILE_REPLACE_EXISTING );
 #endif
+}
+
+void cltServer::SetMaintenanceState( SI32 state )
+{
+	if( pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled() )
+	{
+		pclUnifiedRuntime->SetMaintenanceState( state );
+	}
+	if( pclFrontAuthProcess )
+	{
+		pclFrontAuthProcess->m_refreshInfo.state = static_cast<UI16>( state );
+		pclFrontAuthProcess->ForceHeartbeat();
+	}
+}
+
+SI32 cltServer::GetMaintenanceState() const
+{
+	if( pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled() )
+	{
+		return pclUnifiedRuntime->GetMaintenanceState();
+	}
+	if( pclFrontAuthProcess )
+	{
+		return pclFrontAuthProcess->m_refreshInfo.state;
+	}
+	return -1;
 }
 
 void cltServer::RestartTradeServer()

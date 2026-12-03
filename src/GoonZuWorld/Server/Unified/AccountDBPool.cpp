@@ -1,0 +1,331 @@
+#include "AccountDBPool.h"
+
+#include "RichODBC.h"
+
+#include <cstdio>
+#include <cstring>
+
+namespace Unified {
+
+namespace {
+
+template <size_t N>
+void CopySafe(char (&dst)[N], const char* src) {
+    if (!src) {
+        dst[0] = '\0';
+        return;
+    }
+    strncpy_s(dst, N, src, _TRUNCATE);
+    dst[N - 1] = '\0';
+}
+
+bool EnsureConnected(RichODBC& db, const DbConnConfig& cfg) {
+    if (db.GetReconnectStat()) {
+        return true;
+    }
+    return db.Connect(
+               const_cast<char*>("SQL Server"),
+               const_cast<char*>(cfg.server.c_str()),
+               const_cast<char*>(cfg.database.c_str()),
+               const_cast<char*>(cfg.user.c_str()),
+               const_cast<char*>(cfg.password.c_str())) != FALSE;
+}
+
+bool ExecFrontLoginSp(RichODBC& db, const DbConnConfig& cfg, const FrontLoginJob& job, FrontLoginDbOutcome& out) {
+    out.usPacketUnique = job.usPacketUnique;
+    out.usFrontCharID = job.usFrontCharID;
+    CopySafe(out.userid, job.userid);
+    CopySafe(out.userIP, job.userIP);
+
+    char spCall[256] = {};
+    _snprintf_s(spCall, sizeof(spCall), _TRUNCATE, "{call %s.dbo.rsp_IDNumGet ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )}", cfg.database.c_str());
+
+    char userid[40] = {};
+    char userpw[40] = {};
+    char userip[20] = {};
+    char jumin[20] = {};
+    char mac[20] = {};
+    char reqtime[24] = {};
+    char mkey1[37] = {};
+    char mkey2[37] = {};
+    char key[261] = {};
+    int  acctStatus = job.accountStatus;
+
+    CopySafe(userid, job.userid);
+    CopySafe(userpw, job.userpw);
+    CopySafe(userip, job.userIP);
+    CopySafe(mac, job.macaddress);
+    CopySafe(key, job.blackbox);
+
+    db.Prepare();
+    if (db.SetQuery(spCall) < 0) return false;
+    db.SetParam(1, SQL_VARCHAR, userid, sizeof(userid) - 1);
+    db.SetParam(2, SQL_VARCHAR, userpw, sizeof(userpw) - 1);
+    db.SetParam(3, SQL_VARCHAR, userip, sizeof(userip) - 1);
+    db.SetParam(4, SQL_VARCHAR, jumin, sizeof(jumin) - 1);
+    db.SetParam(5, SQL_VARCHAR, mac, sizeof(mac) - 1);
+    db.SetParam(6, SQL_VARCHAR, reqtime, sizeof(reqtime) - 1);
+    db.SetParam(7, SQL_VARCHAR, mkey1, sizeof(mkey1) - 1);
+    db.SetParam(8, SQL_VARCHAR, mkey2, sizeof(mkey2) - 1);
+    db.SetParam(9, SQL_VARCHAR, key, sizeof(key) - 1);
+    db.SetParam(10, SQL_INTEGER, &acctStatus, sizeof(acctStatus));
+
+    if (db.ExecSQL() < 0) {
+        return false;
+    }
+
+    int32_t alreadyInt = 0;
+    int32_t realAgeInt = 0;
+    if (db.FetchData() > 0) {
+        db.GetData(1, SQL_INTEGER, &out.idnum, sizeof(out.idnum));
+        db.GetData(2, SQL_SMALLINT, &out.siGameMasterLevel, sizeof(out.siGameMasterLevel));
+        db.GetData(3, SQL_INTEGER, &out.siBlockMode, sizeof(out.siBlockMode));
+        db.GetData(4, SQL_INTEGER, &out.siBlockYear, sizeof(out.siBlockYear));
+        db.GetData(5, SQL_INTEGER, &out.siBlockMonth, sizeof(out.siBlockMonth));
+        db.GetData(6, SQL_INTEGER, &out.siBlockDay, sizeof(out.siBlockDay));
+        db.GetData(7, SQL_INTEGER, &out.siBlockHour, sizeof(out.siBlockHour));
+        db.GetData(8, SQL_INTEGER, &out.siBlockMin, sizeof(out.siBlockMin));
+        db.GetData(9, SQL_VARCHAR, out.szBlockReason, sizeof(out.szBlockReason) - 1);
+        out.szBlockReason[sizeof(out.szBlockReason) - 1] = '\0';
+        db.GetData(10, SQL_INTEGER, &alreadyInt, sizeof(alreadyInt));
+        out.bAlreadyMakeCharSwitch = (alreadyInt != 0);
+        db.GetData(11, SQL_VARCHAR, out.szServerName, sizeof(out.szServerName) - 1);
+        out.szServerName[sizeof(out.szServerName) - 1] = '\0';
+        db.GetData(12, SQL_INTEGER, &out.siAccountStatus, sizeof(out.siAccountStatus));
+        db.GetData(13, SQL_VARCHAR, out.userid, sizeof(out.userid) - 1);
+        out.userid[sizeof(out.userid) - 1] = '\0';
+        db.GetData(14, SQL_INTEGER, &realAgeInt, sizeof(realAgeInt));
+        if (realAgeInt < 0) realAgeInt = 0;
+        if (realAgeInt > 255) realAgeInt = 255;
+        out.uiRealAge = static_cast<uint8_t>(realAgeInt);
+    } else {
+        out.idnum = -5;
+        return true;
+    }
+
+    // Fetch GameAuth metadata (Sex, PlayingTime, Dormancy) immediately while credentials are in scope
+    if (out.idnum > 0) {
+        char spGameAuth[256] = {};
+        _snprintf_s(spGameAuth, sizeof(spGameAuth), _TRUNCATE, "{call %s.dbo.rsp_GameAuth ( ?, ?, ? )}", cfg.database.c_str());
+
+        char gUser[30] = {};
+        char gPass[40] = {};
+        int32_t gIdNum = out.idnum;
+        CopySafe(gUser, out.userid);
+        CopySafe(gPass, job.userpw);
+
+        db.Prepare();
+        if (db.SetQuery(spGameAuth) >= 0) {
+            db.SetParam(1, SQL_VARCHAR, gUser, sizeof(gUser) - 1);
+            db.SetParam(2, SQL_VARCHAR, gPass, sizeof(gPass) - 1);
+            db.SetParam(3, SQL_INTEGER, &gIdNum, sizeof(gIdNum));
+            if (db.ExecSQL() >= 0 && db.FetchData() > 0) {
+                int32_t gaId = 0;
+                db.GetData(1, SQL_INTEGER, &gaId, sizeof(gaId));
+                db.GetData(2, SQL_SMALLINT, &out.siGameMasterLevel, sizeof(out.siGameMasterLevel));
+                db.GetData(3, SQL_SMALLINT, &out.siSex, sizeof(out.siSex));
+                db.GetData(4, SQL_INTEGER, &out.siBlockMode, sizeof(out.siBlockMode));
+                db.GetData(5, SQL_INTEGER, &out.siBlockYear, sizeof(out.siBlockYear));
+                db.GetData(6, SQL_INTEGER, &out.siBlockMonth, sizeof(out.siBlockMonth));
+                db.GetData(7, SQL_INTEGER, &out.siBlockDay, sizeof(out.siBlockDay));
+                db.GetData(8, SQL_INTEGER, &out.siBlockHour, sizeof(out.siBlockHour));
+                db.GetData(9, SQL_INTEGER, &out.siBlockMin, sizeof(out.siBlockMin));
+                db.GetData(10, SQL_VARCHAR, out.szBlockReason, sizeof(out.szBlockReason) - 1);
+                out.szBlockReason[sizeof(out.szBlockReason) - 1] = '\0';
+                db.GetData(11, SQL_INTEGER, &out.siAccountStatus, sizeof(out.siAccountStatus));
+                db.GetData(12, SQL_INTEGER, &out.siPlayingTime, sizeof(out.siPlayingTime));
+                db.GetData(13, SQL_SMALLINT, &out.siDormancyState, sizeof(out.siDormancyState));
+                if (gaId <= 0) {
+                    out.idnum = -5;
+                }
+            }
+        }
+        SecureZeroMemory(gPass, sizeof(gPass));
+    }
+    SecureZeroMemory(userpw, sizeof(userpw));
+    return true;
+}
+
+bool ExecGMToolSp(RichODBC& db, const DbConnConfig& cfg, const GMToolLoginJob& job, GMToolLoginOutcome& out) {
+    out.usCharID = job.usCharID;
+    CopySafe(out.userid, job.userid);
+    out.siMasterLevel = 0;
+
+    char spCall[256] = {};
+    _snprintf_s(spCall, sizeof(spCall), _TRUNCATE, "{call %s.dbo.rsp_IsManager ( ?, ? )}", cfg.database.c_str());
+
+    char userid[20] = {};
+    char userpw[20] = {};
+    CopySafe(userid, job.userid);
+    CopySafe(userpw, job.userpw);
+
+    db.Prepare();
+    if (db.SetQuery(spCall) < 0) {
+        SecureZeroMemory(userpw, sizeof(userpw));
+        return false;
+    }
+    db.SetParam(1, SQL_VARCHAR, userid, sizeof(userid) - 1);
+    db.SetParam(2, SQL_VARCHAR, userpw, sizeof(userpw) - 1);
+    int execRc = db.ExecSQL();
+    SecureZeroMemory(userpw, sizeof(userpw));
+    if (execRc < 0) return false;
+
+    if (db.FetchData() > 0) {
+        db.GetData(1, SQL_INTEGER, &out.siMasterLevel, sizeof(out.siMasterLevel));
+    }
+    return true;
+}
+
+} // namespace
+
+AccountDBPool::~AccountDBPool() {
+    Stop();
+}
+
+bool AccountDBPool::Start(const DbConnConfig& cfg) {
+    Stop();
+    cfg_ = cfg;
+    if (cfg_.pool_size < 1) cfg_.pool_size = 1;
+    if (cfg_.pool_size > 10) cfg_.pool_size = 10;
+
+    workerHealthy_.assign(static_cast<size_t>(cfg_.pool_size), 0);
+    running_.store(true);
+    workers_.reserve(static_cast<size_t>(cfg_.pool_size));
+    for (int i = 0; i < cfg_.pool_size; ++i) {
+        workers_.emplace_back(&AccountDBPool::WorkerLoop, this, i);
+    }
+    return true;
+}
+
+void AccountDBPool::Stop() {
+    if (!running_.exchange(false)) {
+        return;
+    }
+    queueCv_.notify_all();
+    for (auto& t : workers_) {
+        if (t.joinable()) {
+            t.join();
+        }
+    }
+    workers_.clear();
+    workerHealthy_.clear();
+
+    std::lock_guard<std::mutex> lk(queueMutex_);
+    for (auto& item : queue_) {
+        SecureZeroMemory(&item.frontJob, sizeof(item.frontJob));
+        SecureZeroMemory(&item.gmJob, sizeof(item.gmJob));
+    }
+    queue_.clear();
+}
+
+void AccountDBPool::EnqueueFrontLogin(const FrontLoginJob& job, FrontLoginCallback cb) {
+    WorkItem item;
+    item.type = WorkItem::FRONT_LOGIN;
+    item.frontJob = job;
+    item.frontCb = std::move(cb);
+    {
+        std::lock_guard<std::mutex> lk(queueMutex_);
+        queue_.push_back(std::move(item));
+    }
+    queueCv_.notify_one();
+}
+
+void AccountDBPool::EnqueueGMToolLogin(const GMToolLoginJob& job, GMToolCallback cb) {
+    WorkItem item;
+    item.type = WorkItem::GMTOOL_LOGIN;
+    item.gmJob = job;
+    item.gmCb = std::move(cb);
+    {
+        std::lock_guard<std::mutex> lk(queueMutex_);
+        queue_.push_back(std::move(item));
+    }
+    queueCv_.notify_one();
+}
+
+bool AccountDBPool::IsHealthy() const {
+    for (int h : workerHealthy_) {
+        if (h != 0) return true;
+    }
+    return false;
+}
+
+size_t AccountDBPool::GetQueueDepth() const {
+    std::lock_guard<std::mutex> lk(queueMutex_);
+    return queue_.size();
+}
+
+void AccountDBPool::WorkerLoop(int workerIndex) {
+    RichODBC db;
+    if (EnsureConnected(db, cfg_)) {
+        workerHealthy_[static_cast<size_t>(workerIndex)] = 1;
+    } else {
+        printf("[Unified::AccountDBPool] Worker %d initial SQL connect failed (%s/%s)\n",
+               workerIndex, cfg_.server.c_str(), cfg_.database.c_str());
+    }
+
+    while (running_.load()) {
+        WorkItem item;
+        {
+            std::unique_lock<std::mutex> lk(queueMutex_);
+            queueCv_.wait(lk, [this]() { return !running_.load() || !queue_.empty(); });
+            if (!running_.load()) {
+                break;
+            }
+            item = std::move(queue_.front());
+            queue_.pop_front();
+        }
+
+        if (!EnsureConnected(db, cfg_)) {
+            workerHealthy_[static_cast<size_t>(workerIndex)] = 0;
+            if (item.type == WorkItem::FRONT_LOGIN && item.frontCb) {
+                FrontLoginDbOutcome fail;
+                fail.usPacketUnique = item.frontJob.usPacketUnique;
+                fail.usFrontCharID = item.frontJob.usFrontCharID;
+                CopySafe(fail.userid, item.frontJob.userid);
+                fail.idnum = -5;
+                item.frontCb(fail);
+            } else if (item.type == WorkItem::GMTOOL_LOGIN && item.gmCb) {
+                GMToolLoginOutcome fail;
+                fail.usCharID = item.gmJob.usCharID;
+                CopySafe(fail.userid, item.gmJob.userid);
+                fail.siMasterLevel = 0;
+                item.gmCb(fail);
+            }
+            SecureZeroMemory(&item.frontJob, sizeof(item.frontJob));
+            SecureZeroMemory(&item.gmJob, sizeof(item.gmJob));
+            continue;
+        }
+        workerHealthy_[static_cast<size_t>(workerIndex)] = 1;
+
+        if (item.type == WorkItem::FRONT_LOGIN) {
+            FrontLoginDbOutcome outcome;
+            if (!ExecFrontLoginSp(db, cfg_, item.frontJob, outcome)) {
+                db.Reconnect();
+                if (!ExecFrontLoginSp(db, cfg_, item.frontJob, outcome)) {
+                    outcome.idnum = -5;
+                }
+            }
+            SecureZeroMemory(&item.frontJob, sizeof(item.frontJob));
+            if (item.frontCb) {
+                item.frontCb(outcome);
+            }
+        } else if (item.type == WorkItem::GMTOOL_LOGIN) {
+            GMToolLoginOutcome outcome;
+            if (!ExecGMToolSp(db, cfg_, item.gmJob, outcome)) {
+                db.Reconnect();
+                if (!ExecGMToolSp(db, cfg_, item.gmJob, outcome)) {
+                    outcome.siMasterLevel = 0;
+                }
+            }
+            SecureZeroMemory(&item.gmJob, sizeof(item.gmJob));
+            if (item.gmCb) {
+                item.gmCb(outcome);
+            }
+        }
+    }
+
+    workerHealthy_[static_cast<size_t>(workerIndex)] = 0;
+    db.Disconnect();
+}
+
+} // namespace Unified

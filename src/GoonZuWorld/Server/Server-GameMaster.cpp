@@ -2024,7 +2024,7 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 
 		if(gamemasterlevel >= pclGMManager->pclGMInfo[ref]->siNeedGMLevel)
 		{
-			pclFrontAuthProcess->m_refreshInfo.state = 2;
+			SetMaintenanceState( 2 );
 		}
 		else
 		{
@@ -2040,7 +2040,7 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 
 		if(gamemasterlevel >= pclGMManager->pclGMInfo[ref]->siNeedGMLevel)
 		{
-			pclFrontAuthProcess->m_refreshInfo.state = 0;
+			SetMaintenanceState( 0 );
 		}
 		else
 		{

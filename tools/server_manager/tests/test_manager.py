@@ -11,14 +11,17 @@ import tempfile
 import threading
 import unittest
 
+from tools.server_manager.admin_client import AdminApiClient
 from tools.server_manager.config import (
     CONFIG_FILES,
     REPO_ROOT,
     SERVICE_SPECS,
+    ensure_unified_config,
     parse_latest_version,
     parse_serverinfo,
     parse_setting_ini,
 )
+from tools.server_manager.log_aggregator import LogAggregator
 from tools.server_manager.game_data import (
     ItemCatalog,
     NpcShopManager,
@@ -120,7 +123,8 @@ class Win32ProcTests(unittest.TestCase):
 
 class ConfigParserTests(unittest.TestCase):
     def test_runtime_configs_parsed(self) -> None:
-        self.assertEqual(len(SERVICE_SPECS), 8)
+        self.assertEqual(len(SERVICE_SPECS), 2)
+        self.assertEqual([s.name for s in SERVICE_SPECS], ["GameDBManager", "GameServer"])
         si = parse_serverinfo(CONFIG_FILES["serverinfo"])
         master = si["sections"]["masterserver"]
         self.assertRegex(master["PublicIP"], r"^\d+\.\d+\.\d+\.\d+$")
@@ -489,7 +493,7 @@ class HttpServerSmokeTests(unittest.TestCase):
         cmds = {c["command"] for c in GM_COMMANDS}
         for req in ("/townopen", "/dormancy", "/syncrank", "/syncstock", "/gm", "/gmmode", "/restoreorgans", "/organs", "/collection", "/title", "/reloadboxes", "/addskillexp"):
             self.assertIn(req, cmds)
-        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-02-v10")
+        self.assertEqual(mgr_server.MANAGER_BUILD, "2026-12-03-v11")
 
         orig_runtime = mgr_server.RUNTIME_DIR
         with tempfile.TemporaryDirectory() as td:
@@ -749,6 +753,117 @@ class HttpServerSmokeTests(unittest.TestCase):
             self.assertTrue((pat_d / "Item/Data/ItemTypeAvatarRingE.txt").is_file())
             reloaded = ie.get_item(uid, file_name="ItemTypeAvatarRingE.txt")["item"]["columns"]
             self.assertEqual(next(c for c in reloaded if c["col_index"] == hnd_col["col_index"])["value"], "99")
+
+
+class UnifiedAdminApiTests(unittest.TestCase):
+    def test_ensure_unified_config_and_bearer_auth(self) -> None:
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg_path = Path(tmp) / "UnifiedServer.json"
+            ucfg = ensure_unified_config(cfg_path)
+            self.assertTrue(cfg_path.is_file())
+            self.assertTrue(ucfg["enabled"])
+            self.assertGreaterEqual(len(ucfg["admin_token"]), 64)
+            token = ucfg["admin_token"]
+            seen_orders: list[str] = []
+
+            class MockAdminHandler(BaseHTTPRequestHandler):
+                def log_message(self, format: str, *args) -> None:
+                    return
+
+                def _authorized(self) -> bool:
+                    return self.headers.get("Authorization") == f"Bearer {token}"
+
+                def _json(self, code: int, payload: dict) -> None:
+                    raw = json.dumps(payload).encode("utf-8")
+                    self.send_response(code)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(raw)))
+                    self.end_headers()
+                    self.wfile.write(raw)
+
+                def do_GET(self) -> None:
+                    if not self._authorized():
+                        self._json(401, {"ok": False, "error": "Unauthorized"})
+                        return
+                    if self.path == "/v1/health":
+                        self._json(200, {
+                            "ok": True,
+                            "world_id": 1,
+                            "fps": 20,
+                            "user_num": 3,
+                            "max_user_num": 500,
+                            "npc_num": 410,
+                            "db_latency": 2,
+                            "frame": 1234,
+                            "front_gateway_ok": True,
+                            "auth_db_ok": True,
+                            "game_db_ok": True,
+                            "front_sessions": 1,
+                            "pending_auth_tickets": 2,
+                        })
+                    else:
+                        self._json(404, {"ok": False})
+
+                def do_POST(self) -> None:
+                    length = int(self.headers.get("Content-Length", "0") or 0)
+                    raw_body = self.rfile.read(length) if length else b""
+                    if not self._authorized():
+                        self._json(401, {"ok": False, "error": "Unauthorized"})
+                        return
+                    body = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                    if self.path == "/v1/gm-order":
+                        seen_orders.append(body.get("order", ""))
+                        self._json(200, {"ok": True, "executed": True, "result": True, "order": body.get("order", "")})
+                    elif self.path == "/v1/reload-config":
+                        self._json(200, {"ok": True, "message": "reloaded"})
+                    else:
+                        self._json(404, {"ok": False})
+
+            srv = ThreadingHTTPServer(("127.0.0.1", 0), MockAdminHandler)
+            port = srv.server_address[1]
+            t = threading.Thread(target=srv.serve_forever, daemon=True)
+            t.start()
+            logs = LogAggregator(Path(tmp) / "logs", Path(tmp))
+            try:
+                # Reject missing / wrong bearer token
+                bad_client = AdminApiClient("127.0.0.1", port, lambda: "wrong-token", logs, poll_interval=10.0)
+                try:
+                    ok_bad, msg_bad = bad_client.send_gm_order("/nt fail")
+                    self.assertFalse(ok_bad)
+                    self.assertIn("Unauthorized", msg_bad)
+                    st_bad, _ = bad_client._request("GET", "/v1/health")
+                    self.assertEqual(st_bad, 401)
+                finally:
+                    bad_client.stop()
+
+                # Valid bearer token succeeds & populates get_snapshot()
+                client = AdminApiClient("127.0.0.1", port, lambda: token, logs, poll_interval=0.1)
+                try:
+                    for _ in range(25):
+                        snap = client.get_snapshot()
+                        if snap.get("connected"):
+                            break
+                        threading.Event().wait(0.05)
+                    snap = client.get_snapshot()
+                    self.assertTrue(snap["connected"])
+                    self.assertEqual(snap["mode"], "unified_http")
+                    self.assertEqual(snap["refresh"]["worlds"][0]["fps"], 20)
+                    self.assertEqual(snap["refresh"]["worlds"][0]["user_num"], 3)
+
+                    ok, _msg = client.send_gm_order("/nt Hello Unified")
+                    self.assertTrue(ok)
+                    self.assertEqual(seen_orders, ["/nt Hello Unified"])
+
+                    ok_r, _msg_r = client.reload_config()
+                    self.assertTrue(ok_r)
+                finally:
+                    client.stop()
+            finally:
+                logs.stop()
+                srv.shutdown()
+                srv.server_close()
 
 
 if __name__ == "__main__":

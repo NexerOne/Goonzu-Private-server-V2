@@ -15,11 +15,37 @@
 #include "Statistics/Statistics.h"
 
 #include "..\..\DBManager\GameDBManager_World\DBMsg.h"
+#include "../../AdminSystem/MasterServer/ServerInfo.h"
+#include "Unified/UnifiedServerRuntime.h"
 
 void cltServer::InitNetwork()
 {
 	pclGameProtocol = new cltGameProtocol(this);
 	pclGameProtocol->CreateThread();
+
+	pclUnifiedRuntime = new Unified::UnifiedServerRuntime();
+	if( pclUnifiedRuntime->Init("Config\\UnifiedServer.json", [this]() {
+		if( GetHwnd() ) PostMessage( GetHwnd(), WM_KEYDOWN, (WPARAM)VK_ESCAPE, 0 );
+	}) ) {
+		const auto& ucfg = pclUnifiedRuntime->GetConfig();
+		siServerID = ucfg.server_id;
+		siServerUnique = ucfg.server_unique;
+		pclBillProcess = new BillProcess();
+		pclBillProcess->Init(TEXT("127.0.0.1"), 3800);
+		pclGameProtocol->Init(ucfg.game_port);
+		pclGameDBProcess = new GameDBProcess();
+		pclGameDBProcess->Init(const_cast<TCHAR*>(ucfg.gamedb_host.c_str()), ucfg.gamedb_port);
+		pclGameDBProcess2 = new GameDBProcess2();
+		pclGameDBProcess2->Init(const_cast<TCHAR*>(ucfg.gamedb_host.c_str()), ucfg.gamedb_port - 1);
+		pclLogDBProcess = new LogDBProcess();
+		pclLogDBProcess->Init(const_cast<TCHAR*>(ucfg.gamedb_host.c_str()), ucfg.gamedb_port - 2);
+		pclNTradeServerProcess = new NTradeServerProcess();
+		pclNTradeServerProcess->Init();
+		pclUnifiedRuntime->Start();
+		return;
+	}
+	delete pclUnifiedRuntime;
+	pclUnifiedRuntime = NULL;
 
 	// AgentProcess »ý¼º. 
 	pclAgentProcess		= new AgentProcess();
@@ -62,6 +88,16 @@ void cltServer::SetOtherServer(TCHAR* frontip, SI32 frontport, TCHAR* authip, SI
 bool cltServer::StartNetwork()
 {
 	if(bServerNetoworkStartSwitch == true)return true;
+
+	if(pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled()) {
+		if(pclGameDBProcess == NULL) return false;
+		if(pclGameDBProcess->IsEstablished() == TRUE) {
+			bServerNetoworkStartSwitch = true;
+			InitializeDB1();
+			return true;
+		}
+		return false;
+	}
 
 	if(pclAgentProcess == NULL)return false;
 	if(pclAgentProcess->GetAgentSession() == NULL)return false;
@@ -144,6 +180,36 @@ void cltServer::GameDBAction()
 	if(pclBillProcess)
 	{
 		pclBillProcess->Run();
+	}
+
+	if(pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled())
+	{
+		Unified::LiveMetricsSnapshot snap;
+		blockRefresh();
+		if(pRefreshInfo) {
+			snap.fps = pRefreshInfo->usFPS;
+			snap.user_num = pRefreshInfo->usCurrentUserNum;
+			snap.max_user_num = pRefreshInfo->usMaxUserNum;
+			snap.npc_num = pRefreshInfo->usCurrentNPCNum;
+			snap.db_latency = pRefreshInfo->usDBLatency;
+		}
+		unblockRefresh();
+		if(pclGameProtocol && pclGameProtocol->GetSessionManager()) {
+			snap.user_num = static_cast<uint16_t>(pclGameProtocol->GetSessionManager()->GetActiveSessionCount());
+		}
+		snap.db_init_complete = (bCompleteDBInitAll == TRUE);
+		snap.game_db_ok = (pclGameDBProcess && pclGameDBProcess->IsEstablished() == TRUE);
+		snap.frame = GetFrame();
+		pclUnifiedRuntime->UpdateMetrics(snap, m_bGameserverinfo ? &m_gameserverinfo : nullptr);
+		pclUnifiedRuntime->DrainSimulationThread(
+			[this](const char* order) -> bool {
+				TCHAR buf[256] = {};
+				StringCchCopy(buf, 256, order ? order : "");
+				return GMOrder(buf) == TRUE;
+			},
+			[this](const sResponse_GMToolAuth& reply) {
+				DoMsg_AUTHMSG_RESPONSE_GMTOOLAUTH(const_cast<sPacketHeader*>(reinterpret_cast<const sPacketHeader*>(&reply)));
+			});
 	}
 }
 

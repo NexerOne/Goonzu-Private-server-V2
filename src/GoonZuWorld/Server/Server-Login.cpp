@@ -19,6 +19,7 @@
 #include "MsgType-System.h"
 
 #include "../../Server/AuthServer/AuthMsg.h"
+#include "Unified/UnifiedServerRuntime.h"
 #include "..\..\DBManager\GameDBManager_World\DBMsg.h"
 #include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
 
@@ -67,6 +68,19 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_LOGIN(cltMsg* pclMsg, SI32 id)
 		break;
 	}
 	
+	if( pclUnifiedRuntime && pclUnifiedRuntime->IsEnabled() ) {
+		sResponse_GameAuth resp{};
+		const char* pszClientIP = (pclCM->CR[id] && pclCM->CR[id]->GetSession()) ? pclCM->CR[id]->GetSession()->GetIP() : "";
+		if( !pclUnifiedRuntime->TryConsumeGameLogin(static_cast<UI16>(id), pcllogininfo->siAuthKey, pcllogininfo->szID, pszClientIP, resp) ) {
+			if( pclCM->CR[id] && pclCM->CR[id]->GetSession() ) {
+				pclCM->CR[id]->GetSession()->CloseSocket();
+			}
+			return;
+		}
+		DoMsg_AUTHMSG_RESPONSE_GAMEAUTH(reinterpret_cast<sPacketHeader*>(&resp));
+		return;
+	}
+
 	// 인증서버로 인증을 요청한다. 
 	sRequest_GameAuth clMsg;
 	clMsg.packetHeader.usSize = sizeof( clMsg );
@@ -79,7 +93,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_LOGIN(cltMsg* pclMsg, SI32 id)
 	MStrCpy(clMsg.userServerID,   szServerID, MAX_PLAYER_NAME );
 	MStrCpy(clMsg.userIP,   pclCM->CR[id]->GetSession()->GetIP(), MAX_PLAYER_NAME );
 	
-	pclFrontAuthProcess->SendMsg((sPacketHeader*)&clMsg);
+	if( pclFrontAuthProcess ) pclFrontAuthProcess->SendMsg((sPacketHeader*)&clMsg);
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_HANAUTH_LOGIN(cltMsg* pclMsg, SI32 id)
