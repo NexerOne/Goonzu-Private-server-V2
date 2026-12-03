@@ -23,7 +23,7 @@ void AgentMasterProtocol::Init()
 
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 
-	GetListen()->CreateListen( GetSessionManager(), AGENT_LISTEN_PORT );
+	GetListen()->CreateListen( GetSessionManager(), AGENT_LISTEN_PORT, "127.0.0.1" );
 }
 
 
@@ -88,20 +88,7 @@ void AgentMasterProtocol::SessionProc( ITZSession *pSession )
 
 	case MASTERMSG_COMMAND_SERVER_ON:
 		{
-			sCommand_ServerOn *pRecvMsg = (sCommand_ServerOn *)pPacket;
-
-			if( pRecvMsg->siServerID == pMaster->m_siServerID )
-			{
-				// 서버 켜기
-				STARTUPINFO si;
-				PROCESS_INFORMATION pi;
-
-				ZeroMemory( &si, sizeof(si) );
-				si.cb = sizeof(si);
-				ZeroMemory( &pi, sizeof(pi) );
-
-				CreateProcess( pMaster->m_szFilePath, pMaster->m_szFilePath, NULL, NULL, FALSE, 0, NULL, "d:\\GoonzuWorld\\Goonzu_China", &si, &pi );
-			}
+			printf("[ServerAgent] Blocked disabled MASTERMSG_COMMAND_SERVER_ON\n");
 		}
 		break;
 
@@ -134,20 +121,7 @@ void AgentMasterProtocol::SessionProc( ITZSession *pSession )
 
 	case MASTERMSG_COMMAND_GAMEDBMANAGER_ON:
 		{
-			sCommand_GameDBManagerOn *pRecvMsg = (sCommand_GameDBManagerOn*)pPacket;
-
-			if( pRecvMsg->siServerID == pMaster->m_siServerID )
-			{
-				// 서버 켜기
-				STARTUPINFO si;
-				PROCESS_INFORMATION pi;
-
-				ZeroMemory( &si, sizeof(si) );
-				si.cb = sizeof(si);
-				ZeroMemory( &pi, sizeof(pi) );
-
-				CreateProcess( "d:\\GoonzuWorld\\GameDBManager_China\\GameDBManager.exe", "d:\\GoonzuWorld\\GameDBManager_China\\GameDBManager.exe", NULL, NULL, TRUE, CREATE_NEW_CONSOLE, NULL, NULL, &si, &pi );
-			}
+			printf("[ServerAgent] Blocked disabled MASTERMSG_COMMAND_GAMEDBMANAGER_ON\n");
 		}
 		break;
 
@@ -212,33 +186,19 @@ void AgentMasterProtocol::SessionProc( ITZSession *pSession )
 
 	case MASTERMSG_COMMAND_MAKEFILE:
 		{
-			sResponse_GMC_MakeFile	*pRecvMsg = (sResponse_GMC_MakeFile*)pPacket;
-			HANDLE hFile = CreateFile( pRecvMsg->GetFileName(), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL );
-			if( INVALID_HANDLE_VALUE == hFile)
-				break;
-			CloseHandle( hFile );
+			printf("[ServerAgent] Blocked disabled MASTERMSG_COMMAND_MAKEFILE\n");
 		}
 		break;
 
 	case MASTERMSG_COMMAND_MAKEDIRECTORY:
 		{
-			sResponse_GMC_MakeDirectory	*pRecvMsg = (sResponse_GMC_MakeDirectory*)pPacket;
-
-			CreateDirectory( pRecvMsg->GetDirectoryName(), NULL );
+			printf("[ServerAgent] Blocked disabled MASTERMSG_COMMAND_MAKEDIRECTORY\n");
 		}
 		break;
 
 	case MASTERMSG_COMMAND_SEND_FILEDATA:
 		{
-			sResponse_GMC_SendFileData	*pRecvMsg = (sResponse_GMC_SendFileData*)pPacket;
-			HANDLE hFile = CreateFile( pRecvMsg->m_szFileName, GENERIC_WRITE, 0, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL );
-			if( INVALID_HANDLE_VALUE == hFile)
-				break;
-
-			SetFilePointer( hFile, MAX_SEND_BYPE * pRecvMsg->m_siSendCount, NULL, FILE_BEGIN );
-			DWORD write = 0;
-			WriteFile( hFile, pRecvMsg->m_cData, pRecvMsg->m_siReadData, &write, NULL );
-			CloseHandle( hFile );
+			printf("[ServerAgent] Blocked disabled MASTERMSG_COMMAND_SEND_FILEDATA\n");
 		}
 		break;
 		} // switch

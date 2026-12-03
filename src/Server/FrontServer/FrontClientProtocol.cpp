@@ -220,7 +220,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_auth.m_pAuthSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );
 
-			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_KOREA_FRONTAUTH %s %s", sendMsg.userid , sendMsg.userpw  );
+			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_KOREA_FRONTAUTH %s [REDACTED]", sendMsg.userid );
 			//#endif
 		}
 		break;
@@ -384,7 +384,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_auth.m_pAuthSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );
 
-			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_FRONTAUTH %s %s", sendMsg.userid , sendMsg.userpw  );
+			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_FRONTAUTH %s [REDACTED]", sendMsg.userid );
 //#endif
 		}
 		break;
@@ -446,7 +446,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_auth.m_pAuthSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );
 
-			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_HANGAMEJP_FRONTAUTH %s %s", sendMsg.userid , sendMsg.userpw  );
+			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_HANGAMEJP_FRONTAUTH %s [REDACTED]", sendMsg.userid );
 		}
 		 break;
 	case FRONTMSG_REQUEST_GAMANIAJP_LOGIN:
@@ -505,7 +505,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_auth.m_pAuthSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );
 
-			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_GAMANIAJP_FRONTAUTH %s %s", sendMsg.userid , sendMsg.userpw  );
+			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_GAMANIAJP_FRONTAUTH %s [REDACTED]", sendMsg.userid );
 		}
 		 break;
 	case FRONTMSG_REQUEST_GAMEPOTJP_LOGIN:
@@ -564,7 +564,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_auth.m_pAuthSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );
 
-			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_GAMEPOTJP_FRONTAUTH %s %s", sendMsg.userid , sendMsg.userpw  );
+			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_GAMEPOTJP_FRONTAUTH %s [REDACTED]", sendMsg.userid );
 
 		}
 		 break;
@@ -624,7 +624,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_auth.m_pAuthSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );
 
-			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_NDEJP_FRONTAUTH %s %s", sendMsg.userid , sendMsg.userpw  );
+			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_NDEJP_FRONTAUTH %s [REDACTED]", sendMsg.userid );
 
 		}
 		 break;
@@ -684,7 +684,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_auth.m_pAuthSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );
 
-			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_NEXONJP_FRONTAUTH %s %s", sendMsg.userid , sendMsg.userpw  );
+			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_NEXONJP_FRONTAUTH %s [REDACTED]", sendMsg.userid );
 
 		}
 		 break;		 
@@ -1056,7 +1056,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_auth.m_pAuthSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );
 
-			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_ENGLISH_FRONTAUTH %s %s", sendMsg.userid , sendMsg.userpw );
+			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_ENGLISH_FRONTAUTH %s [REDACTED]", sendMsg.userid );
 		}
 		break;
 	case FRONTMSG_REQUEST_USA_LOGIN:
@@ -1163,7 +1163,7 @@ void FrontClientProtocol::SessionProc( ITZSession *pSession )
 
 			g_auth.m_pAuthSession->GetSendBuffer()->Write( (BYTE *)&sendMsg );
 
-			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_EUROPE_FRONTAUTH %s %s", sendMsg.userid , sendMsg.userpw  );
+			g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "Send AUTHMSG_REQUEST_EUROPE_FRONTAUTH %s [REDACTED]", sendMsg.userid );
 		}
 		break;
 

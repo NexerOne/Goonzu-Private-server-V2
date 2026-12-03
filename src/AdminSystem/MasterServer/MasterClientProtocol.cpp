@@ -40,7 +40,7 @@ void MasterClientProtocol::Init()
 		MessageBox( NULL, "ClientListPort is not Valid", "ERROR", MB_OK );
 		return;
 	}
-	GetListen()->CreateListen( GetSessionManager(), g_serverinfo.m_masterServerInfo.usClientListenPort );
+	GetListen()->CreateListen( GetSessionManager(), g_serverinfo.m_masterServerInfo.usClientListenPort, "127.0.0.1" );
 }
 
 void MasterClientProtocol::Update()
@@ -101,6 +101,9 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 	if( pPacket == NULL ) return;										// 패킷이 없으면 나간다
 
 	FILE*	fp = NULL;
+	BOOL bSessionLocalTrusted = (_stricmp(pSession->m_szIP, "127.0.0.1") == 0);
+	BOOL bSessionAuthedMaster = (pClient != NULL && pClient->m_bLoginOK && pClient->m_nMasterLevel >= 102);
+	BOOL bSessionAuthorized   = (bSessionLocalTrusted || bSessionAuthedMaster);
 
 	// 패킷 커맨드에 따른 처리
 	switch( pPacket->usCmd )
@@ -112,7 +115,7 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 			sRequest_GMCLogin *pRecvMsg = (sRequest_GMCLogin *)pPacket;
 
 			fp = fopen("adminlogin.log", "a");
-			if(fp)		{	fprintf(fp, "recv sRequest_GMCLogin : pRecvMsg->szID:%s, pRecvMsg->szPW:%s\n", pRecvMsg->szID, pRecvMsg->szPW);	fclose(fp);		}
+			if(fp)		{	fprintf(fp, "recv sRequest_GMCLogin : pRecvMsg->szID:%s, pRecvMsg->szPW:[REDACTED]\n", pRecvMsg->szID);	fclose(fp);		}
 
 			sDBRequest_AdminLogin	sendMsg1;
 
@@ -132,13 +135,14 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 			g_ap.GetSession()->GetSendBuffer()->Write( (BYTE *)&sendMsg1 );
 
 			fp = fopen("adminlogin.log", "a");
-			if(fp)		{	fprintf(fp, "send sDBRequest_AdminLogin : sendMsg1.usMasterCharID:%d, sendMsg1.userid:%s, sendMsg1.userpw:%s\n", sendMsg1.usMasterCharID, sendMsg1.userid, sendMsg1.userpw);	fclose(fp);		}
+			if(fp)		{	fprintf(fp, "send sDBRequest_AdminLogin : sendMsg1.usMasterCharID:%d, sendMsg1.userid:%s, sendMsg1.userpw:[REDACTED]\n", sendMsg1.usMasterCharID, sendMsg1.userid);	fclose(fp);		}
 
 		}
 		break;
 
 	case MASTERMSG_REQUEST_SERVERINFO1:
 		{
+			if( !bSessionAuthorized ) break;
 			g_serverinfo.Wait();
 
 			sResponse_ServerInfo1	sendMsg2;
@@ -157,6 +161,7 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case MASTERMSG_REQUEST_SERVERINFO2:
 		{
+			if( !bSessionAuthorized ) break;
 			g_serverinfo.Wait();
 
 			sResponse_ServerInfo2	sendMsg3;
@@ -208,9 +213,12 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUMC_REQUEST_SERVER_ON:
 		{
+			if( !bSessionAuthorized ) break;
 			sRequest_GMCServerOn *pMsg = (sRequest_GMCServerOn*)pPacket;
+			int idx = 4 + ( pMsg->siServerID * 3 );
+			if( pMsg->siServerID < 0 || pMsg->siServerID >= g_serverinfo.GetWorldCount() || idx < 0 || idx >= MAX_SERVER_COUNT ) break;
 
-			ITZSession *pSession = g_sp.m_serverSession[ 4 + ( pMsg->siServerID * 3 ) ];
+			ITZSession *pSession = g_sp.m_serverSession[ idx ];
 
 			if( pSession ) 
 			{
@@ -226,9 +234,12 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUMC_REQUEST_SERVER_OFF:
 		{
+			if( !bSessionAuthorized ) break;
 			sRequest_GMCServerOff *pMsg = (sRequest_GMCServerOff*)pPacket;
+			int idx = 4 + ( pMsg->siServerID * 3 );
+			if( pMsg->siServerID < 0 || pMsg->siServerID >= g_serverinfo.GetWorldCount() || idx < 0 || idx >= MAX_SERVER_COUNT ) break;
 
-			ITZSession *pSession = g_sp.m_serverSession[ 4 + ( pMsg->siServerID * 3 ) ];
+			ITZSession *pSession = g_sp.m_serverSession[ idx ];
 
 			if( pSession ) 
 			{
@@ -244,6 +255,7 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUMC_REQUEST_ALL_SERVER_ON:
 		{
+			if( !bSessionAuthorized ) break;
 			for( int i = 0; i < g_serverinfo.GetWorldCount(); ++i )
 			{
 				ITZSession *pSession = g_sp.m_serverSession[ 4 + ( i * 3 ) ];
@@ -265,6 +277,7 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUMC_REQUEST_ALL_SERVER_OFF:
 		{
+			if( !bSessionAuthorized ) break;
 			for( int i = 0; i < g_serverinfo.GetWorldCount(); ++i )
 			{
 				ITZSession *pSession = g_sp.m_serverSession[ 4 + ( i * 3 ) ];
@@ -286,9 +299,12 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUMC_REQUEST_GAMEDBMANAGER_ON:
 		{
+			if( !bSessionAuthorized ) break;
 			sRequest_GMCGameDBManagerOn *pMsg = (sRequest_GMCGameDBManagerOn*)pPacket;
+			int idx = 5 + ( pMsg->siServerID * 3 );
+			if( pMsg->siServerID < 0 || pMsg->siServerID >= g_serverinfo.GetWorldCount() || idx < 0 || idx >= MAX_SERVER_COUNT ) break;
 
-			ITZSession *pSession = g_sp.m_serverSession[ 5 + ( pMsg->siServerID * 3 ) ];
+			ITZSession *pSession = g_sp.m_serverSession[ idx ];
 
 			if( pSession ) 
 			{
@@ -304,9 +320,12 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUMC_REQUEST_GAMEDBMANAGER_OFF:
 		{
+			if( !bSessionAuthorized ) break;
 			sRequest_GMCServerOff *pMsg = (sRequest_GMCServerOff*)pPacket;
+			int idx = 5 + ( pMsg->siServerID * 3 );
+			if( pMsg->siServerID < 0 || pMsg->siServerID >= g_serverinfo.GetWorldCount() || idx < 0 || idx >= MAX_SERVER_COUNT ) break;
 
-			ITZSession *pSession = g_sp.m_serverSession[ 5 + ( pMsg->siServerID * 3 ) ];
+			ITZSession *pSession = g_sp.m_serverSession[ idx ];
 
 			if( pSession ) 
 			{
@@ -322,6 +341,7 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUMC_REQUEST_ALL_GAMEDBMANAGER_ON:
 		{
+			if( !bSessionAuthorized ) break;
 			for( int i = 0; i < g_serverinfo.GetWorldCount(); ++i )
 			{
 				ITZSession *pSession = g_sp.m_serverSession[ 5 + ( i * 3 ) ];
@@ -341,6 +361,7 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUMC_REQUEST_ALL_GAMEDBMANAGER_OFF:
 		{
+			if( !bSessionAuthorized ) break;
 			for( int i = 0; i < g_serverinfo.GetWorldCount(); ++i )
 			{
 				ITZSession *pSession = g_sp.m_serverSession[ 5 + ( i * 3 ) ];
@@ -487,39 +508,25 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUMC_REQUEST_MAKEFILE:
 		{
-			sRequest_GMC_MakeFile *pRecvMsg = (sRequest_GMC_MakeFile *)pPacket;
-
-			sResponse_GMC_MakeFile sendMsg( pRecvMsg->GetFileName() );
-
-			g_sp.SendPacketAll( (char *)&sendMsg );
+			printf("[MasterServer] Blocked disabled remote file command %u from %s\n", pPacket->usCmd, pSession->m_szIP);
 		}
 		break;
 
 	case GOONZUMC_REQUEST_MAKEDIRECTORY:
 		{
-			sRequest_GMC_MakeDirectory *pRecvMsg = (sRequest_GMC_MakeDirectory *)pPacket;
-
-			sResponse_GMC_MakeDirectory sendMsg( pRecvMsg->GetDirectoryName() );
-
-			g_sp.SendPacketAll( (char *)&sendMsg );
+			printf("[MasterServer] Blocked disabled remote directory command %u from %s\n", pPacket->usCmd, pSession->m_szIP);
 		}
 		break;
 
 	case GOONZUMC_REQUEST_SEND_FILEDATA:
 		{
-			sRequest_GMC_SendFileData *pRecvMsg = (sRequest_GMC_SendFileData *)pPacket;
-
-			sResponse_GMC_SendFileData sendMsg( pRecvMsg->m_siSendCount,
-				pRecvMsg->m_siReadData,
-				pRecvMsg->m_szFileName,
-				pRecvMsg->m_cData );
-
-			g_sp.SendPacketAll( (char *)&sendMsg );
+			printf("[MasterServer] Blocked disabled remote file-data command %u from %s\n", pPacket->usCmd, pSession->m_szIP);
 		}
 		break;
 
 	case GOONZUGM_REQUEST_ACCOUNTCHARINFO:
 		{
+			if( !bSessionAuthorized ) break;
 			sRequest_GMC_AccountCharInfo *pRecvMsg = (sRequest_GMC_AccountCharInfo *)pPacket;
 
 			pRecvMsg->m_siCharID = pSession->GetPerson()->GetCharID();
@@ -530,6 +537,7 @@ void MasterClientProtocol::SessionProc( ITZSession *pSession )
 
 	case GOONZUGM_REQUEST_USERCHARINFO:
 		{
+			if( !bSessionAuthorized ) break;
 			sRequest_GMC_UserCharInfo *pRecvMsg = (sRequest_GMC_UserCharInfo *)pPacket;
 
 			pRecvMsg->m_siCharID = pSession->GetPerson()->GetCharID();

@@ -1006,7 +1006,7 @@ void DBGameProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *sz
 	
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 	
-	GetListen()->CreateListen( GetSessionManager(), usPort );
+	GetListen()->CreateListen( GetSessionManager(), usPort, "127.0.0.1" );
 
 	SetFPS( 15 );
 

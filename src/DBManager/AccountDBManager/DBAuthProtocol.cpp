@@ -21,7 +21,7 @@ void DBAuthProtocol::Init( UI16 usPort, char *szDBIP, char *szDatabase, char *sz
 	
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 	
-	GetListen()->CreateListen( GetSessionManager(), usPort );
+	GetListen()->CreateListen( GetSessionManager(), usPort, "127.0.0.1" );
 
 	SetFPS( 200 );
 }
@@ -107,8 +107,8 @@ void DBAuthProtocol::SessionProc( ITZSession *pSession )
 				memcpy( sendMsg.userIP, pRecvMsg->userIP,			sizeof(sendMsg.userIP) );
 				memcpy( sendMsg.macaddress, pRecvMsg->macaddress,	sizeof(sendMsg.macaddress) );
 
-				printf( "pRecvMsg = Id: %s, Pwd: %s,  userIP: %s \n", pRecvMsg->userid , pRecvMsg->userpw , pRecvMsg->userIP);
-				printf( "sendMsg = Id: %s, Pwd: %s,  userIP: %s \n", sendMsg.userid, sendMsg.userpw , sendMsg.userIP);
+				printf( "pRecvMsg = Id: %s, Pwd: [REDACTED],  userIP: %s \n", pRecvMsg->userid, pRecvMsg->userIP);
+				printf( "sendMsg = Id: %s, Pwd: [REDACTED],  userIP: %s \n", sendMsg.userid, sendMsg.userIP);
 
 				BEGIN_SP( "rsp_IDNumGet" )
 					m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->userid,		 	sizeof(pRecvMsg->userid) );
@@ -314,8 +314,8 @@ void DBAuthProtocol::SessionProc( ITZSession *pSession )
 				memcpy( sendMsg.macaddress, pRecvMsg->macaddress, sizeof(sendMsg.macaddress) );
 				memcpy( sendMsg.Blackbox, pRecvMsg->Blackbox, sizeof(sendMsg.Blackbox) );
 
-				printf( "pRecvMsg = Id: %s, Pwd: %s,  userIP: %s \n", pRecvMsg->userid , pRecvMsg->userpw , pRecvMsg->userIP);
-				printf( "sendMsg = Id: %s, Pwd: %s,  userIP: %s \n", sendMsg.userid, sendMsg.userpw , sendMsg.userIP);
+				printf( "pRecvMsg = Id: %s, Pwd: [REDACTED],  userIP: %s \n", pRecvMsg->userid, pRecvMsg->userIP);
+				printf( "sendMsg = Id: %s, Pwd: [REDACTED],  userIP: %s \n", sendMsg.userid, sendMsg.userIP);
 
 				BEGIN_SP( "rsp_IDNumGet" )
 					m_odbc.SetParam( SQL_VARCHAR, pRecvMsg->userid, sizeof(pRecvMsg->userid) );

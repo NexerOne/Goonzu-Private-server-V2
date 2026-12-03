@@ -22,7 +22,7 @@ void FrontGameProtocol::Init(UI16 siListenPort)
 	
 	GetNetIOCP()->CreateIOCP( GetSessionManager(), 1 );
 	
-	GetListen()->CreateListen( GetSessionManager(), siListenPort );
+	GetListen()->CreateListen( GetSessionManager(), siListenPort, "127.0.0.1" );
 
 	g_CLogPrint.WriteFileLog( "ProcessLog.txt", __FILE__, __LINE__, "FrontGameProtocol::Init(%d)", siListenPort );
 }

@@ -104,7 +104,7 @@ void AccountDBProcess::Run()
 
 							// 넥슨 채널링을 위한 ID체크 -넥슨은 DB에서 ID가 변환되어 들어와야 한다.
 							memcpy( sendMsg.userid, pRecvMsg->userid, 20 );
-							sendMsg.szBlockReason[ 19 ] = NULL;
+							sendMsg.userid[ 19 ] = NULL;
 
 							sendMsg.siAuthKey = pRecvMsg->idnum;
 
@@ -177,7 +177,7 @@ void AccountDBProcess::Run()
 							sendMsg.usFrontCharID = pRecvMsg->usFrontCharID;
 
 							memcpy( sendMsg.userid, pRecvMsg->userid, 20 );
-							sendMsg.szBlockReason[ 19 ] = NULL;
+							sendMsg.userid[ 19 ] = NULL;
 
 							sendMsg.siAuthKey = pRecvMsg->idnum;
 
@@ -363,14 +363,22 @@ void AccountDBProcess::SendMsg( sPacketHeader *pPacket )
 
 	if( m_siWorkSlot == DBCONNECTION_NUMBER ) m_siWorkSlot = 0;
 
+	int attempts = 0;
 	while( m_pAccountDBSession[ m_siWorkSlot ]->GetState() != SESSION_STATE_ESTABLISHED ) {
+		if( ++attempts >= DBCONNECTION_NUMBER ) {
+			LeaveCriticalSection( &m_cs );
+			return;
+		}
 		m_siWorkSlot++;
 		if( m_siWorkSlot == DBCONNECTION_NUMBER ) m_siWorkSlot = 0;
 	}
 
-	if( m_pAccountDBSession[ m_siWorkSlot ]->GetSendBuffer() == NULL ) return;
+	if( m_pAccountDBSession[ m_siWorkSlot ]->GetSendBuffer() == NULL ) {
+		LeaveCriticalSection( &m_cs );
+		return;
+	}
 
-	m_pAccountDBSession[ m_siWorkSlot ]->GetSendBuffer()->Write( (BYTE *)pPacket);	
+	m_pAccountDBSession[ m_siWorkSlot ]->GetSendBuffer()->Write( (BYTE *)pPacket);
 	
 	LeaveCriticalSection( &m_cs );
 }
