@@ -25,96 +25,6 @@
 #include "Interface\ErrorMsgDlg\ErrorMsgDlg.h"
 #include "Interface\NotifyMsgDlg\NotifyMsgDlg.h"
 
-void cltClient::DoMsg_GAMEMSG_RESPONSE_KINGGURIINFO(cltMsg* pclMsg, SI32 id)
-{
-	cltGameMsgResponse_KingGuriInfo* pclinfo = (cltGameMsgResponse_KingGuriInfo*)pclMsg->cData;
-
-	if( CKingGuriEvent::START == pclinfo->siCmd )
-	{
-		TCHAR* text = GetTxtFromMgr( 10195 );
-		pclMessage->SetMsg( text, 0, RGB(255, 255, 0)  );
-
-		text = GetTxtFromMgr( 10192 );
-		TCHAR buffer[256] = {'\0'};
-		TCHAR AreaName[64] = {'\0'};
-
-		POINT pos;
-		for( SI32 i = 0; i < MAX_KINGGURI_NUM; ++i )
-		{
-			if(AreaName == NULL )	continue	;
-			StringCchCopy( AreaName, 64, pclinfo->szAreaNmae[i] );
-			if(strlen(AreaName)<=0)	continue	;
-			Nsprintf( buffer, text, TEXT("areaname"), AreaName, NULL );
-
-			//[추가 : 황진성 2007. 11. 13 대왕 구리댁 이벤트 알림 노란색 글자로 보이고 좌표.]
-			if(pclClient->IsCountrySwitch( Switch_RaccoonEvent_Change_Goonzu ))
-			{
-				pos = pclinfo->m_ptPosition[i];
-			}
-			else
-			{
-				pos = pclinfo->m_ptPosition[pclinfo->m_siAreaIndex[i]];
-			}
-			StringCchPrintf( &buffer[strlen(buffer)], sizeof(buffer) - strlen(buffer)  ,"(%d, %d)", pos.x, pos.y );
-
-			//pclMessage->SetMsg( buffer );
-			pclMessage->SetMsg( buffer, 0, RGB(255, 255, 0) );
-		}
-	}
-	else if( CKingGuriEvent::ACTION == pclinfo->siCmd )
-	{
-		TCHAR* text = GetTxtFromMgr( 10192 );
-		TCHAR buffer[256] = {'\0'};
-		TCHAR AreaName[64] = {'\0'};
-
-		POINT pos;
-		for( SI32 i = 0; i < MAX_KINGGURI_NUM; ++i )
-		{
-			if(AreaName == NULL )	continue	;
-			//[추가 : 황진성 2007. 11. 13 맵이름이 없으면 생략.(맵 이름은 대왕 구리댁 죽을 때 삭제됨)]
-			if(0 == strlen(pclinfo->szAreaNmae[i]))				continue;
-
-			StringCchCopy( AreaName, 64, pclinfo->szAreaNmae[i] );
-			Nsprintf( buffer, text, TEXT("areaname"), AreaName, NULL );
-			
-			//[추가 : 황진성 2007. 11. 13 대왕 구리댁 이벤트 알림 노란색 글자로 보이고 좌표.]
-			if(pclClient->IsCountrySwitch( Switch_RaccoonEvent_Change_Goonzu))
-			{
-				pos = pclinfo->m_ptPosition[i];
-			}
-			else
-			{
-				pos = pclinfo->m_ptPosition[pclinfo->m_siAreaIndex[i]];
-			}
-			StringCchPrintf( &buffer[strlen(buffer)], sizeof(buffer) - strlen(buffer)  ,"(%d, %d)", pos.x, pos.y );
-					
-			//pclMessage->SetMsg( buffer );
-			pclMessage->SetMsg( buffer, 0, RGB(255, 255, 0) );
-		}
-	}
-	else if( CKingGuriEvent::DIE_KINGGURI ==pclinfo->siCmd )
-	{
-	//	TCHAR* text = GetTxtFromMgr( 10193 );
-	//	pclMessage->SetMsg( text );
-
-		TCHAR* text = GetTxtFromMgr( 10194 );
-		TCHAR buffer[256] = {'\0'};
-		TCHAR userName[MAX_PLAYER_NAME] = {'\0'};
-		StringCchCopy( userName, MAX_PLAYER_NAME, pclinfo->szUserName );
-		Nsprintf( buffer, text, TEXT("user"), userName, NULL );
-		pclMessage->SetMsg( buffer, 0, RGB(255, 255, 0));
-	}
-	else if( CKingGuriEvent::END == pclinfo->siCmd )
-	{
-		TCHAR* text = GetTxtFromMgr( 10193 );
-		pclMessage->SetMsg( text, 0, RGB(255, 255, 0));
-	}
-	//[추가 : 황진성 2007. 11. 14 대왕 구리댁 죽이고 얻은 아이템과 유저 공지.]
-	else if( CKingGuriEvent::ITEM == pclinfo->siCmd )
-	{
-		pclMessage->SetMsg( pclinfo->szBuffer, 0, RGB(255, 255, 0));
-	}
-}
 
 //[추가 : 황진성 2007. 11. 29 산타라쿤 이벤트 메시지 처리기 추가.]
 void cltClient::DoMsg_GAMEMSG_RESPONSE_SANTARACCOONINFO(cltMsg* pclMsg, SI32 id)
@@ -185,11 +95,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_SANTARACCOONINFO(cltMsg* pclMsg, SI32 id)
 	{
 		TCHAR* text = GetTxtFromMgr( 7682 );
 		pclMessage->SetMsg( text, 0, RGB(255, 255, 0));
-	}
-	//[추가 : 황진성 2007. 11. 29 산타라쿤을 죽이고 얻은 아이템과 유저 공지.]
-	else if( CKingGuriEvent::ITEM == pclinfo->siCmd )
-	{
-		pclMessage->SetMsg( pclinfo->szBuffer, 0, RGB(255, 255, 0));
 	}
 }
 // [영훈] 2008.01.13 - 설날이벤트 : 카이트 라쿤 메시지 처리

@@ -43,9 +43,7 @@
 #include "../CommonLogic/Mine/Mine.h"
 #include "../CommonLogic/Guild/Guild.h"
 #include "../CommonLogic/BlackArmy/BlackArmy.h"
-#include "../CommonLogic/Koinobory/Koinobory.h"
 #include "../CommonLogic/SantaRaccoon/SantaRaccoon.h"
-#include "../CommonLogic/KoinoboryFamily/KoinoboryFamily.h"
 #include "../CommonLogic/CommonLogic.h"
 #include "../CommonLogic/MagicMgr/MagicMgr.h"
 #include "../CommonLogic/MagicMgr/MagicBaseInfo.h"
@@ -146,8 +144,8 @@
 #include "Minister/Minister-Yezo.h"
 #include "Minister/Minister-Byungzo.h"
 
-#include "Event/KingGuri/KingGuri.h"
-#include "Event/GoonzuKingGuri/GoonzuKingGuri.h"// [성웅] 라쿤이벤트 군주 이벤트로 변경 2009-10
+#include "Event/GiantRaccoon/GiantRaccoonEvent.h"
+
 #include "Empire/EmpireManager.h"
 
 #include "ServerReward/ServerReward.h"
@@ -250,11 +248,11 @@ cltServer::cltServer(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 
 	bNoChargeGetItemFromNPC = false;
 
-	pclKingGuriEventManager			= NULL;
-	pclGoonzuKingGuriEventManager	= NULL; // [성웅] 라쿤이벤트 군주 이벤트로 변경 2009-10
+	pclGiantRaccoonEvent			= NULL;
+	
 	pclSantaRaccoon					= NULL;	// [추가 : 황진성 2007. 11. 29 산타라쿤 이벤트 포인터 NULL로]
 
-	//pclKingGuriEventManager = new CKingGuriEvent;
+
 	pclEmpireManager = new CEmpireManager;
 
 	dwVillageWarStartHour			= 0;
@@ -803,26 +801,8 @@ void cltServer::Create()
 	//	pclGodHandManager = new CItemGodHandManager;
 
 	
-	if(IsCountrySwitch(Switch_RaccoonEvent_Change_Goonzu))// [성웅] 라쿤이벤트 군주 이벤트로 변경 2009-10
-	{
-		pclGoonzuKingGuriEventManager = new CGoonzuKingGuriEvent;
-
-		if (pclGoonzuKingGuriEventManager)	// 서버 처음 열면서 생성 하고 테이터를 로드 한다 .
-		{
-			pclGoonzuKingGuriEventManager->LoadData()	;
-		}
-		else
-		{
-			MessageBox( NULL, TEXT("pclGoonzuKingGuriEventManager = new CGoonzuKingGuriEvent;"), "Fail", 0 );
-		}
-	}
-	else
-	{
-		if(pclClient->IsCountrySwitch(Switch_KingGuriEvent))
-		{
-			pclKingGuriEventManager = new CKingGuriEvent;
-		}
-	}
+	// Giant Raccoon: one event, driven by ServerData/GiantRaccoon/GiantRaccoonSchedule.txt.
+	pclGiantRaccoonEvent = new CGiantRaccoonEvent;
 	//if(pclClient->IsCountrySwitch(Switch_SantaRaccoonEvent))
 	{
 		pclSantaRaccoon	= new CSantaRaccoon;			
@@ -1066,8 +1046,7 @@ cltServer::~cltServer()
 	} 
 
 	NDelete( pclEmpireManager );
-	NDelete( pclKingGuriEventManager );
-	NDelete( pclGoonzuKingGuriEventManager );	// [성웅] 라쿤이벤트 군주 이벤트로 변경 2009-10
+	NDelete( pclGiantRaccoonEvent );
 	NDelete( pclGuildWarReserveManager );
 	NDelete( pclMinisterMgr );
 	NDelete( pclHashTable );
@@ -3220,19 +3199,9 @@ BOOL cltServer::ServerAction()
 			bVillageWarSwitch = false;
 		}
 
-		if ( IsCountrySwitch(Switch_RaccoonEvent_Change_Goonzu) )// [성웅] 라쿤이벤트 군주 이벤트로 변경 2009-10
+		if( pclGiantRaccoonEvent )
 		{
-			if( pclGoonzuKingGuriEventManager )
-			{
-				pclGoonzuKingGuriEventManager->Action();
-			}
-		}
-		else
-		{
-			if( pclKingGuriEventManager )
-			{
-				pclKingGuriEventManager->Action();
-			}
+			pclGiantRaccoonEvent->Action();
 		}
 
 		//KHY - 1113 - 크리스마스 이벤트 - 지크의 산타 라쿤.
@@ -3653,14 +3622,10 @@ BOOL cltServer::ServerAction()
 		{
 			if(siServiceArea == ConstServiceArea_Japan)
 			{
-				if(pclKoinoboryManager)
 				{
-					pclKoinoboryManager->Action();
 				}
 
-				if(pclKoinoboryFamilyManager)
 				{
-					pclKoinoboryFamilyManager->Action();
 				}
 			}
 

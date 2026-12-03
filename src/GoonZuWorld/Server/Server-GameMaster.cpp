@@ -44,9 +44,7 @@
 #include "..\CommonLogic\MsgType-System.h"
 #include "..\CommonLogic\BlackArmy\BlackArmy.h"
 #include "..\CommonLogic\CityHall\CityHall.h"
-#include "..\COmmonLogic\Koinobory\Koinobory.h"
 #include "..\Commonlogic\santaraccoon\santaraccoon.h"
-#include "..\Commonlogic\KoinoboryFamily\KoinoboryFamily.h"
 #include "..\CommonLogic\Msg\MsgType-WorldMoney.h"
 
 #include "../Lib/HashTable/HashTable_StringInt.h"
@@ -5798,7 +5796,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 
 		if(gamemasterlevel >= pclGMManager->pclGMInfo[ref]->siNeedGMLevel)
 		{
-			pclKoinoboryFamilyManager->StartEvent();
 		}
 		else
 		{
@@ -5812,7 +5809,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 
 		if(gamemasterlevel >= pclGMManager->pclGMInfo[ref]->siNeedGMLevel)
 		{
-			pclKoinoboryFamilyManager->EndEvent();
 		}
 		else
 		{
@@ -6587,25 +6583,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 
 		//	sDBRequest_SetTeacherPoint clSetTeacherPoint( pclCM->CR[id]->pclCI->clBI.clFatherInfo.clFather.GetPersonID(), updateTeacherPoint );
 		//	SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clSetTeacherPoint);
-		}
-	}
-	else if(_tcscmp(order, TEXT("kingguri")) == 0)
-	{
-		SI32 ref = pclGMManager->FindUniqueFromOrder(order);
-
-		if(gamemasterlevel >= pclGMManager->pclGMInfo[ref]->siNeedGMLevel)
-		{
-			SI32 type = 0;
-			sscanf( &pstring[1], "%s %d", order, &type );
-			
-			if( 0 == type )
-			{
-				pclKingGuriEventManager->End();
-			}
-			else if( 1== type )
-			{
-				pclKingGuriEventManager->MakeKingGuri();
-			}
 		}
 	}
 	else if(_tcscmp(order, TEXT("limituser")) == 0)

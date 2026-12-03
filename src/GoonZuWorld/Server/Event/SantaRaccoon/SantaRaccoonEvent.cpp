@@ -33,19 +33,16 @@ CSantaRaccoon::CSantaRaccoon() : cltEvent()
 		m_siSantaRaccoonID[i] = 0;
 	}
 
-	// 대왕구리댁과 같은 곳에서 출현하므로 좌표정보는 구리댁 것을 이용한다.
-	FILE* fp = fopen("ServerData\\KingGuri\\KingGuriInfo.txt", "rt");
+	// Santa raccoon spawns where the giant raccoon does, so it reads the same
+	// plain-text schedule instead of the old encrypted KingGuriInfo.txt.
+	FILE* fp = fopen("ServerData\\GiantRaccoon\\GiantRaccoonSchedule.txt", "rt");
 	if(fp == NULL)
 	{
-		printf("[SantaRaccoon] Missing ServerData\\KingGuri\\KingGuriInfo.txt; skipping event coordinates\n");
+		printf("[SantaRaccoon] Missing ServerData\\GiantRaccoon\\GiantRaccoonSchedule.txt; skipping event coordinates\n");
 		return;
 	}
 
 	TCHAR buffer[256] = {'\0'};
-	for( i = 0;i< 7;i++ )
-	{
-		fgets(buffer, 256, fp);
-	}
 
 	SI32 count = 0;
 	while( fgets( buffer, 256, fp ) != NULL )

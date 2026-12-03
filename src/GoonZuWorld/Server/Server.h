@@ -129,7 +129,7 @@ class CPartyObj;
 class cltStockOfferingManager;
 class cltIDNumTable;
 class GMProtocol;
-class CKingGuriEvent;
+class CGiantRaccoonEvent;
 class CEmpireManager;
 class CSantaRaccoon;				//[추가 : 황진성 2007. 11. 29 산타라쿤 클레스.]
 class cltRewardMgr;
@@ -140,7 +140,6 @@ class cltContributionEvent_Common;
 class cltGiantRaccoonResurrectEvent;	// 자이언트 라쿤 부활
 
 
-class CGoonzuKingGuriEvent;//[성웅] 라쿤이벤트 군주 이벤트로 변경
 
 struct sGameServerRefreshInfo;
 
@@ -866,8 +865,7 @@ public:
 
 	bool					bNoChargeGetItemFromNPC;	// 클라라를 통한 물품 회수 수수료 없음
 
-	CKingGuriEvent*			pclKingGuriEventManager;
-	CGoonzuKingGuriEvent*	pclGoonzuKingGuriEventManager;
+	CGiantRaccoonEvent*	pclGiantRaccoonEvent;
 	CEmpireManager*			pclEmpireManager;
 
 	// 신고된 매크로 유저 관리
@@ -2373,8 +2371,6 @@ public:
 	//-------------------------------------------------------------------------------------------------------------------
 	//[성웅] 라쿤이벤트 군주 이벤트로 변경
 	//-------------------------------------------------------------------------------------------------------------------
-	void DoMsg_GAMEMSG_REQUEST_RACCOONEVENT_TOGOONZU(cltMsg* pclMsg, SI32 id);		//[성웅] 라쿤이벤트 군주 이벤트로 변경
-	void DoMsg_GAMEMSG_REQUEST_GOONZURACCOONEVENT_SETINFO(cltMsg* pclMsg, SI32 id);		//[성웅] 라쿤이벤트 군주 이벤트로 변경
 
 	//=============================================================================================
 	// [기형] 배틀로얄
@@ -2412,7 +2408,6 @@ public:
 
 	void DoMsg_GAMEMSG_REQUEST_SEARCHMANUFACTURE(cltMsg* pclMsg, SI32 id);
 
-	void DoMsg_GAMEMSG_REQUEST_GORACCOONWORLD(cltMsg* pclMsg, SI32 id);		//[성웅] 라쿤월드로 이동 하기 
 	// [성웅] 레벨 보상 상자에서 아이템을 준다 
 	void DoMsg_GAMEMSG_REQUEST_OPEN_LEVEL_LIMIT_BOX(cltMsg* pclMsg,SI32 id);	//[성웅] 레벨 제한 상자 오픈 
 

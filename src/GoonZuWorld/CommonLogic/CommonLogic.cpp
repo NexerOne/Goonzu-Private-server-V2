@@ -26,9 +26,7 @@
 #include "DevTool/DevServerInfo/DevServerInfo.h"
 #include "DevTool/DevInHereMapChar/DevInHereMapChar.h"
 #include "BlackArmy/BlackArmy.h"
-#include "Koinobory/Koinobory.h"
 #include "SantaRaccoon/SantaRaccoon.h"
-#include "KoinoboryFamily/KoinoboryFamily.h"
 #include "WorldMoneyMgr/WorldMoneyMgr.h"
 #include "WorldTraderMgr/WorldTraderManager.h"
 
@@ -1513,11 +1511,9 @@ void cltCommonLogic::Create()
 	//-------------------------------
 	// 코이노보리 이벤트 관리자
 	//-------------------------------
-	pclKoinoboryManager = new cltKoinoboryManager();
 
 	pclSantaRaccoonManager = new cltSantaRaccoonManager();
 
-	pclKoinoboryFamilyManager = new	cltKoinoboryFamilyManager();
 
 	//--------------------------------
 	// 가차메니져
@@ -1883,8 +1879,6 @@ cltCommonLogic::~cltCommonLogic()
 	//	NDelete( pclItemMallButtonManager);
 	//	NDelete( pclItemMallManager );
 	NDelete( pclMonsterGroupManager);
-	NDelete( pclKoinoboryFamilyManager );
-	NDelete( pclKoinoboryManager );
 	NDelete( pclSantaRaccoonManager );
 	NDelete( pclBlackArmyManager );
 	NDelete( pclBlackWarManager );

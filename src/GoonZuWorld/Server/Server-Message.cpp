@@ -1130,8 +1130,6 @@ void cltServer::RegisterServerMsgMap()
 		//-------------------------------------------------------------------------------------------------------------------
 		//[성웅] 라쿤이벤트 군주 이벤트로 변경
 		//-------------------------------------------------------------------------------------------------------------------
-		ServerMessageMap( GAMEMSG_REQUEST_RACCOONEVENT_TOGOONZU, DoMsg_GAMEMSG_REQUEST_RACCOONEVENT_TOGOONZU);
-		ServerMessageMap( GAMEMSG_REQUEST_GOONZURACCOONEVENT_SETINFO, DoMsg_GAMEMSG_REQUEST_GOONZURACCOONEVENT_SETINFO);
 
 		// [기형] 배틀로얄
 		ServerMessageMap(GAMEMSG_REQUEST_BATTLEROYAL_REMAINEDTIME,	DoMsg_GAMEMSG_REQUEST_BATTLEROYAL_REMAINEDTIME);
@@ -1189,7 +1187,6 @@ void cltServer::RegisterServerMsgMap()
 
 		ServerMessageMap(GAMEMSG_REQUEST_SEARCHMANUFACTURE,							DoMsg_GAMEMSG_REQUEST_SEARCHMANUFACTURE);
 
-		ServerMessageMap(GAMEMSG_REQUEST_GO_RACCOONWORLD,							DoMsg_GAMEMSG_REQUEST_GORACCOONWORLD);
 		// [성웅] 레벨 보상 상자에서 아이템을 준다 
 		ServerMessageMap(GAMEMSG_REQUEST_OPEN_LEVEL_LIMIT_BOX,						DoMsg_GAMEMSG_REQUEST_OPEN_LEVEL_LIMIT_BOX);
 		//[성웅] // 죽었던 말던 어떤상황이던 아이템을 줄인다
