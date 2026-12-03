@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import queue
 import re
+import socket
 import subprocess
 import sys
 import threading
@@ -1485,6 +1486,13 @@ def make_handler(ctx: ManagerContext):
 
 class QuietThreadingHTTPServer(ThreadingHTTPServer):
     """ThreadingHTTPServer that suppresses expected client keep-alive socket resets."""
+
+    allow_reuse_address = False
+
+    def server_bind(self) -> None:
+        if os.name == "nt" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
     def handle_error(self, request: Any, client_address: Any) -> None:
         exc = sys.exc_info()[1]
