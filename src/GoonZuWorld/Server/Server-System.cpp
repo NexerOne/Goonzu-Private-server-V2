@@ -980,7 +980,24 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_CHAT(cltMsg* pclMsg, SI32 id)
 		// 운영자 명령이면, 
 		else
 		{
-			if(OperateGameMasterOrder(pChatMsg, id) == false)
+			// There are two GM dispatchers. cltServer::GMOrder() (Server.cpp) is the
+			// full one used by the Server Manager Admin API - it has /reload,
+			// /giveitem with grade/element/warranty, /townopen, /syncstock and more.
+			// OperateGameMasterOrder() (Server-GameMaster.cpp) is the older in-game
+			// one with ~168 other orders. In-game chat used to call only the old one,
+			// so /reload, /giveitem <player> ... and /gmmode behaved differently
+			// from the Server Manager buttons.
+			//
+			// GMOrder() reports FALSE for an order it does not know, so try it first
+			// and fall back to the old dispatcher, which keeps every order working.
+			BOOL bHandled = GMOrder( pChatMsg );
+
+			if( bHandled == FALSE )
+			{
+				bHandled = OperateGameMasterOrder( pChatMsg, id );
+			}
+
+			if( bHandled == FALSE )
 			{
 				// 명렁에 실패했음을 알려준다				
 				cltGameMsgResponse_Notice clNotice(TEXT("FAIL"), TEXT("Master Order Error"),true);
