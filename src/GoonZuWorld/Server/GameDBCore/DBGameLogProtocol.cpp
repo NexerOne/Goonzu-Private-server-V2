@@ -49,7 +49,10 @@ void DBGameLogProtocol::MessageProc()
 {
 	if( m_pPacket == NULL ) return;
 
-	if(m_pPacket->usCmd >= 0 && m_pPacket->usCmd <= DBLOGMSG_END)
+	// m_pDBMsgPtr holds DBLOGMSG_END entries (valid indexes 0..DBLOGMSG_END-1),
+	// so usCmd == DBLOGMSG_END read one entry past the array and called
+	// whatever followed it as a function pointer. DBGameProtocol.cpp uses <.
+	if(m_pPacket->usCmd < DBLOGMSG_END)
 	{
 		(this->*(this->m_pDBMsgPtr[m_pPacket->usCmd].Func))();
 		//PersonalLog();
