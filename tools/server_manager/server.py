@@ -776,33 +776,25 @@ def make_handler(ctx: ManagerContext):
                 supports_elem = bool(item_meta and item_meta.get("element_slot") in ("weapon", "armor"))
                 effective_element = raw_element if (supports_elem and raw_elem_lvl > 0) else "none"
                 effective_elem_lvl = raw_elem_lvl if (supports_elem and effective_element != "none") else 0
-                # The real GM orders are /ci <char_slot> <item_name> <qty> (one of the
-                # issuer's own characters) and /ciall <item_name> <qty> (all online). Both
-                # take an item NAME, never an id, grade, element or warranty flag, so the
-                # old /giveitem <name> <id> ... and /giveitemall <id> ... never executed.
-                if not item_meta:
-                    self._send_json(
-                        {"ok": False, "error": f"Item #{item_unique} is not in the item catalog"},
-                        status=400,
-                    )
-                    return
-                gm_item_name = str(item_name).replace(" ", "_")
+                # Real GM orders (GMInfo.dat), all by item NAME or ItemUnique:
+                #   /giveitemone <item_name> <qty> <char_name> <msg>  -> that one player
+                #   /ciall       <item_name> <qty>                    -> all online
+                # The earlier "/giveitem <player> <id> <qty> <grade> ..." and
+                # "/giveitemall <id> ..." were not those signatures: /giveitem is
+                # <minlevel> <maxlevel> <item_name> <qty> <msg>, so its _stscanf("%s %d
+                # %d %s %d %s") failed on the name and it never delivered the item.
                 if target_mode not in ("player", "all"):
                     self._send_json({"ok": False, "error": "target must be 'player' or 'all'"}, status=400)
                     return
+                # The server resolves an item name or a numeric id, so pass the ID it knows.
+                gm_item = str(item_unique)
                 if target_mode == "all":
-                    cmd = f"/ciall {gm_item_name} {qty}"
+                    cmd = f"/ciall {gm_item} {qty}"
                 else:
-                    slot = body.get("char_slot", 0)
-                    try:
-                        slot = int(slot)
-                    except (TypeError, ValueError):
-                        self._send_json({"ok": False, "error": "char_slot must be an integer"}, status=400)
+                    if not player:
+                        self._send_json({"ok": False, "error": "Target character name required"}, status=400)
                         return
-                    if slot < 0 or slot > 2:
-                        self._send_json({"ok": False, "error": "char_slot must be 0..2"}, status=400)
-                        return
-                    cmd = f"/ci {slot} {gm_item_name} {qty}"
+                    cmd = f"/giveitemone {gm_item} {qty} {player} Luminary"
                 ok, msg = ctx.master.send_gm_order(cmd)
                 self._send_json(
                     {
@@ -814,8 +806,8 @@ def make_handler(ctx: ManagerContext):
                         "no_warranty": bool(no_warranty),
                         "element": effective_element,
                         "element_level": effective_elem_lvl,
-                        "note": "Server grants the base item by name; grade/element/warranty flags "
-                                "are not supported by /ci or /ciall.",
+                        "note": "Server grants the base item; no GM order sets grade, element "
+                                "or warranty, so those fields are recorded only.",
                     },
                     status=200 if ok else 400,
                 )

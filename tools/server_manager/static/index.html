@@ -495,21 +495,46 @@
             <div class="form-grid">
               <label>Recipient Scope
                 <select id="give-target-mode">
-                  <option value="player">One of the GM's own characters (/ci)</option>
+                  <option value="player">One Player (/giveitemone)</option>
                   <option value="all">All Online Players (/ciall)</option>
                 </select>
               </label>
               <label>Quantity (1-1000)
                 <input type="number" id="give-item-qty" value="1" min="1" max="1000">
               </label>
-              <label>GM Character Slot (0-2)
-                <input type="number" id="give-item-char-slot" value="0" min="0" max="2">
-                <small class="muted">Used by /ci; ignored by /ciall</small>
+              <label>Grade / Rarity
+                <select id="give-item-grade" disabled>
+                  <option value="normal">Normal Grade</option>
+                  <option value="low">Low Grade (Junk)</option>
+                  <option value="high">High Grade</option>
+                  <option value="master">Master Grade</option>
+                  <option value="perfect">Perfect Grade</option>
+                </select>
+                <small class="muted" id="give-item-rarity-hint">No GM order sets grade; the base item is granted</small>
+              </label>
+              <label class="checkbox-inline" style="align-self:end; padding-bottom:4px;">
+                <input type="checkbox" id="give-item-no-warranty" disabled>
+                <span>Remove Warranty Period</span>
+                <small class="muted" id="give-item-warranty-hint" style="display:block;">No GM order sets warranty</small>
+              </label>
+              <label>Element Type
+                <select id="give-item-element" disabled>
+                  <option value="none">None</option>
+                  <option value="fire">Fire</option>
+                  <option value="water">Water</option>
+                  <option value="wind">Wind</option>
+                  <option value="earth">Earth</option>
+                </select>
+                <small class="muted" id="give-item-element-hint">No GM order sets an element</small>
+              </label>
+              <label>Element Rank (1-10)
+                <input type="number" id="give-item-element-level" value="1" min="1" max="10" disabled>
               </label>
             </div>
             <p class="muted" style="margin:2px 0 8px;">
-              Items are granted by <strong>English item name</strong> via <code>/ci</code> or <code>/ciall</code>.
-              Grade, element and warranty flags are not supported by those GM orders.
+              One Player posts the item to the named character; All Online grants it live. Both take the
+              item by name or ItemUnique. Grade, element and warranty are recorded in the log but
+              <strong>the server grants the base item only</strong>.
             </p>
             <div class="form-row-inline">
               <input type="text" id="give-item-search" placeholder="Search English item by name or ID (e.g. sword, ginseng, 24000)...">

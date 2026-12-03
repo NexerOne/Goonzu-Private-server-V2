@@ -615,11 +615,44 @@
     }
   }
 
-  // The Grade / Element / Warranty controls were removed: /ci and /ciall are the only
-  // real item GM orders and they take an item name plus quantity, with no grade,
-  // element or warranty arguments, so those controls could never have any effect.
-  function updateGiveItemOptions() {
-    /* no-op: kept so existing call sites stay valid */
+  function updateGiveItemOptions(supportsRarity, warrantyDays, elementSlot = "none") {
+    const gradeSel = $("give-item-grade");
+    const rHint = $("give-item-rarity-hint");
+    const noWarChk = $("give-item-no-warranty");
+    const wHint = $("give-item-warranty-hint");
+    const elemSel = $("give-item-element");
+    const elemLvl = $("give-item-element-level");
+    const eHint = $("give-item-element-hint");
+    if (gradeSel) {
+      gradeSel.disabled = !supportsRarity;
+      if (!supportsRarity) gradeSel.value = "normal";
+    }
+    if (rHint) {
+      rHint.textContent = supportsRarity
+        ? "Recorded for the log; the server grants the base item"
+        : "Not applicable for consumables/stackables";
+    }
+    const days = Number(warrantyDays || 0);
+    if (noWarChk) {
+      noWarChk.disabled = days <= 0;
+      if (days <= 0) noWarChk.checked = false;
+    }
+    if (wHint) {
+      wHint.textContent = days > 0 ? `Default warranty: ${days} days` : "No default warranty on item";
+    }
+    const canElem = elementSlot === "weapon" || elementSlot === "armor";
+    if (elemSel) {
+      elemSel.disabled = !canElem;
+      if (!canElem) elemSel.value = "none";
+    }
+    if (elemLvl) {
+      elemLvl.disabled = !canElem || !elemSel || elemSel.value === "none";
+    }
+    if (eHint) {
+      eHint.textContent = elementSlot === "weapon"
+        ? "Recorded for the log; the server grants the base item"
+        : (elementSlot === "armor" ? "Recorded for the log; the server grants the base item" : "Not applicable");
+    }
   }
 
   async function searchItemsInto(searchInputId, resultsId, idInputId, badgeId) {
@@ -910,12 +943,21 @@
       $("give-item-id").value = String(uid);
       $("give-item-selected").textContent = `ID ${uid} — ${row.dataset.name}`;
       $("give-item-results").querySelectorAll(".item-pick-row").forEach((el) => el.classList.toggle("selected", el === row));
+      updateGiveItemOptions(row.dataset.rarity === "1", Number(row.dataset.warranty || 0), row.dataset.element || "none");
     });
     $("btn-give-item").addEventListener("click", async () => {
       const mode = $("give-target-mode").value;
       const itemUnique = Number($("give-item-id").value || 0);
       const qty = Number($("give-item-qty").value || 1);
-      const charSlot = Number(($("give-item-char-slot") || {}).value || 0);
+      const grade = ($("give-item-grade") && !$("give-item-grade").disabled) ? $("give-item-grade").value : "normal";
+      const noWarranty = Boolean($("give-item-no-warranty") && !$("give-item-no-warranty").disabled && $("give-item-no-warranty").checked);
+      const element = ($("give-item-element") && !$("give-item-element").disabled) ? $("give-item-element").value : "none";
+      const elementLevel = (element !== "none" && $("give-item-element-level")) ? Number($("give-item-element-level").value || 1) : 0;
+      const player = ($("gm-target-name").value || "").trim();
+      if (mode === "player" && !player) {
+        toast("Enter or select a Target Character Name first.", false);
+        return;
+      }
       if (itemUnique <= 0) {
         toast("Select a valid Item Unique ID.", false);
         return;
@@ -923,10 +965,13 @@
       try {
         const res = await api("/api/admin/give-item", "POST", {
           target: mode,
-          player: ($("gm-target-name").value || "").trim(),
+          player,
           item_unique: itemUnique,
           qty,
-          char_slot: charSlot,
+          grade,
+          no_warranty: noWarranty,
+          element,
+          element_level: elementLevel,
         });
         $("gm-console-out").textContent += `\n> ${res.command}\n${res.message}`;
         $("gm-console-out").scrollTop = $("gm-console-out").scrollHeight;
