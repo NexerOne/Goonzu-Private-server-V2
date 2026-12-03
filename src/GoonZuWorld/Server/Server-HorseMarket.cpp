@@ -1,7 +1,7 @@
 #include "..\Common\CommonHeader.h"
 #include "..\Server\Server.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-HorseMarket.h"
+#include "DBMsg-HorseMarket.h"
 
 #include "MsgRval-Define.h"
 #include "..\CommonLogic\Msg\MsgType-HorseMarket.h"

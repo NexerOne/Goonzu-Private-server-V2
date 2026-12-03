@@ -4,7 +4,7 @@
 #define	MAX_FONT_NUM			10
 
 #include <Directives.h>
-#include "../../../NLib/NTCHARString.h"
+#include "NLib/NTCHARString.h"
 
 #define MAX_NUM_FONT		256
 #define	MAX_INSTALL_FONT	10

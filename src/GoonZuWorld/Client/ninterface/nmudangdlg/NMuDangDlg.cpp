@@ -26,7 +26,7 @@
 #include "..\..\Client\Music\Music.h"
 #include "Char\KindInfo\KindInfo.h"
 
-#include "../../../../DBManager/GameDBManager_World/DBMsg-Summon.h"
+#include "DBMsg-Summon.h"
 
 #include "../../../Client/InterfaceMgr/Interface/ImageStatic.h"
 #include "../../../Client/InterfaceMgr/Interface/Button.h"

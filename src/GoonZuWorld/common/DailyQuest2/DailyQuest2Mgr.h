@@ -4,7 +4,7 @@
 #include "..\SMLib\LibList\LibListMgr.h"
 #include "NDataTypes.h"
 #include <time.h>
-#include "../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 #define MAX_AVAILABLE_DAILYQUEST2_NUM	30	///최대 데일리 퀘스트 생성 갯수
 

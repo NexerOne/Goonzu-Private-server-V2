@@ -6,9 +6,9 @@
 #include "MsgRval-Define.h"
 #include "../../CommonLogic/MsgType-Person.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 #include "../CommonLogic/MsgType-System.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 
 extern cltCommonLogic* pclClient;
 

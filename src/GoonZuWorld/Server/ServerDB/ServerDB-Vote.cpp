@@ -5,9 +5,9 @@
 #include "..\CommonLogic\MsgType-Person.h"
 #include "..\CommonLogic\MsgRval-Define.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Vote.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg-Vote.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 
 #include "../common/VoteMgr/VoteStatusMgr.h"
 

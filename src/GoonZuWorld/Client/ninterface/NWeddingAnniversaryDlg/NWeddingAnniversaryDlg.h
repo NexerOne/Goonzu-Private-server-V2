@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../InterfaceMgr/DialogController.h"
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 class CNWeddingAnniversaryDlg : public CDialogController
 {

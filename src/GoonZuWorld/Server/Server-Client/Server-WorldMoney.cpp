@@ -4,8 +4,8 @@
 #include "Char/CharManager/CharManager.h"
 #include "../Server/Server.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-WorldMoney.h"
+#include "DBMsg.h"
+#include "DBMsg-WorldMoney.h"
 
 #include "MsgRval-Define.h"
 

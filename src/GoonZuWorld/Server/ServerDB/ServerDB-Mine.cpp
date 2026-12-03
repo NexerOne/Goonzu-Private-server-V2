@@ -4,7 +4,7 @@
 #include "..\Server\Server.h"
 #include "..\Common\Letter\Letter.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Mine.h"
+#include "DBMsg-Mine.h"
 
 #include "Msg\MsgType-Mine.h"
 #include "MsgRval-Define.h"

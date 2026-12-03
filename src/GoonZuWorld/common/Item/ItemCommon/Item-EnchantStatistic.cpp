@@ -3,7 +3,7 @@
 //---------------------------------
 #include "cltItem.h"
 #include "CommonLogic.h"
-#include "../DBManager/GameDBManager_World/dbmsg.h"
+#include "dbmsg.h"
 
 
 #ifdef MAKE_BY_MUNIN //2007-05-16

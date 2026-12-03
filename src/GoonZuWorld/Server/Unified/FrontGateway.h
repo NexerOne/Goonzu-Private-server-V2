@@ -6,7 +6,7 @@
 #include "ITZNetworkThread.h"
 #include "ITZPerson.h"
 #include "ITZSessionFactory.h"
-#include "../../../Server/FrontServer/FrontMsg.h"
+#include "FrontMsg.h"
 
 #include <deque>
 #include <mutex>

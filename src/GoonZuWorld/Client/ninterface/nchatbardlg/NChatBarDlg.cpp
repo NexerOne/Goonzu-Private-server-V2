@@ -56,7 +56,7 @@
 #include "../../../common/HintDlg/HintDlg.h"
 
 #include "../../../lib/ScreenShot/CaptureJPG.h"
-#include "../../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 // 마을 상세 정보 
 #include "NInterface/NVillageDetailInfo/NVillageDetailInfo.h"

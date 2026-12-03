@@ -24,7 +24,7 @@
 #include "Skill/Skill-Manager.h"
 
 #include "Guild/Guild.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Guild.h"
+#include "DBMsg-Guild.h"
 
 //--------------------------------------
 // Server
@@ -34,11 +34,11 @@
 #include "../Common/PartyMgr/PartyObj.h"
 #include "../Common/PartyMgr/PartyMgr.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Summon.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Fishing.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-SoulGuard.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Summon.h"
+#include "DBMsg-Fishing.h"
+#include "DBMsg-SoulGuard.h"
 #include <MsgType-Person.h>
 #include <MsgType-Item.h>
 #include <MsgType-System.h>

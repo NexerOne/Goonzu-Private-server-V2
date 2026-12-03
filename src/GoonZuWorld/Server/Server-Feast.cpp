@@ -2,14 +2,14 @@
 #include "..\Common\CommonHeader.h"
 #include "..\Server\Server.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Feast.h"
+#include "DBMsg-Feast.h"
 #include "NDate.h"
 
 #include "MsgRval-Define.h"
 #include "..\CommonLogic\Msg\\MsgType-Feast.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Structure.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Structure.h"
 //-------------------------------------
 // Common
 //-------------------------------------

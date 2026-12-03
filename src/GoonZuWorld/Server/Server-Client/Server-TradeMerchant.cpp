@@ -10,8 +10,8 @@
 #include "..\Common\Map\Map.h"
 #include "../Common/Char/KindInfo/kindinfo.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-TradeMerchant.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-TradeMerchant.h"
 
 #include "../../CommonLogic/Msg/MsgType-TradeMerchant.h"
 #include "../../CommonLogic/MsgRval-Define.h"

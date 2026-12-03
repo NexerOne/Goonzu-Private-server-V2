@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../../InterfaceMgr/DialogController.h"
-#include "../../DBManager/GameDBManager_world/DBMsg-ItemMall.h"
+#include "DBMsg-ItemMall.h"
 //#include "../common/ItemMallManager/ItemMallManager.h"
 #include "../common/item/ItemCommon/ItemMallData.h"
 

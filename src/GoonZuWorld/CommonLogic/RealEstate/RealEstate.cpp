@@ -12,7 +12,7 @@
 #include "../CityHall/TaxpaymentListDlg.h"
 #include "../Server/Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-RealEstateMarket.h"
+#include "DBMsg-RealEstateMarket.h"
 #include "..\..\Client\Music\Music.h"
 
 

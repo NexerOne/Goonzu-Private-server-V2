@@ -16,14 +16,14 @@
 #include "../Statistics/Statistics.h"
 #include "Char\CharManager\CharManager.h"
 
-#include "../../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 
 //-----------------------------------
 // DBManager
 //----------------------------------
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-House.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg-House.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 
 
 //-----------------------------------

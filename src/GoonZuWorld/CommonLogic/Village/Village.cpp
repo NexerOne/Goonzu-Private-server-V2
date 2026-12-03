@@ -7,7 +7,7 @@
 
 #include "..\Client\Client.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg.h"
+#include "DBMsg.h"
 
 //------------------------------
 // CommonLogic
@@ -28,7 +28,7 @@
 //---------------------------------
 #include "..\Server\Server.h"
 #include "..\..\Server\Rank\Rank.h"
-#include "../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 
 extern cltCommonLogic* pclClient;
 

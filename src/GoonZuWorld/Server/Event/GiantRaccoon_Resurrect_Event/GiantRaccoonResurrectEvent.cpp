@@ -1,5 +1,5 @@
 #include "../../../common/Event/event.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Cityhall.h"
+#include "DBMsg-Cityhall.h"
 
 #include "../Server/Server.h"
 #include "../CommonLogic/MsgType-person.h"

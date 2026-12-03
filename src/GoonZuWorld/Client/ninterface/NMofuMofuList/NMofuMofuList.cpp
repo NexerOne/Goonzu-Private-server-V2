@@ -7,7 +7,7 @@
 #include "../Common/Event/MofuMofu/MofuMofu.h"
 #include "../CommonLogic/Msg/MsgType-MofuMofuEvent.h"
 
-#include "../../../NLib/NTCHARString.h"
+#include "NLib/NTCHARString.h"
 
 extern cltCommonLogic* pclClient;
 

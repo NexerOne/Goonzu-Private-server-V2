@@ -5,9 +5,9 @@
 
 #include "..\Server\Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Friend.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Friend.h"
 
 #include "..\Common\Order\Order.h"
 

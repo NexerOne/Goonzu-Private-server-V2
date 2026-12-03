@@ -16,19 +16,19 @@
 #include "Char\CharManager\CharManager.h"
 #include "GachaManager/GachaManager.h"
 
-#include "../../../Server/AuthServer/AuthMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "AuthMsg.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 
 #include "../../CommonLogic/Msg/MsgType-PrivateTrade.h"
 #include "../../CommonLogic/MsgType-System.h"
 
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Structure.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-CityHall.h"
-#include "../../../DBManager/GameDBManager_World/DBGameLogMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Friend.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-CityHall.h"
+#include "DBGameLogMsg.h"
+#include "DBMsg-Friend.h"
 
 #include "MsgRval-Define.h"
 #include "MsgType-Item.h"
@@ -38,9 +38,9 @@
 
 #include "../Lib/HashTable/HashTable_StringInt.h"
 
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
-#include "../../../AdminSystem/MasterServer/MasterMsg.h"
+#include "MasterMsg.h"
 #include "../../CommonLogic/CityHall/CityHall.h"
 
 extern cltCommonLogic* pclClient;

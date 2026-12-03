@@ -3,7 +3,7 @@
 
 #include "../../InterfaceMgr/DialogController.h"
 #include "../../InterfaceMgr/InterfaceFile.h"
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 
 class CNPannel_CharStatusDlg : public CDialogController

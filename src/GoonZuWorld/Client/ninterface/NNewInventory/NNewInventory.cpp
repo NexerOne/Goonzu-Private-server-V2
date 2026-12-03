@@ -30,7 +30,7 @@
 #include "../../Client/ninterface/NOpenBigItemBoxDlg/NOpenBigItemBoxDlg.h"
 #include "../../Client/ninterface/NMySummonDlg/NMySummonDlg.h"
 
-#include "../../../../DBManager/GameDBManager_World/DBMsg-ItemMall.h"
+#include "DBMsg-ItemMall.h"
 
 //#include "../../Client/NInterface/NCharStatus/NCharEquipWindow.h"
 

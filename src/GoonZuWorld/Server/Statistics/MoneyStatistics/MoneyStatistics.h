@@ -5,8 +5,8 @@
 #define _MONEYSTATISTICS_H
 
 #include "../../../Lib/Directives.h"
-#include "../../NLib/NTCHARString.h"
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NTCHARString.h"
+#include "NLib/NUpdateTimer.h"
 #include "../../../Lib/Directives.h"
 
 class cltMoneyStatistics

@@ -5,7 +5,7 @@
 #include "FrontGateway.h"
 #include "InProcessDBBus.h"
 #include "UnifiedConfig.h"
-#include "../../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 
 #include <atomic>
 #include <deque>

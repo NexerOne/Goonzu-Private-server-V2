@@ -3,14 +3,14 @@
 
 #include "../../common/Order/order.h"
 #include "../../common/JWLib/IsCorrectID/IsCorrectID.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
+#include "DBMsg.h"
 
 #include "MsgRval-Define.h"
 #include "MsgType-Person.h"
 #include "../../CommonLogic/MsgType-GawiBawiBo.h"
 #include "../GawiBawiBoMgr/GawiBawiBoMgr_Server.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 
 
 //  [8/12/2009 종호_GAWIBAWIBO]	금액 차감

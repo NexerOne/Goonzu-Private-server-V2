@@ -10,7 +10,7 @@
 #include "Char\CharManager\CharManager.h"
 
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-System.h"
+#include "DBMsg-System.h"
 #include "../../CommonLogic/MsgRval-Define.h"
 #include "../../CommonLogic/House/House.h"
 

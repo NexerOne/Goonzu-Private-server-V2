@@ -6,7 +6,7 @@
 #include "..\Common\CommonHeader.h"
 #include "..\Server\Server.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-House.h"
+#include "DBMsg-House.h"
 
 #include "..\Client\Interface\HouseUnit\HouseUnitBaseInfo.h"
 
@@ -16,7 +16,7 @@
 
 #include "../CommonLogic/RealEstate/RealEstate.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg-Item.h"
 
 //-------------------------------------
 // Common

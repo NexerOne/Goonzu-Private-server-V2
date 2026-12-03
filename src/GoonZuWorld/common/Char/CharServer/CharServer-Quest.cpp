@@ -4,7 +4,7 @@
 #include "../../Server/Server.h"
 #include "Char-Server.h"
 #include "../CharManager/CharManager.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 #include "../../Common/NPCManager/NPC.h"
 
 #include "../../GameEvent/GameEvent.h"

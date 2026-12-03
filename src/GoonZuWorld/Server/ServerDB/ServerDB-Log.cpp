@@ -9,7 +9,7 @@
 #include "../Common/Skill/Skill-Manager.h"
 #include "../Common/Char/CharManager/CharManager.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Log.h"
+#include "DBMsg-Log.h"
 
 //패킷 보내는 부분.
 

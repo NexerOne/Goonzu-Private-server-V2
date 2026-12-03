@@ -5,7 +5,7 @@
 #include <Graphic.h>
 #include <Graphic_Capsule.h>
 #include "TSpr.h"
-#include "../../../NLib/NTCHARString.h"
+#include "NLib/NTCHARString.h"
 #define LEAST_COMMON_MULTILPLE	30
 
 class CImageStatic;

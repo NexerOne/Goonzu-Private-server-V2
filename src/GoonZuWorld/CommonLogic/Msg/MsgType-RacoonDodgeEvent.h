@@ -3,7 +3,7 @@
 #define _MSGTYPERACOONDODGEEVENT_H_
 
 #include "..\..\Common\CommonHeader.h"
-#include "../../../DBManager/GameDBManager_World/dbMsg.h"
+#include "dbMsg.h"
 
 // 라쿤 이벤트 예약 
 class cltGameMsgRequest_ReservationEvent	

@@ -16,7 +16,7 @@
 #endif
 
 #include "../../InterfaceMgr/DialogController.h"
-#include "../../Server/FrontServer/WorldList.h"
+#include "WorldList.h"
 #include <Graphic.h>
 #include <Graphic_Capsule.h>
 

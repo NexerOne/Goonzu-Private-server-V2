@@ -7,15 +7,15 @@
 #include "..\Server\Statistics\Statistics.h"
 
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-DailyQuest2.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-DailyQuest2.h"
 
 
 #include "MsgRval-Define.h"
 #include "Msg\MsgType-DailyQuest2.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Structure.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Structure.h"
 
 
 #include "..\Common\DailyQuest2\DailyQuest2Mgr.h"

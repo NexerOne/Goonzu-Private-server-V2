@@ -12,8 +12,8 @@
 #include "UnderMouseObject\UnderMouseObject.h"
 #include "Logo\Logo.h"
 
-#include "..\..\Server\FrontServer\FrontMsg.h"
-#include "..\..\Server\FrontServer\WorldList.h"
+#include "FrontMsg.h"
+#include "WorldList.h"
 #include "Network\StateBox.h"
 #include "GlobalImgFile\GlobalImgFile.h"
 #include "Interface\Pannel\Pannel.h"

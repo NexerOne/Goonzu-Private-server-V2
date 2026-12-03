@@ -27,11 +27,11 @@
 #include "..\Common\PartyMgr\PartyMgr.h"
 
 
-#include "../../Server/AuthServer/AuthMsg.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-System.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Web.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Stock.h"
+#include "AuthMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Web.h"
+#include "DBMsg-Stock.h"
 #include "MsgType-System.h"
 #include "MsgType-Person.h"
 
@@ -41,7 +41,7 @@
 // °øÁö
 #include "Notice\Notice.h"
 
-#include "../../../AdminSystem/MasterServer/MasterMsg.h"
+#include "MasterMsg.h"
 
 //-----------------------------------------
 // Server

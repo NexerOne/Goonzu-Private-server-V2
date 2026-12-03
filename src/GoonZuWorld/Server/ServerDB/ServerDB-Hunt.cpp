@@ -8,8 +8,8 @@
 
 #include "Char\CharManager\CharManager.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Hunt.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg-Hunt.h"
+#include "DBMsg-Person.h"
 
 
 void cltServer::DoMsg_DBMSG_RESPONSE_HUNTMONSTERFIELDLISTADD(sPacketHeader* pPacket)

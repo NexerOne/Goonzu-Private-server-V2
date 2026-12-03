@@ -15,9 +15,9 @@
 #include "..\CharManager\CharManager.h"
 
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Agriculture.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Agriculture.h"
 #include <MsgType-Person.h>
 #include <MsgType-Item.h>
 #include <MsgType-System.h>

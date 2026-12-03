@@ -2,7 +2,7 @@
 #define _MSGTYPEITEMMALL_H
 
 #include "../../common/item/ItemCommon/ItemMallData.h"
-#include "../../../DBManager/GameDBManager_world/DBMsg-ItemMall.h"
+#include "DBMsg-ItemMall.h"
 
 #define MAX_BILL_PAGGE_URL_LENGTH 1024
 

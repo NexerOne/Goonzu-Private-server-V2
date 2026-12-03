@@ -7,8 +7,8 @@
 #include "../../Common/CommonHeader.h"
 #include "../../Server/Server.h"
 
-#include "../../../NLib/NUtil.h"
-#include "../../../NLib/NTCHARString.h"
+#include "NLib/NUtil.h"
+#include "NLib/NTCHARString.h"
 
 #include "../Common/Map/Map.h"
 #include "../Common/Father/Father.h"
@@ -39,7 +39,7 @@
 
 #include "MsgType-Item.h"
 #include "MsgType-Guild.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-System.h"
+#include "DBMsg-System.h"
 
 //-----------------------------------------
 // Server
@@ -48,31 +48,31 @@
 #include "../Server/Minister/Minister-yezo.h"
 #include "../Server/Minister/MinisterMgr.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Stock.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Summon.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Cityhall.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-item.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-PostOffice.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Agriculture.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Friend.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Stock.h"
+#include "DBMsg-Summon.h"
+#include "DBMsg-Cityhall.h"
+#include "DBMsg-item.h"
+#include "DBMsg-PostOffice.h"
+#include "DBMsg-Agriculture.h"
+#include "DBMsg-Friend.h"
 
 #include "../Notice/Notice.h"
 #include "HashTable/HashTable_StringInt.h"
 #include "HashTable/HashTable_IntInt.h"
 
-#include "../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 
 #include "NDate.h"
 
-#include "../../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 #include "../../Lib/MD5/md5.h"
 
 #include "../../CommonLogic/Msg/MsgType-HappyBeanQuest.h"
 
 #include "../../common/VoteMgr/VoteBaseInfo.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-PVP_League.h"
+#include "DBMsg-PVP_League.h"
 //PVP-League Á¾·á
 void cltServer::DoMsg_DBMSG_RESPONSE_PVP_LEAGUE_BATTLE_END( sPacketHeader* pPacket)
 {

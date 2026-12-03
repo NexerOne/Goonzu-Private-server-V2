@@ -13,7 +13,7 @@
 #include "Char/KindInfo/KindInfo.h"
 #include "MuDangDlg.h"
 
-#include "../../../../DBManager/GameDBManager/DBMsg-Summon.h"
+#include "DBMsg-Summon.h"
 
 extern cltCommonLogic* pclClient;
 

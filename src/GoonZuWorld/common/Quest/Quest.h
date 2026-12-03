@@ -9,11 +9,11 @@
 
 #include "../../Lib/commonutil.h"
 #include "../../common/Item/ItemCommon/ItemUnit.h"
-#include "../../NLib/NDataTypes.h"
-#include "../../NLib/NArray.h"
+#include "NLib/NDataTypes.h"
+#include "NLib/NArray.h"
 #include "../../common/CommonHeader.h"
 
-#include "../../../NLib/NTextManager.h"
+#include "NLib/NTextManager.h"
 
 class HashStringInt;
 class cltQuestManager;

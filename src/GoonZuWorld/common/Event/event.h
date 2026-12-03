@@ -6,8 +6,8 @@
 
 #include <Directives.h>
 
-#include "../../NLib/NArray.h"
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NArray.h"
+#include "NLib/NUpdateTimer.h"
 #include "CommonHeader.h"
 
 

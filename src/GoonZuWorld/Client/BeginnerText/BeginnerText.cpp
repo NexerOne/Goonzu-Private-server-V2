@@ -1,7 +1,7 @@
 #include "BeginnerText.h"
-#include "../../../NLib/NDataLoader.h"
-#include "../../../NLib/NFile.h"
-#include "../../../NLib/NUtil.h"
+#include "NLib/NDataLoader.h"
+#include "NLib/NFile.h"
+#include "NLib/NUtil.h"
 #include "..\client.h"
 
 extern cltCommonLogic* pclClient;

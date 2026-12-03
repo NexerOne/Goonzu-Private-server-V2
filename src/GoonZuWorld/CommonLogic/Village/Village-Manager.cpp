@@ -16,8 +16,8 @@
 #include "Char/CharServer/Char-Server.h"
 #include "Char/CharManager/CharManager.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-structure.h"
+#include "DBMsg-System.h"
+#include "DBMsg-structure.h"
 #include "NDataLoader.h"
 
 // °Ç¹°

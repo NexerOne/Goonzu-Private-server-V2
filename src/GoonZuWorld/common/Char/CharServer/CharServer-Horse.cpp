@@ -3,7 +3,7 @@
 //---------------------------------
 #include "..\..\Server\Server.h"
 #include "Skill\Skill-Manager.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg-Person.h"
 
 //-----------------------------
 // Common

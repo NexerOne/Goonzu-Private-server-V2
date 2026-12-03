@@ -12,8 +12,8 @@
 
 #include "../../Client/Music/Music.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Guild.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Hunt.h"
+#include "DBMsg-Guild.h"
+#include "DBMsg-Hunt.h"
 
 extern cltCommonLogic* pclClient;
 

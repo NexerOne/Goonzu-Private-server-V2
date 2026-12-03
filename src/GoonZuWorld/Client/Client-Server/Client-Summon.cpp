@@ -17,7 +17,7 @@
 #include "../NInterface/NCharStatus/NCharSummon.h"
 #include "../NInterface/NSummonUnitBuyNpcDlg/NSummonUnitBuyNpcDlg.h"
 #include "../NInterface/NMySummonDlg/NMySummonDlg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Summon.h"
+#include "DBMsg-Summon.h"
 
 // 소환수를 풀어준다.
 void cltClient::DoMsg_GAMEMSG_RESPONSE_SUMMONFREE(cltMsg* pclMsg, SI32 id)

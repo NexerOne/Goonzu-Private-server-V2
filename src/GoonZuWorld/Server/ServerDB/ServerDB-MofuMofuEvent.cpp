@@ -15,8 +15,8 @@
 #include "..\..\Common\Map\Map.h"
 #include "Char\CharManager\CharManager.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-MofuMofuEvent.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-CityHall.h"
+#include "DBMsg-MofuMofuEvent.h"
+#include "DBMsg-CityHall.h"
 #include "MsgRval-Define.h"
 #include "Msg\MsgType-MofuMofuEvent.h"
 

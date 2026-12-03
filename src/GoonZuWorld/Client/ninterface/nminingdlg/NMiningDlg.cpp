@@ -19,7 +19,7 @@
 #include "Order/order.h"
 
 #include "../../Music/Music.h"
-#include "../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 extern cltCommonLogic* pclClient;
 

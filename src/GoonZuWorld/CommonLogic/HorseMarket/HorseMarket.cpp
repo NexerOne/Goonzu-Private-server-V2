@@ -10,7 +10,7 @@
 #include "../CityHall/TaxpaymentListDlg.h"
 #include "../Server/Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-HorseMarket.h"
+#include "DBMsg-HorseMarket.h"
 #include "..\..\Client\Music\Music.h"
 
 #include "Char\CharManager\CharManager.h"

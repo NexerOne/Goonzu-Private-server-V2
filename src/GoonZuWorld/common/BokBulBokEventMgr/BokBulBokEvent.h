@@ -12,7 +12,7 @@
 
 
 #include "../common/CommonHeader.h"
-#include "../NLib/NUpdateTimer.h"	//5초 딜레이위한 헤더
+#include "NLib/NUpdateTimer.h"	//5초 딜레이위한 헤더
 
 #include "../../CommonLogic/Msg/MsgType-BokBulBok.h"
 

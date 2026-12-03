@@ -1,6 +1,6 @@
 #include ".\bbbeventmap.h"
 
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 #include "../Server/Server.h"
 #include "../Char/CharManager/CharManager.h"
@@ -10,9 +10,9 @@
 #include "../CommonLogic/Msg/MsgType-BokBulBok.h"
 #include "../CommonLogic/MsgRval-Define.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-PVP_League.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-PVP_League.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Person.h"
 
 
 

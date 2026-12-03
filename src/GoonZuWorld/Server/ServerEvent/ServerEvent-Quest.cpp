@@ -7,8 +7,8 @@
 #include "../dxutil.h"
 
 #include "../CommonLogic/MsgType-System.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-System.h"
 
 
 #include "ServerEvent-Quest.h"

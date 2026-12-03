@@ -1,8 +1,8 @@
 #include "Char/CharManager/CharManager.h"
 #include "../Server/Server.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Dormancy.h"
+#include "DBMsg.h"
+#include "DBMsg-Dormancy.h"
 
 #include "../../CommonLogic/Msg/MsgType-DormancyAccount.h"
 			

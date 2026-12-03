@@ -18,8 +18,8 @@
 #include "../../../common/DailyQuest3/DailyQuest3Mgr.h"
 
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Market.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Market.h"
 
 #include "..\Server\Server.h"
 #include "..\Server\Minister\MinisterBase.h"

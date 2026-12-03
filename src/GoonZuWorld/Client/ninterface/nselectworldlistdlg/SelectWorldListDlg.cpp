@@ -1,6 +1,6 @@
 #include "../Client/NInterface/NSelectWorldListDlg/SelectWorldListDlg.h"
 
-#include "../../../../Server/FrontServer/FrontMsg.h"
+#include "FrontMsg.h"
 
 #include "../../InterfaceMgr/InterfaceMgr.h"
 

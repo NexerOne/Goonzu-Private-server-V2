@@ -34,18 +34,15 @@ function Test-StaticLibsExist {
     $nkSubdir = if ($ConfigName -eq "Debug") { "debug" } else { "release" }
     if ($PlatName -eq "x64") {
         $expectedLibs = @(
-            (Join-Path $repoRoot "src\NLib\NTech\sdk\nkcore\lib\x64\$nkSubdir\NkCommon.lib"),
+            (Join-Path $repoRoot "src\Libs\NLib\NTech\sdk\nkcore\lib\x64\$nkSubdir\NkCommon.lib"),
             (Join-Path $repoRoot "build\NStatistics\x64\$ConfigName\NStatistics.lib"),
             (Join-Path $repoRoot "build\lua513\x64\$ConfigName\lua513.lib")
         )
     } else {
         $expectedLibs = @(
-            (Join-Path $repoRoot "src\NLib\NTech\sdk\nkcore\lib\$nkSubdir\NkCommon.lib"),
+            (Join-Path $repoRoot "src\Libs\NLib\NTech\sdk\nkcore\lib\$nkSubdir\NkCommon.lib"),
             (Join-Path $repoRoot "build\NStatistics\$ConfigName\NStatistics.lib"),
-            (Join-Path $repoRoot "build\lua513\$ConfigName\lua513.lib"),
-            (Join-Path $repoRoot "build\NLib\$ConfigName\NLib.lib"),
-            (Join-Path $repoRoot "build\ITZNetLib\$ConfigName\ITZNetLib.lib"),
-            (Join-Path $repoRoot "build\NGameDataManager\$ConfigName\NGameDataManager.lib")
+            (Join-Path $repoRoot "build\lua513\$ConfigName\lua513.lib")
         )
     }
     foreach ($libPath in $expectedLibs) {
@@ -115,8 +112,8 @@ $clientLibsReady = (Test-StaticLibsExist -ConfigName $Configuration -PlatName $c
 
 $clientProj = Join-Path $repoRoot "src\GoonZuWorld\GoonZuWorld_Client.vcxproj"
 $serverProj = Join-Path $repoRoot "src\GoonZuWorld\GoonZuWorld_Server.vcxproj"
-$gameDbCoreProj = Join-Path $repoRoot "src\DBManager\GameDBManager_World\GameDBCore.vcxproj"
-$launcherProj = Join-Path $repoRoot "src\Tools\LuminaryLauncher\LuminaryLauncher.vcxproj"
+$gameDbCoreProj = Join-Path $repoRoot "src\GoonZuWorld\Server\GameDBCore\GameDBCore.vcxproj"
+$launcherProj = Join-Path $repoRoot "src\Launcher\LuminaryLauncher.vcxproj"
 
 switch ($Only) {
     "All" {

@@ -7,7 +7,7 @@
 
 #include "ndatatypes.h"
 #include "TSpr.h"
-#include "../../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 #define MAX_TILESET_NUMBER			255
 #define MAX_CHILD_TILE_SET_NUMBER	20				// 가질 수 있는 최대 자식 타일의 수. 

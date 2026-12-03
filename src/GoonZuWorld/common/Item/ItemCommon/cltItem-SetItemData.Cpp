@@ -10,9 +10,9 @@
 #include "..\..\Skill\Skill.h"
 #include "..\..\Skill\Skill-Manager.h"
 #include "../../../CommonLogic/TextMgr/TextMgr.h"
-#include "../../../../NLib/NDataLoader.h"
-#include "../../../../NLib/NFile.h"
-#include "../../../../NLib/NUtil.h"
+#include "NLib/NDataLoader.h"
+#include "NLib/NFile.h"
+#include "NLib/NUtil.h"
 #include "../../Common/Char/CharCommon/Char-Common.h"
 
 extern cltCommonLogic* pclClient;

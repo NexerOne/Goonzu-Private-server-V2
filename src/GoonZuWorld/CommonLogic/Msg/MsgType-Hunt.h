@@ -1,7 +1,7 @@
 #ifndef _MSGTYPEHUNT_H
 #define _MSGTYPEHUNT_H
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Hunt.h"
+#include "DBMsg-Hunt.h"
 
 #include "../../common/Map/GateManager/InstanceMapGateManager.h"
 

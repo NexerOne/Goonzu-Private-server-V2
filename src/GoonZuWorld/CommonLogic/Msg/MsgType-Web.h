@@ -1,7 +1,7 @@
 #ifndef _MSGTYPEWEB_H
 #define _MSGTYPEWEB_H
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Web.h"
+#include "DBMsg-Web.h"
 
 #define MAX_PUCHIKOMI_URL 516		// 아이디( 256 )+ 암호( 256 )+ 아이디와 암호를 구분하는 문자( 4 )
 

@@ -4,7 +4,7 @@
 
 #include "../Common/CommonHeader.h"
 #include "../Server/Server.h"
-#include "../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 #include "../common/Util/Util.h"
 #include "DevTool/DevServerInfo/DevServerInfo.h"
 #ifdef _SERVER
@@ -109,23 +109,23 @@
 #include "Statistics/Statistics.h"
 
 
-#include "../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 
 
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Structure.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Web.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Stock.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Cityhall.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-IPGClient.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Web.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Village.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Market.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Guild.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Summon.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Web.h"
+#include "DBMsg-Stock.h"
+#include "DBMsg-Cityhall.h"
+#include "DBMsg-IPGClient.h"
+#include "DBMsg-Web.h"
+#include "DBMsg-Village.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Market.h"
+#include "DBMsg-Guild.h"
+#include "DBMsg-Summon.h"
 
 #include "MsgType-System.h"
 #include "MsgType-Stock.h"
@@ -137,7 +137,7 @@
 // 공지
 #include "Notice/Notice.h"
 
-#include "../../../AdminSystem/MasterServer/MasterMsg.h"
+#include "MasterMsg.h"
 // HashTable
 #include "HashTable/HashTable_StringInt.h"
 #include "HashTable/HashTable_IntInt.h"

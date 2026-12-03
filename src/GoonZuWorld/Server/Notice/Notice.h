@@ -6,7 +6,7 @@
 
 
 #include <Directives.h>
-#include "../../../NLib/NArray.h"
+#include "NLib/NArray.h"
 
 //----------------------------
 // 하나하나의 공지 사항. 

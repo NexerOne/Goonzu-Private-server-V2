@@ -20,7 +20,7 @@
 #include "NCharStatus.h"
 #include "../../../Common/Father/Father.h"
 
-#include "../../../../NLib/NTCHARString.h"
+#include "NLib/NTCHARString.h"
 
 #include "..\resource.h"
 #include "..\Server\Rank\Rank.h"

@@ -7,7 +7,7 @@
 #include "Quest.h"
 #include "..\resource.h"
 #include "MsgType-Person.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg-Person.h"
 #include "..\Server\GameDBProcess\GameDBProcess.h"
 #include "../Server/Server.h"
 #include "../common/Skill/Skill-Manager.h"

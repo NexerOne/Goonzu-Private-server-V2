@@ -51,7 +51,7 @@
 #include "../../InterfaceMgr/InterfaceFile.h"
 
 #include "../Lib/JYLibFunction.h"
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 // NUtil.cpp에 선언된 변수
 extern UI64	uiSec; // 시간 계산을 위한 기준 변수

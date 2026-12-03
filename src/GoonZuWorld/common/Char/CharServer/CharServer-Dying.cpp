@@ -29,7 +29,7 @@
 //--------------------------------------
 // DBManager
 //--------------------------------------
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Summon.h"
+#include "DBMsg-Summon.h"
 
 extern cltCommonLogic* pclClient;
 

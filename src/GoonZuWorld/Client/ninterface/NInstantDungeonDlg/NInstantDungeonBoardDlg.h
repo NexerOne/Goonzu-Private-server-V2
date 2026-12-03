@@ -8,7 +8,7 @@
 
 #include "../../Client/client.h"
 #include "../../InterfaceMgr/DialogController.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Hunt.h"
+#include "DBMsg-Hunt.h"
 class NInstantDungeonBoradDlg : public CDialogController
 {
 private:

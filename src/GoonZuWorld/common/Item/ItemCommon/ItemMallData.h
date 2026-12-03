@@ -51,7 +51,7 @@
 #define ITEMALL_SILVERCOIN_SUBJECT1		61	// 은전 메뉴 부른다.
 
 #include "../common/Item/ItemCommon/ItemUnit.h"
-#include "../DBManager/GameDBManager_world/DBMsg-ItemMall.h"
+#include "DBMsg-ItemMall.h"
 
 class cltItemMallData{
 public:

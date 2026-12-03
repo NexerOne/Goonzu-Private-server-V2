@@ -19,7 +19,7 @@
 
 #include <Directives.h>
 #include "../../InterfaceMgr/DialogController.h"
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 #define MAX_FISH_NUMBER	5
 #define MAX_FISH_NAME_LENGTH	60

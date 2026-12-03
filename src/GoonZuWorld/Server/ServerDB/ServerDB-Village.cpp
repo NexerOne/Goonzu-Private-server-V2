@@ -16,19 +16,19 @@
 
 #include "../Server/Candidate/Candidate.h"
 
-#include "../../../Server/AuthServer/AuthMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
+#include "AuthMsg.h"
+#include "DBMsg.h"
 #include "MsgRval-Define.h"
 #include "Msg/MsgType-Village.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Cityhall.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Structure.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Village.h"
+#include "DBMsg-Cityhall.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-Village.h"
 
 
 #include "../../CommonLogic/Cityhall/Cityhall.h"
 #include "../Common/StockDistributionMgr/StockDistributionMgr.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Stock.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "DBMsg-Stock.h"
+#include "DBMsg-System.h"
 
 
 // 마을 건물 정보 요청. 

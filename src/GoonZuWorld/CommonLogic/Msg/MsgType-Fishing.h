@@ -6,7 +6,7 @@
 #include "../../Common/Fishing/FishKind.h"
 #include "../../Common/Item/ItemCommon/cltItem.h"
 
-#include "../../../DBManager/GameDBManager_World/dbMsg.h"
+#include "dbMsg.h"
 
 class cltGameMsgResponse_FishingStart
 {

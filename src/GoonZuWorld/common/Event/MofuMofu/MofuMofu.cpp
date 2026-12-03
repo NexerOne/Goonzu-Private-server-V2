@@ -8,12 +8,12 @@
 #include "../CommonLogic/MsgRval-Define.h"
 
 #include "Msg\MsgType-MofuMofuEvent.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../DBManager/GameDBManager_World/DBMsg-MofuMofuEvent.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Village.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-MofuMofuEvent.h"
+#include "DBMsg-Village.h"
 
 #include "../common/Util/Util.h"
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 extern cltCommonLogic* pclClient;
 

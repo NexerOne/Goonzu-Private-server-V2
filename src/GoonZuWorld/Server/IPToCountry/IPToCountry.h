@@ -11,7 +11,7 @@ using namespace std;
 
 #include <Stdio.h>
 
-#include "../../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 #define MAX_COUNTRYCODE_LENGTH 32
 

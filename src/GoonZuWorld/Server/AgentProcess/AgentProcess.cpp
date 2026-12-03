@@ -6,8 +6,8 @@
 
 #include "../Common/Char/CharManager/CharManager.h"
 
-#include "../../../AdminSystem/MasterServer/MasterMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "MasterMsg.h"
+#include "DBMsg-System.h"
 
 extern cltCommonLogic* pclClient;
 

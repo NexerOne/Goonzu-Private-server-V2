@@ -1,7 +1,7 @@
 #ifndef _SERVERMAP_H
 #define _SERVERMAP_H
 
-#include "../NetworkLib/ITZNetLib/ITZMap.h"
+#include "ITZNetLib/ITZMap.h"
 
 class cltServerMap : public ITZMap
 {

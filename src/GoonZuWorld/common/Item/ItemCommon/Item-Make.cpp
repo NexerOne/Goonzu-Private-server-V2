@@ -9,8 +9,8 @@
 #include "Char/Disease/Disease.h"
 #include "Util/Util.h"
 #include "Char/CharCommon/Char-Common.h"
-#include "../../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../../DBManager/GameDBManager_World/DBMsg-Market.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Market.h"
 
 #include "Char\CharManager\CharManager.h"
 #include "../../../Server/Server.h"

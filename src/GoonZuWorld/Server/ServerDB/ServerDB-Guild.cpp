@@ -5,7 +5,7 @@
 #include "../CommonLogic/Guild/Guild.h"
 #include "../Common/Item/ItemCommon/Item-GuildDungeon.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Guild.h"
+#include "DBMsg-Guild.h"
 
 #include "MsgType-Guild.h"
 #include "MsgRval-Define.h"

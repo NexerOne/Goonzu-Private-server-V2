@@ -15,11 +15,11 @@
 
 #include "../CommonLogic/MsgRval-Define.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Market.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMSG-ForeignMerchantNPC.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../../DBManager/GameDBManager_World/dbMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Market.h"
+#include "DBMSG-ForeignMerchantNPC.h"
+#include "DBMsg-System.h"
+#include "dbMsg-Person.h"
 
 #include "..\Client\Interface\NPC1\NPCTradeBaseInfo.h"
 //#include "..\Client\Interface\ForeignMerchant\ForeignMerchantBaseInfo.h"

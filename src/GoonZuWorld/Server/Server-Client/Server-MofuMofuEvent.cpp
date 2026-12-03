@@ -6,9 +6,9 @@
 
 #include "../common/Event/MofuMofu/MofuMofu.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-MofuMofuEvent.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-MofuMofuEvent.h"
 
 #include "MsgRval-Define.h"
 #include "Msg\MsgType-MofuMofuEvent.h"

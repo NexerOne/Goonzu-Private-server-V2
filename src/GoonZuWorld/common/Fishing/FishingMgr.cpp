@@ -16,8 +16,8 @@
 #include "../../CommonLogic/MsgRval-Define.h"
 #include "../../Server/Server.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Fishing.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Fishing.h"
+#include "DBMsg-Item.h"
 
 #include "CommonLogic.h"
 extern cltCommonLogic* pclClient;

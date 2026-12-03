@@ -7,7 +7,7 @@
 
 #include <directives.h>
 
-#include "../../NLib/NProfile.h"
+#include "NLib/NProfile.h"
 #include "DevTool\DevTool.h"
 
 class cltDevProfileInfo : public cltDevTool{

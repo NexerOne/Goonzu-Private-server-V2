@@ -14,8 +14,8 @@
 //-----------------------------------------
 #include "Statistics/Statistics.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "../../AdminSystem/MasterServer/ServerInfo.h"
+#include "DBMsg.h"
+#include "ServerInfo.h"
 #ifdef _SERVER
 #include "Unified/UnifiedServerRuntime.h"
 #endif

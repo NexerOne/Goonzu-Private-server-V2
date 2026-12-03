@@ -26,27 +26,27 @@
 #include "HashTable/HashTable_IntInt.h"
 
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-DailyQuest.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-DailyQuest2.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-DailyQuest3.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Summon.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Village.h"
-//#include "..\..\DBManager\GameDBManager_World\dbgamelogmsg.h"
-#include "../../DBManager/GameDBManager_World/DBLogMsg.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "DBMsg-DailyQuest.h"
+#include "DBMsg-DailyQuest2.h"
+#include "DBMsg-DailyQuest3.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Summon.h"
+#include "DBMsg-Village.h"
+//#include "dbgamelogmsg.h"
+#include "DBLogMsg.h"
+#include "DBMsg-System.h"
 
 
 
 #include "ITZSession.h"
 #include "ITZSendBuffer.h"
 
-#include "../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 
 
 #include "../../CommonLogic/MsgRval-Define.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-PostOffice.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-PostOffice.h"
 
 extern cltCommonLogic* pclClient;
 

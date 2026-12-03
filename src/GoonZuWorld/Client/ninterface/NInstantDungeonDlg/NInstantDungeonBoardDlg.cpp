@@ -6,13 +6,13 @@
 #include "../../Client/Client.h"
 #include "Char\CharManager\CharManager.h"
 #include "../../CommonLogic/MsgType-Person.h"
-#include "../NLib/NTCHARString.h"
+#include "NLib/NTCHARString.h"
 #include "../../Client/InterfaceMgr/InterfaceMgr.h"
 #include "../Client/ninterface/NInstantDungeonDlg/NInstantDungeonBoardDlg.h"
 #include "../Client/InterfaceMgr/Interface/List.h"
 #include "../Client/Client.h"
 #include "../../CommonLogic/Msg/MsgType-Hunt.h"
-#include "../../../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 #include "../Client/MarkManager/MarkManager.h"
 
 

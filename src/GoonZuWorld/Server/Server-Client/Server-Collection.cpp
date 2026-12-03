@@ -1,7 +1,7 @@
 #include "../Server/Server.h"
 #include "Char/CharManager/CharManager.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Collection.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Collection.h"
+#include "DBMsg-Item.h"
 #include "../../CommonLogic/Msg/MsgType-Collection.h"
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_COLLECTION_INFO(cltMsg* pclMsg, SI32 id)

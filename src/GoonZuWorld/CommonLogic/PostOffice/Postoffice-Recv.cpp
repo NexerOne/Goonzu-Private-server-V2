@@ -6,7 +6,7 @@
 #include "..\..\Client\NStructureDlg\PostOffice\NPostOfficeDlg.h"
 
 #include "Postoffice.h"
-//#include "..\..\DBManager\GameDBManager_World\DBMsg-Market.h"
+//#include "DBMsg-Market.h"
 
 #include "MsgRval-Define.h"
 #include "../../CommonLogic/MsgType-Structure.h"

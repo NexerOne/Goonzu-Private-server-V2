@@ -46,7 +46,7 @@
 //----------------------------
 // DBManager
 //----------------------------
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "DBMsg-System.h"
 
 
 extern cltCommonLogic* pclClient;

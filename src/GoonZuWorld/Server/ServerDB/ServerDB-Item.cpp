@@ -8,15 +8,15 @@
 #include "../../Common/Map/Map.h"
 #include "Char/CharManager/CharManager.h"
 
-#include "../../../Server/AuthServer/AuthMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Structure.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Village.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Guild.h"
+#include "AuthMsg.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-Village.h"
+#include "DBMsg-Guild.h"
 //데일리 퀘스트 3
-#include "../../../DBManager/GameDBManager_World/DBMsg-DailyQuest3.h"
+#include "DBMsg-DailyQuest3.h"
 #include "Skill/Skill-Manager.h"
 
 #include "../../Common/PartyMgr/PartyObj.h"

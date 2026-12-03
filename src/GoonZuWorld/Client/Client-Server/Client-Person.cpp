@@ -65,7 +65,7 @@
 #include "School/School.h"
 #include "Smoke/Smoke.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-Person.h"
 
 
 #include "../CommonLogic/MagicMgr/MagicMgr.h"

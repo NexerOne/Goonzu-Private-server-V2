@@ -10,9 +10,9 @@
 #include "..\..\Client\Effect\SeedDrop\SeedDropMgr.h"
 
 // 네트워크용 헤더. 
-#include "..\..\NetworkLib\ITZNetLib\ITZNetworkThread.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZPerson.h"
-#include "..\..\NetworkLib\ITZNetLib\ITZListen.h"
+#include "ITZNetLib/ITZNetworkThread.h"
+#include "ITZNetLib/ITZPerson.h"
+#include "ITZNetLib/ITZListen.h"
 
 #include "../../CommonLogic/Guild/Guild.h"
 
@@ -557,7 +557,7 @@ public:
 // cltMapServer
 //-----------------------------------------------
 
-#include "../NetworkLib/ITZNetLib/ITZWorld.h"
+#include "ITZNetLib/ITZWorld.h"
 class cltMapServer : public cltMapCommon {
 public:
 

@@ -1,9 +1,9 @@
 #include "..\Common\CommonHeader.h"
 #include "..\Server\Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-DailyQuest.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-DailyQuest.h"
 
 #include "MsgRval-Define.h"
 #include "Msg\MsgType-Fishing.h"

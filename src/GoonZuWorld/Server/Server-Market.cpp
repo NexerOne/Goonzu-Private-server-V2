@@ -5,9 +5,9 @@
 #include "..\Common\CommonHeader.h"
 #include "..\Server\Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Market.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg.h"
+#include "DBMsg-Market.h"
+#include "DBMsg-Item.h"
 
 #include "MsgRval-Define.h"
 #include "MsgType-System.h"

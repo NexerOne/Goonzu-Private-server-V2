@@ -7,8 +7,8 @@
 #include "../../common/Order/order.h"
 #include "../../common/JWLib/IsCorrectID/IsCorrectID.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
 
 #include "MsgRval-Define.h"
 #include "MsgType-Person.h"

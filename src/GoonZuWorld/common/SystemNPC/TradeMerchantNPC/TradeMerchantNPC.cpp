@@ -1,6 +1,6 @@
 #include "TradeMerchantNPC.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-TradeMerchant.h"
+#include "DBMsg-TradeMerchant.h"
 
 #include "..\..\..\CommonLogic\CommonLogic.h"
 #include "..\..\..\Server\Server.h"

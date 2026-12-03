@@ -2,8 +2,8 @@
 #include "../../common/Char/CharManager/CharManager.h"
 #include "../../common/Char/CharServer/Char-Server.h"
 
-#include "../DBManager/GameDBManager_World/DBMsg-WorldMoney.h"
-#include "../DBManager/GameDBManager_World/DBMsg-Person.h"
+#include "DBMsg-WorldMoney.h"
+#include "DBMsg-Person.h"
 
 #include "../../CommonLogic/WorldTraderMgr/WorldTraderManager.h"
 

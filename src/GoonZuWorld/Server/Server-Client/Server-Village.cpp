@@ -6,7 +6,7 @@
 
 #include "../Server/Server.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg.h"
+#include "DBMsg.h"
 
 #include "Msg/MsgType-Village.h"
 

@@ -7,7 +7,7 @@
 #include "StructureClass.h"
 #include "../StructureRepair/StructureRepairDlg.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Structure.h"
+#include "DBMsg-Structure.h"
 
 #include "../../Client/Music/Music.h"
 #include "../../Server/Server.h"

@@ -3,8 +3,8 @@
 
 #include "../../CommonLogic/SoulGuardMgr/SoulGuardMgr.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-SoulGuard.h"
+#include "DBMsg.h"
+#include "DBMsg-SoulGuard.h"
 
 
 #include "Msg/MsgType-SoulGuard.h"

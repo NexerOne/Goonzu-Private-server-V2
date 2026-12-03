@@ -5,8 +5,8 @@
 #include "..\CommonLogic\Msg\MsgType-Friend.h"
 #include "..\CommonLogic\MsgType-Person.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Friend.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg-Friend.h"
+#include "DBMsg-Person.h"
 
 void cltServer::DoMsg_DBMSG_RESPONSE_FRIENDALLLIST(sPacketHeader* pPacket)
 {

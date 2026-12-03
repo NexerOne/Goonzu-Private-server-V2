@@ -6,7 +6,7 @@
 #include "ITZNetIOCP.h"
 #include "ITZPerson.h"
 
-#include "../../Server/FrontServer/FrontMsg.h"
+#include "FrontMsg.h"
 
 
 #define FRONT_HEARTBEAT_INTERVAL	3000							// 프론트 서버로 보내는 허트비트 주기 (3초)

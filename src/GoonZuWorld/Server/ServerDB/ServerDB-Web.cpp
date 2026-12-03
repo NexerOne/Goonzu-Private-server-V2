@@ -10,9 +10,9 @@
 #include "..\..\Common\PrivateTradeOrderMgr\PrivateTradeOrderMgr.h"
 
 
-#include "..\../../Server/AuthServer/AuthMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-System.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Web.h"
+#include "AuthMsg.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Web.h"
 
 #include "..\..\CommonLogic\Msg\MsgType-PrivateTrade.h"
 #include "..\..\CommonLogic\MsgType-System.h"

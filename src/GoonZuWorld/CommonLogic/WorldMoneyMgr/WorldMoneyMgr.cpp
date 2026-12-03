@@ -7,7 +7,7 @@
 
 #include "../../Server/Server.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-WorldMoney.h"
+#include "DBMsg-WorldMoney.h"
 
 extern cltCommonLogic* pclClient;
 

@@ -12,7 +12,7 @@
 #include "..\Common\Map\Map.h"
 #include "Char\CharManager\CharManager.h"
 
-#include "../../Server/AuthServer/AuthMsg.h"
+#include "AuthMsg.h"
 #include "../../Server/Statistics/Statistics.h"
 
 #include "../../Server/Minister/MinisterBase.h"
@@ -20,9 +20,9 @@
 #include "../../Server/Minister/Minister-Izo.h"
 #include "../../Server/Minister/Minister-Goonzu.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-TradeMerchant.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-TradeMerchant.h"
 #include "SystemNPC\SystemNPC.h"
 #include "SystemNPC\ForeignMerchantNPC\ForeignMerchantNPC.h"
 

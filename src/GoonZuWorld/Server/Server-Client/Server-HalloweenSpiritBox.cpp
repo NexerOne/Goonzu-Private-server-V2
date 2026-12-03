@@ -3,13 +3,13 @@
 
 #include "../../common/Order/order.h"
 #include "../../common/JWLib/IsCorrectID/IsCorrectID.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
+#include "DBMsg.h"
 
 #include "MsgRval-Define.h"
 #include "MsgType-Person.h"
 #include "../../CommonLogic/MsgType-HalloweenSpiritBox.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_HALLOWEENSPIRITBOX_OK(cltMsg* pclMsg, SI32 id)
 {

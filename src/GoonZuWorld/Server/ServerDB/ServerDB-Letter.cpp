@@ -7,8 +7,8 @@
 
 #include "..\..\Common\Map\Map.h"
 
-#include "..\../../Server/AuthServer/AuthMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
+#include "AuthMsg.h"
+#include "DBMsg.h"
 
 #include "..\..\Common\Letter\Letter.h"
 

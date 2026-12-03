@@ -2,7 +2,7 @@
 
 #include "..\Server\Server.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-SummonHeroMarket.h"
+#include "DBMsg-SummonHeroMarket.h"
 
 #include "MsgRval-Define.h"
 #include "..\CommonLogic\Msg\MsgType-SummonHeroMarket.h"	

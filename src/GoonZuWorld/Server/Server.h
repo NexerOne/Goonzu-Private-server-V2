@@ -25,7 +25,7 @@ namespace Unified { class UnifiedServerRuntime; }
 #include "../common/Item/ItemCommon/Item-BookBox.h"
 #include "../common/item/ItemCommon/Item-GodHand.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Web.h"
+#include "DBMsg-Web.h"
 #include "../common/BokBulBokEventMgr/BokBulBokEvent.h"
 
 #include "../CommonLogic/PartyMatchingMgr/Server_PartyMatchingMgr.h"

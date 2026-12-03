@@ -1,7 +1,7 @@
 #include "Guild-Dungeon.h"
 #include "../../Server/Server.h"
 #include "../../CommonLogic/CommonLogic.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Guild.h"
+#include "DBMsg-Guild.h"
 #include "DevTool/DevServerInfo/DevServerInfo.h"
 
 extern cltCommonLogic* pclClient;

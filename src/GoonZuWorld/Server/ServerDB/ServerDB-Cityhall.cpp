@@ -16,9 +16,9 @@
 
 #include "..\Server\Candidate\Candidate.h"
 
-#include "..\../../Server/AuthServer/AuthMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Cityhall.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
+#include "AuthMsg.h"
+#include "DBMsg-Cityhall.h"
+#include "DBMsg-Structure.h"
 #include "..\..\Common\Letter\Letter.h"
 
 #include "MsgType-Structure.h"
@@ -28,12 +28,12 @@
 
 #include "MsgRval-Define.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Stock.h"	// 마을 파산시 증자 입찰 초기화
+#include "DBMsg-Stock.h"	// 마을 파산시 증자 입찰 초기화
 #include "../../CommonLogic/StructureClass/StructureClass.h"
 #include "../../CommonLogic/Land/Land.h"
 #include "../../CommonLogic/Mine/Mine.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg-Village.h"
+#include "DBMsg-Village.h"
 
 #include "../../Server/ServerEvent/ServerEvent-Quest.h"
 #include "../../Server/ServerEvent/ServerEvent_Manager.h"

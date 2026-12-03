@@ -4,7 +4,7 @@
 #include "../../Common/VoteMgr/VoteBaseInfo.h"
 #include "../../Common/CommonHeader.h"
 
-#include "../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 
 class CImageStatic;

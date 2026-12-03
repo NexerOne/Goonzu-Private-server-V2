@@ -11,7 +11,7 @@
 #include "../msg/msgtype-ValentineEvent.h"
 #include "../Client/ninterface/NNewNotify/NNewNotifyDlg.h"
 #include "../CommonLogic/MsgRval-Define.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 
 //============================ CValentineEventMgr ==========================================================//
 

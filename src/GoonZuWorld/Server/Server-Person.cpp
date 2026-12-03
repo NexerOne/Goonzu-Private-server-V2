@@ -6,7 +6,7 @@
 #include "../Server/Server.h"
 #include "../Server/HelperManager/HelperManager.h"
 
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 #include "../Common/Map/Map.h"
 #include "../Common/School/School.h"
@@ -15,10 +15,10 @@
 #include "Char/CharManager/CharManager.h"
 #include "../Common/GameEvent/GameEvent.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-IPGClient.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-PVP_League.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-IPGClient.h"
+#include "DBMsg-PVP_League.h"
 
 #include "../../CommonLogic/MagicMgr/MagicMgr.h"
 #include "../../CommonLogic/MagicMgr/MagicAttribute/MagicAttribute.h"

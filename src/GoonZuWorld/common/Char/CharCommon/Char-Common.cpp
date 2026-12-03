@@ -1,7 +1,7 @@
 #include "..\Common\CommonHeader.h"
 #include "..\..\Client\Client.h"
 #include "..\..\Server\Server.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 //--------------------------------------
 // CommonLogic
 //--------------------------------------
@@ -24,7 +24,7 @@
 #include "..\..\Bullet\Bullet.h"
 #include "Util\Util.h"
 #include "..\..\Order\Order.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+#include "DBMsg-Person.h"
 
 #include "Skill\Skill-Manager.h"
 #include "Char\CharServer\Char-Server.h"

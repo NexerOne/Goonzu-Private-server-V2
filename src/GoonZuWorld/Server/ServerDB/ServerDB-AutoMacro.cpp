@@ -9,8 +9,8 @@
 #include "../Common/Skill/Skill-Manager.h"
 #include "../Common/Char/CharManager/CharManager.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-AutoMacro.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "DBMsg-AutoMacro.h"
+#include "DBMsg-System.h"
 #include "../../GoonZuWorld/CommonLogic/Msg/MsgType-AutoMacro.h"
 
 

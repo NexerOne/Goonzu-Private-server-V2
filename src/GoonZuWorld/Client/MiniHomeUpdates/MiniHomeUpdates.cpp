@@ -1,6 +1,6 @@
 #include "MiniHomeUpdates.h"
 #include "Directives.h"
-#include "../NLib/NDataTypes.h"
+#include "NLib/NDataTypes.h"
 
 cltMiniHomeUpdates::cltMiniHomeUpdates()
 {

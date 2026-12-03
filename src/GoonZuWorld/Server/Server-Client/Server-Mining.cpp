@@ -2,9 +2,9 @@
 
 #include "..\Server\Server.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Agriculture.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Agriculture.h"
 
 #include "MsgRval-Define.h"
 #include "Msg\MsgType-Mining.h"

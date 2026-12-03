@@ -4,14 +4,14 @@
 
 #include "../../common/Order/order.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
+#include "DBMsg.h"
 
 #include "MsgRval-Define.h"
 #include "MsgType-Person.h"
 #include "MsgType-Item.h"
 
-#include "../../../DBManager//GameDBManager_World/DBMsg-Family.h"
-#include "../../../DBManager//GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Family.h"
+#include "DBMsg-Item.h"
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_FAMILY_REQUEST_ADD_FAMILY(cltMsg* pclMsg, SI32 id )
 {	

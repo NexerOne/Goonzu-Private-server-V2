@@ -8,8 +8,8 @@
 #include "..\Common\Letter\Letter.h"
 #include "Char\CharManager\CharManager.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-PostOffice.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg-PostOffice.h"
+#include "DBMsg-Item.h"
 
 #include "MSg\MsgType-List.h"
 #include "Msg\MsgType-PostOffice.h"

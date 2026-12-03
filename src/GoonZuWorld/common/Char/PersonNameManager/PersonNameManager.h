@@ -7,7 +7,7 @@
 
 #include <directives.h>
 #include "..\..\CommonHeader.h"
-#include "../NLib/NHashTable.h"
+#include "NLib/NHashTable.h"
 
 class cltPersonNameManager{
 private:

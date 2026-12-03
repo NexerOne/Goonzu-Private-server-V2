@@ -31,10 +31,10 @@
 #include "..\CommonLogic\Guild\Guild.h"
 
 
-#include "..\../../Server/AuthServer/AuthMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Cityhall.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "AuthMsg.h"
+#include "DBMsg-Cityhall.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-Item.h"
 #include "MsgType-Structure.h"
 #include "MsgRval-Define.h"
 #include "DevTool/DevServerInfo/DevServerInfo.h"

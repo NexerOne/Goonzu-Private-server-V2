@@ -4,7 +4,7 @@
 #include "../../Common/CommonHeader.h"
 #include "../../common/Family/Marriage.h"
 
-#include "../NLib/NUpdateTimer.h"
+#include "NLib/NUpdateTimer.h"
 
 #include "WeddingManager.h"
 

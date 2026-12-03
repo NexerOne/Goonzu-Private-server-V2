@@ -5,7 +5,7 @@
 #include "ITZRecvBuffer.h"
 #include "ITZSendBuffer.h"
 
-#include "../../NBillServer/NBillMsg.h"
+#include "NBillMsg.h"
 
 #include "../Server.h"
 

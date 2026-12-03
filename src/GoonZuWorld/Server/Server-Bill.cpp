@@ -9,11 +9,11 @@
 #include "..\Common\Map\Map.h"
 
 #include "MsgType-System.h"
-#include "../../NBillServer/NBillMsg.h"
+#include "NBillMsg.h"
 #include "../CommonLogic/msg/MsgType-ItemMall.h"
 
-//#include "../../Server/AuthServer/AuthMsg.h"
-//#include "..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
+//#include "AuthMsg.h"
+//#include "DBMsg-Person.h"
 
 void cltServer::DoMsg_BILLMSG_RESPONSE_ENCRYPTIDPW(sPacketHeader* pPacket)
 {

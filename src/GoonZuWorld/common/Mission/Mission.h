@@ -1,9 +1,9 @@
 #ifndef _MISSION_H_
 #define _MISSION_H_
 
-#include "../../../NLib/NDataTypes.h"
-#include "../../../NLib/NTCHARString.h"
-#include "../../../NLib/NArray.h"
+#include "NLib/NDataTypes.h"
+#include "NLib/NTCHARString.h"
+#include "NLib/NArray.h"
 #include "Mission_defines.h"
 
 class cltMissionClearCondition

@@ -7,9 +7,9 @@
 #include "..\CommonLogic\Msg\MsgType-Fishing.h"
 #include "..\CommonLogic\MsgType-Person.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Fishing.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg-Fishing.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
 
 void cltServer::DoMsg_DBMSG_RESPONSE_FISHINGDECREASETOOLDURABILITY(sPacketHeader* pPacket)
 {

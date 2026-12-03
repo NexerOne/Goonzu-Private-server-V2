@@ -14,7 +14,7 @@
 #include <Directives.h>
 #include <stdio.h>
 
-#include "../../DBManager/GameDBManager_World/DBGameLogMsg.h"
+#include "DBGameLogMsg.h"
 
 #include "../../InterfaceMgr/DialogController.h"
 

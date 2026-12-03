@@ -1,7 +1,7 @@
 #include "..\Common\CommonHeader.h"
 #include "..\Server\Server.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-RealEstateMarket.h"
+#include "DBMsg-RealEstateMarket.h"
 
 #include "MsgRval-Define.h"
 #include "..\CommonLogic\Msg\MsgType-RealEstateMarket.h"

@@ -17,10 +17,10 @@
 //---------------------------------------
 // DBManager
 //---------------------------------------
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-DailyQuest3.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Guild.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
+#include "DBMsg-DailyQuest3.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Guild.h"
+#include "DBMsg-Item.h"
 
 
 void cltServer::DoMsg_DBMSG_RESPONSE_DAILYQUEST3ADD( sPacketHeader* pPacket)

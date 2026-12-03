@@ -28,7 +28,7 @@
 //---------------------------------
 // DBManager
 //---------------------------------
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-House.h"
+#include "DBMsg-House.h"
 
 
 //--------------------------------

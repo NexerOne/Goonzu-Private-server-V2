@@ -9,12 +9,12 @@
 #include "..\..\Common\Map\Map.h"
 #include "Char\CharManager\CharManager.h"
 
-#include "..\../../Server/AuthServer/AuthMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Person.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-PersonalShop.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
+#include "AuthMsg.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-PersonalShop.h"
+#include "DBMsg-Structure.h"
 #include "Skill\Skill-Manager.h"
 
 #include "MsgType-Person.h"

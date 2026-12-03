@@ -4,7 +4,7 @@
 #include "../../server/GachaManager/GachaManager.h"
 #include "../../server/Gacha2Manager/Gacha2Manager.h"
 
-#include "../../../DBManager/GameDBManager_world/DBMsg-ItemMall.h"
+#include "DBMsg-ItemMall.h"
 
 
 

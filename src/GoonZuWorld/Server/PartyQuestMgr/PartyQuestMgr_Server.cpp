@@ -12,7 +12,7 @@
 #include "../../common/PartyMgr/PartyObj.h"
 #include "../../Server/server.h"
 #include "../../CommonLogic/MsgType-PartyQuest.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-Item.h"
 
 
 extern cltCommonLogic* pclClient;

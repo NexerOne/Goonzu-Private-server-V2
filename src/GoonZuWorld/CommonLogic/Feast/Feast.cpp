@@ -13,12 +13,12 @@
 
 #include "NDate.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-Feast.h"
-#include "..\..\..\DBManager\GameDBManager_World\DbMsg-person.h"
+#include "DBMsg-Feast.h"
+#include "DbMsg-person.h"
 #include "..\..\Client\Music\Music.h"
 
 #include "MsgRval-Define.h"
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-item.h"
+#include "DBMsg-item.h"
 
 extern cltCommonLogic* pclClient;
 

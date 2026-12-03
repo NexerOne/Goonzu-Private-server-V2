@@ -3,17 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37906.3 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NkCommon", "NLib\NTech\Src_NkCore\NkCommon\NkCommon.vcxproj", "{4F37D343-F6D3-59C1-A808-B5E5A883664E}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NkCommon", "Libs\NLib\NTech\Src_NkCore\NkCommon\NkCommon.vcxproj", "{4F37D343-F6D3-59C1-A808-B5E5A883664E}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "lua513", "NLib\lua\lua513.vcxproj", "{4A430907-34BE-5B5F-90B2-AA6570DD7D75}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "lua513", "Libs\NLib\lua\lua513.vcxproj", "{4A430907-34BE-5B5F-90B2-AA6570DD7D75}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NStatistics", "NStatistics\NStatistics.vcxproj", "{243E346E-87EA-53C9-96F0-E53C790322F9}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NStatistics", "Libs\NStatistics\NStatistics.vcxproj", "{243E346E-87EA-53C9-96F0-E53C790322F9}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ITZNetLib", "NetworkLib\ITZNetLib\ITZNetLib.vcxproj", "{D582DA6E-7855-5AC9-99C5-19DAC5BE218F}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ITZNetLib", "Libs\ITZNetLib\ITZNetLib.vcxproj", "{D582DA6E-7855-5AC9-99C5-19DAC5BE218F}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NLib", "NLib\NLib.vcxproj", "{7C01DF6B-7042-5E91-9D15-A51DA210CBD4}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NGameDataManager", "NGameDataManager\NGameDataManager.vcxproj", "{7B47D2C9-9907-58A8-B289-8CEC7D2F3000}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NLib", "Libs\NLib\NLib.vcxproj", "{7C01DF6B-7042-5E91-9D15-A51DA210CBD4}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GoonZuWorld_Server", "GoonZuWorld\GoonZuWorld_Server.vcxproj", "{8CD5AD7B-E8BD-5428-9E13-A66F3D9D7790}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -50,10 +48,6 @@ Global
 		{7C01DF6B-7042-5E91-9D15-A51DA210CBD4}.Debug|Win32.Build.0 = Debug|Win32
 		{7C01DF6B-7042-5E91-9D15-A51DA210CBD4}.Release|Win32.ActiveCfg = Release|Win32
 		{7C01DF6B-7042-5E91-9D15-A51DA210CBD4}.Release|Win32.Build.0 = Release|Win32
-		{7B47D2C9-9907-58A8-B289-8CEC7D2F3000}.Debug|Win32.ActiveCfg = Debug|Win32
-		{7B47D2C9-9907-58A8-B289-8CEC7D2F3000}.Debug|Win32.Build.0 = Debug|Win32
-		{7B47D2C9-9907-58A8-B289-8CEC7D2F3000}.Release|Win32.ActiveCfg = Release|Win32
-		{7B47D2C9-9907-58A8-B289-8CEC7D2F3000}.Release|Win32.Build.0 = Release|Win32
 		{8CD5AD7B-E8BD-5428-9E13-A66F3D9D7790}.Debug|Win32.ActiveCfg = Debug|Win32
 		{8CD5AD7B-E8BD-5428-9E13-A66F3D9D7790}.Debug|Win32.Build.0 = Debug|Win32
 		{8CD5AD7B-E8BD-5428-9E13-A66F3D9D7790}.Release|Win32.ActiveCfg = Release|Win32
@@ -78,10 +72,6 @@ Global
 		{7C01DF6B-7042-5E91-9D15-A51DA210CBD4}.Debug|x64.Build.0 = Debug|x64
 		{7C01DF6B-7042-5E91-9D15-A51DA210CBD4}.Release|x64.ActiveCfg = Release|x64
 		{7C01DF6B-7042-5E91-9D15-A51DA210CBD4}.Release|x64.Build.0 = Release|x64
-		{7B47D2C9-9907-58A8-B289-8CEC7D2F3000}.Debug|x64.ActiveCfg = Debug|x64
-		{7B47D2C9-9907-58A8-B289-8CEC7D2F3000}.Debug|x64.Build.0 = Debug|x64
-		{7B47D2C9-9907-58A8-B289-8CEC7D2F3000}.Release|x64.ActiveCfg = Release|x64
-		{7B47D2C9-9907-58A8-B289-8CEC7D2F3000}.Release|x64.Build.0 = Release|x64
 		{8CD5AD7B-E8BD-5428-9E13-A66F3D9D7790}.Debug|x64.ActiveCfg = Debug|x64
 		{8CD5AD7B-E8BD-5428-9E13-A66F3D9D7790}.Debug|x64.Build.0 = Debug|x64
 		{8CD5AD7B-E8BD-5428-9E13-A66F3D9D7790}.Release|x64.ActiveCfg = Release|x64

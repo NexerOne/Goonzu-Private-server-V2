@@ -1,6 +1,6 @@
 #include "PopupCheck.h"
 #include "Directives.h"
-#include "../NLib/NDataTypes.h"
+#include "NLib/NDataTypes.h"
 
 cltPopupCheck::cltPopupCheck()
 {

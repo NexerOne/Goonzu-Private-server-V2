@@ -5,11 +5,11 @@
 
 #include "../Server/Server.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-ItemMall.h"
+#include "DBMsg.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-ItemMall.h"
 
-#include "../../../NBillServer/NBillMsg.h"
+#include "NBillMsg.h"
 
 #include "../Common/Order/Order.h"
 

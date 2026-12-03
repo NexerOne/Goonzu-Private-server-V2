@@ -77,8 +77,8 @@
 //---------------------------------------------
 // DBManager
 //---------------------------------------------
-#include "../../DBManager/GameDBManager_World/DBMsg-Person.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
+#include "DBMsg-Person.h"
+#include "DBMsg-System.h"
 #include "../Client/Interface/SoundOnOffDlg/SoundOnOffDlg.h"
 
 #include "../../common/VoteMgr/VoteBaseInfo.h"

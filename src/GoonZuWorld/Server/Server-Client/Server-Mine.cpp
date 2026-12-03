@@ -2,7 +2,7 @@
 #include "..\Common\CommonHeader.h"
 #include "..\Server\Server.h"
 
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Mine.h"
+#include "DBMsg-Mine.h"
 
 #include "MsgRval-Define.h"
 #include "..\CommonLogic\Msg\\MsgType-Mine.h"

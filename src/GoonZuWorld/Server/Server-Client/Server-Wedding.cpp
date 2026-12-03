@@ -7,8 +7,8 @@
 
 #include "../../common/Order/order.h"
 
-#include "../../../DBManager/GameDBManager_World/DBMsg.h"
-#include "../../../DBManager/GameDBManager_World/DBMsg-Wedding.h"
+#include "DBMsg.h"
+#include "DBMsg-Wedding.h"
 
 #include "MsgRval-Define.h"
 #include "MsgType-Person.h"

@@ -6,7 +6,7 @@
 #include "..\..\Client\Client.h"
 extern cltCommonLogic* pclClient;
 
-#include "../../../../Patch/unzip.h"
+#include "Unzip/unzip.h"
 
 /*
 CXSPRObj::CXSPRObj() : CObj()

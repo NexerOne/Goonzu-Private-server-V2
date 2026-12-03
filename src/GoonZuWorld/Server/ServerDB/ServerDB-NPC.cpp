@@ -13,13 +13,13 @@
 #include "Char\CharManager\CharManager.h"
 #include "../CommonLogic/Msg/MsgType-NPC.h"
 
-#include "../../Server/AuthServer/AuthMsg.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Item.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-Structure.h"
-#include "..\..\DBManager\GameDBManager_World\DBMsg-ForeignMerchantNPC.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-IPGClient.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-System.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Market.h"
+#include "AuthMsg.h"
+#include "DBMsg-Item.h"
+#include "DBMsg-Structure.h"
+#include "DBMsg-ForeignMerchantNPC.h"
+#include "DBMsg-IPGClient.h"
+#include "DBMsg-System.h"
+#include "DBMsg-Market.h"
 
 
 #include "SystemNPC\SystemNPC.h"

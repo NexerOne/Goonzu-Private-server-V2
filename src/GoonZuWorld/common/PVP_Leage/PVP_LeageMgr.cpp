@@ -4,7 +4,7 @@
 #include "../Common/CommonHeader.h"
 #include "../CommonLogic/CommonLogic.h"
 #include "../../Server/Server.h"
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 #include "../Char/CharServer/Char-Server.h"
 #include "../Char/CharManager/CharManager.h"
@@ -12,8 +12,8 @@
 
 #include "../common/Event/event.h"
 
-#include "../../DBManager/GameDBManager_World/DBMsg-PVP_League.h"
-#include "../../DBManager/GameDBManager_World/DBMsg-Item.h"
+#include "DBMsg-PVP_League.h"
+#include "DBMsg-Item.h"
 #include "../../CommonLogic/MsgType-Person.h"
 #include "../../CommonLogic/MsgRval-Define.h"
 #include "MsgType-System.h"

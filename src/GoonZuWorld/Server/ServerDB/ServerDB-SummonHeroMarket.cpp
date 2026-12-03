@@ -10,7 +10,7 @@
 #include "..\Common\Letter\Letter.h"
 #include "Char\CharManager\CharManager.h"
 
-#include "..\..\..\DBManager\GameDBManager_World\DBMsg-SummonHeroMarket.h"
+#include "DBMsg-SummonHeroMarket.h"
 #include "Statistics\Statistics.h"
 
 //------------------------------------

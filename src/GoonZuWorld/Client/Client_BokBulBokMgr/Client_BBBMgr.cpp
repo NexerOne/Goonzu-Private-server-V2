@@ -1,6 +1,6 @@
 #include "Client_BBBMgr.h"
 
-#include "../../NLib/NUtil.h"
+#include "NLib/NUtil.h"
 
 #include "Char/CharManager/CharManager.h"
 #include "../CommonLogic/CommonLogic.h"

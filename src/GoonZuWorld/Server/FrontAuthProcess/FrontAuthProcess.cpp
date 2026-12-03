@@ -5,8 +5,8 @@
 #include "ITZRecvBuffer.h"
 #include "ITZSendBuffer.h"
 
-#include "../../Server/FrontServer/FrontMsg.h"
-#include "../../Server/AuthServer/AuthMsg.h"
+#include "FrontMsg.h"
+#include "AuthMsg.h"
 
 #include "../Server.h"
 

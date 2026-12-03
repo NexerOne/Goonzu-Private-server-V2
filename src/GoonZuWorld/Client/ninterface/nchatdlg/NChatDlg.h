@@ -7,8 +7,8 @@
 #include "../../../Common/Item/ItemCommon/ItemUnit.h"
 #include "../../../Common/Skill/Skill.h"
 
-#include "../../NLib/NProfile.h"
-#include "../../NLib/NBitArray.h"
+#include "NLib/NProfile.h"
+#include "NLib/NBitArray.h"
 
 class CChatStatusBarBuffer;
 struct stChatStatusBarData;

@@ -1,8 +1,8 @@
 #ifndef _GMMSG_H
 #define _GMMSG_H
 
-#include "../../NetworkLib/ITZNetLib/itzbase.h"
-#include "../../NLib/NString.h"
+#include "ITZNetLib/itzbase.h"
+#include "NLib/NString.h"
 #include <stddef.h>
 
 #include "GMSectionData.h"
