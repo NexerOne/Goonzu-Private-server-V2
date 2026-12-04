@@ -194,7 +194,6 @@
     <ClCompile Include="DBMsgHorseMarket.cpp" />
     <ClCompile Include="DBMsgHouse.cpp" />
     <ClCompile Include="DBMsgHouseHorse.cpp" />
-    <ClCompile Include="DBMsgHouseShipyard.cpp" />
     <ClCompile Include="DBMsgHunt.cpp" />
     <ClCompile Include="DBMsgImportantParameta.cpp" />
     <ClCompile Include="DBMsgIPGClient.cpp" />
@@ -209,14 +208,11 @@
     <ClCompile Include="DBMsgNPC.cpp" />
     <ClCompile Include="DBMsgPerson.cpp" />
     <ClCompile Include="DBMsgPersonItem.cpp" />
-    <ClCompile Include="DBMsgPort.cpp" />
     <ClCompile Include="DBMsgPostOffice.cpp" />
     <ClCompile Include="DBMsgPVP_League.cpp" />
     <ClCompile Include="DBMsgQuest.cpp" />
     <ClCompile Include="DBMsgRank.cpp" />
     <ClCompile Include="DBMsgRealEstate.cpp" />
-    <ClCompile Include="DBMsgShip.cpp" />
-    <ClCompile Include="DBMsgShipMarket.cpp" />
     <ClCompile Include="DBMsgSkill.cpp" />
     <ClCompile Include="DBMsgSoulGuard.cpp" />
     <ClCompile Include="DBMsgStock.cpp" />
