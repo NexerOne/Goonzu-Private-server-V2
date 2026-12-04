@@ -67,12 +67,6 @@ struct stMoveData
 	cltItem clMoveItem;	
 };
 
-struct stUseNotifyMsg
-{
-	SI16	si16Message;
-	TCHAR	strNotifyMsg[ 256 ];						// 공지 메시지.
-};
-
 struct	stImageList					// 이미지 리스트를 제대로 관리하기 위해서...
 {
 	bool	bImageStatus;			// 이미지가 차있는 상태

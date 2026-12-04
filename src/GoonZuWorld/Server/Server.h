@@ -1,4 +1,4 @@
-//---------------------------------
+﻿//---------------------------------
 // 2003/5/17 김태곤
 //---------------------------------
 
@@ -62,12 +62,6 @@ namespace Unified { class UnifiedServerRuntime; }
 
 #include "MacroReportedMgr/MacroReportedMgr.h"
 #include "GZFtpMgr/GZFtpMgr.h"
-
-struct stHanXNoti_Waiting
-{
-	SI32			m_siIdx;
-	HANDLE			m_hWaitingHandle;
-};
 
 // KHY - 0901 -  과금 아이템 자동구매 설정.
 #define MAX_SYSTEMBUYTEM_NUM				50

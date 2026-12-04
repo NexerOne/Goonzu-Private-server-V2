@@ -27,16 +27,6 @@
 #define PUT_SPR_MULTIPLY	7
 #define PUT_SPR_ALPHA		8
 
-
-///////////////////////////
-// PCX Á¤ÀÇ 
-///////////////////////////
-struct PCXPAL {
-	unsigned char r;
-	unsigned char g;
-	unsigned char b;
-};
-
 class _head
 {
 public:

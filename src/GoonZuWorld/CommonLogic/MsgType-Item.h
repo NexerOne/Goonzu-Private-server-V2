@@ -1828,13 +1828,6 @@ public:
 	}
 };
 
-class cltGameMsgResponse_EquipmentCreate
-{
-public:
-	SI32	m_siResult;
-
-};
-
 class cltGameMsgRequest_SkillBook_BuyItem
 {
 public:	

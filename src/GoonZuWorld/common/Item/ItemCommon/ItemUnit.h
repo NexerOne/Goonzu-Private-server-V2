@@ -591,27 +591,6 @@ public:
 
 // 아이템의 유니온 크기. 
 #define MAX_ITEM_UNION_BYTE_OLD 16
-
-class cltItemOld{
-	public:
-		SI16 siUnique;
-		SI16 siItemNum;		// 아이템이 몇개나 있는가 ?
-
-	public:
-		union
-		{
-			BYTE			cData8[MAX_ITEM_UNION_BYTE_OLD];
-			SI32			siData32[MAX_ITEM_UNION_BYTE_OLD/4];
-
-			cltItemWeaponOld	clItemWeapon;
-			cltItemArmourOld	clItemArmour;
-			cltItemNeckOld		clItemNeck;
-			cltItemShoesOld		clItemShoes;
-			cltItemRingOld		clItemRing;
-			
-		};
-
-};
 //---------------------------------------------------------------------------
 
 // Obj아이템의 기본 정보. (4바이트 ) 

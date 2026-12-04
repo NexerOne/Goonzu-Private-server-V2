@@ -626,26 +626,6 @@ public:
 	}
 };
 
-class cltFairyInfo
-{
-public:
-	// 말 저장소 3개
-	cltFairyStoreInfo	clFairyHorseStore[3];
-
-	// 아이템 저장소 3개
-	cltFairyStoreInfo	clFairyItemStore[3];
-
-	// DB에서 받아서 저장하고 있는 현재 저장소
-	SI16			siCurFairyHorseStore;
-	SI16			siCurFairyItemStore;
-
-	// 말 5개
-	cltHorse		clFairyHorse[5];
-
-	// 아이템 30개
-	cltItem			clFairyItems[30];
-};
-
 //[진성] 스킬북으로 획득한 마법
 class cltSkillBookMagic
 {

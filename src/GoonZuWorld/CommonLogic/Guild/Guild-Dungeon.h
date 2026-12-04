@@ -99,21 +99,3 @@ public:
 	void MoveProcess();			// 획득 경험치, 돈 분배 및 소유권 이전작업
 };
 
-
-
-// 던전의 소유권 내역
-class cltGuildDungeonStatus
-{
-#ifdef _SAFE_MEMORY
-	NSafeTArray<SI32, MAX_GUILDDUNGEON>		m_siMapIndex;
-	NSafeTArray<SI32, MAX_GUILDDUNGEON>		m_siGuildUnique;
-	NSafeTArray<SI32, MAX_GUILDDUNGEON>		m_siExp;
-	NSafeTArray<SI32, MAX_GUILDDUNGEON>		m_siMoney;
-#else
-	SI32	m_siMapIndex[MAX_GUILDDUNGEON];
-	SI32	m_siGuildUnique[MAX_GUILDDUNGEON];
-	SI32	m_siExp[MAX_GUILDDUNGEON];
-	SI32	m_siMoney[MAX_GUILDDUNGEON];
-#endif
-};
-

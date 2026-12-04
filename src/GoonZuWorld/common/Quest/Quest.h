@@ -605,16 +605,6 @@ public:
 
 };
 
-// 특정 좌표에서 아이템사용하기 퀘스트
-struct stCoordinate_UseItem
-{
-	SI32 m_siQuestType;
-	SI32 m_siQuestUnique;
-	SI32 m_siMapIndex;
-	SI32 m_siX;
-	SI32 m_siY;
-};
-
 //---------------------------------
 // 퀘스트 보상 
 //---------------------------------
