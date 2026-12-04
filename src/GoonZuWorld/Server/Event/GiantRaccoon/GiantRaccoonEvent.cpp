@@ -165,10 +165,16 @@ void CGiantRaccoonEvent::SpawnRaccoons()
 		cltCharServer* pclChar = (cltCharServer*)pclClient->pclCM->CR[siID];
 		if ( NULL != pclChar )	pclChar->siCharMode = CHARMODE_KINGGURI;
 
-		// Keep the map display name so the periodic announcement can print it.
-		const TCHAR* pszMapName = GetTxtFromMgr( MAPINDEX_MAINFIELD );
+		// Keep the map display name so the announcement can print it.
+		// GetTxtFromMgr(MAPINDEX_MAINFIELD) returns text slot 0, which is empty,
+		// so the announcement always printed "an unknown location". The map name
+		// comes from the map manager, as char.cpp and Event.cpp do.
 		m_szAreaName[i][0] = 0;
-		if ( pszMapName )	StringCchCopy( m_szAreaName[i], 32, pszMapName );
+		if ( NULL != pclClient->pclMapManager )
+		{
+			const TCHAR* pszMapName = pclClient->pclMapManager->GetMapName( pclChar->GetMapIndex() );
+			if ( pszMapName && pszMapName[0] )	StringCchCopy( m_szAreaName[i], 32, pszMapName );
+		}
 	}
 }
 
@@ -305,13 +311,17 @@ void CGiantRaccoonEvent::Broadcast( const TCHAR* pszMsg )
 	pclClient->pclCM->SendAllPersonMsg( (sPacketHeader*)&clMsg );
 }
 
-// World banner only, no chat-bar line (used for the periodic location updates).
+// Side "bonus" notice: the same message the bonus EXP events use. It prints in
+// the client as yellow text at the side of the game, not a modal popup.
 void CGiantRaccoonEvent::BroadcastWorld( const TCHAR* pszMsg )
 {
 	if ( NULL == pszMsg || NULL == pclClient || NULL == pclClient->pclCM )	return;
 
-	cltGameMsgResponse_NoticeAdmin clNotice( const_cast<TCHAR*>(pszMsg) );
-	cltMsg clMsg( GAMEMSG_RESPONSE_NOTICEADMIN, sizeof( clNotice ), (BYTE*)&clNotice );
+	// /sbonus and friends send "/nt <text>", which is GAMEMSG_RESPONSE_NOTICE
+	// with the chat-bar flag set. Using the same type keeps the notice beside the
+	// game in yellow text rather than raising the admin popup dialog.
+	cltGameMsgResponse_Notice clNotice( const_cast<TCHAR*>(pszMsg), const_cast<TCHAR*>(pszMsg), true );
+	cltMsg clMsg( GAMEMSG_RESPONSE_NOTICE, clNotice.siDataSize, (BYTE*)&clNotice );
 	pclClient->pclCM->SendAllPersonMsg( (sPacketHeader*)&clMsg );
 }
 
