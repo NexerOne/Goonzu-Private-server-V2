@@ -538,3 +538,21 @@ input[type="time"], input[type="date"] {
 .ie-field-card strong { color: var(--text); font-size: 12px; }
 
 .hidden { display: none !important; }
+
+
+/* Drop-row item picker: replaces typing an ItemUnique by hand. */
+.drop-item-cell { position: relative; min-width: 170px; }
+.drop-item-btn {
+  width: 100%; text-align: left; padding: 3px 6px; cursor: pointer;
+  background: #23262e; color: #e6e6e6; border: 1px solid #3a3f4b; border-radius: 3px;
+}
+.drop-item-btn:hover { border-color: #5a6272; }
+.drop-item-pop {
+  position: absolute; z-index: 40; top: calc(100% + 2px); left: 0; width: 320px;
+  background: #1b1e24; border: 1px solid #3a3f4b; border-radius: 4px; padding: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+.drop-item-pop input[type="text"] { width: 100%; margin-bottom: 4px; }
+.drop-item-list { max-height: 220px; overflow-y: auto; }
+.drop-item-opt { padding: 3px 6px; cursor: pointer; border-radius: 3px; font-size: 12px; }
+.drop-item-opt:hover { background: #2c313c; }

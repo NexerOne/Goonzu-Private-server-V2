@@ -817,16 +817,55 @@
       }
     }
 
-    // The item catalog already drives the Give Items search; reuse it so names
-    // resolve without another endpoint.
+    // The item catalog drives the Give Items search and the drop-row dropdowns.
+    // The backend caps limit at 200, so page through it until it returns short.
     async function ensureItemNames() {
       if (state.itemNamesLoaded) return;
+      state.dropCatalog = [];
       try {
-        const res = await api("/api/game/items?limit=200");
-        (res.items || []).forEach((it) => {
-          if (it && it.unique) state.itemNames[it.unique] = it.name;
-        });
+        for (let page = 0; page < 40; page++) {
+          const res = await api(`/api/game/items?limit=200&offset=${page * 200}`);
+          const items = res.items || [];
+          items.forEach((it) => {
+            if (!it || !it.unique) return;
+            if (state.itemNames[it.unique]) return;
+            state.itemNames[it.unique] = it.name;
+            state.dropCatalog.push({ unique: Number(it.unique), name: it.name });
+          });
+          if (items.length < 200) break;
+        }
+        state.dropCatalog.sort((a, b) => a.name.localeCompare(b.name));
       } catch (_) { /* names are cosmetic; keep going without them */ }
+      state.itemNamesLoaded = true;
+    }
+
+    // Searchable item picker for one drop row: a text filter plus a list of
+    // matching catalog items, so an ItemUnique never has to be typed.
+    function dropItemPicker(def, idx, currentUnique, currentName) {
+      const selected = currentUnique
+        ? `<button type="button" class="drop-item-btn" data-drop-pick="${def.key}-${idx}">${esc(currentName || `#${currentUnique}`)}</button>`
+        : `<button type="button" class="drop-item-btn muted" data-drop-pick="${def.key}-${idx}">Choose item…</button>`;
+      return `<div class="drop-item-cell" data-drop-cell="${def.key}-${idx}">
+        ${selected}
+        <input type="hidden" value="${Number(currentUnique) || 0}" data-drop-table="${def.key}" data-drop-idx="${idx}" data-drop-field="item_unique">
+        <div class="drop-item-pop" data-drop-pop="${def.key}-${idx}" style="display:none;">
+          <input type="text" class="drop-item-filter" placeholder="Filter by name or ID…" data-drop-filter="${def.key}-${idx}">
+          <div class="drop-item-list" data-drop-list="${def.key}-${idx}"></div>
+        </div>
+      </div>`;
+    }
+
+    function renderDropItemList(def, idx) {
+      const pop = document.querySelector(`[data-drop-pop="${def.key}-${idx}"]`);
+      const list = document.querySelector(`[data-drop-list="${def.key}-${idx}"]`);
+      const filterEl = document.querySelector(`[data-drop-filter="${def.key}-${idx}"]`);
+      if (!pop || !list) return;
+      const q = filterEl ? filterEl.value.trim().toLowerCase() : "";
+      const cat = state.dropCatalog || [];
+      const matches = (q ? cat.filter((it) => it.name.toLowerCase().includes(q) || String(it.unique).includes(q)) : cat).slice(0, 200);
+      list.innerHTML = matches.length
+        ? matches.map((it) => `<div class="drop-item-opt" data-drop-opt="${def.key}-${idx}" data-unique="${it.unique}"><span class="muted">#${it.unique}</span> ${esc(it.name)}</div>`).join("")
+        : '<div class="empty-cell">No matching items</div>';
     }
 
     async function resolveItemName(unique) {
@@ -848,22 +887,26 @@
       if (!body) return;
       const rows = state.dropTables[def.key] || [];
       if (!rows.length) {
-        body.innerHTML = '<tr><td colspan="6" class="empty-cell">No drop rows. Click Add Row.</td></tr>';
+        body.innerHTML = '<tr><td colspan="5" class="empty-cell">No drop rows. Click Add Row.</td></tr>';
       } else {
         body.innerHTML = rows.map((r, idx) => `
           <tr>
-            <td><input type="number" min="1" value="${Number(r.item_unique) || 0}" data-drop-table="${def.key}" data-drop-idx="${idx}" data-drop-field="item_unique" class="num-sm"></td>
-            <td class="muted" data-drop-name="${def.key}-${idx}">${esc(state.itemNames[r.item_unique] || "")}</td>
+            <td>${dropItemPicker(def, idx, r.item_unique, state.itemNames[r.item_unique])}</td>
             <td><input type="number" min="1" max="${def.maxTotal}" value="${Number(r.chance) || 0}" data-drop-table="${def.key}" data-drop-idx="${idx}" data-drop-field="chance" class="num-sm"></td>
             <td><input type="number" min="1" value="${Number(r.min) || 1}" data-drop-table="${def.key}" data-drop-idx="${idx}" data-drop-field="min" class="num-sm"></td>
             <td><input type="number" min="1" value="${Number(r.max) || 1}" data-drop-table="${def.key}" data-drop-idx="${idx}" data-drop-field="max" class="num-sm"></td>
             <td><button class="btn btn-danger btn-xs" data-drop-del="${def.key}-${idx}">Remove</button></td>
           </tr>`).join("");
         rows.forEach(async (r, idx) => {
-          if (state.itemNames[r.item_unique]) return;
+          if (state.itemNames[r.item_unique]) {
+            const btn = document.querySelector(`[data-drop-pick="${def.key}-${idx}"]`);
+            if (btn) btn.textContent = state.itemNames[r.item_unique];
+            return;
+          }
+          if (!r.item_unique) return;
           const name = await resolveItemName(r.item_unique);
-          const cell = document.querySelector(`[data-drop-name="${def.key}-${idx}"]`);
-          if (cell && name) cell.textContent = name;
+          const btn = document.querySelector(`[data-drop-pick="${def.key}-${idx}"]`);
+          if (btn && name) btn.textContent = name;
         });
       }
       const summary = $(`drops-${def.key}-summary`);
@@ -907,19 +950,51 @@
         state.dropTables[def.key].push({ item_unique: 24000, chance: 100, min: 1, max: 1 });
         renderDropTable(def);
       });
-      $(`drops-${def.key}-body`).addEventListener("input", async (ev) => {
+      $(`drops-${def.key}-body`).addEventListener("input", (ev) => {
+        const filter = ev.target.closest("input[data-drop-filter]");
+        if (filter) {
+          const parts = filter.dataset.dropFilter.split("-");
+          const idx = Number(parts.pop());
+          const key = parts.join("-");
+          renderDropItemList(DROP_TABLES.find((t) => t.key === key), idx);
+          return;
+        }
         const inp = ev.target.closest("input[data-drop-idx]");
-        if (!inp) return;
+        if (!inp || inp.type === "hidden") return;
         const rows = state.dropTables[def.key] || [];
         const idx = Number(inp.dataset.dropIdx);
         if (!rows[idx]) return;
         rows[idx][inp.dataset.dropField] = Number(inp.value || 0);
-        if (inp.dataset.dropField === "item_unique") {
-          const name = await resolveItemName(rows[idx].item_unique);
-          const cell = document.querySelector(`[data-drop-name="${def.key}-${idx}"]`);
-          if (cell) cell.textContent = name;
-        }
         renderDropTable(def);
+      });
+
+      $(`drops-${def.key}-body`).addEventListener("click", (ev) => {
+        const pickBtn = ev.target.closest("button[data-drop-pick]");
+        if (pickBtn) {
+          const parts = pickBtn.dataset.dropPick.split("-");
+          const idx = Number(parts.pop());
+          const key = parts.join("-");
+          document.querySelectorAll("[data-drop-pop]").forEach((el) => { el.style.display = "none"; });
+          const pop = document.querySelector(`[data-drop-pop="${key}-${idx}"]`);
+          if (pop) {
+            pop.style.display = "block";
+            renderDropItemList(DROP_TABLES.find((t) => t.key === key), idx);
+            const filter = document.querySelector(`[data-drop-filter="${key}-${idx}"]`);
+            if (filter) { filter.value = ""; filter.focus(); }
+          }
+          return;
+        }
+        const pick = ev.target.closest("div[data-drop-opt]");
+        if (pick) {
+          const parts = pick.dataset.dropOpt.split("-");
+          const idx = Number(parts.pop());
+          const key = parts.join("-");
+          const rows = state.dropTables[key] || [];
+          if (!rows[idx]) return;
+          rows[idx].item_unique = Number(pick.dataset.unique);
+          renderDropTable(DROP_TABLES.find((t) => t.key === key));
+          return;
+        }
       });
       $(`drops-${def.key}-body`).addEventListener("click", (ev) => {
         const btn = ev.target.closest("button[data-drop-del]");

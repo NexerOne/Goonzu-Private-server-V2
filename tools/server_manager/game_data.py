@@ -299,12 +299,13 @@ class ItemCatalog:
             return None
         return _item_to_dict(item)
 
-    def search(self, query: str = "", limit: int = 80) -> list[dict[str, Any]]:
+    def search(self, query: str = "", limit: int = 80, offset: int = 0) -> list[dict[str, Any]]:
         self.ensure_loaded()
         cap = max(1, min(int(limit), 200))
+        skip = max(0, int(offset))
         q = query.strip().lower()
         if not q:
-            return [_item_to_dict(it) for it in self._items[:cap]]
+            return [_item_to_dict(it) for it in self._items[skip:skip + cap]]
 
         tokens = [t for t in q.split() if t]
         exact: list[GameItem] = []
@@ -327,7 +328,7 @@ class ItemCatalog:
                 other.append(it)
 
         ranked = exact + prefix + other
-        return [_item_to_dict(it) for it in ranked[:cap]]
+        return [_item_to_dict(it) for it in ranked[skip:skip + cap]]
 
 
 class NpcShopManager:

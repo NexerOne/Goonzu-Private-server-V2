@@ -387,7 +387,8 @@ def make_handler(ctx: ManagerContext):
             if path == "/api/game/items":
                 q = (qs.get("q") or [""])[0]
                 limit = int((qs.get("limit") or ["80"])[0] or 80)
-                items = ctx.game_data.items.search(q, limit=limit)
+                offset = int((qs.get("offset") or ["0"])[0] or 0)
+                items = ctx.game_data.items.search(q, limit=limit, offset=offset)
                 self._send_json({"ok": True, "items": items})
                 return
 
