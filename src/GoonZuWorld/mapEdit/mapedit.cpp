@@ -421,6 +421,16 @@ void cltMapEdit::OpenMapEditLoadTool()
 		
 		pclMapManager->pclCurrentMap = pclMapManager->pclMapArray[pclMapManager->CurrentMapIndex ];
 		
+		// Centre the view on the map that was just loaded. LoadMapFromPath() below
+		// does this, but this path did not, so the editor opened at the map origin
+		// and only the starting tiles were on screen.
+		if (pclMapManager->pclCurrentMap)
+		{
+			cltMapClient* pclmap = (cltMapClient*)pclMapManager->pclCurrentMap;
+			pclmap->VirtualMapX = pclmap->MH.MapXsize / 2;
+			pclmap->VirtualMapY = pclmap->MH.MapYsize / 2;
+		}
+		
 		// 작은 지도도 만든다.
 		pclMapManager->pclCurrentMap->MakeSmallMap(SMALLMAPMODE_MAPEDIT, NULL);
 		
