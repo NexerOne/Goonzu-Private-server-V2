@@ -49,7 +49,6 @@
 
 #include "Interface/FocusManager/FocusManager.h"
 
-#include "Interface/HtmlDlg/HtmlDlg.h"
 
 #include "Interface/RichEditChatMgrDlg/RichEditChatMgrDlg.h"
 
@@ -142,7 +141,6 @@
 #include "NInterface/NVillageDetailInfo/NVillageDetailInfo.h"
 
 // 공성전 결과 알림창
-#include "Interface/VillageWarInfoDlg/VillageWarInfoDlg.h"
 
 #include "Interface/SearchDetailDlg/SearchDetailDlg.h"
 
@@ -167,7 +165,6 @@
 #include "NInterface/NDeathDlg/NDeathDlg.h"
 
 //비밀번호 권고 
-#include "NInterface/NDecreePasswdDlg/NDecreePasswdDlg.h"
 
 //공성
 

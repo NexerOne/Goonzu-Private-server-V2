@@ -52,7 +52,6 @@
 #include "../ImageInterface/NewYearEvent/NewYearEvent.h"
 
 #include "../Interface/Durability/Durability.h"
-#include "../Interface/WebEventDlg/WebEventDlg.h"
 #include "../Interface\LoginNoticeDlg\LoginNoticeDlg.h"
 
 

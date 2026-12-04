@@ -5,7 +5,6 @@
 
 extern cltCommonLogic* pclClient;
 
-#define Free(p)		free(p); p = NULL;
 
 //cltTextMgr g_pTextMgr;
 //cltTextMgr g_pStructureMgr;

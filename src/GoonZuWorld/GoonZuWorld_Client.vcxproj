@@ -371,7 +371,6 @@
     <ClCompile Include="client\Registry\RegistryMgr.cpp" />
     <ClCompile Include="Client\Inventory\ItemInventoryBuffer.cpp" />
     <ClCompile Include="Client\Inventory\MoveDataObj.cpp" />
-    <ClCompile Include="Client\Interface\SearchDetailDlg\SearchDetailDlg.cpp" />
     <ClCompile Include="Client\Interface\pannel\NPannel_CharStatusDlg.cpp" />
     <ClCompile Include="Client\Interface\pannel\NPannel_DateMoneyDlg.cpp" />
     <ClCompile Include="Client\Interface\pannel\NPannel_OrganDlg.cpp" />
@@ -379,10 +378,8 @@
     <ClCompile Include="Client\Interface\pannel\NPannel_SummonDlg.cpp" />
     <ClCompile Include="client\interface\pannel\pannel.cpp" />
     <ClCompile Include="client\Interface\ErrorMsgDlg\ErrorMsgDlg.cpp" />
-    <ClCompile Include="Client\Interface\LoginClient\LoginClient.cpp" />
     <ClCompile Include="Client\Interface\ChatDlg\ChatDataMgr.cpp" />
     <ClCompile Include="Client\Interface\ChatDlg\ChatDataObj.cpp" />
-    <ClCompile Include="Client\Interface\ChatDlg\ChatDlg.cpp" />
     <ClCompile Include="Client\Interface\RememberWindowPos\RememberWindowPosMgr.cpp" />
     <ClCompile Include="Client\Interface\RememberWindowPos\RememberWindowPosObj.cpp" />
     <ClCompile Include="Client\Interface\Npc1\NPCTradeBuffer.cpp" />
@@ -391,7 +388,6 @@
     <ClCompile Include="Client\Interface\FocusManager\FocusManager.cpp" />
     <ClCompile Include="Client\Interface\HouseUnit\HouseUnitBuffer.cpp" />
     <ClCompile Include="Client\Interface\HouseUnit\HouseUnitDataObj.cpp" />
-    <ClCompile Include="Client\Interface\NotifyMsgInput\NotifyMsgInputDlg.cpp" />
     <ClCompile Include="Client\Interface\SoundOnOffDlg\SoundOnOffDlg.cpp" />
     <ClCompile Include="Client\Interface\ToolBarBaseInfoDlg\ToolBarBaseInfoDlg.cpp" />
     <ClCompile Include="Client\Interface\DrawCharName\DrawCharName.cpp" />
@@ -401,13 +397,7 @@
     <ClCompile Include="Client\Interface\LoginNoticeDlg\LoginNoticeDlg.cpp" />
     <ClCompile Include="Client\Interface\ResidenceCheck\ResidenceCheck.cpp" />
     <ClCompile Include="Client\Interface\Durability\Durability.cpp" />
-    <ClCompile Include="Client\Interface\SiegeWinDlg\SiegeWinDlg.cpp" />
-    <ClCompile Include="Client\Interface\EventNotice\EventNotice.cpp" />
-    <ClCompile Include="Client\Interface\WebEventDlg\WebEventButtonDlg.cpp" />
-    <ClCompile Include="Client\Interface\WebEventDlg\WebEventDlg.cpp" />
     <ClCompile Include="Client\Interface\ServerOnStepNotifyDlg\ServerOnStepNotifyDlg.cpp" />
-    <ClCompile Include="Client\Interface\HtmlDlg\HtmlDlg-Manager.cpp" />
-    <ClCompile Include="Client\Interface\HtmlDlg\HtmlDlg.cpp" />
     <ClCompile Include="Client\Interface\NotifyMsgDlg\NotifyMsgDlg.cpp" />
     <ClCompile Include="Client\Interface\NotifyGetItemDlg\NotifyGetItemDlg.cpp" />
     <ClCompile Include="Client\Interface\NoticeEventMsgDlg\NoticeEventMsgDlg.cpp" />
@@ -460,7 +450,6 @@
     <ClCompile Include="Client\SystemNPCMgr\SystemNPCMgr.cpp" />
     <ClCompile Include="Client\SystemNPCMgr\SystemNPCObj.cpp" />
     <ClCompile Include="Client\Cursor\Cursor.cpp" />
-    <ClCompile Include="Client\GameContract\GameContract.cpp" />
     <ClCompile Include="Client\ImageInterface\FriendLoginDraw\FriendLoginDraw.cpp" />
     <ClCompile Include="Client\ImageInterface\NaesiPortraitDraw\NaesiPortraitDraw.cpp" />
     <ClCompile Include="Client\ImageInterface\VillageNotice\VillageNotice.cpp" />
@@ -515,7 +504,6 @@
     <ClCompile Include="Client\DrawLogo\DrawLogo.cpp" />
     <ClCompile Include="Client\NInterface\NMonsterInfoDlg\NMonsterInfoDlg.cpp" />
     <ClCompile Include="Client\NInterface\NItemInfoDlg\ItemInfoDlg.cpp" />
-    <ClCompile Include="Client\NInterface\NHomePageDlg\HomePageDlg.cpp" />
     <ClCompile Include="Client\NInterface\NHuntMapInfoDlg\HuntMapInfoDlg.cpp" />
     <ClCompile Include="Client\NInterface\NVillageDetailInfo\NVillageDetailInfo.cpp" />
     <ClCompile Include="Client\NInterface\NResidentsInfoDlg\ResidentsInfoDlg.cpp" />
@@ -574,7 +562,6 @@
       <IncludeInUnityFile>false</IncludeInUnityFile>
     </ClCompile>
     <ClCompile Include="Client\NInterface\NRecommendPersonDlg\NRecommendPersonDlg.cpp" />
-    <ClCompile Include="Client\NInterface\NDecreePasswdDlg\NDecreePasswdDlg.cpp" />
     <ClCompile Include="Client\NInterface\NGameContract\NGameContract.cpp" />
     <ClCompile Include="Client\NInterface\NAutoHunting\NAutoHunting.cpp" />
     <ClCompile Include="Client\NInterface\NVoteDlg\NVoteDlg.cpp" />
@@ -673,7 +660,6 @@
     <ClCompile Include="Client\ninterface\ngamemasterdlg\NGameMaster.cpp" />
     <ClCompile Include="Client\ninterface\NCommonMsgDlg\NCommonMsgDlg.cpp" />
     <ClCompile Include="Client\ninterface\nsysmenubardlg\nsyschildmenudlg.cpp" />
-    <ClCompile Include="Client\ninterface\nsysmenubardlg\NSysMenuBarDlg.cpp" />
     <ClCompile Include="Client\ninterface\ncharmenubardlg\NCharMenuBarDlg.cpp" />
     <ClCompile Include="Client\ninterface\nchatbardlg\NChatBarDlg.cpp" />
     <ClCompile Include="Client\ninterface\NNewInventory\NNewInventory.cpp" />
@@ -810,7 +796,6 @@
     <ClCompile Include="Client\ninterface\NElixirDlg\NElixirUseDlg.cpp" />
     <ClCompile Include="Client\ninterface\NValantineDlg\NValantineDlg.cpp" />
     <ClCompile Include="Client\ninterface\NNewSelectBoxDlg\NNewSelectBoxDlg.cpp" />
-    <ClCompile Include="Client\ninterface\NSummonInventory\NSummonInventory.cpp" />
     <ClCompile Include="Client\ninterface\NPlayMatchDlg_New\NGuildDungeonDlg_New.cpp" />
     <ClCompile Include="Client\ninterface\NPlayMatchDlg_New\NRequestHuntingMapWarDlg.cpp" />
     <ClCompile Include="Client\ninterface\NCarryOverGachaDlg\NCarryOver_ProductDlg.cpp" />
@@ -832,7 +817,6 @@
     <ClCompile Include="Client\ninterface\NFamilyInfoDlg\NButtonMenuDlg.cpp" />
     <ClCompile Include="Client\ninterface\NFamilyInfoDlg\NFamily_Add_ChildrenDlg.cpp" />
     <ClCompile Include="Client\ninterface\NFamilyInfoDlg\NFamilyInfoDlg.cpp" />
-    <ClCompile Include="Client\ninterface\NMyFamilyInfoDlg\NMyFamilyInfoDlg.cpp" />
     <ClCompile Include="Client\ninterface\NBalanceCurrencyDlg\NBalanceCurrencyDlg.cpp" />
     <ClCompile Include="Client\ninterface\NPCRoom\NPCRoom_Display.cpp" />
     <ClCompile Include="Client\ninterface\NPCRoom\NPCRoom_Reward.cpp" />
@@ -1255,9 +1239,6 @@
     <ClCompile Include="Server\Event\GiantRaccoon_Resurrect_Event\GiantRaccoonResurrectEvent.cpp" />
     <ClCompile Include="Server\Event\ContributionEvent_Common\ContributionEvent_Common.cpp" />
     <ClCompile Include="Server\Empire\EmpireManager.cpp" />
-    <ClCompile Include="Server\ChristmasEventManager\GachaManager.cpp">
-      <ObjectFileName>$(IntDir)%(Filename)_alt.obj</ObjectFileName>
-    </ClCompile>
     <ClCompile Include="Server\ArtifactRestoreManager\ArtifactRestoreManager.cpp" />
     <ClCompile Include="Server\ServerEvent\ServerEvent-InstanceMapInfo.cpp" />
     <ClCompile Include="Server\ServerEvent\ServerEvent-Quest.cpp" />
@@ -1721,11 +1702,7 @@
     <ClInclude Include="Client\Interface\ResidenceCheck\ResidenceCheck.h" />
     <ClInclude Include="Client\Interface\Durability\Durability.h" />
     <ClInclude Include="Client\Interface\Durability\DurabilityInfo.h" />
-    <ClInclude Include="Client\Interface\SiegeWinDlg\SiegeWinDlg.h" />
-    <ClInclude Include="Client\Interface\EventNotice\EventNotice.h" />
-    <ClInclude Include="Client\Interface\WebEventDlg\WebEventDlg.h" />
     <ClInclude Include="Client\Interface\ServerOnStepNotifyDlg\ServerOnStepNotifyDlg.h" />
-    <ClInclude Include="Client\Interface\HtmlDlg\HtmlDlg.h" />
     <ClInclude Include="Client\Interface\NotifyMsgDlg\NotifyMsgDlg.h" />
     <ClInclude Include="Client\Interface\NotifyGetItemDlg\NotifyGetItemDlg.h" />
     <ClInclude Include="Client\Interface\NoticeEventMsgDlg\NoticeEventMsgDlg.h" />
@@ -1893,7 +1870,6 @@
     <ClInclude Include="Client\NInterface\NLetterDlg\NLetterDlg.h" />
     <ClInclude Include="Client\NInterface\NNoticeAdminDlg\NNoticeAdminDlg.h" />
     <ClInclude Include="Client\NInterface\NRecommendPersonDlg\NRecommendPersonDlg.h" />
-    <ClInclude Include="Client\NInterface\NDecreePasswdDlg\NDecreePasswdDlg.h" />
     <ClInclude Include="Client\NInterface\NGameContract\NGameContract.h" />
     <ClInclude Include="Client\NInterface\NAutoHunting\NAutoHunting.h" />
     <ClInclude Include="Client\NInterface\NVoteDlg\NVoteDlg.h" />
@@ -2123,7 +2099,6 @@
     <ClInclude Include="Client\ninterface\NElixirDlg\NElixirUseDlg.h" />
     <ClInclude Include="Client\ninterface\NValantineDlg\NValantineDlg.h" />
     <ClInclude Include="Client\ninterface\NNewSelectBoxDlg\NNewSelectBoxDlg.h" />
-    <ClInclude Include="Client\ninterface\NSummonInventory\NSummonInventory.h" />
     <ClInclude Include="Client\ninterface\NPlayMatchDlg_New\NGuildDungeonDlg_New.h" />
     <ClInclude Include="Client\ninterface\NPlayMatchDlg_New\NRequestHuntingMapWarDlg.h" />
     <ClInclude Include="Client\ninterface\NCarryOverGachaDlg\NCarryOver_ProductDlg.h" />
@@ -2145,7 +2120,6 @@
     <ClInclude Include="Client\ninterface\NFamilyInfoDlg\NButtonMenuDlg.h" />
     <ClInclude Include="Client\ninterface\NFamilyInfoDlg\NFamily_Add_ChildrenDlg.h" />
     <ClInclude Include="Client\ninterface\NFamilyInfoDlg\NFamilyInfoDlg.h" />
-    <ClInclude Include="Client\ninterface\NMyFamilyInfoDlg\NMyFamilyInfoDlg.h" />
     <ClInclude Include="Client\ninterface\NBalanceCurrencyDlg\NBalanceCurrencyDlg.h" />
     <ClInclude Include="Client\ninterface\NPCRoom\NPCRoom_Display.h" />
     <ClInclude Include="Client\ninterface\NPCRoom\NPCRoom_Reward.h" />
