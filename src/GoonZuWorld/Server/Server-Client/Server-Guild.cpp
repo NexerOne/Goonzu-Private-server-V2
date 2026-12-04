@@ -1277,59 +1277,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_GUILDWAR_RECOMMANDLIST(cltMsg* pclMsg, SI3
 	}
 	
 	// 추천 길드를 찾는다.
-	/*SI32 i = rand() % MAX_GUILD_NUM;
-	SI32 count = 0;
-	SI32 sendIndex = 0;
-	while ( count <= MAX_GUILD_NUM )
-	{
-		if( sendIndex >= MAX_RECOMMANDGUILDLIST )
-			break;
-
-		if( i > MAX_GUILD_NUM ) i=0;
-
-		if ( pclGuildManager->clUnit[i].siUnique == pGuild->siUnique )
-		{
-			++count;
-			++i;
-			continue;
-		}
-
-		if ( pclGuildManager->clUnit[i].clGPoint.siApplyMapIndex == pGuild->clGPoint.siApplyMapIndex )
-		{
-			SI32 masterCharID = pclCM->GetIDFromPersonID( pclGuildManager->clUnit[i].siMasterPersonID );
-			if ( pclCM->IsValidID(masterCharID) )
-			{
-				StringCchCopy( clinfo.szMasterName[sendIndex], MAX_PLAYER_NAME, pclCM->CR[masterCharID]->GetName() );
-				StringCchCopy( clinfo.szGuildName[sendIndex], MAX_GUILD_NAME,  pclGuildManager->clUnit[i].GetName() );
-				clinfo.siLevel[sendIndex] = pclGuildManager->clUnit[i].clGPoint.siLevel;
-				clinfo.siMemberCount[sendIndex] = pclGuildManager->clUnit[i].GetMemberNum();
-
-				++sendIndex;
-				++count;
-				++i;
-				continue;
-			}
-		}
-		
-		if ( TABS( pclGuildManager->clUnit[i].clGPoint.siLevel - pGuild->clGPoint.siLevel ) < 3 )
-		{
-			SI32 masterCharID = pclCM->GetIDFromPersonID( pclGuildManager->clUnit[i].siMasterPersonID );
-			if ( pclCM->IsValidID(masterCharID) )
-			{
-				StringCchCopy( clinfo.szMasterName[sendIndex], MAX_PLAYER_NAME, pclCM->CR[masterCharID]->GetName() );
-				StringCchCopy( clinfo.szGuildName[sendIndex], MAX_GUILD_NAME,  pclGuildManager->clUnit[i].GetName() );
-				clinfo.siLevel[sendIndex] = pclGuildManager->clUnit[i].clGPoint.siLevel;
-				clinfo.siMemberCount[sendIndex] = pclGuildManager->clUnit[i].GetMemberNum();
-
-				++sendIndex;
-				++count;
-				++i;
-				continue;
-			}
-		}
-		++count;
-		++i;
-	}*/
 
 	cltMsg clMsg( GAMEMSG_RESPONSE_GUILDWAR_RECOMMANDLIST, sizeof(clinfo), (BYTE*)&clinfo);
 	pclchar->SendNetMsg( (sPacketHeader*)&clMsg );

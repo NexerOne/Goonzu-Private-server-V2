@@ -132,34 +132,6 @@ void cltNoticeManager::OnOffLogInNotice()
 	else
 	{
 		bLoginNoticeSwitch = true;
-		/*
-		// 공지 내용을 읽어온다. 
-		FILE* fp;
-		TCHAR buffer[1024];
-
-		strcpy(szLogInNotice , TEXT(""));
-
-		fp = _tfopen(TEXT("Notice\\LogInNotice.txt"), TEXT("rt"));
-		if(fp)
-		{
-		while(_fgetts(buffer, 1024, fp) != NULL)
-		{
-		for(SI32 i = 0; i < lstrlen(buffer);i++)
-		{
-		if(buffer[i] == '\n')
-		{
-		buffer[i] = ' ';
-		}
-		}
-
-		strcat(szLogInNotice, buffer);
-		strcat(szLogInNotice, TEXT("\r\n"));
-		}
-
-		fclose(fp);
-		}
-
-		*/		
 
 	}
 }

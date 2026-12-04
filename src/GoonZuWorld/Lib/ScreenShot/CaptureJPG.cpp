@@ -289,51 +289,6 @@ void CaptureJPG::CollectWindows()
 	// FULL DISPLAY 
 	//BitBlt(m_hMemDC,0,0,m_ScreenWidth,m_ScreenHeight,m_hScrDC,0,0,SRCCOPY);	
 
-/*
-	memset(m_lpImageData, 0, m_WindowWidth * m_WindowHeight * 3);
-	BitBlt(m_hMemDCWinsize,0,0, m_WindowWidth, m_WindowHeight,m_hScrDC,m_WindowRect.left,m_WindowRect.top,SRCCOPY);	
-
-	//memset(m_RT,	0, sizeof(m_RT));
-	//m_RTCount	= 0;
-	//SystemParametersInfo(SPI_GETWORKAREA, NULL, &m_ScRT, NULL);
-	//===========================
-
-	//BitBlt(m_hMemDC,0,0, m_ScreenWidth, m_ScreenHeight,m_hScrDC,0,0,BLACKNESS);	
-	
-	RECT rt;
-	int  width, height;
-	for(int i=0; i < m_RTCount;	++i)
-	{
-	rt = m_RT[i];
-	if(rt.left>rt.right){m_RT[i].right  = rt.left;	m_RT[i].left = rt.right;}
-	if(rt.top>rt.bottom){m_RT[i].bottom = rt.top;	m_RT[i].top  = rt.bottom;}
-
-	rt.left		= __max(rt.left,	0);
-	rt.left		= __max(rt.left,	m_ScRT.left);
-	rt.left		= __min(rt.left,	m_ScRT.right);
-	rt.left		= __min(rt.left,	m_ScreenWidth);
-
-	rt.top		= __max(rt.top,		0);	
-	rt.top		= __max(rt.top,		m_ScRT.top);	
-	rt.top		= __min(rt.top,		m_ScRT.bottom);
-	rt.top		= __min(rt.top,		m_ScreenHeight);
-
-	rt.right	= __max(rt.right,	0);	
-	rt.right	= __max(rt.right,	m_ScRT.left);	
-	rt.right	= __min(rt.right,	m_ScRT.right);
-	rt.right	= __min(rt.right,	m_ScreenWidth);
-
-	rt.bottom	= __max(rt.bottom,	0);	
-	rt.bottom	= __max(rt.bottom,	m_ScRT.top);	
-	rt.bottom	= __min(rt.bottom,	m_ScRT.bottom);
-	rt.bottom	= __min(rt.bottom,	m_ScreenHeight);
-
-	width = rt.right-rt.left;	height= rt.bottom-rt.top;
-	if(width<=0 ||height<=0) continue;
-
-	BitBlt(m_hMemDC,rt.left,rt.top, width, height,m_hScrDC,rt.left,rt.top,SRCCOPY);	
-	}
-	*/
 	
 }
 

@@ -1,4 +1,4 @@
-/* unzip.h -- IO for uncompress .zip files using zlib 
+﻿/* unzip.h -- IO for uncompress .zip files using zlib 
    Version 0.20, September 01th, 2002
 
    Copyright (C) 1998-2002 Gilles Vollant
@@ -229,18 +229,6 @@ extern int ZEXPORT unzGetCurrentFileInfo OF((unzFile file,
 					     uLong extraFieldBufferSize,
 					     char *szComment,
 					     uLong commentBufferSize));
-/*
-  Get Info about the current file
-  if pfile_info!=NULL, the *pfile_info structure will contain somes info about
-	    the current file
-  if szFileName!=NULL, the filemane string will be copied in szFileName
-			(fileNameBufferSize is the size of the buffer)
-  if extraField!=NULL, the extra field information will be copied in extraField
-			(extraFieldBufferSize is the size of the buffer).
-			This is the Central-header version of the extra field
-  if szComment!=NULL, the comment string of the file will be copied in szComment
-			(commentBufferSize is the size of the buffer)
-*/
 
 /***************************************************************************/
 /* for reading the content of the current zipfile, you can open it, read data
@@ -274,16 +262,6 @@ extern int ZEXPORT unzCloseCurrentFile OF((unzFile file));
 extern int ZEXPORT unzReadCurrentFile OF((unzFile file, 
 					  voidp buf,
 					  unsigned len));
-/*
-  Read bytes from the current file (opened by unzOpenCurrentFile)
-  buf contain buffer where data must be copied
-  len the size of buf.
-
-  return the number of byte copied if somes bytes are copied
-  return 0 if the end of file was reached
-  return <0 with error code if there is an error
-    (UNZ_ERRNO for IO error, or zLib error for uncompress error)
-*/
 
 extern z_off_t ZEXPORT unztell OF((unzFile file));
 /*
@@ -298,18 +276,6 @@ extern int ZEXPORT unzeof OF((unzFile file));
 extern int ZEXPORT unzGetLocalExtrafield OF((unzFile file,
 											 voidp buf,
 											 unsigned len));
-/*
-  Read extra field from the current file (opened by unzOpenCurrentFile)
-  This is the local-header version of the extra field (sometimes, there is
-    more info in the local-header version than in the central-header)
-
-  if buf==NULL, it return the size of the local extra field
-
-  if buf!=NULL, len is the size of the buffer, the extra header is copied in
-	buf.
-  the return value is the number of bytes copied in buf, or (if <0) 
-	the error code
-*/
 
 #ifdef __cplusplus
 }

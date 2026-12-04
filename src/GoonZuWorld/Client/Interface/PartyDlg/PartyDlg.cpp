@@ -198,21 +198,6 @@ INT_PTR CALLBACK CPartyDlg::PartyDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, L
 					break;
 				}
 
-				/*
-			case IDC_LIST_PARTY_USER:
-				{
-					switch( HIWORD( wParam ) )
-					{
-					case LVN_ITEMCHANGED:
-						{
-							char Buffer[256 ] = "";
-							SI32 siSelectedIndex = SendMessage( GetDlgItem( m_hDlg, IDC_LIST_PARTY_USER ), LB_GETCURSEL, 0, 0 );
-							SendMessage( GetDlgItem( m_hDlg, IDC_LIST_PARTY_USER ), LB_GETTEXT, siSelectedIndex, (LPARAM) Buffer );
-							m_siSelectedUserListIndex = FindUserSelectedIndex( Buffer );
-						}
-						break;
-					}
-					*/
 
 			}
 		}
@@ -609,35 +594,6 @@ SI32 CPartyDlg::GetPartyIndex()
 	return m_siPartyIndex;
 }
 
-/*
-// 파티징으로서 파티에 참가
-void CPartyDlg::PartyCreate( SI32 PartyIndex )
-{
-	m_siSelectedUserListIndex = -1;
-	SendMessage( GetDlgItem( m_hDlg, IDC_LIST_PARTY_USER ), LB_RESETCONTENT, 0, 0 );
-
-	m_siPartyIndex = PartyIndex;
-	
-	m_bPartyStatus = true;
-	m_bIsPartyLeader = true;
-
-	SetWindowText( GetDlgItem( m_hDlg, IDC_EDIT_PARTY_EXPLAIN ), "파티를 만드셨습니다.");
-	
-	SendMessage( GetDlgItem( m_hDlg, IDC_LIST_PARTY_USER ), LB_ADDSTRING, 0, (LPARAM)pclClient->pclCM->CR[1]->GetName() );
-
-	m_siPartyUserNum = 1;
-	m_stClientPartyUser[ 0 ].bPartyStatus = true;
-	m_stClientPartyUser[ 0 ].bIsPartyLeader = true;
-	m_stClientPartyUser[ 0 ].siCharUnique = pclClient->pclCM->CR[1]->GetCharUnique();
-	strcpy ( m_stClientPartyUser[ 0 ].strCharName, pclClient->pclCM->CR[1]->GetName() );
-	
-	Show();
-
-	PrintUserNum();
-
-	return;
-}
-*/
 
 
 void CPartyDlg::PartyCreateJoin( SI32 PartyIndex, SI32 LeaderPersonID, SI32 LeaderCharUnique, char *strLeaderChatName, SI32 LeaderLevel, SI32 MemberPersonID, SI32 MemberCharUnique, char *strMemberCharName, SI32 MemberLevel )

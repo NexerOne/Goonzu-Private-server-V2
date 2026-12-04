@@ -20,7 +20,6 @@
 
 #include "../CommonLogic/TextMgr/TextMgr.h"
 
-#include "../Common/HintDlg/HintDlg.h"
 #include "Char\CharManager\CharManager.h"
 #include "../../lib/WebHTML/WebHTML.h"
 
@@ -419,40 +418,6 @@ void CALLBACK CNChildDlg::CallBackDialogNChildDlg( UINT nEvent, int nControlID, 
 		break;
 	}
 }
-/*
-void CNChildDlg::Hide()
-{
-	SetTimerOnOff( false );
-
-	CControllerMgr::Show( false );
-
-	return;
-}
-
-void CNChildDlg::Show()
-{
-	SetTimerOnOff( true );
-
-	cltGameMsgRequest_FatherApplyerList clinfo(pclClient->pclCM->CR[1]->GetCharUnique());
-	cltMsg clMsg(GAMEMSG_REQUEST_FATHERAPPLYERLIST, sizeof(clinfo), (BYTE*)&clinfo);
-	pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-
-
-	TCHAR buffer[1024];
-	const TCHAR* pname = pclClient->pclCM->CR[1]->GetName();
-
-	TCHAR* pText = GetTxtFromMgr(3137);
-	sprintf(buffer, pText, pname, FATHER_LEVEL);
-
-	m_pEdit->SetFontSize( 12 );
-	m_pEdit->SetFontWeight( 0 );
-	m_pEdit->SetText(buffer);
-
-	CControllerMgr::Show( true );
-
-	return;
-}
-*/
 void CNChildDlg::Action()
 {
 	// 스승  이름 표기. 
@@ -463,33 +428,8 @@ void CNChildDlg::Action()
 	//	HWND hwnd = GetDlgItem(hDlg, IDC_STATIC_FATHERPROFILE);
 	//	if ( hwnd )
 		{
-			/*					if ( _tcslen(pclClient->pclCM->CR[1]->pclCI->clBI.clFatherInfo.szAccountID) > 0 &&
-			pclClient->pclCM->CR[1]->pclCI->clBI.clFatherInfo.szAccountID != NULL &&
-			pclClient->pclCM->CR[1]->pclCI->clBI.clFatherInfo.clFather.siPersonID != 0 )
-			{
-			TCHAR ProfileURL[MAX_PATH]; // = TEXT("") ;
-			pclClient->GetCZProfileUrl( ProfileURL, pclClient->pclCM->CR[1]->pclCI->clBI.clFatherInfo.szAccountID );
-
-
-			DisplayHTMLPage(hwnd, ProfileURL);
-			}*/
 		}
 
-	/*	hwnd = GetDlgItem(hDlg, IDC_STATIC_FATHERINTRO);
-		if ( hwnd )
-		{
-			if ( _tcslen(pclClient->pclCM->CR[1]->pclCI->clBI.clFatherInfo.szAccountID) > 0 &&
-				pclClient->pclCM->CR[1]->pclCI->clBI.clFatherInfo.szAccountID != NULL &&
-				pclClient->pclCM->CR[1]->pclCI->clBI.clFatherInfo.clFather.siPersonID != 0 )
-			{
-				TCHAR ProfileURL[MAX_PATH]; // = TEXT("") ;
-				pclClient->GetCZIntroUrl( ProfileURL, pclClient->pclCM->CR[1]->pclCI->clBI.clFatherInfo.szAccountID );
-
-
-				DisplayHTMLPage(hwnd, ProfileURL);
-			}
-		}
-	*/
 		m_bUpdateFatherSwitch = false ;
 	}
 	if(m_bUpdateFatherApplyerListSwitch)

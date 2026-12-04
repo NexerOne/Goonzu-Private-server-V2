@@ -61,18 +61,6 @@ public:
 	{
 		return m_siDialogControllerKind;
 	}
-	/*
-	void SetParentID( SI16 ParentID )
-	{
-		m_siParentID = ParentID;
-		return;
-	}
-
-	SI16 GetParentID()
-	{
-		return m_siParentID;
-	}
-	*/
 
 	CControllerMgr *GetParentDialog()
 	{
@@ -341,16 +329,6 @@ public:
 	{
 		m_bHaveCloseButton = CloseButton;
 	}
-/*
-	bool HaveMinimizeButton()
-	{
-		return m_bHaveMinimizeButton;
-	}
-	void SetHaveMinimizeButton( bool MinimizeButton)
-	{
-		m_bHaveMinimizeButton = MinimizeButton;
-	}
-*/
 	void SetHaveCaption( bool HaveCaption )
 	{
 		m_bHaveCaption = HaveCaption;

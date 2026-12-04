@@ -9,7 +9,6 @@
 #include "Char/CharCommon/Char-Common.h"
 
 #include "CityHall.h"
-#include "../../Common/HintDlg/HintDlg.h"
 
 #include "Char/CharManager/CharManager.h"
 

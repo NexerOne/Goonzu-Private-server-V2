@@ -147,17 +147,6 @@ void cltClient::ClientWinMain()
 
 		GP.ClearSurface( lpBackScreen );
 		
-/*
-// 동영상 출력
-		if( m_DrawLogo ) //잠시 막자
-			m_DrawLogo->PlayMovie(TEXT("Movie/Logo.mpg"));
-// 보여주고 없애자
-		if ( m_DrawLogo )
-		{
-			delete m_DrawLogo;
-			m_DrawLogo = NULL;
-		}
-*/
 		if ( m_pLoadingImg )
 		{
 			m_pLoadingImg->Draw( lpBackScreen, GetScreenRX(), GetScreenRY() );

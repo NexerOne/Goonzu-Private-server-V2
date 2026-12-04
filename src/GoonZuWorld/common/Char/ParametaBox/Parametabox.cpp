@@ -1708,93 +1708,6 @@ void cltParametaBox::SetMagicalAttackDemage(cltCharCommon* pclchar, cltItem* pcl
 	//--------------------------------------
 	// 101.5.3  셋트 아이템에 의한 공격력 상승
 	//--------------------------------------
-	/*
-	if( gamemode == GAMEMODE_SERVER )
-	{
-		if ( pclchar && IsPC( pclchar->GetID() ) )
-		{
-			// 세트 효과에 따른 마법 공격력 상승.
-			if ( pclClient->IsCountrySwitch(Switch_Set_Item_Add) )
-			{
-				if( pclchar->m_siSetItemType )
-				{
-					SI16 siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_1 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-
-					siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_2 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-
-					siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_3 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-
-					siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_4 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-
-					siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_5 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-				}
-			}
-
-			// 할로윈 셋트를 입으면 마법데미지 10% 증가
-			else if( pclchar->m_siSetItemType == HALLOWEEN1_SETITEM 
-				|| pclchar->m_siSetItemType == HALLOWEEN2_SETITEM
-				|| pclchar->m_siSetItemType == HALLOWEEN3_SETITEM
-				|| pclchar->m_siSetItemType == HALLOWEEN4_SETITEM)
-			{
-				EminPer += 10 ;
-				EmaxPer += 10 ;
-			}
-		}
-	}
-	//클라
-	else if( gamemode == GAMEMODE_CLIENT )
-	{
-		if ( pclchar && IsPC( pclchar->GetID() ) == 1 )
-		{
-			// 세트 효과에 따른 마법 공격력 상승.
-			if ( pclClient->IsCountrySwitch(Switch_Set_Item_Add) )
-			{
-				if( pclchar->m_siSetItemType )
-				{
-					SI16 siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_1 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-
-					siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_2 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-
-					siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_3 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-
-					siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_4 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-
-					siAddValue = pclClient->pclItemManager->pcltSetItemAbilityManager->GetSetItemAbilityValue( pclchar, SETITEM_ABILITY_TYPE_MAGIC_ATTACK, USE_SETITEM_5 );
-					EminPer += siAddValue;
-					EmaxPer += siAddValue;
-				}
-			}
-
-			// 할로윈 셋트를 입으면 마법데미지 10% 증가
-			else if(   pclchar->m_siSetItemType == HALLOWEEN1_SETITEM 
-				|| pclchar->m_siSetItemType == HALLOWEEN2_SETITEM
-				|| pclchar->m_siSetItemType == HALLOWEEN3_SETITEM
-				|| pclchar->m_siSetItemType == HALLOWEEN4_SETITEM)
-			{
-				EminPer += 10 ;
-				EmaxPer += 10 ;
-			}
-		}
-	}
-	*/
 
 
 	// 쿠키에 대한 공격력 상승 
@@ -1931,33 +1844,6 @@ void cltParametaBox::SetMagicalAttackDemage(cltCharCommon* pclchar, cltItem* pcl
 	}
 
 	// 수호정령에 의한 마법공격력 상승
-	/*
-	if(pclClient->IsCountrySwitch(Switch_SoulGuard))
-	{
-		if(pclClient->GameMode == GAMEMODE_SERVER)
-		{
-			if((pclchar != NULL))
-			{
-				if(pclchar->IsSoulGuardStatusOut() == TRUE && pclchar->pclSoulGuard->GetKind() == pclClient->GetUniqueFromHash(TEXT("KIND_SOULGUARD_PUMPKIN")))
-				{		
-					EminPer += 10	;
-					EmaxPer += 10	;
-				}
-			}
-		}
-		else if(pclClient->GameMode == GAMEMODE_CLIENT)
-		{
-			if((pclchar) && (1 == pclchar->GetID()))
-			{
-				if(pclchar->IsSoulGuardStatusOut() == TRUE && pclchar->pclSoulGuard->GetKind() == pclClient->GetUniqueFromHash(TEXT("KIND_SOULGUARD_PUMPKIN")))
-				{		
-					EminPer += 10	;
-					EmaxPer += 10	;
-				}
-			}
-		}	
-	}
-	*/
 	
 	//--------------------------------------
 	// 102.4  최종 마법 데미지 설정.  - 이후 마법 발동시 플러스 되는 값이다. - PvP시 적용되는 값은 발동시 적용(?)
@@ -3520,17 +3406,6 @@ void cltParametaBox::SetHitPoint(cltCharCommon* pclchar, cltItem* pclitemlist, S
 	}	
 	
 	
-	/*	if(pclchar!= NULL)
-	{
-		if(pclchar->GetChangeEquipAbility() >= 0) // 장착 혹은 탈착이 헌었다. - 다시 설정한다.
-		{	
-			if(pclchar->GetLife() >siTotalHitpoint)
-				pclchar->SetLife(siTotalHitpoint);
-
-			pclchar->SetChangeEquipAbility(-1); //다시 초기화.
-		}
-	}
-*/
 }
 
 ////  110. 마법력
@@ -3614,19 +3489,6 @@ void cltParametaBox::SetManaPoint(cltCharCommon* pclchar, cltItem* pclitemlist, 
 		if(pclchar->pclCI->clIP.GetMana() > siTotalManapoint)
 			pclchar->pclCI->clIP.SetMana(siTotalManapoint);
 	}	
-	/*	if(pclchar!= NULL)
-	{
-		if(pclchar->GetChangeEquipAbility() >= 0) // 장착 혹은 탈착이 헌었다. - 다시 설정한다.
-		{	
-			if(pclchar->GetMana() >siTotalManapoint)
-				pclchar->SetMana(siTotalManapoint);
-			else if(pclchar->GetMana() <0)
-				pclchar->SetMana(1);
-
-			pclchar->SetChangeEquipAbility(-1); //다시 초기화.
-		}
-	}
-*/
 }
 
 ////  111. 무게량
@@ -3818,27 +3680,6 @@ void cltParametaBox::SetCritcalRate(cltCharCommon* pclchar, cltItem* pclitemlist
 			// 전투향상술에 의한 공격주기 감소
 			SI32 siSkillUnique		= 0;
 			SI32 siItemType			= pclItemManager->GetItemType( pclitemlist[activeweaponpos].siUnique );
-			/*
-			switch ( siItemType )
-			{
-				case ITEMTYPE_SWORD:	{	siSkillUnique = SKILL_SWORD_AXE_DECWEAINT;	}	break;
-				case ITEMTYPE_SPEAR:	{	siSkillUnique = SKILL_SPEAR_AXE_DECWEAINT;	}	break;
-				case ITEMTYPE_AXE:		{	siSkillUnique = SKILL_AXE_DECWEAINT;		}	break;
-				case ITEMTYPE_BOW:		{	siSkillUnique = SKILL_BOW_AXE_DECWEAINT;	}	break;
-				case ITEMTYPE_GUN:		{	siSkillUnique = SKILL_GUN_AXE_DECWEAINT;	}	break;
-				case ITEMTYPE_STAFF:	{	siSkillUnique = SKILL_STAFF_AXE_DECWEAINT;	}	break;
-			}
-
-			if ( (0 < siSkillUnique) && (MAX_SKILL_NUMBER > siSkillUnique) )
-			{
-				SI32 siSkillLevel		= pclskillinfo->GetTotalSkillLevel( siSkillUnique, 0, 0, pclitemlist );
-				SI16 siWeaponSkillRate	= pclClient->pclSkillManager->GetWeaponSkillRate( siSkillUnique, siSkillLevel );
-				if ( 0 < siWeaponSkillRate )
-				{
-					siWeaponSkillAttackIntervalRate += siWeaponSkillRate;
-				}
-			}
-			*/
 
 			// 무기술의 달인에 의한 공격주기 감소
 			siSkillUnique = pclClient->pclSkillManager->m_clMasterManager.GetSkillUseWeaponFromItemType( siItemType );
@@ -5513,28 +5354,6 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 					}
 
 					// 전투향상술에 의한 공격주기 감소
-					/*
-					siSkillUnique = 0;
-					switch ( siItemType )
-					{
-						case ITEMTYPE_SWORD:	{	siSkillUnique = SKILL_SWORD_AXE_DECWEAINT;	}	break;
-						case ITEMTYPE_SPEAR:	{	siSkillUnique = SKILL_SPEAR_AXE_DECWEAINT;	}	break;
-						case ITEMTYPE_AXE:		{	siSkillUnique = SKILL_AXE_DECWEAINT;		}	break;
-						case ITEMTYPE_BOW:		{	siSkillUnique = SKILL_BOW_AXE_DECWEAINT;	}	break;
-						case ITEMTYPE_GUN:		{	siSkillUnique = SKILL_GUN_AXE_DECWEAINT;	}	break;
-						case ITEMTYPE_STAFF:	{	siSkillUnique = SKILL_STAFF_AXE_DECWEAINT;	}	break;
-					}
-
-					if ( (0 < siSkillUnique) && (MAX_SKILL_NUMBER > siSkillUnique) )
-					{
-						SI32 siSkillLevel		= pclskillinfo->GetTotalSkillLevel( siSkillUnique, 0, 0, pclitemlist );
-						SI16 siWeaponSkillRate	= pclClient->pclSkillManager->GetWeaponSkillRate( siSkillUnique, siSkillLevel );
-						if ( 0 < siWeaponSkillRate )
-						{
-							dwAttackInterval = dwAttackInterval - (dwAttackInterval * siWeaponSkillRate / 100);
-						}
-					}
-					*/
 
 					// 전투향상술에 의한 마법사용주기 감소
 					siSkillUnique = 0;
@@ -5558,39 +5377,6 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 						}
 					}
 				}
-				/*
-				// 전투향상술에 의한 추가필살율 및 마법 시전 속도 줄이기를 설정한다.
-				SI32 itemtype = 0 ;
-				if ( pclitemlist )
-					itemtype = pclItemManager->GetItemType(pclitemlist[activeweaponpos].siUnique) ;
-				skilllevel = 0 ;
-				siMagicDecDelay = 0 ;
-				switch ( itemtype )
-				{
-				case ITEMTYPE_AXE:
-					{
-						skilllevel = pclskillinfo->GetTotalSkillLevel(SKILL_AXE_INCCRI, 0, 0, pclitemlist);
-						if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-						{
-							SI32 rate = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW2,skilllevel) ;
-
-							// SJY DEBUG
-							siCriticalRate = siCriticalRate + siCriticalRate * rate / 100 ;
-						}
-					}
-					break;
-				case ITEMTYPE_GUN:
-					{
-						skilllevel = pclskillinfo->GetTotalSkillLevel(SKILL_GUN_DECMAGDELAY, 0, 0, pclitemlist);
-						if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-						{
-							// SJY DEBUG
-							siMagicDecDelay = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW2,skilllevel) ;
-						}
-					}
-					break;
-				}
-				*/
 
 				siCriticalRate = min(MAX_SCROLL_EFFECT, siCriticalRate);
 			}
@@ -6215,41 +6001,6 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 
 			
 		}
-		/*
-		//	if ( gamemode == GAMEMODE_SERVER )
-		{
-			if(bnpc == false && personid)
-			{
-				SI32 itemtype = 0 ;
-				if ( pclitemlist )
-					itemtype = pclItemManager->GetItemType(pclitemlist[activeweaponpos].siUnique) ;
-				SI32 skilllevel = 0 ;
-
-				switch ( itemtype )
-				{
-				case ITEMTYPE_SWORD:
-					{
-						//skilllevel = pclskillinfo->GetTotalSkillLevel(SKILL_SWORD_INCWEAAT, 0, 0, pclitemlist);//
-					}
-					break;
-				case ITEMTYPE_GUN:
-					{
-						skilllevel = pclskillinfo->GetTotalSkillLevel(SKILL_GUN_INCWEAAT, 0, 0, pclitemlist);
-					}
-					break;
-				}
-
-				if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-				{
-					// SJY DEBUG
-					SI32 rate = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW2,skilllevel) ;
-
-					TotalMinDamage = TotalMinDamage + TotalMinDamage * rate / 100 ;
-					TotalMaxDamage = TotalMaxDamage + TotalMaxDamage * rate / 100 ;
-				}
-			}
-		}
-		*/
 
 		// 활성제에 의한 Attack상승
 		if(gamemode == GAMEMODE_SERVER)
@@ -6830,55 +6581,6 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 
 		//	if ( gamemode == GAMEMODE_SERVER )
 		//	{
-		/*
-		if(bnpc == false && personid)
-		{
-			SI32 itemtype = 0 ;
-			if ( pclitemlist )
-				itemtype = pclItemManager->GetItemType(pclitemlist[activeweaponpos].siUnique) ;
-			SI32 skilllevel = 0 ;
-
-			switch ( itemtype )
-			{
-			case ITEMTYPE_SWORD:
-				{
-					skilllevel = pclskillinfo->GetTotalSkillLevel(SKILL_SWORD_INCDR, 0, 0, pclitemlist);
-					if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-					{
-						// SJY DEBUG
-						SI32 rate = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW1,skilllevel) ;
-
-						DR = DR + DR * rate / 100 ;
-					}
-				}
-				break;
-			case ITEMTYPE_SPEAR:
-				{
-					skilllevel = pclskillinfo->GetTotalSkillLevel(SKILL_SPEAR_INCAC, 0, 0, pclitemlist);
-					if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-					{
-						// SJY DEBUG
-						SI32 rate = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW1,skilllevel) ;
-						TotalAC = TotalAC + TotalAC * rate / 100 ;
-					}
-				}
-				break;
-		
-			case ITEMTYPE_BOW:
-				{
-					skilllevel = pclskillinfo->GetTotalSkillLevel(SKILL_BOW_INCAR, 0, 0, pclitemlist);
-					if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-					{
-						// SJY DEBUG
-						SI32 rate = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW1,skilllevel) ;
-						AR = AR + AR * rate / 100 ;
-					}
-				}
-				break;
-		
-			}
-		}
-		*/
 		//	}
 
 		// 이동속도, 사정거리를 계산한다.
@@ -7672,19 +7374,6 @@ void cltParametaBox::SetGuildBasicAbility(cltCharCommon* pclchar)
 	}
 	else if( pclClient->GameMode == GAMEMODE_CLIENT )
 	{
-		/*	
-		if( pclchar->pclCI->clBI.clGuildRank.IsGuildMember() )
-		{
-
-			clGuildBA.siStr = siGuildStr;
-			clGuildBA.siDex = siGuildDex;
-			clGuildBA.siMag = siGuildMag;
-			clGuildBA.siVit = siGuildVit;
-			clGuildBA.siHnd = siGuildHnd;
-			clGuildBA.siLuk = siGuildLuck;
-			clGuildBA.siWis= siGuildWis;
-		}
-		*/
 
 	}
 }

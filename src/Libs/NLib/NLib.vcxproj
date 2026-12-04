@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -160,7 +160,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="NBuffer.cpp" />
-    <ClCompile Include="NByteCrypto.cpp" />
     <ClCompile Include="NDataLoader.cpp" />
     <ClCompile Include="NDataTypes.cpp" />
     <ClCompile Include="NDate.cpp" />
@@ -182,7 +181,6 @@
   <ItemGroup>
     <ClInclude Include="NArray.h" />
     <ClInclude Include="NBuffer.h" />
-    <ClInclude Include="NByteCrypto.h" />
     <ClInclude Include="NDataLoader.h" />
     <ClInclude Include="NDataTypes.h" />
     <ClInclude Include="NDate.h" />

@@ -1,4 +1,4 @@
-#include "..\Client\Client.h"
+﻿#include "..\Client\Client.h"
 
 #include <mouse.h>
 
@@ -265,51 +265,11 @@ void ShowHardwareCursor(BOOL mode)
 	//if(pclClient->GetWindowModeSwitch() == FALSE)
 		return ;
 
-/*	if(mode == TRUE)
-	{
-		if(!showcursor)
-		{
-			while(ShowCursor(TRUE) < 0);
-			showcursor = 1;
-		}
-	}
-	else
-	{
-		if(showcursor)
-		{
-			while(ShowCursor(FALSE) >= 0);
-			showcursor = 0;
-		}
-	}
-*/
 }
 
 void DetermineShowCursor(DWORD nhittest)
 {
 
-	/*cyj 사용되지 않음
-	if(pclClient->GetWindowModeSwitch() == TRUE)
-	{
-		switch(nhittest)
-		{
-		case HTCLIENT:
-			if(showcursor)
-			{
-				while(ShowCursor(FALSE) >= 0);
-				showcursor = 0;
-			}
-			break;
-
-		default:
-			if(!showcursor)
-			{
-				while(ShowCursor(TRUE) < 0);
-				showcursor = 1;
-			}
-			break;
-		}
-	}
-	*/
 }
 
 ///////////////////////////////////////////////////////////////////////////////

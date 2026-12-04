@@ -225,17 +225,6 @@ void NLandChiefDlg::ShowSelectedLandUnitExplain( int index )
 		name = GetTxtFromMgr(7533);
 	}
 
-	/*if(pLandManager->clClientUnit[index].clPerson.GetName()==NULL)
-			
-		TCHAR* pText = GetTxtFromMgr(7533);
-
-		StringCchPrintf(buffer, 256, pText, index+1, 
-			pText,
-			pLandManager->clClientUnit[index].clContract.siRentFee);
-		StringCchCat( buffer, 256, date );
-		SetEditText( EDIT_EXPLAIN, buffer);
-	
-	else*/
 	StringCchPrintf(buffer, 256, pText, index+1, 
 		name,
 		pLandManager->clClientUnit[index].clContract.siRentFee);

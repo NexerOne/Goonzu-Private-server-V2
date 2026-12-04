@@ -678,32 +678,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_RESIDENTLIST( cltMsg *pclMsg, SI32 id )
 	pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);	
 
 
-	/*
-	cltGameMsgResponse_GetResidentList retMsg;
-
-	// 캐릭터가 위치한 마을을 구한다. 
-	SI32 villageunique = pclCM->CR[id]->GetCurrentVillageUnique();
-	if(villageunique == 0)return ;
-
-	cltCityHall *pclCityHall = (cltCityHall *)(pclCityHallManager->pclStruct[ villageunique ]);
-
-	int c = 0;
-	for( int i = 0; i < MAX_RESIDENT_NUMBER; ++i ) {
-
-		if( pclCityHall->clResident[ i ].clPerson.GetPersonID() ) {
-
-			retMsg.clResident[ c ].Set( &pclCityHall->clResident[ i ] );
-
-			c++;
-		}
-
-	}
-
-	retMsg.count = c;
-
-	cltMsg clNormalMsg( GAMEMSG_RESPONSE_RESIDENTLIST, retMsg.GetTotalSize(), (BYTE*)&retMsg );
-	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clNormalMsg);
-	*/
 
 }
 
@@ -1142,33 +1116,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_DECLAREWAR( cltMsg *pclMsg, SI32 id )
 
 	
 	// 영진 [공성전] 선전포고 제한 사양 변경
-	/*
-	// 선전포고를 하거나 해지한지 15일이 지났는가
-	{
 
-		SI32 wardate = pStrInfo->clCityhallStrInfo.clDeclareWarDate.GetDateVary();
-		SI32 currdate = pclTime->clDate.GetDateVary();
-
-		if( currdate - wardate <= 15 ) {
-			returnval = SRVAL_CITYHALL_FAIL_DECLAREWAR_DATE;
-			SendServerResponseMsg( RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique() );
-			return;
-		}
-	}*/
-
-/*
-	// 주민숫자가 50%이상 차이가 나면
-	{
-		SI32 targetResidentNum = pTargetStrInfo->clCityhallStrInfo.siResidentNum;
-		if( targetResidentNum < 50 ) targetResidentNum = 50;
-
-		if( pStrInfo->clCityhallStrInfo.siResidentNum / 2 > targetResidentNum ) {
-				returnval = SRVAL_CITYHALL_FAIL_DECLAREWAR_GAP;
-				SendServerResponseMsg( RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique() );
-				return;
-		}
-	}
-*/	
 //#if defined(_CITYHALL_BANKRUPTCY)
 	if( pTargetStrInfo->clCityhallStrInfo.usCurStatus == CITYHALL_BEING_STABLE 
 		|| pTargetStrInfo->clCityhallStrInfo.usCurStatus == CITYHALL_BEING_BANKRUPT 
@@ -1242,20 +1190,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_CANCELDECLAREWAR( cltMsg *pclMsg, SI32 id 
 		SendServerResponseMsg( RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique() );
 		return;
 	}
-/*
-	// 선전포고를 하거나 해지한지 15일이 지났는가
-	{
-
-		SI32 wardate = pStrInfo->clCityhallStrInfo.clDeclareWarDate.GetDateVary();
-		SI32 currdate = pclTime->clDate.GetDateVary();
-
-		if( currdate - wardate <= 15 ) {
-			returnval = SRVAL_CITYHALL_FAIL_DECLAREWAR_DATE;
-			SendServerResponseMsg( RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique() );
-			return;
-		}
-	}
-*/
 	NDate clCurDate;
 	clCurDate.SetDate(sTime.wYear,sTime.wMonth,sTime.wDay);
 	sDBRequest_CancelDeclareWar clMsg( id, villageunique, targetVillage, &clCurDate );

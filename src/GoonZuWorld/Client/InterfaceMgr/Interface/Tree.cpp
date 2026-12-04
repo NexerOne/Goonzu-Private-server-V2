@@ -112,19 +112,6 @@ bool CTree::HandleMouse( UINT uMsg, POINT pt, WPARAM &wParam, LPARAM &lParam )
 			}
 		}
 		break;
-		/*
-		case WM_LBUTTONUP:
-		case WM_RBUTTONDOWN:
-		case WM_RBUTTONUP:
-		case WM_RBUTTONDBLCLK:
-		{
-		if ( IsInArea( pt.x, pt.y ) )
-		{
-		return true;
-		}
-		}
-		break;
-		*/
 	case WM_MOUSEWHEEL:
 		{
 			if( IsInArea( pt.x, pt.y ) )
@@ -264,21 +251,6 @@ void CTree::MakeTreeImgEncBuffer()
 		delete [] m_ImgEncBuffer;
 		m_ImgEncBuffer = NULL;
 	}
-	/*
-	// 클리핑 영역을 설정한다. 
-	SI32 x1, y1, x2, y2;
-	GP.GetClipArea( x1, y1, x2, y2 );
-
-	GP.SetClipArea( 0, 0, Spr.clHeader.siXsize-1, Spr.clHeader.siYsize-1 );
-
-	if(GP.LockSurface( m_lpSmallMapSurface ) == TRUE )
-	{
-	Spr.PutImgT( 0, 0, 0 );
-	GP.UnlockSurface( m_lpSmallMapSurface );
-	}
-	// 클리핑 영역을 복구한다.
-	GP.SetClipArea( x1, y1, x2, y2 );
-	*/
 
 	cltClient *pclclient = ( cltClient * )pclClient;
 
@@ -718,17 +690,6 @@ void CTree::DrawLinkLine( HDC hDC, stTreeItem *pPreTreeItem, stTreeItem *pTreeIt
 		return;
 	}
 
-	/*
-	if ( DrawYPos + m_siLineHeight >= GetSurfaceHeight() )
-	{
-	return;
-	}
-
-	if ( DrawXPos >= GetSurfaceWidth() )
-	{
-	return;
-	}
-	*/
 
 	if ( DrawXPos < m_siOffsetX || DrawXPos > m_siAvailabeUseWidth )
 	{

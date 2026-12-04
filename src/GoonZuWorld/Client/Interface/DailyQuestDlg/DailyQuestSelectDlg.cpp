@@ -136,19 +136,6 @@ INT_PTR CALLBACK CDailyQuestSelectDlg::DailyQuestSelectDlgProc( HWND hDlg, UINT 
 				}
 			}
 
-			/*
-			if ( pclClient->pclCM->CR[1]->pclCI->clDailyQuestInfo.siMonsterKind > 0 )
-			{
-				pclClient->pclCM->CR[1]->pclCI->clDailyQuestInfo.siLeftTime -= 5;
-				
-				if ( pclClient->pclCM->CR[1]->pclCI->clDailyQuestInfo.siLeftTime < 0 )
-				{
-					pclClient->pclCM->CR[1]->pclCI->clDailyQuestInfo.siLeftTime = 0;
-				}
-				
-				LoadCurrentDailyQuestSituationText();
-			}
-			*/
 		}
 		break;
 

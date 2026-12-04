@@ -80,17 +80,6 @@ cltMapTypeManager::cltMapTypeManager()
 
 	SetMapType(13,	TEXT("Hunt01"),			15, 76, 15, 76, NULL, 0,	0, 2, 10000000, HUNTTYPE_ALL); // 야외수렵장
 
-	/*
-	point[0].x = 7;		point[0].y = 7; // 전장
-	point[1].x = 19;	point[1].y = 7; // 여각
-	point[2].x = 31;	point[2].y = 7; // 수렵장
-	point[3].x = 7;		point[3].y = 19; // 객주
-	point[4].x = 19;	point[4].y = 21; // 상단
-	point[5].x = 31;	point[5].y = 19; // 시전
-	point[6].x = 9;		point[6].y = 33; // NPC
-	point[7].x = 21;	point[7].y = 33; // 역참
-	point[8].x = 33;	point[8].y = 33; // 포구
-	*/ 
 
 
 	point[0].x = MAPTYPE_STRUCTURE_POINT_X_SLOT0;	point[0].y = MAPTYPE_STRUCTURE_POINT_Y_SLOT0; // 전장

@@ -32,7 +32,6 @@
 // Common
 //-----------------------------
 #include "PersonInfo.h"
-#include "../../../Common/HintDlg/HintDlg.h"
 #include "Char\CharManager\CharManager.h"
 #include "Item\ItemCommon\Itemunit.h"
 #include "../../../Server/GachaManager/GachaManager.h"
@@ -344,17 +343,6 @@ void CALLBACK CNWennyOldMan::NWennyOldManProc(UINT nEvent, int nControlID, CCont
 						m_siAutoState = WENNYOLDMAN_AUTO_STATE_BUTTON_CLICK;
 						m_pNWennyButtonRecieve->Enable( false );
 						m_pNWennyButtonDisAssemble->Enable( false );
-/*						if (m_siSelectIndexStorage >= 0)
-						{
-							SI32 stgpos = m_siSelectIndexStorage;
-							if (stgpos >= 0 && stgpos < MAX_ITEM_PER_WENNYOLD)
-							{
-								cltGameMsgRequest_ItemDisAssemble_Recieve clItem(stgpos, &m_clWennyItem[stgpos]);
-								cltMsg clMsg(GAMEMSG_REQUEST_DISASSEMBLEITEM_RECIEVE, sizeof(clItem), (BYTE*)&clItem);
-								pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-
-							}
-						}*/
 					}
 					break;
 				}

@@ -2969,18 +2969,6 @@ void cltPBasicInfo::GetGMSectionData(GMSectionData* pkGMSectionData)
 //====================================
 // cltBasicAbility
 //====================================
-/*cltBasicAbility::cltBasicAbility()
-{
-	Init();		
-}
-
-cltBasicAbility::~cltBasicAbility(){};
-
-void cltBasicAbility::Init()
-{
-	ZeroMemory(this, sizeof(cltBasicAbility));
-}
-*/
 void cltBasicAbility::Set(SI32 str, SI32 dex, SI32 vit, SI32 mag, SI32 hnd, SI32 luk , SI32 Wis)
 {
 	siStr	= str;

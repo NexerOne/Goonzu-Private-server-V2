@@ -54,55 +54,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_USERCHARINFO(sPacketHeader* pPacket)
 	// GMTOOL용 응답이다.
 	if(pclMsg->siRequestType == 1)
 	{
-		/*
-		sResponse_GMC_UserCharInfo	clinfo;
-		clinfo.m_siCharID = pclMsg->usCharID;
-
-		StringCchCopy(clinfo.m_szAccountID, sizeof(clinfo.m_szAccountID), pclMsg->szAccountID);
-		StringCchCopy(clinfo.m_szPassword, sizeof(clinfo.m_szPassword), pclMsg->szPassword);
-		clinfo.m_bConnectSwitch		= pclMsg->bConnectSwitch;
-
-		clinfo.m_clTotalMoney		= pclMsg->clTotalMoney.itMoney;
-		clinfo.m_clBankMoney		= pclMsg->clBankMoney.itMoney;
-
-		clinfo.m_siWorldTradeMoney	= pclMsg->siWorldTradeMoney;
-
-		clinfo.m_siVillageUnique	= pclMsg->siVillageUnique;
-		clinfo.m_uiWarnMode			= pclMsg->uiWarnMode;
-
-		clinfo.m_uiBlockMode		= pclMsg->uiBlockMode;
-		StringCchCopy(clinfo.m_szBlockReason, sizeof(clinfo.m_szBlockReason), pclMsg->szBlockReason);
-		StringCchCopy(clinfo.m_szBlockStartDate, sizeof(clinfo.m_szBlockStartDate), pclMsg->szBlockStartDate);
-		StringCchCopy(clinfo.m_szBlockEndDate, sizeof(clinfo.m_szBlockEndDate), pclMsg->szBlockEndDate);
-
-		clinfo.m_siPersonID			= pclMsg->siPersonID;
-		clinfo.m_siLevel			= pclMsg->siLevel;
-		clinfo.m_siMoney			= pclMsg->siMoney;
-
-		clinfo.m_siMapIndex			= pclMsg->siMapIndex;
-		clinfo.m_siX				= pclMsg->siX;
-		clinfo.m_siY				= pclMsg->siY;
-		clinfo.m_siGoonzuFriends	= pclMsg->siGoonzuFriends;
-
-		StringCchCopy(clinfo.m_szRecommender, sizeof(clinfo.m_szRecommender), pclMsg->szRecommender);
-		StringCchCopy(clinfo.m_szFatherName, sizeof(clinfo.m_szFatherName), pclMsg->szFatherName);
-		clinfo.m_siStudentLevel		= pclMsg->siStudentLevel;
-
-		StringCchCopy(clinfo.m_szMakeDate, sizeof(clinfo.m_szMakeDate), pclMsg->szMakeDate);
-
-		for(SI32 i=0; i<110; i++)
-		{
-			clinfo.m_siItemUnique[i]	= pclMsg->clItem[i].siUnique;
-			clinfo.m_siItemCount[i]		= pclMsg->clItem[i].siItemNum;
-		}
-
-		if( pclAgentProcess != NULL &&
-			pclAgentProcess->GetAgentSession() != NULL &&
-			pclAgentProcess->GetAgentSession()->GetSendBuffer() != NULL)
-		{
-			pclAgentProcess->GetAgentSession()->GetSendBuffer()->Write((BYTE*)&clinfo);
-		}
-		*/
 		return;
 	}
 	//============================================
@@ -1476,28 +1427,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PRISONUSER(sPacketHeader* pPacket)
 
 void cltServer::DoMsg_DBLOGMSG_RESPONSE_PERSONAL_LOG(sPacketHeader* pPacket)
 {
-	/*
-	sDBResponse_Personal_Log *pclMsg = (sDBResponse_Personal_Log *)pPacket;
-
-	if ( pclMsg->siResult == 0 ) return ;
-
-	SI32 id = pclMsg->usCharID ;
-	if ( id <= 0 ) return ;
-	
-	stLOGData	stlogdata[MAX_STLOGDATA_PER_PACKET];
-	
-	for ( SI32 i = 0 ; i < MAX_STLOGDATA_PER_PACKET ; i ++ )
-	{
-		stlogdata[i].Init();
-		if ( !_tcscmp(pclMsg->stLogData[i].szDate,TEXT("")) ) continue ;
-
-		stlogdata[i].Set(&pclMsg->stLogData[i]);
-	}
-
-	cltGameMsgResponse_Personal_Log clinfo(pclMsg->siResult,stlogdata);
-	cltMsg clMsg(GAMEMSG_RESPONSE_PERSONAL_LOG, sizeof(clinfo), (BYTE*)&clinfo);
-	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-	*/
 
 	return ;
 }

@@ -1994,24 +1994,6 @@ void CALLBACK CNNewItemMallDlg::CallBackDialogNNewItemMallDlg( UINT nEvent, int 
 			}
 		}
 		break;
-/*
-	case NNEWITEMMALL_DIALOG_BUTTONFREEREPLENISHMENT:
-		{
-			switch( nEvent )
-			{
-			case EVENT_BUTTON_CLICKED:
-				{
-					if( g_bFullScreen)
-						ShowWindow( pclclient->GetHwnd(), SW_MINIMIZE );
-
-					// goonzu
-					ShellExecute( NULL, NULL, "IEXPLORE.EXE", "http://goonzu.ndoors.com/center/mall/freecash.asp?menu=mall", NULL, SW_SHOWNORMAL );
-				}
-				break;
-			}
-		}
-		break;
-		*/
 	}
 
 }
@@ -2087,36 +2069,6 @@ void CNNewItemMallDlg::LoadItemMallData(SI32 page, SI32 maxpage, cltItemMallData
 
 	//m_dwLastClock = m_dwStratClock;
 
-	/*	if( firstselect == 0)
-	{
-	for(i = 0; i < MAX_ITEMMALL_LIST_NUM; ++i)
-	{
-	if(pclClient->pclItemMallManager->m_CharacterItemData[secondselect][i].siUnique[0] > 0)
-	{
-	m_ItemDataList[0][i].Set(pclClient->pclItemMallManager->m_CharacterItemData[secondselect][i]);
-	m_siMaxPageNumber = 1;
-	}
-	}
-
-	for(i = 0; i < MAX_ITEMMALL_LIST_NUM; ++i)
-	{
-	if(pclClient->pclItemMallManager->m_CharacterItemData[secondselect][i + MAX_ITEMMALL_LIST_NUM].siUnique[0] > 0)
-	{
-	m_ItemDataList[1][i].Set(pclClient->pclItemMallManager->m_CharacterItemData[secondselect][i + MAX_ITEMMALL_LIST_NUM]);
-	m_siMaxPageNumber = 2;
-	}
-	}
-
-	for(i = 0; i < MAX_ITEMMALL_LIST_NUM; ++i)
-	{
-	if(pclClient->pclItemMallManager->m_CharacterItemData[secondselect][i + (MAX_ITEMMALL_LIST_NUM*2)].siUnique[0] > 0)
-	{
-	m_ItemDataList[2][i].Set(pclClient->pclItemMallManager->m_CharacterItemData[secondselect][i + (MAX_ITEMMALL_LIST_NUM*2)]);
-	m_siMaxPageNumber = 3;
-	}
-	}
-	}
-	*/
 }
 
 void CNNewItemMallDlg::ShowItemMallData()

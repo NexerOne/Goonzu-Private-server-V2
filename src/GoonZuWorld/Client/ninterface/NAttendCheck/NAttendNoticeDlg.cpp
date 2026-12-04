@@ -15,20 +15,6 @@
 
 CNAttendNoticeDlg::CNAttendNoticeDlg() : CDialogController()
 {
-	/*
-	SI32 siCount = 0;
-
-
-	for ( siCount=0; siCount<ATTENDNOTICE_EDIT_MAX; siCount++ )
-	{
-		m_pEdit[siCount]	= NULL;
-	}
-	
-	for ( siCount=0; siCount<ATTENDNOTICE_BUTTON_MAX; siCount++ )
-	{
-		m_pButton[siCount]	= NULL;
-	}
-	*/
 
 	//------------------------------------------------------------------
 	//
@@ -47,20 +33,6 @@ CNAttendNoticeDlg::CNAttendNoticeDlg() : CDialogController()
 
 CNAttendNoticeDlg::~CNAttendNoticeDlg()
 {
-	/*
-	SI32 siCount = 0;
-
-
-	for ( siCount=0; siCount<ATTENDNOTICE_EDIT_MAX; siCount++ )
-	{
-		SAFE_DELETE(m_pEdit[siCount]);
-	}
-
-	for ( siCount=0; siCount<ATTENDNOTICE_BUTTON_MAX; siCount++ )
-	{
-		SAFE_DELETE(m_pButton[siCount]);
-	}
-	*/
 
 	//------------------------------------------------------------------
 	//

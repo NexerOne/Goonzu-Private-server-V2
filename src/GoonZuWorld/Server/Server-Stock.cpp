@@ -389,24 +389,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_BIDSTOCK(cltMsg* pclMsg, SI32 id)
 
 
 
-	/*	//------------------------------------------
-	// 수수료를 결정한다. 
-	//------------------------------------------		
-	SI32 villageunique = pclCM->CR[id]->GetCurrentVillageUnique();
-	SI64 fee = 0;
-
-	SI64 money = (SI64)(pclInfo->siAmount * pclInfo->clPrice.itMoney);
-
-	cltStrInfo* pclinfo = pclStockManager->GetStrInfo( villageunique );
-
-	if( pclinfo ) 
-	{
-	// DB요청
-	sDBRequest_BidStock clMsg( id, pclCM->CR[id]->pclCI->GetPersonID(), villageunique, &pclTime->clDate );
-
-	pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-	}
-	*/
 
 }
 

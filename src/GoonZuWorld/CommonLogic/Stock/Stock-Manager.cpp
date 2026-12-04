@@ -460,33 +460,5 @@ void cltStockManager::Action(bool bdaychangedswitch)
 	//----------------------------------------
 	// 매일 주문 정보를 정리한다.
 	//----------------------------------------
-/*	if(bdaychangedswitch)
-	{
-		// 전체 주문을 검색하여 날짜가 일정 시간 이상 경과한 주문은 삭제한다. 
-		cltServer* pclserver = (cltServer* )pclClient;
-		if(pclserver->pclTime)
-		{
-			
-			SI32 curdate = pclserver->pclTime->clDate.GetDateVary();
-			
-			for(i = 0;i < pclOrderManager->siMaxOrderNum;i++)
-			{
-				cltTradeOrder clorder;
-				clorder.Set(pclOrderManager->pclOrderBuy[i]);
-
-				if(clorder.siPersonID <= 0)continue;
-
-				if(clorder.siDate + 210 < curdate)	// 210일에 한번씩 
-				{
-				
-					// 변경된 주문 정보를 DB로 보낸다. 
-					// 가격이 더 이상 떨어지지 않으면, 삭제한다.
-//					sDBRequest_ReduceOrderPrice clMsg(&clorder);
-//					pclserver->SendDBMsg((sPacketHeader *)&clMsg);
-				}
-			}
-		}
-	}
-	*/
 }
 

@@ -505,35 +505,6 @@ BOOL NkDisk::AttachFile( HANDLE hFile, NkDiskNode_File* pkFileNode )
 //-----------------------------------------------------------------------------
 void NkDisk::ExtractFilesFromTree( const char* /*szFolderName*/, NkDiskNode_Folder* /*pkFolderNode*/ )
 {
-	/*
-	NkChars< 256 > kPath;
-
-	// 폴더내 파일 탐색 및 패키징 파일에 붙이기
-	NkDiskNode_File* pkFileNode = pkFolderNode->m_pkFirstFile;
-	while( pkFileNode )
-	{
-		kPath.Format( "%s\\%s", szFolderName, pkFileNode->m_pcFileName );
-
-		SetCurrentDirectory( szFolderName )
-
-		ExtractFile( kpkFileNode );
-		pkFileNode->m_qwFileDataOffset = m_llCurrentFilePos;
-
-		pkFileNode = (NkDiskNode_File*)pkFileNode->m_pkNext;
-	}
-
-	// 하위 폴더 탐색
-	pkFolderNode = pkFolderNode->m_pkFirstFolder;
-	while( pkFolderNode )
-	{
-		kPath.Format( "%s\\%s", szFolderName, pkFolderNode->m_pcFileName );
-
-		m_pkCurrentNode = pkFolderNode;
-		AttachFilesOnTree( kPath.GetString(), pkFolderNode );
-
-		pkFolderNode = (NkDiskNode_Folder*)pkFolderNode->m_pkNext;
-	}
-	*/
 }
 
 //-----------------------------------------------------------------------------

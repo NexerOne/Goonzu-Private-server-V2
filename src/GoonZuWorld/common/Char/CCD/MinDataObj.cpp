@@ -216,36 +216,8 @@ int *CMinDataObj::GetDrawingSequence( char cDirection )
 
 void CMinDataObj::CopySequence( int **pDrawingSequence )
 {
-	/*
-	int i, j;
-	for ( i = 0; i < m_cDirectionNum; ++i )
-	{
-		for ( j = 0; j < 6; ++j )
-		{
-			pDrawingSequence[ i ][ j ] = m_siDrawingSequence[ i ][ j ];
-		}
-	}
-
-	for ( i = 0; i < m_cDirectionNum; ++i )
-	{
-		pDrawingSequence[ i ][ 6 ] = 0;
-	}
-	*/
 
 
-	/*
-	int *pTemp;
-
-	for ( int i = 0; i < m_cDirectionNum; ++i )
-	{
-		pTemp = (((int *)pDrawingSequence) + 5 * i );
-		for ( int j = 0; j < 6; ++j )
-		{
-			*pTemp = m_siDrawingSequence[ i ][ j ];
-			//*(pTemp + j) = m_siDrawingSequence[ i ][ j ];
-		}
-	}
-	*/
 	
 	//memcpy( pDrawingSequence, m_siDrawingSequence, sizeof( m_siDrawingSequence ) );
 	memcpy( pDrawingSequence, m_siDrawingSequence, sizeof( int ) * 5 * MAX_DRAWING_SEQUENCE_NUM );						//ok

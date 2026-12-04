@@ -752,25 +752,6 @@ void NSummonMarketUserDlg::ShowMySummonInfo( )
 
 	
 	// 何利
-	/*for( SI32 i = 0; i < 2; ++i )
-	{
-		stTmpListBoxItemData.Init();
-		stTmpListBoxItemData.Set( 0, pText[ 11 + i ] );
-		if( pclSummon->clScroll.siUnique[i] )
-		{
-			stTmpListBoxItemData.Set( 0, (TCHAR *)pclClient->pclItemManager->GetName( pclSummon->clScroll.siUnique[i] ) );
-
-			StringCchPrintf( buffer, 256, TEXT("%0.1f%%"), (float)(pclSummon->clScroll.siPercent[i] / 10.0));
-			stTmpListBoxItemData.Set( 1, buffer );
-		}
-		else
-		{
-			stTmpListBoxItemData.Set( 0, TEXT("") );
-			stTmpListBoxItemData.Set( 1, TEXT("") );
-		}
-
-		pList_detailinfo->AddItem( &stTmpListBoxItemData );
-	}*/
 
 	pList_detailinfo->Refresh();
 	pList_Abilityinfo->Refresh();
@@ -967,25 +948,6 @@ void NSummonMarketUserDlg::ShowMyOrderInfo( )
 	pList_Abilityinfo->AddItem( &stTmpListBoxItemData );
 
 	// 何利
-	/*for( SI32 i = 0; i < 2; ++i )
-	{
-		stTmpListBoxItemData.Init();
-		stTmpListBoxItemData.Set( 0, pText[ 11 + i ] );
-		if( pclSummon->clScroll.siUnique[i] )
-		{
-			stTmpListBoxItemData.Set( 0, (TCHAR *)pclClient->pclItemManager->GetName( pclSummon->clScroll.siUnique[i] ) );
-
-			StringCchPrintf( buffer, 256, TEXT("%0.1f%%"), (float)(pclSummon->clScroll.siPercent[i] / 10.0));
-			stTmpListBoxItemData.Set( 1, buffer );
-		}
-		else
-		{
-			stTmpListBoxItemData.Set( 0, TEXT(""));
-			stTmpListBoxItemData.Set( 1, TEXT(""));
-		}
-
-		pList_detailinfo->AddItem( &stTmpListBoxItemData );
-	}*/
 
 	pList_detailinfo->Refresh();
 	pList_Abilityinfo->Refresh();  

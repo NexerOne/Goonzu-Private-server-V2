@@ -68,33 +68,6 @@ void CAStarList::ListClear()
 	}
 }
 
-/*
-//--------------------------------------------------------------------------------------------
-//	Name : Sang Min, Lee (duryzip@hotmail.com) - void CAStarList::AddNode( CAStarNode *pNode )
-//	Desc : 리스트에 노드 추가
-//		   노드 추가라는 것이 포인터를 추가한다는 뜻임.
-//		   실제 객체 생성은 이 함수를 호출하기 전에 객체 생성 및 설정까지 끝낸 뒤에 노드 추가하는 것임
-//	Date : 2003. 07. 02
-//	Update : 
-//--------------------------------------------------------------------------------------------
-void CAStarList::AddNode( CAStarNode *pNode )
-{
-	if ( m_pFirst )
-	{
-		m_pLast->SetNextNode( pNode );
-		m_pLast = pNode;
-		m_pLast->SetNextNode( NULL );
-	}
-	else
-	{
-		m_pFirst = pNode;
-		m_pLast = pNode;
-		m_pLast->SetNextNode( NULL );
-	}
-
-	return;
-}
-*/
 
 
 //--------------------------------------------------------------------------------------------

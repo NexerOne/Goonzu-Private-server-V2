@@ -65,29 +65,6 @@ void BillProcess::Run()
 	// 프론트 세션이 성공적으로 연결된 상태이면,
 	else if( m_pBillSession->GetState() == SESSION_STATE_ESTABLISHED )
 	{
-/*
-		// heartbeat 보내기
-
-		currentTick = GetTickCount();
-		if( currentTick >= m_BillLastTick + BILL_HEARTBEAT_INTERVAL ) {
-			m_BillLastTick = currentTick;
-
-			sReportToFront_GameHeartbeat	sendMsg;
-
-			sendMsg.packetHeader.usSize = sizeof( sendMsg );
-			sendMsg.packetHeader.usCmd = BILLMSG_REPORT_GAMEHEARTBEAT;
-
-			// 현재 접속 수 얻기 
-			m_refreshInfo.currentConnections = pclServer->pclGameProtocol->GetSessionManager()->GetActiveSessionCount();
-			
-
-			sendMsg.serverId = pclServer->siServerID;
-			sendMsg.refreshinfo = m_refreshInfo;
-
-			m_pBillSession->GetSendBuffer()->Write( (BYTE*)&sendMsg );
-		}
-
-*/
 
 		// 버퍼에서 패킷을 하나 꺼내온다. 
 		sPacketHeader* pPacket = (sPacketHeader*)m_pBillSession->GetRecvBuffer()->GetFirstPacket();

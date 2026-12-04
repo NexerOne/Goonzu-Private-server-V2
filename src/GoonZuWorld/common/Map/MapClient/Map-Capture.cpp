@@ -308,16 +308,6 @@ BOOL cltMapClient::MapCapture()
 			for(i=0;i<MH.MapYsize/capcurerate;i++)
 				for(j=0;j<MH.MapXsize/capcurerate;j++)
 				{
-					/*
-					centerx=xsize/2
-						+j*MAP_TILE_XSIZE_HALF
-						-i*MAP_TILE_XSIZE_HALF;
-					
-					centery=MAP_TILE_YSIZE/2
-						+i*(MAP_TILE_YSIZE/2) 
-						+j*(MAP_TILE_YSIZE/2);
-				
-					*/
 					centerx=(MH.MapYsize/capcurerate)*MAP_TILE_XSIZE_HALF
 						+j*MAP_TILE_XSIZE_HALF
 						-i*MAP_TILE_XSIZE_HALF;

@@ -98,33 +98,6 @@ void CNPVPLeageuDlg::Create()
 		pScoreList->Refresh();
 	}
 
-	/*
-	// ¶óÀÌ¹ú
-	CList* pRivalList = m_InterfaceFactory.GetList( PVPLEAGUE_DLG_LISTBOX_RIVAL );
-	if ( pRivalList )
-	{
-		siColumn0 = pRivalList->GetWidth() - siColumn1 - siColumn2 - siColumn3 - siColumn4;
-
-		pszText = GetTxtFromMgr( 1556 );
-		pRivalList->SetColumn( 0, siColumn0, pszText );
-
-		pszText = GetTxtFromMgr( 1506 );
-		pRivalList->SetColumn( 1, siColumn1, pszText );
-
-		pszText = GetTxtFromMgr( 9585 );
-		pRivalList->SetColumn( 2, siColumn2, pszText );
-
-		pszText = GetTxtFromMgr( 9586 );
-		pRivalList->SetColumn( 3, siColumn3, pszText );
-
-		pszText = GetTxtFromMgr( 9594 );
-		pRivalList->SetColumn( 4, siColumn4, pszText );
-
-		pRivalList->SetBorder(TRUE);
-		pRivalList->SetBKColorUse(TRUE);
-		pRivalList->Refresh();
-	}
-	*/
 
 		// Top 10
 		CList* pTopList = m_InterfaceFactory.GetList( PVPLEAGUE_DLG_LISTBOX_TOP );

@@ -14,51 +14,6 @@
 #include "../../CommonLogic/MsgRval-Define.h"
 #include "../../client/ninterface/npartydlg/NPartyDlg.h"
 
-/*
-// 파티 생성
-void cltServer::DoMsg_GAMEMSG_REQUEST_PARTY_CREATE( cltMsg* pclMsg, SI32 id )
-{
-	cltGameMsgRequest_Party_Create *pclPartyCreate = (cltGameMsgRequest_Party_Create *) pclMsg->cData;
-
-	// 파티명이 없게 해서 만들라고 왔음.
-	if( _tcslen( pclPartyCreate->strPartyName ) < 1 )
-	{
-		return;
-	}
-
-	if ( pclCM->CR[id]->GetCharUnique() < 1 )
-	{
-		return;
-	}
-
-	// 파티에 참가중이면, 파티 생성 안됨.
-	if ( pclCM->CR[id]->siPartyIndex > 0 )
-	{
-		return;
-	}
-
-	SI32 FromPersonID = pclCM->CR[id]->pclCI->GetPersonID();
-
-	if( FromPersonID < 1 )
-		return ;
-
-	SI32 siPartyIndex = pclPartyMgr->CreateParty( FromPersonID, pclCM->CR[id]->GetCharUnique() );
-
-	// 파티 생성 개수 초과한 경우
-	if (  siPartyIndex < 0 )
-	{
-		return;
-	}
-
-	pclCM->CR[id]->siPartyIndex  = siPartyIndex; 
-
-	cltGameMsgResponse_Party_Create clGameMsgResponse_Party_Create( siPartyIndex );
-	cltMsg clMsg( GAMEMSG_RESPONSE_PARTY_CREATE, sizeof( clGameMsgResponse_Party_Create ), (BYTE*)&clGameMsgResponse_Party_Create );
-	pclCM->CR[id]->SendNetMsg( (BYTE*)&clMsg );
-
-	return;
-}
-*/
 
 // 파티장이 될려는 사람이 파티를 하기 위해서 어떤 유저에게 파티 초대를 하는 부분
 void cltServer::DoMsg_GAMEMSG_REQUEST_PARTY_CREATEINVITE( cltMsg* pclMsg, SI32 id )
@@ -895,18 +850,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PARTY_LEAVE( cltMsg* pclMsg, SI32 id )
 							// [영훈] 해적선 : 해적선 에서 파티가 해제될경우 엔펠리스로 이동한다
 							pclPartyMgr->InPartyDungeonDeleteParty( ListUserCharID );
 
-							/*
-							if ( pclCM->CR[ListUserCharID]->GetMapIndex() >= MAPINDEX_DAEMADO )
-							{
-								// 안전지대로 워프 시킨다. 
-								OrderStop(id, BY_COMPUTER);
-
-								cltWarpInfo clWarpInfo(1, MAPINDEX_DAEMADOGATE, false, false, 10, 30, -1, -1);
-								((cltCharServer*)pclCM->CR[ListUserCharID])->SetWarpInfo(&clWarpInfo, 1054);
-								// 실제로 워프 시킨다. 
-								((cltCharServer*)pclCM->CR[ListUserCharID])->Warp();
-							}
-							*/
 						}
 					}
 				}
@@ -997,19 +940,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PARTY_LEAVE( cltMsg* pclMsg, SI32 id )
 			}
 
 
-			/*
-			if ( pclCM->CR[id]->GetMapIndex() >= MAPINDEX_DAEMADO )
-			{
-				//((cltCharServer*)pclCM->CR[id])->WarpToSafeZone() ;
-				// 안전지대로 워프 시킨다. 
-				OrderStop(id, BY_COMPUTER);
-
-				cltWarpInfo clWarpInfo(1, MAPINDEX_DAEMADOGATE, false, false, 10, 30, -1, -1);
-				((cltCharServer*)pclCM->CR[id])->SetWarpInfo(&clWarpInfo, 1055);
-				// 실제로 워프 시킨다. 
-				((cltCharServer*)pclCM->CR[id])->Warp();
-			}
-			*/
 
 				// cltGameMsgResponse_Party_ChangeLeader clGameMsgResponse_Party_ChangeLeader( ret, pclCM->CR[id]->GetCharUnique() );
 		}
@@ -1069,19 +999,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PARTY_LEAVE( cltMsg* pclMsg, SI32 id )
 			cltMsg clMsg1( GAMEMSG_RESPONSE_PARTY_DELUSER, sizeof( clGameMsgResponse_Party_DelUser ), (BYTE*)&clGameMsgResponse_Party_DelUser );
 			pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg1 );
 
-			/*
-			if ( pclCM->CR[id]->GetMapIndex() >= MAPINDEX_DAEMADO )
-			{
-				//((cltCharServer*)pclCM->CR[id])->WarpToSafeZone() ;
-				// 안전지대로 워프 시킨다. 
-				OrderStop(id, BY_COMPUTER);
-
-				cltWarpInfo clWarpInfo(1, MAPINDEX_DAEMADOGATE, false, false, 10, 30, -1, -1);
-				((cltCharServer*)pclCM->CR[id])->SetWarpInfo(&clWarpInfo, 1056);
-				// 실제로 워프 시킨다. 
-				((cltCharServer*)pclCM->CR[id])->Warp();
-			}
-			*/
 
 		}
 		break;
@@ -1333,21 +1250,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PARTY_CHANGEITEMGETPATTERN(cltMsg* pclMsg,
 			0, (cltCharServer*)(pclCM->CR[id]), NULL, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 
 			pPartyObj->GetPartyIndex(), siItemGetPattern, 0, 0, 0, NULL, NULL);
 	}
-	/*
-	cltGameMsgResponse_Party_ChangeItemGetPattern clinfo(siItemGetPattern);
-	cltMsg clMsg(GAMEMSG_RESPONSE_PARTY_CHANGEITEMGETPATTERN,sizeof(clinfo),(BYTE*)&clinfo);
-
-	for(SI16 i = 0; i < MAX_PARTY_USER_NUM; i++)
-	{
-		stPartyUser* partyUser =  pPartyObj->GetPartyUser(i);
-
-		// 파티원이면 바뀐 획득 방식을 알려준다.
-		if(partyUser != NULL && partyUser->bPartyStatus )		// && partyUser->bIsPartyLeader == false)
-		{
-			if(pclCM->IsValidID(partyUser->siCharUnique) == false) continue;
-			pclCM->CR[ partyUser->siCharUnique ]->SendNetMsg((sPacketHeader*)&clMsg );
-		}		
-	}    */
 }
 
 

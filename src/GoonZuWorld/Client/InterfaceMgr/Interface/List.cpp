@@ -392,32 +392,6 @@ SI16 CList::DelItemIndex( SI16 ItemIndex )
 	return FindIndex;
 }
 
-/*
-bool CList::DelItem( SI16 ItemIndex )
-{
-if( ItemIndex < 0 || ItemIndex >= (int)m_ListBoxItemDatas.GetSize() )
-return false;
-
-stListBoxItemData *pItem = m_ListBoxItemDatas.GetAt( ItemIndex );
-SAFE_DELETE( pItem );
-
-bool RetVal = m_ListBoxItemDatas.Remove( ItemIndex );
-
-if ( RetVal )
-{
-m_pScroll->SetTrackRange( 0, m_ListBoxItemDatas.GetSize() );
-
-if( m_siSelectedRowIndex >= (int)m_ListBoxItemDatas.GetSize() )
-{
-m_siSelectedRowIndex = m_ListBoxItemDatas.GetSize() - 1;
-}
-
-GetParent()->SendEvent( EVENT_LISTBOX_SELECTION, true, this );
-}
-
-return RetVal;
-}
-*/
 
 bool CList::HandleKeyboard( UINT uMsg, WPARAM &wParam, LPARAM &lParam )
 {

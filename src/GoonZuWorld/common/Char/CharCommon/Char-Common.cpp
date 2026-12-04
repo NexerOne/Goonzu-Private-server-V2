@@ -3739,16 +3739,6 @@ bool cltCharCommon::CanUseItem(cltItem clitem, SI32* preturn, SI32 siPos)
 			//KHY - 1113 - 크리스마스 이벤트 -
 			if(clitem.siUnique == ITEMUNIQUE(13002))	// 크리스마스 양말	 - 이벤트기간만 사용가능 삭제.
 			{			
-				/*
-				SYSTEMTIME	CurTime;
-				if		( pclClient->GameMode == GAMEMODE_SERVER )	{	memcpy(&CurTime, &((cltServer*)pclClient)->sTime, sizeof(CurTime));		}
-				else if	( pclClient->GameMode == GAMEMODE_CLIENT )	{	memcpy(&CurTime, &((cltClient*)pclClient)->sTime, sizeof(CurTime));		}
-				
-				if( pclClient->pclEventTimeManager->InEventTime("ChristmasEvent", &CurTime) )
-				{
-					bCanUse = true;
-				}
-				*/
 				bCanUse = true;
 			}
 
@@ -4121,68 +4111,6 @@ bool cltCharCommon::CheckEquipCondition(cltItemManagerCommon* pclItemManager, SI
 				}
 			}
 		}
-		/*
-		// 소환일때 비교. 
-		else if ( true == bSummon )
-		{
-			SI32 siSummonIndex = GetSummonIndex();
-			// 신분상의 제한이 있는 장비는 장착할 수 없다. 
-			if(pclItemManager->pclItemInfo[ref]->siNeedRank)return false;
-
-			cltSummon* pclsummon = pclCM->CR[siParentID]->pclCI->clSummonInfo.GetSummon( siSummonIndex );
-			if ( NULL == pclsummon )
-			{
-				return false;
-			}
-
-			SI16 siAttackWearStoneNum	= pclsummon->siAttackWearStoneNum;
-			SI16 siDefenseWearStoneNum	= pclsummon->siDefenseWearStoneNum;
-
-			SI32 siSummonKind = pclsummon->siKind;
-			if ( false == pclClient->pclKindInfoSet->IsValidKind( siSummonKind ) )
-			{
-				return false;
-			}
-
-			cltKindInfo* pclki = NULL;
-			if ( pclClient->IsCountrySwitch(Switch_Summon_Separate) ) 
-			{
-				pclki = pclClient->pclKindInfoSet->pclSummonKI[siSummonKind];
-			}
-			else
-			{
-				pclki = pclClient->pclKindInfoSet->pclKI[siSummonKind];
-			}
-
-			if ( NULL == pclki )
-			{
-				return false;
-			}
-			
-			// 장비 장착 타입이 아니라면 
-			if ( SUMMON_EQUIPTYPE_NONE == pclki->siSummonEquip )
-			{
-				return false;
-			}
-
-			
-			cltParametaBox clPB;
-			cltPIPInfo	clipinfo2;
-			clipinfo2.Set(&pclsummon->clIP);
-			clPB.Init(pclClient->pclItemManager, &clipinfo2, NULL, pclki);
-
-			bool bmosterhero = false;
-
-			cltItem* pclitemlist = pclCI->clSummonInfo.GetSummonEquipItemList( siSummonIndex );
-			if ( NULL == pclitemlist )
-			{
-				return false;
-			}
-
-			clPB.Action(this, 0, PERSONITEM_WEAPON1, pclitemlist, NULL, NULL, NULL, NULL, siAttackWearStoneNum, siDefenseWearStoneNum, GAMEMODE_CLIENT, true, bmosterhero);
-			
-		}
-		*/
 	}
 
 	return true;
@@ -5844,23 +5772,6 @@ void cltShopBannerData::MakeBannerText(cltItemManagerCommon* pclItemManager, TCH
 
 						}
 					}
-					/*
-                    if( pclClient->siServiceArea == ConstServiceArea_Japan)
-					{
-						// 일본도 너무 길면 짤리므로 5자 이상은  잘라준다.
-						size_t siStringLen = 0;
-							
-						StringCchLength(namebuffer,256, &siStringLen );
-						
-						if( siStringLen > 5 )
-						{
-							TCHAR tempbuffer[256] = {'\0',};
-							StringCchCopyN( tempbuffer ,256,namebuffer,5);
-							StringCchCat(tempbuffer,256,TEXT(".."));  
-							StringCchCopy(namebuffer,256,tempbuffer);
-						}
-
-					}*/
 
 					StringCchPrintf(buffer, 256, TEXT("%s:%s"), namebuffer, szMoney);
 					StringCchCat(szExplain, MAX_EXPLAIN_LENTH, buffer);

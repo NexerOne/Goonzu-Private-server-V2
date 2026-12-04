@@ -163,51 +163,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_WEDDING_RESERVE(sPacketHeader* pPacket)
 			siYear, siMonth, siDay, siHour, 0, NULL, NULL);
 	}
 	//
-	/*
-	//===============================================================================================
-	// 예약리스트 자체도 다시 보내준다
-	//===============================================================================================
-	cltGameMsgResponse_WeddingSimpleListGet	clSimpleList;
-	cltWeddingReserveUnit*					pclSimpleUnit = NULL;
-
-	SI16 siCurrentYear		= sTime.wYear;
-	SI16 siCurrentMonth		= sTime.wMonth;
-	SI16 siCurrentDay		= sTime.wDay;
-	SI16 siCurrentHour		= sTime.wHour;
-
-	SI16 siReserveStatus	= WEDDING_RESERVE_STATUS_NONE;
-
-	for ( SI32 siIndex=0; siIndex<WEDDING_RESERVE_LIST_NUM; siIndex++ )
-	{
-		pclSimpleUnit = m_pclMarriageMgr->m_clWeddingList.GetReserveUnitPtr( siIndex );
-		if ( NULL == pclSimpleUnit )
-		{
-			continue;
-		}
-
-		// 예약되어있을때 그것이 현재 시간이라면 진행중이라고 표시한다
-		if ( (0 < pclSimpleUnit->m_siMate1_PersonID) || (0 < pclSimpleUnit->m_siMate2_PersonID) )
-		{
-			if ( TRUE == pclSimpleUnit->IsSameTime(siCurrentYear, siCurrentMonth, siCurrentDay, siCurrentHour) )
-			{
-				siReserveStatus = WEDDING_RESERVE_STATUS_PROGRESS;
-			}
-			else
-			{
-				siReserveStatus = WEDDING_RESERVE_STATUS_RESERVE;
-			}
-		}
-		else
-		{
-			siReserveStatus = WEDDING_RESERVE_STATUS_NONE;
-		}
-
-		clSimpleList.m_clSimpleUnit[siIndex].Set( pclSimpleUnit->m_stReserveTime, siReserveStatus );
-	}
-
-	cltMsg clMsgList( GAMEMSG_RESPONSE_WEDDING_SIMPLELIST_GET, sizeof(clSimpleList), (BYTE*)&clSimpleList );
-	pclChar->SendNetMsg( (sPacketHeader*)&clMsgList );
-	*/
 }
 
 void cltServer::DoMsg_DBMSG_RESPONSE_WEDDING_RESERVE_CANCEL(sPacketHeader* pPacket)

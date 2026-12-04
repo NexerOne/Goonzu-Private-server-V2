@@ -166,21 +166,6 @@ void NStockUserDlg::Action()
 
 	TCHAR* name  = NULL;
 	TCHAR* pText = GetTxtFromMgr(1486);
-	/*
-	
-	StringCchPrintf(temp, 256, pText);
-
-	itemdata.Init();
-	itemdata.Set( 0, temp );
-	pSellList->AddItem( &itemdata );
-
-	pText = GetTxtFromMgr(1487);
-	StringCchPrintf(temp, 256, pText);
-
-	itemdata.Init();
-	itemdata.Set( 0, temp );
-	pBuyList->AddItem( &itemdata );
-*/
 	TCHAR* pTextMoney = GetTxtFromMgr(611); //돈 단위를 국가별로 구분.
 
 	StringCchPrintf(temp,256,TEXT("%I64d%s"),pStockManager->siAverageSellMoney, pTextMoney);

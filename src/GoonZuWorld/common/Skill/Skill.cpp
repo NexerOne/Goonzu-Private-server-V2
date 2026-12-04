@@ -739,36 +739,6 @@ bool cltWeaponSkillMasterManager::IsCanTakeEmblemWithNotice( IN SI32 siSkillUniq
 	return true;	
 }
 
-/*
-bool cltWeaponSkillMasterManager::GetEmblemGimgAndFontIndex( IN SI32 siItemType, IN SI32 siSkillLevel, OUT SI32* psiGimg, OUT SI32* psiFontIndex )
-{
-	if ( (0 >= siSkillLevel) || (NULL == psiGimg) || (NULL == psiFontIndex) )
-	{
-		return false;
-	}
-
-	SI32 siWeaponType = GetWeaponTypeFromItemType( siItemType );
-	if ( (SKILLMSTER_WEAPONTYPE_NONE >= siWeaponType) || (SKILLMSTER_WEAPONTYPE_MAX <= siWeaponType) )
-	{
-		return false;
-	}
-
-	if ( m_clWeaponSkillMaster[siWeaponType].IsEmpty() )
-	{
-		return false;
-	}
-
-	if ( m_clWeaponSkillMaster[siWeaponType].GetApplyLevel() > siSkillLevel )
-	{
-		return false;
-	}
-
-	*psiGimg		= GIMG_EMBLEM;
-	*psiFontIndex	= (siWeaponType - 1);
-
-	return true;
-}
-*/
 
 UI08 cltWeaponSkillMasterManager::GetEmblemIndex( IN SI32 siItemType, IN SI32 siSkillLevel )
 {

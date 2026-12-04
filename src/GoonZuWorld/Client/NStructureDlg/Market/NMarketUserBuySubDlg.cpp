@@ -1,4 +1,4 @@
-#include "NMarketDlg.h"
+﻿#include "NMarketDlg.h"
 
 
 #include "../../InterfaceMgr/Interface/List.h"
@@ -1078,16 +1078,6 @@ void NMarketUserBuyDlgSub::ShowRequestMsg()
 
 void NMarketUserBuyDlgSub::DrawDialogLast( SI32 ScreenRX, SI32 ScreenRY )
 {
-	/*
-	if(m_siImageIndex < 0)   
-	return;
-	cltClient *pclclient = ( cltClient * )pclClient;
-	TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( m_siImageType );
-
-	if ( pSpr )
-	{
-	GP.PutSpr(pSpr, ScreenRX + GetParentDialog()->GetX() +  GetX() + 290, ScreenRY + GetParentDialog()->GetY() + GetY() + 70, m_siImageIndex );
-	}*/
 
 }
 

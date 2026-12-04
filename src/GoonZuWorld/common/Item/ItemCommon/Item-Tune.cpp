@@ -178,16 +178,6 @@ bool cltItemManagerCommon::GetScrollForTune2(cltItem clitem, SI32* pscrollunique
 		barmourswitch = true;
 		break;
 
-/*	case ITEMTYPE_NECK:
-		*pscrollunique	= ITEMUNIQUE(8640); //  목걸이제작부적. 
-		barmourswitch = true;
-		break;
-
-	case ITEMTYPE_RING:
-		*pscrollunique	= ITEMUNIQUE(8650); // 반지제작부적. 
-		barmourswitch = true;
-		break;
-*/
 
 	}
 
@@ -195,27 +185,6 @@ bool cltItemManagerCommon::GetScrollForTune2(cltItem clitem, SI32* pscrollunique
 	{
 		// 오리지널 제품의 성능을 구한다. 
 // 부적 시스템은 현재 사용하지 않는다.
-/*		SI32 orgmindamage = pclItemInfo[ref]->clItem.GetMinDamage(this);
-		SI32 orgmaxdamage = pclItemInfo[ref]->clItem.GetMaxDamage(this);
-
-		// 최소 데미지가 오리지널 제품보다 SCROLL_TUNE_MAX_RATE배이상이다.
-		if(pcldestitem->GetMinDamage(this) > (orgmindamage*SCROLL_TUNE_MAX_RATE) )
-		{
-			*preturnval	= SCROLLTUNE_ERR_MINDAMAGE;
-			return false;
-		}
-		// 최대 데미지가 오리지널 제품보다 SCROLL_TUNE_MAX_RATE배이상이다.
-		if(pcldestitem->GetMaxDamage(this) > (orgmaxdamage*SCROLL_TUNE_MAX_RATE) )
-		{
-			*preturnval	= SCROLLTUNE_ERR_MAXDAMAGE;
-			return false;
-		}
-
-
-		pcldestitem->SetMinDamage(this, pcldestitem->GetMinDamage(this) + 2);
-		pcldestitem->SetMaxDamage(this, pcldestitem->GetMaxDamage(this) + 2);
-		return true;
-*/
 	}
 
 	if(barmourswitch)

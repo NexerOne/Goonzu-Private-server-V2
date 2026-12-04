@@ -139,18 +139,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_VOTEKINGAGGREGATE(sPacketHeader* pPacket)
 
 			//--------------------------------------------------------------------------
 			// 투표상황을 로그로 기록한다.
-			/*NTCHARString<2048>		Log;
-			for (SI32 i = 0 ; i < MAX_CANDIDATURE_NUM ; i++)
-			{
-				if( Log.Length() > 0 )		Log += "\t";
-
-				Log += charnames[i];
-				Log += ":";
-				Log += SI32ToString(pclMsg->m_siVoteCount[i]);
-			}
-
-			// 서버에 로그로 기록한다.
-			pclClient->pclLog->FilePrint("Config\\VoteAggregate.log", "%s", (TCHAR*)Log);*/
 			//--------------------------------------------------------------------------
 		}
 		break;

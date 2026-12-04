@@ -1202,19 +1202,6 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	case WM_KEYUP:
 		switch( wParam )
 		{
-			/*		case VK_UP:
-			UpKeyPressSwitch = FALSE;
-			return 0;
-			case VK_DOWN:
-			DownKeyPressSwitch = FALSE;
-			return 0;
-			case VK_LEFT:
-			LeftKeyPressSwitch = FALSE;
-			return 0;
-			case VK_RIGHT:
-			RightKeyPressSwitch = FALSE;
-			return 0;
-			*/
 		case VK_RETURN:
 			if( pclClient && pclClient->GameMode == GAMEMODE_CLIENT )
 			{
@@ -1467,31 +1454,6 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 			{
 				//((cltClient*)pclClient)->ComponentReSize(wParam, lParam);
 			
-				/*
-				HBRUSH hBrush,hOldBrush;
-				HBITMAP hButtonBitmap,hOldBitmap;
-				HDC hDC = GetDC( hWnd );
-				HDC memDC;
-				RECT rt;
-				GetClientRect(hWnd,&rt);
-				
-				hBrush = (HBRUSH) GetStockBrush(BLACK_BRUSH);
-				hOldBrush = (HBRUSH) SelectObject(hDC,hBrush);
-				Rectangle(hDC,rt.left,rt.top,rt.right,rt.bottom);
-				SelectObject(hDC,hOldBrush);
-				DeleteObject(hOldBrush);
-				2
-				hButtonBitmap = (HBITMAP) LoadImage( ((cltClient *)pclClient)->GetInstance(), TEXT("GImg/loading.bmp"), IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION | LR_DEFAULTSIZE | LR_LOADFROMFILE );
-				memDC = CreateCompatibleDC( hDC );
-				
-				hOldBitmap = (HBITMAP)SelectObject( memDC, hButtonBitmap );
-				BitBlt( hDC, (rt.right-344)/2, (rt.bottom-207)/2, 344, 207, memDC, 0, 0, SRCCOPY );
-				
-				SelectObject ( memDC, hOldBitmap );						
-				DeleteObject(hOldBitmap);
-				DeleteDC( memDC );
-				ReleaseDC( hWnd, hDC );
-				*/
 			}
 		}
 		break;
@@ -1667,20 +1629,6 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		}
 		break;
 
-/*
-    case WM_SYSCOMMAND:
-        // Prevent moving/sizing and power loss in fullscreen mode
-        switch( wParam )
-        {
-            case SC_MOVE:
-            case SC_SIZE:
-            case SC_MAXIMIZE:
-            case SC_MONITORPOWER:
-                if( g_bFullScreen ) return TRUE;
-				break;
-        }
-        break;
-*/		
 	}
 	return DefWindowProc(hWnd, message, wParam, lParam);
 }

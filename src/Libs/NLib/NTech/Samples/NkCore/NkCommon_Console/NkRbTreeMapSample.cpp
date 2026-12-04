@@ -6,28 +6,6 @@
 
 void NkRbTreeMapSample()
 {
-	/*
-	NkRbTreeMap<int,int> kRbTreeMap2;
-
-	for( int i = 0; i < 6; ++i )
-	{		
-		kRbTreeMap2.Insert(i, 1);
-		CDispHelper::disp_rbtreemap(&kRbTreeMap2);
-	}
-	
-	CDispHelper::Get().Printf("인서트 완료\n");
-
-	_getch();
-	for( int i = 0; i < 16; ++i )
-	{
-		CDispHelper::disp_rbtreemap(&kRbTreeMap2);
-		CDispHelper::Get().Printf("%d\n", i );
-		kRbTreeMap2.Remove(rand()%6);
-	}
-
-	CDispHelper::Get().Printf("리무브 완료\n");
-	_getch();
-	*/
 
 	NkRbTreeMap<int,int> kRbTreeMap;
 

@@ -279,56 +279,11 @@ bool CSoundMgr::SoundDeviceInitialize()
 	*/
 
 
-	/*
-	// EAX test -- set EAX environment if EAX is available
-	EAXSet pfPropSet;
-
-	//EAXGet pfPropGet;
-	unsigned long ulEAXVal;
-	long lGlobalReverb;
-
-	if (alIsExtensionPresent((ALubyte *)"EAX") == AL_TRUE)
-	{
-	pfPropSet = (EAXSet) alGetProcAddress((ALubyte *)"EAXSet");
-	if (pfPropSet != NULL)
-	{
-	lGlobalReverb = 0;
-	pfPropSet(&DSPROPSETID_EAX_ListenerProperties, DSPROPERTY_EAXLISTENER_ROOM, 0, &lGlobalReverb, sizeof(unsigned long));
-	ulEAXVal = EAX_ENVIRONMENT_GENERIC;
-	pfPropSet(&DSPROPSETID_EAX_ListenerProperties, DSPROPERTY_EAXLISTENER_ENVIRONMENT, 0, &ulEAXVal, sizeof(unsigned long));
-	}
-	}
-	*/
 
 	return true;
 }
 
 
-/*
-// IncrementEnv
-int CSoundMgr::IncrementEnv()
-{
-// increment EAX environment if EAX is available
-EAXSet pfPropSet;
-//EAXGet pfPropGet;
-unsigned long ulEAXVal;
-static unsigned long ulEAXEnv = 0;
-if (alIsExtensionPresent((ALubyte *)"EAX") == AL_TRUE)
-{
-pfPropSet = (EAXSet) alGetProcAddress((ALubyte *)"EAXSet");
-if (pfPropSet != NULL)
-{
-ulEAXVal = 65535;
-pfPropSet(&DSPROPSETID_EAX_ListenerProperties, DSPROPERTY_EAXLISTENER_ROOM, 0, &ulEAXVal, sizeof(unsigned long));
-ulEAXEnv += 1;
-if (ulEAXEnv >= EAX_ENVIRONMENT_COUNT) { ulEAXEnv = EAX_ENVIRONMENT_GENERIC; }
-pfPropSet(&DSPROPSETID_EAX_ListenerProperties, DSPROPERTY_EAXLISTENER_ENVIRONMENT, 0, &ulEAXEnv, sizeof(unsigned long));
-}
-}
-
-return (int) ulEAXEnv;
-}
-*/
 
 //--------------------------------------------------------------------------------------------
 //	Name : Sang Min, Lee (duryzip@hotmail.com) - bool CSoundMgr::PlayFile( char *strFileName, bool bLoop, bool bForceSoundPlay, float xPos, float fNear, int fVolume, bool bSameSoundPlaying )
@@ -555,123 +510,6 @@ bool CSoundMgr::GetBackGroundSoundVolume( char *strFileName, long *pOutSoundVolu
 }
 
 
-/*
-//--------------------------------------------------------------------------------------------
-//	Name : Sang Min, Lee (duryzip@hotmail.com) - bool CSoundMgr::PlayFile( char *strFileName, bool bLoop, bool bForceSoundPlay, int fVolume )
-//	Desc : 현재 쉬고 있는 사운드 객체에 사운드 파일 할당하고 출력하게 함.
-//	Date : 2003. 06. 25
-//	Update : 2003. 06. 26 - 파라미터 추가
-//			 2003. 07. 07 - 사운드 크기 조정 추가
-//							버퍼에 사운드가 있지만, 그것이 play 되고 있는 중이라면, 똑같은 것을 하나 더 만들어서 play 시키는 것. ( temp )
-//--------------------------------------------------------------------------------------------
-bool CSoundMgr::PlayFile( char *strFileName, bool bLoop, bool bForceSoundPlay, float fVolume, bool bSameSoundPlaying )
-{
-m_hSrch = ::FindFirstFile( strFileName, &m_wfd );
-
-if ( m_hSrch == INVALID_HANDLE_VALUE )
-{
-return false;
-}
-
-::FindClose( m_hSrch );
-
-
-char cCount = 0;
-
-char ExistFileIndex = IsFileAlreadyExist( strFileName );
-
-if ( ExistFileIndex != -1 )
-{
-if ( bForceSoundPlay )												// 기존 사운드 출력 중이면 강제 종료시키고, 사운드 출력 ( CSoiundObj 클래스의 play 함수 내에 구현이 기본적으로 그렇게 되어 있음. )
-{
-m_pSoundObjList[ ExistFileIndex ].Play( bLoop, fVolume );		//play 함수가 실행되면 내부에서 기존 사운드 종료 하고 다시 play 하게끔 되어 있음.
-}
-else
-{
-if ( bSameSoundPlaying )
-{
-while ( true ) 
-{
-if ( ! m_pSoundObjList[ m_cSoundIndexLoop ].IsPlaying() )
-{
-m_pSoundObjList[ m_cSoundIndexLoop ].DeleteBufferAndSource();			
-m_pSoundObjList[ m_cSoundIndexLoop ].PlayWavFile( strFileName, bLoop, fVolume );
-
-if ( ++m_cSoundIndexLoop == MAX_SOUND_BUFFER_NUM )
-{
-m_cSoundIndexLoop = 0;
-}
-
-break;
-}
-
-if ( ++m_cSoundIndexLoop == MAX_SOUND_BUFFER_NUM )
-{
-m_cSoundIndexLoop = 0;
-}
-
-if ( ++cCount == MAX_SOUND_BUFFER_NUM )
-{
-printf( "Play 할 수 있는 곳이 없습니다.\n왜냐하면, 모두 play 중이라...");
-
-return false;
-}
-
-}
-
-}
-else if ( ! m_pSoundObjList[ ExistFileIndex ].IsPlaying() )			//사운드가 출력중이지 않음.
-{
-m_pSoundObjList[ ExistFileIndex ].Play( bLoop, fVolume );		//play 함수가 실행되면 내부에서 기존 사운드 종료 하고 다시 play 하게끔 되어 있음.
-}
-}
-
-return true;
-}
-
-bool bPlayCheck = false;
-
-
-cCount = 0;
-
-while ( ! bPlayCheck ) 
-{
-if ( ! m_pSoundObjList[ m_cSoundIndexLoop ].IsPlaying() )
-{
-m_pSoundObjList[ m_cSoundIndexLoop ].DeleteBufferAndSource();			
-m_pSoundObjList[ m_cSoundIndexLoop ].PlayWavFile( strFileName, bLoop, fVolume );
-
-if ( ++m_cSoundIndexLoop == MAX_SOUND_BUFFER_NUM )
-{
-m_cSoundIndexLoop = 0;
-}
-
-bPlayCheck = true;
-
-break;
-}
-
-if ( ++m_cSoundIndexLoop == MAX_SOUND_BUFFER_NUM )
-{
-m_cSoundIndexLoop = 0;
-}
-
-if ( ++cCount == MAX_SOUND_BUFFER_NUM )
-{
-printf( "Play 할 수 있는 곳이 없습니다.\n왜냐하면, 모두 play 중이라...");
-
-return false;
-}
-
-}
-
-if ( ! bPlayCheck )					//현재 모든 버퍼의 사운드들이 play 되고 있는 상황이라면... 객체 하나를 임시로 생성해서 play 시킨후에 지워 버림
-{
-}
-
-return true;
-}
-*/
 
 //--------------------------------------------------------------------------------------------
 //	Name : Sang Min, Lee (duryzip@hotmail.com) - char IsFileAlreadyExist( char *strFileName )

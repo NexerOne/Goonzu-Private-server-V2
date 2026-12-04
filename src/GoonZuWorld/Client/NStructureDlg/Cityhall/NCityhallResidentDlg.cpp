@@ -63,21 +63,6 @@ void NCityhallResidentDlg::InitDlg()
 	stComboBoxItemData itemdata;
 
 	// 행수 타입을 콤보에 추가한다 
-/*
-	SI32 ranktype;
-	SI32 index = 0;
-
-	while( pStructureInfo->siRankType = clRankCandidate[index].siRankType )
-	{
-		if( ranktype != 1 ) {
-
-			itemdata.Init();
-			itemdata.Set( clRankCandidate[index].szRankName );
-			pCombo->AddItem( &itemdata );
-		}
-
-	}
-*/
 	SI32 index = 0;
 	SI32 siStructureUnique;
 

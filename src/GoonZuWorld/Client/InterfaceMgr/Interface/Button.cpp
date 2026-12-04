@@ -55,19 +55,6 @@ bool CButton::HandleKeyboard( UINT uMsg, WPARAM &wParam, LPARAM &lParam )
 
 	switch( uMsg )
 	{
-		/*
-	case WM_KEYDOWN:
-		{
-			switch( wParam )
-			{
-			case VK_SPACE:
-			case VK_RETURN:
-				m_bLPressed = true;
-				return true;
-			}
-		}
-		break;
-		*/
 	case WM_CHAR:
 		{
 			switch( wParam )
@@ -88,17 +75,6 @@ bool CButton::HandleKeyboard( UINT uMsg, WPARAM &wParam, LPARAM &lParam )
 		break;
 	case WM_KEYUP:
 		break;
-		/*
-	default:
-		{	
-			int temp = 0;
-			temp++;
-			TCHAR TempBuffer[128];
-			sprintf( TempBuffer, TEXT("%d"), uMsg );
-			OutputDebugStr( TempBuffer );
-		}
-		break;
-		*/
 	}
 
 	return false;

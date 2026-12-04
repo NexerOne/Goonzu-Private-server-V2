@@ -183,43 +183,6 @@ void CSeedDropMgr::Action()
 		int siXMove = 0;
 		int siYMove = -1;
 
-		/*
-		switch ( siWindDirection )
-		{
-		case CLD_SOUTH_EAST:
-		siXMove = 1;
-		siYMove = 1;
-		break;
-		case CLD_SOUTH:
-		siXMove = 0;
-		siYMove = 1;
-		break;
-		case CLD_SOUTH_WEST:
-		siXMove = -1;
-		siYMove = 1;
-		break;
-		case CLD_WEST:
-		siXMove = -1;
-		siYMove = 0;
-		break;
-		case CLD_NORTH_WEST:
-		siXMove = -1;
-		siYMove = -1;
-		break;
-		case CLD_NORTH:
-		siXMove = 0;
-		siYMove = -1;
-		break;
-		case CLD_NORTH_EAST:
-		siXMove = 1;
-		siYMove = -1;
-		break;
-		case CLD_EAST:
-		siXMove = 1;
-		siYMove = 0;
-		break;
-		}
-		*/
 
 		for ( SI32 i = 0; i < m_siMaxSeedDropNum; ++i )
 		{

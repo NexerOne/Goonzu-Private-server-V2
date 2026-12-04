@@ -1576,41 +1576,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 		}
 		break;
 			
-	/*
-	case NSOUNDONOFF_DIALOG_WINDOWMODECHECKBOX:
-		{
-			switch ( nEvent )
-			{
-			case EVENT_CHECKBOX_CHANGED:
-				{
-					// bTmp : 윈도우창 사용이므로 m_bTmpFullScreenMode와 개념이 반대임
-					bTmp = m_pWindowmodeCheckBox->IsCheck();
-					if ( bTmp == m_bTmpFullScreenMode)
-					{
-						//if ( pclClient->GetGameStatus() != GS_GAME )
-						//{
-						//	m_pWindowmodeCheckBox->SetCheck( !bTmp );
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
-
-						//m_bFullScreenMode = bTmp;
-						m_bTmpFullScreenMode = !bTmp;
-						TCHAR* pTitle = GetTxtFromMgr(5162);
-						TCHAR* pText = GetTxtFromMgr(2392);
-						g_ErrorMsg.Set( false, pTitle, pText);
-						g_SoundOnOffDlg.m_bTmpFullScreenMode = !bTmp;
-						//g_SoundOnOffDlg.m_bFullScreenMode = bTmp; => 게임중에는 적용되지 않는다
-					}
-					WriteSoundConfig();
-				}
-				break;
-			}
-		}
-		break;
-		*/
 	case NSOUNDONOFF_DIALOG_CHECKBOX_MAXIMIZATION:
 		{
 			switch ( nEvent )

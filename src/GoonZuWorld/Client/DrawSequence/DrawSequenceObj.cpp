@@ -63,21 +63,6 @@ int CDrawSequenceObj::IsDrawingLater( SI32 XPos, SI32 YPos, SI32 XSize, SI32 YSi
 			return BEFORE_DRAW_SEQUENCE;
 		}
 		
-		/*
-		if ( m_si32YPos + m_si32YSize > YPos + YSize )
-		{
-			if ( m_si32XPos + m_si32XSize > XPos && m_si32XPos + m_si32XSize <= XPos + XSize )
-			{
-				return BEFORE_DRAW_SEQUENCE;
-			}
-
-			if ( 
-
-		}
-		else if ( m_si32XPos + m_si32XSize > XPos + XSize )
-		{
-		}
-		*/
 		
 		return NOT_RELATIVE_SEQUENCE;
 	}
@@ -85,16 +70,6 @@ int CDrawSequenceObj::IsDrawingLater( SI32 XPos, SI32 YPos, SI32 XSize, SI32 YSi
 	{
 		if ( XPos + XSize > m_si32XPos && YPos + YSize > m_si32YPos )
 		{
-			/*
-			if ( XPos + XSize - m_si32XPos > YPos - ( m_si32YPos + m_si32YSize ) && XPos - ( m_si32XPos + m_si32XSize ) < YPos + YSize - m_si32YPos )
-			{
-				return LATER_DRAW_SEQUENCE;
-			}
-			else if ( XPos + XSize - m_si32XPos < YPos - ( m_si32YPos + m_si32YSize ) && XPos - ( m_si32XPos + m_si32XSize ) > YPos + YSize - m_si32YPos )
-			{
-				return LATER_DRAW_SEQUENCE;
-			}
-			*/
 
 			if ( XPos >= m_si32XPos && XPos + XSize <= m_si32XPos + m_si32XSize && YPos + YSize > m_si32YPos + m_si32YSize )
 			{
@@ -115,33 +90,6 @@ int CDrawSequenceObj::IsDrawingLater( SI32 XPos, SI32 YPos, SI32 XSize, SI32 YSi
 		return NOT_RELATIVE_SEQUENCE;
 	}
 	
-	/*
-	if ( m_si32XPos + m_si32XSize < XPos + XSize && m_si32YPos < YPos + YSize )
-	{
-		return true;
-	}
-	
-
-	if ( m_si32YPos + m_si32YSize < YPos + YSize && m_si32XPos < XPos + XSize )
-	{
-		return true;
-	}
-	
-	// 새로운 것이 기존것 보다 X 축으로 적거나 같은 곳에 있고, Y축으로 크거나 같은 곳에 있는 경우
-	// 새로운 것이 기존것 보다 X 축으로 크거나 같은 곳에 있고, Y축으로 작거나 같은 곳에 있는 경우
-	// 새로운 것이 기존것 보다 X축, Y축 모두 크거나 같은 곳에 있는 경우	
-	if ( ( m_si32XPos >= XPos + XSize && m_si32YPos + m_si32YSize <= YPos ) || ( m_si32XPos + m_si32XSize <= XPos && m_si32YPos >= YPos + YSize ) || ( m_si32XPos + m_si32XSize <= XPos && m_si32YPos + m_si32YSize <= YPos ) ) 
-	{
-		return true;
-	}
-
-	if ( ( m_si32XPos >= XPos + XSize && m_si32XPos - ( XPos + XSize ) >= m_si32YSize ) || ( m_si32YPos >= YPos + YSize && m_si32YPos - ( YPos + YSize ) >= m_si32XSize ) )
-	{
-		return true;
-	}
-
-	return false;
-	*/
 }
 
 cltDrawObjData *CDrawSequenceObj::GetDrawSequenceData()
@@ -149,26 +97,3 @@ cltDrawObjData *CDrawSequenceObj::GetDrawSequenceData()
 	return &m_clDrawData;
 }
 
-/*
-CDrawSequenceObj *CDrawSequenceObj::GetVerticalPre()
-{
-	return m_pVerticalPre;
-}
-
-void CDrawSequenceObj::SetVerticalPre( CDrawSequenceObj	*pObj )
-{
-	m_pVerticalPre = pObj;
-	return;
-}
-
-CDrawSequenceObj *CDrawSequenceObj::GetVerticalNext()
-{
-	return m_pVerticalNext;
-}
-
-void CDrawSequenceObj::SetVerticalNext( CDrawSequenceObj	*pObj )
-{
-	m_pVerticalNext;
-	return;
-}
-*/

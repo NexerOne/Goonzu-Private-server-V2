@@ -771,24 +771,6 @@ BOOL CNMarketConditionsDlg::ShowItemListInComboBox(CComboBox* pComboBox, SI32 ty
 
 	return TRUE;
 }
-/*
-bool CNMarketConditionsDlg::SearchNoShowItem(SI16 itemUnique)
-{
-	// 목록에 나타나면 안되는 아이템 목록
-	SI16 NoShowItem[] = {ITEMUNIQUE(6140),ITEMUNIQUE(5380)
-					};
-
-	SI16 itemNum = ( sizeof(NoShowItem) / sizeof(SI16) );
-
-	for(SI16 i=0; i < itemNum ; i++)
-	{
-		if(NoShowItem[i] == itemUnique)
-			return false; // 보여서는 안된다.
-	}
-
-	return true;
-}
-*/
 void CNMarketConditionsDlg::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI16 DataLen )
 {
 	cltClient *pclclient = (cltClient*)pclClient;

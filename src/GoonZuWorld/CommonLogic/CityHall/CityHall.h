@@ -134,29 +134,6 @@ public:
 
 
 // 설명
-/*
-class cltCityHallMoneyExplain
-{
-public:
-	HWND m_hDlg;	
-	BOOL m_DlgRectInitSwitch;
-	RECT m_DlgRect;
-	HBITMAP m_hHitBitmap;
-
-	SI32 m_siExplainType;
-
-	cltCityHallMoneyExplain();
-	~cltCityHallMoneyExplain();
-
-	bool CreateDlg(HINSTANCE hinst, HWND hwnd);
-	static INT_PTR CALLBACK CityHallMoneyExplainStaticProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	INT_PTR CALLBACK CityHallMoneyExplainProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-
-	SI32 GetCityHallMoneyExplainType(TCHAR* pExplainType);
-	void ShowCityHallMoneyExplainHit(HWND hDlg, SI32 siExplainType);
-
-};
-*/
 
 // 주민 클래스 
 class cltResident

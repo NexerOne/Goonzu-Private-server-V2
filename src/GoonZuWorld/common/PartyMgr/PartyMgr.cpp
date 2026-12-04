@@ -117,25 +117,6 @@ SI32 CPartyMgr::CreateParty( SI32 PersonID, SI32 CharUnique, SI32 Level )
 	return pTemp->CreateParty( PersonID, CharUnique, Level );	// 파티 인덱스를 리턴해줌
 }
 
-/*
-// 조인된 위치(m_stPartyUserList[index]의 index값)를 리턴함.
-SI16 CPartyMgr::JoinParty( SI32 FromPersonID, SI32 CharUnique, SI32 PartyIndex )
-{
-	CPartyObj *pTemp = (CPartyObj *)GetExistList()->GetFirst();
-	
-	while( pTemp )
-	{
-		if ( pTemp->IsSamePartyIndex( PartyIndex ) )
-		{			
-			return pTemp->JoinParty( FromPersonID, CharUnique );
-		}
-
-		pTemp = (CPartyObj *)pTemp->GetNext();
-	}
-
-	return -1;			// 파티가 존재하지 않거나, 파티장이 아닌 사람이 넣을려고 했는 경우
-}
-*/
 
 SI16 CPartyMgr::LeaveParty( SI32 PersonID, SI32 PartyIndex, SI32 *pRet )
 {
@@ -393,40 +374,6 @@ SI16 CPartyMgr::LeaveParty( SI32 PersonID, SI32 PartyIndex, SI32 *pRet )
 	return -1;
 }
 
-/*
-// 파티장이 파티원을 강제 퇴장 시킴
-SI16 CPartyMgr::ForceLeaveParty( SI32 FromPersonID, SI32 ToPersonID, SI32 PartyIndex )
-{
-	if ( FromPersonID == ToPersonID )		// 자기 자신을 강퇴 시킬수 없음.
-	{
-		return -1;
-	}
-
-	CPartyObj *pTemp = (CPartyObj *)GetExistList()->GetFirst();
-	
-	while( pTemp )
-	{
-		// FromPersonID 가 파티장임을 확인
-		if ( pTemp->IsSamePartyIndex( PartyIndex ) && pTemp->IsPartyLeader( FromPersonID ) )
-		{
-			SI16 ForcedLeaveUserListIndex = pTemp->ForceLeaveParty( ToPersonID );
-
-			if (  ForcedLeaveUserListIndex < 0 )		// 없는 유저를 어찌 강퇴 시키리오.
-			{
-				return -1;
-			}
-			else
-			{
-				return ForcedLeaveUserListIndex;
-			}
-		}
-
-		pTemp = (CPartyObj *)pTemp->GetNext();
-	}
-	
-	return -1;	// 파티가 존재하지 않거나, 파티장이 아니므로 강퇴할수 없음.
-}
-*/
 
 
 CPartyObj *CPartyMgr::GetPartyObj( SI32 PartyIndex )

@@ -1838,20 +1838,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 
 		if(gamemasterlevel >= pclGMManager->pclGMInfo[ref]->siNeedGMLevel)
 		{
-			/*TCHAR szMsg[1024]={0,};
-			TCHAR szMsgtext[1024]={0,};
-			TCHAR szInterval[1024]={0,} ;
-
-			TCHAR* pnotice = &pstring[1];
-			StringCchCopy(szMsg, 1024, &pnotice[3] );
-			
-			_stscanf(szMsg, TEXT("%s"),szInterval);
-			
-			SI32 size = _tcslen(szInterval);
-			if(size < 1024-1)
-			{
-				StringCchCopy(szMsgtext, 1024, &szMsg[size] );
-			}*/
 			TCHAR szMsg[1024]={0,};
 			TCHAR szMsgtext[1024]={0,};
 			TCHAR szInterval[1024]={0,} ;
@@ -4481,43 +4467,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 			bnotenoughmasterlevel = true;
 		}
 	}
-/*	else if ( _tcscmp(order, TEXT("gogustart") ) == 0)
-	{
-		SI32 ref = pclGMManager->FindUniqueFromOrder(order);
-
-		if(gamemasterlevel >= pclGMManager->pclGMInfo[ref]->siNeedGMLevel)
-		{
-
-			TCHAR villagename[128];
-			
-			_stscanf(&pstring[1], TEXT("%s %s"), order, villagename);
-
-			// 마을의 이름을 토대로 MapIndex를 찾는다. 
-			SI32 villageunique = pclVillageManager->FindVillageUniqueFromName(villagename);
-
-			if(villageunique <= 0 || villageunique >= MAX_VILLAGE_NUMBER
-			|| pclVillageManager->pclVillageInfo[villageunique] == NULL)return false;
-
-			pclEventGogu->Start(villageunique, false);
-		}
-		else
-		{
-			bnotenoughmasterlevel = true;
-		}
-	}*/
-	/*else if ( _tcscmp(order, TEXT("goguend") ) == 0)
-	{
-		SI32 ref = pclGMManager->FindUniqueFromOrder(order);
-
-		if(gamemasterlevel >= pclGMManager->pclGMInfo[ref]->siNeedGMLevel)
-		{
-			pclEventGogu->End();
-		}
-		else
-		{
-			bnotenoughmasterlevel = true;
-		}
-	}*/
 	else if ( _tcscmp(order, TEXT("rareitemrate")) == 0 )
 	{
 		SI32 ref = pclGMManager->FindUniqueFromOrder(order);
@@ -5095,18 +5044,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 			ZeroMemory(itemname, 128);
 			SI32 usedate = 0;
 
-			/*
-			if( IsWhereServiceArea(ConstServiceArea_English | ConstServiceArea_NHNChina | ConstServiceArea_EUROPE) )
-			{
-				_stscanf(&pstring[1], TEXT("%s %d %s %d"), order, &charunique, itemname, &usedate);
-				if ( pclClient->siServiceArea != ConstServiceArea_Japan )
-					ConvertUnderLineToSpace( itemname );
-			}
-			else
-			{
-				_stscanf(&pstring[1], TEXT("%s %d %s %d"), order, &charunique, itemname, &usedate);
-			}
-			*/
 			_stscanf(&pstring[1], TEXT("%s %d %s %d"), order, &charunique, itemname, &usedate);
 
 			if(usedate <= 0 )
@@ -5353,19 +5290,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 
 					pclCM->CR[serverid]->pclCI->clBI.uiGMMode = (UI08)gmmode;
 
-					/*
-					if(pclCM->CR[serverid]->pclCI->clHorseInfo.GetCurrentShowHorse() != NULL )
-					{
-						if(pclCM->CR[serverid]->pclCI->clHorseInfo.siCurrentHorseIndex == -1)
-						{
-							((cltCharServer*)pclCM->CR[serverid])->pclCI->clHorseInfo.Init();
-							//((cltCharServer*)pclCM->CR[serverid])->pclCI->clHorseInfo.siCurrentShowHorse = 0;
-						 	//((cltCharServer*)pclCM->CR[serverid])->pclCI->clHorseInfo.
-							((cltCharServer*)pclCM->CR[serverid])->SetUpdateSwitch(UPDATE_HORSE, true, 0);
-						}
-					}
-					
-					*/
 					pclCM->CR[serverid]->SetUpdateSwitch(UPDATE_BASICINFO, true, 0 );
 
 				}
@@ -6300,21 +6224,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 			bnotenoughmasterlevel = true ;
 		}
 	}
-	/* [영훈] tradeserver로 명령어 변경
-	else if(_tcscmp(order, TEXT("stoptradeprocess"))== 0)
-	{
-		SI32 ref = pclGMManager->FindUniqueFromOrder(order);
-
-		if(gamemasterlevel >= pclGMManager->pclGMInfo[ref]->siNeedGMLevel)
-		{
-			bForceStopTradeProcess = true;
-		}
-		else
-		{
-			bnotenoughmasterlevel = true ;
-		}
-	}
-	*/
 	else if(_tcscmp(order, TEXT("requestmacro"))== 0)
 	{
 		SI32 ref = pclGMManager->FindUniqueFromOrder(order);

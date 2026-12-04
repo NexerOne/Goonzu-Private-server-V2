@@ -94,14 +94,4 @@ public:
 
 	int			m_iNumber;
 };
-/*
-class NDataPointParser 
-{
-public:
-	NDataPointParser();
-	~NDataPointParser();
-
-
-};
-*/
 #endif

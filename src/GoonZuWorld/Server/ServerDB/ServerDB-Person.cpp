@@ -1554,23 +1554,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONLISTINFOGET(sPacketHeader* pPacket)//
 		clCharListInfo.clIP.siLevel		= pclMsg->siLevel[siIndex];
 		clCharListInfo.DelCharTime		= pclMsg->stTime[siIndex];
 
-		/*
-		// 아이템에 대한 정보는 앞에 3개의 캐릭터만 갖고 있는다
-		if ( MAX_CHAR_PER_USER > siIndex )
-		{
-			for ( SI32 siCount=0; siCount<MAX_CHAR_PER_USER; siCount++ )
-			{
-				clCharListInfo.clCharItem[siCount] = pclMsg->personIteminfo[siIndex][siCount];
-			}
-		}
-		else
-		{
-			for ( SI32 siCount=0; siCount<MAX_CHAR_PER_USER; siCount++ )
-			{
-				clCharListInfo.clCharItem[siCount].Init();
-			}
-		}
-		*/
 
         // 캐릭터 리스트에 대한 정보를 설정한다
 		if ( pclChar->pclCharListInfo )	
@@ -2175,17 +2158,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 
 
 	// 군주데이 이벤트 중이라면 클라이언트에게 알려줍니다.
-	/*if(pclEventTimeManager->InEventTime("GoonzuDay_Week", &sTime) == true)
-	{
-		cltGameMsgResponse_EventTime_Update sendMsg("GoonzuDay_Week", true);
-		cltMsg clMsg(GAMEMSG_REQUEST_EVENTTIME_UPDATE, sizeof(sendMsg), (BYTE*)&sendMsg);
-
-		cltCharServer* pclchar = pclClient->pclCM->GetCharServer(id);
-		if(pclchar)
-		{
-			pclchar->SendNetMsg((sPacketHeader*)&clMsg);
-		}
-	}*/
 
 	//---------------------------------------------------
 	// 해당 지역에 있을때는 무조건 엔펠리스(한양)으로 이동
@@ -2744,64 +2716,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 		cltMsg clMsg(GAMEMSG_RESPONSE_NOTICELOGIN, 0);
 		pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
 	}
-/*
-	//------------------------------------------
-	// 캐릭터의 아이템 확인.
-	//------------------------------------------	
-	cltPItemInfo * pclcharitem = &pclCM->CR[id]->pclCI->clCharItem ;
-	NDate ndate;
-	ndate.SetDate(sTime.wYear,sTime.wMonth,sTime.wDay);
-	SI32 todaydatevary = ndate.GetDateVary() ;
-
-	
-	for ( i = 0 ; i < MAX_ITEM_PER_PERSON ; i ++ )
-	{
-		SI32 itemunique = pclcharitem->clItem[i].siUnique ;
-		if ( itemunique > 0 )
-		{
-			if ( pclcharitem->clItem[i].IsHaveUseDay() )  //[영진] 남은 사용기간 3일미만 알림
-			{
-				SI32 useableDay = 0;
-				BOOL rVal = GetItemUseAbleDay(&pclcharitem->clItem[i],&useableDay);
-				
-				if(pclcharitem->clItem[i].IsSealingUp(pclItemManager) == true)
-					continue;
-
-				if(rVal == FALSE) continue;
-							
-				if(useableDay >= 3) continue; // 사용가능기간이 3일 이상 넉넉하면 패스 
-				else if(useableDay >= 0)		 //  3일 미만이지만 사용가능 기간이 남아있다면 클라이언트로 경고
-				{
-					cltGameMsgResponse_NoticeItemUseDayOver sendMsg(pclcharitem->clItem[i].siUnique, useableDay);
-					cltMsg clMsg( GAMEMSG_RESPONSE_NOTICE_ITEMUSEABLEDAY, sizeof( sendMsg ), (BYTE*)&sendMsg );
-					pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg );
-				}
-				else if( useableDay < 0) //사용기간이 지나서 지워준다 그리고 클라이언트에 알림.
-				{
-					//KHY - 0723 - 기간아이템 파괴 방지.
-					if(pclClient->IsCountrySwitch( Switch_DateOverItemNoDestroy) )
-					{
-
-					}
-					else
-					{
-						// 고급품은 지워지지 않는다. - by LEEKH
-						if( pclcharitem->clItem[i].clItemCommon.clCommonInfo.uiRareInfo != RARELEVEL_5 )
-						{
-							sDBRequest_UseItem useitem(id,pclCM->CR[id]->pclCI->GetPersonID(),i,&pclcharitem->clItem[i],USEITEM_REASON_DATEOVER);
-							pclGameDBProcess->SendMsg(DBSELECT_BASE,(sPacketHeader *)&useitem);
-												
-							cltGameMsgResponse_NoticeItemUseDayOver sendMsg(pclcharitem->clItem[i].siUnique, useableDay);
-							cltMsg clMsg( GAMEMSG_RESPONSE_NOTICE_ITEMUSEABLEDAY, sizeof( sendMsg ), (BYTE*)&sendMsg );
-							pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg );				
-						}
-					}
-				}
-			}
-		}
-	}//( i = 0 ; i < MAX_ITEM_PER_PERSON ; i ++ )
-	//------------------------------------------	
-*/
 	
 	//[추가 : 황진성 2008. 1. 30 => 캐릭터 만들때 공간 박스 리스트 요청 하기.]
 	if( pclClient->IsCountrySwitch( Switch_SpaceBox ) )
@@ -2897,31 +2811,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 	
 
 	// 물품 정보 변경해야 할 것이 있으면 해준다. (2004/10/20 ~ 2004/10/31)
-/*	for(i = 0;i < MAX_ITEM_PER_PERSON;i++)
-	{
-		cltItem * pclitem = &pclCM->CR[id]->pclCI->clCharItem.clItem[i];
-		if(pclitem->siUnique == 0)continue;
-
-		if(pclitem->siUnique == 9400
-		|| pclitem->siUnique == 9410
-		|| pclitem->siUnique == 13330
-		|| pclitem->siUnique == 13340
-		|| pclitem->siUnique == 13350
-		|| pclitem->siUnique == 13360)
-		{
-
-			if(pclitem->clItemArmour.uiSkillUp < 2)
-			{
-				pclitem->clItemArmour.uiSkillUp = 2;
-				
-				// DBManager에게 내구도를 소모할 것을 요청한다. 
-				sDBRequest_WasteDurability clMsg(id, pclCM->CR[id]->pclCI->GetPersonID(), i, 
-					pclitem);
-				SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
-			}
-		}
-	}
-*/
 
 	// 시전 연장을 못해서 찾아야 할 아이템이 있다면
 	if(pclMsg->bExistentItem)
@@ -3706,33 +3595,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_INCREASESKILL(sPacketHeader* pPacket)
 					pclSE_Quest->IncServerEventQuestCondition( SERVEREVENT_TYPE_SKILLUP, totalskilllevel, siAmount );
 				}
 			}
-/*
-			TCHAR szName[MAX_PLAYER_NAME];
-			MStrCpy( szName, pclCM->CR[id]->GetName(), MAX_PLAYER_NAME );
-			
-			//KHY - 1205 - 유저레벨업 공지
-			if ( pclCM->CR[id]->pclCI->clBI.clGuildRank.IsGuildMember() == true ) //길드.
-			{
-				cltGuildInfo* pGuild = pclClient->pclGuildManager->GetGuildInfo(pclCM->CR[id]->pclCI->clBI.clGuildRank.GetGuildUnitIndex());
-				if ( pGuild )
-				{
-					cltGameMsgResponse_LevelUpNotice clinfo(szName, 0, totalskilllevel , pclMsg->uiSkillUnique , 1);
-					cltMsg clMsg(GAMEMSG_RESPONSE_LEVELUPNOTICE, sizeof(clinfo), (BYTE*)&clinfo);
-					pclClient->pclCM->SendAllGuildMemberMsg((sPacketHeader*)&clMsg,pGuild->siUnique);
-
-				}
-			}
-
-			if(pclCM->CR[id]->pclCI->clBI.siHomeVillage > 0 && pclCM->CR[id]->pclCI->clBI.siHomeVillage <= CUR_VILLAGE_LIMIT) //마을 
-			{
-
-				//KHY - 1205 - 유저레벨업 공지
-				cltGameMsgResponse_LevelUpNotice clinfo(szName, 0, totalskilllevel , pclMsg->uiSkillUnique , 2);
-				cltMsg clMsg(GAMEMSG_RESPONSE_LEVELUPNOTICE, sizeof(clinfo), (BYTE*)&clinfo);
-				pclClient->pclCM->SendAllPersonInVillageMsg((sPacketHeader*)&clMsg,pclCM->CR[id]->pclCI->clBI.siHomeVillage);
-
-			}
-*/
 		}
 	}
 
@@ -4341,21 +4203,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETMINISTER(sPacketHeader* pPacket)
 	if ( pclMsg->siResult == 1 )
 	{
 		// 자동이 아닌 수동으로 네잎클로버를 설정한다.
-/*		if(pclClient->IsCountrySwitch(Switch_FourLeaf))
-		{
-			//[진성] 군주 선출되면 현재 사용가능한 네잎크로버를 변경한다.
-			if( GRANK_KING == pclMsg->siMinister )
-			{
-				SI32 siCurFourLeafUnique = 0;
-				
-					 if( ITEMUNIQUE(2755) == siFourLeafUnique )	siCurFourLeafUnique = ITEMUNIQUE(2754);
-				else if( ITEMUNIQUE(2754) == siFourLeafUnique ) siCurFourLeafUnique = ITEMUNIQUE(2755);
-				else											siCurFourLeafUnique = ITEMUNIQUE(2754);	// 둘중 아무것도 아니면 하나 세팅.	
-				
-				sDBRequest_SetFourLeaf clMsg( siCurFourLeafUnique );
-				SendDBMsg( DBSELECT_SYSTEM, (sPacketHeader *)&clMsg);
-			}
-		}*/
 
 		cltSimpleRank pclrank ;
 		pclrank.Init();
@@ -4509,25 +4356,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PRIZE_GAMEEVENT(sPacketHeader* pPacket)
 		pclCM->CR[id]->pclCI->clBI.bGameEvent = pclMsg->bGameEvent ;
 		pclCM->CR[id]->pclCI->clBI.bWinPrizeEvent = pclMsg->bWinPrizeEvent ;
 
-/*		if ( pclCM->CR[id]->pclCI->clBI.bWinPrizeEvent == false ) return ; // 이벤트가 꽝이면 그냥 끝낸다.
-
-		SI32 itemunique , itemnum ;
-
-		pclGameEventManager->GetItemUniqueAndNumRamdomSelect(&itemunique,&itemnum);
-
-		cltItem clItem;
-		bool brareswitch = false;
-		if(pclItemManager->MakeRandItemUnique( itemunique, &clItem, 0, &brareswitch) == true)
-		{
-			clItem.SetItemNum(itemnum);
-
-			TCHAR buffer[256] = TEXT("") ;
-			sprintf(buffer, TEXT("이벤트 당첨으로 [%s] [%d]개를 받았습니다."),clItem.GetShortName(pclItemManager),itemnum);
-			SendPostOfficeItemToPerson((TCHAR*)pclCM->CR[id]->GetName(), &clItem, buffer);
-
-			pclLog->FilePrint(TEXT("Config\\BigItem.txt"), TEXT("독도 이벤트 당첨 : [%s] [%s] [%d]개"), 
-				pclCM->CR[id]->GetName(), clItem.GetShortName(pclItemManager), clItem.GetItemNum());
-		}*/
 	}
 }
 
@@ -4611,81 +4439,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SET_WEAPONSKILL(sPacketHeader* pPacket)
 
 void cltServer::DoMsg_DBMSG_RESPONSE_COUNTATTACK_INFO(sPacketHeader* pPacket)
 {
-/*	sDBResponse_CountAttack_Info* pclMsg = (sDBResponse_CountAttack_Info*)pPacket;
-
-	SI32 id = pclMsg->usCharID ;
-
-	SI32 giveitemunique = 0 ;
-	SI32 giveitemnum = 0 ;
-	cltItem clItem;
-
-	if(pclCM->IsValidID(id) == TRUE && pclCM->CR[id]->pclCI->GetPersonID() == pclMsg->siPersonID)
-	{
-		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
-		if ( pclchar == NULL ) return ;
-
-		if ( pclMsg->siResult >= 1 )
-		{
-			if ( pclMsg->siItemPos )
-			{
-				pclchar->pclCI->clCharItem.clItem[pclMsg->siItemPos].Set(&pclMsg->clitem);
-
-				if ( pclMsg->siFlagNum >= 50 && pclMsg->siBeforeNum < 50 )
-				{
-					giveitemunique = pclItemManager->FindUniqueFromName(TEXT("제왕의반지"));
-					giveitemnum = 1 ;
-				}
-				else if ( pclMsg->siFlagNum >= 40 && pclMsg->siBeforeNum < 40 )
-				{
-					giveitemunique = pclItemManager->FindUniqueFromName(TEXT("금괴"));
-					giveitemnum = 100 ;
-				}
-				else if ( pclMsg->siFlagNum >= 30 && pclMsg->siBeforeNum < 30 )
-				{
-					giveitemunique = pclItemManager->FindUniqueFromName(TEXT("소환수[진화]이용권"));
-					giveitemnum = 1 ;
-				}
-				else if ( pclMsg->siFlagNum >= 20 && pclMsg->siBeforeNum < 20 )
-				{
-					giveitemunique = pclItemManager->FindUniqueFromName(TEXT("말능력향상이용권"));
-					giveitemnum = 1 ;
-				}
-				else if ( pclMsg->siFlagNum >= 10 && pclMsg->siBeforeNum < 10 )
-				{
-					giveitemunique = pclItemManager->FindUniqueFromName(TEXT("순간이동[1일]정액권"));
-					giveitemnum = 1 ;
-				}
-				else if ( pclMsg->siFlagNum >= 1 && pclMsg->siBeforeNum < 1 )
-				{
-					giveitemunique = pclItemManager->FindUniqueFromName(TEXT("쌍화탕"));
-					giveitemnum = 10 ;
-				}
-
-				bool brareswitch = false;
-				if(pclItemManager->MakeRandItemUnique( giveitemunique, &clItem, 0, &brareswitch) == true)
-				{
-					clItem.SetItemNum(giveitemnum);
-
-					SI32 rtnvalue = 0;
-					if(pclchar->InputItem(pclItemManager, &clItem, INPUTITEMPERSON_OPTION_COUNTATTACK, &rtnvalue) == false)
-					{
-						SendLog_InventoryFull( pclchar->pclCI->GetPersonID(),giveitemunique,giveitemnum,
-							INPUTITEMPERSON_OPTION_COUNTATTACK);
-					}
-				}
-			}
-
-			clItem.Init();
-			clItem.siItemNum = giveitemnum ;
-			clItem.siUnique = giveitemunique ;
-
-			cltGameMsgResponse_CountAttack_Info clinfo(pclMsg->siFlagNum,&clItem,pclMsg->siItemPos,&pclMsg->clitem);
-			cltMsg clMsg(GAMEMSG_RESPONSE_COUNTATTACK_INFO, sizeof(clinfo), (BYTE*)&clinfo);
-			pclchar->SendNetMsg((sPacketHeader*)&clMsg);
-		}
-
-		pclchar->bCheckGameEvent = false ;
-	}*/
 }
 
 void cltServer::DoMsg_DBMSG_RESPONSE_SETGREETING(sPacketHeader* pPacket)
@@ -5767,25 +5520,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETATTEND( sPacketHeader* pPacket )
 	if ( pclinfo->siResult != 1 )
 	{
 		// 로그 찍기
-/*		if( pclClient->IsWhereServiceArea(ConstSwitch_NewLog) ) 
-		{
-			switch ( pclinfo->siType ) 
-			{
-				case ATTEND_EVENTTYPE_ATTENDANCE:
-				{
-					pclServer->SendLog_WriteLogToDB( LOGCOMMAND_TYPE_ATTEND, LOGCOMMAND_INDEX_ATTEND_FAIL, 0, pclchar, NULL,
-						0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL );
-				}
-				break;
-
-				case ATTEND_EVENTTYPE_SEASON2:
-				{
-					pclServer->SendLog_WriteLogToDB( LOGCOMMAND_TYPE_ATTEND, LOGCOMMAND_INDEX_ATTEND_REWARD_FAIL, 0, pclchar, NULL,
-						0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL );
-				}
-				break;
-			}
-		}*/
 		return;
 	}
 

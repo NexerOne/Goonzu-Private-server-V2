@@ -865,26 +865,6 @@ inline bool DrawTileImg( TSpr *pTileImg, SI16 PutSprOption, SI16 PutSprParam1, S
 						}
 					}
 
-					/*
-					for ( i = 0; i < RowNum; ++i )
-					{
-					for ( j = 0; j < ColumnNum; ++j )
-					{
-					if ( j < 1 )
-					{
-					GP.PutSpr( pTileImg,XPos + j * TileXSize, YPos + i * TileYSize, PutSprParam1 + 0 );
-					}
-					else if ( j >= ColumnNum - 1 )
-					{
-					GP.PutSpr( pTileImg,XPos + j * TileXSize, YPos + i * TileYSize, PutSprParam1 + 2 );
-					}
-					else
-					{
-					GP.PutSpr( pTileImg,XPos + j * TileXSize, YPos + i * TileYSize, PutSprParam1 + 1 );
-					}
-					}
-					}
-					*/
 				}
 				break;
 			case SPR_PUTSPRALPHAT:

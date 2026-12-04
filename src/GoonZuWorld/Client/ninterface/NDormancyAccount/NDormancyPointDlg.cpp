@@ -512,23 +512,6 @@ void CNDormancyPointDlg::RetMsgBox(bool bRetValue, SI16 siMsgIndex, BYTE *pData,
 			if(bRetValue)	//	 clicked ok
 			{
 				// 선택 유니크
-				/*SI32 siSelectedUnique = (SI32*)pData;
-
-				cltClient *pclclient = (cltClient *)pclClient;
-
-				CDormancySystem *pclDormancySystem = pclclient->pclDormancySystem;
-				if(NULL == pclDormancySystem)
-				{
-					return;
-				}
-
-				CDormancyPointRewardClient *pclDormancyClient = (CDormancyPointRewardClient *)pclDormancySystem->GetDormancyPointReward();
-				if(NULL == pclDormancyClient)
-				{
-					return;
-				}
-
-				pclDormancyClient->BuyPointItemRequest(siSelectedUnique);*/
 
 				////	보유 금액
 				//GMONEY siMyMoney	= pclClient->pclCM->CR[1]->pclCI->clIP.GetMoney();

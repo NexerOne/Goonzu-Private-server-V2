@@ -55,16 +55,6 @@ void cltBulletKindInfo::Init(SHORT stepwidth, SHORT chaseswitch, SHORT curveswit
 		MStrCpy(szLightFileName,pclDrawInfo->m_strLightFileName, MAX_BULLET_FILE_NAME_LENGTH );
 
 	// JAYCEE
-	/*
-	if(GP.LoadSpr(szFileName, &Spr) == FALSE)
-	{
-		MsgBox(TEXT("cltBulletKindInfo::Init()"), TEXT("fdad98j:%s"), szFileName);
-	}
-	if(_tcslen(szLightFileName) && GP.LoadSpr(szLightFileName, &LightSpr) == FALSE)
-	{
-		MsgBox(TEXT("cltBulletKindInfo::Init()"), TEXT("LightFile"), szLightFileName);
-	}
-	*/
 	 
 
 	Font=pclDrawInfo->m_StartFont;

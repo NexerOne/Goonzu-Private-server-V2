@@ -128,16 +128,6 @@ INT_PTR CALLBACK CServerOnStepNotifyDlg::ServerOnStepNotifyDlgProc( HWND hDlg, U
 			
 			m_hDlg = hDlg;
 
-			/*
-			HWND hStatic = GetDlgItem( hDlg, IDC_STATIC_LOADINGIMAGE );
-			if ( m_hLoadingImage != NULL )
-			{
-				if( SendMessage( hStatic, STM_SETIMAGE, IMAGE_BITMAP, (LPARAM) m_hLoadingImage ) == NULL )
-				{
-					int b = 0;
-				}
-			}
-			*/
 
 			m_hProgress = GetDlgItem ( hDlg, IDC_PROGRESS_STEP );
 
@@ -149,38 +139,6 @@ INT_PTR CALLBACK CServerOnStepNotifyDlg::ServerOnStepNotifyDlgProc( HWND hDlg, U
 			
 		}
 		return TRUE;
-	/*
-	case WM_PAINT:
-		{
-			HDC hdc;
-			PAINTSTRUCT ps;
-			
-			hdc = BeginPaint( hDlg, &ps);
-			
-			HDC mdc;
-			mdc = CreateCompatibleDC( hdc );
-			HBITMAP hOldBitmap = (HBITMAP)SelectObject( mdc, m_hLoadingImage );
-			BitBlt( hdc, 0, 0, 344, 207, mdc, 0, 0, SRCCOPY );
-			SelectObject( mdc, hOldBitmap );
-			DeleteDC( mdc );
-
-			EndPaint( hDlg, &ps);			
-		}
-		break;
-	*/
-	/*
-	case WM_CTLCOLORSTATIC:
-		{
-			if ( GetDlgItem( hDlg, IDC_STATIC_PROGRESS_PERCENT ) == (HWND)lParam )
-			{
-				HDC hdc = (HDC)wParam;
-				SetTextColor( hdc, COLOR_DIALOG_BLACK );
-				SetBkColor( hdc, COLOR_DIALOG_WHITEBLUE);
-				return (BOOL)m_hEditBrush;
-			}
-		}
-		break;
-	*/
 
 	case WM_COMMAND:
 		{
@@ -342,19 +300,6 @@ void CServerOnStepNotifyDlg::Set( SI32 Percent )
 
 	SendMessage( m_hProgress, PBM_SETPOS, Percent, 0 );
 
-/*	TCHAR Buffer[256 ] = TEXT("");
-	//TCHAR* pText = GetTxtFromMgr(2068);
-	if ( pclClient->siServiceArea == ConstServiceArea_Korea )
-		StringCchPrintf( Buffer, 256, TEXT("·ÎµùÁß - %d%%"), Percent );
-	else if( pclClient->siServiceArea == ConstServiceArea_China )
-		StringCchPrintf( Buffer, 256, TEXT("Now Loading... - %d%%"), Percent );
-	else
-		StringCchPrintf( Buffer, 256, TEXT("Now Loading... - %d%%"), Percent );
-
-	//sprintf( Buffer,pText, Percent );
-	//SetWindowText( GetDlgItem( m_hDlg, IDC_STATIC_PROGRESS_PERCENT ), Buffer );
-	SetWindowText( m_hDlg, Buffer );
-*/
 	return;
 }
 

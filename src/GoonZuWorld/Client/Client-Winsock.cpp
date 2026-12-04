@@ -328,16 +328,6 @@ void cltClient::FrontServerOperation(sPacketHeader *pPacket)
 				{
 					TCHAR* pText = GetTxtFromMgr(928);
 					
-					/*cyj 로그인실패해도 웹페이지 안뜨도록 수정
-					if(siServiceArea ==  ConstServiceArea_English) 
-					{
-						ShellExecute( NULL, NULL, TEXT("http://kunshu.jp"), NULL, NULL, SW_SHOWNORMAL );
-					}						
-					else
-					{						
-						ShellExecute( NULL, NULL, TEXT("http://kunshu.jp"), NULL, NULL, SW_SHOWNORMAL );
-					}
-					*/
 					
 					((CNLoginDlg*)m_pDialog[ NLOGIN_DLG ])->Show( pText );
 				}

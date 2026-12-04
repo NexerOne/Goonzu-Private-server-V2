@@ -294,44 +294,6 @@ void CNGuildMemberDlg::WarpToGuildMember()
 			StringCchPrintf(TEMP, 256, pText, m_InterfaceFactory.GetList(NGUILDMEMBER_LIST_MEMBER)->GetText(selectedIndex, 0));
 		}
 
-/*		if ( !pclchar->pclCI->clBI.bUseNoLimitTicketWarp &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.uiPoliceSwitch == false &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.uiAngelSwitch == false &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.bPCRoom == false &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.uiGRank != GRANK_KING  &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.uiGRank != GRANK_MINISTER1 &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.uiGRank != GRANK_MINISTER2 &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.uiGRank != GRANK_MINISTER3 &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.uiGRank != GRANK_MINISTER4 &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.uiGRank != GRANK_MINISTER5 &&
-			pclclient->pclCM->CR[1]->pclCI->clBI.uiGRank != GRANK_MINISTER6 &&
-			( pclclient->pclCM->CR[1]->pclCI->clBI.clBufInfo.IsHaveBuf(BUF_LOVEPOWER) &&  
-			pclclient->pclCM->CR[1]->pclCI->clBI.clBufInfo.IsHaveBuf(BUF_FRIENDSHIP) ) == false
-			) 
-		{
-			// 순간이동이용권을 보유하고 있는지 확인한다. 
-			SI32 itemunique = ITEMUNIQUE(24000) ;  // 순간이동이용권
-			SI32 pos = pclchar->pclCI->clCharItem.FindItemInv(itemunique);
-			if(pos < 0)
-			{
-				pTitle = GetTxtFromMgr(1413);
-				pText = GetTxtFromMgr(2460);
-				pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-
-				return ;
-			}
-			pText = GetTxtFromMgr(2461);
-			pTitle = GetTxtFromMgr(1418);
-			StringCchPrintf(TEMP, 256, pText, m_InterfaceFactory.GetList(NGUILDMEMBER_LIST_MEMBER)->GetText(selectedIndex, 0));
-		}
-		// 수정 - PCK (07.10.25) : 순간이동정액권 사용시에 메시지가 다르게 출력하도록 추가함.
-		else
-		{
-			pTitle = GetTxtFromMgr(3189);
-			pText = GetTxtFromMgr(3191);
-			StringCchPrintf(TEMP, 256, pText, m_InterfaceFactory.GetList(NGUILDMEMBER_LIST_MEMBER)->GetText(selectedIndex, 0));
-		}
-*/
 		// 감옥에서는 워프 불가 
 		if( pclchar->clInnerStatus.IsStatus(INNERSTATUS_PRISON))	
 		{

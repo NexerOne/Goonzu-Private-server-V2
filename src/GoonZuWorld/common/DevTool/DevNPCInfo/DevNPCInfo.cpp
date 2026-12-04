@@ -72,29 +72,4 @@ INT_PTR CALLBACK cltDevNPCInfo::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPA
 
 void cltDevNPCInfo::ShowInfo(HWND hDlg)
 {
-/*	TCHAR buffer[1024];
-	HWND hwnd = GetDlgItem(hDlg, IDC_EDIT_CHARINFO);
-
-	SI32 id = cltCharCommon::CharUniqueInfo[CharUnique];
-	if(id == 0)
-	{
-		_tcscpy(buffer, TEXT("NO PROPER CHAR\r\n"));
-	}
-	else
-	{
-
-		// 캐릭터의 정보를 텍스트로 정리해서 받는다.
-		pclCM->CR[id]->GetCharInfoText(buffer);
-
-	}
-	
-	TCHAR temp[1024];
-	sprintf(temp, TEXT("\r\n로딩타일바이트:[%d]\r\n"), pclClient->pclTileSet->siLoadedTileSetImageSize);
-	strcat(buffer, temp);
-	sprintf(temp, TEXT("로딩FieldObj:[%d]\r\n"), pclClient->pclFieldObjectSet->siLoadedSize);
-	strcat(buffer, temp);
-	
-
-	SetWindowText(hwnd, buffer);
-	*/
 }

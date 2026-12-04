@@ -148,16 +148,6 @@ void CNotifyGetItemDlg::SetText( TCHAR *Title, TCHAR *strPrintData, ... )
 	StringCchVPrintf( PrintMsg, MAX_PATH, strPrintData, ap );
 	va_end( ap );
 
-	/*
-	if ( WINVER >= 0x0400 )
-	{
-		m_pTextStatic->SetText( PrintMsg, DT_LEFT | DT_TOP | DT_WORDBREAK | DT_EDITCONTROL );
-	}
-	else
-	{
-		m_pTextStatic->SetText( PrintMsg, DT_LEFT | DT_TOP | DT_WORDBREAK );
-	}
-	*/
 	
 	m_pTextStatic->SetText( PrintMsg, DT_LEFT | DT_TOP | DT_WORDBREAK );
 

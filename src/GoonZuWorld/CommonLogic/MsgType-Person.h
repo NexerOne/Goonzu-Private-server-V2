@@ -1989,17 +1989,6 @@ public:
 	}
 };
 
-/*
-class cltGameMsgResponse_IshaveCushion
-{
-public:
-	bool		bHaveCushion;
-
-	cltGameMsgResponse_IshaveCushion(bool HaveCushion)
-	{
-		bHaveCushion = HaveCushion;
-	}
-};*/
 
 //***************************************************************************************************
 //

@@ -4,35 +4,6 @@
 #include "..\..\Common\CommonHeader.h"
 #include "..\..\Common\PartyMgr\PartyBaseInfo.h"
 
-/*
-// 파티 생성 요청
-class cltGameMsgRequest_Party_Create
-{
-public:	
-	TCHAR strPartyName[ MAX_PARTY_NAME_LENGTH ];
-
-	cltGameMsgRequest_Party_Create( TCHAR *PartyName )
-	{
-		strncpy( strPartyName, PartyName, MAX_PARTY_NAME_LENGTH - 1 );
-		strPartyName[ MAX_PARTY_NAME_LENGTH - 1 ] = '\0';
-	};	
-};
-
-// 파티 생성 응답( 몇번에 파티가 생성되었음을 알려줌 )
-class cltGameMsgResponse_Party_Create
-{
-public:
-	SI32 siPartyIndex;
-	TCHAR strPartyName[ MAX_PARTY_NAME_LENGTH ];
-
-	cltGameMsgResponse_Party_Create( SI32 PartyIndex, TCHAR *PartyName )
-	{
-		siPartyIndex = PartyIndex;
-		strncpy( strPartyName, PartyName, MAX_PARTY_NAME_LENGTH - 1 );
-		strPartyName[ MAX_PARTY_NAME_LENGTH - 1 ] = '\0';
-	}
-};
-*/
 
 class cltGameMsgRequest_Party_ChangeItemGetPattern
 {

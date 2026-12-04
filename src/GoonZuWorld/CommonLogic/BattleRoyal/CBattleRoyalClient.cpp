@@ -19,51 +19,10 @@ CBattleRoyalClient::CBattleRoyalClient(void)
 
 CBattleRoyalClient::~CBattleRoyalClient(void)
 {
-	/*if( NULL != m_pclGameMode )
-	{
-		delete m_pclGameMode;
-		m_pclGameMode = NULL;
-	}
-
-	if( NULL != m_pclReward )
-	{
-		delete m_pclReward;
-		m_pclReward = NULL;
-	}
-
-	if( NULL != m_pclStadium )
-	{
-		delete m_pclStadium;
-		m_pclStadium = NULL;
-	}*/
 }
 
 BOOL	CBattleRoyalClient::Create()
 {
-	/*if( NULL != m_pclGameMode)
-		return FALSE;
-	if( NULL != m_pclReward)
-		return FALSE;
-	if( NULL != m_pclStadium)
-		return FALSE;
-
-	m_pclGameMode = new CBattleRoyalGameMode();
-	if( NULL == m_pclGameMode)
-	{
-		return FALSE;
-	}
-
-	m_pclReward = new CBattleRoyalReward();
-	if( NULL == m_pclReward)
-	{
-		return FALSE;
-	}
-
-	m_pclStadium = new CBattleRoyalStadiumClient();
-	if( NULL == m_pclStadium)
-	{
-		return FALSE;
-	}*/
 	
 	return TRUE;
 }

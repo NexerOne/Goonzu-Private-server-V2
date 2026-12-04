@@ -127,28 +127,6 @@ void CNPeriodItemListDlg::Create()
 
 		GP.LoadSprFromFile(TEXT("GIMG\\BufImage.SPR"),&m_BuffImg);
 			
-		/*if(m_BuffImg.GetImageNum() > 0)
-		{
-			for (SI16 i = 0; i < m_BuffImg.GetImageNum(); i++) 
-			{
-				m_BuffImageStatic[i] = new CImageStatic(this);
-				if ( m_BuffImageStatic[i] == NULL)
-					continue;
-
-				m_BuffImageStatic[i]->Create(	NBUFFSTATUS_IMAGESTATIC_PREMIUM_0,TEXT("GIMG/BUFIMAGE.SPR"),
-												i,
-												false,
-												0,
-												0,
-												0,
-												m_BuffImg.GetXSize(),
-												m_BuffImg.GetYSize(),
-												m_BuffImg.GetXSize(),
-												m_BuffImg.GetYSize());
-
-				m_BuffImageStatic[i]->Show(false);
-			}
-		}*/
 
 		SetPeriodItemList();		
 		ShowPeriodItemList();		

@@ -320,22 +320,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_REGISTMASTER(cltMsg* pclMsg, SI32 id)
 {
 	cltGameMsgRequest_RegistMaster* pclinfo = (cltGameMsgRequest_RegistMaster*)pclMsg->cData;
 	
-/*	// 기술이 유효한지 확인한다. 
-	if(pclinfo->siSkillUnique < 0 || pclinfo->siSkillUnique >= MAX_SKILL_NUMBER)return ;
-
-	// 이미 등록되어 있는지 확인한다. 
-	if(pclMasterManager->IsRegisterd(id, pclinfo->siSkillUnique) == true)
-	{
-		pclMasterManager->Unregist(id, pclinfo->siSkillUnique);
-	}
-	else
-	{
-		if(pclMasterManager->Regist(id, pclinfo->siSkillUnique) == true)
-		{
-
-		}
-	}
-*/
 }
 
 // 장인 명단 요청. 
@@ -399,41 +383,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_DELASK(cltMsg* pclMsg, SI32 id)
 // 질문 리스트 요청 
 void cltServer::DoMsg_GAMEMSG_REQUEST_ASKLIST(cltMsg* pclMsg, SI32 id)
 {
-/*	SI32 i;
-	cltGameMsgResponse_AskList clinfo;
-	SI32 index = 0;
-
-	for(i = 0;i < MAX_ASK_NUMBER;i++)
-	{
-		if(pclAskManager->clUnit[i].siCharUnique == 0)continue;
-
-		SI32 askid = pclCM->GetIDFromCharUnique(pclAskManager->clUnit[i].siCharUnique);
-		if(askid)
-		{
-			const TCHAR* pname = pclCM->CR[askid]->GetName();
-			if(pname)
-			{
-				cltGameMsgResponse_AskListUnit clunit(pclAskManager->clUnit[i].siCharUnique, pclAskManager->clUnit[i].siPersonID, (TCHAR*)pname, pclAskManager->clUnit[i].szAskText);
-				clinfo.clList[index].Set(&clunit);
-				index++;
-				if(index >= MAX_RESPONSE_ASK_LIST)
-				{
-					cltMsg clMsg(GAMEMSG_RESPONSE_ASKLIST, sizeof(clinfo), (BYTE*)&clinfo);
-					pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-					index	= 0;
-					clinfo.Init();
-				}
-			}
-			
-		}
-	}
-
-	if(index)
-	{
-		cltMsg clMsg(GAMEMSG_RESPONSE_ASKLIST, sizeof(clinfo), (BYTE*)&clinfo);
-		pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-	}
-	*/
 
 }
 
@@ -1811,45 +1760,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_WHISPERCHAT_OUT(cltMsg* pclMsg, SI32 id)
 // 운영자가 사용자의 로그를 요청한다.
 void cltServer::DoMsg_GAMEMSG_REQUEST_PERSONAL_LOG(cltMsg* pclMsg, SI32 id)
 {
-	/*
-	cltGameMsgRequest_Personal_Log* pclinfo = (cltGameMsgRequest_Personal_Log*)pclMsg->cData;
-
-	if ( id <= 0 ) return ;
-	if ( pclCM->CR[id]->GetGameMasterLevel() < BASIC_GAMEMASTER_LEVEL + 1 ) return ;
-	
-	if ( pclinfo->siLogType < 0 ) return ;
-
-	if ( _tcslen(pclinfo->szServerName) <= 0 || _tcslen(pclinfo->szServerName) > MAX_DBLOG_SIZE_SERVERNAME )
-		return ;
-	if ( _tcslen(pclinfo->szPersonName) <= 0 || _tcslen(pclinfo->szPersonName) > MAX_PLAYER_NAME )
-		return ;
-	if ( _tcslen(pclinfo->szDate) <= 0 || _tcslen(pclinfo->szDate) > MAX_DBLOG_SIZE_DATE )
-		return ;
-	if ( _tcslen(pclinfo->szStartTime) <= 0 || _tcslen(pclinfo->szStartTime) > MAX_DBLOG_SIZE_DATE )
-		return ;
-	if ( _tcslen(pclinfo->szEndTime) <= 0 || _tcslen(pclinfo->szEndTime) > MAX_DBLOG_SIZE_DATE )
-		return ;
-
-	TCHAR startdate[MAX_DBLOG_SIZE_DATE] = TEXT("");
-	TCHAR starttime[MAX_DBLOG_SIZE_DATE] = TEXT("") ;
-	TCHAR enddate[MAX_DBLOG_SIZE_DATE] = TEXT("") ;
-	TCHAR endtime[MAX_DBLOG_SIZE_DATE] = TEXT("") ;
-
-	StringCchCopy(startdate, MAX_DBLOG_SIZE_DATE,pclinfo->szDate);
-	StringCchCopy(enddate, MAX_DBLOG_SIZE_DATE,pclinfo->szDate);
-
-	StringCchCat(startdate, MAX_DBLOG_SIZE_DATE, TEXT(" "));
-	StringCchCat(startdate, MAX_DBLOG_SIZE_DATE, pclinfo->szStartTime);
-
-	StringCchCat(enddate, MAX_DBLOG_SIZE_DATE, TEXT(" "));
-	StringCchCat(enddate, MAX_DBLOG_SIZE_DATE, pclinfo->szEndTime);
-
-	if ( _tcslen(startdate) > MAX_DBLOG_SIZE_DATE || _tcslen(enddate) > MAX_DBLOG_SIZE_DATE )
-		return ;
-
-	sDBRequest_Personal_Log clMsg(id,pclinfo->siLogType,pclinfo->szServerName,pclinfo->szPersonName,pclinfo->siItemUnique,startdate,enddate);
-	pclLogDBProcess->SendMsg((sPacketHeader *)&clMsg);
-	*/
 
 	return ;
 }

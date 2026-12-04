@@ -1,4 +1,4 @@
-#include "RememberWindowPosMgr.h"
+﻿#include "RememberWindowPosMgr.h"
 #include "RememberWindowPosObj.h"
 #include "..\..\..\Common\SMLib\LibList\LibList.h"
 
@@ -82,45 +82,6 @@ void CRememberWindowPosMgr::ReadWindowPosData()
 
 void CRememberWindowPosMgr::WriteWindowPosData()
 {
-	/*
-	HWND hDesktopWnd = GetDesktopWindow();
-
-	RECT DesktopRect;
-	GetWindowRect( hDesktopWnd, &DesktopRect );
-
-	m_siDesktopRight = DesktopRect.right;
-	m_siDesktopBottom = DesktopRect.bottom;
-
-	FILE *fp = _tfopen( TEXT("Config/WindowPos.dat"), TEXT("wt") );
-
-	if ( fp == NULL )
-	{
-		return;
-	}
-
-	UI32 uiWindowKind;
-	SI32 siLeftPos;
-	SI32 siTopPos;
-
-	SI32 siRightPos;
-	SI32 siBottomPos;
-
-	_ftprintf( fp, TEXT("%d %d %d\n"), SCRIPT_VERSION, m_siDesktopRight, m_siDesktopBottom );
-
-	CRememberWindowPosObj *pTemp = (CRememberWindowPosObj *)GetExistList()->GetFirst();
-
-	while( pTemp )
-	{
-		pTemp->GetRememberWindowPosData( &uiWindowKind, &siLeftPos, &siTopPos, &siRightPos, &siBottomPos );
-
-		_ftprintf( fp, TEXT("%u %d %d %d %d\n"), uiWindowKind, siLeftPos, siTopPos, siRightPos, siBottomPos );
-		pTemp = (CRememberWindowPosObj *)pTemp->GetNext();
-	}
-
-	fclose( fp );
-
-	return;
-	*/
 }
 
 bool CRememberWindowPosMgr::IsExist( UI32 uiWindowKind )

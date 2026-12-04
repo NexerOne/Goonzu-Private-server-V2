@@ -16,34 +16,6 @@
 // 구현방법 : 아래 소스를 복사하여 ClassName과 Type을 대체하여 사용
 //
 //=================================================================================================
-/*
-
-//-------------------------------------------------------------------------------------------------
-// Hash Functor
-//-------------------------------------------------------------------------------------------------
-class ClassName
-{
-public:
-	inline static unsigned int KeyToHashIndex(const Type& key, unsigned int uiHashSize)
-	{
-		return key % uiHashSize;
-	}
-};
-
-
-//-------------------------------------------------------------------------------------------------
-// Equals Functor
-//-------------------------------------------------------------------------------------------------
-class ClassName
-{
-public:
-	inline static bool Equals(const Type& a, const Type& b)
-	{
-		return a == b;
-	}
-};
-
-*/
 
 //=================================================================================================
 //
@@ -53,49 +25,10 @@ public:
 // 구현 방법 : 아래 소스를 복사하여 ClassName과 KeyType, DataType을 대체하여 사용
 //
 //=================================================================================================
-/*
-
-class ClassName
-{
-public:
-	static inline void SetData(KeyType& destKey, DataType& destData, const KeyType& srcKey, const DataType& srcData) 
-	{
-		destKey = srcKey;
-		destData = srcData;
-	}
-
-	static inline void DeleteData(KeyType& key, DataType& data)
-	{
-	}
-};
-
-*/
 
 //-------------------------------------------------------------------------------------------------
 // PairDataSetter 구현 예
 //-------------------------------------------------------------------------------------------------
-/*
-
-class MyDataSetter
-{
-public:
-	static inline void SetData(char*& destKey, int& destData, char*& srcKey, int& srcData) 
-	{
-		size_t size = strlen(key) + 1;
-		char* pcString = NkAlloc(char, size);
-        memcpy(pcString, key, size);
-		
-		destKey = pcString;
-		destData = data;
-	}
-
-	static inline void DeleteData(char*& key, int& data) 
-	{
-		NkFree( key );
-	};
-};
-
-*/
 
 //-------------------------------------------------------------------------------------------------
 // NkHashMapNode

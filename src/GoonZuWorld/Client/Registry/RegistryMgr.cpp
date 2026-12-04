@@ -157,33 +157,6 @@ UI32 CRegistryMgr::GetVersion()
 		GetRegReadInt( TEXT("VERSION"), &m_uiVersion );
 
 
-		/*
-		//--------------------------------------------------------
-		//-- 패치 프로그램 바꾸는 것 처리 ( 게임 클라이언트에서 처리함 )
-		//if ( m_uiVersion > CHANGE_PATCH_VERSION )			// 버전이 CHANGE_PATCH_VERSION 보다 낮다면 게임에서 Patch1.exe 를 Patch.exe 로 바꿔줌.
-		//{
-			WIN32_FIND_DATA	wfd;
-
-			HANDLE hSrch = FindFirstFile( TEXT("GoonZuRun1.exe"), &wfd );
-
-			if ( hSrch != INVALID_HANDLE_VALUE )
-			{
-				if ( DeleteFile(  TEXT("Patch.exe") ) == TRUE )
-				{
-					rename( TEXT("GoonZuRun1.exe"), TEXT("Patch.exe") );
-					CopyFile( TEXT("Patch.exe"), TEXT("GoonZuRun.exe"), FALSE );
-				}
-				else
-				{
-					DeleteFile(  TEXT("GoonZuRun.exe") );
-					rename( TEXT("GoonZuRun1.exe"), TEXT("GoonZuRun.exe") );
-				}
-				
-				FindClose( hSrch );
-			}
-		//}
-		//--------------------------------------------------------
-		*/
 		
 	}
 

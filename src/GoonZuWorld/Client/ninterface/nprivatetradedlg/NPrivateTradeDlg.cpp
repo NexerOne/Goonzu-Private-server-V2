@@ -498,26 +498,6 @@ void CALLBACK CNPrivateTradeDlg::NPrivateTradeDlgProc(UINT nEvent, int nControlI
 
 	case NPRIVATETRADE_BUTTON7: //부동산 탭
 		{
-			/*cyj 시전거래는 삭제
-			switch( nEvent )
-			{
-			case EVENT_BUTTON_CLICKED:
-				{
-					if(NTradetabDlg4->IsShow())
-						break;
-					if(NTradetabDlg1->IsShow())
-						NTradetabDlg1->Hide();
-					if(NTradetabDlg2->IsShow())
-						NTradetabDlg2->Hide();
-					if(NTradetabDlg3->IsShow())
-						NTradetabDlg3->Hide();
-				
-
-					NTradetabDlg4->Show();
-				}
-				break;
-			}
-			*/
 		}break;
 	
 	case NPRIVATETRADE_BUTTON8: //선택 지우기
@@ -1958,18 +1938,6 @@ void CNPrivateTradeDlg::PrivateTradeEnd( SI32 siResult,
 
 		//cltHorse* pclhorse = pclClient->pclCM->CR[1]->pclCI->clHorseInfo.GetCurrentShowHorse();
 //KHY - 1025 - 일반 거래시 말에서 내리는 문제 해결.
-/*		if ( HorseIndex != -1 )
-		{
-			// 말에서 내린 다음에, 초기화 해줌 ( 캐릭터 조합에서 에러가 날 수 있으므로... )
-			//pclClient->pclCM->CR[1]->UnrideHorse();
-			//pclhorse->Init();
-			pclClient->pclCM->CR[1]->DeleteSlave();
-			
-			// 말 재 셑팅
-			pclhorse->Set( pclHorse );
-		}
-		else
-*/
 		// by LEEKH - 말은 업데이트 정보가 보내지므로 처리를 하지 않는다.
 /*		{
 			// 말 재 셑팅

@@ -2371,35 +2371,6 @@ void cltCharServer::CharServerAction_PC()
 
 		DWORD autorecoverlifeclock = 50000 ;
 		DWORD autorecovermanaclock = 50000 ;
-		/*
-		switch ( itemtype )
-		{
-
-		case ITEMTYPE_SPEAR:
-			{
-				skilllevel = pclCI->clCharSkill.GetTotalSkillLevel(SKILL_SPEAR_INCRECMANA, 0, 0, pclitemlist);
-				if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-				{
-					// SJY DEBUG
-					SI32 rate = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW3,skilllevel);
-					autorecovermanaclock = autorecovermanaclock -  rate * 1000 ;
-				}
-			}
-			break;
-
-		case ITEMTYPE_AXE:
-			{
-				skilllevel = pclCI->clCharSkill.GetTotalSkillLevel(SKILL_AXE_INCRECLIFE, 0, 0, pclitemlist);
-				if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-				{
-					// SJY DEBUG
-					SI32 rate = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW3,skilllevel);
-					autorecoverlifeclock = autorecoverlifeclock -  rate * 1000 ;
-				}
-			}
-			break;
-		}
-		*/
 
 			// 버프 마법에 의한 마나 회복속도 증가
 			if ( IsPC(GetCharUnique()) )
@@ -2817,19 +2788,6 @@ void cltCharServer::CharServerAction_PC()
 							sDBRequest_Marry_Love_Set clMsg( pclCI->GetPersonID(), pclMarriage->GetUseHourVary(), pclMarriage->GetLimitHourVary(), pclMarriage->GetLoveLevel() );
 							pclClient->SendDBMsg( DBSELECT_BASE, (sPacketHeader *)&clMsg );
 
-							/*
-							// 배우자 캐릭터
-							SI32			siMateCharID	= pclClient->pclCM->GetIDFromPersonID( pclMarriage->GetMatePersonID() );
-							cltCharServer*	pclMateChar		= pclClient->pclCM->GetCharServer( siMateCharID );
-							if ( (pclMateChar) && (pclMateChar->IsMarried()) )
-							{
-								pclMateChar->pclMarriage->SetLimitDateVary( siNowDateVary + 1 );
-								pclMarriage->SetLoveLevel( siCalcLoveLevel );
-
-								sDBRequest_Marry_Love_Set clMsg( pclCI->GetPersonID(), pclMateChar->pclMarriage->GetUseDateVary(), pclMarriage->GetLimitDateVary(), pclMateChar->pclMarriage->GetLoveLevel() );
-								pclClient->SendDBMsg( DBSELECT_BASE, (sPacketHeader *)&clMsg );
-							}
-							*/
 						}
 					}	// if ( (MARRIAGE_LOVE_LEVEL_01 < siNowLoveLevel) && (0 < pclMarriage->GetLimitDateVary()) )
 				}
@@ -3013,21 +2971,6 @@ void cltCharServer::CharServerAction_PC()
 				}
 
 				// 변신 100% 이펙트 정보를 보낸다.
-				/*if( clTransFormInfo.bTransFormMode == true )
-				{
-					SI32 siTransFormSyc = (SI32)clTransFormInfo.GetSynchroTransForm(clTransFormInfo.uiNowTransFormKind);
-
-					if(siTransFormSyc >=100)
-					{
-						//clTransFormInfo.bTransForm100Effect  = true;
-
-						cltCharChangeStatusInfo clchangeinfo(CHANGETYPE_TRANSFORM100EFFECT, true, siReservedTopSkillUnique);
-						cltGameMsgResponse_StatusInfo clinfo(GetID(), &clchangeinfo);
-						cltMsg clMsg(GAMEMSG_RESPONSE_CHANGESTATUSINFO, sizeof(clinfo), (BYTE*)&clinfo);
-						SendNeighbourMsg(&clMsg, true);					
-					}
-				}
-				*/
 					if(TABS(pclClient->GetFrame() - uiLevelInfoUpdateFrame) >= 12000)	// 5분.
 					{
 						uiLevelInfoUpdateFrame = pclClient->GetFrame();
@@ -3591,126 +3534,6 @@ void cltCharServer::CharServerAction_PC()
 		bMakeItemSwitch = true ;
 	}
 
-	/*cyj 박대박게임 삭제
-	// 박대박 게임
-	if( bRouletteStart )
-	{
-		if(TABS(pclClient->CurrentClock - dwRouletteStartClock) > (int)dwRouletteDelayClock)
-		{
-			SI32 TicketPos = -1;
-			SI32 TicketNum = 0;
-
-			TicketPos = pclCI->clCharItem.GetItemPos(8200);
-			TicketNum = pclCI->clCharItem.GetItemNum(8200);
-
-			if(TicketNum >= m_siBettingCount && TicketPos >= 0)
-			{
-				// 흥부박을 소비한다.
-				//////////////////////////////////////////////////////////////////////////
-				cltItem clItem;
-				clItem.Init();
-				clItem.siUnique = 8200;
-				clItem.siItemNum = m_siBettingCount;
-
-				SI32 FromPersonID = pclCI->GetPersonID();
-
-				cltServer* pclserver = (cltServer*)pclClient;
-				sDBRequest_UseItem clMsg( GetID(), FromPersonID, TicketPos, &clItem ,USEITEM_REASON_ROULLET);
-				pclserver->SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
-				//////////////////////////////////////////////////////////////////////////
-
-				CheckRoulette();
-
-				bool bLotto = false;
-				bLotto = CheckLottoRoulette();
-
-				SI16 siResult = 0;
-				SI16 siNumber = 0;
-
-				SI32 ItemUnique = 8200;	// 흥부박
-
-				if( bLotto )
-				{
-					siNumber = 100;
-					GiveItem(ItemUnique, siNumber, INPUTITEMPERSON_OPTION_ROULETTEGAME,0);
-					siResult = 2;
-
-					cltCharServer* pclchar = (cltCharServer*)pclCM->CR[GetID()];
-					cltServer* pclserver = (cltServer*)pclClient;
-
-					cltItem clItem;
-					// 캐쉬템을 준다
-					SI32 itemunique = pclClient->pclItemManager->GetRandBigWarItem();
-					//SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(itemunique);
-					if(itemunique > 0)
-					{
-						//clItem.Set(& pclClient->pclItemManager->pclItemInfo[ref]->clItem);
-						bool RareSwitch = false;
-						if ( pclClient->pclItemManager->MakeRandItemUnique( ItemUnique, &clItem, 0, &RareSwitch,
-							0,0,0,0,0,14 ) )
-						{
-							SI32 rtnvalue = 0;
-							if(pclchar->InputItem(pclClient->pclItemManager, &clItem, INPUTITEMPERSON_OPTION_ROULETTEGAME, &rtnvalue) == false)
-							{
-								// 인벤에 빈자리가 없어서 추가할 수 없다. 
-								if(rtnvalue == CANADDINV_FAIL_FULL)
-								{
-									pclserver->SendServerResponseMsg( 0, SRVAL_ADDINV_FAIL_FULL,  clItem.siUnique, 0, pclchar->GetCharUnique());
-								}
-
-								pclClient->pclLog->FilePrint(TEXT("Config\\RouletteGame.Txt"), TEXT("Lotto User : [%s] / BettingCount : [%d]  / UserGet : [%d]"), pclCM->CR[GetID()]->GetName(), m_siBettingCount, siNumber);
-							}	
-						}
-					}
-				}
-				else 
-				{
-					if( m_siResultCount > 0 )
-					{
-						siNumber = m_siResultCount*3;
-						GiveItem(ItemUnique, siNumber, INPUTITEMPERSON_OPTION_ROULETTEGAME,0);
-						siResult = 1;
-
-						pclClient->pclLog->FilePrint(TEXT("Config\\RouletteGame.Txt"), TEXT("Normal User : [%s] / BettingCount : [%d] / UserGet : [%d]"), pclCM->CR[GetID()]->GetName(), m_siBettingCount, siNumber);
-					}
-					else
-					{
-						pclClient->pclLog->FilePrint(TEXT("Config\\RouletteGame.Txt"), TEXT("Normal User : [%s] / BettingCount : [%d] / UserGet : [%d]"), pclCM->CR[GetID()]->GetName(), m_siBettingCount, siNumber);
-					}
-				}
-
-				cltGameMsgResponse_RouletteGame_Result clinfo(m_siRandomValue, siResult, siNumber);
-				cltMsg clMsg2(GAMEMSG_RESPONSE_ROULETTEGAME_RESULT, sizeof(clinfo), (BYTE*)&clinfo);
-				SendNetMsg((sPacketHeader*)&clMsg2);
-			}
-
-			bRouletteStart = false;
-
-			m_siBettingCount = 0;
-			m_siResultCount = 0;
-			dwRouletteStartClock = 0;
-			dwRouletteDelayClock = 0;
-			SI32 x = 0, y = 0;
-			for( y = 0 ; y< 5; ++y )
-			{
-				m_siRandomValue[y] = 0;	// 선택될 랜덤값 0
-
-				for( x = 0; x < 5; ++x )
-				{
-					m_stRouletteTable[y][x].m_bUserSelect = false;
-					m_stRouletteTable[y][x].m_bCpuSelect  = false;
-					m_stRouletteTable[y][x].m_bResult     = false;
-
-					m_stRouletteTable[y][x].m_siX = 0;
-					m_stRouletteTable[y][x].m_siY = 0;
-					m_stRouletteTable[y][x].m_siValue = y*5 + (x + 1);
-				}
-			}
-
-		}
-
-	}
-	*/
 }
 
 
@@ -5987,46 +5810,6 @@ void cltCharServer::LevelUpAction()
 
 
 		// 일본 이벤트 종료로 인한 코드 제거 - by LEEKH 2007.10.04
-		/*if( pclClient->IsWhereServiceArea( ConstSwitch_LevelUpAction ) )
-		{
-			//KHY - 0807 - 이벤트 발생 시간 조절.
-			setLevUpActionStartTime(2007,8,8,16);
-			setLevUpActionEndTime(2007,8,16,11);
-
-			_SYSTEMTIME sysNowtime;
-			GetLocalTime( &sysNowtime );
-
-			UI32 uNowtime = pclserver->GetMinuteFromsTime(sysNowtime);
-			UI32 uStarttime = pclserver->GetMinuteFromsTime(sTimeLevelUpActionStartTime);
-			UI32 uEndtime = pclserver->GetMinuteFromsTime(sTimeLevelUpActionEndTime);
-
-
-			if((uNowtime >= uStarttime)&&(uNowtime<=uEndtime))
-			{
-				// 레벨업에 따른 보상을 준다. - 아이템
-				SI32 siItemUnique[MAX_LEVELUP_REWARD_ITEM];
-				SI32 siItemNum[MAX_LEVELUP_REWARD_ITEM];
-
-				if(pclCI->clIP.GetLevelUpRewardItem(pclCI->clIP.GetLevel(), siItemUnique, siItemNum))
-				{
-					for(int i=0; i<MAX_LEVELUP_REWARD_ITEM; i++)
-					{
-						if(siItemUnique[i] <= 0)			continue;
-						if(siItemNum[i] <= 0)				continue;
-
-						SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(siItemUnique[i]);
-						if(ref > 0)
-						{
-							UI16 usedate = pclClient->pclItemManager->pclItemInfo[ref]->clItem.uiDateUseDay;				
-							if(GiveItem(siItemUnique[i], siItemNum[i], INPUTITEMPERSON_OPTION_LEVELUP_REWARD , usedate) == false)
-							{
-								// 공간이 없어서 아이템을 지급하지 못함.
-							}
-						}
-					}
-				}
-			}
-		}*/
 
 			// 고스톱, 포커 이벤트 - 기간설정
 			if (pclClient->IsCountrySwitch(Switch_GoStopPokerEvent) )
@@ -6451,65 +6234,6 @@ bool cltCharServer::IncreaseFameExp(SI32 exp, SI32 reason)
 			cltMsg clMsg(GAMEMSG_RESPONSE_LEVELUP, sizeof(clinfo), (BYTE*)&clinfo);
 			SendNeighbourMsg(&clMsg, true);
 
-			/*
-			SI32 itemunique = 0;
-			if(pclCI->clIP.siFameLevel == 10)
-			{
-				itemunique	= 13095;	// 군주프렌즈모자. 
-				pclserver->pclStatisticsManager->clDailyStatistics.siFameLevel10Num++;
-			}
-			else if(pclCI->clIP.siFameLevel == 20)
-			{
-				itemunique	= 18100;	// 빨간망토. 
-				pclserver->pclStatisticsManager->clDailyStatistics.siFameLevel20Num++;
-			}
-			else if(pclCI->clIP.siFameLevel == 30)
-			{
-				itemunique	= 13098;		// 엠씨스퀘어모자
-				pclserver->pclStatisticsManager->clDailyStatistics.siFameLevel30Num++;
-			}
-			else if(pclCI->clIP.siFameLevel == 40)
-			{
-				itemunique	= 9400;		// 포도대장복
-				pclserver->pclStatisticsManager->clDailyStatistics.siFameLevel40Num++;
-			}
-
-			if(itemunique)
-			{
-				cltItem clitem;
-				SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(itemunique);
-				if(ref >= 0)
-				{
-					if(pclClient->pclItemManager->pclItemInfo[ref])
-					{
-						clitem.Set(&pclClient->pclItemManager->pclItemInfo[ref]->clItem);
-						clitem.siItemNum = 1;
-
-						//인벤에 넣어본다. 
-						SI32 rtnvalue = 0;
-						if(InputItem(pclClient->pclItemManager, &clitem, INPUTITEMPERSON_OPTION_FAMELEVEL, &rtnvalue) == false)
-						{
-							// 실패하면 역참으로 보낸다. 
-							TCHAR buffer[256];
-							TCHAR* pText = GetTxtFromMgr(531);
-							TCHAR grade[128]= TEXT(" ") ;
-							sprintf(grade,TEXT("%d"),pclCI->clIP.siFameLevel);
-
-							Nsprintf(Nbuffer,pText,TEXT("grade"), grade   ,TEXT("item"),  clitem.GetShortName(pclClient->pclItemManager)  ,NULL);
-							//sprintf(buffer, pText, pclCI->clIP.siFameLevel, clitem.GetShortName(pclClient->pclItemManager));
-							pclserver->SendPostOfficeItemToPerson((TCHAR*)GetName(), &clitem, buffer);
-						}
-
-					}
-				}
-
-				if(clitem.siUnique)
-				{
-					cltGameMsgResponse_FameLevelReward clinfo((TCHAR*)GetName(), pclCI->clIP.siFameLevel, &clitem);
-					cltMsg clMsg(GAMEMSG_RESPONSE_FAMELEVELREWARD, sizeof(clinfo), (BYTE*)&clinfo);
-					pclCM->SendAllPersonMsg((sPacketHeader*)&clMsg);
-				}
-			}*/
 
 				return true;
 		}
@@ -6734,41 +6458,6 @@ void cltCharServer::CalcPlayTime()
 	}
 
 	// 피로방지- 여기서는 uiTiredState 의 상태변경을 다루지 않고,  CharServer_Action 의 CHAR_UPDATETIMER_TIREDSYSTEM_TIME_LIMIT 부분에서 다룬다.
-	/*
-	if( true == bTiredSystem )
-	{
-		if( dwPlayingTime > 60 * 60 * 3 && dwPlayingTime <= 60 * 60 * 5)
-		{
-			// 변경 되었을경우 클라이언트로 보냄
-			if ( uiTiredState != TIRED_STATUS_LITTLE_TIRED )
-			{
-				cltMsg clMsg( GAMEMSG_RESPONSE_TIRED_STATUS , TIRED_STATUS_LITTLE_TIRED );
-				SendNetMsg((sPacketHeader*)&clMsg);
-				// 정상 수치의 반만 받는다.
-				uiTiredState = TIRED_STATUS_LITTLE_TIRED;
-			}
-		}
-		else if( dwPlayingTime > 60 * 60 * 5 )
-		{
-			if ( uiTiredState != TIRED_STATUS_MUCH_TIRED )
-			{
-				cltMsg clMsg( GAMEMSG_RESPONSE_TIRED_STATUS , TIRED_STATUS_MUCH_TIRED );
-				SendNetMsg((sPacketHeader*)&clMsg);
-				// 아무것도 받지 못 한다.
-				uiTiredState = TIRED_STATUS_MUCH_TIRED;
-			}
-		}
-		else
-		{
-			if ( uiTiredState != TIRED_STATUS_NORMAL )
-			{
-				cltMsg clMsg( GAMEMSG_RESPONSE_TIRED_STATUS , TIRED_STATUS_NORMAL );
-				SendNetMsg((sPacketHeader*)&clMsg);
-				uiTiredState = TIRED_STATUS_NORMAL;
-			}
-		}
-	}
-	*/
 	// 광명 (마을 있는 사람에 대해서 플레이 시간을 구한다)
 	if( pclCI->clBI.siHomeVillage > 0 && pclCI->clBI.siHomeVillage <= CUR_VILLAGE_LIMIT)
 		pclCI->clBI.clVillageScoreInfo.siPlayTime += playsecond;
@@ -6976,25 +6665,6 @@ void cltCharServer::SubSendClientCrystalDurability(SI16 ActiveItem)
 // 변경된 결정체 내구도 정보를 Client로 보낸다.
 void cltCharServer::SendClientCrystalDurability( )
 {
-	/*for(SI16 pos = 0; pos <PERSONITEM_INV0 ; pos++)
-	{
-		switch(pos)
-		{
-		case PERSONITEM_HELMET :
-		case PERSONITEM_ARMOUR :
-		case PERSONITEM_NECK :
-		case PERSONITEM_RING1 :
-		case PERSONITEM_RING2 :
-		case PERSONITEM_BELT :
-		case PERSONITEM_SHOES :
-		case PERSONITEM_MANTLE :
-		case PERSONITEM_HAT :
-		case PERSONITEM_DRESS :
-			SubSendClientCrystalDurability(pos);
-			break;
-		}		
-	}
-	*/
 		SubSendClientCrystalDurability(PERSONITEM_HELMET);
 	SubSendClientCrystalDurability(PERSONITEM_ARMOUR);
 	SubSendClientCrystalDurability(PERSONITEM_BELT);

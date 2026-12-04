@@ -16,7 +16,6 @@
 #include "../Interface/PersonalInfo/PersonalInfo.h"
 #include "../Interface/RecommendPersonDlg/RecommendPersonDlg.h"
 #include "../Interface/SiegeWinDlg/SiegeWinDlg.h"
-#include "../Interface/RareItemDlg/RareItemDlg.h"
 #include "../NInterface/NRareItemDlg/NRareItemDlg.h"
 #include "../Interface/MakeItemDlg/MakeItemDlg.h"
 #include "../NInterface/NMakeItemDlg/NMakeItemDlg.h"
@@ -62,7 +61,6 @@
 #include "Char/CharClient/CharJim/CharJim.h"
 
 #include "Father/Father.h"
-#include "School/School.h"
 #include "Smoke/Smoke.h"
 
 #include "DBMsg-Person.h"
@@ -71,7 +69,6 @@
 #include "../CommonLogic/MagicMgr/MagicMgr.h"
 #include "../CommonLogic/MagicMgr/MagicAttribute/MagicAttribute.h"
 
-#include "../common/HintDlg/HintDlg.h"
 #include "../Common/Quest/NamingQuest.h"
 #include "Char\CharManager\CharManager.h"
 #include "../Client/NInterface/NTeacherDlg/TeacherDlg.h"
@@ -284,19 +281,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_SETSHOWPUCHIKOMI(cltMsg* pclMsg, SI32 id)
 
 }
 
-/*
-// 학교 사용자 수를 통보 받음.
-void cltClient::DoMsg_GAMEMSG_RESPONSE_SCHOOLUSERNUM(cltMsg* pclMsg, SI32 id)
-{
-	cltGameMsgResponse_SchoolUserNum* pclinfo = (cltGameMsgResponse_SchoolUserNum*)pclMsg->cData;
-
-	if(pclSchoolManager->siCurrentSchoolUnique == pclinfo->siSchoolUnique)
-	{
-		pclSchoolManager->siUserNum = pclinfo->siUserNum;
-		pclSchoolManager->bShowUserNumSwitch = true;
-	}
-}
-*/
 
 // 스승님 설정. 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_SETFATHER(cltMsg* pclMsg, SI32 id)
@@ -460,23 +444,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_PLAYTIME(cltMsg* pclMsg, SI32 id)
 		g_SoundOnOffDlg.SetTotalSpendTime( pclCM->CR[1]->pclCI->clBI.siPlaySecond );
 }
 
-/*
-// Person의 학교 정보를 받는다. 
-void cltClient::DoMsg_GAMEMSG_RESPONSE_SCHOOL(cltMsg* pclMsg, SI32 id)
-{
-	cltGameMsgResponse_School* pclinfo = (cltGameMsgResponse_School*)pclMsg->cData;
-
-	SI32 homeid = pclCM->GetIDFromCharUnique(pclinfo->siCharUnique);
-	if(homeid)
-	{
-		pclCM->CR[homeid]->pclCI->clBI.siSchoolUnique = pclinfo->siSchoolUnique;
-
-		// 이름을 다시 만든다. 
-		cltCharClient* pclchar  = (cltCharClient*)pclCM->CR[homeid];
-		pclchar->MakeCharName(pclchar);
-	}
-}
-*/
 
 
 // Person의 주소지 정보를 통보받는다.
@@ -677,22 +644,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_CHANGEMONEY(cltMsg* pclMsg, SI32 id)
 			m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText, money);
 		}
 		break;
-		/*case CHANGE_MONEY_REASON_PUPILREWARD:
-		{
-			TCHAR* pTitle = GetTxtFromMgr(6435);
-			TCHAR* pText  = GetTxtFromMgr(6436);
-
-			m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText, pclinfo->siChangedMoney);
-		}
-		break;
-	case CHANGE_MONEY_REASON_GRANDFATHERREWARD:
-		{
-			TCHAR* pTitle = GetTxtFromMgr(6435);
-			TCHAR* pText  = GetTxtFromMgr(6436);
-
-			m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText, pclinfo->siChangedMoney);
-		}
-		break;*/
 	case CHANGE_MONEY_REASON_WORDSPECIALQUEST:
 		{
 			TCHAR* pTitle = GetTxtFromMgr(7542);
@@ -956,36 +907,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ALLCHARINFO(cltMsg* pclMsg, SI32 id)
 
 	((cltCharClient*)pclCM->CR[1])->MakeRankMarkEncBuffer();
 
-	/*
-	// 5렙이하는 내시, 역관 퀘스트 띄워주기
-	if( pclCM->CR[1]->pclCI->clIP.GetLevel() <= 5 )
-	{
-		if( pclCM->CR[1]->GetKind() == 1 || pclCM->CR[1]->GetKind() == 2)
-		{
-			if(m_pDialog[ NNEWQUEST_DLG ] == NULL)
-				CreateInterface( NNEWQUEST_DLG );
-			if(m_pDialog[ NNEWQUEST_DLG ])
-			{
-				pclQuestManager->bNewQuseOpened = TRUE;
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->m_siButtonType = 0;
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->SetNewQuest(KIND_WAITINGMAN);
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->SetOpenedQuestDlg( true );
-			}
-		}
-		else if( pclCM->CR[1]->GetKind() == 3 )
-		{
-			if(m_pDialog[ NNEWQUEST_DLG ] == NULL)
-				CreateInterface( NNEWQUEST_DLG );
-			if(m_pDialog[ NNEWQUEST_DLG ])
-			{
-				pclQuestManager->bNewQuseOpened = TRUE;
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->m_siButtonType = 0;
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->SetNewQuest(KIND_WAITINGMAN3);
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->SetOpenedQuestDlg( true );
-			}
-		}
-	}
-	*/
 }
 
 
@@ -1037,16 +958,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_HORSEFREE(cltMsg* pclMsg, SI32 id)
 	}
 
 	// 풀어준게 자신이고 만약 말 품종 변경창이 열려있으면 닫아준다.
-	/*
-	if( g_SoundOnOffDlg.m_bFullScreenMode && m_pDialog[ CLTNCHARSTATUS_DLG ] )
-	{
-		// 풀어준게 자신이고 만약 말 품종 변경창이 열려있으면 닫아준다.
-		if ( tempid == 1 && ((cltNCharStatus*)(m_pDialog[ CLTNHORSETYPECHANGE_DLG ]))->IsCreate())
-		{
-			CreateInterface( CLTNHORSETYPECHANGE_DLG );
-		}
-	}
-	*/
 }
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_CHANGEHORSE(cltMsg* pclMsg, SI32 id)
@@ -1477,40 +1388,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_USERID(cltMsg* pclMsg, SI32 id)
 
 	//GetCharCZUrl( strURL, pclCM->CR[ 1 ]->pclCI->clBI.szAccountID, pclinfo->strUserID );
 
-	/*
-	//	strcat( strURL, pclinfo->strUserID );
-	//	strcat( strURL, TEXT("") );
-	//	::ShellExecute( NULL, NULL, strURL, NULL, NULL, SW_SHOWNORMAL );
-
-
-	HWND hFindWindow = ::FindWindow(NULL, TEXT("꼼지") );
-
-	if ( hFindWindow )
-	{
-		COPYDATASTRUCT cds;
-		cds.dwData = 0;
-		cds.cbData = _tcslen ( strURL ) + 1;
-		cds.lpData = strURL;
-
-		SendMessage( hFindWindow, WM_COPYDATA, (WPARAM) GetHwnd(), (LPARAM) &cds );
-	}
-	else
-	{
-		if ( szID != NULL && szPassword != NULL && _tcslen(szID) > 0 && _tcslen(szPassword) > 0 && _tcscmp( pclinfo->strUserID, szID ) == 0 )
-		{
-			TCHAR Buffer[ 512 ] = TEXT("");
-			//sprintf( Buffer, TEXT("%s ret=%s&uid=%s&passwd=%s"), TEXT("http://help.ndoors.com/confirm/login.dll?check"), strURL, szID, szPassword );
-			sprintf( Buffer, TEXT("%s %s"), szID, szPassword );
-			ShellExecute( GetHwnd(), NULL, TEXT("MiniHome.exe"), Buffer, NULL, SW_SHOWNOACTIVATE );
-			ShowWindow( GetHwnd(), SW_SHOW );
-		}
-		else
-		{
-			ShellExecute( GetHwnd(), NULL, TEXT("MiniHome.exe"), strURL, NULL, SW_SHOWNOACTIVATE );
-			ShowWindow( GetHwnd(), SW_SHOW );
-		}
-	}
-	*/
 
 		return;
 }
@@ -2893,23 +2770,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_SET_WEAPONSKILL(cltMsg* pclMsg, SI32 id)
 	}
 }
 
-/*void cltClient::DoMsg_GAMEMSG_RESPONSE_COUNTATTACK_INFO(cltMsg* pclMsg, SI32 id)
-{
-	cltGameMsgResponse_CountAttack_Info* pclinfo = (cltGameMsgResponse_CountAttack_Info*)pclMsg->cData ;
-
-	if ( pclinfo->siItemPos )
-		pclCM->CR[1]->pclCI->clCharItem.clItem[pclinfo->siItemPos].Set(&pclinfo->clFlagitem);
-
-	if ( m_pDialog[NBOBUSANG_DLG] )
-	{
-		stBobusang Data;
-		Data.siType = 1 ;
-		Data.clitem.Set(&pclinfo->clitem);
-		Data.siFlagNum = pclinfo->siFlagNum ;
-
-		m_pDialog[NBOBUSANG_DLG]->SetData(&Data);
-	}
-}*/
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_EVENTNPC(cltMsg* pclMsg, SI32 id)
 {
@@ -3089,24 +2949,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_TIRED_STATUS(cltMsg* pclMsg, SI32 id )
 
 	m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pMsg );
 
-	/*
-	uiTiredState = pclMsg->siData32[0];
-
-	if ( uiTiredState == cltCharCommon::TIRED_STATUS_LITTLE_TIRED )
-	{
-		TCHAR* pTitle = GetTxtFromMgr( 10080 );
-		TCHAR* pText = GetTxtFromMgr( 10082 );
-
-		m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
-	}
-	else if ( uiTiredState == cltCharCommon::TIRED_STATUS_MUCH_TIRED )
-	{
-		TCHAR* pTitle = GetTxtFromMgr( 10080 );
-		TCHAR* pText = GetTxtFromMgr( 10083 );
-
-		m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
-	}
-	*/
 #endif
 }
 
@@ -3192,24 +3034,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LOWLEVELLIST(cltMsg* pclMsg, SI32 id)
 	{
 		((CNLowLevelDlg*)m_pDialog[ NLOWLEVEL_DLG ])->m_bUpdateLowLevelListSwitch = true;
 	}
-	/*
-	for(SI32 i = 0;i < MAX_FATHER_APPLYER_LIST_NUMBER;i++)
-	{
-		if(g_SoundOnOffDlg.m_bFullScreenMode)
-		{
-			((CNChildDlg*)m_pDialog[ NCHILD_DLG ])->clApplyerList[i].Set(&pclinfo->clApplyerList[i]);
-		}
-		else
-			pclFatherManager->clApplyerList[i].Set(&pclinfo->clApplyerList[i]);
-	}
-
-	if(g_SoundOnOffDlg.m_bFullScreenMode)
-	{
-		((CNChildDlg*)m_pDialog[ NCHILD_DLG ])->m_bUpdateFatherApplyerListSwitch = true;
-	}
-	else
-		pclFatherManager->bUpdateFatherApplyerListSwitch = true;
-	*/
 }
 void cltClient::DoMsg_GAMEMSG_RESPONSE_ADDBUF(cltMsg* pclMsg, SI32 id)
 {

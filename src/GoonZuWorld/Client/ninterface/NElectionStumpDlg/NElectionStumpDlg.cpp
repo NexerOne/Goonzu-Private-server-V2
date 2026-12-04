@@ -19,30 +19,6 @@
 
 CNElectionStumpDlg::CNElectionStumpDlg() : CDialogController()
 {
-	/*	
-	SI32 siCount = 0;
-
-	
-	for ( siCount=0; siCount<NELECTIONSTUMP_BUTTON_MAX; siCount++ )
-	{
-		m_pButton[siCount] = NULL;
-	}
-
-	for (  siCount=0; siCount<NELECTIONSTUMP_EDIT_MAX; siCount++ )
-	{
-		m_pEdit[siCount] = NULL;
-	}
-
-	for ( siCount=0; siCount<NELECTIONSTUMP_STATIC_MAX; siCount++ )
-	{
-		m_pStatic[siCount] = NULL;
-	}
-
-	for ( siCount=0; siCount<NELECTIONSTUMP_OUTLINE_MAX; siCount++ )
-	{
-		m_pOutLine[siCount] = NULL;
-	}
-	*/
 
 	m_pButton[NELECTIONSTUMP_BUTTON_STUMP_START]	= NULL;
 	m_pButton[NELECTIONSTUMP_BUTTON_STUMP_END]		= NULL;
@@ -67,30 +43,6 @@ CNElectionStumpDlg::CNElectionStumpDlg() : CDialogController()
 
 CNElectionStumpDlg::~CNElectionStumpDlg()
 {
-	/*
-	SI32 siCount = 0;
-
-
-	for ( siCount=0; siCount<NELECTIONSTUMP_BUTTON_MAX; siCount++ )
-	{
-		SAFE_DELETE( m_pButton[siCount] );
-	}
-
-	for (  siCount=0; siCount<NELECTIONSTUMP_EDIT_MAX; siCount++ )
-	{
-		SAFE_DELETE( m_pEdit[siCount] );
-	}
-
-	for (  siCount=0; siCount<NELECTIONSTUMP_STATIC_MAX; siCount++ )
-	{
-		SAFE_DELETE( m_pStatic[siCount] );
-	}
-
-	for (  siCount=0; siCount<NELECTIONSTUMP_OUTLINE_MAX; siCount++ )
-	{
-		SAFE_DELETE( m_pOutLine[siCount] );
-	}
-	*/
 	
 	SAFE_DELETE( m_pButton[NELECTIONSTUMP_BUTTON_STUMP_START] );
 	SAFE_DELETE( m_pButton[NELECTIONSTUMP_BUTTON_STUMP_END] );

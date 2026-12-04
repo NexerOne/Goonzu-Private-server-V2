@@ -1138,18 +1138,6 @@ void CNPersonalShopDlg::ShopInit(BOOL bSelf, SI16 shopmode)
 	{
 		// 자신 캐릭 초상 셋팅!
 		cltClient *pclclient = (cltClient*)pclClient;
-/*		SI16 siTmp = 0;
-
-		for ( int i = 0 ; i < KIND_SYSTEM ; i ++ )
-		{
-			if ( i != pclclient->pclCM->CR[1]->pclCI->clBI.GetKind() ) continue;
-			cltKindInfo *pclKindInfo = pclClient->pclKindInfoSet->pclKI[i];
-			if ( pclKindInfo == NULL ) continue ;
-
-			siTmp = i ;
-			break ;
-		}
-*/
 		m_pImageStatic_profile->SetFileName(TEXT("Interface/Portrait/portraiticon.spr"));
 
 		switch(pclclient->pclCM->CR[1]->GetKind())
@@ -1608,18 +1596,6 @@ void CNPersonalShopDlg::ShopInit(BOOL bSelf, SI16 shopmode)
 		}
 
 		cltCharClient* pclchar = (cltCharClient*)pclclient->pclCM->CR[id];
-/*		SI16 siTmp = 0;
-
-		for ( int i = 0 ; i < KIND_SYSTEM ; i ++ )
-		{
-			if ( i == pclchar->GetKind() ) continue;
-			cltKindInfo *pclKindInfo = &(pclchar->pclKI[i]);
-			if ( pclKindInfo == NULL ) continue ;
-
-			siTmp = pclKindInfo->siSex ;
-			break ;
-		}
-*/
 		m_pImageStatic_profile->SetFileName(TEXT("Interface/Portrait/portraiticon.spr"));
 
 		switch(pclchar->GetKind())
@@ -2273,18 +2249,6 @@ void CNPersonalShopDlg::LoadShopShwocase()
 
 	for ( i = 0; i < MAX_SHOP_ITEM_NUMBER; ++i )
 	{	
-		/*cyj
-		if (m_clShopData.m_clItem[i].siItemNum == 0)
-		{
-			// 배너정보를 만든다.
-			cltShopBannerData clShopBanner;
-			clShopBanner.SetData(&m_clShopData);
-			clShopBanner.MakeBannerText(pclClient->pclItemManager, m_szShopBanner);
-
-			m_pEdit_explain->SetText( m_szShopBanner );
-			strcpy(m_szShopBanner, ((cltClient*)pclClient)->pclCM->CR[1]->szPersonalShopText);
-		}
-		*/
 
 			//cyj 남은 아이템 갯수 0 이상일때만 보이도록 수정
 			if(m_clShopData.m_clItem[i].siUnique && m_clShopData.m_clItem[i].siItemNum > 0)
@@ -3696,31 +3660,6 @@ void CNPersonalShopDlg::Action()
 	cltClient *pclclient = ( cltClient * )pclClient;
 
 	// 돈이 모자라면 상점 종료시킨다
-	/*	if(m_siShopMode == PSHOP_MODE_BUY && m_bShopMoneyCheck == TRUE &&
-	pclclient->pclCM->CR[1]->pclCI->GetPersonID() == m_siShopperPersonID )
-	{
-		SI64 siTotalPrice = 0;
-		SI32 i;
-		for ( i = 0; i < MAX_SHOP_ITEM_NUMBER; ++i )
-		{
-			if(m_clShopData.m_clItem[i].siUnique > 0)
-				siTotalPrice += (m_clShopData.m_clItem[i].siItemNum * (SI64)m_clShopData.m_siPrice[i]);
-		}
-
-		// 내가 갖고 있는돈을 가져와 물건의 가격과 비교한다.
-		SI64 BuyerMoney   = (SI64)pclClient->pclCM->CR[1]->pclCI->clIP.GetMoney();
-
-		if ( BuyerMoney  < siTotalPrice )
-		{
-			TCHAR* pTitle = GetTxtFromMgr(1351); 
-			TCHAR* pText = "물건을 살 돈이 부족해 상점을 종료합니다";
-
-			pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-			StopPersonalShop();
-			return;
-		}
-	}
-	*/
 		if ( IsUserInventoryChanged() )
 		{
 			LoadUserInventory();

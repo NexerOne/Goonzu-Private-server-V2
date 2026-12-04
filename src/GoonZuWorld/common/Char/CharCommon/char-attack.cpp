@@ -355,27 +355,6 @@ bool cltCharCommon::IsEnemy(SI32 id)
 	}
 
 	// 골든위크 이벤트 -> [영훈] 아래 제한사항은 없어짐
-	/*
-	if( IsPC( pclCM->CR[siMyID]->GetCharUnique() ) )
-	{
-		if( IsNPC( pclCM->CR[siEnemyID]->GetCharUnique() ) )
-		{
-			SI32 siAttackerLevel = pclCM->CR[siMyID]->pclCI->clIP.GetLevel();
-			if( pclCM->CR[siEnemyID]->GetKind() == pclClient->GetUniqueFromHash( TEXT("KIND_KOINOBORYRED") ) )
-			{
-				if( siAttackerLevel < 50 || siAttackerLevel > 100 )		return false;
-			}
-			else if( pclCM->CR[siEnemyID]->GetKind() == pclClient->GetUniqueFromHash( TEXT("KIND_KOINOBORYBLUE") ) )
-			{
-				if( siAttackerLevel < 30 || siAttackerLevel > 80 )		return false;
-			}
-			else if( pclCM->CR[siEnemyID]->GetKind() == pclClient->GetUniqueFromHash( TEXT("KIND_KOINOBORYYELLOW") ) )
-			{
-				if( siAttackerLevel < 1 || siAttackerLevel > 50 )		return false;
-			}
-		}
-	}
-	*/
 
 	// 모후모후 이벤트 던젼에 있는경우 - 특수한 경우만 공격이 가능하도록 설정된다.
 	if ( pclCM->CR[siMyID]->GetMapIndex()		== MAPINDEX_MOFUMOFULAND &&
@@ -1640,33 +1619,6 @@ BOOL cltCharCommon::TryAttack()
 	clAniInfo.dwAniStartClock	= pclClient->CurrentClock;
 
 	// 적절한 공격 동작을 찾는다. 
-/*	SI32 anilist[10];
-	SI32 anilistindex = 0;
-
-	SI32 attacktype = 0;
-	for(SI32 i = 0;i < 3;i++)
-	{
-		if		(i == 0)attacktype = ANITYPE_ATTACK;
-		else if	(i == 1)attacktype = ANITYPE_ATTACK1;
-		else if	(i == 2)attacktype = ANITYPE_ATTACK2;
-		else
-		{
-			MsgBox(TEXT("vvce9jf"), TEXT("Fdsf3d"));
-		}
-
-		SI32 aniref	= pclKI->clCharAniManager.FindRefFromAnitype(attacktype);
-		if(aniref >= 0)
-		{
-			anilist[anilistindex] = attacktype;
-			anilistindex++;
-		}
-	}
-
-	if(anilistindex)
-	{
-		siCurrentAttackType = anilist[rand() % anilistindex];
-	}
-*/
 	// by LEEKH 2007.12.28 - TRANSFORM
 	if ( GetKindInfo(true)->siMaxAttackType )
 		siCurrentAttackType = GetKindInfo(true)->siAttackList[rand() % GetKindInfo()->siMaxAttackType];
@@ -2095,16 +2047,6 @@ bool cltCharCommon::FireSub()
 				}
 			}
 
-		/*	if( ConstServiceArea_China == pclClient->siServiceArea ||
-				ConstServiceArea_English == pclClient->siServiceArea )
-			{
-				cltGameMsgRequest_Hit clHit( pclCM->CR[siID]->GetCharUnique(), &clAttackTarget );
-				clHit.clAttackTarget.SetAttackID( pclCM->CR[attackid]->GetCharUnique() );
-
-				cltMsg clMsg( GAMEMSG_REQUEST_HIT, sizeof(clHit), (BYTE*)&clHit );
-				pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-			}
-			else*/
 			{
 				if(pclClient->GameMode == GAMEMODE_SERVER)
 				{

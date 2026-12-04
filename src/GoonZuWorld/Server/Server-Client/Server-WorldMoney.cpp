@@ -829,34 +829,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_TRADESERVER_GET_LISTINFO(cltMsg* pclMsg,SI
 
 	for ( SI32 i = 0 ; i < MAX_TRADESERVER_ORDER_LIST ; i ++ )
 	{
-/*		bool bDiffNation = false;
-
-		if (siServiceArea == ConstServiceArea_English)
-		{
-			if (_tcscmp(pclWorldTraderManager->clOrder[i].szServerNation, TEXT("eng")) != 0 && 
-				pclWorldTraderManager->clOrder[i].szServerNation[0] != NULL	)
-			{
-				bDiffNation  = true;
-			}
-		}
-		else if (siServiceArea == ConstServiceArea_Japan)
-		{
-			if (_tcscmp(pclWorldTraderManager->clOrder[i].szServerNation, TEXT("jpn")) != 0 &&
-				pclWorldTraderManager->clOrder[i].szServerNation[0] != NULL	)
-			{
-				bDiffNation  = true;
-			}
-		}
-		/*
-		else if (siServiceArea == ConstServiceArea_NHNChina)
-		{
-			if (_tcscmp(pclWorldTraderManager->clOrder[i].szServerNation, TEXT("NHNChi")) != 0 && 
-				pclWorldTraderManager->clOrder[i].szServerNation[0] != NULL	)
-			{
-				bDiffNation  = true;
-			}
-		}
-		*/
 
 		// 같은 아이템?
 		bool bCanAdd = true;
@@ -892,31 +864,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_TRADESERVER_GET_LISTINFO(cltMsg* pclMsg,SI
 			}
 			bIsItem = true ;
 		}
-/*		if ( (siServerUnique != pclWorldTraderManager->clOrder[i].siServerIndex && 
-			pclWorldTraderManager->clOrder[i].clitem.siUnique == itemunique 
-			&& bDiffNation == false) 
-			|| ( bDiffNation &&  pclWorldTraderManager->clOrder[i].clitem.siUnique == itemunique    )
-			)
-		{
-
-			//========================================================
-			// 글로벌버전일때는 넷마블서버 물품은 안보이도록
-			//========================================================
-			if ((siServiceArea == ConstServiceArea_English &&_tcscmp(pclWorldTraderManager->clOrder[i].szServerNation, TEXT("net")) != 0	) ||
-				// 일본버전일때는 넷마블서버 물품은 안보이도록
-				(siServiceArea == ConstServiceArea_Japan &&_tcscmp(pclWorldTraderManager->clOrder[i].szServerNation, TEXT("net")) != 0	) ||
-				// NHNCHINA
-				(siServiceArea == ConstServiceArea_NHNChina && _tcscmp(pclWorldTraderManager->clOrder[i].szServerNation, TEXT("net")) != 0	))
-			{
-				if( index >= 0 && index < MAX_TRADESERVER_GET_LIST )
-				{
-					clorder[index].Set(&pclWorldTraderManager->clOrder[i]);
-					index ++ ;
-				}
-				bIsItem = true ;
-			}
-			//========================================================
-		}*/
 
 		CMinisterIzo* pclminister = (CMinisterIzo*)pclMinisterMgr->GetMinister(MINISTER_IZO);
 

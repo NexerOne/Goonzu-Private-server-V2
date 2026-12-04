@@ -564,19 +564,6 @@ void CClient_BBBMgr::_Clear_BBBStatus()
 	cltCharClient* pCharClient = pClient->pclCM->GetCharClient( 1 );
 	if ( NULL == pCharClient ) return;
 
-	/*pCharClient->bBBBEvent_5SecCountDownFlag = false;
-	pCharClient->siBBBEvent_5SecCountDown = 0;
-
-	pCharClient->bBBBEvent_StageFailFlag = false;
-	pCharClient->siBBBEvent_StageFailCountDown = 0;
-
-	pCharClient->bBBBEvent_StageClearFlag = false;
-	pCharClient->siBBBEvent_StageClearCountDown = 0;
-
-	pCharClient->bBBBEvent_TotalStageClearFlag = false;
-	pCharClient->siBBBEvent_TotalStageClearCountDown = 0;
-
-	m_b3secDelay = false;*/
 
 	m_bStageStartFlag = false;
 

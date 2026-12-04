@@ -325,17 +325,6 @@ void cltMapCommon::MakeLastMap()
 		if(siref >= 0)
 		{
 			SI32 atb		= pclTileManager->pclTileInfo[siref]->dwAtb;
-/*			
-			if(atb & TILEATB_XSPR ) {
-			
-				for(i = 0;i < MH.MapYsize;i++)
-					for(j = 0;j < MH.MapXsize;j++)
-					{
-						PutTileXpr(0, j, i, MH.TileSet1);
-					}			
-
-			} else
-*/
 
 			if(atb & TILEATB_NODIR)
 			{

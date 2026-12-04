@@ -199,18 +199,6 @@ void CNPartyDlg::AddChat( TCHAR *strUserID, TCHAR *strChatData)
 
 	//	SendMessage( m_hRichEdit, EM_LINESCROLL, 0, NextLineCount - PreLineCount );
 	return;
-/*
-	_tcscpy( m_strViewData, TEXT("") );	
-	strcat( m_strViewData, TEXT("[") );
-	strcat( m_strViewData, strUserID );
-	strcat( m_strViewData, TEXT("] : ") );
-	AddName( m_strViewData, NameColor );
-
-	_tcscpy( m_strViewData, TEXT("") );
-	strcat( m_strViewData, strChatData );
-	strcat( m_strViewData, TEXT("\r\n") );
-	AddText( m_strViewData, TextColor );
-*/	
 //	NextLineCount = SendMessage( m_hRichEdit, EM_GETLINECOUNT, 0, 0 );
 
 //	SendMessage( m_hRichEdit, EM_LINESCROLL, 0, NextLineCount - PreLineCount );
@@ -244,36 +232,12 @@ void CNPartyDlg::AddChat( TCHAR *strChatData)
 
 void CNPartyDlg::AddName( TCHAR *PlayerName)
 {	
-/*	SetFont( Color );
-
-	int iTotalTextLength = GetWindowTextLength(m_hRichEdit);
-	SendMessage( m_hRichEdit, EM_SETSEL, iTotalTextLength, iTotalTextLength );
-	int iStartPos = iTotalTextLength;
-	SendMessage( m_hRichEdit, EM_REPLACESEL, 0, (LPARAM)PlayerName );
-	
-	int iEndPos = GetWindowTextLength(m_hRichEdit);
-	SendMessage( m_hRichEdit, EM_SETSEL, iStartPos, iEndPos );
-
-	SendMessage( m_hRichEdit, EM_HIDESELECTION, 1, 0 );
-	*/
 //	m_pEdit[0]->Insert() >SetText(PlayerName);
 	return;
 }
 
 void CNPartyDlg::AddText( TCHAR *ChatText)
 {	
-/*	SetFont( Color );
-
-	int iTotalTextLength = GetWindowTextLength(m_hRichEdit);
-	SendMessage( m_hRichEdit, EM_SETSEL, iTotalTextLength, iTotalTextLength );
-	int iStartPos = iTotalTextLength;	
-	SendMessage( m_hRichEdit, EM_REPLACESEL, 0, (LPARAM)ChatText );	
-		
-	int iEndPos = GetWindowTextLength(m_hRichEdit);
-	SendMessage( m_hRichEdit, EM_SETSEL, iStartPos, iEndPos );
-	
-	SendMessage( m_hRichEdit, EM_HIDESELECTION, 1, 0 );	
-*/
 //	m_pEdit[0]->SetText(ChatText);
 	return;
 }
@@ -310,40 +274,6 @@ SI32 CNPartyDlg::GetPartyIndex()
 	return m_siPartyIndex;
 }
 
-/*
-// 파티징으로서 파티에 참가
-void CNPartyDlg::PartyCreate( SI32 PartyIndex )
-{
-	m_siSelectedUserListIndex = -1;
-	SendMessage( GetDlgItem( m_hDlg, IDC_LIST_PARTY_USER ), LB_RESETCONTENT, 0, 0 );
-
-	m_siPartyIndex = PartyIndex;
-
-	m_bPartyStatus = true;
-	m_bIsPartyLeader = true;
-
-	SetWindowText( GetDlgItem( m_hDlg, IDC_EDIT_PARTY_EXPLAIN ), TEXT("파티를 만드셨습니다."));
-
-//	SendMessage( GetDlgItem( m_hDlg, IDC_LIST_PARTY_USER ), LB_ADDSTRING, 0, (LPARAM)pclClient->pclCM->CR[1]->GetName() );
-	stListBoxItemData Data;
-	Data.Set(0, pclClient->pclCM->CR[1]->GetName());
-	m_pList->AddItem(&Data);
-	m_pList->Refresh();
-
-
-	m_siPartyUserNum = 1;
-	m_stClientPartyUser[ 0 ].bPartyStatus = true;
-	m_stClientPartyUser[ 0 ].bIsPartyLeader = true;
-	m_stClientPartyUser[ 0 ].siCharUnique = pclClient->pclCM->CR[1]->GetCharUnique();
-	_tcscpy ( m_stClientPartyUser[ 0 ].strCharName, pclClient->pclCM->CR[1]->GetName() );
-
-	Show();
-
-	PrintUserNum();
-
-	return;
-}
-*/
 
 void CNPartyDlg::PartyCreateJoin( SI32 PartyIndex, SI32 LeaderPersonID, SI32 LeaderCharUnique, TCHAR *strLeaderChatName, SI32 LeaderLevel, cltCharPos* LeaderCharPos , SI32 MemberPersonID, SI32 MemberCharUnique, TCHAR *strMemberCharName, SI32 MemberLevel, cltCharPos* MemberCharPos )
 {

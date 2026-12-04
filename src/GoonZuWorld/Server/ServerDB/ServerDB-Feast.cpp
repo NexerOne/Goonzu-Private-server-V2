@@ -236,18 +236,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_FEAST_STGITEMIN(sPacketHeader* pPacket)
 		pclCM->CR[id]->SetUpdateSwitch( UPDATE_INVENTORY, true , 0);
 
 		UpdateStrInfoToClient( id, RANKTYPE_FEAST );
-/*
-		cltGameMsgResponse_FeastStgItemIn clinfo(
-			pclMsg->siItemInventoryIndex,
-			pclMsg->siItemUnique,
-			pclMsg->siItemNum,
-			pclMsg->siStgItemIndex,
-			pclMsg->siStgItemUnique,
-			pclMsg->siStgItemNum
-			);
-		cltMsg clMsg(GAMEMSG_RESPONSE_FEAST_STGITEMIN, sizeof(clinfo), (BYTE*)&clinfo);
-		pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-*/
 		// LEEKH MODIFY 2007.10.25
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog))
 		{
@@ -321,19 +309,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_FEAST_STGITEMOUT(sPacketHeader* pPacket)
 		pclCM->CR[id]->SetUpdateSwitch( UPDATE_INVENTORY, true , 0);
 
 		UpdateStrInfoToClient( id, RANKTYPE_FEAST );
-/*
-		cltGameMsgResponse_FeastStgItemIn clinfo(
-			pclMsg->siItemInventoryIndex,
-			pclMsg->siItemUnique,
-			pclMsg->siItemNum,
-			pclMsg->siStgItemIndex,
-			pclMsg->siStgItemUnique,
-			pclMsg->siStgItemNum
-			);
-
-		cltMsg clMsg(GAMEMSG_RESPONSE_FEAST_STGITEMIN, sizeof(clinfo), (BYTE*)&clinfo);
-		pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-*/
 
 		// LEEKH MODIFY 2007.10.25
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 

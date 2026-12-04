@@ -102,16 +102,6 @@ void NPostOfficeSendMoneyDlg::Action()
 	SetEditText( EDIT_RECEIVERNAME, buffer );
 
 
-/*
-	if( pPostOfficeManager->m_bMainExplain == FALSE ) {
-		pPostOfficeManager->m_bMainExplain = TRUE;
-		pPostOfficeManager->ShowPostOfficeInfo();
-	}
-
-	if( GetTickCount() - pPostOfficeManager->dwLastExplainTick > 6000 ) {
-		pPostOfficeManager->ShowPostOfficeInfo();
-	}
-*/
 }
 
 void NPostOfficeSendMoneyDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj *pControl )

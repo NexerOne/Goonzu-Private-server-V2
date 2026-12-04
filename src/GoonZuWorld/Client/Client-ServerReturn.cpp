@@ -273,18 +273,6 @@ void cltClient::OperateByServerResponseValueGlobal(const cltServerResponseValue*
 		//------------------------------
 	case SRVAL_QUEST_FAIL_FULLINV:
 		{
-/*
-			static SI32 siCnt = 5;
-			siCnt++;
-			if( siCnt < 5 )
-			{
-				break;
-			}
-			else
-			{
-				siCnt = 0;
-			}
-*/
 			bool bForceNotify = (bool)(pclreturn->siPara1 == 1);
 			//KHY - 0710 - 30초 에 한번씩 경고창 출력.
 			if(TABS(pclClient->CurrentClock - dwLastQuestCheckClock ) >= 30000)
@@ -1559,28 +1547,6 @@ void cltClient::OperateByServerResponseValueGlobal(const cltServerResponseValue*
 		}
 		break;
 
-/*	case SRVAL_GAMEMASTER_SETMUTETIME:
-		{
-			NTCHARString256		kText;
-			NTCHARString256		kTitle(GetTxtFromMgr(5614));
-
-			// 시간 설정
-			pclClient->pclCM->GetCharClient(1)->m_siMuteTime = pclreturn->siPara1;
-			SI32 siMinute = pclClient->pclCM->GetCharClient(1)->m_siMuteTime - clClientDate.GetMinuteVary();
-
-			if(pclreturn->siPara1 > 0)
-			{
-				kText = GetTxtFromMgr(9626);
-				kText.Replace("#minute#", SI32ToString(siMinute));
-			}
-			else
-			{
-				kText = GetTxtFromMgr(9627);
-			}
-
-			m_pDialog[ NOTIFYMSG_DLG ]->SetText( kTitle, kText);
-		}
-		break;*/
 	case SRVAL_SUCCESSASK:
 		{
 			TCHAR* pTitle = GetTxtFromMgr(330);
@@ -1734,29 +1700,6 @@ void cltClient::OperateByServerResponseValueGlobal(const cltServerResponseValue*
 
 				m_pDialog[ NOTIFYMSG_DLG ]->SetText(pTitle, pText);	
 				
-				/* 
-				if(m_pDialog[ NNEWQUEST_DLG ] == NULL)
-				{
-				CreateInterface( NNEWQUEST_DLG );
-
-				if(m_pDialog[ NNEWQUEST_DLG ])
-				{
-				pclQuestManager->bNewQuseOpened = TRUE;
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->m_siButtonType = 0;
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->SetNewQuest(pclClient->GetUniqueFromHash( TEXT("KIND_JANGYOUNGSIL"))); 
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->SetOpenedQuestDlg( true );
-				}
-				}
-				else
-				{
-				if(m_pDialog[ NNEWQUEST_DLG ])
-				{
-				pclQuestManager->bNewQuseOpened = TRUE;
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->m_siButtonType = 0;
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->SetNewQuest(pclClient->GetUniqueFromHash( TEXT("KIND_JANGYOUNGSIL")));
-				((CNNewQuestDlg*)m_pDialog[ NNEWQUEST_DLG ])->SetOpenedQuestDlg( true );
-				}
-				}*/
 
 			}
 			else if(pclreturn->siPara1 == INITSTATUSMODE_LEVEL_30)
@@ -2210,23 +2153,6 @@ void cltClient::OperateByServerResponseValueGlobal(const cltServerResponseValue*
 			//		CreateInterface( NHYUNGZOBASE_DLG );
 			//	}
 			//	CreateInterface( NHYUNGZOBASE_DLG );
-			/*	if(g_SoundOnOffDlg.m_bFullScreenMode)
-			{
-			if( m_pDialog[ NHYUNGZOBASE_DLG ] )
-			{
-			CreateInterface( NHYUNGZOBASE_DLG );
-			CreateInterface( NHYUNGZOBASE_DLG );
-			}
-			}
-			else
-			{
-			if ( IsWindow(m_pHyungzoDlg->GetDlgHwnd()) )
-			{
-			// 귀찮으니 그냥 한번 닫았다가 열어서 업데이트시킴--;;;;
-			m_pHyungzoDlg->Set();
-			m_pHyungzoDlg->Set();
-			}
-			}*/
 #endif
 			/*			if ( IsWindow(m_pHyungzoDlg->GetDlgHwnd()) )
 			{
@@ -2271,16 +2197,6 @@ void cltClient::OperateByServerResponseValueGlobal(const cltServerResponseValue*
 #else
 			//	if( m_pDialog[ NHYUNGZOBASE_DLG ] )
 			//		CreateInterface( NHYUNGZOBASE_DLG );
-			/*	if(g_SoundOnOffDlg.m_bFullScreenMode)
-			{
-			if( m_pDialog[ NHYUNGZOBASE_DLG ] )
-			CreateInterface( NHYUNGZOBASE_DLG );
-			}
-			else
-			{
-			if ( IsWindow(m_pHyungzoDlg->GetDlgHwnd()) )
-			m_pHyungzoDlg->Set();
-			}*/
 #endif
 			//			if ( IsWindow(m_pHyungzoDlg->GetDlgHwnd()) )
 			//				m_pHyungzoDlg->Set();
@@ -6021,26 +5937,6 @@ BOOL cltClient::OperateByServerResponseCharValue(const cltServerResponseCharValu
 
 		}break	;
 
-/*	case SRVAL_GAMEMASTER_SETMUTETIME_CHAR:
-		{
-			NTCHARString256		kText("#charname# is muted during #minute# minutes.");
-
-			if( strcmp(pclreturn->siPara2, "0") == 0 )
-			{
-				kText = "#charname# is canceled mute ";
-				kText.Replace( "#charname#", pclreturn->siPara1 );
-			}
-			else
-			{
-				kText = "#charname# is mute during #minute# minutes.";
-
-				kText.Replace( "#charname#", pclreturn->siPara1 );
-				kText.Replace( "#minute#", pclreturn->siPara2 );
-			}
-
-			m_pDialog[ NOTIFYMSG_DLG ]->SetText( TEXT("MUTE"), kText);
-		}
-		break;*/
 	//---------------------------------------------------------------------------------------
 	case SRVAL_GIVEITEM_RECOMMAND:
 		{

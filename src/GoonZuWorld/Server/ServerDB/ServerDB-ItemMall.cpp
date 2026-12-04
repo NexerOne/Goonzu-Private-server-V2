@@ -198,65 +198,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ITEMMALLGETITEM(sPacketHeader* pPacket)
 	sDBRequest_PersonItemInfoGet clMsgToDB( id, pclMsg->siPersonID );
 	pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsgToDB);
 
-	/*
-	// 순간이동정액권 사용처리
-	if ( pclMsg->clItem.siUnique == ITEMUNIQUE(14170) || pclMsg->clItem.siUnique == ITEMUNIQUE(14180) ||
-		 pclMsg->clItem.siUnique == ITEMUNIQUE(14190) || pclMsg->clItem.siUnique == ITEMUNIQUE(14165) ||
-		 pclMsg->clItem.siUnique == ITEMUNIQUE(14168) )
-	{
-		SI32 adddate = 0 ;
-
-		switch(pclMsg->clItem.siUnique)
-		{
-		case ITEMUNIQUE(14190):
-			{
-				adddate = 900 ;
-			}
-			break;
-		case ITEMUNIQUE(14180):
-			{
-				adddate = 420 ;
-			}
-			break;
-		case ITEMUNIQUE(14170):
-			{
-				adddate = 210 ;
-			}
-			break;
-		case ITEMUNIQUE(14165):
-			{
-				adddate = 30 ;
-			}
-			break;
-		case ITEMUNIQUE(14168):
-			{
-				adddate = 90 ;
-			}
-			break;
-		default:
-			return ;
-		}
-
-		if ( pclChar->pclCI->clCharItem.GetItemNum(pclMsg->clItem.siUnique) <= 0 )
-			return ;
-
-		SI32 pos = pclChar->pclCI->clCharItem.GetItemPos(pclMsg->clItem.siUnique);
-		if(pos < 0)return ;
-
-		SI32 datevary = 0 ;
-		if ( pclChar->pclCI->clBI.bUseNoLimitTicketWarp )
-		{
-			datevary = pclChar->pclCI->clBI.siNoLimitTicketWarpDateVary + adddate * pclMsg->clItem.siItemNum ;
-		}
-		else
-		{
-			datevary = pclTime->clDate.GetDateVary() + adddate * pclMsg->clItem.siItemNum ;
-		}
-
-		sDBRequest_NoLimitTicket_Warp clMsg(true ,pclChar->GetID(), pclChar->pclCI->GetPersonID(), pos, &pclMsg->clItem,datevary);
-		SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
-	}
-*/
 	return ;
 }
 
@@ -765,16 +706,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ITEMMALL_BUYITEM(sPacketHeader* pPacket)
 		// Do Nothing if Korea
 
 		// EVENT
-		/*
-		if( pclEventTimeManager->InEventTime("ItemMall_GiveBronzeKey", &sTime) )
-		{
-			if( pclMsg->siProductPrice >= 800 )		// 단가가 800원 이상인 것만 지급한다.
-			{
-				sDBRequest_ItemMall_Buyitem_ForXNoti clMsg( -1, -1, pclMsg->szMyAccountID, (TCHAR*)pclChar->GetName(), 1362211099, pclMsg->siProductNum, 0, "", pclClient->siServiceArea);
-				pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-			}
-		}
-		*/
 	}
 	else if( pclClient->siServiceArea == ConstServiceArea_USA )
 	{
@@ -970,16 +901,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ITEMMALL_GIFTITEM(sPacketHeader* pPacket)
 		// Do Nothing if Korea
 
 		// EVENT
-		/*
-		if( pclEventTimeManager->InEventTime("ItemMall_GiveBronzeKey", &sTime) )
-		{
-			if( pclMsg->siProductPrice >= 800 )		// 단가가 800원 이상인 것만 지급한다.
-			{
-				sDBRequest_ItemMall_Buyitem_ForXNoti clMsg( -1, -1, pclMsg->szMyAccountID, (TCHAR*)pclChar->GetName(), 1362211099, pclMsg->siProductNum, 0, "", pclClient->siServiceArea);
-				pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-			}
-		}
-		*/
 	}
 	else if ( pclClient->siServiceArea == ConstServiceArea_NHNChina )
 	{

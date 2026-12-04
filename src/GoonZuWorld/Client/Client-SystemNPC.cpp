@@ -176,7 +176,6 @@
 
 #include "Interface/SearchDetailDlg/SearchDetailDlg.h"
 
-#include "../Common/School/School.h"
 
 // °Ç¹°
 #include "../../CommonLogic/Cityhall/Cityhall.h"
@@ -196,7 +195,6 @@
 #include "../../CommonLogic/Guild/Guild.h"
 
 //»ç¸Á
-#include "Interface/DeathDlg/DeathDlg.h"
 #include "NInterface/NDeathDlg/NDeathDlg.h"
 
 #include "NInterface/NCommonMsgDlg/NCommonMsgDlg.h"
@@ -1748,57 +1746,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_REPAIRSTRUCTURE(cltMsg* pclMsg, SI32 id)
 		break;
 	}
 
-	/*
-	switch( pRecvInfo->siRankType )
-	{
-	case RANKTYPE_CITYHALL:
-		pclCityHallManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_HOUSE:
-		pclHouseManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_BANK:
-		pclBankManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_STOCK:
-		pclStockManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_MARKET:
-		pclMarketManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_HUNT:
-		pclHuntManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_POSTOFFICE:
-		pclPostOfficeManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_HORSEMARKET:
-		pclHorseMarketManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_REALESTATEMARKET:
-		pclRealEstateMarketManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_SUMMONMARKET:
-		pclSummonMarketManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_LAND:
-		pclLandManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_FEAST:
-		pclFeastManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_SUMMONHEROMARKET:
-		pclSummonHeroMarketManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	case RANKTYPE_MINE:
-		pclMineManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-
-	case RANKTYPE_GUILD:
-		pclGuildStructManager->clClientStrInfo.clCommonInfo.siUseItemNum = pRecvInfo->siUseItemNum;
-		break;
-	}
-	*/
 
 }
 

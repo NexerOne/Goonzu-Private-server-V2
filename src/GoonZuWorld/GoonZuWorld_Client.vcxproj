@@ -309,7 +309,6 @@
     <ClCompile Include="common\GameMaster\GameMaster.cpp" />
     <ClCompile Include="common\WhisperChatMgr\WhisperChatMgr.cpp" />
     <ClCompile Include="common\WhisperChatMgr\WhisperChatObj.cpp" />
-    <ClCompile Include="common\HintDlg\HintDlg.cpp" />
     <ClCompile Include="common\Fishing\FishingMgr.cpp" />
     <ClCompile Include="common\Fishing\FishKind.cpp" />
     <ClCompile Include="common\Event\Event.cpp" />
@@ -388,7 +387,6 @@
     <ClCompile Include="Client\Interface\RememberWindowPos\RememberWindowPosObj.cpp" />
     <ClCompile Include="Client\Interface\Npc1\NPCTradeBuffer.cpp" />
     <ClCompile Include="Client\Interface\Npc1\NPCTradeData.cpp" />
-    <ClCompile Include="Client\Interface\LetterDlg\LetterDlg.cpp" />
     <ClCompile Include="Client\Interface\LetterDlg\LetterMgr.cpp" />
     <ClCompile Include="Client\Interface\FocusManager\FocusManager.cpp" />
     <ClCompile Include="Client\Interface\HouseUnit\HouseUnitBuffer.cpp" />
@@ -1308,7 +1306,6 @@
     <ClCompile Include="..\Libs\ITZNetLib\ITZQList.cpp" />
     <ClCompile Include="..\Libs\ITZNetLib\ITZRecvBuffer.cpp" />
     <ClCompile Include="..\Libs\ITZNetLib\ITZSendBuffer.cpp" />
-    <ClCompile Include="..\Libs\ITZNetLib\ITZServer.cpp" />
     <ClCompile Include="..\Libs\ITZNetLib\ITZSession.cpp" />
     <ClCompile Include="..\Libs\ITZNetLib\ITZSessionManager.cpp" />
     <ClCompile Include="..\Libs\ITZNetLib\ITZWinApp.cpp" />
@@ -1647,7 +1644,6 @@
     <ClInclude Include="common\WhisperChatMgr\WhisperChatBaseDefine.h" />
     <ClInclude Include="common\WhisperChatMgr\WhisperChatMgr.h" />
     <ClInclude Include="common\WhisperChatMgr\WhisperChatObj.h" />
-    <ClInclude Include="common\HintDlg\HintDlg.h" />
     <ClInclude Include="common\Fishing\FishingBaseInfo.h" />
     <ClInclude Include="common\Fishing\FishingMgr.h" />
     <ClInclude Include="common\Fishing\FishKind.h" />
@@ -1669,7 +1665,6 @@
     <ClInclude Include="common\DailyQuest2\DailyQuest2BaseInfo.h" />
     <ClInclude Include="common\DailyQuest2\DailyQuest2Mgr.h" />
     <ClInclude Include="common\DailyQuest2\DailyQuest2Obj.h" />
-    <ClInclude Include="common\DailyQuest3\DailyQuest3aseInfo.h" />
     <ClInclude Include="common\DailyQuest3\DailyQuest3Mgr.h" />
     <ClInclude Include="common\DailyQuest3\DailyQuest3Obj.h" />
     <ClInclude Include="common\PVP_Leage\PVP_LeageMgr.h" />
@@ -1719,7 +1714,6 @@
     <ClInclude Include="Client\Interface\Npc1\NPCTradeBaseInfo.h" />
     <ClInclude Include="Client\Interface\Npc1\NPCTradeBuffer.h" />
     <ClInclude Include="Client\Interface\Npc1\NPCTradeData.h" />
-    <ClInclude Include="Client\Interface\LetterDlg\LetterDlg.h" />
     <ClInclude Include="Client\Interface\LetterDlg\LetterDlgBaseInfo.h" />
     <ClInclude Include="Client\Interface\LetterDlg\LetterMgr.h" />
     <ClInclude Include="Client\Interface\FocusManager\FocusManager.h" />
@@ -2529,7 +2523,6 @@
     <ClInclude Include="..\Libs\ITZNetLib\ITZQueue.h" />
     <ClInclude Include="..\Libs\ITZNetLib\ITZRecvBuffer.h" />
     <ClInclude Include="..\Libs\ITZNetLib\ITZSendBuffer.h" />
-    <ClInclude Include="..\Libs\ITZNetLib\ITZServer.h" />
     <ClInclude Include="..\Libs\ITZNetLib\ITZSession.h" />
     <ClInclude Include="..\Libs\ITZNetLib\ITZSessionFactory.h" />
     <ClInclude Include="..\Libs\ITZNetLib\ITZSessionManager.h" />

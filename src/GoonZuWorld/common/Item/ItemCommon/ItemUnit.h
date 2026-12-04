@@ -2127,65 +2127,6 @@ private:
 };
 
 // cltItemOld정보를 cltItem정보로 바꿔준다.
-/*cyj ConvertItemToitem2 주석처리
-inline bool ConvertItemToitem2(cltItemOld* pclitem, cltItem* pclitem2)
-{
-
-	pclitem2->Init();
-	
-	SI32 unique = pclitem->siUnique;
-
-	pclitem2->siUnique	= pclitem->siUnique;
-	pclitem2->siItemNum	= pclitem->siItemNum;
-
-	// 무기류. 
-	if(unique <= ITEMUNIQUE(599))
-	{
-		pclitem2->clItemWeapon.clCommonInfo.uiMaxDurability		= pclitem->clItemWeapon.uiMaxDurability;
-		pclitem2->clItemWeapon.clCommonInfo.uiDurability		= pclitem->clItemWeapon.uiDurability;
-		pclitem2->clItemWeapon.uiMinDamage						= pclitem->clItemWeapon.uiMinDamage;
-		pclitem2->clItemWeapon.uiMaxDamage						= pclitem->clItemWeapon.uiMaxDamage;
-	}
-	// 방어구류. 
-	else if(unique <= ITEMUNIQUE(999))
-	{
-		pclitem2->clItemArmour.clCommonInfo.uiMaxDurability	= pclitem->clItemArmour.uiMaxDurability;
-		pclitem2->clItemArmour.clCommonInfo.uiDurability	= pclitem->clItemArmour.uiDurability;
-		pclitem2->clItemArmour.uiAC							= pclitem->clItemArmour.uiAC;
-	}
-	// 목걸이류. 
-	else if(unique <= ITEMUNIQUE(1499))
-	{
-		pclitem2->clItemNeck.clCommonInfo.uiMaxDurability	= pclitem->clItemNeck.uiMaxDurability;
-		pclitem2->clItemNeck.clCommonInfo.uiDurability	= pclitem->clItemNeck.uiDurability;
-		pclitem2->clItemNeck.uiSkillPointUp				= pclitem->clItemNeck.uiSkillPointUp;
-	}
-	// 신발류. 
-	else if(unique <= ITEMUNIQUE(1999))
-	{
-		pclitem2->clItemShoes.clCommonInfo.uiMaxDurability	= pclitem->clItemShoes.uiMaxDurability;
-		pclitem2->clItemShoes.clCommonInfo.uiDurability	= pclitem->clItemShoes.uiDurability;
-		pclitem2->clItemShoes.uiAC			= pclitem->clItemShoes.uiAC;
-		pclitem2->clItemShoes.uiMoveSpeed	= pclitem->clItemShoes.uiMoveSpeed;
-	}
-	// 반지류 .
-	else if(unique >= ITEMUNIQUE(7500) && unique < ITEMUNIQUE(8000))
-	{
-		pclitem2->clItemRing.clCommonInfo.uiMaxDurability	= pclitem->clItemRing.uiMaxDurability;
-		pclitem2->clItemRing.clCommonInfo.uiDurability		= pclitem->clItemRing.uiDurability;
-		pclitem2->clItemRing.uiStr							= pclitem->clItemRing.uiStr;
-		pclitem2->clItemRing.uiDex							= pclitem->clItemRing.uiDex;
-		pclitem2->clItemRing.uiVit							= pclitem->clItemRing.uiVit;
-		pclitem2->clItemRing.uiMag							= pclitem->clItemRing.uiMag;
-	}
-	// 기타 모든 아이템. . 
-	else 
-	{
-	}
-
-	return true;
-}
-*/
 
 //[추가 : 황진성 2008. 1. 31 => cltTreasureBox, cltSpaceBox 에서 사용할 아이템 넣을곳 찾기.]
 bool CanAddInv( bool BoxKind, cltItem* clItem, cltItemManagerCommon* pclItemManager, SI32 invmode, cltItem* pclitem, DWORD* pdwreserve,

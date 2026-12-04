@@ -57,19 +57,6 @@ CFriendLoginDraw::~CFriendLoginDraw()
 		delete [] m_pImageBuffer;
 		m_pImageBuffer = NULL;
 	}
-	/*
-	if ( m_LoginImgBuffer )
-	{
-		delete [] m_LoginImgBuffer;
-		m_LoginImgBuffer = NULL;
-	}
-	
-	if ( m_TextEncBuffer )
-	{
-		delete [] m_TextEncBuffer;
-		m_TextEncBuffer = NULL;
-	}
-	*/
 
 	if( m_lpSurface )
 	{

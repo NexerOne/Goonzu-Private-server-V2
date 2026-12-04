@@ -16,7 +16,6 @@
 #include "Char/CharClient/CharJim/CharJim.h"
 
 #include "Father/Father.h"
-#include "School/School.h"
 
 #include "DBMsg-Person.h"
 

@@ -1329,18 +1329,6 @@ INT_PTR CALLBACK CItemInventory::ItemInventoryDlgProc( HWND hDlg, UINT iMsg, WPA
 			ListView_SetExtendedListViewStyle( m_hUserInventory, LVS_EX_FULLROWSELECT | LVS_EX_ONECLICKACTIVATE | LVS_EX_INFOTIP );
 			*/
 
-			/*			
-			memset( strInventoryImagePath, 0, _MAX_PATH );
-			strcpy ( strInventoryImagePath, "file://");			
-			memset( strDirectoryPath, 0, _MAX_PATH );
-			GetCurrentDirectory( _MAX_PATH, strDirectoryPath );			
-			strcat( strInventoryImagePath, strDirectoryPath );
-			strcat( strInventoryImagePath, "\\Interface\\Inventory\\Inventory.bmp");
-			lv.ulFlags = LVBKIF_SOURCE_URL | LVBKIF_STYLE_NORMAL;			
-			lv.pszImage = strInventoryImagePath;
-			::SendMessage(m_hUserInventory, LVM_SETBKIMAGE, 0, (LPARAM)&lv);
-			SendMessage( m_hUserInventory, LVM_SETTEXTBKCOLOR, 0, 0xffffffff );
-			*/
 			
 			cltClient *pclclient = (cltClient *)pclClient;
 			pclclient->pclImageList->ConnectToListView( m_hWeapon1, LVSIL_NORMAL );
@@ -1362,26 +1350,6 @@ INT_PTR CALLBACK CItemInventory::ItemInventoryDlgProc( HWND hDlg, UINT iMsg, WPA
 			return TRUE;
 		}
 		break;
-	/*
-	case WM_CTLCOLOREDIT:
-		{
-			if ( m_hUserInventory == (HWND)lParam )
-			{
-				MessageBox( hDlg, "tesT", "SEt", MB_OK|MB_TOPMOST );
-				HDC hdc = (HDC)wParam;
-				SetBkMode( hdc, TRANSPARENT );
-			}
-			else if ( ListView_GetEditControl( m_hUserInventory ) == (HWND)lParam )
-			{
-				MessageBox( hDlg, "tesT", "SEt", MB_OK|MB_TOPMOST );
-				HDC hdc = (HDC)wParam;
-				SetBkMode( hdc, TRANSPARENT );
-			}
-
-			return TRUE;
-		}
-		break;
-	*/
 
 	case WM_TIMER:
 		{
@@ -1414,33 +1382,7 @@ INT_PTR CALLBACK CItemInventory::ItemInventoryDlgProc( HWND hDlg, UINT iMsg, WPA
 		break;
 
 
-		/*
-	case WM_PAINT:
-		{
-			if ( m_bSelectPerson )
-			{
-				g_UserInventoryDlg.Show();
-			}
-			else
-			{
-				g_HorseInventoryDlg.Show();
-			}
-		}
-		break;
-		*/
 	
-	/*
-	case WM_NCHITTEST:
-		{
-			int nHit = DefWindowProc( hDlg, iMsg, wParam, lParam );
-
-			if ( nHit == HTCLIENT )
-			{
-				SendMessage( hDlg, WM_NCLBUTTONDOWN, HTCAPTION,lParam ); 
-			}
-		}
-		break;
-	*/
 	
 		
 	case WM_NOTIFY:
@@ -1455,21 +1397,6 @@ INT_PTR CALLBACK CItemInventory::ItemInventoryDlgProc( HWND hDlg, UINT iMsg, WPA
 			nlv = ( LPNMLISTVIEW )		lParam;
 			nia = (LPNMITEMACTIVATE)	lParam;
 			
-			/*
-			switch ( hdr->idFrom )
-			{
-			case IDC_LIST_MOVEITEM_HORSE:
-				{
-					switch( hdr->code )
-					{
-					case NM_HOVER:
-						
-						break;
-					}
-				}
-				break;
-			}
-			*/
 			
 			switch( hdr->code )
 			{
@@ -2049,32 +1976,6 @@ INT_PTR CALLBACK CItemInventory::ItemInventoryDlgProc( HWND hDlg, UINT iMsg, WPA
 					
 				case NM_DBLCLK:
 					{
-					/*
-					// 아이템이 자동으로 장착되게 해야 하는디...
-					// 이게 헬멧인지 갑옷인지 내가 모르니까니... 
-					// 답답할 따름이오...
-					if ( nia->iItem >= 0 )
-					{
-					SI32 siListViewIndex = 0;
-					
-					  for ( int i = PERSONITEM_INV0; i < MAX_ITEM_PER_PERSON; ++i )
-					  {
-					  if ( m_clItem[ i ].siUnique != 0 )
-					  {
-					  if ( nia->iItem == siListViewIndex )
-					  {
-					  m_siSelectedInventoryItemIndex = i;
-					  MountItem( m_siSelectedInventoryItemIndex );
-					  return TRUE;
-					  }
-					  else
-					  {
-					  ++siListViewIndex;
-					  }
-					  }
-					  }
-					  }
-						*/						
 					}
 					break;
 					
@@ -2723,21 +2624,6 @@ bool CItemInventory::IsChanged()
 
 bool CItemInventory::IsSummonInfoChanged()
 {
-	/*
-	
-	SI32 size = sizeof(cltSummonInfo);
-	
-	char* src = (char*)m_pSummonInfo;
-	char* dst = (char*)&pclClient->pclCM->CR[1]->pclCI->clSummonInfo;
-	
-	for(int i = 0;i < size; i++)
-	{
-		if(src[i] != dst[i])
-		{
-			return true;
-		}
-	}
-	*/
 
 	for ( SI16 i = 0; i < MAX_SUMMON_OWN; ++i )
 	{
@@ -2770,30 +2656,10 @@ void CItemInventory::Show()
 	
 	LoadDataAndSetting( m_hDlg );
 
-	/*
-	if ( IsSummonInfoChanged() )
-	{
-		LoadSummonInfo( m_hDlg );
-	}
-	else if ( IsChanged() )
-	{
-		LoadDataAndSetting( m_hDlg );
-	}
-	*/
 
 	
 	
 	
-	/*
-	if ( m_bSelectPerson )
-	{
-		m_pUserInventoryDlg->Show();
-	}
-	else
-	{
-		m_pHorseInventoryDlg->Show();
-	}
-	*/
 
 
 

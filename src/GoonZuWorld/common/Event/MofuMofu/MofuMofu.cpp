@@ -245,29 +245,6 @@ BOOL cltMofuMofuEvent::Init()
 	}
 
 	// 몬스터 생성 위치
-	/*m_clField[0].m_siSpwanX[0] = 28;	m_clField[0].m_siSpwanY[0] = 27;
-	m_clField[0].m_siSpwanX[1] = 16;	m_clField[0].m_siSpwanY[1] = 32;
-	m_clField[0].m_siSpwanX[2] = 25;	m_clField[0].m_siSpwanY[2] = 44;
-	m_clField[0].m_siSpwanX[3] = 32;	m_clField[0].m_siSpwanY[3] = 44;
-	m_clField[0].m_siSpwanX[4] = 40;	m_clField[0].m_siSpwanY[4] = 44;
-	m_clField[0].m_siInPosX = 33;	m_clField[0].m_siInPosY = 34;
-	m_clField[0].m_siOutPosX = 39;	m_clField[0].m_siOutPosY = 31;
-
-	m_clField[1].m_siSpwanX[0] = 48;	m_clField[1].m_siSpwanY[0] = 24;
-	m_clField[1].m_siSpwanX[1] = 56;	m_clField[1].m_siSpwanY[1] = 26;
-	m_clField[1].m_siSpwanX[2] = 55;	m_clField[1].m_siSpwanY[2] = 20;
-	m_clField[1].m_siSpwanX[3] = 60;	m_clField[1].m_siSpwanY[3] = 36;
-	m_clField[1].m_siSpwanX[4] = 53;	m_clField[1].m_siSpwanY[4] = 25;
-	m_clField[1].m_siInPosX = 45;	m_clField[1].m_siInPosY = 24;
-	m_clField[1].m_siOutPosX = 38;	m_clField[1].m_siOutPosY = 23;
-
-	m_clField[2].m_siSpwanX[0] = 61;	m_clField[2].m_siSpwanY[0] = 58;
-	m_clField[2].m_siSpwanX[1] = 48;	m_clField[2].m_siSpwanY[1] = 65;
-	m_clField[2].m_siSpwanX[2] = 43;	m_clField[2].m_siSpwanY[2] = 59;
-	m_clField[2].m_siSpwanX[3] = 40;	m_clField[2].m_siSpwanY[3] = 73;
-	m_clField[2].m_siSpwanX[4] = 62;	m_clField[2].m_siSpwanY[4] = 52;
-	m_clField[2].m_siInPosX = 55;	m_clField[2].m_siInPosY = 51;
-	m_clField[2].m_siOutPosX = 50;	m_clField[2].m_siOutPosY = 50;*/
 
 	// 변경된 몬스터 생성 위치.
 	m_clField[0].m_siSpwanX[0] = 23;	m_clField[0].m_siSpwanY[0] = 29;

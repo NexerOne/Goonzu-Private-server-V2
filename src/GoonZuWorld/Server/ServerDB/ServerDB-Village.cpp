@@ -1,4 +1,4 @@
-//---------------------------------
+﻿//---------------------------------
 // 2003/9/2 김태곤
 //---------------------------------
 
@@ -946,26 +946,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETVILLAGEWAR_RESULT(sPacketHeader *pPacket
 	//
 	//pclVillageManager->siDeclareWarVillage[siWinner]	=	0	;
 	//pclVillageManager->siDeclareWarVillage[siLosser]	=	0	;
-	/*
-	// 상단 입출금 내역에 추가한다			
-	{
-		cltMoney clMoney;
-		clMoney.Set( -pclMsg->siCost );
-
-		pStrInfo->clCityhallStrInfo.clInOutMoneyInfo.AddInOutMoneyInfo( RANKTYPE_CITYHALL,
-			INOUTCODE_GODSTAT, &pclTime->clDate, &clMoney, &pclMsg->clCityhallMoney );
-
-		sDBRequest_CityHallSetInOutMoney sendMsg( pclMsg->siVillageUnique, RANKTYPE_CITYHALL, 
-			INOUTCODE_GODSTAT, &pclTime->clDate, &clMoney, &pclMsg->clCityhallMoney );
-
-		pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
-
-
-		// 게임에서 빠져 나간돈 갱신 
-		clMoney.Set( -clMoney.itMoney );
-		clCurrencyInfo.clOutputMoney_clVillageWar.Increase( &clMoney );
-	}
-*/
 	
 
 }

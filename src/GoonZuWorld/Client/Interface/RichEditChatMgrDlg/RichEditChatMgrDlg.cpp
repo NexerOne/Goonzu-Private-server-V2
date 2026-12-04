@@ -252,57 +252,6 @@ INT_PTR CALLBACK CRichEditChatMgrDlg::RichEditChatMgrDlgProc( HWND hDlg, UINT iM
 		{
 			switch( LOWORD( wParam ) )
 			{
-			/*	case IDC_COMBO_SELECT_CHAT_MODE:
-				{
-					switch( HIWORD( wParam ) )
-					{
-						case CBN_SELCHANGE:
-						{
-							SI32 SelectedIndex = SendMessage( GetDlgItem( hDlg, IDC_COMBO_SELECT_CHAT_MODE  ), CB_GETCURSEL, 0, 0 );
-							if ( SelectedIndex == CB_ERR )
-							{
-								return FALSE;
-							}
-
-							if( SelectedIndex > 3)
-								SelectedIndex = 0;
-
-							switch ( SelectedIndex )
-							{
-							case TAB_MODE_CHAT:
-								m_siCurrentTabMode = TAB_MODE_CHAT;
-							//	SendDlgItemMessage( hDlg, IDC_COMBO_SELECT_CHAT_MODE, CB_SETCURSEL, 0, 0 );
-								LoadChat();
-								break;
-
-							case TAB_MODE_RESIDENTSCHAT:
-								m_siCurrentTabMode = TAB_MODE_RESIDENTSCHAT;
-							//	SendDlgItemMessage( hDlg, IDC_COMBO_SELECT_CHAT_MODE, CB_SETCURSEL, 0, 0 );
-								LoadResidentsChat();
-								break;
-
-							case TAB_MODE_GUILDCHAT:
-								m_siCurrentTabMode = TAB_MODE_GUILDCHAT;
-							//	SendDlgItemMessage( hDlg, IDC_COMBO_SELECT_CHAT_MODE, CB_SETCURSEL, 0, 0 );
-								LoadGuildChat();
-								break;
-
-
-							case TAB_MODE_PARTYCHAT:
-								m_siCurrentTabMode = TAB_MODE_PARTYCHAT;
-							//	SendDlgItemMessage( hDlg, IDC_COMBO_SELECT_CHAT_MODE, CB_SETCURSEL, 0, 0 );
-								LoadPartyChat();
-								break;
-
-							default:
-								return FALSE;
-							}
-						}
-						break;
-					}
-				}
-				break;
-				*/
 		
 		
 				case IDOK:					
@@ -1029,22 +978,6 @@ void CRichEditChatMgrDlg::AddChat( char *strUserID, char *strChatData, COLORREF 
 	strcat( m_strViewData, "\r\n" );
 	AddText( m_strViewData, TextColor );
 	
-	/*
-	strcpy( m_strViewData, "" );	
-	strcat( m_strViewData, "[" );
-	strcat( m_strViewData, strUserID );
-	strcat( m_strViewData, "] : " );	
-	strcat( m_strViewData, strChatData );
-	strcat( m_strViewData, "\r\n" );
-	SetFont( Color );
-	int iTotalTextLength = GetWindowTextLength(m_hRichEdit);
-	SendMessage( m_hRichEdit, EM_SETSEL,iTotalTextLength, iTotalTextLength );
-	SendMessage( m_hRichEdit, EM_REPLACESEL, 0, (LPARAM)m_strViewData );
-	int iStartPos = iTotalTextLength;
-	int iEndPos = GetWindowTextLength(m_hRichEdit);
-	SendMessage( m_hRichEdit, EM_SETSEL, iStartPos, iEndPos );
-	SendMessage( m_hRichEdit, EM_HIDESELECTION, 1, 0 );
-	*/
 
 	NextLineCount = SendMessage( m_hRichEdit, EM_GETLINECOUNT, 0, 0 );
 
@@ -1507,114 +1440,6 @@ void CRichEditChatMgrDlg::Push()
 		m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
 	}
 
-/*	if(siSelectedCombo ==0 && siSelectedMode ==TAB_MODE_CHAT) //일반채팅
-	{
-		siSelectedIndex =0;
-	}
-	else if(siSelectedCombo ==0 && siSelectedMode ==TAB_MODE_RESIDENTSCHAT)//주민채팅
-	{
-		siSelectedIndex =4	;
-	}
-	else if(siSelectedCombo ==0 && siSelectedMode ==TAB_MODE_GUILDCHAT ) //상단 채팅 
-	{
-		siSelectedIndex= 7;
-	}
-	else if( siSelectedCombo ==0 && siSelectedMode ==TAB_MODE_PARTYCHAT )  //파티 채팅
-	{
-		siSelectedIndex= 6;
-	}
-
-    else if(siSelectedCombo ==2)
-	{
-		siSelectedIndex =5 ;
-	}
-
-	else if(siSelectedCombo ==3 && siSelectedMode ==TOWN_CHAT_DATA_SEND ) //마을 공지
-	{
-		siSelectedIndex =2 ;
-	}
-
-	else if(siSelectedCombo ==3 && siSelectedMode ==RESIDENTSNOTIFY_CHAT_DATA_SEND) //주민공지
-	{
-		siSelectedIndex =3 ;
-	}
-	else
-	{
-		siSelectedIndex = siSelectedCombo;
-	}
-
-
-
-	stRichEditChatDataSend SendData;
-
-	switch( siSelectedIndex )
-	{
-	case 0:
-		{
-			SendData.si16Msg = CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, m_strChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 1:
-		{
-			SendData.si16Msg = HEAD_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, m_strChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 2:
-		{
-			SendData.si16Msg = TOWN_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, m_strChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 3:
-		{
-			SendData.si16Msg = RESIDENTSNOTIFY_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, m_strChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 4:
-		{		
-			SendData.si16Msg = RESIDENTS_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, m_strChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 5:
-		{		
-			SendData.si16Msg = NEWS_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, m_strChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 6:
-		{
-			SendData.si16Msg =PARTY_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, m_strChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 7:
-		{
-            SendData.si16Msg =GUILD_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, m_strChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 8:
-		{
-			SendData.si16Msg =GUILD_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, m_strChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-
-	}
-*/
 	return;
 }
 
@@ -1688,71 +1513,6 @@ void CRichEditChatMgrDlg::Push( SI16 SelectedIndex, char *ChatData )
 		}
 		break;
 
-/*	switch( SelectedIndex )
-	{
-	case 0:
-		{
-			SendData.si16Msg = CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, ChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 1:
-		{
-			SendData.si16Msg = HEAD_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, ChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 2:
-		{
-			SendData.si16Msg = TOWN_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, ChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 3:
-		{
-			SendData.si16Msg = RESIDENTSNOTIFY_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, ChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 4:
-		{		
-			SendData.si16Msg = RESIDENTS_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, ChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 5:
-		{		
-			SendData.si16Msg = NEWS_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, ChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-	case 6:
-		{
-			SendData.si16Msg =PARTY_CHAT_DATA_SEND;
-			strcpy( SendData.strChatData, ChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-		break;
-
-	case 7:
-		{
-			SendData.si16Msg =GUILD_CHAT_DATA_SEND;;
-			strcpy( SendData.strChatData, ChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-	case 8:
-		{
-			SendData.si16Msg =GUILD_CHAT_DATA_SEND;;
-			strcpy( SendData.strChatData, ChatData );
-			m_pRichEditChatDataSendMgr->AddData( (char*)&SendData, sizeof( stRichEditChatDataSend ) );
-		}
-*/
 	}
 	
 	return;

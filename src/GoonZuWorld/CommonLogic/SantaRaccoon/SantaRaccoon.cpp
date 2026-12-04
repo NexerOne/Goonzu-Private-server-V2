@@ -74,47 +74,6 @@ void cltSantaRaccoonManager::Action()
 
 	TCHAR buf[256] = TEXT("");
 
-/*
-	// 생성된 시간의 십분이 지났다면 모두 삭제한다.
-	if(m_siLastSantaCreatedTime == ((cltServer*)pclClient)->sTime.wHour )
-	{ 
-		if( m_siLastSantaDeletedTime != m_siLastSantaCreatedTime
-			&& ((cltServer*)pclClient)->sTime.wMinute > 10 )
-		{
-            // 모든 산타 삭제
-
-			id = 0;
-			index = 0;
-			while(id = pclClient->pclCM->GetCharOrder(index))
-			{
-				index++;
-
-				if (id > 0 && pclClient->pclCM->IsValidID(id))
-				{
-					cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
-
-					if (pclchar->GetKind() == GetSantaRaccoonKind() )
-					{
-						// 셀 내에서의 정보를 삭제한다. 
-						pclClient->pclCM->CR[id]->DeleteInCell();
-						if(pclClient->pclCM->DeleteChar( id ) == TRUE)
-						{
-							index--;
-						}
-					}
-
-				}
-
-			}
-
-
-			m_siLastSantaDeletedTime = m_siLastSantaCreatedTime;
-		}
-
-		return;
-	}
-
-*/
 
 
 	// 한시간에 한번만 생성을 체크한다

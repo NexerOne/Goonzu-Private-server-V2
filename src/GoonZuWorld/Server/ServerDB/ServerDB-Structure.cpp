@@ -1496,62 +1496,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_REPAIRSTRUCTURE(sPacketHeader* pPacket)
 
 	}
 }
-/*
-void cltServer::DoMsg_DBMSG_RESPONSE_REPAIRSTRUCTURE(sPacketHeader* pPacket)
-{
-	sDBResponse_RepairStructure *pclMsg = (sDBResponse_RepairStructure *)pPacket;
-	
-	SI32 id = pclMsg->usCharID;
-	
-	if(pclCM->IsValidID(id) == FALSE) return;
-
-	switch( pclMsg->siResult ) {
-	case 1:
-		{
-
-			cltStrInfo *pclStrInfo = GetStrInfo( pclMsg->siVillageUnique, pclMsg->siRankType );
-
-			if( pclStrInfo ) {
-				pclStrInfo->clCommonInfo.siUseItemNum = pclMsg->siUseItemNum;
-			}
-
-			// 인벤토리 갱신
-//			if( pclCM->IsValidID(id) ) //&& pclCM->CR[id]->pclCI->GetPersonID() == pclMsg->siPersonID )
-//			{
-
-			if ( pclMsg->siItemNum < 0 || pclMsg->siItemNum > MAX_ITEM_PILE_NUMBER )
-			{
-				return;
-			}
-
-			if ( pclMsg->siItemNum == 0 )
-			{
-				pclCM->CR[id]->pclCI->clCharItem.clItem[ pclMsg->siItemInventoryIndex ].Init();
-			}
-			else
-			{
-				if ( pclCM->CR[id]->pclCI->clCharItem.clItem[ pclMsg->siItemInventoryIndex ].siUnique != pclMsg->siItemUnique )
-				{
-					return;
-				}
-
-				pclCM->CR[id]->pclCI->clCharItem.clItem[ pclMsg->siItemInventoryIndex ].siUnique = pclMsg->siItemUnique;
-				pclCM->CR[id]->pclCI->clCharItem.clItem[ pclMsg->siItemInventoryIndex ].siItemNum = pclMsg->siItemNum;
-			}
-
-			pclCM->CR[id]->SetUpdateSwitch( UPDATE_INVENTORY, true , 0);
-
-			cltGameMsgResponse_RepairStructure sendMsg( pclMsg->siRankType, pclMsg->siUseItemNum );
-			cltMsg clMsg( GAMEMSG_RESPONSE_REPAIRSTRUCTURE, sizeof( sendMsg ), (BYTE*)&sendMsg );
-			pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-
-		}
-		break;
-
-	}
-
-}
-*/
 
 void cltServer::DoMsg_DBMSG_RESPONSE_SETSTRREPAIRITEM(sPacketHeader* pPacket)
 {

@@ -149,29 +149,6 @@ void CNdoorsWebManager::Navigate_PostType( CString & strLoginURL ,  CString & st
 
 	pWebBrowser->Navigate2( &vtURL, &vtFlag, &vtTarget, &vtPost, &vtHeader); 
 
-	/*//{{ 스크롤 없애기 - 문서 로드 완료 이벤트 후에 들어가야됨
-	HRESULT hr = S_OK;
-	IDispatch* pDocDisp = NULL;
-	hr = pWebBrowser->get_Document(&pDocDisp);
-	if (pDocDisp)
-	{ 
-	VARIANT v;
-	VariantInit(&v);
-	IHTMLDocument2* pDoc = NULL; 
-	hr = pDocDisp->QueryInterface(IID_IHTMLDocument2, reinterpret_cast<void **>(&pDoc));
-	IHTMLElement* pElement = NULL; 
-	hr = pDoc->get_body(&pElement);
-	IHTMLBodyElement* pBodyElement = NULL; 
-	hr = pElement->QueryInterface(IID_IHTMLBodyElement, (void**)&pBodyElement); 
-	if (pBodyElement) { 
-	pBodyElement->put_scroll(::SysAllocString(L"no")); //show : auto 
-	pBodyElement->Release();
-	}
-	pElement->Release(); 
-	pDoc->Release(); 
-	pDocDisp->Release(); 
-	//}}
-	}*/
 	pWebBrowser->Release();
 	CoUninitialize();
 }

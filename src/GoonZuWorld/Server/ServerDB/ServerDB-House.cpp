@@ -73,39 +73,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RECALLHOUSE(sPacketHeader* pPacket)
 	//-------------------------------------------
 	// 시전안의 물품을 역참으로 보낸다. 
 	//-------------------------------------------
-	/*	cltHouseUnit* punit =pclHouseManager->pclStruct[villageunique]->GetHouseUnit(houseindex);
-	if(punit)
-	{
-	bool bfirstswitch = false;
-	for(SI32 i = 0;i < MAX_HOUSEUNIT_STORAGE_ITEM_NUMBER;i++)
-	{
-	cltItem* pclitem = &(punit->clStorageInfo.clItem[i]);
-
-	if(pclitem->siUnique)
-	{
-	if(bfirstswitch == false)
-	{
-	bfirstswitch = true;
-	TCHAR buffer[256];
-	TCHAR* pText = GetTxtFromMgr(3792);
-	TCHAR index[128]= TEXT(" ") ;
-
-	sprintf(index,TEXT("%d"),houseindex +1);
-	Nsprintf(buffer,pText,TEXT("village"), pclVillageManager->GetName(villageunique)   ,TEXT("index"),  index  ,NULL);
-
-	//sprintf(buffer,pText,pclVillageManager->GetName(villageunique), houseindex +1);
-
-	SendPostOfficeItemToPerson((TCHAR*)punit->clPerson.GetName(), pclitem, buffer);
-	}
-	else
-	{
-	SendPostOfficeItemToPerson((TCHAR*)punit->clPerson.GetName(), pclitem, NULL);
-	}
-
-	}
-	}
-	}
-	*/
 
 	// 시전을 회수한다. 
 	pclHouseManager->RecallHouse(villageunique, houseindex);
@@ -751,16 +718,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_MOVEITEMSTGTOINV(sPacketHeader* pPacket)
 		//------------------------------------------
 		// 사용기간을 확인한다.
 		//------------------------------------------
-		/*if(CheckItemUseDayOver(&pclMsg->clInvItem))
-		{	
-		// DB 삭제 요청
-		sDBRequest_UseItem useitem(id,pclCM->CR[id]->pclCI->GetPersonID(),pclMsg->siInvPos
-		,&pclMsg->clInvItem,USEITEM_REASON_DATEOVER);
-		pclGameDBProcess->SendMsg(DBSELECT_BASE,(sPacketHeader *)&useitem);
-
-		// 유저에게 메시지
-
-		}*/
 
 		SI32 itemunique = pclMsg->clInvItem.siUnique ;
 		if ( itemunique > 0 )
@@ -845,23 +802,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HOUSEUNITSTABLECREATE(sPacketHeader* pPacke
 
 	if( pclCM->IsValidID( id ) && pclCM->CR[id]->pclCI->GetPersonID() == pclMsg->siPersonID )
 	{
-		/*
-		// 세금 내고 남은돈 업데이트
-		pclCM->CR[id]->pclCI->clIP.SetMoney( pclMsg->siPersonLeftMoney );
-
-		// 시전 보유자금 업데이트 
-		cltStrInfo *pStrInfo = GetStrInfo( pclMsg->siVillageUnique, RANKTYPE_HOUSE );
-		if( pStrInfo ) 
-		{
-		pStrInfo->clCommonInfo.clMoney.Set( &pclMsg->clLeftHouseUnitMoney );
-		}
-		else
-		{
-		// 시전이 없는 마을이 나중에 생기면... 이런 요상한 경우가 생길수 있지...
-		pclMsg->clLeftHouseUnitMoney.Set( (__int64)(0) );
-		pclLog->FilePrint( TEXT("HouseUnitError.txt"), TEXT("pStrInfo == NULL, VillageUnique = %d"), pclMsg->siVillageUnique );
-		}
-		*/
 
 		//pclCM->CR[id]->pclCI->clCharItem.clItem[ pclMsg->siItemPos ].Set( &pclMsg->clLeftItem );
 		GMONEY siCurrentMoney = pclClient->pclCM->CR[id]->pclCI->clIP.GetMoney();

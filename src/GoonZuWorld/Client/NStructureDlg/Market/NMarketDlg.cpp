@@ -86,17 +86,6 @@ void NMarketDlg::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI16 Data
 
 void NMarketDlg::DrawDialogLast( SI32 ScreenRX, SI32 ScreenRY  )
 {
-	/*
-	if(m_siImageIndex < 0) 
-		return;
-	cltClient *pclclient = ( cltClient * )pclClient;
-	TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( m_siImageType );
-
-	if ( pSpr )
-	{
-		GP.PutSpr(pSpr, ScreenRX + GetX() + 17, ScreenRY + GetY() + 47, m_siImageIndex );
-	}
-*/
 
 	((NMarketUserBuyDlg*)m_pUserChildDlg[ 1 ])->DrawDialogLast(ScreenRX, ScreenRY  );
 

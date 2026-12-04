@@ -417,35 +417,6 @@ void NStrSubBaseDlg::NDlgProc( UINT nEvent, int nControlID, CControllerObj* pCon
 			switch( nEvent ) {
 			case EVENT_BUTTON_CLICKED:
 				{
-/*					cltClient* pclclient = (cltClient*)pclClient;
-
-					cltGuildRankManager* pGuildRank = pclclient->pclGuildRankManager;
-					//cltGuildStructManager* pGuildStrMgr = (cltGuildStructManager*)m_pStrManager;
-
-					//SI32 villageunique = m_pStrManager->pclCM->CR[1]->GetCurrentVillageUnique();
-					if(m_siVillageUnique <=0 || m_siVillageUnique >=MAX_VILLAGE_NUMBER ) return;
-					if(m_uiUnitSlot < 0 || m_uiUnitSlot >= MAX_GUILDUNIT_NUMBER ) return;
-
-					SI32 chiefid = pGuildRank->clRank[m_siVillageUnique][ m_uiUnitSlot ][ cltGuildRankManager::GUILDRANK_CHIEF ].clPerson.GetPersonID();
-
-					// 자신이 단위 길드 행수로 이미 등록되어 있어야  한다. 
-					if( chiefid != m_pStrManager->pclCM->CR[1]->pclCI->GetPersonID() )
-					{
-						TCHAR* pText = GetTxtFromMgr(5282);
-						SetMainExplain(pText);
-						return;
-					}
-
-					SetChiefMode( !(BOOL)m_bChiefMode );
-
-					if( m_bChiefMode == TRUE ) // user => chief로 갈때
-					{
-						cltGuildStructManager *pGuilductManager = pclClient->pclGuildStructManager;
-						//------------------------------------------
-						// 서버로 단위 길드원 희망자 리스트를 요청한다. 
-						//------------------------------------------
-						pGuilductManager->RequestGuildUnitInfo( 1, m_siVillageUnique, m_uiUnitSlot );
-					}*/
 
 				}
 				break;

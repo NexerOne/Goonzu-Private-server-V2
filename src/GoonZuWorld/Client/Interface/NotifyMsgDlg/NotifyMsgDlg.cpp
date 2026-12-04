@@ -130,16 +130,6 @@ void CNotifyMsgDlg::SetText( TCHAR *Title, TCHAR *strPrintData, ... )
 //	MovePos( 445 + (g_SoundOnOffDlg.m_bMaxWindowMode? 30:0) , 100);
 
 
-	/*
-	if ( WINVER >= 0x0400 )
-	{
-		m_pTextStatic->SetText( PrintMsg, DT_LEFT | DT_TOP | DT_WORDBREAK | DT_EDITCONTROL );
-	}
-	else
-	{
-		m_pTextStatic->SetText( PrintMsg, DT_LEFT | DT_TOP | DT_WORDBREAK );
-	}
-	*/
 }
 
 void CNotifyMsgDlg::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI16 DataLen )

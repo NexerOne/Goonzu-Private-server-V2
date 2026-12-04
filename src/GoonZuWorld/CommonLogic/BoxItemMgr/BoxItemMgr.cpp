@@ -550,18 +550,6 @@ void CBoxItemMgr::LoadAllBoxItemSet( void )
 		}
 	}
 
-	/*
-	for ( NkRbTreeMapPos kPos=m_clMapBoxItemSet.GetBeginPos(); kPos!=m_clMapBoxItemSet.GetEndPos(); kPos=m_clMapBoxItemSet.GetNextPos(kPos) )
-	{
-		siItemUnique = m_clMapBoxItemSet.GetKey( kPos );
-		if ( 0 < siItemUnique )
-		{
-			StringCchPrintf( szFileName, MAX_PATH, TEXT("ServerData/Box/%d.txt"), siItemUnique );
-
-			m_clMapBoxItemSet.GetData( kPos ).LoadBoxItemSet( szFileName );
-		}
-	}
-	*/
 
 }
 

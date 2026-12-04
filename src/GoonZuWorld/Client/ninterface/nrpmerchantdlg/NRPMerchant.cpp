@@ -1,4 +1,4 @@
-
+﻿
 
 #include "../../../Client/Client.h"
 #include "../../../CommonLogic/Msg/MsgType-NPC.h"
@@ -150,21 +150,6 @@ void CALLBACK CNRPMerchant::NRPMerchantDlgProc(UINT nEvent, int nControlID, CCon
 					pclclient->SetMsgBox( &MsgBox, TempBuffer, Size );	
 
 
-					/*
-					if( m_SelectedListIndex < 0  || m_SelectedListIndex >= MAX_RECOMMAND_PRODUCT ) break;
-
-					stRecommandProduct* sRecommandProduct = &pclClient->pclRPMerchantNPCMgr->m_RecommandProduct[m_SelectedListIndex];
-
-					SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique( sRecommandProduct->ItemUnique );
-
-					cltItem clItem	= pclClient->pclItemManager->pclItemInfo[ref]->clItem;
-
-					clItem.SetItemNum( sRecommandProduct->ItemNum );
-					clItem.uiDateUseDay = sRecommandProduct->ItemUseDate;
-
-					cltGameMsgRequest_BuyRecommandProduct	clRPMerchantBuyItem( m_SelectedListIndex , &clItem  );
-					cltMsg clMsg( GAMEMSG_REQUEST_BUYRECOMMANDPRODUCT,sizeof(cltGameMsgRequest_BuyRecommandProduct), (BYTE*)&clRPMerchantBuyItem  );
-					pclClient->SendMsgToServer( (sPacketHeader*)&clMsg );*/
 
 				}
 				break;

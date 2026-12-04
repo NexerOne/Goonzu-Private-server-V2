@@ -44,17 +44,6 @@ cltGlobalImgFile::cltGlobalImgFile()
 	Add(GIMG_SKILLEXPCOUNTER,	TEXT("GImg\\SkillExpCounter.Spr"));
 
 	// 캐릭터 특수 이펙트 관련 - 부적 붙이고 공격
-/*	Add(GIMG_1HAND_SWING_EFFECT,		"GImg\\Special_Sword.Spr");
-	Add(GIMG_2HAND_BRANDISH_EFFECT,		"GImg\\Special_Spear_Brandish.Spr");
-	Add(GIMG_2HAND_JAB_EFFECT,			"GImg\\Special_Spear_Jab.Spr");
-
-	Add(GIMG_HORSE1HAND_SWING_EFFECT,	TEXT("GImg\\Special_Sword_Horse.Spr"));
-	Add(GIMG_HORSE2HAND_BRANDISH_EFFECT, TEXT("GImg\\Special_Spear_Brandish_Horse.Spr"));
-	Add(GIMG_HORSE2HAND_JAB_EFFECT,		"GImg\\Special_Spear_Jab_Horse.Spr");
-
-	Add(GIMG_1HANDDMG_SWING_EFFECT,		"GImg\\Special_SwordDmg.Spr");
-	Add(GIMG_2HANDDMG_BRANDISH_EFFECT,	TEXT("GImg\\Special_SpearDmg_Brandish.Spr"));
-	Add(GIMG_2HANDDMG_JAB_EFFECT,		"GImg\\Special_SpearDmg_Jab.Spr");*/
 
 	Add(GIMG_SPECIAL_SWORD,					TEXT("GImg\\Special_Sword.Spr"));
 	Add(GIMG_SPECIAL_SPEAR_BRANDISH,		TEXT("GImg\\Special_Spear_Brandish.Spr"));
@@ -270,21 +259,6 @@ cltGlobalImgFile::cltGlobalImgFile()
 	Add(GIMG_SEEDDROP4,			TEXT("GImg\\SeedDrop4.Spr"));
 
 	////////////////////////////////////////////////////////////////////
-/*
-	if (pclClient->siServiceArea == ConstServiceArea_Korea) {
-		Add(GIMG_ITEMSEALED,	TEXT("GImg\\ITEM_SEALED_K.SPR"));
-	}	
-	else if (pclClient->siServiceArea == ConstServiceArea_China || pclClient->siServiceArea == ConstServiceArea_Japan) {
-		Add(GIMG_ITEMSEALED, TEXT("GImg\\ITEM_SEALED_C.SPR"));
-	}
-	else if (pclClient->siServiceArea == ConstServiceArea_Taiwan) {
-		Add(GIMG_ITEMSEALED,	TEXT("GImg\\ITEM_SEALED_E.SPR"));
-	}	
-	else{
-		Add(GIMG_ITEMSEALED,	TEXT("GImg\\ITEM_SEALED_E.SPR"));
-	}
-	////////////////////////////////////////////////////////////////////////////
-*/
 	Add(GIMG_ITEMSEALED,				TEXT("GImg\\ITEM_SEALED.SPR"));//이미지 리소스 분리 작업 [2007.07.18 성웅]
 
 	Add(GIMG_MAGIC_FROZENGOLEM,			TEXT("GImg\\MagicFrozenGolem.SPR"));

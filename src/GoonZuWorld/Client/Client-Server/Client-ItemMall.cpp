@@ -42,18 +42,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ITEMMALLEXISTENCE(cltMsg* pclMsg, SI32 id
 	{
 		pclCM->CR[1]->pclCI->clItemMall.SetExistence(pclInfo->bExistence);
 
-		/*if( true == pclInfo->bExistence )
-		{
-			if( m_pDialog[NITEMMALLMANAGER_DLG] == NULL )
-			{
-				CreateInterface(NITEMMALLMANAGER_DLG);
-			}
-
-			if( m_pDialog[NITEMMALLMANAGER_DLG])
-			{
-				((CNItemMallButtonManager*)m_pDialog[NITEMMALLMANAGER_DLG])->SetFlash( pclInfo->bExistence );
-			}
-		}*/
 	}
 	else
 	{
@@ -459,23 +447,6 @@ void cltClient::DoMag_GAMEMSG_RESPONSE_BILLPAGE_URL(cltMsg* pclMsg, SI32 id)
 
 	g_LoginNoticeDlg.Set( BillPageURL, 818, 600 );
 	
-	 /*
-	if( g_bFullScreen)
-		ShowWindow( pclclient->GetHwnd(), SW_MINIMIZE );
-	
-	CNdoorsWebManager WebManager;
-	CString strUrl = BillPageURL;
-	CString strPost ;
-	strPost.Empty();
-
-	HWND hWnd;
-
-   	WebManager.Navigate_Popup(strUrl, strPost,980,705 , &hWnd );
-
-
-	SetFocus( hWnd);
-	ShowWindow( hWnd ,SW_RESTORE );
-	*/
 
 }
 

@@ -95,24 +95,6 @@ bool CMagicPalmWindObj::Action()
 		return true;
 	}	
 
-	/*
-	if ( pclClient->GameMode == GAMEMODE_SERVER )		// 서버
-	{
-	if ( m_si32CurrentFrame == MAX_MAGIC_THUNDER_FRAME_NUM / 2 )
-	{
-	SI32 charunique = m_pMagicThunderInfo->sHeader.si32ToID;
-	SI32 id			= pclClient->pclCM->GetIDFromCharUnique(charunique);
-
-	if(pclClient->pclCM->IsAlive(id) == TRUE)
-	{
-	SetDamage( 10 );
-	}
-	}
-	}
-	else												// 클라이언트
-	{
-	}
-	*/
 
 	//--------------------------------------------------------
 	//--------------------- 출발하는 놈 꺼

@@ -37,18 +37,6 @@ public:
 		m_bUseToolTip = bSet;
 	}
 
-	/*
-	// 급조 그냥 필요해서
-	SI32 GetPositionX()
-	{
-		return m_siX;
-	}
-
-	SI32 GetPositionY()
-	{
-		return m_siY;
-	}
-	*/
 
 	void SetAniType( bool bSet )
 	{

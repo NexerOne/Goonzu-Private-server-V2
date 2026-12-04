@@ -1,4 +1,4 @@
-#ifndef _RICHODBC_H
+﻿#ifndef _RICHODBC_H
 #define _RICHODBC_H
 
 // RichODBC.cpp: implementation of the RichODBC class.
@@ -824,24 +824,6 @@ void RichODBC::BeginSP(char *pszQuery)
 	//int index = 0;
 	//bool bFind  = pclHashTableString->Find(pszQuery, index);
 
-/*	if(bFind)
-	{
-		if(pclPerformance != NULL && index >= 0 && index < MAX_PRCEDURE_COUNT)
-		{
-			pclPerformance[index].siCall++;
-		}
-	}
-	else
-	{
-		if(pclPerformance != NULL && siPerformanceCount >= 0 && siPerformanceCount < MAX_PRCEDURE_COUNT)
-		{
-			strncpy(pclPerformance[siPerformanceCount].szProcedureName, pszQuery, 128);
-			pclPerformance[siPerformanceCount].szProcedureName[127] = '\0';
-			pclHashTableString->Insert(pszQuery, siPerformanceCount);
-			pclPerformance[siPerformanceCount].siCall++;
-			siPerformanceCount++;
-		}
-	}*/
 
 	//strcpy(m_pszQuery, "{call ");
 	m_kQuery =  "{call ";
@@ -850,32 +832,6 @@ void RichODBC::BeginSP(char *pszQuery)
 
 	PrintQuery((TCHAR*)pszQuery);
 
-/*	if( GetTickCount() - dwLastTick > 300000 )		// 5분에 한번씩 저장
-	{
-		dwCurrentTick += GetTickCount() - dwLastTick;
-
-		dwLastTick = GetTickCount();
-
-		// 일단 개수로 로그인지, 게임인지 판단한다.
-		TCHAR	szFileName[256];
-		if( siPerformanceCount < 10 )	{		strncpy(szFileName, "Procedure_Performance_Log.log", 256);		}
-		else							{		strncpy(szFileName, "Procedure_Performance_Game.log", 256);		}
-
-		FILE* fp = fopen(szFileName, "w");
-		if(fp)
-		{
-			fprintf(fp, "Procedure\tCall\tCall/Sec\n");
-			for(SI32 i=0; i<siPerformanceCount; i++)
-			{
-				SI32 siSec = dwCurrentTick / 1000;
-				if(siSec <= 0)		siSec = 1;
-				fprintf(fp, "%s\t%d\t%f\n", pclPerformance[i].szProcedureName, 
-											pclPerformance[i].siCall, 
-											(float)pclPerformance[i].siCall / (float)siSec);
-			}
-			fclose(fp);
-		}
-	}*/
 }
 
 void RichODBC::EndSP()

@@ -1637,22 +1637,6 @@ void CNNewInventory::UseNolimitTicket(SI32 ItemUnique, SI32 Type)
 			pclclient->SetMsgBox( &MsgBox, TempBuffer, Size );
 	}
 	//이미 다른 기간제 워프 티켓을 사용하고 있고 무한워프 티켓을 사용하고 있을 경우
-	/*
-	else if (Type ==NOLIMIT_TICKET &&
-		pclClient->pclCM->CR[1]->pclCI->clBI.bUseNoLimitTicketWarp == true&&
-		pclClient->pclCM->CR[1]->pclCI->clBI.siNoLimitTicketWarpDateVary < MAX_GAME_DATE){
-			cltClient *pclclient = ( cltClient * )pclClient;
-			TCHAR * pTitle = GetTxtFromMgr(7863);
-			TCHAR * pText = GetTxtFromMgr(7864);
-			stMsgBox MsgBox;
-			MsgBox.Set( this, pTitle, pText , MSGBOX_TYPE_OK, 5 );
-			BYTE TempBuffer[ 128 ];
-			SI16 Size = sizeof( ItemUnique );
-			memcpy( TempBuffer, &ItemUnique, sizeof( ItemUnique ) );	
-
-			pclclient->SetMsgBox( &MsgBox, TempBuffer, Size );
-		}
-	*/
 	// 그외의 경우에 워프 티켓을 사용한다.(날짜가 중복 되므로)
 	else{
 		TCHAR* pTitle = NULL;

@@ -1,4 +1,4 @@
-#include "../Client/NInterface/NTeacherDlg/TeacherDlg.h"
+﻿#include "../Client/NInterface/NTeacherDlg/TeacherDlg.h"
 #include "../Client/NInterface/NTeacherDlg/FatherDlg.h"
 #include "../Client/NInterface/NTeacherDlg/ChildDlg.h"
 
@@ -48,26 +48,6 @@ CNTeacherDlg::~CNTeacherDlg()
 
 void CNTeacherDlg::Create(bool bTeacherMode)
 {
-/*	if(bTeacherMode)
-	{
-		m_bTeacherMode = true;
-		if(m_pNChildDlg == NULL)
-		{
-			m_pNChildDlg = new CNChildDlg();
-			m_pNChildDlg->Create();
-		}
-	}
-	else
-	{
-		m_bTeacherMode = false;
-		if(m_pNFatherDlg == NULL)
-		{
-			m_pNFatherDlg = new CNFatherDlg();
-			m_pNFatherDlg->Create();
-		}
-	}
-
-	Show();*/
 }
 
 
@@ -81,39 +61,10 @@ void CALLBACK CNTeacherDlg::CallBackDialogNTeacherDlg( UINT nEvent, int nControl
 
 void CNTeacherDlg::Hide()
 {
-/*	SetTimerOnOff( false );
-
-	CControllerMgr::Show( false );
-
-	if(m_bTeacherMode)
-	{
-		m_pNChildDlg->Hide();
-	}
-	else
-	{
-		m_pNFatherDlg->Hide();
-	}
-
-	return;*/
 }
 
 void CNTeacherDlg::Show()
 {
-/*	SetTimerOnOff( true );
-
-	CControllerMgr::Show( true );
-
-	if(m_bTeacherMode)
-	{
-		m_pNChildDlg->Show();
-	}
-	else
-	{
-		m_pNFatherDlg->Show();
-	}
-
-
-	return;*/
 }
 
 void CNTeacherDlg::Action()

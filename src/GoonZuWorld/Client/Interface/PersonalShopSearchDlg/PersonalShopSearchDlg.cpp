@@ -496,32 +496,6 @@ void CPersonalShopSearchDlg::Show()
 	m_LastSearchTime = pclClient->CurrentClock;
 	SetForegroundWindow( m_hDlg );
 
-	/*
-	///////////////////////////////////////////////
-	// TEMP
-	///////////////////////////////////////////////
-	m_clSearhShopData.m_siShopMode = PSHOP_MODE_SELL;
-	m_clSearhShopData.m_siItemMarketPrice = 10000;
-	cltItem clItem;
-	clItem.siUnique  = 14040;
-	clItem.siItemNum = MAX_ITEM_PILE_NUMBER;
-	for(SI32 i = 0; i < MAX_SEARCHSHOP_ITEM_NUMBER; ++i)
-	{
-		strcpy(m_clSearhShopData.m_szName[i], (char *)pclClient->pclCM->CR[1]->GetName());
-		//strcpy(m_clSearhShopData.m_szName[i], "가나다라마바사아자9");
-		strcpy(m_clSearhShopData.m_szName[i], "트로이의목마");
-		m_clSearhShopData.m_siLevel[i] = pclClient->pclCM->CR[1]->pclCI->clIP.GetLevel();
-		m_clSearhShopData.m_siMapIndex[i] = pclClient->pclCM->CR[1]->GetMapIndex();
-		m_clSearhShopData.m_siMapX[i] = pclClient->pclCM->CR[1]->GetX();
-		m_clSearhShopData.m_siMapY[i] = pclClient->pclCM->CR[1]->GetY();
-
-		m_clSearhShopData.m_clItem[i].Set(&clItem);
-		m_clSearhShopData.m_siPrice[i] = MAX_PRICE_IN_MARKET;//rand()%(MAX_PRICE_IN_MARKET+1);
-	}
-
-	m_bShopDataChanged = TRUE;
-	///////////////////////////////////////////////
-	*/
 
 	return;
 }

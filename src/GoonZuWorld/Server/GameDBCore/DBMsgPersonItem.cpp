@@ -1,4 +1,4 @@
-#include "DBGameProtocol.h"
+﻿#include "DBGameProtocol.h"
 #include "DBMsg-Item.h"
 #include "DBMsg-System.h"
 #include "DBMsg-Person.h"
@@ -921,43 +921,6 @@ void DBGameProtocol::MakeItemInv()
 		END_FETCHDATA()
 	END_NEXTRECORDSET()
 
-/*
-	BEGIN_NEXTRECORDSET()
-		// 사용된 도구의 결과 처리
-		// 보낼 패킷
-		sDBResponse_InputItemToPerson sendMsg2;
-		
-		sendMsg2.packetHeader.usCmd = DBMSG_RESPONSE_INPUTITEMTOPERSON;
-		sendMsg2.packetHeader.usSize = sizeof( sendMsg2 );
-		sendMsg2.usCharID = pRecvMsg->usCharID;
-		sendMsg2.siInputItemPersonOption = INPUTITEMPERSON_OPTION_NONE;
-
-		SI16 siUsedUnique = 0;
-		SI16 siUsedNum = 0;
-		BEGIN_FETCHDATA()
-			m_odbc.GetData( &sendMsg2.siResult,		0);
-			m_odbc.GetData( &sendMsg2.siPersonID,	0);
-			m_odbc.GetData( &sendMsg2.siItemPos,	0);
-			m_odbc.GetData( &sendMsg2.siChangedNum,	0);
-			GetItemData( &sendMsg2.clItem);
-			m_odbc.GetData( &siUsedUnique, 0 );
-			m_odbc.GetData( &siUsedNum, 0 );
-
-			// send
-			SendPacket( (BYTE *)&sendMsg2 );
-			// 로그 작성
-			if(sendMsg.siResult == 1)
-			{
-				char log[512] = "";
-				sprintf(log, "ItemPos = %d, UseAmount = %d, AfterAmount = %d"
-						, sendMsg2.siItemPos, siUsedNum, sendMsg2.clItem.siItemNum
-						);
-				sDBLogMsg_QueryString LogMsg( "Make item Tool", pRecvMsg->siPersonID, pRecvMsg->siMaterialPersonID, siUsedUnique, log);
-				SendLogMsg((sPacketHeader *)&LogMsg);
-			}
-		END_FETCHDATA()
-	END_NEXTRECORDSET()
-*/
 }
 
 void DBGameProtocol::EnchantItem()

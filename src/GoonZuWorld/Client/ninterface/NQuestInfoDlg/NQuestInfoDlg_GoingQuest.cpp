@@ -730,34 +730,6 @@ bool CNQuestInfoDlg_GoingQuest::AddQuestInfo( SI32 siQuestType, cltPersonQuestUn
 				//siFontIndex = 0;
 			}
 			break;
-		/*case QUEST_TYPE_LEVELUP_100:
-		case QUEST_TYPE_LEVELUP_101:
-		case QUEST_TYPE_LEVELUP_102:
-		case QUEST_TYPE_LEVELUP_103:
-		case QUEST_TYPE_LEVELUP_104:
-		case QUEST_TYPE_LEVELUP_105:
-		case QUEST_TYPE_LEVELUP_106:
-		case QUEST_TYPE_LEVELUP_107:
-		case QUEST_TYPE_LEVELUP_108:
-		case QUEST_TYPE_LEVELUP_109:
-		case QUEST_TYPE_LEVELUP_110:
-		case QUEST_TYPE_LEVELUP_111:
-		case QUEST_TYPE_LEVELUP_112:
-		case QUEST_TYPE_LEVELUP_113:
-		case QUEST_TYPE_LEVELUP_114:
-		case QUEST_TYPE_LEVELUP_115:
-		case QUEST_TYPE_LEVELUP_116:
-		case QUEST_TYPE_LEVELUP_117:
-		case QUEST_TYPE_LEVELUP_118:
-		case QUEST_TYPE_LEVELUP_119:
-		case QUEST_TYPE_LEVELUP_120:
-			{
-				TCHAR* pText = GetTxtFromMgr(3086);
-				StringCchPrintf( szQuestType, Const_Max_Buf_Size, TEXT("[ %s ]"), pText );
-
-				pclClient->pclItemManager->GetItemGImageFileIndexAndFont( ITEMUNIQUE(13025), &siGlobalImageIndex, &siFontIndex );
-			}
-			break;*/
 
 		default:
 			{

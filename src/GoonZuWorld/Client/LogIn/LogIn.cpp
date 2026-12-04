@@ -368,24 +368,6 @@ void cltClient::RequestJoinGame()
 	}
 	else
 	{
-		/*
-		if ( Size > 8 )
-		{	
-			if ( _tcsncmp( &Buffer[0], TEXT("gzbanner"), 8 ) == 0 || _tcsncmp( &Buffer[0], TEXT("GZBANNER"), 8 ) == 0 )
-			{
-				memcpy( clMsg.cookie, &Buffer[9], 20 );
-				clMsg.cookie[ 19 ] = NULL;
-			}
-			else
-			{
-				_tcscpy( clMsg.cookie, TEXT("GAME") );
-			}
-		}
-		else
-		{
-			_tcscpy( clMsg.cookie, TEXT("GAME") );
-		}
-		*/
 		if ( Size > 8 && Size < 255 )
 		{
 			Buffer[ Size ] = NULL;
@@ -485,19 +467,6 @@ void cltClient::RequestJoinGame()
 	memcpy ( clMsg.userpw, szPassword, 20 );
 	clMsg.userpw[ 19 ] = NULL;
 
-	/*
-	if ( RegistrationNumber > 0 )
-	{
-		TCHAR Buffer[256 ] = TEXT("");
-		sprintf( Buffer, TEXT("%d"), RegistrationNumber );
-		memcpy( clMsg.jumincode, Buffer, 7 );
-		clMsg.jumincode[ 7 ] = NULL;
-	}
-	else
-	{
-		clMsg.jumincode[ 0 ] = NULL;
-	}
-	*/
 				
 	MStrCpy( clMsg.userid, szID,		MAX_PLAYER_NAME );
 				

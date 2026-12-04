@@ -20,40 +20,6 @@
 //---------------------------------------------
 // Person의 경제 관련 정보중 증권관련 정보.
 //---------------------------------------------
-/*
-//_LEON_GUILD_STOCK
-class cltPGuildStockInfo{
-public:
-	cltGuildStockAccount	clInfo;
-	//cltCharOrderInfo		clOrderInfo;
-	cltGuildCharOrderInfo	clOrderInfo;
-
-	/*cyj
-	cltPGuildStockInfo();
-
-	void Init();
-	void Set(cltPGuildStockInfo* pinfo);
-	*/
-/*
-	cltPGuildStockInfo()
-	{
-	}
-
-	void Init()
-	{
-		ZeroMemory(this, sizeof(cltPGuildStockInfo));
-
-		clInfo.Init();
-		clOrderInfo.Init();
-	}
-
-	void Set(cltPGuildStockInfo* pinfo)
-	{
-		memcpy(this, pinfo, sizeof(cltPGuildStockInfo));					//ok
-	}
-
-
-};*/
 
 
 class cltPStockInfo{

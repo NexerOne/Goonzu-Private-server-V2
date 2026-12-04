@@ -288,70 +288,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_MAKEITEMINV(sPacketHeader* pPacket)
 
 
 						// 해당 기술의 현재 수준을 구한다. 
-						/*SI32 skilllevel = pclchar->pclCI->clCharSkill.GetTotalSkillLevel(skillunique, 0, 0, pclchar->pclCI->clCharItem.clItem);
-
-						// 제조 레벨에 해당하는 등급을 구한다.
-						SI32 skillrank = (skilllevel/6) + 1;
-						if( skillrank > 16 )	skillrank = 15;
-
-						SI32 skillLevelLimit = pclItemManager->pclItemInfo[ref]->clSkillInfo.siSkillLevel;
-
-						// 제조 하려는 아이템의 등급을 구한다.
-						SI32 skillRankLimit = ( skillLevelLimit/6 ) + 1;
-						if( skillRankLimit > 16 )	skillRankLimit = 15;
-
-						// 아이템과 유저 등급차에 의한 패널티 계산 ( 전투, 제조 경험치 적용 )
-						SI32 siskillgap = skillrank - skillRankLimit;
-						SI32 siPenalty = 120;
-						if ( siskillgap == 1)		siPenalty = 100;
-						else if (siskillgap == 2 )	siPenalty = 80;
-						else if (siskillgap == 3 )	siPenalty = 20;
-						else if (siskillgap == 4 )	siPenalty = 10;
-						else if (siskillgap == 5 )	siPenalty = 5;
-						else if (siskillgap >= 5 )	siPenalty = 2;
-
-						// 해당 기술의 책으로 인한 스킬레벨
-						SI32 skilllevlbybook = pclchar->pclCI->clCharSkill.GetSkillLevel(skillunique);
-						// 책으로 인한 기술습득에 의한 패널티
-						SI32 siPenalty2 = (100 - ( 30 - skilllevlbybook )*3 );
-
-						//--------------------------------------
-						// 경험치를 높여준다. 
-						//--------------------------------------
-
-
-						if ( (pclItemManager->GetItemAtb(pclMsg->clItem.siUnique) & ITEMATB_OBJECT) )
-						{
-                            // 기본 경험치를 구한다 - 제조 등급에 따라 틀려진다.
-							switch( skillrank )
-							{
-							case 1:
-							case 2:
-							case 3:
-							case 4:
-							case 5:			exp = 450;	break;
-							case 6:			exp = 550;	break;
-							case 7:			exp = 600;	break;
-							case 8:			exp = 600;	break;
-							case 9:			exp = 600;	break;
-							case 10:		exp = 600;	break;
-							case 11:		exp = 600;	break;
-							case 12:		exp = 600;	break;
-							case 13:		exp = 650;	break;
-							case 14:		exp = 700;	break;
-							case 15:		exp = 700;	break;
-							default:		exp = 0;
-							}
-
-							// 패널티 계산
-							exp = ( exp * siPenalty * siPenalty2 ) / 10000;
-
-						}
-						else
-						{
-							// 기존 경험치 공식 적용 (오브젝트가 아닐경우)
-							exp	= pclItemManager->GetMakeExpFromItemPrice(pclprice->siPrice * pclMsg->siAddedNum, pclchar->pclCI->clIP.GetLevel()); 
-						}*/
 
 						// 피로방지 시스템 적용
 						exp = pclchar->CalcTiredPoint( exp );
@@ -385,26 +321,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_MAKEITEMINV(sPacketHeader* pPacket)
 
 
 						// 등급에 따른 기본 경험치
-/*						if ((pclItemManager->GetItemAtb(pclMsg->clItem.siUnique) & ITEMATB_OBJECT) )
-						{
-
-
-							skillexp = 230;
-							if ( skillrank > 5 )
-							{
-								skillexp = 40;
-								for ( SI16 i = 1 ; i < skillrank ; i++)
-									skillexp += ( i + 2 )* 10;
-							}
-
-							// 패널티 계산
-							skillexp = ( skillexp * siPenalty * siPenalty2 ) / 10000;
-						}
-						else
-						{
-							// 기존 기술 경험치 공식, 오브젝트가 아닐경우, 일본판일경우
-							skillexp = pclItemManager->GetMakeSkillExpFromItemPrice(pclprice->siPrice * pclMsg->siAddedNum, skilllevel); 
-						}*/
 
 
 						////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -2623,31 +2539,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_MOVEITEMPERSON(sPacketHeader* pPacket)
 		pclCM->CR[winID]->SendNetMsg((sPacketHeader*)&clMsg);
 	}
 
-/*	if(pclCM->IsValidID(id) )
-	{
-		// 메시지를 보낸 놈이 대상자와 같다면, 
-		if(pclCM->CR[id]->pclCI->GetPersonID() == pclMsg->siFromPersonID)
-		{
-			pclCM->CR[id]->pclCI->clCharItem.clItem[pclMsg->siFromItemPos].Set(&pclMsg->clFromItem);
-
-			// 클라이언트로 업데이트 된 정보를 보낸다. 
-			cltGameMsgResponse_PersonItemInfo clinfo(pclMsg->siFromItemPos, PERSONITEMINFO_OPTION_NONE, 0, 0, &pclMsg->clFromItem, 0);
-			cltMsg clMsg(GAMEMSG_RESPONSE_PERSONITEMINFO, sizeof(clinfo), (BYTE*)&clinfo);
-			pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-
-		}
-
-		if(pclCM->CR[id]->pclCI->GetPersonID() == pclMsg->siToPersonID)
-		{
-			pclCM->CR[id]->pclCI->clCharItem.clItem[pclMsg->siToItemPos].Set(&pclMsg->clToItem);
-
-			// 클라이언트로 업데이트 된 정보를 보낸다. 
-			cltGameMsgResponse_PersonItemInfo clinfo(pclMsg->siToItemPos, PERSONITEMINFO_OPTION_NONE, 0, 0, &pclMsg->clToItem, 0);
-			cltMsg clMsg(GAMEMSG_RESPONSE_PERSONITEMINFO, sizeof(clinfo), (BYTE*)&clinfo);
-			pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-
-		}
-	}*/
 }
 
 // 아이템을 사용하라는 요청에 대한 응답. 
@@ -3072,80 +2963,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERFORMANCEUPGRADEITEM(sPacketHeader* pPack
 	return;
 }
 
-/*void cltServer::DoMsg_DBMSG_RESPONSE_DELETE_LIMITDATEITEM(sPacketHeader* pPacket)
-{
-sDBResponse_Delete_LimitDateItem * pclMsg = (sDBResponse_Delete_LimitDateItem*)pPacket;
 
-if ( pclMsg->siResult == 1 )
-{
-SI32 id = pclMsg->siCharID ;
-
-if ( id > 0 && pclCM->IsValidID(id) && pclCM->CR[id]->pclCI->GetPersonID() == pclMsg->siPersonID )
-{
-pclCM->CR[id]->pclCI->clCharItem.clItem[pclMsg->siItemPos].Set(&pclMsg->clItem);
-pclCM->CR[id]->pclCI->clLimitDateItem.Delete(pclMsg->siItemUnique);
-
-cltGameMsgResponse_LimitDateItem_Info clinfo(pclCM->CR[id]->pclCI->clLimitDateItem.siItemUnique,pclCM->CR[id]->pclCI->clLimitDateItem.siItemLimitDate,
-pclMsg->siItemPos,&pclMsg->clItem);
-cltMsg clMsg(GAMEMSG_RESPONSE_LIMITDATEITEM_INFO, sizeof(clinfo), (BYTE*)&clinfo);
-pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-}
-}
-else if ( pclMsg->siResult == -1 )
-{
-SI32 id = pclMsg->siCharID ;
-
-pclCM->CR[id]->pclCI->clLimitDateItem.Delete(pclMsg->siItemUnique);
-
-cltGameMsgResponse_LimitDateItem_Info clinfo(pclCM->CR[id]->pclCI->clLimitDateItem.siItemUnique,pclCM->CR[id]->pclCI->clLimitDateItem.siItemLimitDate,
-pclMsg->siItemPos,&pclMsg->clItem);
-cltMsg clMsg(GAMEMSG_RESPONSE_LIMITDATEITEM_INFO, sizeof(clinfo), (BYTE*)&clinfo);
-pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-}
-}*/
-
-/*void cltServer::DoMsg_DBMSG_RESPONSE_GETLIMITUSEITEM(sPacketHeader* pPacket)
-{
-sDBResponse_GetLimitUseItem* pclMsg = (sDBResponse_GetLimitUseItem*)pPacket ;
-
-if ( pclMsg->siResult == 1 )
-{
-SI32 id = pclMsg->siCharID ;
-
-if ( id > 0 && pclCM->IsValidID(id) && pclCM->CR[id]->pclCI->GetPersonID() == pclMsg->siPersonID )
-{
-pclCM->CR[id]->pclCI->clCharItem.clItem[pclMsg->siItemPos].Set(&pclMsg->clItem);
-//			pclCM->CR[id]->pclCI->clLimitDateItem.Add(pclMsg->clItem.siUnique,pclMsg->siUseDate) ;
-
-{
-cltGameMsgResponse_LimitDateItem_Info clinfo(pclMsg->siItemPos,&pclMsg->clItem);
-cltMsg clMsg(GAMEMSG_RESPONSE_LIMITDATEITEM_INFO, sizeof(clinfo), (BYTE*)&clinfo);
-pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-}
-
-// 아이템 넣은 것을 기록한다.
-pclLog->FilePrint(TEXT("Config\\InstanceItem.txt"), TEXT("User : [%s] Item : [%s] "),
-pclCM->CR[id]->GetName(),pclItemManager->GetName(pclMsg->clItem.siUnique));
-
-{
-cltGameMsgResponse_BigWarItem clinfo(pclCM->CR[id]->GetName(), pclCM->CR[id]->pclCI->GetPersonID(), 
-&pclMsg->clItem, 0, INPUTITEMPERSON_OPTION_INSTANCEMAP, 0);
-
-cltMsg clMsg(GAMEMSG_RESPONSE_BIGWARITEM, sizeof(clinfo), (BYTE*)&clinfo);
-pclCM->SendAllPersonMsg((sPacketHeader*)&clMsg);
-}
-}
-}
-else if ( pclMsg->siResult == -1 ) // 아이템이 꽉 차서 못 얻음
-{
-SI32 id = pclMsg->siCharID ;
-
-if ( id > 0 && pclCM->IsValidID(id) && pclCM->CR[id]->pclCI->GetPersonID() == pclMsg->siPersonID )
-{
-SendServerResponseMsg(0, SRVAL_ADDINV_FAIL_FULL, pclMsg->clItem.siUnique, 0, pclCM->CR[id]->GetCharUnique());
-}
-}
-}*/
 
 void cltServer::DoMsg_DBMSG_RESPONSE_SETPREMIUM(sPacketHeader* pPacket)
 {
@@ -3513,23 +3331,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_OPENTREASUREBOX(sPacketHeader* pPacket)
 	//NStatistics_Add("Item", pclMsg->clItem.siUnique, "UseNum", 1);
 
 
-/*	if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
-	{
-		// [로그추가 : 황진성 2007. 10. 11] // 보물상자 열기.(수정필요)
-		// param1		== 아이템1번 위치, 
-		// param1		== 아이템1번 유니크, 
-		// param3		== 아이템1번 개수, 
-		// pszParam1	== 아이템2번 위치, 유니크, 개수. => <뭔지 모르겠다!>
-		TCHAR str[50];
-		StringCchPrintf(str, sizeof(str), "pos: %d Unique: %d Num: %d",
-										   pclMsg->siToItemPos2,
-										   pclMsg->clToItem2.siUnique, 
-										   pclMsg->siGetItemNumber2);
-		SendLog_WriteLogToDB(LOGCOMMAND_TYPE_PERSONITEM, LOGCOMMAND_INDEX_PERSONITEM_TREASUREBOX_OPEN_USED, 
-							 0, (cltCharServer*)pclCM->CR[id], NULL, 0, 0, 0, &pclMsg->clItem, 0, 0, 0, 0, 0, 0, 
-							 pclMsg->siToItemPos1, pclMsg->clToItem1.siUnique, pclMsg->siGetItemNumber1, 0, 0, 
-							 str, NULL);
-	}*/
 
 	if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 	{

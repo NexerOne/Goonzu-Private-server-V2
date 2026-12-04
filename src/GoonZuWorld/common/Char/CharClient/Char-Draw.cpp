@@ -1047,23 +1047,6 @@ void cltCharClient::DrawPCRoomMark( void )
 
 	GP.PutSprAlpha(psprPCRoomMark, startx, starty, 13, 0);
 }
-/*
-void cltCharClient::DrawArrow()
-{
-	TSpr* psprEffect	= pclClient->GetGlobalSpr(GIMG_ARROWEFFECT);
-	if(psprEffect == NULL)return ;
-
-	SI32 startx = DrawStartX + ImageXsize/2 - psprEffect->GetXSize() /2;
-	SI32 realysize	= pclKI->clKIDrawInfo.siYsizePercent*ImageYsize/100;
-	SI32 starty	= DrawStartY + ImageYsize - pclKI->clKIDrawInfo.siBottomIndent - realysize - psprEffect->GetYSize() /2 - 15;
-	starty -= 25;
-
-	SI32 font = 0;
-	font = font + (pclClient->CurrentClock / 40)  % psprEffect->GetImageNum();
-
-	GP.PutSprScreen(psprEffect, startx, starty, font);
-}
-*/
 
 void cltCharClient::DrawQuestion()
 {
@@ -2866,23 +2849,6 @@ bool cltCharClient::Draw()
 		m_clMagicBufMgr.Draw( DrawStartX + ImageXsize/2, realyimagestarty );  
 	}
 
-	/*cyj
-	// pc방 유저일 경우 표시 
-	if( pclCI->clBI.IsPCRoom() ) {
-		TSpr* pspr	= pclClient->GetGlobalSpr(GIMG_PCROOM_MARK);
-
-		if( pspr ) {
-
-			SI32 startx = DrawStartX + 130;
-			SI32 starty	= DrawStartY + 118;
-
-			if( pclCI->clCharRank.GetRankType() == 0 ) {
-				starty += 12;
-			}
-			GP.PutSpr(pspr, startx, starty, 0);
-		}
-	}
-	*/
 
 
 		// TEST TSET TEST TSST
@@ -2904,29 +2870,6 @@ bool cltCharClient::Draw()
 		//------------------------------------
 		// 찜 표시 
 		//------------------------------------
-		/*	if(clJim.siJimHostCharUnique)
-		{
-		UI08 color = 0;
-		if(pclClient->IsUser(clJim.siJimHostCharUnique))
-		{
-		color = 100;
-		}
-		else
-		{
-		color = 50;
-		}
-
-		SI32 realxsize = pclKI->clKIDrawInfo.siXsizePercent*ImageXsize/100;
-		SI32 realysize = pclKI->clKIDrawInfo.siYsizePercent*ImageYsize/100;
-
-		GP.Box(DrawStartX + (ImageXsize-realxsize)/2 ,			
-		DrawStartY + ImageYsize - pclKI->clKIDrawInfo.siBottomIndent - realysize,
-		DrawStartX + (ImageXsize-realxsize)/2 + realxsize,
-		DrawStartY + ImageYsize - pclKI->clKIDrawInfo.siBottomIndent, 
-		color);
-
-		}
-		*/
 
 
 		return true;
@@ -4776,18 +4719,6 @@ void cltCharClient::DrawTransformSyc100Effect()
 //-----------------------------------
 void cltCharClient::DrawSummonEffect()
 {
-	/*
-	TSpr* pspr	= pclClient->GetGlobalSpr(GIMG_SUMMONMARK);
-	if(pspr)
-	{
-	SI32 startx = DrawStartX + ImageXsize/2 - pspr->GetXSize()/2 ;
-	SI32 realysize	= pclKI->clKIDrawInfo.siYsizePercent*ImageYsize/100;
-	SI32 starty	= DrawStartY + ImageYsize - pclKI->clKIDrawInfo.siBottomIndent - realysize - pspr->GetYSize()/2 - 10;
-
-
-	GP.PutSprScreen(pspr, startx , starty, max(0, pclClient->CurrentClock / 50) / 2 % 27);
-	}
-	*/
 }
 
 //-----------------------------------

@@ -17,7 +17,6 @@
 
 #include "../Client/Interface/NotifyMsgDlg/NotifyMsgDlg.h"
 #include "../Client/Interface/ErrorMsgDlg/ErrorMsgDlg.h"
-#include "../common/HintDlg/HintDlg.h"
 
 #include "../../Client.h"
 

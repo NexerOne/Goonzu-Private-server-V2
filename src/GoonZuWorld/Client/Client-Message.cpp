@@ -146,7 +146,6 @@
 
 #include "Interface/SearchDetailDlg/SearchDetailDlg.h"
 
-#include "../Common/School/School.h"
 
 // 건물
 #include "../../CommonLogic/Cityhall/Cityhall.h"
@@ -165,7 +164,6 @@
 #include "../../CommonLogic/Mine/Mine.h"
 
 //사망
-#include "Interface/DeathDlg/DeathDlg.h"
 #include "NInterface/NDeathDlg/NDeathDlg.h"
 
 //비밀번호 권고 

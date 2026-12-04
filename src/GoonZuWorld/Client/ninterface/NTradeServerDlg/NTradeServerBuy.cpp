@@ -116,18 +116,6 @@ void CNTradeServerBuyDlg::Create( CControllerMgr *pParent )
 	//	pComboItemType->Clear();
 
 	// 콤보 박스에 아이템의 종류를 설정한다. 
-/*	for( i = 0; i < MAX_ITEMTYPE_NUMBER; i++ )
-	{	
-		cltItemTypeInfo* pinfo = pclitemmanager->pclItemTypeInfo[i];
-		if(pinfo == NULL)continue;
-		if(pinfo->IsAtb(ITEMATB_TRADESERVER) == FALSE)continue;
-
-		if(pinfo->IsAtb(ITEMATB_NOTRADE))continue;
-
-		itemdata.Init();
-		itemdata.Set( (TCHAR*)pinfo->GetName() );                                   
-		pComboItemType->AddItem( &itemdata );
-	}*/
 
 	for(i = 0; i<MAX_ITEMINFO_NUMBER; i++)
 	{
@@ -656,60 +644,6 @@ void CNTradeServerBuyDlg::RefreshOrder()
 }
 
 
-/*SI32 Sort(cltTradeServerOrder sortdata[], cltTradeServerOrder* pindex)
-{
-	SI32 i;
-	SI32 index = 0;
-
-	bool binfo[MAX_TRADESERVER_ORDER_LIST];
-
-	for(i = 0;i < MAX_TRADESERVER_ORDER_LIST;i++)
-	{
-		binfo[i] = false;
-		pindex[i].Init();
-	}
-
-	for(SI32 vill = 0;vill < MAX_TRADESERVER_ORDER_LIST;vill++)
-	{
-		SI64 minprice = 100000000;
-		SI32 maxindex = -1;
-
-		for(i = 0;i < MAX_TRADESERVER_ORDER_LIST;i++)
-		{
-			SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique( pclClient->pclWorldTraderManager->clOrder[i].clitem.siUnique );
-			if( ref <= 0)
-				continue;
-
-			SI32 type = pclClient->pclItemManager->pclItemInfo[ref]->siType;
-			if( type < 0)
-				continue;
-
-			SI64 price = sortdata[i].clitem.siPrice / sortdata[i].clitem.siItemNum ;
-
-			if(binfo[i] == false && price <= minprice )
-			{
-				minprice	= price;
-				maxindex	= i;
-			}
-			else if ( i == 0 && index == 0 )
-			{
-				minprice	= price;
-				maxindex	= i;
-			}
-		}
-
-		if(maxindex >= 0)
-		{
-			binfo[maxindex] = true;
-			pindex[index].Set(&pclClient->pclWorldTraderManager->clOrder[maxindex]);
-			m_siListIndex[index] = maxindex ;
-			index++;
-		}
-	}
-
-	return index;
-}
-*/
 
 void CNTradeServerBuyDlg::ShowItemImage(char* pName)
 {

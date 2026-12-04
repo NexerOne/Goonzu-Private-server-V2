@@ -175,36 +175,6 @@ void cltMapManager::LoadMapName(SI32 servicearea)
 		MapNameText.LoadTextFromFile( szFileName, 1 );
 	}
 
-/*
-	NDataLoader	dataloader;
-	BOOL bLoadFile=FALSE;
-
-	switch( pclClient->siServiceArea )
-	{
-	case ConstServiceArea_Korea :
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data\\MapInfoK.txt") );
-		break;
-	case ConstServiceArea_China :
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data\\MapInfoC.txt") );
-		break;
-	case ConstServiceArea_Japan : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data\\MapInfoJ.txt") );
-		break;
-	case ConstServiceArea_English : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data\\MapInfoE.txt") );
-		break;
-	case ConstServiceArea_Taiwan : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data\\MapInfoT.txt") );
-		break;
-	case ConstServiceArea_USA : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data\\MapInfoU.txt") );
-		break;
-
-	default:
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data\\MapInfo.txt") );
-		break;
-	}
-*/
 	TCHAR	datfilename[35];
 	if( pclClient->siServiceArea == ConstServiceArea_Korea )	// 한국
 	{
@@ -239,19 +209,6 @@ void cltMapManager::LoadMapName(SI32 servicearea)
 		StringCchCopy(datfilename, MAX_PATH, TEXT("Data\\MapInfoG.txt"));
 	}
 
-	/*
-	NTextManager MapNameText;
-	MapNameText.CreateTextManager();
-
-	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
-	{
-		MapNameText.LoadTextFromCryptFile(TEXT("TextMgr\\MapTextMgr.txt"), pclClient->GetTextColumn());	
-	}
-	else
-	{
-		MapNameText.LoadTextFromFile(TEXT("TextMgr\\MapTextMgr.txt"), pclClient->GetTextColumn());
-	}
-	*/
 	
 
 	NDataLoader	dataloader;
@@ -389,102 +346,6 @@ void cltMapManager::LoadMapName(SI32 servicearea)
 
 
 
-	/*cyj
-	//-------------------------------------------
-	// 서비스 지역에 따라 다른 텍스트를 불러온다. 
-	//-------------------------------------------
-	if(servicearea == ConstServiceArea_Korea )	// 한국
-	{
-		StringCchCopy(filename, 128, TEXT("Map\\MapInfo.txt"));
-
-	}
-
-	else if(servicearea == ConstServiceArea_China)
-	{
-		StringCchCopy(filename, 128, TEXT("Map\\MapInfoC.txt"));
-	}
-	else if(servicearea == ConstServiceArea_English)
-	{
-		StringCchCopy(filename, 128, TEXT("Map\\MapInfoE.txt"));
-		//_tcscpy(filename, TEXT("Map\\MapInfo_China.txt"));
-	}
-	else if(servicearea == ConstServiceArea_Japan)
-	{
-		StringCchCopy(filename, 128, TEXT("Map\\MapInfoJ.txt"));
-		//_tcscpy(filename, TEXT("Map\\MapInfo_China.txt"));
-	}
-	else
-	{
-		MsgBox(TEXT("fdf38fj"), TEXT("fdd3:%d"), servicearea);
-		return ;
-	}
-	
-	fp = _tfopen(filename, TEXT("rt"));
-
-	if(fp == NULL)
-	{
-		MessageBox(NULL, TEXT("MapInfo Load Error"), TEXT("Error"), MB_OK|MB_TOPMOST);
-		return ;
-	}
-
-	// 첫번째 6줄은 무시한다. 
-	for(i = 0;i < 6;i++)
-		_fgetts(buffer, 1024, fp);
-	
-	while( _fgetts(buffer, 1024, fp) != NULL)
-	{
-		ParseText( buffer );
-
-		mapindex = _tstoi( tokens[0] );
-		MStrCpy( mapname, tokens[1], 256 );
-		mapunique = _tstoi( tokens[2] );
-		villageunique = _tstoi( tokens[3] );
-		parentmap = _tstoi( tokens[4] );
-		levellimit = _tstoi( tokens[5] );
-		encountmap = _tstoi( tokens[6] );
-		seamap = _tstoi( tokens[7] );
-		landmap = _tstoi( tokens[8] );
-		fogmap = _tstoi( tokens[9] );
-		instancemap = _tstoi( tokens[10] );
-
-	//	_stscanf(buffer, TEXT("%d %s %d %d %d %d %d %d %d %d %d"),
-	//		&mapindex, mapname, &mapunique, &villageunique, &parentmap, &levellimit,&encountmap,
-	//		&seamap, &landmap,&fogmap,&instancemap);
-
-		if(villageunique)
-		{
-			TCHAR* pvillagename = pclVillageManager->GetName(villageunique);
-			if(pvillagename)
-			{
-				SetMapName(mapindex, pvillagename);
-			}
-		}
-		else if(IsHuntMap(mapindex))
-		{
-			SI32 huntvillageunique = mapindex - 200;
-			TCHAR* pvillagename = pclVillageManager->GetName(huntvillageunique);
-			if(pvillagename)
-			{
-				TCHAR temp[256];
-				StringCchCopy(temp, 256, pvillagename);
-				TCHAR* pText = GetTxtFromMgr(1704);
-				StringCchCat(temp, 256, pText);
-
-				SetMapName(mapindex, temp);
-			}
-		}
-		else
-		{
-			SetMapName(mapindex, mapname);
-		}
-
-		SetMapBasicInfo(mapindex, mapunique, villageunique, levellimit, parentmap,
-			DATA_TO_TYPE_BOOL(encountmap), DATA_TO_TYPE_BOOL(seamap),
-			DATA_TO_TYPE_BOOL(landmap),DATA_TO_TYPE_BOOL(fogmap),DATA_TO_TYPE_BOOL(instancemap));
-	}
-
-	fclose(fp);
-	*/
 
 }
 
@@ -2187,22 +2048,6 @@ void cltMapManager::ChirstmasEventGateProcess()
 
 	//  게이트 생성
 	m_siChristmasGatePositionID = pclserver->SetNPCChar(siGateKind, VILLAGE_NONE, NULL, 1, 0, siX, siY, 0, NPCITEMMODE_NONE, NULL );
-/*
-		//메시지를 보냄
-		if ( m_siGatePositionID	> 0 )
-		{
-			//cltMsg clMsg( GAMEMSG_RESPONSE_PIRATESHIP_APPEAR, 0, NULL );
-			//pclClient->pclCM->SendAllPersonMsg( (sPacketHeader*)&clMsg );
-
-			// 서버리턴 사용
-			cltServerResponseValue clreturn(0, SRVAL_PIRATESHIP_APPEAR, siX, siY);
-			// 클라이언트로 정보를 보낸다. 
-			cltMsg clRtnMsg(GAMEMSG_RESPONSE_SERVERRTN, sizeof(cltServerResponseValue), (BYTE*)&clreturn);
-			
-			pclClient->pclCM->SendAllPersonMsg( (sPacketHeader*)&clRtnMsg );
-
-		}
-*/
 }
 
 //기형 - 2009.8.28 - 축제 이벤트
@@ -2239,24 +2084,6 @@ void cltMapManager::FestivalEventGateProcess(BOOL bBeingNPC)
 			m_siFestivalGatePositionID = 0;
 
 			// 축제 이벤트 맵에 있던 사용자를 엔펠리스로 워프 시킨다.
-			/*cltCharServer* pclCharServer = NULL;
-			for (SI32 id = 0; id < MAX_PERSON_NUMBER; id++)
-			{
-
-				pclCharServer = pclClient->pclCM->GetCharServer(id);
-				if( NULL == pclCharServer)
-					continue;
-
-				if(  MAPINDEX_FESTIVAL == pclCharServer->GetMapIndex())
-				{
-					SI32		siWarpX = 288;
-					SI32		siWarpY = 354;
-					cltWarpInfo clWarp(1, MAPINDEX_MAINFIELD, false, false, siWarpX, siWarpY, -1, -1);
-
-					pclCharServer->SetWarpInfo( &clWarp, 1024 );
-					pclCharServer->Warp();
-				}
-			}*/
 		}
 		return;
 	}

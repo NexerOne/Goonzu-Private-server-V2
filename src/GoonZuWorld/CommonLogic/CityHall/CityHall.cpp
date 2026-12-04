@@ -828,59 +828,8 @@ void cltCityHallManager::Action(cltTime* pcltime)
 					pclEventHiredNPC = &pclStrInfo->clCityhallStrInfo.clHiredEventNPC[ eventnpcNum ];
 					if( pclClient->pclKindInfoSet->IsValidKind(pclEventHiredNPC->siNPCKind) == false )		continue;
 
-	/*					SYSTEMTIME stevent, enevent;
-						ZeroMemory(&stevent, sizeof(stevent));
-						ZeroMemory(&enevent, sizeof(enevent));
-
-						stevent.wYear = 2007;	stevent.wMonth = 12;	stevent.wDay = 1;
-						enevent.wYear = 2007;	enevent.wMonth = 12;	enevent.wDay = 26;		enevent.wHour = 11;
-						if(pclClient->IsWhereServiceArea(ConstServiceArea_Korea))
-						{
-							enevent.wYear = 2007;	enevent.wMonth = 12;	enevent.wDay = 27;		enevent.wHour = 6;
-						}
-						else if(pclClient->IsWhereServiceArea(ConstServiceArea_English))
-						{
-							enevent.wYear = 2007;	enevent.wMonth = 12;	enevent.wDay = 27;		enevent.wHour = 6;
-						}
-						else if(pclClient->IsWhereServiceArea(ConstServiceArea_NHNChina))
-						{
-							enevent.wYear = 2007;	enevent.wMonth = 12;	enevent.wDay = 27;		enevent.wHour = 6;
-						}*/
 
 						// 크리스마스 트리는 이벤트 기간 이후에는 사라진다.
-						/*if( pclEventHiredNPC->siNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_PINE_TREE")) ||
-							pclEventHiredNPC->siNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_CHRISTMASTREE")) )
-						{
-							if( TimeInBounds( &pclServer->sTime, &stevent, &enevent ) == false )
-							{
-								sDBRequest_HireNPC clMsg( 0, villagenum, eventnpcNum, 0, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
-
-								((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
-							}
-						}
-						//[추가 : 황진성 2007. 12. 11 신년 트리 기간이 지나면 죽어.]
-						else if( pclEventHiredNPC->siNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_KADOMACH")) || 
-									pclEventHiredNPC->siNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_NEWYEARTREE"))	)
-						{
-							stevent.wYear = 2007;	stevent.wMonth = 12;	stevent.wDay = 26;
-							enevent.wYear = 2008;	enevent.wMonth =  1;	enevent.wDay = 10;		enevent.wHour = 11;
-
-							if(pclClient->IsWhereServiceArea(ConstServiceArea_English))
-							{
-								stevent.wYear = 2007;	stevent.wMonth = 12;	stevent.wDay = 27;	stevent.wHour = 7;
-							}
-							else if(pclClient->IsWhereServiceArea(ConstServiceArea_NHNChina))
-							{
-								stevent.wYear = 2007;	stevent.wMonth = 12;	stevent.wDay = 27;	stevent.wHour = 7;
-							}
-
-							if(false == TimeInBounds( &pclServer->sTime, &stevent, &enevent ))
-							{
-								sDBRequest_HireNPC clMsg( 0, villagenum, eventnpcNum, 0, 0, 0, &((cltServer *)pclClient)->pclTime->clDate, HIRENPC_HIREEVENTNPC );
-
-								((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg );
-							}
-						}*/
 						//[진성] 영웅의 동상 이벤트 기간 후 제거. => 2008-6-11//
 					if( pclEventHiredNPC->siNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_ROULETTESTATUEBASE"))  
 						|| pclEventHiredNPC->siNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_ROULETTESTATUE"))	)

@@ -187,36 +187,6 @@ bool CSoundObj::LoadWavFile( TCHAR *strFileName )
 	   return false;
 	}
 
-	/*
-	alSourcef( m_Source, AL_PITCH, 1.0f);
-	if ((error = alGetError()) != AL_NO_ERROR)
-	{
-		printf("alSourcef 0 AL_PITCH : %d\n", error);
-	}
-
-	alSourcef( m_Source, AL_GAIN, 1.0f);
-	if ((error = alGetError()) != AL_NO_ERROR)
-	{
-		printf("alSourcef 0 AL_GAIN : %d\n", error);
-	}
-
-	m_fSourcePos[0] = xPos;
-	m_fSourcePos[1] = 0.0f;
-	m_fSourcePos[2] = fNear;
-
-	
-	alSourcefv( m_Source, AL_POSITION, m_fSourcePos );
-	if ((error = alGetError()) != AL_NO_ERROR)
-	{
-		printf("alSourcefv 0 AL_POSITION : %d\n", error);
-	}
-	
-	alSourcefv( m_Source,AL_VELOCITY, m_fSourceVel );
-	if ((error = alGetError()) != AL_NO_ERROR)
-	{
-		printf("alSourcefv 0 AL_VELOCITY : %d\n", error);
-	}
-	*/
 
 	// setup source
 	alSourcei( m_Source, AL_BUFFER, m_Buffer );
@@ -229,32 +199,6 @@ bool CSoundObj::LoadWavFile( TCHAR *strFileName )
 	return true;
 }
 
-/*
-//--------------------------------------------------------------------------------------------
-//	Name : Sang Min, Lee (duryzip@hotmail.com) - bool CSoundObj::PlayWavFile(TCHAR *strFileName, bool bLoop)
-//	Desc : Wav 파일 load 후에 출력
-//	Date : 2003. 06. 25
-//	Update : 
-//--------------------------------------------------------------------------------------------
-bool CSoundObj::PlayWavFile(TCHAR *strFileName, bool bLoop, float fVolume )
-{
-	if ( ! LoadWavFile ( strFileName ) )
-	{
-		return false;
-	}
-
-	if ( strFileName == NULL )
-	{
-		return false;
-	}
-
-	strcpy( m_strFileName, strFileName );
-	
-	Play( bLoop, fVolume );
-
-	return true;
-}
-*/
 
 //--------------------------------------------------------------------------------------------
 //	Name : Sang Min, Lee (duryzip@hotmail.com) - bool CSoundObj::PlayWavFile( TCHAR *strFileName, bool bLoop, float xPos, float yPos, float fNear = 1.0 )
@@ -281,51 +225,6 @@ bool CSoundObj::PlayPosWavFile( TCHAR *strFileName, bool bLoop, float xPos, floa
 	return true;
 }
 
-/*
-//--------------------------------------------------------------------------------------------
-//	Name : Sang Min, Lee (duryzip@hotmail.com) - void CSoundObj::Play( bool bLoop, int siVolume )
-//	Desc : load 된 wav 파일 play
-//	Date : 2003. 06. 25
-//	Update : 
-//--------------------------------------------------------------------------------------------
-void CSoundObj::Play( bool bLoop, float fVolume )
-{
-	int error;
-
-	alSourceStop( m_Source );
-
-	if ( ( error = alGetError()) != AL_NO_ERROR )
-	{
-		printf("alSourceStop error 1 \n");
-	}
-	
-	if ( bLoop )
-	{
-		alSourcei( m_Source, AL_LOOPING, AL_TRUE );
-	}
-	else
-	{
-		alSourcei( m_Source, AL_LOOPING, AL_FALSE );
-	}
-
-	if ( ( error = alGetError()) != AL_NO_ERROR )
-	{
-		printf(  TEXT("alSourcei AL_BUFFER 0 : error\n") );
-	}
-
-	SetSoundVolume( fVolume );
-	alSourcef( m_Source, AL_REFERENCE_DISTANCE, m_fSoundVolume );
-
-	alSourcePlay( m_Source );
-
-	if ( ( error = alGetError()) != AL_NO_ERROR )
-	{
-		printf(  TEXT("alSourcePlay 0 error\n") );
-	}	
-
-	return;
-}
-*/
 
 //--------------------------------------------------------------------------------------------
 //	Name : Sang Min, Lee (duryzip@hotmail.com) - void CSoundObj::ReWind()

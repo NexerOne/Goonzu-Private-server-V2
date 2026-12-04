@@ -64,24 +64,6 @@ void CCharCriticalEffect::Draw( SI32 siCenterXPos, SI32 siCenterYPos )
 			siCenterYPos - m_pCriticalEffectXSPR->GetYSize() / 2, m_cCurrentFrame );
 
 
-	/*
-	// 마지막 프레임에서 페이드 아웃을 줘야 해서리...
-	if ( m_cCurrentFrame == m_pCriticalEffectXSPR->clHeader.siFontNum - 1 )
-	{
-		m_pCriticalEffectXSPR->PutSprLight1T( siCenterXPos - m_pCriticalEffectXSPR->clHeader.siXsize / 2, 
-			siCenterYPos - m_pCriticalEffectXSPR->clHeader.siYsize / 2,
-			m_cCurrentFrame );
-	}
-	else
-	{
-		m_pCriticalEffectXSPR->PutSprLight1T( siCenterXPos - m_pCriticalEffectXSPR->clHeader.siXsize / 2, 
-			siCenterYPos - m_pCriticalEffectXSPR->clHeader.siYsize / 2,
-			m_cCurrentFrame );
-	}
-	m_pCriticalEffectXSPR->PutSprT( siCenterXPos - m_pCriticalEffectXSPR->clHeader.siXsize / 2, 
-			siCenterYPos - m_pCriticalEffectXSPR->clHeader.siYsize / 2,
-			m_cCurrentFrame );
-	*/
 
 	
 	//m_pCriticalEffectXSPR->PutSprLight1T( siCenterXPos - m_pCriticalEffectXSPR->clHeader.siXsize / 2, 

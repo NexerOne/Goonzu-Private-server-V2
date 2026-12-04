@@ -386,36 +386,6 @@ public:
 	}
 };
 
-/*
-
-//------------------------------------------
-// 로그인 공지를 보낸다. 
-//------------------------------------------
-class cltGameMsgResponse_NoticeLogin{
-public:
-	SI16	siSize;
-	TCHAR	szText[2048];
-
-	cltGameMsgResponse_NoticeLogin()
-	{
-		siSize	= 0;
-		strcpy(szText, TEXT(""));
-	}
-
-	cltGameMsgResponse_NoticeLogin(TCHAR* pnotice)
-	{
-		siSize	= min(2048, lstrlen(pnotice) + 1);
-		strncpy(szText, pnotice, 2048-1);
-	}
-
-	SI32 GetTotalSize()
-	{
-		return sizeof(SI32);
-		return sizeof(SI32) + siSize;
-	}
-
-};
-*/
 
 //------------------------------------------
 // 모든 마을의 점령 상태를 통보한다.

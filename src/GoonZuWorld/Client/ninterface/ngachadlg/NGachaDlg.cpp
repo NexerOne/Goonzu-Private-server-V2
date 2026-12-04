@@ -791,57 +791,6 @@ void CNGachaDlg::DrawStepKeyNeed( SI32 ScreenRX, SI32 ScreenRY )
 	// ¹è°æ ±×·ÁÁÜ
 	GP.PutSpr( &m_GachaResultImg , ScreenRX + 318 + GetX(), ScreenRY + 192  + GetY(), 2  );
 	
-	/*
-	SI32 imageType = 0 , imageIndex = 0; 
-
-	SI32 GoldKeyItemUnique = GACHA_GOLDKEY_ITEMUNIQUE;
-	SI32 SilverKeyItemUnique = GACHA_SILVERKEY_ITEMUNIQUE;
-	SI32 BronzeKeyItemUnique = GACHA_BRONZEKEY_ITEMUNIQUE;
-	SI32 KeyItemUnique = GACHA_KEYPIECE_ITEMUNIQUE;
-
-	// ¿­¼è ±×·ÁÁÜ
-	if( GoldKeyItemUnique && pclclient->pclItemManager->GetItemGImageFileIndexAndFont( GoldKeyItemUnique , &imageType, &imageIndex ) )
-	{
-		TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( imageType );
-
-		if( pSpr )
-		{
-			GP.PutSpr( pSpr ,ScreenRX + 542 + GetX() ,ScreenRY + 371 +GetY(), imageIndex);
-		}
-	}
-	// ¿­¼è ±×·ÁÁÜ
-	if( SilverKeyItemUnique && pclclient->pclItemManager->GetItemGImageFileIndexAndFont( SilverKeyItemUnique , &imageType, &imageIndex ) )
-	{
-		TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( imageType );
-
-		if( pSpr )
-		{
-			GP.PutSpr( pSpr ,ScreenRX + 562 + GetX() ,ScreenRY + 371 +GetY(), imageIndex);
-		}
-	}
-	// ¿­¼è ±×·ÁÁÜ
-	if( BronzeKeyItemUnique && pclclient->pclItemManager->GetItemGImageFileIndexAndFont( BronzeKeyItemUnique , &imageType, &imageIndex ) )
-	{
-		TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( imageType );
-
-		if( pSpr )
-		{
-			GP.PutSpr( pSpr ,ScreenRX + 582 + GetX() ,ScreenRY + 371 +GetY(), imageIndex);
-		}
-	}
-
-
-	// ¿­¼è Á¶°¢ ±×·ÁÁÜ
-	if( KeyItemUnique && pclclient->pclItemManager->GetItemGImageFileIndexAndFont( KeyItemUnique , &imageType, &imageIndex ) )
-	{
-		TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( imageType );
-
-		if( pSpr )
-		{
-			GP.PutSpr( pSpr ,ScreenRX + 676 + GetX() ,ScreenRY + 371 + GetY() , imageIndex);
-		}
-	}
-	*/
 
 }
 
@@ -2024,37 +1973,4 @@ void CNGachaDlg::SetGachaGetProductAndCount( cltItem * pclItem , UI16 GachaCnt ,
 void CNGachaDlg::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI16 DataLen )
 {
 
-	/*
-	switch(MsgIndex)
-	{
-	case 0:
-		{
-			if(RetValue)
-			{
-				m_bUseCashKey = false;
-				ChangeCurrentStepAndInit(GACHASTEP_DROPBOX);
-			}
-			else
-			{
-				ChangeCurrentStepAndInit(GACHASTEP_KEYNEED);
-			}
-		}
-		break;
-	case 1:
-		{
-			if(RetValue)
-			{
-				m_bUseCashKey = true;
-				ChangeCurrentStepAndInit(GACHASTEP_DROPBOX);
-			}
-			else
-			{
-				ChangeCurrentStepAndInit(GACHASTEP_KEYNEED);
-			}
-		}
-		break;
-	default:
-		break;
-	}
-*/
 }

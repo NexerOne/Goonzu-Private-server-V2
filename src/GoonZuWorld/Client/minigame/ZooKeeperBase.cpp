@@ -82,18 +82,6 @@ void CZooKeeperBase::KeyAction(SI32 x, SI32 y, SI32 type)
 void CZooKeeperBase::Action()
 {
 // 배경음 막자
-/*	cltClient* pclclient = (cltClient*)pclClient;
-
-	pclclient->pclMusic->pclSoundManager->BackGroundSoundStop();
-
-	if(m_ZooKeeperLogic->GetGameTime() > 60)
-		pclclient->pclMusic->pclSoundManager->PlayBackGroundFile( TEXT("./Music/MiniGame/MonsterCorp/MonsterBack1.ogg"), true, false );
-	//	PlaySound(pclClient, pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_MINIGAME_MONSTERCORP_BACK1")));
-	else if(m_ZooKeeperLogic->GetGameTime() > 20)
-		pclclient->pclMusic->pclSoundManager->PlayBackGroundFile( TEXT("./Music/MiniGame/MonsterCorp/MonsterBack2.ogg"), true, false );
-	else if(m_ZooKeeperLogic->GetGameTime() > 0)
-		pclclient->pclMusic->pclSoundManager->PlayBackGroundFile( TEXT("./Music/MiniGame/MonsterCorp/MonsterBack3.ogg"), true, false );
-*/
 	if(INPUTCHECK_BLOCK == GAME_STATE || FALSE_BLOCK == GAME_STATE)
 		m_ZooKeeperLogic->MovBlocks2();
 	else
@@ -329,43 +317,6 @@ void CZooKeeperBase::GameOver()
 			return;
 		}
 	}
-/*	static float Time=0.0f, Last=0;
-	static SI32  Count = 2;
-
-	LARGE_INTEGER m_ticksPerSecond;
-
-	if(!QueryPerformanceFrequency(&m_ticksPerSecond))
-	{
-		return;
-	}
-
-	LARGE_INTEGER currentTime;
-	QueryPerformanceCounter(&currentTime);
-
-	Time = ((float)currentTime.QuadPart  / (float)m_ticksPerSecond.QuadPart);
-
-	if(Time - Last >= 1)
-	{
-		Last = ((float)currentTime.QuadPart  / (float)m_ticksPerSecond.QuadPart);
-
-		Count--;
-		if(Count < 0)
-		{	
-			SI32 score = 0 ;
-			if(m_ZooKeeperLogic->CheckScore())
-			{
-				score = m_ZooKeeperLogic->m_TrueGameScore;
-			}
-
-			cltGameMsgRequest_MonsterCorp_Score clinfo(score);
-			cltMsg clMsg(GAMEMSG_REQUEST_MONSTERCORP_SCORE,sizeof(clinfo),(BYTE*)&clinfo);
-			pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-
-			Count = 2;
-			cltClient *pclclient = (cltClient*)pclClient;
-			pclclient->m_pDialog[ MONSTERCORPORATION_DLG ]->DeleteDialog();
-		}
-	}*/
 }
 SI32 CZooKeeperBase::GetResult()
 {
@@ -381,19 +332,3 @@ void CZooKeeperBase::PlaySound(cltCommonLogic* pclClient, int Type)
 	pclClient->PushEffect(Type, 0, 0);
 //#endif
 }
-/*
-void CZooKeeperBase::BackSound()
-{
-    cltClient* pclclient = (cltClient*)pclClient;
-
-	pclclient->pclMusic->pclSoundManager->BackGroundSoundStop();
-
-	if(m_ZooKeeperLogic->GetGameTime() > 60)
-		pclclient->pclMusic->pclSoundManager->PlayBackGroundFile( TEXT("./Music/MiniGame/MonsterCorp/MonsterBack1.ogg"), true, false );
-	//	PlaySound(pclClient, pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_MINIGAME_MONSTERCORP_BACK1")));
-	else if(m_ZooKeeperLogic->GetGameTime() > 20)
-		PlaySound(pclClient, pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_MINIGAME_MONSTERCORP_BACK2")));
-	else if(m_ZooKeeperLogic->GetGameTime() > 0)
-		PlaySound(pclClient, pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_MINIGAME_MONSTERCORP_BACK3")));
-
-}*/

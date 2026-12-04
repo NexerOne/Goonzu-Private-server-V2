@@ -1,4 +1,4 @@
-#ifndef _TESTDLG_H_
+﻿#ifndef _TESTDLG_H_
 #define _TESTDLG_H_
 
 #include "../../InterfaceMgr/DialogController.h"
@@ -42,18 +42,6 @@ private:
 	CTestDlg2	*m_pDlg2;
 	//CTestDlg3	*m_pDlg3;
 
-	/*
-	CEdit	*m_pEdit;
-
-	CListView *m_pListView;
-
-	CButton *m_pInsertButton;
-	CButton *m_pDeleteButton;
-
-	SI16 m_siSelectedIndex;
-	
-	CList	*m_pList;
-	*/
 };
 
 #endif

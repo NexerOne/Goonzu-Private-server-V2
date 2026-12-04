@@ -407,17 +407,6 @@ void CALLBACK CNChartransformDlg::NChartransformDlgProc( UINT nEvent, int nContr
 			SI32 itemunique = 0;
 			
 			SI32 Slot = GetFindCharSlot(m_siCharKind);
-			/*if(Slot >= 0)
-			{
-				if(pclclient->pclCM->CR[1]->clTransFormInfo.clTransForm[Slot].uiCanTransFormKind)
-				{
-					TCHAR* pTitle = GetTxtFromMgr(5614);
-					TCHAR* pText  = GetTxtFromMgr(7771);
-					pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-					return;
-				}
-			}
-			if(Slot < 0) return;*/
 
 			SI32 pos = -1;
 			itemunique = pclclient->pclCM->CR[1]->GetItemUniqueFromCharKind( m_siCharKind );

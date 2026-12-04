@@ -384,16 +384,6 @@ bool cltCharServer::CatchFishAction( bool IsPerson )
 		cltItem clTempItem;
 		clTempItem.Init();
 		
-		/*cltGameMsgResponse_FishingGetMarineProducts clGameMsgResponse_FishingGetMarineProducts
-			(
-			RetVal,
-			pFishKind->GetFishItemUnique(),
-			0,
-			&clTempItem,
-			GetKind()
-			);
-		cltMsg clMsg( GAMEMSG_RESPONSE_FISHINGGETMARINEPRODUCTS, sizeof( clGameMsgResponse_FishingGetMarineProducts ),(BYTE*)&clGameMsgResponse_FishingGetMarineProducts );
-		pclClient->pclCM->CR[OwnerCharID]->SendNetMsg((sPacketHeader*)&clMsg );*/
 		
 		cltGameMsgResponse_FishingGetMarineProductsNotify clGameMsgResponse_FishingGetMarineProductsNotify
 			(
@@ -498,19 +488,6 @@ bool cltCharServer::CatchFishAction( bool IsPerson )
 					clTempItem.siItemNum *= 2;
 				}
 			}
-			/* [영훈] 일반 낚시대에서는 낡은 상자 획득 못하도록 변경
-			else	//[진성] 일반 낚시로도 0.5%로 낡은 상자 획득.
-			{
-				SI32 value = rand() % 1000;
-				bool bGiveBox = false;
-				if( value < 5 )
-				{
-					bGiveBox = true;
-					clTempItem.siUnique  = ITEMUNIQUE(13326); 
-					clTempItem.siItemNum = 1;
-				}
-			}
-			*/
 		}
 
 		//KHY - 0512 -  피로도 추가.
@@ -827,17 +804,6 @@ bool cltCharServer::GetFishingToolInfo( SI16 FishKindListRef, DBToolInfo *pFishi
 			
 			if ( FishClassification & pclClient->pclItemManager->pclItemInfo[ref]->siFishClassification )
 			{
-			/*	Durability = pclCI->clCharItem.clItem[ ItemPos ].GetDurability(  );
-				
-				if ( FISHING_TOOL_DURABILITY_DECREASE >= Durability )
-				{
-					if ( NotUsingDurabilityFishingToolItemUnique == 0 )
-					{
-						NotUsingDurabilityFishingToolItemUnique = FishingTollItemUniqueListPtr[ i ];
-					}
-
-					continue;
-				}*/
 
 				clTempItem.Set( &pclCI->clCharItem.clItem[ ItemPos ] );
 								
@@ -962,17 +928,6 @@ bool cltCharServer::IsAvailableFishing( SI32 FishingBaitItemUnique, SI16 FishKin
 
 			if ( FishClassification & pclClient->pclItemManager->pclItemInfo[ref]->siFishClassification )
 			{
-			/*	Durability = pclCI->clCharItem.clItem[ ItemPos ].GetDurability(  );
-				
-				if ( FISHING_TOOL_DURABILITY_DECREASE >= Durability )
-				{
-					if ( NotUsingDurabilityFishingToolItemUnique == 0 )
-					{
-						NotUsingDurabilityFishingToolItemUnique = FishingTollItemUniqueListPtr[ i ];
-					}
-
-					continue;
-				}*/
 				
 				// 현재까지 찾은 분류를 제거한다.
 				FishClassification -= pclClient->pclItemManager->pclItemInfo[ref]->siFishClassification;

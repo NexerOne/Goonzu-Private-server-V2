@@ -282,22 +282,6 @@ CNAccountBookPart2Dlg::~CNAccountBookPart2Dlg()
 
 void CNAccountBookPart2Dlg::Create( CControllerMgr *pParent )
 {
-/*	CInterfaceFile file;
-
-	file.LoadFile(TEXT("NInterface/Data/NStructureDlg/NAccountBook/DLG_AccountBookPart2.ddf"));
-	file.CreateChildDialog( this, NACCOUNTBOOKPART2_DLG, TEXT("dialog_accountbook_part2"), StaticCallBackDialogNAccountBookPart2Dlg, pParent );
-
-	file.CreateControl( AddInterface( STATIC, NACCOUNTBOOKPART2_STATIC1 ), NACCOUNTBOOKPART2_STATIC1, TEXT("statictext_NONAME1")); 
-	file.CreateControl( AddInterface( STATIC, NACCOUNTBOOKPART2_STATIC2 ), NACCOUNTBOOKPART2_STATIC2, TEXT("statictext_NONAME2")); 
-	file.CreateControl( AddInterface( STATIC, NACCOUNTBOOKPART2_STATIC3 ), NACCOUNTBOOKPART2_STATIC3, TEXT("statictext_NONAME3")); 
-	file.CreateControl( AddInterface( EDIT, NACCOUNTBOOKPART2_EDIT_PROFIT ), NACCOUNTBOOKPART2_EDIT_PROFIT, TEXT("editbox_NONAME1")); 
-	file.CreateControl( AddInterface( LIST, NACCOUNTBOOKPART2_LIST_PROFIT ), NACCOUNTBOOKPART2_LIST_PROFIT, TEXT("listbox_NONAME1")); 
-
-	m_InterfaceFactory_.GetList( NACCOUNTBOOKPART2_LIST_PROFIT )->SetBKColorUse( true );
-	m_InterfaceFactory_.GetList( NACCOUNTBOOKPART2_LIST_PROFIT )->SetBorder( true);
-	m_InterfaceFactory_.GetList( NACCOUNTBOOKPART2_LIST_PROFIT )->Refresh();
-
-	Hide();*/
 }
 
 void CNAccountBookPart2Dlg::Hide()
@@ -343,24 +327,6 @@ CNAccountBookPart3Dlg::~CNAccountBookPart3Dlg()
 
 void CNAccountBookPart3Dlg::Create( CControllerMgr *pParent )
 {
-/*	if ( ! IsCreate() ) 
-	{
-		CInterfaceFile file;
-
-		file.LoadFile("NInterface/Data/NStructureDlg/NAccountBook/DLG_AccountBookBase.ddf");
-		file.CreateChildDialog( this, NACCOUNTBOOKBASE_DLG, "dialog_accountbookbase", StaticCallBackDialogNAccountBookPart3Dlg );
-
-		file.CreateControl( AddInterface( BUTTON, NACCOUNTBOOKBASE_BUTTON_PART1 ), NACCOUNTBOOKBASE_BUTTON_PART1, "button_NONAME1"); 
-		file.CreateControl( AddInterface( BUTTON, NACCOUNTBOOKBASE_BUTTON_PART2 ), NACCOUNTBOOKBASE_BUTTON_PART2, "button_NONAME2"); 
-		file.CreateControl( AddInterface( BUTTON, NACCOUNTBOOKBASE_BUTTON_PART3 ), NACCOUNTBOOKBASE_BUTTON_PART3, "button_NONAME3"); 
-		file.CreateControl( AddInterface( BUTTON, NACCOUNTBOOKBASE_BUTTON_CLOSE ), NACCOUNTBOOKBASE_BUTTON_CLOSE, "button_NONAME4"); 
-		file.CreateControl( AddInterface( OUTLINE, NACCOUNTBOOKBASE_OUTLINE ), NACCOUNTBOOKBASE_BUTTON_CLOSE, "outline_NONAME1"); 
-	}
-	else
-	{
-		DeleteDialog();
-	}
-*/
 }
 
 void CNAccountBookPart3Dlg::Hide()

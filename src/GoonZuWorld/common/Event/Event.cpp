@@ -168,44 +168,6 @@ void cltEventTimeManager::Init()
 	// 하드코딩 추가
 
 	// 한국에서만 발동 되도록 한다.
-/*	if ( pclClient->IsWhereServiceArea( ConstServiceArea_Korea ) == true )
-	{	
-		// 설날 라쿤이벤트 기간 (2008.01.31 ~ 2008.02.10)
-		AddEventByTime( TEXT("NewYear_RaccoonTime"), 2008, 1, 31, 0, 0, 2008, 2, 10, 23, 59, true );
-		
-		UI16 uiEventHour[]	= {2, 6, 10, 14, 18, 22};
-		UI16 uiCount		= (UI16)(sizeof(uiEventHour)/sizeof(UI16));
-		for (UI16 i=0; i<uiCount; i++)
-		{
-			// 카이트 라쿤 소환 오전/오후 2,6,10시 정각에 발동(총 6번)
-			AddShotEvent( TEXT("NewYear_KiteRaccoon"), -1, -1, -1, uiEventHour[i], 0, true, TEXT("NewYear_RaccoonTime") );
-			// 50분이 되면 이벤트 종료 메시지 알림
-			AddShotEvent( TEXT("NewYear_KiteRaccoonEnd"), -1, -1, -1, uiEventHour[i], 50, true, TEXT("NewYear_RaccoonTime") );
-		}
-	}
-
-	// 한국과 대만에서만 발동 되도록 한다.
-	if ( pclClient->IsWhereServiceArea( (ConstServiceArea_Korea | ConstServiceArea_Taiwan) ) == true )
-	{
-		// 설날 네잎클로버 이벤트 기간 (2008.02.06 ~ 2008.02.10)
-		AddEventByTime( TEXT("NewYear_FourLeafTime"), 2008, 2, 6, 0, 0, 2008, 2, 10, 23, 59, true );
-		// 설날 네잎클로버 이벤트 시간 설정
-		AddShotEvent( TEXT("NewYear_FourLeaf"), -1, -1, -1, 20, 8, true, TEXT("NewYear_FourLeafTime") );
-
-		// 설날 전투 보너스 타임 추가
-		AddEventByTime( TEXT("NewYear_AttackBonusTime"), 2008, 2, 6, 0, 0, 2008, 2, 6, 23, 59, true );
-		AddEventByTime( TEXT("NewYear_AttackBonusTime"), 2008, 2, 8, 0, 0, 2008, 2, 8, 23, 59, true );
-		AddEventByTime( TEXT("NewYear_AttackBonusTime"), 2008, 2, 10, 0, 0, 2008, 2, 10, 23, 59, true );
-		// 설날 제조 보너스 타임 추가
-		AddEventByTime( TEXT("NewYear_ManufactureBonusTime"), 2008, 2, 7, 0, 0, 2008, 2, 7, 23, 59, true );
-		AddEventByTime( TEXT("NewYear_ManufactureBonusTime"), 2008, 2, 9, 0, 0, 2008, 2, 9, 23, 59, true );
-
-		// 대만에서는 11일날 하루 더 발동되도록 한다
-		if ( pclClient->IsWhereServiceArea( ConstServiceArea_Taiwan ) == true )
-		{
-			AddEventByTime( TEXT("NewYear_ManufactureBonusTime"), 2008, 2, 11, 0, 0, 2008, 2, 11, 23, 59, true );
-		}
-	}*/
 
 	LoadEventTimePeriod();
 	LoadEventTimeWeek();

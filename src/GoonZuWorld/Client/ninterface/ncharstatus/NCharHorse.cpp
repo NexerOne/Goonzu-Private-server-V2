@@ -28,7 +28,6 @@
 #include "NCharStatus.h"
 #include "PersonInfo.h"
 #include "JWLib\IsCorrectID\IsCorrectID.h"
-#include "HintDlg/HintDlg.h"
 #include "Char\CharManager\CharManager.h"
 
 //------------------------
@@ -892,32 +891,6 @@ void CALLBACK cltNHorseStatus::NHorseStatusProc( UINT nEvent, int nControlID, CC
 			case EVENT_BUTTON_CLICKED:
 				{
 
-					/*cyj 현재 갈색마를 제외한 다른말의 ItemUnique가 존재하지 않음으로 변경 불가능
-
-					SI32 id = cltCharCommon::CharUniqueInfo[CharUnique];
-					if ( !id ) return ;
-
-					SI16 horseunique = pclhorse->siHorseUnique ;
-
-					TCHAR buffer[256] = TEXT("") ;
-
-					if ( horseunique <= 0 )
-					{
-						TCHAR* pTitle = GetTxtFromMgr(593);
-						TCHAR* pText = GetTxtFromMgr(581);
-						sprintf(buffer, pText);
-						pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle,buffer);
-						return ;
-					}
-
-					//if ( !pclHorseTypeChange->CreateDlg(pclClient->GetInstance(), pclClient->GetHwnd(),horseunique) )
-					//	pclHorseTypeChange->Close();
-					//  leon todo - CLTNHORSETYPECHANGE_DLG  등록 및 확인 요망!
-					pclclient->CreateInterface( CLTNHORSETYPECHANGE_DLG );
-					if(pclclient->m_pDialog[ CLTNHORSETYPECHANGE_DLG ])
-						((cltNHorseTypeChange*)pclclient->m_pDialog[ CLTNHORSETYPECHANGE_DLG ])->SetOriUnique( horseunique );
-
-					*/
 
 				}
 				break;
@@ -953,24 +926,6 @@ void CALLBACK cltNHorseStatus::NHorseStatusProc( UINT nEvent, int nControlID, CC
 
 //						UpdateHorseStatusInfo();
 //						UpdateHorsePortrait();
-/*
-						//=======================================================
-						// 소환수 이름 재 갱신 
-						//=======================================================
-						TCHAR SummonName[256]= TEXT("");
-						SI32 SummonIndex = 0;
-
-						//pTmpChar = m_pCombobox_summons->GetText(m_siLastSummonComboList);
-						//if(pTmpChar)
-						//{
-						//	strcpy( SummonName, pTmpchar );
-						//	m_pEditbox_name->SetText( SummonName );
-						//}
-						if(GetComboSummonNameIndex( SummonName, 256, &SummonIndex))
-						{
-							m_pEditbox_name->SetText( SummonName );
-						}
-*/
 					}
 				}
 				break;
@@ -1084,17 +1039,6 @@ void cltNHorseStatus::InitHorseStatusInfo()
 
 
 		// Combo List에서 선택된 소환수의 이름을 설정한다.
-/*
-		SI32 SummonIndex = 0;
-		if(GetComboSummonNameIndex( SummonName, 256,  &SummonIndex))
-		{
-			cltSummon *pclSummon = pclCM->CR[1]->pclCI->clSummonInfo.GetSummon(SummonIndex);
-			if(pclSummon)
-			{
-				m_pEditbox_health_explain->SetText( pclSummon->szName );
-			}
-		}
-*/
 
 	}
 	//==============================================

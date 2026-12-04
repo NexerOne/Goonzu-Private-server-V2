@@ -476,16 +476,6 @@ cltKindInfoSet::cltKindInfoSet()
 	// 과금 소환수의 특수 행동 테이블을 읽는다.
 	SetSummonChatCommand();
 
-	/*	for ( SI32 d = 0 ; d < MAX_KINDINFO_NUMBER ; d ++ )
-	{
-	if ( pclKI[d] == NULL ) continue;
-	if ( pclKI[d]->siSummonRank > 0 )
-	{
-	TCHAR buffer[256] = TEXT("") ;
-	sprintf(buffer,TEXT("%s	%s	%d	%d\r\n"),pclKI[d]->GetName(),pclKI[d]->szCode,d,pclKI[d]->siSummonRank);
-	OutputDebugStr(buffer);
-	}
-	}*/
 }
 
 cltKindInfoSet::~cltKindInfoSet()

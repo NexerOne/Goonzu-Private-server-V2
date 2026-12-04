@@ -40,27 +40,6 @@ void CDrawSequenceDataObj::SetNext( CDrawSequenceDataObj * pNextData )
 
 bool CDrawSequenceDataObj::IsDrawingLater( SI32 XPos, SI32 YPos, SI32 XSize, SI32 YSize )
 {
-	/*
-	if ( m_si32XPos + m_si32XSize > XPos && m_si32YPos + m_si32YSize > YPos )
-	{
-		if ( m_si32XPos + m_si32XSize - XPos > m_si32YPos - ( YPos + YSize ) )
-		{
-			return false;
-		}
-		else if ( m_si32XPos - ( XPos + XSize ) < m_si32YPos + m_si32YSize - YPos )
-		{
-			return false;
-		}
-		else
-		{
-			return true;
-		}
-	}
-	else
-	{
-		return true;
-	}	
-	*/
 
 	// 위 주석 부분과 거의 같음. 그냥 연산속도를 올리려고 한 정도임
 	SI32 m_XPosPlusXSize = m_si32XPos + m_si32XSize;

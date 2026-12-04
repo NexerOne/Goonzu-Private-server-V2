@@ -676,21 +676,6 @@ void CALLBACK CNCommonMsgDlg::CallBackDialogNCommonMsgDlg( UINT nEvent, int nCon
 					case COMMONDLG_2010NEWYEARFORTUNE_QUEST:
 						{
 							// 서버에 '흉'버프 지우기 위한 퀘스트 거절 패킷 보냄
-							/*
-							cltClient* pClient = (cltClient*)pclClient;
-							cltPersonQuestUnitInfo* pQuestInfo = &pClient->pclCM->CR[1]->pclCI->clQuestInfo.clUnit[QUEST_TYPE_MISSION1];
-
-							// 퀘스트 타입이 미션이고
-							if ( NULL != pQuestInfo )
-							{
-								// 미션의 타입이 MISSIONQUEST_UNIQUE_REMOVE_UNLUCK 이면 서버에 미션 거절 메세지 보냄
-								if ( MISSIONQUEST_UNIQUE_REMOVE_UNLUCK == pQuestInfo->siCurQuestUnique )
-								{
-									cltGameMsgRequest_CancelQuest clInfo( QUEST_TYPE_MISSION1 , MISSIONQUEST_UNIQUE_REMOVE_UNLUCK );
-									cltMsg clMsg(GAMEMSG_REQUEST_CANCELQUEST, sizeof(clInfo), (BYTE*)&clInfo);
-									pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-								}
-							}*/
 							
 							DeleteDialog();
 						}
