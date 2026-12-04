@@ -257,7 +257,6 @@
     <ClInclude Include="DBMsg-Collection.h" />
     <ClInclude Include="DBGameProtocol2.h" />
     <ClInclude Include="DBLogMsg.h" />
-    <ClInclude Include="DBLogProcess.h" />
     <ClInclude Include="DBLogProtocol.h" />
     <ClInclude Include="..\..\common\Family\Family.h" />
     <ClInclude Include="GameDB.h" />
@@ -323,11 +322,9 @@
     <ClInclude Include="..\..\common\Item\ItemCommon\NPCItem.h" />
     <ClInclude Include="..\..\Lib\commonutil.h" />
     <ClInclude Include="..\..\Lib\EtcTool\EtcTool.h" />
-    <ClInclude Include="AgentProcess.h" />
     <ClInclude Include="..\Protocols\MasterMsg.h" />
     <ClInclude Include="..\..\Server\Minister\MinisterBase.h" />
     <ClInclude Include="DBGameLogMsg.h" />
-    <ClInclude Include="DBGameLogProtocol.h" />
     <ClInclude Include="..\..\CommonLogic\CityHall\GeneralMeeting.h" />
     <ClInclude Include="..\..\CommonLogic\TextMgr\TextMgr.h" />
     <ClInclude Include="..\..\..\Libs\NLib\NArray.h" />
