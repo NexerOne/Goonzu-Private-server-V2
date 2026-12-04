@@ -31,7 +31,6 @@
 #include "NFile.h"
 #include "NUtil.h"
 
-#include "../Apex/gamecode.h"
 
 // LZF æ–√‡
 #include "ITZNetLib/NLZF.h"

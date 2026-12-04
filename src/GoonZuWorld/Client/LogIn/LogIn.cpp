@@ -8,7 +8,6 @@
 #include "../Interface/SoundOnOffDlg/SoundOnOffDlg.h"
 #include "../NInterface/NSoundOnOffDlg/NSoundOnOffDlg.h"
 #include "../NInterface/NLogin/NLogin.h"
-#include "../../Apex/gamecode.h"
 
 #include <Wininet.h>
 

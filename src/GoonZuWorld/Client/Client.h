@@ -123,7 +123,6 @@ class CLevelUpText;
 class CGameTip;
 
 class cltMarkManager;
-class CGameClient;
 
 class cltCheckProcess;
 class CItemPeriodMgr;
@@ -655,7 +654,6 @@ public:
 	//-----------------------
 	// 인증부분 암호화 dhm-
 	//-----------------------
-	CGameClient*		m_pClientDiffHellMan;
 
 	//-----------------------
 	// 피로방지 시스템

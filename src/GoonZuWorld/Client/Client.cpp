@@ -11,7 +11,6 @@
 #include <Graphic_Capsule.h>
 
 // APEX-
-#include "../Apex/gamecode.h"
 // -APEX
 
 //-----------------------------------
@@ -1185,7 +1184,6 @@ cltClient::cltClient(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, 
 	m_SentHeartBeatClock = 0;
 
 	// dhm-
-	m_pClientDiffHellMan = new CGameClient;
 
 
     m_pItemPeriodMgr = NULL;
@@ -2917,7 +2915,6 @@ cltClient::~cltClient()
 	pFrontSession	= NULL;
 
 	// dhm-
-	NDelete( m_pClientDiffHellMan );
 
 	NDelete( pclGuildWarClient );
 	NDelete( m_pMarkManager );
