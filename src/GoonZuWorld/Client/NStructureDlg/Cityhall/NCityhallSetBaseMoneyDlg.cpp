@@ -136,17 +136,6 @@ void NCityhallSetBaseMoneyDlg::Action()
 
 					TCHAR* pText = GetTxtFromMgr(1619);
 					tmpListBoxItemData.Set( 1, pText );
-
-				/*	if( i == 6 )
-					{
-						pText = GetTxtFromMgr(1620);
-						tmpListBoxItemData.Set( 2, pText );
-					}
-					else
-					{
-						tmpListBoxItemData.Set( 2, "--" );
-					}*/
-
 					pList->AddItem( &tmpListBoxItemData );
 				}
 			}

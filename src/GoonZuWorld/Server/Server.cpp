@@ -1851,18 +1851,6 @@ BOOL cltServer::ServerAction()
 		pclTime->Action(bForceTimeSwitch);
 		bDayChangedSwitch = pclTime->IsDayChanged();
 	}
-
-
-	//----------------------------
-	// 통계 데이터 저장
-	//----------------------------
-	/*	if( bChangeSecond )
-	{
-	TCHAR	szFilename[MAX_PATH];
-	StringCchPrintf(szFilename, sizeof(szFilename), "./Statistics/Statistics_%04d%02d%02d.log", sTime.wYear, sTime.wMonth, sTime.wDay );
-	NStatistics_Write( szFilename, &sTime );
-	}*/
-
 	if( bChangeHour )
 	{
 		SYSTEMTIME SaveTime;
@@ -5643,17 +5631,6 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 		&WarEndDate);
 
 	SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&sendMsg);	
-
-	// 클라이언트로, 승자가 얻게된 점수와, 자본금을 공지  
-	/*    
-	TCHAR szDest[256] = {'\0',};
-	TCHAR * pText = GetTxtFromMgr(6479);
-	StringCchPrintf(szDest,256,pText, pclVillageManager->GetName(winVillage),
-		pclVillageManager->GetName(loseVillage) ,WinnerGetVillageWarScore, WinnerGetVillageMoney  );
-
-	SendNoticeMsg( winVillage, 0 , 0 , szDest);
-	SendNoticeMsg( loseVillage, 0 , 0 , szDest);
-	*/
 	{
 		cltGameMsgResponse_VillageWarResultToVillageMember pclinfo( winVillage,
 			loseVillage,
@@ -6063,20 +6040,6 @@ void cltServer::SendRareItemMade(SI32 id, cltItem* pclitem, SI32 rareSwitch)
 				rareSwitch, fameexp, 0, 0, 0, NULL, NULL);
 		}*/
 	}
-
-
-	/*
-	// 기록을 남긴다. 
-	TCHAR itemname[128]=TEXT("");
-	if(pclitem->GetFullName(pclItemManager, itemname, 128) == true)
-	{
-		pclLog->FilePrint(TEXT("config\\RareItemRecord.log"), TEXT("Person:[%s]	item:[%s]	stiwch[%d]"), pclchar->GetName(), itemname, rareSwitch);
-	}
-	*/
-
-		//----------------------------------------------------------------
-		// 서버만 컴파일 됨
-		//----------------------------------------------------------------
 #endif //_SERVER
 		//----------------------------------------------------------------
 }
@@ -8182,18 +8145,6 @@ pclNoticeManager->OnOffLogInNotice();
 	{
 		return FALSE;
 	}
-	/*else if( _tcscmp( cmd , TEXT("/ssantamon")) == 0 )
-	{
-		pclSantaRaccoonManager->StartEvent();
-	}
-	else if( _tcscmp( cmd , TEXT("/esantamon")) == 0 )
-	{
-		pclSantaRaccoonManager->EndEvent();
-	}*/
-
-		//----------------------------------------------------------------
-		// 서버만 컴파일 됨
-		//----------------------------------------------------------------
 #endif //_SERVER
 		//----------------------------------------------------------------
 		return TRUE;

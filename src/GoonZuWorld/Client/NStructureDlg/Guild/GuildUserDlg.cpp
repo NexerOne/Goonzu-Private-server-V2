@@ -102,16 +102,6 @@ void NGuildUserDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj *pC
 			pclclient->m_pDialog[NOTIFYMSG_DLG]->SetText(pTitle,pText);
 			return ;
 		}
-
-		/*
-		if ( ! IsCorrectID( buffer ) )
-		{
-			TCHAR * pTitle = GetTxtFromMgr(6527);
-			TCHAR * pText = GetTxtFromMgr(840);
-			pclclient->m_pDialog[NOTIFYMSG_DLG]->SetText(pTitle,pText);
-			return ;
-		}*/
-
 		if ( strlen(GuildName) >= MAX_GUILD_NAME )
 		{
 			TCHAR * pTitle = GetTxtFromMgr(6527);

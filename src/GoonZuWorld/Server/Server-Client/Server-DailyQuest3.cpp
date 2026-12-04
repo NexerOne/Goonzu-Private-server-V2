@@ -99,27 +99,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_DailyQuest3Select( cltMsg* pclMsg, SI32 id
 			continue;
 		}
 	}
-
-	// 선택한 퀘스트가 현재 퀘스트 내용이랑 같은지 확인
-	//if ( ! pTemp->IsSameData( &pclinfo->DailyQuest2ObjData ) )
-	//{
-	//	// 누가 그 퀘스트에 참여해서 퀘스트가 없어 져서 참여 불가능.
-	//	SendServerResponseMsg(0, SRVAL_DAILYQUEST_FAIL_NOTEXISTLIST,  0, 0, pclCM->CR[id]->GetCharUnique());
-	//	return;
-	//}
-
-	//pclinfo->DailyQuest2ObjData.m_siRewardExp 
-	//	= (pclinfo->DailyQuest2ObjData.m_siRewardExp * pclinfo->DailyQuest2ObjData.m_siMonsterNum * 130 /100) * (charlevel-75)/10; // 경험치 셋팅
-	//pclinfo->DailyQuest2ObjData.m_siRewardExp = (pclinfo->DailyQuest2ObjData.m_siRewardExp /100)*100;//경험치 셋팅.
-
-    //pclinfo->DailyQuest2ObjData.m_siFee = (pclinfo->DailyQuest2ObjData.m_siRewardExp * 6) / 10;// 수수료없음
-
-
-	/*if ( pclCM->CR[id]->pclCI->clIP.GetMoney() < pclinfo->DailyQuest2ObjData.m_siFee )
-	{		
-		return;
-	}*/
-	
 	SI32 VillageUnique = pclCM->CR[id]->GetCurrentVillageUnique();
 
 	cltItemPriceUnit* pclprice = pclItemManager->pclItemPrice->GetPrice(pclClient->pclItemManager,ITEMUNIQUE(24082));//아이템 시세 받아 오기

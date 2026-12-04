@@ -3984,17 +3984,6 @@ void cltParametaBox::CalculateAttackType(cltCharCommon* pclchar, SI16 activeweap
 			dwAttackInterval	= pclKI->dwAttackInterval;
 			siArmWeaponUnique	= 0;
 		}
-
-		// by LEEKH 2007.12.28 TRANSFORM
-		/*		if( pclchar != NULL && pclchar->clTransFormInfo.bTransFormMode )
-		{
-		// 비무장이면 캐릭터 고유의 공격 타입을 사용한다.
-		siAttackType		= pclchar->GetKindInfo()->clDefaultWeaponInfo.GetAttackType();		
-		// 비무장이면 캐릭터 고유의 사거리를 얻어온다. 
-		//siAttackRange		= pclchar->GetKindInfo()->clDefaultWeaponInfo.GetAttackRange();
-		//dwAttackInterval	= pclchar->GetKindInfo()->dwAttackInterval;
-		siArmWeaponUnique	= 0;
-		}*/
 	}
 
 }

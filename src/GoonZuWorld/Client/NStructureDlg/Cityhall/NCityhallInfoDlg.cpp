@@ -242,17 +242,6 @@ void NCityhallInfoDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj 
 	CASE_CONTROL( BUTTON_BOARD )
 	{
 		cltClient *pclclient = (cltClient *)pclClient;
-
-		/*cyj 마을게시판 임시로 동작안하도록 수정
-		if ( pclclient->pclCM->CR[1]->pclCI->clBI.siHomeVillage == 
-			pCityhallManager->siVillageUnique )
-			pclclient->m_pSearchDetailDlg->Show(BULLETINBOARD_VILLAGERESIDENT, TEXT(""));
-
-		else pclclient->m_pSearchDetailDlg->Show(BULLETINBOARD_VILLAGERESIDENT, TEXT(""),
-			pCityhallManager->siVillageUnique);
-		*/
-		
-
 	}
 	
 	else CASE_CONTROL( LIST_RANKLIST )

@@ -293,17 +293,6 @@ CNSoundOnOffDlg::CNSoundOnOffDlg()
 				m_siSelectedBGMButton = 3;
 			}
 		}	
-		/*
-		if( siSuccess <=18 )
-		{
-         //   ChatFixed = 1;		// 디폴트가 채팅창 고정
-		}
-		*/
-		//if( siSuccess == EOF )
-		//{
-		//	return;
-		//}
-
 		if( ShowCharName > 0 )
 			m_bShowCharName = true;
 		else 

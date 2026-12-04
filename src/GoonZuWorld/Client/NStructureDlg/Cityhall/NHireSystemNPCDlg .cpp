@@ -1,4 +1,4 @@
-
+﻿
 
 #include "NHireSystemNPCDlg.h" 
 #include "../../resource.h"
@@ -283,19 +283,6 @@ void CNHireSystemNPCDlg::Create( /*cltStructureMngBasic *pclStructureManager*/ )
 	pclClient->pclKindInfoSet->GetNPCImageFileAndFont(siSystemNPCKind, szPortrait, sizeof(szPortrait), &siPortraitFont);
 	m_pNHireNPC_Static1->SetFileName(szPortrait);
 	m_pNHireNPC_Static1->SetFontIndex(siPortraitFont);  //처음화면 장금이로 셋팅
-	
-
-	
-
-
-
-	//SendDlgItemMessage( hDlg, IDC_COMBO_SYSTEMNPC_SELECT, CB_SETCURSEL, 0, 0 );
-
-	//SendMessage( hDlg, WM_COMMAND, MAKEWPARAM( IDC_COMBO_SYSTEMNPC_SELECT, CBN_SELCHANGE ), 0 );
-
-	//SetTimer( hDlg, 1, 600, NULL );
-
-
 }
 void CNHireSystemNPCDlg::Action()
 {

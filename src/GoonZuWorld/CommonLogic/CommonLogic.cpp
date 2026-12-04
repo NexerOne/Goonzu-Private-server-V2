@@ -2373,17 +2373,6 @@ BOOL cltCommonLogic::ModalessDlgProc(MSG* pmsg)
 	{
 		return TRUE;
 	}
-
-	//	if(pclAskManager && IsWindow(pclAskManager->m_hDlg) && IsDialogMessage(pclAskManager->m_hDlg, pmsg))
-	//	{
-	//		return TRUE;
-	//	}
-	/*	
-	if(pclSchoolManager && IsWindow(pclSchoolManager->m_hDlg) && IsDialogMessage(pclSchoolManager->m_hDlg, pmsg))
-	{
-	return TRUE;
-	}
-	*/	
 	for(i =0;i < MAX_DEV_TOOL_NUM;i++)
 	{
 		if(pclDevTool[i] && IsWindow(pclDevTool[i]->m_hDlg) && IsDialogMessage(pclDevTool[i]->m_hDlg, pmsg))

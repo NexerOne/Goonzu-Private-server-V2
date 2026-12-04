@@ -319,17 +319,6 @@ void CALLBACK cltNHorseTypeChange::NHorseTypeChangeProc( UINT nEvent, int nContr
 						pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pText,buffer);
 						return ;
 					}
-
-/*					if ( pclhorse->siLife - horselife < -4000 )
-					{
-						TCHAR* pText = GetTxtFromMgr(664);
-						sprintf(buffer, pText,
-							MAX_HORSE_LIFE+4000+4000);
-						pText = GetTxtFromMgr(665);
-						pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pText,buffer);
-						return ;
-					}*/
-
 					TCHAR* pText = GetTxtFromMgr(666);
 					StringCchPrintf(buffer, 256, pText,
 						pclHorseTypeInfo->szSpecies,horselife);

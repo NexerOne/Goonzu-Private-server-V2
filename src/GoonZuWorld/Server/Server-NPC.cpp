@@ -1034,16 +1034,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_FOREIGNMERCHANTBUYCASHITEM(cltMsg* pclMsg,
 	{
 		return ;
 	}
-	
-	/*
-	// SBS 회원은 판매 불가
-	if ( pclCM->CR[id]->IsSBS() )
-	{
-		SendServerResponseMsg(0, SRVAL_FOREIGNMERCHANT_NOTBUYCASHITEM_SBS,  0, 0, pclCM->CR[id]->GetCharUnique());
-		return;
-	}
-	*/
-
 	cltGameMsgRequest_ForeignMerchantBuyCashItem * pclinfo = (cltGameMsgRequest_ForeignMerchantBuyCashItem*)pclMsg->cData;
 
 	if ( pclinfo->siItemPos < PERSONITEM_INV0 || pclinfo->siItemPos >= PERSONITEM_INV0 + MAX_INVITEM_PER_PERSON )

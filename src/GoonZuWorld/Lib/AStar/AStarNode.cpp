@@ -187,28 +187,6 @@ float CAStarNode::GetHeuristic()
 {
 	return m_fHeuristic;
 }
-
-
-//--------------------------------------------------------------------------------------------
-//	Name : Sang Min, Lee (duryzip@hotmail.com) - void CAStarNode::Destroy()
-//	Desc : 휴리스틱 값 설정
-//	Date : 2003. 07. 02
-//	Update : 
-//--------------------------------------------------------------------------------------------
-/*
-void CAStarNode::SetHeuristic( int siHeuristic )
-{
-	m_siHeuristic = siHeuristic;
-	return;
-}
-*/
-
-//--------------------------------------------------------------------------------------------
-//	Name : Sang Min, Lee (duryzip@hotmail.com) - CAStarNode *CAStarNode::GetParentNode()
-//	Desc : Parent Node 포인터 얻어옮
-//	Date : 2003. 07. 02
-//	Update : 
-//--------------------------------------------------------------------------------------------
 CAStarNode *CAStarNode::GetParentNode()
 {
 	return m_pParent;

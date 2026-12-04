@@ -4081,23 +4081,6 @@ bool cltClient::OperateAutoLeftOrder()
 
 				CreateInterface( NFOREIGNMERCHANTBUYITEM_DLG );
 				((CNForeignMerchantBuyItemDlg*)m_pDialog[ NFOREIGNMERCHANTBUYITEM_DLG ])->SetNormalItemBuyMode(pclCM->CR[id]->GetCharUnique());
-
-				/*cyj 처음부터 노멀아이템 판매 창 나타나도록 수정
-				CreateInterface( NFOREIGNMERCHANT_DLG );
-				if( (CNForeignMerchantDlg*)m_pDialog[ NFOREIGNMERCHANT_DLG ] )
-				((CNForeignMerchantDlg*)m_pDialog[ NFOREIGNMERCHANT_DLG ])->SetNPCCharUnique(pclCM->CR[id]->GetCharUnique());
-				*/
-
-
-				/*	if( g_SoundOnOffDlg.m_bFullScreenMode)
-				{
-				//m_pDialog[ NFOREIGNMERCHANT_DLG ]->SetData((SI32*)pclCM->CR[id]->GetCharUnique());
-				CreateInterface( NFOREIGNMERCHANT_DLG );
-				if( (CNForeignMerchantDlg*)m_pDialog[ NFOREIGNMERCHANT_DLG ] )
-				((CNForeignMerchantDlg*)m_pDialog[ NFOREIGNMERCHANT_DLG ])->SetNPCCharUnique(pclCM->CR[id]->GetCharUnique());
-				}
-				else
-				m_pForeignMerchantOpenDlg->Show( pclCM->CR[id]->GetCharUnique() );*/
 			}
 			// 하멜
 			//else if ( pclCM->CR[id]->GetKind() == GetUniqueFromHash( TEXT("KIND_HAMEL"))  )
@@ -4683,16 +4666,6 @@ bool cltClient::OperateAutoLeftOrder()
 			{
 				CreateInterface(NSUMMONUNITBUYNPC_DLG);
 			}
-			// 젊은 이순신이면
-			/*else if( pclCM->CR[id]->GetKind() == KIND_EVENTNPC)
-			{
-			if( siServiceArea == ConstServiceArea_Korea)
-			CreateInterface(NEVENT_DLG);
-			else
-			return false;
-			}
-			*/
-			// 천리휴이면
 			else if( pclCM->CR[id]->GetKind() == GetUniqueFromHash(TEXT("KIND_MERCHANTPOTTER")) )
 			{
 				if(g_SoundOnOffDlg.m_bFullScreenMode)

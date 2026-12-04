@@ -1229,18 +1229,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_INCLIFE(cltMsg* pclMsg, SI32 id)
 
 	pclCM->CR[targetid]->SetLife(pclinfo->siLife);
 	pclCM->CR[targetid]->clPB.siReservedLife = pclinfo->siReservedLife;
-
-	/*	// 클라가 빠를땐 클라쪽을 서버쪽이 빠를땐 서버쪽으로 맞춰준다.
-	if( pclCM->CR[targetid]->clPB.siReservedLife >= pclinfo->siReservedLife )
-	{
-	}
-	else
-	{
-		pclCM->CR[targetid]->SetLife(pclinfo->siLife);
-		pclCM->CR[targetid]->clPB.siReservedLife	= pclinfo->siReservedLife;
-	}*/
-
-		// 주인공의 소환수라면, 
 		if(pclCM->CR[targetid]->GetSummonParentID() == 1)
 		{
 			// 주인공의 정보도 갱신한다. 

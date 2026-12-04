@@ -944,24 +944,6 @@ BOOL cltItemManagerClient::GetExplain(cltItem* pclitem, TCHAR* ptext, bool numbs
 			pclitem->clItemArmour.uiAC);
 
 		StringCchCat(buffer, 1024, temp);
-
-		/*
-		if(type == ITEMTYPE_DRESS)
-		{
-			pText = GetTxtFromMgr(3557);
-			StringCchPrintf(temp, 1024, pText, pclitem->clItemArmour.uiAC / DRESS_ADD_DPOWER_RATE);
-			StringCchCat(buffer, 1024, temp);
-		}*/
-		/*
-		if(type == ITEMTYPE_HAT)
-		{
-			pText = GetTxtFromMgr(3558);
-			StringCchPrintf(temp, 1024, pText, pclitem->clItemArmour.uiAC / DRESS_ADD_DPOWER_RATE);
-			StringCchCat(buffer, 1024, temp);
-		}*/
-
-
-		// 운 
 		if(pclitem->clItemArmour.uiLuck)
 		{
 			pText = GetTxtFromMgr(3559);
@@ -1175,34 +1157,6 @@ BOOL cltItemManagerClient::GetExplain(cltItem* pclitem, TCHAR* ptext, bool numbs
 				StringCchPrintf(temp, 1024, pText, 	pclitem->clItemStatusArmour.uiHnd);
 				StringCchCat(buffer, 1024, temp);
 			}
-
-			/*
-			if(type == ITEMTYPE_DRESS)
-			{
-			pText = GetTxtFromMgr(3557);
-			StringCchPrintf(temp, 1024, pText, pclitem->clItemArmour.uiAC / DRESS_ADD_DPOWER_RATE);
-			StringCchCat(buffer, 1024, temp);
-			}*/
-			/*
-			if(type == ITEMTYPE_HAT)
-			{
-			pText = GetTxtFromMgr(3558);
-			StringCchPrintf(temp, 1024, pText, pclitem->clItemArmour.uiAC / DRESS_ADD_DPOWER_RATE);
-			StringCchCat(buffer, 1024, temp);
-			}*/
-
-
-			//// 운 
-			//if(pclitem->clItemArmour.uiLuck)
-			//{
-			//	pText = GetTxtFromMgr(3559);
-			//	StringCchPrintf(temp, 1024, pText, 
-			//		pclitem->clItemArmour.uiLuck);
-			//	
-			//	StringCchCat(buffer, 1024, temp);
-			//}
-
-			// 기술 향상. 
 			if (pclitem->clItemStatusArmour.uiSkillUp)
 			{
 				// 부적에 의해 기술이 향상되어야 할 때, 
@@ -2182,19 +2136,6 @@ BOOL cltItemManagerClient::GetExplain(cltItem* pclitem, TCHAR* ptext, bool numbs
 
 	if ( true == pclClient->IsCountrySwitch( Switch_NewDurability ) )
 	{
-		// 내구도 표시.
-		/*if(maxdur == siForeverDurability && type == ITEMTYPE_BAG)
-		{
-			pText = GetTxtFromMgr(3609);
-			StringCchPrintf(temp, 1024,  pText);
-			StringCchCat(buffer, 1024, temp);
-		}*/
-		/*else if(maxdur && type == ITEMTYPE_BAG)
-		{
-		pText = GetTxtFromMgr(804);
-		StringCchPrintf(temp, 1024,  pText, curdur, maxdur);
-		StringCchCat(buffer, 1024, temp);
-		}*/
 		if ( maxdur == siForeverDurability )
 		{
 			// 무한 내구도이기때문에 표시를 하지 않는다.

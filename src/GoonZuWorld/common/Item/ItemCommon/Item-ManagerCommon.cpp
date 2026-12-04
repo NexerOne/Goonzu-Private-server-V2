@@ -590,16 +590,6 @@ bool cltItemManagerCommon::CheckProperItemPos(cltItem* pclItem, SI32 siDragTo, S
 
 		if(itemtype == ITEMTYPE_HELMET)return true;
 		break;
-
-	/*
-	case PERSONITEM_HELMET + PERSONITEM_SUMMON1EQUIP0:
-	case PERSONITEM_HELMET + PERSONITEM_SUMMON2EQUIP0:
-		if(pclItemInfo[ref]->bCanEquipSwitch == false)return false;
-		if(itemtype == ITEMTYPE_HELMET)return true;
-		break;
-	*/
-
-	
 	case PERSONITEM_HAT:
 	//case PERSONITEM_HAT + PERSONITEM_SUMMON1EQUIP0:
 	//case PERSONITEM_HAT + PERSONITEM_SUMMON2EQUIP0:
@@ -676,16 +666,6 @@ bool cltItemManagerCommon::CheckProperItemPos(cltItem* pclItem, SI32 siDragTo, S
 		if(pclItemInfo[ref]->bCanEquipSwitch == false)return false;
 		if(itemtype == ITEMTYPE_BAG)return true;
 		break;
-
-	/*
-	case PERSONITEM_BAG + PERSONITEM_SUMMON1EQUIP0:
-	case PERSONITEM_BAG + PERSONITEM_SUMMON2EQUIP0:
-	case PERSONITEM_BAG_SUB + PERSONITEM_SUMMON1EQUIP0:
-	case PERSONITEM_BAG_SUB + PERSONITEM_SUMMON2EQUIP0:
-		return false;
-		break;
-	*/
-
 	default:			// 인벤토리. 
 		return true;
 		
@@ -1062,18 +1042,6 @@ bool cltItemManagerCommon::CheckConditionForSummon( IN cltCharCommon* pclChar, I
 	{
 		bCheckLimitForLevel = true;
 	}
-
-	// 장착가능레벨을 없앰
-	/*
-	// 장비석관련조건이 충족되지 않고, 장비를 착용할수없는 최소레벨보다 적으면 
-	if ( (false == bCheckLimitForLevel) && (SUMMON_EQUIP_LIMITMINLEVEL > siSummonLevel) )
-	{
-		*psiReturnValue = ITEMEQUIP_FAIL_OUTOFSUMMONLEVEL;
-		return false;
-	}
-	*/
-
-	// 소환수 Kind Info 가져오기
 	cltKindInfo* pclki = NULL;
 	cltGMCommandKindInfo* pclGMki = NULL;
 

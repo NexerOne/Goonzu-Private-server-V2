@@ -1909,22 +1909,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 			pclCM->SendAllPersonHomeMsg((sPacketHeader*)&clMsg, clPersonInfo.clBI.siHomeVillage );
 		}
 	}
-
-	//----------------------------------------------------
-	// 아이템의 장비가 정상적인지 확인한다. 
-	//----------------------------------------------------
-	/*	SI16 erroritemunique, errorpos;
-	if(pclMsg->clInfo.ItemInfo.IsAllProperEquip(pclItemManager, &erroritemunique, &errorpos) == false)
-	{
-	pclLog->FilePrint(TEXT("Config\\ErrorLog.log"), TEXT("Invalid Equip(Person:%d)(item:%d)pos(%d)"), 
-	pclMsg->clInfo.BasicInfo.clPerson.siPersonID,
-	erroritemunique, errorpos);
-	return ;
-	}
-	*/
-
-
-	// 장비품의 통계를 낸다. 
 	for(i = 0; i < PERSONITEM_INV0;i++)
 	{
 		if(pclMsg->clInfo.ItemInfo.clItem[i].siUnique)

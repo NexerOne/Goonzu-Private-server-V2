@@ -1147,18 +1147,6 @@ void cltMapManager::Action()
 	{
 		PirateShipGateProcess();
 	}
-
-	// 기형 2009.8.28 - 축제 이벤트 - 이벤트 게이트 
-	/*if( pclClient->pclEventTimeManager->InEventTime("FestivalEvent", &pclserver->sTime) )
-	{
-		FestivalEventGateProcess(TRUE);
-	}
-	else
-	{
-		FestivalEventGateProcess(FALSE);
-	}*/
-	
-	//KHY - 1113 - 크리스마스 이벤트 - 이벤트 게이트.
 	if( pclClient->pclEventTimeManager->InEventTime("ChristmasEvent", &pclserver->sTime) )
 	{
 		ChirstmasEventGateProcess();

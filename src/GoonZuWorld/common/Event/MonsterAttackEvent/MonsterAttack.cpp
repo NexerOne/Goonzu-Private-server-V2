@@ -274,22 +274,6 @@ void CMonsterAttackEvent::EventReward(void)
 
 		SI32 siRewardItemUnique = 0;
 		SI32 siRewardItemNum	= 0;
-
-		// 원래 주석처리-------------------------------------------
-		/*if(pclClient->IsWhereServiceArea(ConstServiceArea_Korea))
-		{
-			siRewardItemUnique	= ITEMUNIQUE(8113);
-			siRewardItemNum		= 3;
-		}
-		else*/
-		//---------------------------------------------------------
-
-		/*{
-			siRewardItemUnique	= ITEMUNIQUE(24082);
-			siRewardItemNum		= 1;
-		}*/
-
-		
 		cltServer* pServer = (cltServer*)pclClient;
 		if ( NULL == pServer )
 		{

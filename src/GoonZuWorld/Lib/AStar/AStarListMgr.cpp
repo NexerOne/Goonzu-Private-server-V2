@@ -295,17 +295,6 @@ bool CAStarListMgr::FindNextPath( bool bNotUseAStar, int siStartXIndex, int siSt
 
 		return true;
 	}
-
-
-	/*
-	int AStarNodeNum = m_pOpenedList->GetNodeNum() + m_pClosedList->GetNodeNum() + m_pNotUsingNodeList->GetNodeNum();
-	int AStarStackNum = m_pStackListMgr->GetStackList()->GetNodeNum() + m_pStackListMgr->GetStackEmptyList()->GetNodeNum();
-
-	CString temp;
-	temp.Format( TEXT("1\nOpendListNum = %d, ClosedListNum = %d, NotUsingNodeListNum = %d, AStarNodeSumNum = %d\nStackNum = %d, StackEmptyNum = %d, AStarStackSumNum = %d"), m_pOpenedList->GetNodeNum(), m_pClosedList->GetNodeNum(), m_pNotUsingNodeList->GetNodeNum(), AStarNodeNum, m_pStackListMgr->GetStackList()->GetNodeNum(), m_pStackListMgr->GetStackEmptyList()->GetNodeNum(), AStarStackNum );
-	AfxMessageBox( temp );
-	*/
-
 	Initialize();
 
 	/*

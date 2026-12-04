@@ -193,21 +193,5 @@ void NDestroyItemDlg:: SetDropItem( SI32 ItemIndex , cltItem DropItem )
 		kText.Replace(TEXT("#num#"),SI16ToString(dropitemtoDestroy.siItemNum) );
 		peNotice = m_InterfaceFactory.GetStatic(NDESTROY_STATIC_NOTICE );
 		peNotice->SetText( kText );
-
-		/*SI16 siItemnum = 0;
-		CStatic* peNotice = NULL ;
-		NTCHARString256	kText(GetTxtFromMgr(8571));
-		kText.Replace(TEXT("#itemname#"),pclClient->pclItemManager->GetName( dropitemtoDestroy.siUnique ) );
-		kText.Replace(TEXT("#num#"),SI16ToString(dropitemtoDestroy.siItemNum) );
-		peNotice = m_InterfaceFactory.GetStatic(NDESTROY_STATIC_NOTICE );
-		peNotice->SetText( kText );*/
-		
-		/*
-		TCHAR* pTitle = GetTxtFromMgr(3266);
-		TCHAR* pText = GetTxtFromMgr(3267);
-		pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-		DeleteDialog();
-		return;
-		*/
 	}
 }

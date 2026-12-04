@@ -4687,16 +4687,6 @@ void cltClient::OperateByServerResponseValueGlobal(const cltServerResponseValue*
 			// 창 닫어 
 			else if(MONSTER_ATTACK_EVENT_END_SUCCED == pclreturn->siPara1)
 			{
-				// 별도 패킷으로 분리해 처리 더이상 이곳에선 처리 안한다.
-				/*if ( m_pDialog[NMONSTER_ATTACK_EVENT] != NULL )
-				{			
-					DestroyInterface( m_pDialog[NMONSTER_ATTACK_EVENT] );
-				}
-				
-				if( m_pDialog[ NNOTIFYGETEXPANDITEM_DLG ] == NULL )
-					CreateInterface( NNOTIFYGETEXPANDITEM_DLG );
-
-				((CNNotifyGetExpAndItemDlg*)m_pDialog[NNOTIFYGETEXPANDITEM_DLG])->MonsterAttackReward( siRewardItemUnique, siRewardItemNum, pclreturn->siPara2 ); */
 			}
 			// 창 닫어 
 			else if(MONSTER_ATTACK_EVENT_END_FAIL == pclreturn->siPara1)
@@ -5240,16 +5230,6 @@ void cltClient::OperateByServerResponseValueGlobal(const cltServerResponseValue*
 
 						cltTransFormInfo* pTransformInfo = &pclClient->pclCM->CR[1]->clTransFormInfo;
 						REAL32			  siTransFormSyc =  pTransformInfo->GetSynchroTransForm(pTransformInfo->uiNowTransFormKind);
-
-						/*
-						NTCHARStringBuilder kBuilder;
-						NTCHARString32	kSynchro;
-						kBuilder.SetFormat("{1} %") << (const TCHAR*)REAL32ToString(siTransFormSyc, 6, 2);
-						kSynchro = kBuilder;
-
-						strText.Replace( TEXT("#percent#"),	kSynchro );
-						*/
-
 						NTCHARString64 kSynchro = TEXT("");
 						kSynchro.FormatString(  TEXT("%d"), (SI32)siTransFormSyc );
 						strText.Replace( TEXT("#percent#"),	kSynchro );

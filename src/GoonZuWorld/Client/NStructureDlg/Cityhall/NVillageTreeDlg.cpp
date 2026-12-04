@@ -285,16 +285,6 @@ void NVillageTreeDlg::InsertTreeItem( SI32 parentref, cltVillageInfo *pParentVil
 			StringCchCopy( buf, 128, pParentVill->szName );
 			break;
 		}
-/*
-		ti.hParent = 0;
-		ti.hInsertAfter = TVI_LAST;
-		ti.item.mask = TVIF_TEXT | TVIF_PARAM;
-		ti.item.pszText = buf;
-		ti.item.lParam = pParentVill->siVillageUnique;
-
-		pNode = TreeView_InsertItem( htree, &ti );
-*/
-
 		sTreeItem.siIndex = pParentVill->siVillageUnique;
 		sTreeItem.siFileIndex = -1;
 		sTreeItem.siImageIndex = 0;

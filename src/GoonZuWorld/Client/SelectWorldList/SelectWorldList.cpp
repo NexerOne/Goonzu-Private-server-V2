@@ -71,17 +71,6 @@ bool cltClient::CreateSelectWorldListDlg(bool bShowBanner)
 			return true;
 		}
 	}
-	
-	// 대화상자가 없는 상태라면 만든다. 
-/*	if( ! IsWindow( SelectWorldListDlg ) )
-	{
-		SelectWorldListDlg = CreateDialog( GetInstance(), MAKEINTRESOURCE( IDD_DIALOG_SELECTWORLDLIST ), GetHwnd(), (DLGPROC)StaticSelectWorldListDlgProc );
-		
-		ShowWindow(SelectWorldListDlg, SW_SHOW);
-		return true;
-	}
-*/
-
 	return false;
 }
 

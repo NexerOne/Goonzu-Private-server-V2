@@ -459,16 +459,6 @@ void CInterfaceMgr::Del( SI16 DialogControllerID )
 	// 리스트에서 빼주면 되지.. 굳이 아래에 주석처리 된 곳처럼 삭제할 필요는 없음... 
 	// 삭제는 만든 곳에서 해줘야지... 만든 곳은 여기가 아님으로... 삭제는 거기서 해 줄것.
 	Pop( DialogControllerID );
-	
-	/*
-	CControllerMgr *pTemp = Pop( DialogControllerID );
-	
-	if ( pTemp )
-	{
-		delete pTemp;
-		pTemp = NULL;
-	}
-	*/
 }
 
 void CInterfaceMgr::Del( CControllerMgr *pNode )

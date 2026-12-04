@@ -1,4 +1,4 @@
-#ifndef _DAILYQUESTMGR_H_
+﻿#ifndef _DAILYQUESTMGR_H_
 #define _DAILYQUESTMGR_H_
 
 #include "..\SMLib\LibList\LibListMgr.h"
@@ -14,19 +14,6 @@ class CDailyQuestMgr : public CLibListMgr
 public:
 	CDailyQuestMgr();
 	~CDailyQuestMgr();
-	
-	//void CreateMaxEmptyObj();
-
-	/*
-	bool Set( SI32 PersonID, SI32 CharID, SI16 MonsterKind, SI16 MonsterNum, SI16 RewardItemUnique, SI16 RewardItemNum, SI32 RewardExp, GMONEY Fee, SI32 LeftTime, SI16 KillMonsterNum );
-	void End( SI16 Index, SI16 Count, SI32 PersonID, SI32 CharID, bool bSuccess );
-	
-
-	bool IsExist( SI32 PersonID );
-
-	
-	*/
-
 	void Action( clock_t CurrentClock );
 	
 	void GetDailyQuestList( CDailyQuestObjData* pDailyQuestObjDataList );

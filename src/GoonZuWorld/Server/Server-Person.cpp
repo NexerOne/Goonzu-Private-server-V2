@@ -2258,37 +2258,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_ALLCHARINFO(cltMsg* pclMsg, SI32 id)
 		cltMsg clMsg(GAMEMSG_RESPONSE_MONSTER_ATTACK_START, sizeof(VillageUnique), (BYTE*)&VillageUnique);
 		pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
 	}
-
-/*	if (pclClient->siServiceArea == ConstServiceArea_English)
-	{
-		if(clinfo.clInfo.clCharItem.clItem[0].Element.siType > 0 && clinfo.clInfo.clCharItem.clItem[0].Element.siPower <= 0)
-		{
-			pclClient->pclLog->FilePrint(TEXT("EnchantBug.txt"), TEXT(" REQUEST_ALLCHARINFO END	ID = %d	Type = %d	Power = %d "), pclCM->CR[id]->pclCI->GetPersonID() ,clinfo.clInfo.clCharItem.clItem[0].Element.siType,clinfo.clInfo.clCharItem.clItem[0].Element.siPower );
-		}
-	}*/
-
-
-	//------------------------------------------
-	// 출근 상황을 점검한다. 
-	//------------------------------------------
-	//if(pclCM->CR[id]->GetGameMasterLevel() >= BASIC_GAMEMASTER_LEVEL)
-	//if(pclCM->CR[id]->IsSBS() == false)
-	/*	{
-	if(pclCM->CR[id]->pclCI->clIP.GetLevel() >= FATHER_LEVEL)
-	{
-	if(pclCM->CR[id]->pclCI->clBI.bTodayFirstAttendanceSwitch && siServiceArea == ConstServiceArea_Korea )
-	{
-	SI32 money = 0;
-	if(pclCM->CR[id]->pclCI->clBI.siAttendanceDays >= 3)
-	{
-	money = 300;*/ // 출석 이벤트
-	// 레벨에 따라 지급되는 돈이 다르다. 
-	/*if(pclCM->CR[id]->pclCI->clIP.GetLevel()	  >= 100)			money = 300;
-	else if(pclCM->CR[id]->pclCI->clIP.GetLevel() >= 50)			money = 200;
-	else if(pclCM->CR[id]->pclCI->clIP.GetLevel() >= FATHER_LEVEL)	money = 100;												
-	else money = 0;
-	*/
-
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_USEBONUS(cltMsg* pclMsg, SI32 id)

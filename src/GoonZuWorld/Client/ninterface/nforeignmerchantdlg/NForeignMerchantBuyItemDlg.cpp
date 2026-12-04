@@ -419,17 +419,6 @@ void CNForeignMerchantBuyItemDlg::SetNormalItemBuyMode(SI32 NPCCharUnique)
 	pText = GetTxtFromMgr(2471);
 	Data.Set(pText);
 	m_pCombo->AddItem(&Data);
-
-	/*cyj 명상인 대포 팔지않도록 삭제
-	pText = GetTxtFromMgr(2378);
-	Data.Set(pText);
-	m_pCombo->AddItem(&Data);
-	m_pCombo->Refresh();
-	*/
-
-//	ListView_SetExtendedListViewStyle( GetDlgItem(hDlg, IDC_LIST_USER_INVENTORY ), LVS_EX_FULLROWSELECT | LVS_EX_ONECLICKACTIVATE | LVS_EX_UNDERLINEHOT | LVS_EX_INFOTIP );
-//	ListView_SetExtendedListViewStyle( GetDlgItem(hDlg, IDC_LIST_SELECT_BUYITEM ), LVS_EX_FULLROWSELECT | LVS_EX_ONECLICKACTIVATE );
-
 	pText = GetTxtFromMgr(1227);
 	m_pList->SetColumn(0, 112, pText);
 

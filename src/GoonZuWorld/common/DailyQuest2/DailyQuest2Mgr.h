@@ -14,19 +14,6 @@ class CDailyQuest2Mgr : public CLibListMgr
 public:
 	CDailyQuest2Mgr();
 	~CDailyQuest2Mgr();
-	
-	//void CreateMaxEmptyObj();
-
-	/*
-	bool Set( SI32 PersonID, SI32 CharID, SI16 MonsterKind, SI16 MonsterNum, SI16 RewardItemUnique, SI16 RewardItemNum, SI32 RewardExp, GMONEY Fee, SI32 LeftTime, SI16 KillMonsterNum );
-	void End( SI16 Index, SI16 Count, SI32 PersonID, SI32 CharID, bool bSuccess );
-	
-
-	bool IsExist( SI32 PersonID );
-
-	
-	*/
-
 	void Action( clock_t CurrentClock );
 	
 	void GetDailyQuest2List( CDailyQuest2ObjData* pDailyQuest2ObjDataList );

@@ -1249,22 +1249,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_BILLPAGE_URL(cltMsg* pclMsg, SI32 id)
 	cltGameMsgResponse_BillPage_URL	clinfo( selectURL );
 	cltMsg clMsg(GAMEMSG_RESPONSE_BILLPAGE_URL,sizeof(clinfo),(BYTE*)&clinfo);
 	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-
-	/*
-	NBillRequest_EncryptIDPW clinfo( pclchar->GetCharUnique() , personid , pclinfo->szAccountID , pclinfo->szPassWord );
-	pclBillProcess->SendMsg( (sPacketHeader*) &clinfo );
-	*/	
-	/*
-	TCHAR EncryptedURL[MAX_BILL_PAGGE_URL_LENGTH];
-
-	//	EncryptBill( pclinfo->szAccountID,pclinfo->szPassWord, EncryptedURL );
-
-	cltGameMsgResponse_BillPage_URL	clinfo( EncryptedURL );
-	cltMsg clMsg(GAMEMSG_RESPONSE_BILLPAGE_URL,sizeof(clinfo),(BYTE*)&clinfo);
-	pclCM->CR[1]->SendNetMsg((sPacketHeader*)&clMsg);*/
-
-
-
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_LOGINPAGE_URL(cltMsg* pclMsg, SI32 id)
@@ -1294,16 +1278,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_LOGINPAGE_URL(cltMsg* pclMsg, SI32 id)
 	pclBillProcess->SendMsg( (sPacketHeader*) &clinfo );
 
 #endif
-
-	/*
-	TCHAR EncryptedURL[MAX_BILL_PAGGE_URL_LENGTH];
-
-	//	EncryptBill( pclinfo->szAccountID,pclinfo->szPassWord, EncryptedURL );
-
-	cltGameMsgResponse_BillPage_URL	clinfo( EncryptedURL );
-	cltMsg clMsg(GAMEMSG_RESPONSE_BILLPAGE_URL,sizeof(clinfo),(BYTE*)&clinfo);
-	pclCM->CR[1]->SendNetMsg((sPacketHeader*)&clMsg);*/
-
 }
 
 

@@ -153,18 +153,6 @@ void CNLetterDlg::Action()
 	}
 	*/
 }
-
-/*
-void CNLetterDlg::Initialize()
-{
-	m_hAnswerEditBrush = NULL ;
-
-	return;
-}
-*/
-
-
-
 void CNLetterDlg::Create()
 {
 	
@@ -176,17 +164,6 @@ void CNLetterDlg::Create()
 	CInterfaceFile file;
 	file.LoadFile(TEXT("NInterface/Data/DLG_NLetter.ddf"));
 	file.CreatePopupDialog( this, NLETTER_DLG, TEXT("dialog_NLetter"),StatiCNLetterDlgProc);
-	
-	/*if(gsiResolution==2)
-	{
-        MovePos( 670, 66 );		
-	}	
-	else
-	{
-		MovePos( 514, 66 );
-	}*/	
-	
-	//m_pImageMinimized = new CImageStatic( this );
     m_pNLetterStatic = new CStatic( this );             
 	m_pNLetterButton1 = new CButton( this );     
 	m_pNLetterButton2 = new CButton( this ); 

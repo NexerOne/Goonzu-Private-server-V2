@@ -742,16 +742,6 @@ bool cltClient::GameServerAction()
 	{
 
 		int count = pGameSession->GetRecvBuffer()->GetPacketCount();
-		//------------------------------------
-		/*		SI32 orgnum = count;
-		if(count >= 20)count = 20;
-
-		TCHAR buffer[256];
-		sprintf(buffer, TEXT("msgnum:%d(org:%d)"), count, orgnum);
-		pclMessage->SetMsg(buffer);
-		*/
-		//------------------------------
-
 		BYTE* pTempMsg;
 		cltMsg* pclMsg;
 

@@ -1110,17 +1110,6 @@ void DBGameProtocol::SendPacket( BYTE *pPacket )
 	{
 		OutputDebugString("!!!!!! ---- Write Buffer is Full ---- !!!!!!");
 	}
-
-/*	if( ((sPacketHeader*)pPacket)->usCmd != 5018 )
-	{
-		char	szBuf[1024];
-		SYSTEMTIME	st;
-		GetLocalTime(&st);
-		wsprintf( szBuf, "%02d:%02d:%02d.%03d\tSendPacket\t%d\t%d\n", st.wHour, st.wMinute, st.wSecond, st.wMilliseconds,
-			((sPacketHeader*)pPacket)->usCmd, ((sPacketHeader*)pPacket)->usSize );
-		OutputDebugString(szBuf);
-	}*/
-
 	InterlockedIncrement( (LPLONG)&g_responseCount );
 }
 

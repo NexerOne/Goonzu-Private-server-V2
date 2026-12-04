@@ -1166,50 +1166,6 @@ void cltKindInfoSet::GetCharAttackInfo( SI32 siKind, TCHAR *pBuffer, SI16 txtSiz
 		StringCchPrintf( temp, 256, TEXT("%s\r\n"), attBuffer );
 		StringCchCat( pBuffer, txtSize, temp );
 	}
-	//if ( fire != 0 )
-	//{
-	//	attBuffer = GetTxtFromMgr(5902);
-	//	StringCchPrintf( temp, 256, TEXT("%s\r\n"), attBuffer );
-	//	StringCchCat( pBuffer, txtSize, temp );
-	//}
-	//if ( wind != 0 )
-	//{
-	//	attBuffer = GetTxtFromMgr(5906);
-	//	StringCchPrintf( temp, 256, TEXT("%s\r\n"), attBuffer );
-	//	StringCchCat( pBuffer, txtSize, temp );
-	//}
-
-	//if ( land != 0 )
-	//{
-	//	attBuffer = GetTxtFromMgr(5908);
-	//	StringCchPrintf( temp, 256, TEXT("%s\r\n"), attBuffer );
-	//	StringCchCat( pBuffer, txtSize, temp );
-	//}
-
-	//if ( water != 0 )
-	//{
-	//	attBuffer = GetTxtFromMgr(5904);
-	//	StringCchPrintf( temp, 256, TEXT("%s\r\n"), attBuffer );
-	//	StringCchCat( pBuffer, txtSize, temp );
-	//}
-
-
-
-
-
-	/*
-	StringCchPrintf( pBuffer, 512, TEXT("근력:%d\r\n순발력:%d\r\n생명력:%d\r\n도력:%d\r\n공격거리:%d\r\n공격력:%d~%d\r\n"),
-	pclKI[siKind]->clBA.GetStr(),
-	pclKI[siKind]->clBA.GetDex(),
-	pclKI[siKind]->clBA.GetVit(),
-	pclKI[siKind]->clBA.GetMag(),
-
-	pclKI[siKind]->clDefaultWeaponInfo.GetAttackRange(),
-	pclKI[siKind]->clDefaultWeaponInfo.GetDefaultMinDamage(),
-	pclKI[siKind]->clDefaultWeaponInfo.GetDefaultMaxDamage()
-	);
-	*/
-
 	return;
 }
 

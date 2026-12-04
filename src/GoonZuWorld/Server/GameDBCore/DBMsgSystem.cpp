@@ -628,19 +628,6 @@ void DBGameProtocol::CharInfoForHanXNoti()
 
 	ResponseMsg.siPersonID	= sendMsg.siPersonID;
 	ResponseMsg.siLevel		= sendMsg.siLevel;
-
-	// 사용자가 보유한 아이템 내역
-	/*
-	SI32 siPos = 0;
-	BEGIN_NEXTRECORDSET()
-	BEGIN_FETCHDATA()
-		m_odbc.GetData( &siPos, 0 );
-		GetItemData( &sendMsg.clItem[siPos] );
-	END_FETCHDATA()
-	END_NEXTRECORDSET()
-	*/
-
-	// 소환수 정보
 	SI16 siSummonUnique = 0;
 	BEGIN_NEXTRECORDSET()
 	BEGIN_FETCHDATA()

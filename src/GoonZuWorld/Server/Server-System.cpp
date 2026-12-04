@@ -3532,16 +3532,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_ELIXIR_NPC_CHANGE_ITEM(cltMsg* pclMsg, SI3
 
 	if( 0 >= pclInfo->m_siItemUnique )	return;	
 	if( pclInfo->m_siItemUnique != pclchar->pclCI->clCharItem.clItem[ pclInfo->m_siItemPos ].siUnique ) return;
-	
-	//SI32	siNPCPriceRate		= pclItemManager->clItemStatistic.siNPCPriceRate   ? pclItemManager->clItemStatistic.siNPCPriceRate   : 1;
-	
-	/*
-	cltItemInfo* pItemInfo		= NULL;
-	pItemInfo = pclItemManager->pclItemInfo[pclItemManager->FindItemRefFromUnique(pclInfo->m_siItemUnique)];
-	siEquipLevel = pItemInfo->clItem.GetEquipLevel( pclClient->pclItemManager );
-	siTotalGiveItemNum = m_pclElixirManager->m_MasicalNostrum[siEquipLevel].m_siNum;
-	*/
-	
 	GMONEY	siChangeItemPrice	= pclItemManager->GetCurrentPrice( ITEMUNIQUE(pclInfo->m_siItemUnique) )->siPrice ? pclItemManager->GetCurrentPrice( ITEMUNIQUE(pclInfo->m_siItemUnique) )->siPrice : 1;
 	GMONEY	siSilverOrePrice	= pclItemManager->GetCurrentPrice( ITEMUNIQUE(5050) )->siPrice ? pclItemManager->GetCurrentPrice( ITEMUNIQUE(5050) )->siPrice : 1;
 

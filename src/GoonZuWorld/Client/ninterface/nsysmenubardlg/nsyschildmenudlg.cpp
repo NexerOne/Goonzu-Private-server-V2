@@ -181,46 +181,6 @@ void CNSysChildMenuDlg::Set(SI16 SelectedChildMenu)
 					m_pChildMenuButton[4]->Create(NSYSCHILDMENU_DIALOG_BUTTON_0 + 4, NULL,
 						TEXT("NInterface/Button/InterfaceButton_64x20_sysmenu.SPR"),36,false,0,192,0,64,22,64,22 );
 					m_pChildMenuButton[4]->SetUseToolTip(TEXT("Alt+V"));
-					
-					/*
-					m_pChildMenuButton[6] = new CButton( this );
-					m_pChildMenuButton[6]->Create(NSYSCHILDMENU_DIALOG_BUTTON_0 + 6, NULL,
-						TEXT("NInterface/Button/InterfaceButton_98x20_sysmenu.SPR"),4,false,0,213,0,98,22,98,22 );
-					*/
-										
-					//m_pChildMenuButton[0] = new CButton( this );
-					//m_pChildMenuButton[0]->Create( NSYSCHILDMENU_DIALOG_BUTTON_0 , NULL,
-					//	TEXT("NInterface/Button/InterfaceButton_64x20_sysmenu.SPR"),20,false,0,0,26,64,22,64,22 );
-					//m_pChildMenuButton[0]->SetUseToolTip(TEXT("Alt+F"));
-
-					//m_pChildMenuButton[1] = new CButton( this );
-					//m_pChildMenuButton[1]->Create(NSYSCHILDMENU_DIALOG_BUTTON_0 + 1, NULL,
-					//	TEXT("NInterface/Button/InterfaceButton_64x20_sysmenu.SPR"),24,false,0,71,26,64,22,64,22 );
-
-					//m_pChildMenuButton[2] = new CButton( this );
-					//m_pChildMenuButton[2]->Create(NSYSCHILDMENU_DIALOG_BUTTON_0 + 2, NULL,
-					//	TEXT("NInterface/Button/InterfaceButton_64x20_sysmenu.SPR"),28,false,0,142,26,64,22,64,22 );
-					//m_pChildMenuButton[2]->SetUseToolTip(TEXT("Alt+T"));
-					//
-					//m_pChildMenuButton[3] = new CButton( this );
-					//m_pChildMenuButton[3]->Create(NSYSCHILDMENU_DIALOG_BUTTON_0 + 3, NULL,
-					//	TEXT("NInterface/Button/InterfaceButton_64x20_sysmenu.SPR"),32,false,0,213,26,64,22,64,22 );
-					//m_pChildMenuButton[3]->SetUseToolTip(TEXT("Alt+C"));
-					//
-					//m_pChildMenuButton[4] = new CButton( this );
-					//m_pChildMenuButton[4]->Create(NSYSCHILDMENU_DIALOG_BUTTON_0 + 4, NULL,
-					//	TEXT("NInterface/Button/InterfaceButton_64x20_sysmenu.SPR"),36,false,0,0,0,64,22,64,22 );
-					//m_pChildMenuButton[4]->SetUseToolTip(TEXT("Alt+V"));
-
-					//
-					//m_pChildMenuButton[6] = new CButton( this );
-					//m_pChildMenuButton[6]->Create(NSYSCHILDMENU_DIALOG_BUTTON_0 + 6, NULL,
-					//	TEXT("NInterface/Button/InterfaceButton_98x20_sysmenu.SPR"),4,false,0,142,0,64,22,64,22 );
-				
-
-					//m_pChildMenuButton[7] = new CButton( this );
-					//m_pChildMenuButton[7]->Create(NSYSCHILDMENU_DIALOG_BUTTON_0 + 7, NULL,
-					//	TEXT("NInterface/Button/InterfaceButton_64x20_sysmenu.SPR"),40,false,0,71,0,64,22,64,22 );		
 				}
 				else if( pclClient->siServiceArea == ConstServiceArea_Korea )
 				{

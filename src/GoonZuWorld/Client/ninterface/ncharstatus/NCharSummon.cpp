@@ -2050,20 +2050,6 @@ void cltNSummonStatus::UpdateSummonStatusInfo()
 
 			SetNewAbility( &clPB );
 		}
-
-
-		//==============================================
-		// 이동속도 
-		//==============================================
-		/*
-		hwnd = GetDlgItem(hDlg, IDC_EDIT_TOTALSPEED); 
-		sprintf(buffer, TEXT("%d"), clPB.TotalMoveSpeed);
-		SetWindowText(hwnd, buffer);
-
-		// 이동속도 상세 정보를 설정한다. 
-		ShowDetailSpeedInfo(hDlg, &clPB, NULL);
-		*/
-
 			SI32 totalMinDamage = clPB.GetTotalMinDamage();
 		SI32 totalMaxDamage = clPB.GetTotalMaxDamage();
 
@@ -2776,17 +2762,6 @@ void cltNSummonStatus::SendSummonTakeInOutMessageToServer( SI32 siSummonUnique )
 			// 누른 키에 대응하는 소환수가 안에 있으면 밖으로 뺀다.
 			pclSummon = pclSummonInfo->GetSummon(siSummonUnique);
 			if(pclSummon==NULL) return;
-
-			// 없으면 취소한다.
-			// TAKE IN OUT 시킬 소환수의 정보가 없다면 전체를 찾는다.
-			/*if(pclSummon->siKind == 0)
-			{
-				for(SI32 i = 0 ; i < MAX_SUMMON_OWN; ++i)
-				{
-					pclSummon = pclSummonInfo->GetSummon(i);
-					if(pclSummon && pclSummon->siKind)	break;
-				}
-			}*/
 		}
 		if(pclSummon==NULL) return;
 	}

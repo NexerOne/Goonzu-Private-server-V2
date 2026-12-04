@@ -54,18 +54,6 @@ void NStrSubInfoDlg::InitDlg()
 void NStrSubInfoDlg::Action()
 {
 	if( m_pBaseDlg->m_dwActionCount % 3 ) return;
-
-	//TCHAR buffer[256];
-
-/*	if( m_pGuildRank->bUpdateGuildUnitInfoSwitch == TRUE )
-	{
-		m_pGuildRank->bUpdateGuildUnitInfoSwitch = FALSE;
-
-		//단위 길드 정보를 보여준다.
-		ShowGuildUnitListInfo();
-
-		ShowGuildUnitInfo();
-	}*/
 }
 
 void NStrSubInfoDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj *pControl )
