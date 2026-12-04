@@ -25,18 +25,6 @@ class CChatStatusBarBuffer;
 
 #define MAX_BROADCASTINGMUSICBUTTON_NUM		3
 
-struct stNStatusBarDlgData
-{
-	TCHAR *strText;
-	SI16 siParam;
-
-	void Set( TCHAR *Text, SI16 Param )
-	{
-		strText = Text;
-		siParam = Param;
-	}
-};
-
 //-----------------------------------------------------------------------------------
 // CNStatusBarPopupParentDlg
 //-----------------------------------------------------------------------------------

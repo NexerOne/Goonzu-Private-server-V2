@@ -802,16 +802,6 @@ extern char g_nm_pw[ 1024 ];
 // NUtil.cpp에 선언된 변수
 extern UI64	uiSec; // 시간 계산을 위한 기준 변수
 
-//------------------------------------
-// 장비 내구도 검사용 클래스. 
-//------------------------------------
-class cltcheckdurinfo{
-public:
-	SI32 siPos;
-	SI32 siShow;
-	TCHAR szName[24];
-};
-
 cltClient::cltClient(TCHAR* appname, HWND hwnd, HINSTANCE hinst, SI32 gamemode, SI32 defaultservicearea, TCHAR* pszHanAuth_GameString, SI32 runmode ) : cltCommonLogic(appname, hwnd, hinst, gamemode,defaultservicearea, runmode)
 {
 	m_szHanAuth_UserID[0]		= '\0';

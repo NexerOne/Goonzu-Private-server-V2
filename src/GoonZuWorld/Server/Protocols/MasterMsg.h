@@ -145,26 +145,6 @@ const int MAX_WORLDINFO_NUMBER = 40;
 
 #pragma pack(1)
 
-struct sReportToAgent_Heartbeat
-{
-	sPacketHeader	packetHeader;
-};
-
-struct sReportToMaster_Heartbeat
-{
-	sPacketHeader	packetHeader;
-};
-
-// 에이전트로 서버 정보를 보낸다
-struct sReportToAgent_ServerInfo
-{
-	sPacketHeader	packetHeader;
-
-	SI32			siServerID;
-	TCHAR			szFilePath[ 128 ];
-	TCHAR			szMessage[ 20 ];
-};
-
 
 // 에이전트로 파일 경로 및 파일명을 보낸다
 struct sReportToAgent_FilePath
@@ -525,27 +505,6 @@ struct sHeartbeat
 {
 	sPacketHeader				packetHeader;
 	DWORD						dwProcessId;
-};
-
-
-
-// 프론트서버 허트비트 
-struct sReport_FrontServerHeartbeat : public sHeartbeat
-{
-	sFrontServerRefreshInfo			refreshInfo;
-};
-
-
-// 인증서버 허트비트
-struct sReport_AuthServerHeartbeat : public sHeartbeat
-{
-	sAuthServerRefreshInfo			refreshInfo;
-};
-
-// AccountDBManager 허트비트 
-struct sReport_AccountDBManagerHeartbeat : public sHeartbeat
-{
-	sAccountDBManagerRefreshInfo	refreshInfo;
 };
 
 // 게임서버 허트비트

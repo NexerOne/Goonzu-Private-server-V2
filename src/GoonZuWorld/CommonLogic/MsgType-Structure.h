@@ -775,13 +775,6 @@ public:
 	cltVillageLevelDetailInfo	clLevelInfo;
 };
 
-// 주주총회 정보를 얻어온다 
-class cltGameMsgRequest_GeneralMeetingInfo
-{
-public:
-
-};
-
 class cltGameMsgResponse_GeneralMeetingInfo
 {
 public:
@@ -800,11 +793,6 @@ public:
 		szCandidateName[ MAX_PLAYER_NAME - 1 ] = NULL;
 	}
 
-};
-
-class cltGameMsgResponse_GeneralMeetingSuggest
-{
-public:
 };
 
 // 투표한다 
@@ -839,20 +827,6 @@ public:
 	cltGameMsgRequest_GeneralMeetingVoteRefresh()
 	{
 	}
-};
-
-
-// 대행수 후보자가 본인동의를 한다
-class cltGameMsgRequest_GeneralMeetingAcceptCandidate
-{
-public:
-
-};
-
-class cltGameMsgResponse_GeneralMeetingAcceptCandidate
-{
-public:
-
 };
 
 

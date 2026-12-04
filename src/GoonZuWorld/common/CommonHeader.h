@@ -1985,11 +1985,6 @@ public:
 
 };
 
-class cltMakeCharInfoUser{
-public:
-
-};
-
 //[진성] 버프 발동 방법. => 2008-6-11
 enum
 {
