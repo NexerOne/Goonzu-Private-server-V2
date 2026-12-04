@@ -414,7 +414,6 @@
     <ClCompile Include="Client\Interface\TestDlg\TestDlg.cpp" />
     <ClCompile Include="Client\Interface\TestDlg\TestDlg1.cpp" />
     <ClCompile Include="Client\Interface\TestDlg\TestDlg2.cpp" />
-    <ClCompile Include="Client\Interface\TestDlg\TestDlg3.cpp" />
     <ClCompile Include="Client\Interface\MinigameDlg\MiniGameDlg.cpp" />
     <ClCompile Include="Client\Interface\MinigameDlg\RouletteGameDlg\RouletteGameDlg.cpp" />
     <ClCompile Include="Client\Interface\NInventory\NInventory.cpp" />
@@ -424,7 +423,6 @@
     <ClCompile Include="Client\ninterface\NGMInfo\NGMInfoDlg.cpp" />
     <ClCompile Include="client\StatusBar\ChatStatusBar\ChatRecvData.cpp" />
     <ClCompile Include="client\StatusBar\ChatStatusBar\ChatRecvDataMgr.cpp" />
-    <ClCompile Include="client\StatusBar\ChatStatusBar\ChatStatusBar.cpp" />
     <ClCompile Include="client\StatusBar\ChatStatusBar\ChatStatusBarBuffer.cpp" />
     <ClCompile Include="client\StatusBar\ChatStatusBar\ChatStatusBarDataObj.cpp" />
     <ClCompile Include="Client\ToolBar\ToolBar.cpp" />
@@ -492,7 +490,6 @@
     <ClCompile Include="Client\InterfaceMgr\Interface\Edit.cpp" />
     <ClCompile Include="Client\InterfaceMgr\Interface\ImageButton.cpp" />
     <ClCompile Include="Client\InterfaceMgr\Interface\ImageStatic.cpp" />
-    <ClCompile Include="Client\InterfaceMgr\Interface\IMEEdit.cpp" />
     <ClCompile Include="Client\InterfaceMgr\Interface\List.cpp" />
     <ClCompile Include="Client\InterfaceMgr\Interface\ListView.cpp" />
     <ClCompile Include="Client\InterfaceMgr\Interface\OutLine.cpp" />
@@ -545,7 +542,6 @@
     <ClCompile Include="Client\NInterface\NEventNotice\NEventNoticeDlg.cpp" />
     <ClCompile Include="Client\NInterface\NSelectWorldListDlg\SelectWorldListDlg.cpp" />
     <ClCompile Include="Client\NInterface\NFarmingDlg\NFarmingDlg.cpp" />
-    <ClCompile Include="Client\NInterface\NLoginNotice\LoginNotice.cpp" />
     <ClCompile Include="Client\ninterface\ncharstatus\NCharAbilityDatailDlg.cpp" />
     <ClCompile Include="Client\NInterface\NCharStatus\NCharAsset.cpp" />
     <ClCompile Include="Client\ninterface\ncharstatus\NCharGreetingChange.cpp" />
@@ -673,7 +669,6 @@
     <ClCompile Include="Client\NInterface\NWeaponSkillDlg\NWeaponSkillDlg.cpp" />
     <ClCompile Include="Client\NInterface\NHongGilDongDlg\NHongGilDongDlg.cpp" />
     <ClCompile Include="Client\NInterface\NQuestViewer\NQuestViewerDlg.cpp" />
-    <ClCompile Include="Client\NInterface\NGuildChatDlg\NGuildChatDlg.cpp" />
     <ClCompile Include="Client\NInterface\NSaveItemListDlg\NSaveItemListDlg.cpp" />
     <ClCompile Include="Client\ninterface\ngamemasterdlg\NGameMaster.cpp" />
     <ClCompile Include="Client\ninterface\NCommonMsgDlg\NCommonMsgDlg.cpp" />
@@ -1062,13 +1057,9 @@
     <ClCompile Include="Lib\NGraphics\Graphics_BasicDraw.cpp" />
     <ClCompile Include="Lib\NGraphics\Graphics_ColorTable.cpp" />
     <ClCompile Include="Lib\NGraphics\Graphics_PutAlpha16.cpp" />
-    <ClCompile Include="Lib\NGraphics\Graphics_PutImage16A.cpp" />
-    <ClCompile Include="Lib\NGraphics\Graphics_PutImage16E.cpp" />
-    <ClCompile Include="Lib\NGraphics\Graphics_PutImage16T.cpp" />
     <ClCompile Include="Lib\NGraphics\Graphics_PutMpr16.cpp" />
     <ClCompile Include="Lib\NGraphics\Graphics_PutMpr16A.cpp" />
     <ClCompile Include="Lib\NGraphics\Graphics_PutMpr16E.cpp" />
-    <ClCompile Include="Lib\NGraphics\Graphics_PutMpr16EF.cpp" />
     <ClCompile Include="Lib\NGraphics\Graphics_PutSpr16A.cpp" />
     <ClCompile Include="Lib\NGraphics\Graphics_PutSpr16E.cpp" />
     <ClCompile Include="Lib\NGraphics\Graphics_PutSpr16EF.cpp" />
@@ -1741,7 +1732,6 @@
     <ClInclude Include="Client\Interface\TestDlg\TestDlg.h" />
     <ClInclude Include="Client\Interface\TestDlg\TestDlg1.h" />
     <ClInclude Include="Client\Interface\TestDlg\TestDlg2.h" />
-    <ClInclude Include="Client\Interface\TestDlg\TestDlg3.h" />
     <ClInclude Include="Client\Interface\MinigameDlg\MiniGameDlg.h" />
     <ClInclude Include="Client\Interface\MinigameDlg\RouletteGameDlg\RouletteGameDlg.h" />
     <ClInclude Include="Client\Interface\NInventory\NInventory.h" />
@@ -1995,7 +1985,6 @@
     <ClInclude Include="Client\NInterface\NWeaponSkillDlg\NWeaponSkillDlg.h" />
     <ClInclude Include="Client\NInterface\NHongGilDongDlg\NHongGilDongDlg.h" />
     <ClInclude Include="Client\NInterface\NQuestViewer\NQuestViewerDlg.h" />
-    <ClInclude Include="Client\NInterface\NGuildChatDlg\NGuildChatDlg.h" />
     <ClInclude Include="Client\NInterface\NSaveItemListDlg\NSaveItemListDlg.h" />
     <ClInclude Include="Client\ninterface\ngamemasterdlg\NGameMaster.h" />
     <ClInclude Include="Client\ninterface\NCommonMsgDlg\NCommonMsgDlg.h" />

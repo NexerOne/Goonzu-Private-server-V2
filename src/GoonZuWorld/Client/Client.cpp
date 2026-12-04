@@ -417,7 +417,6 @@
 #include "NInterface/NSkillDlg/NSkillDlg.h"
 #include "NInterface/NWeaponSkillDlg/NWeaponSkillDlg.h"
 #include "NInterface/NResidentsDlg/NResidentsDlg.h"
-#include "NInterface/NGuildChatDlg/NGuildChatDlg.h"
 #include "NInterface/NHongGilDongDlg/NHongGilDongDlg.h"
 #include "NInterface/NWarJoinDlg/NWarJoinDlg.h"
 

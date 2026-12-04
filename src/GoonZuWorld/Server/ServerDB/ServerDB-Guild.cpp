@@ -1,7 +1,6 @@
 #include "Char/CharManager/CharManager.h"
 
 #include "../Server/Server.h"
-#include "../CommonLogic/Msg/MsgType-Guild.h"
 #include "../CommonLogic/Guild/Guild.h"
 #include "../Common/Item/ItemCommon/Item-GuildDungeon.h"
 

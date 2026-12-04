@@ -29,7 +29,6 @@
 #include "Interface\DrawChat\DrawChat.h"
 #include "Interface\RichEditChatMgrDlg\RichEditChatMgrDlg.h"
 #include "NInterface\NLetterDlg\NLetterDlg.h"
-#include "NInterface\NGuildChatDlg\NGuildChatDlg.h"
 #include "ninterface\NPlayMatchDlg\NBlackArmyMVPDlg.h"
 #include "ninterface\NPlayMatchDlg\NPlayMatchDlg.h"
 #include "NInterface/NMySummonDlg/NMySummonDlg.h"

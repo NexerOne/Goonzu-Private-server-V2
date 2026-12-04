@@ -1,7 +1,6 @@
 #include "TestDlg.h"
 #include "TestDlg1.h"
 #include "TestDlg2.h"
-#include "TestDlg3.h"
 
 #include "../../InterfaceMgr/InterfaceMgr.h"
 
