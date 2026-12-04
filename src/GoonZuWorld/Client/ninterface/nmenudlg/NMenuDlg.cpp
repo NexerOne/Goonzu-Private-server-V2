@@ -30,7 +30,6 @@
 #include "../../../common/Master/Master.h"
 #include "../../NInterface/NMaster/NMaster.h"
 
-#include "../../../common/HintDlg/HintDlg.h"
 
 #include "../../../lib/ScreenShot/CaptureJPG.h"
 
@@ -185,17 +184,6 @@ void CNMenuDlg::Set( SI16 Index )
 			MovePos( 490 + 42 *Index, GetY() + 5 );
 	}
 
-	/*	// 1024 X 768
-	if ( gsiResolution == 2 )
-	{
-	MovePos( 562 + 32 *Index, GetY() );
-	}
-	// 800 X 600
-	else
-	{	
-	MovePos( 447 + 32 *Index, GetY() );
-	}
-	*/
 	switch ( Index )
 	{
 	case 0:
@@ -355,203 +343,6 @@ void CNMenuDlg::Set( SI16 Index )
 		m_siSelectedMenuIndex = -1;
 		return;
 	}
-	/*	switch ( Index )
-	{
-	case 0:
-	{	
-	TCHAR* pText = GetTxtFromMgr(3415);
-	ListBoxItemData.siSmallIconFontIndex[0] = 0;
-	ListBoxItemData.siParam[0] = 0;
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 4;
-	ListBoxItemData.siParam[0] = 1;
-	pText = GetTxtFromMgr(3416);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 12;
-	ListBoxItemData.siParam[0] = 2;
-	pText = GetTxtFromMgr(3417);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 16;
-	ListBoxItemData.siParam[0] = 3;
-	pText = GetTxtFromMgr(3418);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 44;
-	ListBoxItemData.siParam[0] = 4;
-	pText = GetTxtFromMgr(3419);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 8;
-	ListBoxItemData.siParam[0] = 5;
-	pText = GetTxtFromMgr(3420);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-	}
-	break;
-	case 1:
-	{	
-	ListBoxItemData.siSmallIconFontIndex[0] = 20;
-	ListBoxItemData.siParam[0] = 6;
-	TCHAR* pText = GetTxtFromMgr(3421);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 24;
-	ListBoxItemData.siParam[0] = 7;
-	pText = GetTxtFromMgr(3422);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 28;
-	ListBoxItemData.siParam[0] = 8;
-	pText = GetTxtFromMgr(3423);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 36;
-	ListBoxItemData.siParam[0] = 9;
-	pText = GetTxtFromMgr(3424);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 32;
-	ListBoxItemData.siParam[0] = 10;
-	pText = GetTxtFromMgr(3425);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 36;
-	ListBoxItemData.siParam[0] = 11;
-	pText = GetTxtFromMgr(3426);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-	}
-	break;
-	case 2:
-	{
-	ListBoxItemData.siSmallIconFontIndex[0] = 48;
-	ListBoxItemData.siParam[0] = 12;
-	TCHAR *pText = GetTxtFromMgr(3427);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 76;
-	ListBoxItemData.siParam[0] = 13;
-	pText = GetTxtFromMgr(3428);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 52;
-	ListBoxItemData.siParam[0] = 14;
-	pText = GetTxtFromMgr(3429);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 40;
-	ListBoxItemData.siParam[0] = 15;
-	pText = GetTxtFromMgr(3430);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 56;
-	ListBoxItemData.siParam[0] = 16;
-	pText = GetTxtFromMgr(3431);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 72;
-	ListBoxItemData.siParam[0] = 17;
-	pText = GetTxtFromMgr(3432);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-	}
-	break;
-	case 3:
-	{
-
-	if(pclClient->siServiceArea == ConstServiceArea_Netmarble)
-	{
-	ListBoxItemData.siSmallIconFontIndex[0] = 80;
-	ListBoxItemData.siParam[0] = 18;
-	TCHAR* pText = GetTxtFromMgr(3433);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 68;
-	ListBoxItemData.siParam[0] = 19;
-	pText = GetTxtFromMgr(3434);
-	//	pText=TEXT("현재 준비중입니다.");
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 60;
-	ListBoxItemData.siParam[0] = 22;
-	pText = GetTxtFromMgr(3437);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 64;
-	ListBoxItemData.siParam[0] = 23;
-	pText = GetTxtFromMgr(3438);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-	}
-	else
-	{
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 80;
-	ListBoxItemData.siParam[0] = 18;
-	TCHAR* pText = GetTxtFromMgr(3433);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 68;
-	ListBoxItemData.siParam[0] = 19;
-	pText = GetTxtFromMgr(3434);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 100;
-	ListBoxItemData.siParam[0] = 20;
-	pText = GetTxtFromMgr(3435);
-	ListBoxItemData.Set( 0, pText);
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 104;
-	ListBoxItemData.siParam[0] = 21;
-	pText = GetTxtFromMgr(3436);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 60;
-	ListBoxItemData.siParam[0] = 22;
-	pText = GetTxtFromMgr(3437);
-	ListBoxItemData.Set( 0, pText );
-	m_pList->AddItem( &ListBoxItemData );
-
-	ListBoxItemData.siSmallIconFontIndex[0] = 64;
-	ListBoxItemData.siParam[0] = 23;
-	pText = GetTxtFromMgr(3438);
-	ListBoxItemData.Set( 0, pText);			
-	m_pList->AddItem( &ListBoxItemData );
-
-	}
-
-	}
-	break;
-	default:
-	m_siSelectedMenuIndex = -1;
-	return;
-	}
-	*/
 	m_pList->Refresh();
 }
 
@@ -723,22 +514,6 @@ void CNMenuDlg::Execute( SI16 Param )
 		break;
 	case 12:
 		{
-			/*
-			if( pclClient->bItemMallUseSwitch == FALSE)
-			{	
-				TCHAR* pText = GetTxtFromMgr(962);
-
-				pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText(TEXT("ItemMall"), pText, pclclient->clSelectedWorldInfo.baseinfo.worldname );
-			}
-			else
-			{
-				if( g_bFullScreen )
-				{
-					ShowWindow( pclclient->GetHwnd(), SW_MINIMIZE );
-				}
-				pclClient->pclItemMallManager->CreateItemMallDlg( pclclient->GetHwnd(), pclclient->GetInstance(), 0 );
-			}
-			*/
 		}
 		break;
 	case 13:
@@ -753,25 +528,6 @@ void CNMenuDlg::Execute( SI16 Param )
 		break;
 	case 14:
 		{
-			/*
-			TCHAR url[ MAX_PATH ];
-			pclclient->GetSubSiteUrl( url, TEXT("center/board/media_center.asp?menu=new"), pclclient->pclCM->CR[ 1 ]->pclCI->clBI.szAccountID );
-
-			ShellExecute( NULL, NULL, TEXT("IEXPLORE.EXE"), url, NULL, SW_SHOWNORMAL );
-
-			//-----------------------------------------------------------
-			// 게임 홈페이지로 가는 퀘스트가 진행중이면, 
-			// 게임 서버로 퀘스트가 완료되었음을 알려준다.
-			//-----------------------------------------------------------
-			SI16 questtype, questunique, para1, para2;
-			SI16 questclearcond =  QUEST_CLEAR_COND_NEWS;
-			if( pclClient->pclCM->CR[1]->pclCI->clQuestInfo.IsQuestGoing(questclearcond, &questtype, &questunique, &para1, &para2) == true)
-			{
-				cltGameMsgRequest_QuestStatus clinfo(questtype, questunique, questclearcond, para1, para2  );
-				cltMsg clMsg(GAMEMSG_REQUEST_QUESTSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-				pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
-			}
-			*/
 		}
 		break;
 	case 15:
@@ -881,20 +637,4 @@ void CNMenuDlg::SetFocus( bool Focus )
 
 void CNMenuDlg::SetPosion(SI32 id, SI32 mode)	// id는 다이얼로그 id , mode는 0이면 800 1이면 1024
 {
-	/*
-	cltClient *pclclient = ( cltClient * ) pclClient;
-
-	if( pclclient->m_pDialog[ id ] )
-	{
-		if(gsiResolution == 1)		// 800 X 600
-			pclclient->m_pDialog[ id ]->MovePos(DLG_POSITION_X800, DLG_POSITION_Y800);
-		else if(gsiResolution == 2) // 1024 X 768
-		{
-			if( mode == 0)
-				pclclient->m_pDialog[ id ]->MovePos(DLG_POSITION_X1024, DLG_POSITION_Y1024);
-			else if( mode == 1 )
-				pclclient->m_pDialog[ id ]->MovePos(DLG_POSITION_X1024, DLG_POSITION_Y1024);
-		}
-	}
-	*/
 }

@@ -143,17 +143,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HANAUTH_GAMERUNAUTH(cltMsg* pclMsg, SI32 i
 	cltHanAuth_GameRunAuth* pclgamerunauth = (cltHanAuth_GameRunAuth* )pclMsg->cData;
 
 	// 인증서버로 인증을 요청한다. 
-/*	sRequest_HanAuth_GameRunAuth clMsg;
-	clMsg.packetHeader.usSize = sizeof( clMsg );
-	clMsg.packetHeader.usCmd = AUTHMSG_REQUEST_HANAUTH_GAMERUNAUTH;
-	clMsg.usServerAge = siServiceAge;
-
-	clMsg.usCharID	= id;
-	MStrCpy(clMsg.authstring,	pclgamerunauth->authstring,	2048 );
-	MStrCpy(clMsg.userid,		pclgamerunauth->userid,		MAX_PLAYER_NAME );
-
-	pclFrontAuthProcess->SendMsg((sPacketHeader*)&clMsg);
-	*/
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_TAIWAN_LOGIN(cltMsg* pclMsg, SI32 id)

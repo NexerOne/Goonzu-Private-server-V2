@@ -502,25 +502,6 @@ void CMainMapDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 	}
 
 	////////////////////////////////////////////////////////////////////////////////////////////
-	/*if ( NULL != m_pTownBalloon && true == m_pTownBalloon->IsShow() )
-	{
-		m_pTownBalloon->Refresh();
-	}
-
-	if ( NULL != m_pHuntBalloon && true == m_pHuntBalloon->IsShow() )
-	{
-		m_pHuntBalloon->Refresh();
-	}
-
-	if ( NULL != m_pNPCBalloon && true == m_pNPCBalloon->IsShow() )
-	{
-		m_pNPCBalloon->Refresh();
-	}
-
-	if ( NULL != m_pEtcBalloon && true == m_pEtcBalloon->IsShow() )
-	{
-		m_pEtcBalloon->Refresh();
-	}*/
 
 	/*if ( NULL != m_pMouseBalloon )
 	{

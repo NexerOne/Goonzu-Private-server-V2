@@ -117,50 +117,6 @@ BOOL cltItemManagerClient::GetProductionExplain(SI32 siunique, cltPSkillInfo* pc
 
 	}
 
-	/*
-	//------------------------------------
-	// 구분자. 
-	//------------------------------------
-
-	StringCchPrintf(temp, 1024,  "--- 원료 ----\r\n");
-	StringCchCat(buffer, 1024, temp);
-
-	for(i = 0;i < MAX_MATERIAL_NUMBER;i++)
-	{
-		SI32 materialunique = pclItemInfo[ref]->clProductionInfo.clMaterial[i].siUnique;
-
-		if(materialunique)
-		{
-			SI32 materialref = FindRefFromUnique(materialunique);
-			if(materialref > 0)
-			{
-				StringCchPrintf(temp, 1024,  TEXT("%s(%d)\r\n"), pclItemInfo[materialref]->GetName(), pclItemInfo[ref]->clProductionInfo.clMaterial[i].siNeedNum);
-				StringCchCat(buffer, 1024, temp);
-			}
-		}
-	}
-
-	//------------------------------------
-	// 구분자. 
-	//------------------------------------
-	StringCchPrintf(temp, 1024,  "--- 도구 ----\r\n");
-	StringCchCat(buffer, 1024, temp);
-
-	for(i = 0;i < MAX_TOOL_NUMBER;i++)
-	{
-		SI32 toolunique = pclItemInfo[ref]->clProductionInfo.clTool[i].siUnique;
-
-		if(toolunique)
-		{
-			SI32 toolref = FindRefFromUnique(toolunique);
-			if(toolref > 0)
-			{
-				StringCchPrintf(temp, 1024,  TEXT("%s\r\n"), pclItemInfo[toolref]->GetName());
-				StringCchCat(buffer, 1024, temp);
-			}
-		}
-	}
-	*/
 
 	StringCchCopy(ptext, txtSize, buffer);
 
@@ -1383,26 +1339,6 @@ BOOL cltItemManagerClient::GetExplain(cltItem* pclitem, TCHAR* ptext, bool numbs
 					StringCchCat(buffer, 1024, temp);
 				}
 
-			/*	if(pclitem->clItemMantle.uiStr)
-				{
-					pText = GetTxtFromMgr(3565);
-					StringCchPrintf(temp, 1024, pText, 	pclitem->clItemMantle.uiStr);
-					StringCchCat(buffer, 1024, temp);
-				}
-
-				if(pclitem->clItemMantle.uiDex)
-				{
-					pText = GetTxtFromMgr(3566);
-					StringCchPrintf(temp, 1024, pText, 	pclitem->clItemMantle.uiDex);
-					StringCchCat(buffer, 1024, temp);
-				}
-
-				if(pclitem->clItemMantle.uiVit)
-				{
-					pText = GetTxtFromMgr(3567);
-					StringCchPrintf(temp, 1024, pText, 	pclitem->clItemMantle.uiVit);
-					StringCchCat(buffer, 1024, temp);
-				}*/
 		}
 		break;
 	case ITEMTYPE_MANTLE:
@@ -2349,23 +2285,6 @@ BOOL cltItemManagerClient::GetExplain(cltItem* pclitem, TCHAR* ptext, bool numbs
 		StringCchCat(buffer, 1024, temp);
 	}
 
-/*	TCHAR usedate[128] = TEXT("") ;
-	cltCharCommon* pclchar = (cltCharCommon*)pclClient->pclCM->CR[1] ;
-	if ( pclchar->pclCI->clBI.uiKind )
-	{
-		for ( SI32 i = 0 ; i < MAX_ITEMNUM_PER_LIMITDATEITEM ; i ++ )
-		{
-			if ( pclchar->pclCI->clLimitDateItem.siItemUnique[i] == pclitem->siUnique )
-			{
-				cltDate cldate ;
-				cldate.MakeFullDateFromDateVary(pclchar->pclCI->clLimitDateItem.siItemLimitDate[i]);
-				if(cldate.GetDateText(usedate) == TRUE )
-				{
-					StringCchCat(buffer, 1024, usedate);
-				}
-			}
-		}
-	}*/
 
 
 //////////////////////// 속성 표시 ////////////////////////////////
@@ -2676,21 +2595,6 @@ BOOL cltItemManagerClient::GetExplain(cltItem* pclitem, TCHAR* ptext, bool numbs
 		}
 	}
 
-	/*
-	if (pclClient->siServiceArea == ConstServiceArea_NHNChina)
-	{	
-		if ( pclItemInfo[ref]->siTradeServerMinNum > 0 )
-		{
-			TCHAR *pText = GetTxtFromMgr(6201);
-			StringCchCat(buffer, sizeof(buffer), pText);
-		}
-		else
-		{
-			TCHAR *pText = GetTxtFromMgr(6202);
-			StringCchCat(buffer, sizeof(buffer), pText);
-		}
-	}
-	*/
 
 	//특산품 표시
 	if (IsItemInfoAtb(pclitem->siUnique,ITEMINFOATB_SPECIAL_GLOBAL))
@@ -3563,170 +3467,12 @@ void cltItemManagerClient::GetCrystalAbilityTypeCondition(SI16 siCrystalAbilityT
 	StringCchCat(tembuf, 128 ,buf1);
 	// ----------------------------------------------------------------------------------
 	//KHY - 0805 - 아트펙스 수정. - 조합가능 삭제.
-	/*
-	// 조합 가능 
-	pText1 = GetTxtFromMgr(8382); // 조합 가능 
-	pText2 = GetTxtFromMgr(8388); //방어구
-	pText3 = GetTxtFromMgr(8389); //무기
-	
-	switch(siCrystalAbilityType)
-	{
-		case CRYSTALABILITY_STATE_STR: 
-		case CRYSTALABILITY_STATE_DEX: 
-		case CRYSTALABILITY_STATE_MAG: 
-		case CRYSTALABILITY_STATE_VIT: 
-		case CRYSTALABILITY_STATE_LUK: 
-		case CRYSTALABILITY_STATE_HND: 
-		case CRYSTALABILITY_STATE_WIS:
-
-		case CRYSTALABILITY_ATTRIBUTE_FIREDEFENCE: 
-		case CRYSTALABILITY_ATTRIBUTE_WATERDEFENCE: 
-		case CRYSTALABILITY_ATTRIBUTE_WINDDEFENCE: 
-		case CRYSTALABILITY_ATTRIBUTE_EARTHDEFENCE: 
-
-		case CRYSTALABILITY_SKILL_SUMMON	:
-		case CRYSTALABILITY_SKILL_FARM	:
-		case CRYSTALABILITY_SKILL_MINE	:
-		case CRYSTALABILITY_SKILL_FISH	:
-		case CRYSTALABILITY_SKILL_MAKEFOOD	:
-		case CRYSTALABILITY_SKILL_CAPTURE	:
-		case CRYSTALABILITY_SKILL_HORSETRAINING	:
-		case CRYSTALABILITY_SKILL_MAKEIRON1	:
-		case CRYSTALABILITY_SKILL_MAKETOOL1	:
-		case CRYSTALABILITY_SKILL_MAKEMED	:
-		case CRYSTALABILITY_SKILL_MAKESWORD1	:
-		case CRYSTALABILITY_SKILL_MAKESPEAR1	:
-		case CRYSTALABILITY_SKILL_MAKEAXE1	:
-		case CRYSTALABILITY_SKILL_MAKESTAFF1	:
-		case CRYSTALABILITY_SKILL_MAKEBOW1	:
-		case CRYSTALABILITY_SKILL_MAKEGUN1	:
-		case CRYSTALABILITY_SKILL_MAKEARMOUR1	:
-		case CRYSTALABILITY_SKILL_MAKEHELMET1	:
-		case CRYSTALABILITY_SKILL_MAKESHOES1	:
-		case CRYSTALABILITY_SKILL_MAKEBELT1	:
-		case CRYSTALABILITY_SKILL_USESWORD1	:
-		case CRYSTALABILITY_SKILL_USESPEAR1	:
-		case CRYSTALABILITY_SKILL_USEAXE1	:
-		case CRYSTALABILITY_SKILL_USESTAFF1	:
-		case CRYSTALABILITY_SKILL_USEBOW1	:
-		case CRYSTALABILITY_SKILL_USEGUN1	:
-		case CRYSTALABILITY_SKILL_ARTIFACT	:
-
-		case CRYSTALABILITY_EFFECT_PHYSICAL_HITRATE	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_HITRATE	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_DODGERATE	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_DODGERATE	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_DEFENSIVERATE	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_DEFENSIVERATE	:
-		case CRYSTALABILITY_EFFECT_HITPOINT	:
-		case CRYSTALABILITY_EFFECT_MANAPOINT	:
-		case CRYSTALABILITY_EFFECT_WEIGHT	:
-			{
-				StringCchPrintf(buf1,128,pText1,pText2); // 방어구 가능.
-			}
-			break;			
-		case CRYSTALABILITY_EFFECT_PHYSICAL_ATTACK	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_ATTACK	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_MIN_ATTACK	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_MAX_ATTACK	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_MIN_ATTACK	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_MAX_ATTACK	:
-
-		case CRYSTALABILITY_ATTRIBUTE_FIREATTACK	:
-		case CRYSTALABILITY_ATTRIBUTE_WATERATTACK	:
-		case CRYSTALABILITY_ATTRIBUTE_WINDATTACK	:
-		case CRYSTALABILITY_ATTRIBUTE_EARTHATTACK	:
-			{
-				StringCchPrintf(buf1,128,pText1,pText3); // 무기 가능.
-			}
-			break;
-
-	}
-
-	StringCchCat(tembuf, 128 ,buf1);
-	*/
 	// ----------------------------------------------------------------------------------
 	
 	// 중복 조합. 
 	pText1 = GetTxtFromMgr(8383); // 중복 조함
 	pText2 = GetTxtFromMgr(1617); // 가능
 	//pText3 = GetTxtFromMgr(1618); // 불가
-	/*
-	switch(siCrystalAbilityType)
-	{
-		case CRYSTALABILITY_STATE_STR: 
-		case CRYSTALABILITY_STATE_DEX: 
-		case CRYSTALABILITY_STATE_MAG: 
-		case CRYSTALABILITY_STATE_VIT: 
-		case CRYSTALABILITY_STATE_LUK: 
-		case CRYSTALABILITY_STATE_HND: 
-		case CRYSTALABILITY_STATE_WIS	:
-
-		case CRYSTALABILITY_ATTRIBUTE_FIREDEFENCE: 
-		case CRYSTALABILITY_ATTRIBUTE_WATERDEFENCE: 
-		case CRYSTALABILITY_ATTRIBUTE_WINDDEFENCE: 
-		case CRYSTALABILITY_ATTRIBUTE_EARTHDEFENCE: 
-
-		case CRYSTALABILITY_SKILL_SUMMON	:
-		case CRYSTALABILITY_SKILL_FARM	:
-		case CRYSTALABILITY_SKILL_MINE	:
-		case CRYSTALABILITY_SKILL_FISH	:
-		case CRYSTALABILITY_SKILL_MAKEFOOD	:
-		case CRYSTALABILITY_SKILL_CAPTURE	:
-		case CRYSTALABILITY_SKILL_HORSETRAINING	:
-		case CRYSTALABILITY_SKILL_MAKEIRON1	:
-		case CRYSTALABILITY_SKILL_MAKETOOL1	:
-		case CRYSTALABILITY_SKILL_MAKEMED	:
-		case CRYSTALABILITY_SKILL_MAKESWORD1	:
-		case CRYSTALABILITY_SKILL_MAKESPEAR1	:
-		case CRYSTALABILITY_SKILL_MAKEAXE1	:
-		case CRYSTALABILITY_SKILL_MAKESTAFF1	:
-		case CRYSTALABILITY_SKILL_MAKEBOW1	:
-		case CRYSTALABILITY_SKILL_MAKEGUN1	:
-		case CRYSTALABILITY_SKILL_MAKEARMOUR1	:
-		case CRYSTALABILITY_SKILL_MAKEHELMET1	:
-		case CRYSTALABILITY_SKILL_MAKESHOES1	:
-		case CRYSTALABILITY_SKILL_MAKEBELT1	:
-		case CRYSTALABILITY_SKILL_USESWORD1	:
-		case CRYSTALABILITY_SKILL_USESPEAR1	:
-		case CRYSTALABILITY_SKILL_USEAXE1	:
-		case CRYSTALABILITY_SKILL_USESTAFF1	:
-		case CRYSTALABILITY_SKILL_USEBOW1	:
-		case CRYSTALABILITY_SKILL_USEGUN1	:
-		case CRYSTALABILITY_SKILL_ARTIFACT	:
-
-		case CRYSTALABILITY_EFFECT_PHYSICAL_HITRATE	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_HITRATE	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_DODGERATE	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_DODGERATE	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_DEFENSIVERATE	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_DEFENSIVERATE	:
-		case CRYSTALABILITY_EFFECT_HITPOINT	:
-		case CRYSTALABILITY_EFFECT_MANAPOINT	:
-		case CRYSTALABILITY_EFFECT_WEIGHT	:
-			{
-				StringCchPrintf(buf1,128,pText1,pText3); // 불가
-			}
-			break;
-
-		case CRYSTALABILITY_EFFECT_PHYSICAL_ATTACK	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_ATTACK	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_MIN_ATTACK	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_MAX_ATTACK	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_MIN_ATTACK	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_MAX_ATTACK	:
-			
-		case CRYSTALABILITY_ATTRIBUTE_FIREATTACK	:
-		case CRYSTALABILITY_ATTRIBUTE_WATERATTACK	:
-		case CRYSTALABILITY_ATTRIBUTE_WINDATTACK	:
-		case CRYSTALABILITY_ATTRIBUTE_EARTHATTACK	:
-			{
-				StringCchPrintf(buf1,128,pText1,pText2); // 가능.
-			}
-			break;
-
-	}
-*/
 	StringCchPrintf(buf1,128,pText1,pText2); // 가능.
 	StringCchCat(tembuf, 128 ,buf1);		
 
@@ -3737,81 +3483,6 @@ void cltItemManagerClient::GetCrystalAbilityTypeCondition(SI16 siCrystalAbilityT
 	pText1 = GetTxtFromMgr(8384);//능력중첩
 	//pText2 = GetTxtFromMgr(1617); // 가능
 	pText3 = GetTxtFromMgr(1618); // 불가
-/*	
-	switch(siCrystalAbilityType)
-	{
-		case CRYSTALABILITY_STATE_STR: 
-		case CRYSTALABILITY_STATE_DEX: 
-		case CRYSTALABILITY_STATE_MAG: 
-		case CRYSTALABILITY_STATE_VIT: 
-		case CRYSTALABILITY_STATE_LUK: 
-		case CRYSTALABILITY_STATE_HND: 
-		case CRYSTALABILITY_STATE_WIS:
-
-		case CRYSTALABILITY_EFFECT_PHYSICAL_HITRATE	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_HITRATE	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_DODGERATE	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_DODGERATE	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_DEFENSIVERATE	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_DEFENSIVERATE	:
-		case CRYSTALABILITY_EFFECT_HITPOINT	:
-		case CRYSTALABILITY_EFFECT_MANAPOINT	:
-		case CRYSTALABILITY_EFFECT_WEIGHT	:
-
-		case CRYSTALABILITY_ATTRIBUTE_FIREDEFENCE: 
-		case CRYSTALABILITY_ATTRIBUTE_WATERDEFENCE: 
-		case CRYSTALABILITY_ATTRIBUTE_WINDDEFENCE: 
-		case CRYSTALABILITY_ATTRIBUTE_EARTHDEFENCE: 
-			{
-				StringCchPrintf(buf1,128,pText1,pText2); // 가능 
-			}
-			break;
-		case CRYSTALABILITY_SKILL_SUMMON	:
-		case CRYSTALABILITY_SKILL_FARM	:
-		case CRYSTALABILITY_SKILL_MINE	:
-		case CRYSTALABILITY_SKILL_FISH	:
-		case CRYSTALABILITY_SKILL_MAKEFOOD	:
-		case CRYSTALABILITY_SKILL_CAPTURE	:
-		case CRYSTALABILITY_SKILL_HORSETRAINING	:
-		case CRYSTALABILITY_SKILL_MAKEIRON1	:
-		case CRYSTALABILITY_SKILL_MAKETOOL1	:
-		case CRYSTALABILITY_SKILL_MAKEMED	:
-		case CRYSTALABILITY_SKILL_MAKESWORD1	:
-		case CRYSTALABILITY_SKILL_MAKESPEAR1	:
-		case CRYSTALABILITY_SKILL_MAKEAXE1	:
-		case CRYSTALABILITY_SKILL_MAKESTAFF1	:
-		case CRYSTALABILITY_SKILL_MAKEBOW1	:
-		case CRYSTALABILITY_SKILL_MAKEGUN1	:
-		case CRYSTALABILITY_SKILL_MAKEARMOUR1	:
-		case CRYSTALABILITY_SKILL_MAKEHELMET1	:
-		case CRYSTALABILITY_SKILL_MAKESHOES1	:
-		case CRYSTALABILITY_SKILL_MAKEBELT1	:
-		case CRYSTALABILITY_SKILL_USESWORD1	:
-		case CRYSTALABILITY_SKILL_USESPEAR1	:
-		case CRYSTALABILITY_SKILL_USEAXE1	:
-		case CRYSTALABILITY_SKILL_USESTAFF1	:
-		case CRYSTALABILITY_SKILL_USEBOW1	:
-		case CRYSTALABILITY_SKILL_USEGUN1	:
-		case CRYSTALABILITY_SKILL_ARTIFACT	:
-			
-		case CRYSTALABILITY_EFFECT_PHYSICAL_ATTACK	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_ATTACK	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_MIN_ATTACK	:
-		case CRYSTALABILITY_EFFECT_PHYSICAL_MAX_ATTACK	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_MIN_ATTACK	:
-		case CRYSTALABILITY_EFFECT_MAGICAL_MAX_ATTACK	:
-
-		case CRYSTALABILITY_ATTRIBUTE_FIREATTACK	:
-		case CRYSTALABILITY_ATTRIBUTE_WATERATTACK	:
-		case CRYSTALABILITY_ATTRIBUTE_WINDATTACK	:
-		case CRYSTALABILITY_ATTRIBUTE_EARTHATTACK	:
-			{
-				StringCchPrintf(buf1,128,pText1,pText3); // 불가
-			}
-			break;
-
-	}
-*/
 	StringCchPrintf(buf1,128,pText1,pText3); // 불가.
 	StringCchCat(tembuf, 128 ,buf1);		
 

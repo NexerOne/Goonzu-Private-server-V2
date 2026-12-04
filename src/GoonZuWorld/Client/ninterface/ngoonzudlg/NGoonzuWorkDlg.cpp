@@ -68,31 +68,6 @@ void CNGoonZuPolicyDlg::Create()
 		file.CreateControl( AddInterface( OUTLINE, NGOONZUPOLICY_OUTLINE2 ), NGOONZUPOLICY_OUTLINE2, "outline_NONAME2"); 
 		file.CreateControl( AddInterface( OUTLINE, NGOONZUPOLICY_OUTLINE3 ), NGOONZUPOLICY_OUTLINE3, "outline_NONAME3"); 
 
-	/*	// 정리 대상 마을 설정
-		stComboBoxItemData ComboBoxItemData;
-
-		ComboBoxItemData.Set( "3" );
-		m_InterfaceFactory_.GetComboBox( NGOONZUPOLICY_COBOBOX_LIQUIDATION )->AddItem( &ComboBoxItemData );
-
-		ComboBoxItemData.Set( "4" );
-		m_InterfaceFactory_.GetComboBox( NGOONZUPOLICY_COBOBOX_LIQUIDATION )->AddItem( &ComboBoxItemData );
-
-		ComboBoxItemData.Set( "5" );
-		m_InterfaceFactory_.GetComboBox( NGOONZUPOLICY_COBOBOX_LIQUIDATION )->AddItem( &ComboBoxItemData );
-
-		ComboBoxItemData.Set( "6" );
-		m_InterfaceFactory_.GetComboBox( NGOONZUPOLICY_COBOBOX_LIQUIDATION )->AddItem( &ComboBoxItemData );
-
-		ComboBoxItemData.Set( "7" );
-		m_InterfaceFactory_.GetComboBox( NGOONZUPOLICY_COBOBOX_LIQUIDATION )->AddItem( &ComboBoxItemData );
-
-		ComboBoxItemData.Set( "8" );
-		m_InterfaceFactory_.GetComboBox( NGOONZUPOLICY_COBOBOX_LIQUIDATION )->AddItem( &ComboBoxItemData );
-		m_InterfaceFactory_.GetComboBox( NGOONZUPOLICY_COBOBOX_LIQUIDATION )->SetCursel( 0 );
-
-		// 임시로 버튼 막아놓음
-		m_InterfaceFactory_.GetButton( NGOONZUPOLICY_BUTTON_LIQUIDATION )->Enable( false );
-	*/
 
 
 
@@ -167,32 +142,6 @@ void CALLBACK CNGoonZuPolicyDlg::CallBackDialogNGoonZuPolicyDlg( UINT nEvent, in
 		}
 		break;
 
-/*	case NGOONZUPOLICY_BUTTON_LIQUIDATION:
-		{
-			switch( nEvent )
-			{
-			case EVENT_BUTTON_CLICKED:
-				{
-					SI16 tempSelectIndex = m_InterfaceFactory_.GetComboBox( NGOONZUPOLICY_COBOBOX_LIQUIDATION )->GetSelectedIndex();
-					if( tempSelectIndex < 0 )
-						return;
-					m_siSelectNumber = atoi( m_InterfaceFactory_.GetComboBox( NGOONZUPOLICY_COBOBOX_LIQUIDATION )->GetText( tempSelectIndex ) );
-
-					TCHAR *pTitle = GetTxtFromMgr(6055);
-					TCHAR Text[256] = {'\0'};
-					TCHAR *pText = GetTxtFromMgr(6056);
-
-					sprintf( Text, pText, m_siSelectNumber);
-
-					stMsgBox MsgBox;
-					MsgBox.Set( this, pTitle, Text, MSGBOX_TYPE_YESNO, 0 );
-					pclclient->SetMsgBox( &MsgBox, NULL, 0 );
-					
-				}
-				break;
-			}
-		}
-		break;*/
 	case NGOONZUPOLICY_BUTTON_SETBONUS:
 		{
 			switch( nEvent )

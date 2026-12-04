@@ -125,21 +125,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SUMMONHEROMARKET_ORDERSELL(sPacketHeader* p
 				// TEMP LEEKH -------------------------------------------------------------------
 				// [로그추가 : 황진성 2007. 10. 18] // 소환 영웅 주문.(수정필요)
 				// param1 == 위치. param2 == 거래소 보유자금.
-				/*TCHAR str[256];
-				ZeroMemory(str, sizeof(str));
-				StringCchPrintf(str, sizeof(str), TEXT("%d Year %d Month %d Day %d Hour %d Minute"),	
-														pclMsg->clOrder.clDate.uiYear, 
-														pclMsg->clOrder.clDate.uiMonth, 
-														pclMsg->clOrder.clDate.uiDay, 
-														pclMsg->clOrder.clDate.uiHour, 
-														pclMsg->clOrder.clDate.uiMinute);
-
-			
-				cltServer * pclServer = (cltServer*)pclClient;
-				pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_SUMMON_HERO_MARKET, LOGCOMMAND_INDEX_SUMMON_HERO_MARKET_SELL_ORDER, 
-												0, (cltCharServer*)pclCM->CR[id], &pclMsg->clOrder.clSummon, pclMsg->clOrder.siSelectPersonID, 
-												pclMsg->siTax, pclMsg->siPersonMoney, &pclMsg->clitem, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
-												pclMsg->siPos, pclMsg->clSummonMarketMoney.itMoney, 0, 0, 0, str, NULL);*/
 				// TEMP LEEKH -------------------------------------------------------------------
 			}
 		}

@@ -96,56 +96,6 @@ BOOL cltUnderMouseObject::FindLandChar(cltMapClient* pclMap , OUT SI32 * newid, 
 		((NRightMouseUserListDlg*)pclclient->m_pDialog[NRIGHTMOUSEUSERLIST_DLG])->Initialize();
 	}
 
-/*	index = 0;
-	// 근처에 있는 캐릭터들의 리스트 생성
-	while(id = pclCM->GetCharOrder(index))
-	{
-		index++;
-
-		if(pclCM->IsValidID(id))
-		{
-			length = max( TABS(pclCM->CR[id]->GetX() - MapX), TABS(pclCM->CR[id]->GetY() - MapY));
-			
-			if(length > 3)continue;				// 너무 먼 거리에 있는 캐릭터는 연관짓지 않는다.
-			if(id == 1 && pclCM->CR[1]->siSelectedCharIndex == -1)continue;	// 사용자이어서는 안된다. 
-			if(pclCM->IsAlive(id) == false)continue;	// 살아 있어야 한다. 
-			if(pclCM->CR[id]->pclKI->IsAtb(ATB_HORSE) == true)continue;	// 말은 검사하지 않는다. 
-
-			cltDrawObjData cldata(DRAWOBJ_TYPE_CHAR, id);
-			pclDrawSequence->Push(pclCM->CR[id]->GetX(), pclCM->CR[id]->GetY(), 1, 1, &cldata);
-		}
-	}
-
-	min_length = 10000;
-	cltDrawObjData *pcldata = pclDrawSequence->Pop();	
-	while( pcldata )
-	{
-		if(pcldata->siType == DRAWOBJ_TYPE_CHAR)
-		{
-			SI32 siCharID = pcldata->siID;
-			SI16 siLen = 0;
-
-			// 캐릭터 박스 안에 들어오는 경우
-			if(pclCM->CR[siCharID]->IsAbsPtInObj(GameRealX, GameRealY, siLen) == TRUE)
-			{
-				// 그림 그리는 순서로 정렬되었으므로
-				// 나중에 찾은 캐릭터로 무조건 변경한다.
-				*newid  = siCharID;
-
-				if( pclclient->m_pDialog[NRIGHTMOUSEUSERLIST_DLG]->IsShow() == false )
-				{
-					if( IsPC(pclCM->CR[siCharID]->GetCharUnique()) )
-					{
-						*underUserCnt += 1; // 마우스 밑에 있는 플레이어의 카운트 증가
-						((NRightMouseUserListDlg*)pclclient->m_pDialog[NRIGHTMOUSEUSERLIST_DLG])->AddUser(id, pclCM->CR[siCharID]->GetKind() , pclCM->CR[siCharID]->pclCI->clIP.GetLevel(), (TCHAR*)pclCM->CR[siCharID]->GetName() ); 
-					}
-				}
-			}
-		}
-
-		pcldata = pclDrawSequence->Pop();
-	}
-*/
 
 	while(id = pclCM->GetCharOrder(index))
 	{
@@ -764,27 +714,6 @@ void cltUnderMouseObject::GetUnderMouseObject(cltMapClient* pclMap, SI32 screenm
 		}	
 	}
 
-	/*cyj 예조판서 삭제
-	else if(deskunique == 5640)
-	{
-		siDeskUnique	= deskunique;
-		TCHAR buffer[256];
-		TCHAR* pText = GetTxtFromMgr(1125);
-		
-
-		StringCchCopy(buffer, 256, pText);
-
-		SI32 index = pclGame->pclHelpManager->GetHelp(buffer);
-		if( index >= 0 )
-		{
-			pclGame->pclHelpManager->SetPos(index, screenmousex, screenmousey);
-		}
-		else
-		{
-			pclGame->pclHelpManager->Add(buffer, screenmousex, screenmousey);
-		}
-	}
-	*/
 		
 	//-----------------------------------
 	// 마우스 밑의 타일 유니크를 찾는다. 

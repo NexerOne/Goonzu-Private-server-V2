@@ -1,4 +1,4 @@
-#include "RememberwindowPosObj.h"
+﻿#include "RememberwindowPosObj.h"
 
 CRememberWindowPosObj::CRememberWindowPosObj()
 {	
@@ -31,32 +31,6 @@ void CRememberWindowPosObj::Destroy()
 
 bool CRememberWindowPosObj::IsAvailablePos( SI32 siLeft, SI32 siTop, SI32 siWidth, SI32 siHeight )
 {
-	/*
-	HWND hDesktopWnd = GetDesktopWindow();
-
-	RECT DesktopRect;
-	GetWindowRect( hDesktopWnd, &DesktopRect );
-
-	if ( DesktopRect.left + 10 > siLeft + siWidth )
-	{
-		siLeft = 10 - siWidth;
-	}	
-
-	if ( DesktopRect.top + 10 > siTop )
-	{
-		siTop = 10;
-	}
-
-	if ( DesktopRect.right - 10 < siLeft )
-	{
-		siLeft = DesktopRect.right - 10;
-	}
-
-	if ( DesktopRect.bottom - 10 < siTop )
-	{
-		siTop = DesktopRect.bottom - 10;
-	}
-	*/
 
 	return false;
 }

@@ -82,18 +82,6 @@ INT_PTR CALLBACK cltGameContract::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, L
 
 			//SendMessage( GetDlgItem( hDlg, IDC_EDIT_REGISTRATION_NUMBER ), EM_LIMITTEXT, 7, 0 );
 
-			/*
-			if ( g_LoginClient.m_siCurrentSelectedSiteIndex == 2 )
-			{
-				ShowWindow( GetDlgItem( hDlg, IDC_STATIC_REGISTRATION_NUMBER ), SW_SHOW );
-				ShowWindow( GetDlgItem( hDlg, IDC_EDIT_REGISTRATION_NUMBER ), SW_SHOW );
-			}
-			else
-			{
-				ShowWindow( GetDlgItem( hDlg, IDC_STATIC_REGISTRATION_NUMBER ), SW_HIDE );
-				ShowWindow( GetDlgItem( hDlg, IDC_EDIT_REGISTRATION_NUMBER ), SW_HIDE );
-			}
-			*/
 
 //			FILE* fp;
 //			TCHAR buffer[1024];
@@ -119,35 +107,6 @@ INT_PTR CALLBACK cltGameContract::DlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, L
 				DisplayHTMLPage( hWnd, GameContractFilePath );
 			}
 
-/*			fp = _tfopen( GameContractFilePath, TEXT("rt") );
-			if(fp)
-			{
-				while(_fgetts(buffer, 1024, fp) != NULL)
-				{
-					for(SI32 i = 0; i < lstrlen(buffer);i++)
-					{
-						if(buffer[i] == '\n')
-						{
-							buffer[i] = ' ';
-						}
-					}
-
-					strcat(ptext, buffer);
-					strcat(ptext, TEXT("\r\n"));
-				}
-
-				//------------------------------
-				// 에디트 박스에 추가한다. 
-				//------------------------------
-				SetDlgItemText(hDlg, IDC_EDIT_GAMECONTRACT, ptext);
-				
-				if(ptext)
-				{
-					delete[] ptext;
-					ptext = NULL;
-				}
-				fclose(fp);
-			}*/
 
 		}
 		return TRUE;

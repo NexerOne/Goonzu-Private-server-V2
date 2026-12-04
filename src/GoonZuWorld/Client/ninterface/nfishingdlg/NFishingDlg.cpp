@@ -508,17 +508,6 @@ void CNFishingDlg::SetFishingPlaceInfoExplain()
 		m_pFishingEdit1->SetText(pText);	
 	}
 
-/*	if ( FishKindList != NULL )
-	{
-		delete [] FishKindList;
-		FishKindList = NULL;
-	}
-
-	if ( FishCatchPercentList != NULL )
-	{
-		delete [] FishCatchPercentList;
-		FishCatchPercentList = NULL;
-	}*/
 	//--------------------------------------------------------------
 
 		//--------------------------------------------------------------
@@ -579,17 +568,6 @@ void CNFishingDlg::SetFishingPlaceInfoExplain()
 				m_pFishingEdit2->SetText(pText);
 			}
 		
-			/*if ( FishKindList != NULL )
-			{
-				delete [] FishKindList;
-				FishKindList = NULL;
-			}
-			
-			if ( FishCatchPercentList != NULL )
-			{
-				delete [] FishCatchPercentList;
-				FishCatchPercentList = NULL;
-			}*/
 		}
 	//}
 

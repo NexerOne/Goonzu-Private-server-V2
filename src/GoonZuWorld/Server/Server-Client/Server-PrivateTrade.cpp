@@ -457,35 +457,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_ADDITEM(cltMsg* pclMsg, SI32 
 	{
 		return;
 
-		/*
-		if ( ! clitem2.CanRepair( pclItemManager ) )
-		{
-			return;
-		}
-		else
-		{
-			// 내 물품 목록에 기존에 뭔가가 올라가 있다면 올릴 수 없다.
-			stTradeData *pTradeData = pTemp->GetEachPersonTradeOrderInfo()->GetTradeData( FromPersonID );
-			for ( SI32 i = 0; i < MAX_PRIVATETRADEORDER_ITEM_NUM; ++i )
-			{
-				// 수리 모드일 경우에는 물품을 한명이 한개만 올릴 수 있음.
-				if ( pTradeData->m_clItem[ i ].siUnique > 0 )
-				{
-					return;
-				}
-			}
-
-			// 상대방 물품 목록에 기존에 뭔가가 올라가 있다면 올릴 수 없다.
-			pTradeData = pTemp->GetEachPersonTradeOrderInfo()->GetTradeData( ToPersonID );
-			for ( i = 0; i < MAX_PRIVATETRADEORDER_ITEM_NUM; ++i )
-			{
-				// 수리 모드일 경우에는 물품을 한명이 한개만 올릴 수 있음.
-				if ( pTradeData->m_clItem[ i ].siUnique > 0 )
-				{
-					return;
-				}
-			}
-		}*/
 	}
 
 	// 목록에 아이템을 넣고, 목록에 넣은 index 를 받아옮
@@ -562,40 +533,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_DELLIST(cltMsg* pclMsg, SI32 
 	pclPrivateTradeOrderMgr->SetMyCancel( ToPersonID, FromPersonID, pclPrivateTradeDelList->siPrivateTradeOrderMgrIndex, pclPrivateTradeDelList->siPrivateTradeOrderCountIndex );
 	pclPrivateTradeOrderMgr->IncreaseAcceptCounter( FromPersonID, ToPersonID, pclPrivateTradeDelList->siPrivateTradeOrderMgrIndex, pclPrivateTradeDelList->siPrivateTradeOrderCountIndex );
 
-	/*
-	switch ( pclPrivateTradeDelList->siDelType )
-	{	
-	case PRIVATETRADE_TYPE_ITEM:
-		{
-			cltItem clitem1;
-			
-			if ( ! pclPrivateTradeOrderMgr->GetOrderIndexItem
-				(
-				FromPersonID, 
-				ToPersonID, 
-				pclPrivateTradeDelList->siParam, 
-				pclPrivateTradeDelList->siPrivateTradeOrderMgrIndex, 
-				pclPrivateTradeDelList->siPrivateTradeOrderCountIndex, 
-				&clitem1
-				) )
-			{
-				return;			// 그 위치에 아이템이 존재하지 않는다.
-			}
-		}
-		break;	
-	default:
-		pclPrivateTradeOrderMgr->DelOrderListIndex
-			(
-			FromPersonID, 
-			ToPersonID, 
-			pclPrivateTradeDelList->siDelType,
-			pclPrivateTradeDelList->siParam,
-			pclPrivateTradeDelList->siPrivateTradeOrderMgrIndex, 
-			pclPrivateTradeDelList->siPrivateTradeOrderCountIndex
-		);
-		return;
-	}
-	*/
 
 	if ( ! pclPrivateTradeOrderMgr->DelOrderListIndex
 			(
@@ -788,18 +725,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_ADDPRICE( cltMsg* pclMsg, SI3
 	{
 		return;
 	}
-	/*
-	clGameMsgResponse_PrivateTrade.siOtherCharUnique = pclPrivateTrade->siToPersonCharUnique;
-	
-	cltMsg clMsg1( GAMEMSG_RESPONSE_PRIVATETRADE, sizeof( clGameMsgResponse_PrivateTrade ), (BYTE*)&clGameMsgResponse_PrivateTrade );
-	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg1);
-
-	
-	clGameMsgResponse_PrivateTrade.siOtherCharUnique = pclCM->CR[id]->GetCharUnique();
-
-	cltMsg clMsg2( GAMEMSG_RESPONSE_PRIVATETRADE, sizeof( clGameMsgResponse_PrivateTrade ), (BYTE*)&clGameMsgResponse_PrivateTrade );
-	pclCM->CR[toid]->SendNetMsg((sPacketHeader*)&clMsg2);
-	*/
 
 	cltGameMsgResponse_PrivateTrade_AddPrice clPrivateTradeAddPrice1(  pclCM->CR[id]->GetCharUnique(), pclPrivateTradeAddPrice->siPrice );
 	cltMsg clMsg1( GAMEMSG_RESPONSE_PRIVATETRADE_ADDPRICE, sizeof( clPrivateTradeAddPrice1 ), (BYTE*)&clPrivateTradeAddPrice1 );

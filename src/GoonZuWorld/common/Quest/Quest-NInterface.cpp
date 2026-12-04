@@ -977,17 +977,6 @@ void cltQuestManager::DrawClickMouse(LPDIRECTDRAWSURFACE7 lpSurface, SI32 unique
 			}
 		}
 		break;
-	/*
-	case QUEST_CLEAR_COND_OPENSKILL:
-		{
-            if( pclclient->IsOpenInterface( NSKILL_DLG ) == false )	
-			{
-				adjustX += 182;
-				bShow = true;
-			}
-		}
-		break;
-	*/
 	case QUEST_CLEAR_COND_ITEMINFODLG:
 		{
 			if( pclclient->IsOpenInterface( NINFO_DLG) == false )
@@ -1372,27 +1361,6 @@ SI16 cltQuestManager::ConvertQuestTypeTextToNum( TCHAR* pszQuestType )
 	else if( _tcscmp(pszQuestType, "QUEST_TYPE_AVATAR_NECK")	== 0 )		return QUEST_TYPE_AVATAR_NECK;
 	else if( _tcscmp(pszQuestType, "QUEST_TYPE_PLAYCHRISTMASHIDDEN")== 0 )	return QUEST_TYPE_PLAYCHRISTMASHIDDEN;
 	else if( _tcscmp(pszQuestType, "QUEST_TYPE_HUNTINGGROUND15")	== 0 )	return QUEST_TYPE_HUNTINGGROUND15;
-	/*else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_100")		== 0 )	return QUEST_TYPE_LEVELUP_100;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_101")		== 0 )	return QUEST_TYPE_LEVELUP_101;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_102")		== 0 )	return QUEST_TYPE_LEVELUP_102;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_103")		== 0 )	return QUEST_TYPE_LEVELUP_103;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_104")		== 0 )	return QUEST_TYPE_LEVELUP_104;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_105")		== 0 )	return QUEST_TYPE_LEVELUP_105;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_106")		== 0 )	return QUEST_TYPE_LEVELUP_106;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_107")		== 0 )	return QUEST_TYPE_LEVELUP_107;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_108")		== 0 )	return QUEST_TYPE_LEVELUP_108;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_109")		== 0 )	return QUEST_TYPE_LEVELUP_109;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_110")		== 0 )	return QUEST_TYPE_LEVELUP_110;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_111")		== 0 )	return QUEST_TYPE_LEVELUP_111;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_112")		== 0 )	return QUEST_TYPE_LEVELUP_112;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_113")		== 0 )	return QUEST_TYPE_LEVELUP_113;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_114")		== 0 )	return QUEST_TYPE_LEVELUP_114;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_115")		== 0 )	return QUEST_TYPE_LEVELUP_115;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_116")		== 0 )	return QUEST_TYPE_LEVELUP_116;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_117")		== 0 )	return QUEST_TYPE_LEVELUP_117;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_118")		== 0 )	return QUEST_TYPE_LEVELUP_118;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_119")		== 0 )	return QUEST_TYPE_LEVELUP_119;
-	else if( _tcscmp(pszQuestType, "QUEST_TYPE_LEVELUP_120")		== 0 )	return QUEST_TYPE_LEVELUP_120;*/
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	// 새로운 타입은 이 위로 추가해 주세요
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////

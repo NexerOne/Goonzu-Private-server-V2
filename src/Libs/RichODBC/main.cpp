@@ -12,53 +12,6 @@ void main(void)
 
 
 
-/*
-	//============================================================================================
-	//	정보를 저장하기...
-	//============================================================================================
-	{
-		//--------------------------------------
-		// 테스트용 변수 설정..
-		int idnum = 1, index = 0;
-		int kind = 99, mapindex = 1, x = 44, y = 55;
-		char name[21] = "123";
-		int ret;
-		//--------------------------------------
-		// 쿼리 준비..
-		db.SetQuery("{call rsp_SetTest (?, ?, ?, ?, ?, ?, ?)}");
-
-		// 입력 파라메타값 설정.
-		///////////////////////////////////////////////////////////////////////
-		//siType의 종류
-		//	SQL_VARCHAR		: char * (문자열)
-		//	SQL_CHAR		: char * (문자열)
-		//	SQL_TINYINT		: char (1byte)
-		//	SQL_SMALLINT	: small int (2byte)
-		//	SQL_INT			: long int	(4byte)
-		//	SQL_BIGINT		: _int64	(8byte)
-		//	SQL_BINARY		: unsigned char * (이진문자열, 최대길이 8000바이트)
-		///////////////////////////////////////////////////////////////////////
-		db.SetParam(1, SQL_INTEGER, &idnum, 0);
-		db.SetParam(2, SQL_INTEGER, &index, 0);
-		db.SetParam(3, SQL_INTEGER, &kind, 0);
-		db.SetParam(4, SQL_VARCHAR, name, sizeof(name)-1);
-		db.SetParam(5, SQL_INTEGER, &mapindex, 0);
-		db.SetParam(6, SQL_INTEGER, &x, 0);
-		db.SetParam(7, SQL_INTEGER, &y, 0);
-
-		// 쿼리 실행
-		db.ExecSQL();
-
-		while(db.FetchData()>0)
-		{
-			db.GetData(1, &ret, sizeof(ret));
-		}
-
-		printf("return = %d\n", ret);
-
-		ret = 0;
-	}
-*/
 
 	//============================================================================================
 	//	정보를 얻어오기...

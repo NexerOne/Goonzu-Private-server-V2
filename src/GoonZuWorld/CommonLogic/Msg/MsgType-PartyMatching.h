@@ -117,17 +117,6 @@ public:
 
 		memcpy( &m_PartyMatchingList[siIndex], &rPartyMatchingInfo, sizeof(rPartyMatchingInfo) );
 
-		/*m_PartyMatchingList[siIndex].m_siLeaderID = rPartyMatchingInfo.m_siLeaderID;
-		m_PartyMatchingList[siIndex].m_strLeaderName = rPartyMatchingInfo.m_strLeaderName;
-		m_PartyMatchingList[siIndex].m_strPartyName = rPartyMatchingInfo.m_strPartyName;
-		m_PartyMatchingList[siIndex].m_strHelloMessage = rPartyMatchingInfo.m_strHelloMessage;
-		m_PartyMatchingList[siIndex].m_siParentQuest = rPartyMatchingInfo.m_siParentQuest;
-		m_PartyMatchingList[siIndex].m_siChildQuest = rPartyMatchingInfo.m_siChildQuest;
-
-		for ( SI16 i = 0; i < MAX_PARTY_USER_NUM; ++i )
-		{
-			m_PartyMatchingList[siIndex].m_PartyMemberIDList[i] = rPartyMatchingInfo.m_PartyMemberIDList[i];
-		}*/
 	}
 };
 

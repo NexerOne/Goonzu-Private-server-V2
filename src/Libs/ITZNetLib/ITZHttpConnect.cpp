@@ -1,4 +1,4 @@
-#include "ITZHttpConnect.h"
+﻿#include "ITZHttpConnect.h"
 
 
 // This macro returns the constant name in a string.
@@ -76,28 +76,6 @@ void __stdcall AsyncCallback( HINTERNET hInternet, DWORD_PTR pHttpConnect,
 				if( dwSize == 0 )
 				{
 					InterlockedExchange( (LPLONG)&pClass->m_bComplete, TRUE );
-					/*					
-					// All of the data has been read.  Display the data.
-					if (cpContext->dwTotalSize)
-					{
-						// Convert the final context buffer to wide characters,
-						// and display.
-						LPWSTR lpWideBuffer = new WCHAR[cpContext->dwTotalSize + 1];
-						MultiByteToWideChar( CP_ACP, MB_PRECOMPOSED, 
-											 cpContext->lpBuffer, 
-											 cpContext->dwTotalSize, 
-											 lpWideBuffer, 
-											 cpContext->dwTotalSize);
-						lpWideBuffer[cpContext->dwTotalSize] = 0;
-
-						// Delete the remaining data buffers.
-						delete [] lpWideBuffer;
-						delete [] cpContext->lpBuffer;
-						cpContext->lpBuffer = NULL;
-					}
-
-					// Close the request and connect handles for this context.
-*/
 					pClass->m_pResourceBuffer[ pClass->m_dwTotalSize++ ] = NULL;
 					pClass->Cleanup();
 
@@ -246,18 +224,6 @@ void ITZHttpConnect::Cleanup()
 
     // note: this function can be called concurrently by differnet threads, therefore any global data
     // reference needs to be protected
-/*
-    EnterCriticalSection(&g_CallBackCritSec);
-
-    // If both handles are closed, re-enable the download button.
-    if ((wcsncmp( rcContext1.szMemo, L"Closed",6)==0) &&
-        (wcsncmp( rcContext2.szMemo, L"Closed",6)==0))
-    {
-        EnableWindow( GetDlgItem(cpContext->hWindow, IDC_DOWNLOAD),1);
-    }
-
-    LeaveCriticalSection(&g_CallBackCritSec);
-*/
 }
 
 BOOL ITZHttpConnect::SendRequest( LPWSTR szURL )

@@ -1,4 +1,4 @@
-#include "RecommendPersonDlg.h"
+﻿#include "RecommendPersonDlg.h"
 
 #include "../../Client/client.h"
 
@@ -173,28 +173,6 @@ INT_PTR CALLBACK CRecommendPersonDlg::RecommendDlgProc( HWND hDlg, UINT iMsg, WP
 			}
 		}
 		break;
-/*	case WM_COMMAND:
-		{
-			switch( LOWORD( wParam ) )
-			{
-			case IDCANCEL:
-				{
-					Hide();
-				}
-				break;
-			case IDC_BUTTON_RECOMMEND_PERSON:
-				{
-					char Buffer[ MAX_PLAYER_NAME ] = "";
-					GetDlgItemText( hDlg, IDC_EDIT_PERSONNAME, Buffer, MAX_PLAYER_NAME - 1 );
-					
-					cltGameMsgRequest_RecommendPerson clRecommendPerson( Buffer );
-					cltMsg clMsg( GAMEMSG_REQUEST_RECOMMENDPERSON, sizeof(clRecommendPerson), (char*)&clRecommendPerson );
-					pclClient->SendMsgToServer((char*)&clMsg);
-				}
-				break;
-			}
-		}
-		break;*/
 	case WM_DESTROY:
 		{
 			SetWindowLong( m_hOKButton, GWL_WNDPROC, (LONG) m_OldOKButtonProc );

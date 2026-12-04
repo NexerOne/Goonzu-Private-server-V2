@@ -149,23 +149,6 @@ void CALLBACK CBokBulBokEventReserveListDlg::NBokBulBokEventReserveListDlgProc(U
 // 리스트에 넣을 데이터를 요청한다.
 void CBokBulBokEventReserveListDlg::GetReserveList( SI32 siPersonID )
 {	
-	/*CList* pList = m_InterfaceFactory.GetList( NBOKBULBOKEVENT_RESERVE_LIST );
-
-	pList->Clear();
-
-	stListBoxItemData tempItemData;
-
-	for ( SI32 i=0; i<MAX_SYSTEMREWARD_LIST; ++i )
-	{
-		tempItemData.Init();
-
-		tempItemData.Set( 0, SI32ToString(i+1) );
-		tempItemData.Set( 1, pMsg->clInfo[i].GetCharName());
-
-		pList->AddItem( &tempItemData );
-	}
-
-	pList->Refresh();*/
 }
 
 // 리스트에 데이터 입력

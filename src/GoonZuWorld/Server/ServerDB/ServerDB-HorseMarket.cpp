@@ -271,17 +271,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HORSEMARKET_BUYHORSE(sPacketHeader* pPacket
 			cltLetterMsg_HorseMarketTrade clletter1( price, fee);
 			SendLetterMsg(pclMsg->siSellerPersonID, (cltLetterHeader*)&clletter1);
 
-/*
-			if(pclCM->IsValidID(sellerid))
-			{
-				//---------------------------------
-				// 전장 잔액 
-				//---------------------------------
-				pclCM->CR[sellerid]->pclCI->clBank.SetMoney( pclMsg->clSellerBankMoney.itMoney );
-				
-				pclCM->CR[sellerid]->SetUpdateSwitch( UPDATE_BANK, true );
-			}
-*/
 
 			// 말 거래 건수. 
 			 pclStatisticsManager->clDailyStatistics.siHorseMarketTradeNumber++;

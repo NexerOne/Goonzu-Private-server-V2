@@ -433,18 +433,6 @@ void cltBulletCommon::GetCourse( double SpeedIncTime )
 		double ThrowAngle = FindAngle;			// 던지는 각
 		double ViewAngle = (90+180) * PI / 180.0;		// 보는 높이 ( 우리는 45도이다. 맵이 45 도 기울어 보이게 했으므로... ) 
 		
-		/*
-		if ( Y2 > Y1 )
-		{
-			if ( X2 > X1 )		{	ViewAngle = ViewAngle;		}
-			else				{	ViewAngle = PI - ViewAngle;	}
-		}
-		else
-		{
-			if ( X2 > X1 )		{	ViewAngle = ViewAngle * (-1);		}
-			else				{	ViewAngle = PI + ViewAngle;			}
-		}
-		*/
 		
 		double totaltime = length/(V * cos( ThrowAngle ) );
 		

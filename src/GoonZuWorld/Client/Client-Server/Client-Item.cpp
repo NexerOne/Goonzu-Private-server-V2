@@ -787,19 +787,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_NEWITEMREPAIR(cltMsg* pclMsg, SI32 id)
 					pclNewMakeItemDlg->CloseDialog();
 				}
 
-				/*CreateInterface( NNEWITEMMAKE_DLG );
-				CNewMakeItemDlg* pclNewMakeItemDlg = (CNewMakeItemDlg*)m_pDialog[NNEWITEMMAKE_DLG];
-				NItemRepairDlg* pclItemRepairDlg = NULL;
-				if( pclNewMakeItemDlg )		pclItemRepairDlg = pclNewMakeItemDlg->NewItemRepair;
-
-				if( pclItemRepairDlg )
-				{
-				if (pclItemRepairDlg->GetItemCharUnique() == pclInfo->m_siItemCharUnique )
-				{
-				pclItemRepairDlg->CloseDialog();
-				pclNewMakeItemDlg->DeleteDialog();
-				}
-				}*/
 				pclItemChar->bRepairShopSwitch = false;
 			}
 		}

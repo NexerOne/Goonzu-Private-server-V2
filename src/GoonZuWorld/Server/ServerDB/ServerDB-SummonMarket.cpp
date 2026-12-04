@@ -64,23 +64,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SUMMONMARKET_ORDERSELL(sPacketHeader* pPack
 					// TEMP LEEKH -------------------------------------------------------------------
 					// [로그추가 : 황진성 2007. 10. 11] // 소환수 판매 등록.
 					// param1 == 인벤토리 위치,  pszParam1 == 소환수 판매관련 정보.
-					/*TCHAR	str[256];
-					ZeroMemory(str, sizeof(str));
-					StringCchPrintf(str, sizeof(str), TEXT("Index : %d, PersonID : %d, Price : %d, %d Year, %d Month, %d Day, %d Hour, %d Minute"),	
-															pclMsg->clOrder.siIndex,
-															pclMsg->clOrder.siPersonID,
-															pclMsg->clOrder.siPrice,
-															pclMsg->clOrder.clDate.uiYear,
-															pclMsg->clOrder.clDate.uiMonth,
-															pclMsg->clOrder.clDate.uiDay,
-															pclMsg->clOrder.clDate.uiHour,
-															pclMsg->clOrder.clDate.uiMinute);
-					
-				
-					cltServer * pclServer = (cltServer*)pclClient;
-					pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_SUMMON_MARKET, LOGCOMMAND_INDEX_SUMMON_MARKET_SELL_ORDER, 
-													0,(cltCharServer* )pclCM->CR[id], &pclMsg->clOrder.clSummon, 0, pclMsg->siTax, pclMsg->siPersonMoney, &pclMsg->clitem, 0, 0, 0, pclMsg->siVillageUnique, 0, 0, 
-													pclMsg->siPos, 0, 0, 0, 0, str, NULL);*/
 					// TEMP LEEKH -------------------------------------------------------------------
 				}
 

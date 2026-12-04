@@ -974,27 +974,6 @@ public:
 	//-----------------------------------
 	SI32 GetVersion()
 	{
-		/*
-		WIN32_FIND_DATA	wfd;
-
-		HANDLE hSrch = FindFirstFile( TEXT("GoonZuRun1.exe"), &wfd );
-
-		if ( hSrch != INVALID_HANDLE_VALUE )
-		{
-		if ( DeleteFile(  TEXT("Patch.exe") ) == TRUE )
-		{
-		rename( TEXT("GoonZuRun1.exe"), TEXT("Patch.exe") );
-		CopyFile( TEXT("Patch.exe"), TEXT("GoonZuRun.exe"), FALSE );
-		}
-		else
-		{
-		DeleteFile(  TEXT("GoonZuRun.exe") );
-		rename( TEXT("GoonZuRun1.exe"), TEXT("GoonZuRun.exe") );
-		}
-
-		FindClose( hSrch );
-		}
-		*/
 
 		return siVersion;
 	}

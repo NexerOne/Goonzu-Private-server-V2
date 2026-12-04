@@ -11,81 +11,14 @@
 //-------------------------------------------------------------------------------------------------
 // 리스트 순환 예제1 - Iterator의 사용
 //-------------------------------------------------------------------------------------------------
-/*
-	NkList< int > list;
-	NkList< int >::Iterator iter;
-
-    ...
-
-	// 리스트의 모든 데이터 출력
-	for( iter = list.Begin(); iter != list.End(); ++iter )
-	{
-		printf( "%d", iter->GetData() );
-	}
-*/
 
 //-------------------------------------------------------------------------------------------------
 // 리스트 순환 예제2 - NkForEach 사용
 //-------------------------------------------------------------------------------------------------
-/*
-	NkList< int > klist;
-
-	...
-
-	struct MyAction
-	{
-		void operator()( int& data )
-		{
-			printf( "%d ", data );
-		}
-	} kMyAction;
-
-	// 리스트의 모든 데이터 출력
-	NkForEach( list.Begin(), list.End(), kMyAction );
-
-*/
 
 //-------------------------------------------------------------------------------------------------
 // Remove_If, Find_If 사용 예제
 //-------------------------------------------------------------------------------------------------
-/*
-	NkList< int > list;
-	NkList< int >::Iterator iter;
-
-	...
-
-	// 사용자 정의 함수자(삭제)
-	struct MyRemoveCond
-	{
-		bool operator()( int& data )
-		{
-			return ( data > 10 );
-		}
-	} kRemoveCond;
-
-	// 10보다 큰 데이터를 모두 삭제
-	list.Remove_If( kRemoveCond );
-
-
-	// 사용자 정의 함수자(검색)
-	struct MyFindCond
-	{
-		bool operator()( int& data )
-		{
-			return ( data % 2 == 0 );
-		}
-	} kFindCond;
-
-	// 짝수 데이터 모두 출력	
-	iter = list.Find_If( kFindCond );
-
-	while( iter != 0 )
-	{		
-		printf( "%d ", iter->GetData() );
-		iter = list.Find_If( kFindCond, ++iter );
-	}
-
-*/
 
 
 //-------------------------------------------------------------------------------------------------

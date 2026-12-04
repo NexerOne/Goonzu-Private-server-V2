@@ -575,19 +575,6 @@ public:
 	}
 };
 
-/*
-class cltGameMsgResponse_ResidentShare
-{
-public:
-	
-
-	cltGameMsgResponse_ResidentShare()
-	{
-		ZeroMemory( this, sizeof( cltGameMsgResponse_ResidentShare ) );
-	}
-
-};
-*/
 
 class cltGameMsgRequest_BuildStructure
 {

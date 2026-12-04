@@ -12,19 +12,6 @@ enum {
 	BILLMSG_RESPONSE_ENCRYPTIDPW_GACHA,
 };
 
-/*
-//-----------------------------------------------------------------------------
-// 게임서버상태 보고 (게임서버 -> 빌서버)
-//-----------------------------------------------------------------------------
-struct sReportToBill_GameHeartbeat
-{
-	sPacketHeader			packetHeader;
-
-	UI16					serverId;
-	GAMESERVER_REFRESHINFO	refreshinfo;
-};
-
-*/
 
 class NBillRequest_EncryptIDPW
 {

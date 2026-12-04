@@ -1,4 +1,4 @@
-#include "IceFlashMgr.h"
+﻿#include "IceFlashMgr.h"
 #include <Graphic.h>
 #include "Graphic_Capsule.h"
 #include "CommonLogic.h"
@@ -179,27 +179,6 @@ void CIceFlashMgr::Action()
 				continue;
 			}
 
-	/*		if ( rand() % 2 == 0 )
-			{
-				siXMove = rand() % ICEFLASH_MOVE_X_POS;
-			}
-			else
-			{
-				siXMove = ( rand() % ICEFLASH_MOVE_X_POS ) * -1;
-			}
-
-
-			if ( rand() % 2 == 0 )
-			{
-				siYMove = rand() % ICEFLASH_MOVE_Y_POS;
-			}
-			else
-			{
-				siYMove = ( rand() % ICEFLASH_MOVE_Y_POS ) * -1;
-			}
-
-			m_pIceFlashObjList[ i ].siXPos += siXMove;
-			m_pIceFlashObjList[ i ].siYPos += siYMove;*/
 
 			if ( ! IsInArea( m_pIceFlashObjList[ i ].siXPos, m_pIceFlashObjList[ i ].siYPos ) )
 			{

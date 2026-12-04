@@ -419,16 +419,6 @@ void CMonsterInfoDlg::ShowMonsterInfo(char *pStrName)
 
 		if ( ! m_bComboBoxInit )
 		{
-/*			cltKindInfo* pclki = NULL;
-			for ( SI32 i = 10; i < MAX_KIND_NUMBER; ++i )
-			{
-				pclki = pclClient->pclKindInfoSet->pclKI[ i ];
-				if( pclki == NULL || pclki->IsAtb( ATB_MONSTER ) == false || pclki->IsAtb( ATB_WARMONSTER ) == true ) 
-					continue;
-				
-				char* pname = (char*)pclki->GetName();
-				SendDlgItemMessage( m_hDlg, IDC_COMBO_MONSTER_SELECT, CB_ADDSTRING, 0, (LPARAM)pname );
-			}*/
 			if ( AddCombo() )
 				m_bComboBoxInit = true;
 		}

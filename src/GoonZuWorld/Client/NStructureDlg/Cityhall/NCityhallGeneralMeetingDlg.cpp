@@ -196,51 +196,6 @@ void NCityhallGeneralMeetingDlg::NDlgTabProc( UINT nEvent, int nControlID, CCont
 	cltCityHallManager *pCityhallManager = ((cltCityHallManager *)m_pStrManager);
 
 //	TCHAR buffer[ 1024 ];
-/*
-	else CASE_CONTROL( BUTTON_OPPOSITION )
-	{
-		TCHAR* pText = NULL;
-		if( pCityhallManager->clGeneralMeetingInfo.siMatterType == 0 ) {
-			pText = GetTxtFromMgr(1549);
-			SetMainExplain( pText);
-			return;
-		}
-
-		if( pCityhallManager->clGeneralMeetingInfo.siMatterType == 1 &&
-			pCityhallManager->clGeneralMeetingInfo.siAcceptCandidate == 0 ) {
-				pText = GetTxtFromMgr(1553);
-			SetMainExplain( pText );
-			return;
-		}
-
-		pText = GetTxtFromMgr(1554);
-
-		SI32 stock = pCityhallManager->clGeneralMeetingInfo.siTotalStock / 100.;
-		StringCchPrintf( buffer, 1024, pText, stock );
-
-		pText = GetTxtFromMgr(1552);
-
-		stMsgBox MsgBox;
-		// 현재 dialog가 탭 창 같은 Child Dialog일때
-		CControllerMgr *pParent = NULL;
-		pParent = this->GetParentDialog();
-		if(pParent == NULL ) return;
-		MsgBox.Set( pParent, pText, buffer, MSGBOX_TYPE_YESNO, 1 );
-		pclclient->SetMsgBox( &MsgBox, NULL, 0);
-
-		//if( MessageBox(NULL, buffer, pText, MB_ICONQUESTION | MB_YESNO) == IDNO ) 
-		//{
-		//	return;
-		//}
-
-		//cltGameMsgRequest_GeneralMeetingVote sendMsg( 2 );
-
-		//cltMsg clMsg( GAMEMSG_REQUEST_GENERALMEETING_VOTE, sizeof(sendMsg), (BYTE*)&sendMsg );
-		//pclClient->pclCM->CR[1]->SendNetMsg((sPacketHeader*)&clMsg );
-
-
-	}
-*/
 	CASE_CONTROL( BUTTON_ACCEPT )
 	{
 		if( pCityhallManager->clGeneralMeetingInfo.siMatterType == 0 ) {

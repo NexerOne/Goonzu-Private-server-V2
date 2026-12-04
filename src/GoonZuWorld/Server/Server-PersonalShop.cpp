@@ -72,22 +72,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PERSONALSHOPDATA(cltMsg* pclMsg, SI32 id)
 	}
 	else if(true == pclchar->bPersonalShopSwitch)
 	{
-		/*if(pclinfo->bManufacture == TRUE)  
-		{
-			if(pclchar->clShopData.m_siShopMode == PSHOP_MODE_SELL)
-			{
-				SendServerResponseMsg( 0, SRVAL_PERSONAL_SHOP_MODE_CHANGE_FAIL, 0, 0, chatid );
-				return;
-			}
-		}
-		else
-		{
-			if(pclchar->clShopData.m_siShopMode == PSHOP_MODE_MAKEITEM)
-			{
-				SendServerResponseMsg( 0, SRVAL_PERSONAL_SHOP_MODE_CHANGE_FAIL, 0, 0, chatid );
-				return;
-			}
-		}*/
 	}
 
 	// 현재 시세 정보를 설정한다.

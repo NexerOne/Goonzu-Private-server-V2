@@ -94,17 +94,6 @@ CNcltAutoHuntingManager::~CNcltAutoHuntingManager()
 void CNcltAutoHuntingManager::Action()
 {
 
-	/*
-	cltServer* pclServer = (cltServer*) pclClient ;
-	
-	if ( pclServer == NULL ) return ;
-	
-	CMinisterHyungzo *pclminister = (CMinisterHyungzo *)pclServer->pclMinisterMgr->GetMinister(MINISTER_HYUNGZO);
-
-	if ( pclminister == NULL ) return ;
-	SI32 TimeLimit	= min(300, max(20, pclminister->m_siSuspectTime)) ;
-	SI16 PrisonTime = min(60, max(5, pclminister->m_siPrisonTime));
-	*/
 	
 
 	

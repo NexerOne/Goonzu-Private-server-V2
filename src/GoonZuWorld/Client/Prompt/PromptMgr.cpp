@@ -550,40 +550,8 @@ void CPromptMgr::Draw( SI32 si32DrawXPos, SI32 si32DrawYPos )
 			m_ImgEncBuffer,
 			RGB16_TRANS );
 
-		/*
-		int x1, y1, x2, y2;
-		int clip_x1, clip_y1, clip_x2, clip_y2;
-
-		GP.GetClipArea( x1, y1, x2, y2 );
-
-		clip_x1 = max( si32DrawXPos, x1 );
-		clip_y1 = max( si32DrawYPos, y1 );
-		clip_x2 = min( si32DrawXPos + PROMPT_DRAW_WIDTH, x2 );
-		clip_y2 = min( si32DrawYPos + PROMPT_DRAW_HEIGHT, y2 );
-
-		GP.SetClipArea( clip_x1, clip_y1, clip_x2, clip_y2 );
-		*/
 
 		// 음수는 처리하지 않는다. - by LEEKH 2007.04.09 
-		/*	if(si32DrawXPos > 0 || si32DrawYPos > 0)
-		{
-		// 클리핑 코드 추가 - by LEEKH 2007.04.04
-		int x1, x2, y1, y2;
-		GP.GetClipArea(x1, y1, x2, y2);
-
-		if ( gsiResolution == 2 )  //  창모드
-		GP.SetClipArea( 41 + si32DrawXPos, si32DrawYPos, 41 + si32DrawXPos + 855, si32DrawYPos + 17 );
-		else
-		GP.SetClipArea( 41 + si32DrawXPos, si32DrawYPos, 41 + si32DrawXPos + 910, si32DrawYPos + 17 );
-
-		GP.PutXpr16( si32DrawXPos, si32DrawYPos, 
-		PROMPT_DRAW_WIDTH, PROMPT_DRAW_HEIGHT,
-		m_ImgEncBuffer,
-		RGB16_TRANS );
-
-		GP.SetClipArea(x1, y1, x2, y2);
-		}
-		*/
 		/*
 		GP.SetClipArea( x1, y1, x2, y2 );
 		*/

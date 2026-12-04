@@ -159,30 +159,6 @@ void CInterfaceMgr::ClearFocusMgr()
 	return;
 }
 
-/*
-void CInterfaceMgr::PushFront( CControllerMgr *pNode )
-{
-	if ( pNode == NULL )
-	{
-		return;
-	}
-
-	if ( m_pFirst )		// 1개라도 존재하는 경우.
-	{
-		pNode->SetNext( m_pFirst );
-		pNode->SetPre( NULL );
-		m_pFirst->SetPre( pNode );
-		m_pFirst = pNode;
-	}
-	else				// 아무것도 없는 경우.
-	{
-		m_pFirst = pNode;
-		m_pLast = pNode;
-	}
-	
-	return;
-}
-*/
 
 void CInterfaceMgr::PushBack( CControllerMgr *pNode )
 {
@@ -502,30 +478,6 @@ void CInterfaceMgr::Del( CControllerMgr *pNode )
 	return;
 }
 
-/*
-void CInterfaceMgr::TopWindow( SI16 DialogControllerID )
-{	
-	CControllerMgr *pTemp = Pop( DialogControllerID );
-	if ( pTemp )
-	{	
-		PushFront( pTemp );
-	}
-
-	return;
-}
-
-void CInterfaceMgr::TopWindow( CControllerMgr *pNode )
-{
-	CControllerMgr *pTemp = Pop( pNode );
-	if ( pTemp )
-	{
-		PushBack( pTemp );
-		MoveToFirst( pTemp );
-	}
-	
-	return;
-}
-*/
 
 void CInterfaceMgr::MoveToFirst( CControllerMgr *pNode )
 {
@@ -680,17 +632,6 @@ bool CInterfaceMgr::MsgProc( UINT iMsg, WPARAM &wParam, LPARAM &lParam )
 		break;
 	}
 
-	/*
-	if ( IsExistInterface( m_pFocusMgr ) )
-	{
-		if ( m_pFocusMgr->MsgProc( iMsg, wParam, lParam, MouseOverSet ) )
-		{
-			DeleteDialog();
-			
-			return true;
-		}
-	}
-	*/
 
 	// 클릭 앤 드랍을 먼저 처리한다.
 	CControllerMgr *pDialog = NULL;
@@ -1826,18 +1767,6 @@ void CInterfaceMgr::SetCandidateWindow( LPCANDIDATELIST pCandidateList, SI16 Can
 
 							SI32 Width = GetTextExtent( hDC, szTemp, _tcslen( szTemp ) );
 							
-							/*// 선택된 후보단어라면 폰트 색을 바꾸어준다.
-							if ( i == pCandidateList->dwSelection )
-							{
-								SetTextColor( hDC, RGB(240,240,240) );
-								SetBkMode( hDC, OPAQUE );	
-								SetBkColor(hDC, EDIT_CANDIDATE_SELECTED_BKCOLOR );
-								RECT Rect = { CurrentPos, 0, CurrentPos + Width - 1, m_siCandidateStrHeight - 1 };
-								DrawText( hDC, szTemp, _tcslen( szTemp ), &Rect, DT_LEFT | DT_VCENTER | DT_SINGLELINE );
-								SetTextColor( hDC, FontColor );
-								SetBkMode( hDC, TRANSPARENT );										
-							}						
-							else*/
 							{	// 현재 항목을 선택하지 않는다
 								RECT Rect = { CurrentPos, 0, CurrentPos + Width - 1, m_siCandidateStrHeight - 1 };
 								DrawText( hDC, szTemp, _tcslen( szTemp ), &Rect, DT_LEFT | DT_VCENTER | DT_SINGLELINE );
@@ -2081,27 +2010,3 @@ bool CInterfaceMgr::ClickAndDrop_End()
 
 
 
-/*			//  Statusbar 에서 그려줌
-void CInterfaceMgr::DrawImeState()
-{
-	cltClient* pclclient = (cltClient*)pclClient;
-
-	switch(m_dwImeState)
-	{
-		case IMEUI_STATE_ON:
-			{
-				TSpr *pImeSpr = pclclient->m_pInterfaceMgr->GetInterfaceImgrMgr()->LoadInterfaceImg( INTERFACE_MGR_IMESTATE_FILENAME );
-				GP.PutSpr( pImeSpr, 500, 300 , 1 );
-		}
-			break;
-		case IMEUI_STATE_OFF:
-			{
-				TSpr *pImeSpr = pclclient->m_pInterfaceMgr->GetInterfaceImgrMgr()->LoadInterfaceImg( INTERFACE_MGR_IMESTATE_FILENAME );
-				GP.PutSpr( pImeSpr, 500, 300  , 0 );
-			}
-			break;
-		default:
-			break;
-	}
-}
-*/

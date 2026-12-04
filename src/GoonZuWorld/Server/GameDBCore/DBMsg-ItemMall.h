@@ -1919,50 +1919,6 @@ public:
 
 };
 
-/*
-// 선물받은 아이템의 아이디를 근거로 상품 정보를 요청한다.
-class sDBRequest_Get_Present_ItemData
-{
-public:
-	sPacketHeader		packetHeader;
-
-	UI16				usCharID;
-	SI32				siPersonID;
-	
-	SI32				siItemID;
-
-	sDBRequest_Get_Present_ItemData(UI16 id ,SI32 personid,SI32 siItemID)
-	{
-		packetHeader.usCmd  = DBMSG_REQUEST_GET_PRESENT_ITEMDATA;
-		packetHeader.usSize = sizeof( sDBRequest_Get_Present_ItemData );
-
-		usCharID = id ;
-		siPersonID = personid;
-		
-		siItemID = siItemID;
-	}
-};
-
-
-class sDBResponse_Get_Present_ItemData
-{
-public:
-	sPacketHeader		packetHeader;
-
-	SI32				siResult ;		// 1외에는 실패
-
-	UI16				usCharID;
-	SI32				siPersonID;
-
-	cltItem				clItemData;
-
-
-	sDBResponse_Get_Present_ItemData()
-	{
-		ZeroMemory(this, sizeof(sDBResponse_Get_Present_ItemData));
-	}
-};
-*/
 
 
 // [종호] 내 캐쉬 정보를 가져온다.

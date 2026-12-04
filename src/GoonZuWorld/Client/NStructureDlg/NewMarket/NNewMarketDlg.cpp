@@ -58,21 +58,6 @@ void NNewMarketDlg::Create()
 void NNewMarketDlg::GreetingMsg()
 {
 	SetMainExplain(GetTxtFromMgr(9837));
-	/*TCHAR* pText = GetTxtFromMgr(9837);
-	TCHAR buffer[256] = {'\0'};
-	if( pclClient->pclCM->CR[1]->pclCI->clBI.bNewMarketPremiumService )
-	{
-		TCHAR* text = GetTxtFromMgr(9838);	
-		StringCchCopy( buffer, 256, pText );
-		StringCchCat( buffer, 256, text );
-	}
-	else
-	{
-		TCHAR* text = GetTxtFromMgr(10168);
-		StringCchCopy( buffer, 256, pText );
-		StringCchCat( buffer, 256, text );
-	}
-	SetMainExplain(buffer);*/
 }
 
 void NNewMarketDlg::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI16 DataLen )

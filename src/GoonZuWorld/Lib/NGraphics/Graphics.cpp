@@ -488,41 +488,6 @@ BOOL NGraphics::CreateWindowedGraphics( HWND hWnd, DWORD dwWidth, DWORD dwHeight
 	if( FAILED(hr) ) {
 		return FALSE;
 	}
-/*
-	RECT rcWork;
-	RECT rc;
-	DWORD dwStyle;
-
-	// If we are still a WS_POPUP window we should convert to a normal app
-	// window so we look like a windows app.
-	dwStyle = GetWindowStyle( hWnd );
-	dwStyle &= ~WS_POPUP;
-	dwStyle |= WS_OVERLAPPED | WS_CAPTION | WS_THICKFRAME | WS_MINIMIZEBOX;
-	
-	SetWindowLong( hWnd, GWL_STYLE, dwStyle );
-
-	// Set window size
-	SetRect( &rc, 0, 0, dwWidth, dwHeight );
-
-	AdjustWindowRectEx( &rc, GetWindowStyle(hWnd), GetMenu(hWnd) != NULL, GetWindowExStyle(hWnd) );
-
-	SetWindowPos( hWnd, NULL, 0, 0, rc.right-rc.left, rc.bottom-rc.top,
-				  SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE );
-
-	SetWindowPos( hWnd, HWND_NOTOPMOST, 0, 0, 0, 0,
-				  SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE );
-
-	//  Make sure our window does not hang outside of the work area
-	SystemParametersInfo( SPI_GETWORKAREA, 0, &rcWork, 0 );
-	
-	GetWindowRect( hWnd, &rc );
-	
-	if( rc.left < rcWork.left ) rc.left = rcWork.left;
-	if( rc.top  < rcWork.top ) rc.top  = rcWork.top;
-	
-	SetWindowPos( hWnd, NULL, rc.left, rc.top, 0, 0,
-				  SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE );
-*/
 	LPDIRECTDRAWCLIPPER pcClipper;
 
 	DDSURFACEDESC2 ddsd;

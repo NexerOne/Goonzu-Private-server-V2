@@ -53,7 +53,6 @@
 
 #include "../../NInterface/NMaster/NMaster.h"
 
-#include "../../../common/HintDlg/HintDlg.h"
 
 #include "../../../lib/ScreenShot/CaptureJPG.h"
 #include "NLib/NUtil.h"
@@ -579,39 +578,6 @@ void CNChatBarDlg::Action()
 
 	SetFirstCreate(false);
 
-/*
-	// 레벨이 안되면, 거부설정을 해두면, 상점을 열어두면 광고를 못함
-	
-	if(pclclient->pclCM->CR[1]->pclCI->clIP.GetLevel() >= FATHER_LEVEL 
-		&& pclclient->pclCM->CR[1]->bPersonalShopSwitch == false
-		&& g_SoundOnOffDlg.m_bNotifyHeadChat == false ) // 광고창을 띄울수 있는 조건이라면
-	{
-		m_pTabButton[BUTTON_ID_HEAD]->Enable(true);
-		m_pTabButton[BUTTON_ID_HEAD]->SetUseToolTip(false);		
-	}
-	else
-	{
-		if(pclclient->pclCM->CR[1]->pclCI->clIP.GetLevel() < FATHER_LEVEL)		
-		{
-			TCHAR szBuffer[256];
-			pText = GetTxtFromMgr(1048);	// %d렙보다 낮아서 안됩니다
-			StringCchPrintf(szBuffer,256,pText,FATHER_LEVEL);
-			m_pTabButton[BUTTON_ID_HEAD]->SetUseToolTip(szBuffer);
-		}
-		else if( pclclient->pclCM->CR[1]->bPersonalShopSwitch == true )
-		{	
-			pText = GetTxtFromMgr(1046);	// 상점개설중 안됩니다
-			m_pTabButton[BUTTON_ID_HEAD]->SetUseToolTip(pText);
-		}
-		else if( g_SoundOnOffDlg.m_bNotifyHeadChat == true )
-		{
-			pText = GetTxtFromMgr(1047);	// 거부해놓고 하려면 안되요~
-			m_pTabButton[BUTTON_ID_HEAD]->SetUseToolTip(pText);
-		}	
-		SendEvent( EVENT_BUTTON_CLICKED, true, m_pTabButton[BUTTON_ID_NORMAL] );
-		m_pTabButton[BUTTON_ID_HEAD]->Enable(false);
-	}
-*/
 	return;
 }
 
@@ -1285,50 +1251,6 @@ SI32 CNChatBarDlg::CompareKey(TCHAR *data, SI32 type)
 				return TAB_MODE_PARTYCHAT;
 		}
 		break;
-		/*
-	case 4:
-		{
-			if(_tcsncmp(data,TEXT("!"),1)==0)
-			{
-				MStrCpy(m_strChatData, &data[1], MAX_CHAT_DATA_LENGTH);
-				return TAB_MODE_DEAULT;
-			}
-			else if(_tcsncmp(data,TEXT("@"),1)==0)
-			{
-				MStrCpy(m_strChatData, &data[1], MAX_CHAT_DATA_LENGTH);
-				return TAB_MODE_RESIDENTSCHAT;
-			}
-			else if(_tcsncmp(data,TEXT("#"),1)==0)
-			{
-				MStrCpy(m_strChatData, &data[1], MAX_CHAT_DATA_LENGTH);
-				return TAB_MODE_GUILDCHAT;
-			}
-			else
-				return TAB_MODE_PARTYCHAT;
-		}
-		break;
-	case 5:
-		{
-			if(_tcsncmp(data,TEXT("!"),1)==0)
-			{
-				MStrCpy(m_strChatData, &data[1], MAX_CHAT_DATA_LENGTH);
-				return TAB_MODE_DEAULT;
-			}
-			else if(_tcsncmp(data,TEXT("@"),1)==0)
-			{
-				MStrCpy(m_strChatData, &data[1], MAX_CHAT_DATA_LENGTH);
-				return TAB_MODE_RESIDENTSCHAT;
-			}
-			else if(_tcsncmp(data,TEXT("#"),1)==0)
-			{
-				MStrCpy(m_strChatData, &data[1], MAX_CHAT_DATA_LENGTH);
-				return TAB_MODE_GUILDCHAT;
-			}
-			else
-				return TAB_MODE_PARTYCHAT;
-		}
-		break;
-		*/
 	}
 	return TAB_MODE_PARTYCHAT;
 

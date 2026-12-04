@@ -250,16 +250,4 @@ void DBGameProtocol::SetWeaponSkill()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	/*
-	// 로그 작성
-	if(sendMsg.siResult == 1)
-	{
-		char log[512] = "";
-		sprintf(log, "SkillUnique = %d, SkillLevel = %d, SkillBonus = %d, LeftMoney = %I64d, PayMoney = %I64d"
-				, sendMsg.uiSkillUnique, sendMsg.uiSkillLevel, sendMsg.siSkillBonus, sendMsg.siLeftMoney, sendMsg.siMoney
-			);
-		sDBLogMsg_QueryString LogMsg("Increase Skill Weapon", sendMsg.siPersonID, NULL, NULL, log);
-		SendLogMsg((sPacketHeader *)&LogMsg);
-	}
-	*/
 }

@@ -19,7 +19,6 @@
 #include "../../StatusBar/ChatStatusBar/ChatStatusBarBaseInfo.h"
 #include "../../../lib/WebHTML/WebHTML.h"
 
-#include "../../common/HintDlg/HintDlg.h"
 #include "Char\CharManager\CharManager.h"
 
 #include "../../InterfaceMgr/Interface/Static.h"

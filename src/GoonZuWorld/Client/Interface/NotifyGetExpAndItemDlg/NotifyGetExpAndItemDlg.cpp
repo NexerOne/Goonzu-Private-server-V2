@@ -1,4 +1,4 @@
-#include "./NotifyGetExpAndItemDlg.h"
+﻿#include "./NotifyGetExpAndItemDlg.h"
 
 #include "..\..\..\Common\Item\ItemCommon\ItemUnit.h"
 #include "..\..\..\CommonLogic\ImageList\ImageList.h"
@@ -52,16 +52,6 @@ INT_PTR CALLBACK CNotifyGetExpAndItemDlg::NotifyGetExpAndItem( HWND hDlg, UINT i
 
 		return TRUE;
 
-	/*
-	case WM_TIMER:
-		{
-			if ( m_siCount++ >= 1 )
-			{
-				Hide();
-			}		
-		}
-		break;
-	*/
 	case WM_COMMAND:
 		{
 			switch( LOWORD( wParam ) )

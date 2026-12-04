@@ -61,44 +61,6 @@ CNLoginDlg::CNLoginDlg() : CDialogController()
 		fclose(fpId);
 	}
 	
-	/*cyj 회원종류 선택안함
-	FILE *fp = NULL ;
-
-	if ( pclClient->siServiceArea == ConstServiceArea_Korea )
-	{
-		fp = _tfopen( TEXT("./RegistSite/RegistSite.dat"), TEXT("rt") );
-	}
-	else if( pclClient->siServiceArea == ConstServiceArea_China )
-	{
-		fp = _tfopen( TEXT("./RegistSite/RegistSiteC.dat"), TEXT("rt") );
-	}
-	else
-	{
-		fp = _tfopen( TEXT("./RegistSite/RegistSiteE.dat"), TEXT("rt") );
-	}
-
-	if ( fp != NULL )
-	{
-		SI32 Count = 0;
-		while(!feof( fp ))
-		{
-			_ftscanfnf( fp, TEXT("%s %d %d"), m_pRegistSiteInfoList[ Count ].m_strSiteName, &m_pRegistSiteInfoList[ Count ].m_siIndex, &m_pRegistSiteInfoList[ Count ].m_siDefaultSite );
-			++Count;
-		}
-
-		fclose( fp );
-	}
-	else
-	{
-		// RegistSite.dat 파일이 없는 경우는 그냥 군주가 디폴트임
-		TCHAR* pText = GetTxtFromMgr(599);
-		strcpy( m_pRegistSiteInfoList[ 0 ].m_strSiteName, pText );
-		m_pRegistSiteInfoList[ 0 ].m_siIndex = 1;
-		m_pRegistSiteInfoList[ 0 ].m_siDefaultSite = 1;
-	}
-
-	m_siCurrentSelectedSiteIndex = 0;
-	*/
 
 	Initialize();
 

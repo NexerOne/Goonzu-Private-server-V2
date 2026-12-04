@@ -1,4 +1,4 @@
-#include "../../Server/Unified/UnifiedConfig.h"
+﻿#include "../../Server/Unified/UnifiedConfig.h"
 #include "Common/CrashHandler.h"
 #include <stdio.h>
 #include <conio.h>
@@ -188,40 +188,6 @@ void SendLogMsg( sPacketHeader *pPacket )
 }
 
 
-/*
-void GetHanGameInfo()
-{
-	FILE* fp;
-	TCHAR buffer[1024];
-	TCHAR* pfilename = TEXT("HanGameInfo.txt");
-	fp = _tfopen(pfilename, TEXT("rt"));
-	if(fp == NULL)							return;
-
-	TCHAR key[256], value[256];
-
-	while(_fgetts(buffer, 1024, fp) != NULL)
-	{
-		_stscanf(buffer, TEXT("%s %s"), key, value);
-
-		if(		strcmp(key, "ServiceType") == 0)	{												}
-		else if(strcmp(key, "ServiceAge") == 0)		{												}
-		else if(strcmp(key, "DBGW_Address") == 0)	{		strcpy(g_DBGW_ADDR, value);				}
-		else if(strcmp(key, "GameServerName") == 0)	{		strcpy(g_GameServerName, value);		}
-		else if(strcmp(key, "BillingServerIP") == 0)	{		strcpy(g_BillingServerIP, value);		}
-		else if(strcmp(key, "BillingServerPort") == 0)	{		g_BillingServerPort = atoi(value);		}
-		else if(strcmp(key, "BillingTimeOut") == 0)		{		g_BillingTimeOut = atoi(value);			}
-		else if(strcmp(key, "BillingMode") == 0)		{		g_BillingMode = atoi(value);			}
-	}
-
-	fclose(fp);
-
-	//------------------------------------------------------------------------
-	// 기본값 설정 - 필요한 경우만 추가한다.
-	//------------------------------------------------------------------------
-	if(g_BillingMode == HANGAME_BILLINGMODE_NONE)		g_BillingMode = HANGAME_BILLINGMODE_SOCKET;
-	//------------------------------------------------------------------------
-}
-*/
 void InitServer( UI16 usGameServerListenPort, char *szDBIP, char *szDatabase, char *szUserID, char *szUserPW, char *szLogDBIP, char *szLogDatabase, char *szLogUserID, char *szLogUserPW, char* szLogProcudure )
 {
 

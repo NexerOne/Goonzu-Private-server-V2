@@ -16,26 +16,6 @@ NTextManager g_pQuestTextManager;
 TCHAR tokens[ MAX_TOKEN ][ MAX_STRING_LENGTH ];
 
 /*
-cltTextMgr::cltTextMgr()
-{
-	for ( int i = 0 ; i < MAX_TEXTMGR_NUM ; i ++ )
-		m_szText[i] = NULL ;
-
-	MStrCpy(m_szNULL,TEXT("NULL"),8);
-}
-
-cltTextMgr::~cltTextMgr()
-{
-	for ( int i = 0 ; i < MAX_TEXTMGR_NUM ; i ++ )
-	{
-		if ( m_szText[i] != NULL )
-		{
-			Free(m_szText[i]);
-		}
-	}
-}
-*/
-/*
 void cltTextMgr::Create(TCHAR * szFileName)
 {
 	if ( !OpenFile(szFileName) )
@@ -43,80 +23,6 @@ void cltTextMgr::Create(TCHAR * szFileName)
 }
 */
 
-/*
-BOOL cltTextMgr::OpenFile(TCHAR * szFileName)
-{
-	/*
-	FILE * fp = NULL ;
-
-	TCHAR str[1024] = TEXT("") ;
-	TCHAR * buf = NULL ;
-
-	int textlength = 0 ;
-	int oldlength = 0 ;
-	int locate;
-
-	fp = _tfopen(szFileName, TEXT("r"));
-	if ( fp == NULL ) return FALSE ;
-
-	// 초반 4줄 무시
-	for ( int i = 0 ; i < 4 ; i ++ )
-		_fgetts(str,1024,fp);
-
-	oldlength = ftell(fp);
-
-	while( true )
-	{
-		if ( _fgetts(str,1024,fp) == NULL ) break ;
-		if ( strstr(str, TEXT("<end>")) ) break ;
-
-		textlength = ftell(fp);
-		textlength -= oldlength ;
-		oldlength += textlength ;
-
-		buf = (TCHAR*)malloc(textlength);
-		strcpy(buf,str);
-		locate = _tstoi(buf)-1;
-		int j = _tstoi(buf) ;
-		if ( j > MAX_TEXTMGR_NUM )
-		{
-			MsgBox(TEXT("error"),TEXT("OverFlow %s! MAX_TEXTMGR_NUM is %d"),szFileName,MAX_TEXTMGR_NUM);
-			break ;
-		}
-		int k = 0 ;
-		while(true)
-		{
-			j /= 10 ;
-			if ( j == 0 ) break ;
-			k ++ ;
-		}
-		//memcpy(buf,buf+k+2,_tcslen(buf));
-		m_szText[locate] = (TCHAR*)malloc(textlength);
-		strcpy(m_szText[locate],&buf[k+2]);
-		m_szText[locate][textlength-4-k] = NULL ;
-
-		for ( k = 0 ; k < textlength ; k ++ )
-		{
-			if ( (m_szText[locate][k] == '\\' && m_szText[locate][k+1] == 'r' ) && m_szText[locate][k+1] != NULL )
-			{
-				m_szText[locate][k] = '\r';
-				m_szText[locate][k+1] = '\n';
-			}
-			else if ( (m_szText[locate][k] == '\\' && m_szText[locate][k+1] == 't' ) && m_szText[locate][k+1] != NULL )
-			{
-				m_szText[locate][k] = '\r';
-				m_szText[locate][k+1] = '\t';
-			}
-		}
-
-		Free(buf);
-	}
-
-	fclose(fp);
-	
-	return TRUE ;
-
-	*/
 /*	return FALSE;
 
 }

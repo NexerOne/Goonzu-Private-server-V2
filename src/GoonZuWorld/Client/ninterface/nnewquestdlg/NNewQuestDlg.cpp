@@ -270,20 +270,6 @@ void CNNewQuestDlg::SetNewQuest(SI32 kind)
 	SetOpenedQuestDlg(true);
 
 	//[추가중 : 황진성 2007. 11. 22 크리스마스 퀘스트 루돌프 클릭시 창 띄우기]
-	/*if( kind == pclClient->GetUniqueFromHash(TEXT("KIND_RUDOLPH"))  )			// 루돌프
-	{
-		cltPersonQuestUnitInfo* pclunit[3];
-		pclunit[0] = &pclClient->pclCM->CR[1]->pclCI->clQuestInfo.clUnit[24];
-		pclunit[1] = &pclClient->pclCM->CR[1]->pclCI->clQuestInfo.clUnit[25];
-		pclunit[2] = &pclClient->pclCM->CR[1]->pclCI->clQuestInfo.clUnit[26];
-		
-		if(pclunit[0]->siQuestState || pclunit[1]->siQuestState || pclunit[2]->siQuestState)
-		{
-			m_siSprKind = SPR_KIND1;
-			m_siNpcKind = 86;
-		}
-	}
-	else*/ 
 	
 	if( kind == pclClient->GetUniqueFromHash(TEXT("KIND_JANGGUMI"))  )			// 장금(피유)
 	{
@@ -549,19 +535,6 @@ void CALLBACK CNNewQuestDlg::CallBackDialogNNewQuestDlg( UINT nEvent, int nContr
 
 					m_pBtnAccept->SetFileName( TEXT("NInterface/button/BUTTON_26x90_00_000.SPR"));
 					m_pBtnAccept->SetFontIndex(12);
-					/*	if(g_SoundOnOffDlg.m_bFullScreenMode)
-					{						
-					m_pBtnAccept->MoveControl( 570, 70 );
-					}
-					else
-					{
-					if(gsiResolution==1	)
-					m_pBtnAccept->MoveControl( 563, 50 );
-					else
-					m_pBtnAccept->MoveControl( 570, 50 );
-
-					}
-					*/
 
 
 

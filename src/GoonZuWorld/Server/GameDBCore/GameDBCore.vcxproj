@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -274,7 +274,6 @@
     <ClInclude Include="..\..\..\Libs\ITZNetLib\ITZQueue.h" />
     <ClInclude Include="..\..\..\Libs\ITZNetLib\ITZRecvBuffer.h" />
     <ClInclude Include="..\..\..\Libs\ITZNetLib\ITZSendBuffer.h" />
-    <ClInclude Include="..\..\..\Libs\ITZNetLib\ITZServer.h" />
     <ClInclude Include="..\..\..\Libs\ITZNetLib\ITZSession.h" />
     <ClInclude Include="..\..\..\Libs\ITZNetLib\ITZSessionFactory.h" />
     <ClInclude Include="..\..\..\Libs\ITZNetLib\ITZSessionManager.h" />

@@ -12,7 +12,6 @@
 // Common
 //-----------------------------
 #include "PersonInfo.h"
-#include "../../common/HintDlg/HintDlg.h"
 #include "Char/CharManager/CharManager.h"
 
 //-----------------------------

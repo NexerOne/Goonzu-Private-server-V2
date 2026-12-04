@@ -1,4 +1,4 @@
-#include "NotifyGetItemFromMonsterDlg.h"
+﻿#include "NotifyGetItemFromMonsterDlg.h"
 #include "../RememberWindowPos/RememberWindowPosMgr.h"
 
 #include "../../Lib/JYLibFunction.h"
@@ -53,26 +53,6 @@ void CNotifyGetItemFromMonsterDlg::Create( HINSTANCE hInst, HWND hWnd, CRemember
 {	
 	m_hDlg = CreateDialog( hInst, MAKEINTRESOURCE( IDD_DIALOG_GETITEM_NOTIFY ), hWnd, StaticNotifyGetItemFromMonsterDlgProc );
 
-	/*
-	if ( pRememberWindowPosMgr )
-	{
-		m_pRememberWindowPosMgr = pRememberWindowPosMgr;
-		
-		if ( m_pRememberWindowPosMgr->IsExist( NOTIFY_GETITEM ) )
-		{
-			RECT Rect;
-			m_pRememberWindowPosMgr->GetWindowPosData( NOTIFY_GETITEM, (int*)&Rect.left, (int*)&Rect.top, (int*)&Rect.right, (int*)&Rect.bottom );
-			MoveWindow( m_hDlg, Rect.left, Rect.top, Rect.right - Rect.left, Rect.bottom - Rect.top, TRUE );		
-		}
-		else
-		{
-			RECT Rect;
-			GetWindowRect( m_hDlg, &Rect );
-			m_pRememberWindowPosMgr->AddWindowPosData( NOTIFY_GETITEM, Rect.left, Rect.top, Rect.right, Rect.bottom );
-		}
-		
-	}
-	*/
 
 	
 

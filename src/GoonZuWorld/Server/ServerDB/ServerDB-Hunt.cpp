@@ -296,26 +296,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_HUNTSTORAGEMONSTEROUT(sPacketHeader* pPacke
 	}
 
 
-	/*
-	for ( int i =0; i < MAX_HUNT_LINEUP_NUMBER; ++i )
-	{
-		if ( 
-			pclStrInfo->clHuntStrInfo.clHuntLineUp[ i ].siLineUpKind == MonKind &&
-			pclMsg->siFromHuntStorageInventoryItemNum < pclStrInfo->clHuntStrInfo.clHuntLineUp[ i ].siLineUpKindNum
-			)
-		{
-			sDBRequest_HuntMonsterFieldListDel clMsg( 
-				pclMsg->siPersonID, 
-				pclMsg->siCharID, 
-				pclMsg->siVillageUnique,
-				i
-				);
-			pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-
-			break;
-		}
-	}
-	*/
 	
 
 	if ( pclMsg->siFromHuntStorageInventoryItemNum == 0 )	

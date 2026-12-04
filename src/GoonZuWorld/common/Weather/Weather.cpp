@@ -22,16 +22,6 @@ void CWeather::ChangeWeatherStatus()
 	{
 		m_si08WeatherStatus = WEATHER_RAIN;
 		
-		/*
-		if ( rand() % THUNDER_PERCENTAGE == 0 )
-		{
-			m_bThunderStatus = true;
-		}
-		else
-		{
-			m_bThunderStatus = false;
-		}
-		*/
 	}
 	else
 	{

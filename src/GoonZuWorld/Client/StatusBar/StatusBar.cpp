@@ -40,15 +40,5 @@ void cltStatusBar::SetText(char* str, SI32 part)
 // 영역을 재설정한다. 
 void cltStatusBar::ReSize(WPARAM wParam, LPARAM lParam)
 {
-	/*
-	SendMessage(hStatusBar, WM_SIZE, wParam, lParam);
-	
-	int Part[STATUS_BAR_DIVIDE_NUMBER];
-	for(int i = 0;i < STATUS_BAR_DIVIDE_NUMBER;i++)
-	{
-		Part[i] = LOWORD(lParam) / STATUS_BAR_DIVIDE_NUMBER * (i+1);
-	}
-	SendMessage(hStatusBar, SB_SETPARTS, STATUS_BAR_DIVIDE_NUMBER, (LPARAM)Part);
-	*/
 
 }

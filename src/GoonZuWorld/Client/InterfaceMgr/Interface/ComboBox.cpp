@@ -365,47 +365,6 @@ bool CComboBox::HandleMouse( UINT uMsg, POINT pt, WPARAM &wParam, LPARAM &lParam
 				m_pScroll->Scroll( -zDelta * uLines );
 				*/
 
-				/*
-				SI16 StartPos = m_pScroll->GetTrackPos();
-
-				if ( zDelta )
-				{
-				if( m_siFocusedIndex > 0 )
-				{
-				if ( StartPos > 0 )
-				{
-				m_siFocusedIndex -= zDelta;
-				}
-
-				if ( m_siFocusedIndex < 0 )
-				{
-				m_siFocusedIndex = 0;
-				}
-				}
-				}
-				else
-				{
-				if( m_siFocusedIndex > 0 )
-				{
-				if ( StartPos < m_siCurrentEmptyComboBoxIndex - m_pScroll->GetPageSize() )
-				{
-				SI16 EndPos = StartPos + m_siComboBoxHeight / COMBOBOX_LINE_HEIGHT;
-
-				if ( EndPos >= m_siCurrentEmptyComboBoxIndex )
-				{
-				EndPos = m_siCurrentEmptyComboBoxIndex - 1;
-				}
-
-				m_siFocusedIndex -= zDelta;
-
-				if ( m_siFocusedIndex >= EndPos )
-				{
-				m_siFocusedIndex = EndPos;
-				}
-				}
-				}
-				}
-				*/
 
 				m_pScroll->Scroll( -zDelta );
 			}
@@ -542,16 +501,6 @@ void CComboBox::PrepareDropDownText()
 			HDC hDC;
 			if( lpSurface->GetDC( &hDC ) == DD_OK)
 			{
-				/*
-				if ( m_siComboBoxHeight < ( m_siCurrentEmptyComboBoxIndex - m_pScroll->GetTrackPos() ) * COMBOBOX_LINE_HEIGHT )
-				{	
-				DrawRoundRect( hDC, 0, 0, GetWidth(), m_siComboBoxHeight, true, true, m_crDropDownLineColor, m_crDropDownBKColor );
-				}
-				else
-				{
-				DrawRoundRect( hDC, 0, 0, GetWidth(), ( m_siCurrentEmptyComboBoxIndex - m_pScroll->GetTrackPos() ) * COMBOBOX_LINE_HEIGHT, true, true, m_crDropDownLineColor, m_crDropDownBKColor );
-				}
-				*/
 
 				HFONT hFont;
 				if( pclClient->IsCountrySwitch( Switch_NONATIALIASED_QUALITY ) ){

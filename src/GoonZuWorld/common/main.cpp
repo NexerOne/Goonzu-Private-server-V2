@@ -1,4 +1,4 @@
-#include <Mouse.h>
+﻿#include <Mouse.h>
 #include <mainfunction.h> 
 #include "..\Client\Music\Music.h"
 #include "..\MapEdit\MapEdit.h"
@@ -1321,24 +1321,6 @@ bool SetGameModeInFile(SI32 gamemode, SI32 res, BOOL bFullScreen, SI32 runmode )
 
 	char buffer[ 4096 ];
 
-	/*
-	FILE* fp;
-
-	fp = _tfopen(TEXT("GameMode.txt"), TEXT("wt"));
-
-	if( fp == NULL )
-	{
-		MsgBox(TEXT(" Fail to Create <GameMode.txt> file"), TEXT("Error"));
-		return false;
-	}
-	
-	if( bFullScreen == TRUE )
-		_ftprintf( fp, TEXT("%d %d %d"), gamemode, res, 1 );
-	else
-		_ftprintf( fp, TEXT("%d %d %d"), gamemode, res, 0 );
-
-	fclose( fp );
-	*/
 
 	buffer[ 0 ] = NULL;
 

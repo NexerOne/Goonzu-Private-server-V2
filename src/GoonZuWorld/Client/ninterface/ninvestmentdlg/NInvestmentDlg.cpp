@@ -1,4 +1,4 @@
-// NInvestmentDlg.cpp: implementation of the CNInvestmentDlg class.
+﻿// NInvestmentDlg.cpp: implementation of the CNInvestmentDlg class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -259,18 +259,6 @@ void CNInvestmentDlg::Set(SI32 npcunique)
 	
 }
 
-/*
-void CNInvestmentDlg::Hide()
-{	
-	CDialogController::Show( false );
-}
-
-void CNInvestmentDlg::Show()
-{
-	cltClient *pclclient = (cltClient*)pclClient;
-	CDialogController::Show( true );	
-}
-*/
 
 void CNInvestmentDlg::ShowListData(InvestmentLines* investmentlines)
 {

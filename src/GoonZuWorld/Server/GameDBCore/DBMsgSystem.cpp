@@ -5,39 +5,6 @@
 #include "DBMsg-Vote.h"
 #include "DBMsg-Person.h"
 #include "DBMsg-WorldMoney.h"
-/*
-class cltTest
-{
-public:
-	sPacketHeader		packetHeader;
-	SI16				siResult;			// 결과값. (성공 1:  실패 : 0)
-
-	SI16				siCharID;
-	SI32				siBuyerPersonID;	
-
-	SI16				siShopperCharID;
-	SI32				siShopperPersonID;	
-
-	SI16				siBuyerInvPos;		// Buyer에게 구입한 아이템을 넣어야하는 Inventory 위치 
-	SI16				siShopperInvPos;	// Shoper의 해당 Inventory 위치 
-
-	cltItem				clBuyerInvItem;		// Buyer의 Inventory에 설정되어야하는 Item 정보 
-	cltItem				clShopperInvItem;	// Shopper Inventory에 설정되어야하는 Item 정보 
-
-	SI32				siBuyerMoney;		// Buyer의 보유 현금 
-	SI32				siShopperMoney;		// Buyer의 보유 현금 
-
-	SI32				siItemCost;			// 비용 지불 돈 
-	SI16				siShowCaseIndex;	// Showcase Index
-	SI32				siBuyItemNum;		// clBuyItem.siItemNum 의 정보를 받아 몇개를 샀는지 인지한다.
-	
-	cltTest()
-	{
-		ZeroMemory(this, sizeof(cltTest));
-	}
-
-};
-*/
 void DBGameProtocol::SetDefinedNumber()
 {
 	SI32 siMaxRealEsatePerPerson	= MAX_REAL_ESTATE_NUMBER_PER_PERSON;
@@ -430,16 +397,6 @@ void DBGameProtocol::UserCharInfo()
 	memcpy( sendMsg.szOtherPersonName1, personname[ 0 ], MAX_PLAYER_NAME );
 	memcpy( sendMsg.szOtherPersonName2, personname[ 1 ], MAX_PLAYER_NAME );
 
-	/*
-	// 사용자가 보유한 아이템 내역
-	SI32 siPos = 0;
-	BEGIN_NEXTRECORDSET()
-	BEGIN_FETCHDATA()
-		m_odbc.GetData( &siPos, 0 );
-		GetItemData( &sendMsg.clItem[siPos] );
-	END_FETCHDATA()
-	END_NEXTRECORDSET()
-	*/
 
 	// 소환수 정보
 	SI16 siSummonUnique = 0;

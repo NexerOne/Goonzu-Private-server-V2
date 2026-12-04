@@ -12,7 +12,6 @@
 #include "../../CommonLogic/Msg/MsgType-Web.h"
 #include "..\..\Client\Music\Music.h"
 
-#include "../../Common/HintDlg/HintDlg.h"
 
 #include "../Lib/JYLibFunction.h"
 
@@ -112,16 +111,6 @@ void NCityhallInfoDlg::InitDlg()
 	pList->SetColumn( 0, 110, pText[ 0 ] );
 	pList->SetColumn( 1, 130, pText[ 1 ] );
 	pList->SetColumn( 2, 80, pText[ 2 ] );
-/*
-	for( i = 0; i < 16; ++i ) {
-
-		itemdata.Init();
-		itemdata.Set( 0, clRankCandidate[ i ].szStructureName );
-		itemdata.Set( 1, clRankCandidate[ i ].szRankName );
-
-		pList->AddItem( &itemdata );
-	}
-*/
 	pList->Refresh();
 
 	//------------------------

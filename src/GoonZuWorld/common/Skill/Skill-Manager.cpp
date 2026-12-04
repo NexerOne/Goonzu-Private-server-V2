@@ -258,50 +258,6 @@ bool cltSkillManager::LoadSkillLimitFile(TCHAR* szFileName)
 	}
 
 
-	/*cyj
-	TCHAR buffer[1024];
-
-	SI32 i = 0 ;
-
-	FILE* fp = _tfopen(szFileName, TEXT("rt"));
-	if(fp == NULL)
-	{
-		MsgBox(TEXT("fileError"), TEXT("not SkillLimitFile"));
-		return false ;
-	}
-
-	// 첫번째 6줄은 무시한다. 
-	for(i = 0;i < 6;i++)
-		_fgetts(buffer, 1024, fp);
-
-	SI32 index = 0 ;
-	while( _fgetts(buffer, 1024, fp) != NULL)
-	{
-		TCHAR code[36] ;
-		SI32 skilllevel ;
-		SI32 limitlevel ;
-		SI32 baseskilllevel ;
-		TCHAR limitskillcode[36] ;
-		SI32 limitskilllevel ;
-		SI32 skillcost;
-
-		_stscanf( buffer,TEXT("%s %d %d %d %s %d %d"),
-				code,&skilllevel,&limitlevel,&baseskilllevel,limitskillcode,&limitskilllevel,&skillcost) ;
-
-		index = FindUniqueFromSkillCode(code) ;
-		if ( index )
-		{
-			pclSkillInfo[index]->pclWeaponSkillInfo[skilllevel-1]->siUnique = index ;
-			pclSkillInfo[index]->pclWeaponSkillInfo[skilllevel-1]->siLimitLevel = limitlevel ;
-			pclSkillInfo[index]->pclWeaponSkillInfo[skilllevel-1]->siBasicSkillLimitLevel = baseskilllevel ;
-			pclSkillInfo[index]->pclWeaponSkillInfo[skilllevel-1]->siLimitSkillUnique = FindUniqueFromSkillCode(limitskillcode) ;
-			pclSkillInfo[index]->pclWeaponSkillInfo[skilllevel-1]->siSkillLimitLevel = limitskilllevel ;
-			pclSkillInfo[index]->pclWeaponSkillInfo[skilllevel-1]->siSkillCost = skillcost ;
-		}
-	}
-	fclose(fp);
-
-	*/
 
 
 	return true ;
@@ -1046,33 +1002,6 @@ SI32 cltSkillManager::GetWeaponSkillRate( IN SI32 siSkillUnique, IN SI32 siSkill
 	return pclGetWeapon->siApplyPercent;
 
 }
-/*
-SI32 cltSkillManager::GetWeaponSkillRate(SI32 type , SI32 level)
-{
-	if ( level <= 0 || level > MAX_WEAPONSKILL_LEVEL ) return 0 ;
-
-	if ( type == MAX_WEAPONSKILL_POW1 ) // 20% , 2
-	{
-		SI32 rate[MAX_WEAPONSKILL_LEVEL] = {3,5,8,12,20} ;
-
-		return rate[level-1] ;
-	}
-	else if ( type == MAX_WEAPONSKILL_POW2 ) // 30% , 3
-	{
-		SI32 rate[MAX_WEAPONSKILL_LEVEL] = {3,7,12,18,30} ;
-
-		return rate[level-1] ;
-	}
-	else if ( type == MAX_WEAPONSKILL_POW3 ) // 40% , 4
-	{
-		SI32 rate[MAX_WEAPONSKILL_LEVEL] = {10,15,22,30,40} ;
-
-		return rate[level-1] ;
-	}
-
-	return 0 ;
-}
-*/
 void cltSkillManager::GetWeaponSkillExplain( IN SI32 siUnique, IN SI32 siNextLevel, OUT TCHAR * pszExplain )
 {
 	if ( (0 >= siUnique) || (MAX_SKILL_NUMBER <= siUnique) )

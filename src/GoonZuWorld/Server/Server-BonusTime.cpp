@@ -967,25 +967,6 @@ void cltServer::MakeBonusTimeAction()
 			cltMsg clMsg(GAMEMSG_RESPONSE_BONUSTIME, 	sizeof(clinfo), (BYTE*)&clinfo);
 			pclCM->SendAllPersonMsg((sPacketHeader *)&clMsg);
 
-			/*
-			// 전체 유저에게 알림 메시지를 보낸다. 
-			if( siGMBonusTime2Percent > 0 )
-			{
-			TCHAR * pText = GetTxtFromMgr(6972);
-			TCHAR szBuffer[256];
-			szBuffer[0] = 0;
-
-			StringCchPrintf( szBuffer , 256 , pText , siGMBonusTime2Percent + 100 );
-
-			SendNoticeMsg( -1, 0, 0, szBuffer );
-
-			}
-			else
-			{
-			TCHAR * pText = GetTxtFromMgr(5384);
-
-			SendNoticeMsg( -1, 0, 0, pText );
-			}*/
 
 			bIsGMBonusTime2 = true;
 		}
@@ -1033,78 +1014,6 @@ void cltServer::MakeBonusTimeAction()
 
 	}
 
-	/*
-	// 보너스 시간. 
-	if(sTime.wHour == 19)
-	{
-	bevent = true;
-	}
-
-	// 군주오픈기념일에는 
-	if(bDoubleBonusDaySwitch == true)
-	{
-	if(sTime.wHour == 20)
-	{
-	bevent	= true;
-	}
-	}
-
-	// 서비스 타임 문장 확보. 
-	if(bDoubleBonusDaySwitch)
-	{
-	if ( siServiceArea == ConstServiceArea_Korea )
-	strcpy(szservicetimetxt, TEXT("(오후 7시~ 9시)"));
-	else if(siServiceArea == ConstServiceArea_China)
-	strcpy(szservicetimetxt, TEXT("(PM 7Hour~ 9Hour)"));
-	else if(siServiceArea == ConstServiceArea_English)
-	strcpy(szservicetimetxt, TEXT("(PM 7Hour~ 9Hour)"));
-	}
-	else
-	{
-	if ( siServiceArea == ConstServiceArea_Korea )
-	strcpy(szservicetimetxt, TEXT("(오후 7시~ 8시)"));
-	else if(siServiceArea == ConstServiceArea_China)
-	strcpy(szservicetimetxt, TEXT("(PM 7Hour~ 8Hour)"));
-	else if(siServiceArea == ConstServiceArea_English)
-	strcpy(szservicetimetxt, TEXT("(PM 7Hour~ 8Hour)"));
-	}
-
-	if(bevent)
-	{
-	if(bBonus2TimeSwitch == false)
-	{
-	bBonus2TimeSwitch = true;
-
-	cltGameMsgResponse_BonusTime clinfo(BONUSTIMEMODE_MAKE,  bBonus2TimeSwitch);
-	cltMsg clMsg(GAMEMSG_RESPONSE_BONUSTIME, 	sizeof(clinfo), (BYTE*)&clinfo);
-	pclCM->SendAllPersonMsg((sPacketHeader *)&clMsg);
-
-	}
-
-	// 전체 유저에게 알림 메시지를 보낸다. 
-	TCHAR * pText = GetTxtFromMgr(5384);
-	SendNoticeMsg(-1, 0, 0, pText);
-	SendNoticeMsg(-1, 0, 0, szservicetimetxt);
-
-	}
-	else
-	{
-	if(bBonus2TimeSwitch == true)
-	{
-	// 전체 유저에게 알림 메시지를 보낸다. 
-	TCHAR * pText = GetTxtFromMgr(5385);
-	SendNoticeMsg(-1, 0, 0, pText);
-	SendNoticeMsg(-1, 0, 0, szservicetimetxt);
-
-	bBonus2TimeSwitch = false;
-
-	cltGameMsgResponse_BonusTime clinfo(BONUSTIMEMODE_MAKE,  bBonus2TimeSwitch);
-	cltMsg clMsg(GAMEMSG_RESPONSE_BONUSTIME, 	sizeof(clinfo), (BYTE*)&clinfo);
-	pclCM->SendAllPersonMsg((sPacketHeader *)&clMsg);
-
-	}
-	}
-	*/	
 }
 
 
@@ -2044,25 +1953,6 @@ void cltServer::BattleBonusTimeAction()
 
 
 			// 전체 유저에게 알림 메시지를 보낸다. 
-			/*
-			if( siGMBonusTimePercent > 0 )
-			{
-			TCHAR * pText = GetTxtFromMgr(6971);
-			TCHAR szBuffer[256];
-			szBuffer[0] = 0;
-
-			StringCchPrintf( szBuffer , 256 , pText , siGMBonusTimePercent + 100 );  // 30% 증가일경우 130% 로 표시해준다
-
-			SendNoticeMsg( -1, 0, 0, szBuffer );
-
-			}
-			else
-			{
-			TCHAR * pText = GetTxtFromMgr(3783);
-
-			SendNoticeMsg( -1, 0, 0, pText );
-			}
-			*/
 
 			bIsGMBonusTime = true;
 		}
@@ -2110,80 +2000,6 @@ void cltServer::BattleBonusTimeAction()
 
 	}
 
-	/*
-	// 보너스 시간. 
-	if(sTime.wHour == 18 || sTime.wHour == 22 )//|| sTime.wHour == 1)
-	{
-	bevent = true;
-	}
-
-	// 군주오픈기념일이랑 어린이날에는
-	if(bDoubleBonusDaySwitch || bSpecailDay8switch )
-	{
-	if(sTime.wHour == 17 || sTime.wHour == 21 )//|| sTime.wHour == 2 )
-	{
-	bevent	= true;
-	}
-	}
-
-	// 서비스 타임 문장 확보. 
-	if(bDoubleBonusDaySwitch || bSpecailDay8switch )
-	{
-	if ( siServiceArea == ConstServiceArea_Korea ) 
-	strcpy(szservicetimetxt, TEXT("(오후 5시~ 7시, 밤 9시 ~ 11시)"));//, 새벽 1시 ~ 3시)");
-	else if ( siServiceArea == ConstServiceArea_China)
-	strcpy(szservicetimetxt, TEXT("(PM 5Hour~ 7Hour, PM 9Hour ~ 11Hour)"));//, AM 1Hour ~ 3Hour)");
-	else if ( siServiceArea == ConstServiceArea_English)
-	strcpy(szservicetimetxt, TEXT("(PM 5Hour~ 7Hour, PM 9Hour ~ 11Hour)"));//, AM 1Hour ~ 3Hour)");
-	}
-	else
-	{
-	if ( siServiceArea == ConstServiceArea_Korea )
-	strcpy(szservicetimetxt, TEXT("(오후 6시~ 7시, 밤 10시 ~ 11시)"));//, 새벽 1시 ~ 2시)");
-	else if( siServiceArea == ConstServiceArea_China)
-	strcpy(szservicetimetxt, TEXT("(PM 6Hour~ 7Hour, PM 10Hour ~ 11Hour)"));//, AM 1Hour ~ 2Hour)");
-	else if( siServiceArea == ConstServiceArea_English)
-	strcpy(szservicetimetxt, TEXT("(PM 6Hour~ 7Hour, PM 10Hour ~ 11Hour)"));//, AM 1Hour ~ 2Hour)");
-	}
-
-	if(bevent)
-	{
-	if(bBonusTimeSwitch == false)
-	{
-	bBonusTimeSwitch = true;
-
-	cltGameMsgResponse_BonusTime clinfo(BONUSTIMEMODE_NORMAL,  bBonusTimeSwitch);
-	cltMsg clMsg(GAMEMSG_RESPONSE_BONUSTIME, 	sizeof(clinfo), (BYTE*)&clinfo);
-	pclCM->SendAllPersonMsg((sPacketHeader *)&clMsg);
-
-	}
-
-	// 전체 유저에게 알림 메시지를 보낸다. 
-	TCHAR* pText = GetTxtFromMgr(3783);
-	StringCchCopy(buffer, _countof(buffer), pText);
-	SendNoticeMsg(-1, 0, 0, buffer);
-	SendNoticeMsg(-1, 0, 0, szservicetimetxt);
-
-
-	}
-	else
-	{
-	if(bBonusTimeSwitch == true)
-	{
-	// 전체 유저에게 알림 메시지를 보낸다. 
-	TCHAR* pText = GetTxtFromMgr(3784);
-	SendNoticeMsg(-1, 0, 0, pText);
-	SendNoticeMsg(-1, 0, 0, szservicetimetxt);
-
-	bBonusTimeSwitch = false;
-
-	cltGameMsgResponse_BonusTime clinfo(BONUSTIMEMODE_NORMAL,  bBonusTimeSwitch);
-	cltMsg clMsg(GAMEMSG_RESPONSE_BONUSTIME, 	sizeof(clinfo), (BYTE*)&clinfo);
-	pclCM->SendAllPersonMsg((sPacketHeader *)&clMsg);
-
-	}
-	}
-	*/	
 }
 
 //[추가 : 황진성 2007. 11. 1 이전에 있던 요술램프 코드를 참고하여 확장가능하게 수정함]
@@ -2618,127 +2434,6 @@ void cltServer::WhiteEventGiveItemAction()
 	}
 }
 
-/*
-// 흥부박 이벤트 처리.
-void cltServer::SpecialQuestAction()
-{
-	static WORD giveday_1st		= 0;
-	static WORD giveday_2nd		= 0;
-
-
-	WORD givehour_1st		= 0;
-	WORD giveminute_1st		= 0;
-	WORD givehour_2nd		= 0;
-	WORD giveminute_2nd		= 0;
-
-	bool giveswitch_1st		= false;
-	bool giveswitch_2nd		= false;
-
-	if ( IsWhereServiceArea( ConstServiceArea_China ) )
-	{
-		giveswitch_1st		= true;
-		givehour_1st		= 20;
-		giveminute_1st		= 30;
-	}
-	else if ( IsWhereServiceArea( ConstServiceArea_Korea ) )
-	{
-		giveswitch_1st		= true;
-		givehour_1st		= 19;
-		giveminute_1st		= 0;
-	}
-	else if ( IsWhereServiceArea( ConstServiceArea_English ) )
-	{
-		giveswitch_1st		= true;
-		givehour_1st		= 6;
-		giveminute_1st		= 0;
-
-		giveswitch_2nd		= true;
-		givehour_2nd		= 18;
-		giveminute_2nd		= 0;
-	}
-	else
-	{
-		return;
-	}
-
-	_SYSTEMTIME giveTime;
-	static clock_t sendLampMsgClock = 0;
-
-	//----------------------------------------------------------------
-	// 흥부박 지급하기. 
-	//----------------------------------------------------------------
-	if ( giveswitch_1st )
-	{
-		giveTime.wHour = givehour_1st;
-		giveTime.wMinute = giveminute_1st;
-		giveTime.wSecond = 0;
-
-		SI32 diffTime = DiffTimeSecond( &sTime, &giveTime );
-		if ( diffTime >= -600 && diffTime < 60 )
-		{
-			if ( TABS( CurrentClock - sendLampMsgClock) > 1000 * 60 ) // 60초에 한번씩
-			{
-				TCHAR* pnotice = GetTxtFromMgr( 3787 );
-				TCHAR buf[128] = {0,};
-				StringCchPrintf( buf, 128, pnotice, TABS(diffTime/60) );
-				SendNoticeMsg(-1, 0, 0, buf);
-				pnotice = GetTxtFromMgr( 3788 );
-				SendNoticeMsg(-1, 0, 0, pnotice);
-
-				sendLampMsgClock = CurrentClock;
-			}
-		}
-
-		if ( giveday_1st != sTime.wDay && 
-			sTime.wHour == givehour_1st && 
-			sTime.wMinute >= giveminute_1st && sTime.wMinute <= giveminute_1st + 3 )
-		{
-			// 시간이 되었음에도 아직 흥부박이 지급되지 않았다면, 
-			SI16 itemunique = ITEMUNIQUE(8035);
-			pclCM->GiveItem(0, itemunique, 1, GIVEITEM_MODE_MINLEVEL, INPUTITEMPERSON_OPTION_MASTER,0,0,30);
-			giveday_1st = sTime.wDay;
-
-			TCHAR* pnotice = GetTxtFromMgr( 3786 );
-			SendNoticeMsg(-1, 0, 0, pnotice);
-		}
-	}
-
-	if ( giveswitch_2nd )
-	{
-		giveTime.wHour = givehour_1st;
-		giveTime.wMinute = giveminute_1st;
-		giveTime.wSecond = 0;
-
-		SI32 diffTime = DiffTimeSecond( &sTime, &giveTime );
-		if ( diffTime >= -600 && diffTime < 60 )
-		{
-			if ( TABS( CurrentClock - sendLampMsgClock) > 1000 * 60 ) // 30초에 한번씩
-			{
-				TCHAR* pnotice = GetTxtFromMgr( 3787 );
-				TCHAR buf[128] = {0,};
-				StringCchPrintf( buf, 128, pnotice, TABS(diffTime/60) );
-				SendNoticeMsg(-1, 0, 0, buf);
-				pnotice = GetTxtFromMgr( 3788 );
-				SendNoticeMsg(-1, 0, 0, pnotice);
-
-				sendLampMsgClock = CurrentClock;
-			}
-		}
-
-		if ( giveday_2nd != sTime.wDay && 
-			sTime.wHour == givehour_2nd && 
-			sTime.wMinute >= giveminute_2nd && sTime.wMinute <= giveminute_2nd + 3 )
-		{
-			// 시간이 되었음에도 아직 흥부박이 지급되지 않았다면, 
-			SI16 itemunique = ITEMUNIQUE(8035);
-			pclCM->GiveItem(0, itemunique, 1, GIVEITEM_MODE_MINLEVEL, INPUTITEMPERSON_OPTION_MASTER,0,0,30);
-			giveday_2nd = sTime.wDay;
-
-			TCHAR* pnotice = GetTxtFromMgr( 3786 );
-			SendNoticeMsg(-1, 0, 0, pnotice);
-		}
-	}
-}*/
 
 
 

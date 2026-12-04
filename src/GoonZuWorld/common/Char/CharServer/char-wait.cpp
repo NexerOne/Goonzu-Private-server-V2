@@ -374,17 +374,6 @@ BOOL cltCharServer::OperateWaitServer()
 				//SI32 y = pclClient->pclVillageManager->pclVillageInfo[siCharModePara1]->PosY;
 
 
-			/*	// 내 위치가 마을의 주변이라면 마을 안으로 들어간다. 
-				if(TABS(GetX() - x) <= 5 && TABS(GetY() - y) <= 5)
-				{
-				SI32 maptypeunique = pclClient->pclMapManager->pclMapArray[ siCharModePara1 ]->siMapUnique;
-				SI32 centerx = pclClient->pclMapManager->pclMapTypeManager->pclMapTypeInfo[maptypeunique]->siCenterX;
-				SI32 centery = pclClient->pclMapManager->pclMapTypeManager->pclMapTypeInfo[maptypeunique]->siCenterY;
-
-				cltWarpInfo clinfo(true, siCharModePara1, false, false, centerx, centery, -1, -1);
-				clCharWarpInfo.Set(&clinfo);
-				Warp();
-				} */
 			}
 			// 야외지역에 있을 때만. 
 			else if(GetMapIndex() == 0)
@@ -395,26 +384,6 @@ BOOL cltCharServer::OperateWaitServer()
 				// 랜덤하게 주변을 이동한다. - 마을 주변을 배회하는 것으로 일단 사양 변경 - by LEEKH 2008-10-20
 				if(RandomMove() == true)return true;
 
-			/*	// 랜덤하게 마을을 새로 찾는다.
-				if(rand() % 50 == 0)
-				{
-					siCharModePara1 = pclClient->pclVillageManager->FindRandVillage();
-
-					if(siCharModePara1)
-					{
-						// 마을의 위치를 찾는다.
-						SI32 x = pclClient->pclVillageManager->pclVillageInfo[siCharModePara1]->PosX;
-						SI32 y = pclClient->pclVillageManager->pclVillageInfo[siCharModePara1]->PosY;
-
-						// 마을 주변이 아니라면 이동시킨다. 
-						OrderMove(siID, x, y, BY_PLAYER);
-					}
-				}
-				else
-				{
-					// 랜덤하게 주변을 이동한다. 
-					if(RandomMove() == true)return true;
-				}*/
 			}
 			else
 			{

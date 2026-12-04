@@ -378,50 +378,6 @@ void CALLBACK cltNInfoDlg::NInfoDlgProc( UINT nEvent, int nControlID, CControlle
 	//			}
 	//		}
 	//	}break;
-	/*case NINFODLG_EDIT_NAME:
-		{
-			switch(nEvent) {
-				case EVENT_EDITBOX_CHANGE:{
-					}break;
-				case EVENT_EDITBOX_STRING:{
-					SI16 Selectindex = m_pComboBox_Type->GetSelectedIndex();
-					TCHAR* pItemname = m_pEdit_Name->GetText();
-					if (Selectindex < 0)	return;
-					if (pItemname == NULL)	return;					
-					Find(Selectindex,pItemname);
-					}break;
-			}
-		}*/
-	/*case NINFODLG_BUTTON_ACCEPT:
-		{
-			switch(nEvent) {
-				
-				case EVENT_BUTTON_CLICKED:{
-					SI16 Selectindex = m_pComboBox_Type->GetSelectedIndex();
-					TCHAR* pItemname = m_pEdit_Name->GetText();
-					if (Selectindex < 0)	return;
-					if (pItemname == NULL)	return;
-					Find(Selectindex,pItemname);
-										}break;
-			}
-		}*/
-	/*case NINFODLG_LISTBOX_AUTOBOX:
-		{
-			switch(nEvent) {
-				case EVENT_LISTBOX_SELECTION:
-					{
-					 SI16 SelectIndex= m_pListBox_AutoMake->GetSelectedIndex();
-					 if(SelectIndex >= 0)
-					 {
-						 TCHAR* pItemname = m_pListBox_AutoMake->GetText(SelectIndex,1);
-						 m_pEdit_Name->SetText(pItemname);
-						 m_pEdit_Name->Refresh();
-					 }
-					 m_pListBox_AutoMake->Show(false);
-					}break;
-			}
-
-		}*/
 	case WM_TIMER:
 		{
 		}

@@ -82,19 +82,6 @@ void NGeneralMeeting2Dlg::AddInfo( int villageunique )
 
 void NGeneralMeeting2Dlg::SetText()
 {
-	/*
-
-	int villageunique = m_siVillageUnique[ m_curIndex ];
-	if( villageunique )
-	{
-
-		char buf[ 1024 ];
-		char *pText = GetTxtFromMgr(5839);
-
-		StringCchPrintf( buf, 256, pText, pclClient->pclVillageManager->GetName( villageunique ) );
-		m_pStatic->SetText( buf );
-	}
-	*/
 }
 
 void NGeneralMeeting2Dlg::Create()

@@ -1,4 +1,4 @@
-#include "ITZNetworkThread.h"
+﻿#include "ITZNetworkThread.h"
 
 BOOL	g_bInitWinSock = FALSE;
 
@@ -36,23 +36,6 @@ unsigned __stdcall nt_worker( LPVOID param )
 		dwGTick += dwTickPF;
 
 
-/*
-		dwCurrentTick = GetTickCount();
- 
-		lATick += (LONG)( dwTickPF - ( dwCurrentTick - dwGTick ) );
-
-		if( lATick > (LONG)(dwTickPF * 3) ) {
-			dwGTick = dwCurrentTick + dwTickPF;
-			lATick = 0;
-		}
-
-		while( lATick >= 10 ) {
-			Sleep( 10 );
-			lATick -= 10;
-		}
-
-		dwGTick += dwTickPF;
-*/
 
 
 		pClass->Update();

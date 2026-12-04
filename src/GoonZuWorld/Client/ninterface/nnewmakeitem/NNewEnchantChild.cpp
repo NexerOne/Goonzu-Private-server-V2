@@ -55,16 +55,6 @@ void CNNewEnchantChild::Create(CControllerMgr *pParent)
 	{
 		CInterfaceFile file;	
 		
-		/*
-		if (pclClient->siServiceArea == ConstServiceArea_Korea) {
-
-			file.LoadFile("NInterface/Data/NNewMakeItem/DLG_NewEnchant_k.ddf");
-		}
-		else
-		{
-			file.LoadFile("NInterface/Data/NNewMakeItem/DLG_NewEnchant.ddf");	
-		}
-		*/
 		file.LoadFile("NInterface/Data/NNewMakeItem/DLG_NewEnchant.ddf");
 
 
@@ -171,19 +161,6 @@ void CALLBACK CNNewEnchantChild::NNewEnchantChildProc(UINT nEvent, int nControlI
 			}
 		
 			/////////////// 방어구는 2단계까지로 제한 //////////////////////
-			/*
-			SI32 siType = pclClient->pclItemManager->GetItemType( m_clOrgEnchantItem.siUnique );
-           
-			switch(siType) 
-			{
-			case ITEMTYPE_ARMOUR:
-			case ITEMTYPE_BELT:
-			case ITEMTYPE_SHOES:
-			case ITEMTYPE_HELMET:
-				{                    
-					siMaxGrade = min(siMaxGrade, 2 );
-				}
-			} */
 			
 
 			/////////////// 방어구는 2단계까지로 제한 //////////////////////
@@ -405,51 +382,6 @@ void CALLBACK CNNewEnchantChild::NNewEnchantChildProc(UINT nEvent, int nControlI
 			}
 			// 기간 연장 아이템이 추가됨 끝//
 
-			/*
-
-			SI32 id = 1;	
-
-			SI32 siOrgindex = pclclient->pclCM->CR[id]->siOrgInvEnchantInx ;
-			SI32 siMatindex = pclclient->pclCM->CR[id]->siMatInvEnchantInx;
-			SI32 siEleindex1 = pclclient->pclCM->CR[id]->siElementEnchantInx[0];
-			SI32 siEleindex2 = pclclient->pclCM->CR[id]->siElementEnchantInx[1];
-			SI32 siEleindex3 = pclclient->pclCM->CR[id]->siElementEnchantInx[2];			
-			TCHAR * pTitleText = GetTxtFromMgr(5912); // 기본값으로 조합실패 타이틀을 준비해둔다.
-			TCHAR * pExplainText = NULL;
-
- 			if(m_siOtherCharUnique ==0)
-			{
-				pExplainText = GetTxtFromMgr(5916);
-				pclclient->m_pDialog[NOTIFYMSG_DLG ]->SetText(pTitleText, pExplainText);
-				return;
-			}
-			
-			if(siOrgindex <= 0)
-				return;
-			
-
-			if( pclclient->pclCM->CR[1]->pclCI->clCharItem.clItem[siOrgindex].Element.siPower < 2)
-			{
-
-				pExplainText = GetTxtFromMgr(5917);
-				pclclient->m_pDialog[NOTIFYMSG_DLG ]->SetText(pTitleText, pExplainText);
-				return;
-			}
-
-
-			if( IsCheckMaterial()== false)
-			{
-				return;
-			}
-			if(siOrgindex ==0 || siMatindex ==0)
-			{
-				return;
-			}
-
-			cltGameMsgRequest_EnchantOther clGameMsgRequest_EnchantOther(siOrgindex,siMatindex,siEleindex1,siEleindex2,siEleindex3, m_siOtherCharUnique);
-			cltMsg clMsg(GAMEMSG_REQUEST_ENCHANTOTHERSHOW, sizeof(clGameMsgRequest_EnchantOther), (BYTE*)&clGameMsgRequest_EnchantOther);
-			pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-				*/
 		}
 		break;
 
@@ -990,29 +922,6 @@ bool CNNewEnchantChild::IsCheckMaterial()
 
 	if(siGrade >= 1 && siGrade < MAX_ENCHANT_GRADE)
 	{
-		/*
-		// 1번 속성석 슬롯의 아이템과 재료비교
-		if((EnchantNeed.siElementUnique[0] ==m_clMatEnchantItem.siUnique 
-			&& EnchantNeed.siElementUnique[1] == m_clEleEnchantItem[0].siUnique) 
-			&& EnchantNeed.siElementUnique[0]!=0
-			&& EnchantNeed.siElementUnique[1]!=0
-			&& EnchantNeed.siElementNum[1] <= m_clEleEnchantItem[0].siItemNum )
-			return true;
-		// 2번 속성석 슬롯의 아이템과 재료비교
-		if((EnchantNeed.siElementUnique[0] ==m_clMatEnchantItem.siUnique 
-			&& EnchantNeed.siElementUnique[1] == m_clEleEnchantItem[1].siUnique) 
-			&& EnchantNeed.siElementUnique[0]!=0
-			&& EnchantNeed.siElementUnique[1]!=0
-			&& EnchantNeed.siElementNum[1] <= m_clEleEnchantItem[1].siItemNum )
-			return true;
-		// 3번 속성석 슬롯의 아이템과 재료비교
-		if((EnchantNeed.siElementUnique[0] ==m_clMatEnchantItem.siUnique 
-			&& EnchantNeed.siElementUnique[1] == m_clEleEnchantItem[2].siUnique) 
-			&& EnchantNeed.siElementUnique[0]!=0
-			&& EnchantNeed.siElementUnique[1]!=0
-			&& EnchantNeed.siElementNum[1] <= m_clEleEnchantItem[2].siItemNum )
-			return true;
-		*/
 		for (SI16 siCheckSlot=0; siCheckSlot<NOW_ENCHANT_NUMBER; siCheckSlot++)
 		{
 			if((EnchantNeed.siElementUnique[0] ==m_clMatEnchantItem.siUnique 

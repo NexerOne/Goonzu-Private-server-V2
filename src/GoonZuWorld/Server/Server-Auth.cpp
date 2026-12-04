@@ -338,21 +338,6 @@ void cltServer::DoMsg_AUTHMSG_RESPONSE_HANAUTH_GAMERUNAUTH(sPacketHeader* pPacke
 
 	sResponse_GameRunAuth* pclGameDisconnectMsg = (sResponse_GameRunAuth*)pPacket;
 
-/*	if (pclClient->siServiceArea == ConstServiceArea_Korea)
-	{
-		// PCK - 2007.09.19 : 한게임 나이체크 (게임도중에도 체크를 함.)
-		if (pclGameDisconnectMsg->siResult == 0)
-		{
-			cltCharServer* pclnewchar = (cltCharServer*)(pclCM->CR[pclGameDisconnectMsg->usCharID]);
-			cltGameMsgResponse_GameDisconnect_Age clNotAge;
-			cltMsg clMsg2(	GAMEMSG_RESPONSE_GAMEDISCONNECT_AGE, sizeof(cltGameMsgResponse_GameDisconnect_Age), (BYTE*)&clNotAge);
-			pclnewchar->SendNetMsg((sPacketHeader*)&clMsg2);
-			pclnewchar->bCloseSocketSwitch = true;
-			pclnewchar->dwCloseSocketTimer = 10;
-
-			return;
-		}
-	}*/
 
 //----------------------------------------------------------------
 // 서버만 컴파일 됨

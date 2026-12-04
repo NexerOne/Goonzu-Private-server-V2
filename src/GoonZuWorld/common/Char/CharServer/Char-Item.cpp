@@ -7272,40 +7272,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 			//------------------------------------------------------------------------------------------------------
 			else if(clitem.siUnique == ITEMUNIQUE(13305))	// 냐옹이 방석
 			{
-				/*
-				// 나올 아이템 목록
-				const SI32 siBoxItemList[]=
-				{
-					ITEMUNIQUE(13608),
-						ITEMUNIQUE(13609),
-						ITEMUNIQUE(13610),
-						ITEMUNIQUE(13611)						
-				};
-
-				SI32 rndItemIndex = rand() % ( sizeof(siBoxItemList) / sizeof(SI32) );
-				SI32 rndItemUnique = siBoxItemList[rndItemIndex];
-
-				// 일본을 제외한 모든 국가는 자신의 캐릭터에 맞는 고양이가 나온다.
-				// by LEEKH 2008.01.04 - 사양수정
-				if( pclClient->IsWhereServiceArea(ConstServiceArea_Japan) == false )
-				{
-					switch(GetKind())
-					{
-					case KIND_HERO3 :
-						rndItemUnique = ITEMUNIQUE(13610);
-						break;
-					case KIND_HEROINE3 :
-						rndItemUnique = ITEMUNIQUE(13611);
-						break;
-					case KIND_HERO4 :
-						rndItemUnique = ITEMUNIQUE(13608);
-						break;
-					case KIND_HEROINE4 :
-						rndItemUnique = ITEMUNIQUE(13609);
-						break;
-					}
-				}
-				*/
 					SI32 rndItemUnique = 0;
 
 				switch(GetKind())
@@ -9013,26 +8979,6 @@ bool cltCharServer::InputItem(cltItemManagerCommon* pclItemManager, cltItem* pcl
 		// 파티에 가입된 유저라면 파티원들에게도 아이템 획득 메시지를 보내줌
 
 		//파티획득막음
-		/*
-		if( siPartyIndex > 0 && INPUTITEMPERSON_OPTION_WAR == inputitemreason)
-		{
-			CPartyObj* pParty = ((cltServer*)pclClient)->pclPartyMgr->GetPartyObj(siPartyIndex);
-			if(pParty != NULL)
-				for(SI16 i = 0; i < MAX_PARTY_USER_NUM; i++ )
-				{
-					stPartyUser* pPartyUser = pParty->GetPartyUser(i);
-					if(pPartyUser->bPartyStatus == false &&  pPartyUser->siCharUnique <=0) continue;
-
-					SI32 partyUserID = pclCM->GetIDFromCharUnique(pPartyUser->siCharUnique);
-
-					if( partyUserID == siID || ((cltServer*)pclClient)->pclCM->IsValidID(partyUserID) == false) continue;
-
-					cltGameMsgResponse_Party_NotifyItemGet clinfo( GetCharUnique()  , pclitem );
-					cltMsg clMsg(GAMEMSG_RESPONSE_PARTY_NOTIFYITEMGET,sizeof(clinfo), (BYTE*)&clinfo);
-					((cltServer*)pclClient)->pclCM->CR[partyUserID]->SendNetMsg((sPacketHeader*)&clMsg);
-				}
-		}
-		*/
 
 	}
 	else
@@ -9295,27 +9241,6 @@ bool cltCharServer::CanEnchantItem(cltGameMsgRequest_MakeItemInv* pclinfo, SI32 
 	SI32 producenum = 0;
 	SI32 canmakertn	= 0;
 	SI32 canmakertnpara1 = 0;
-	/*
-	if(pclClient->pclItemManager->pclItemInfo[ref]->CanMake(MAX_INVITEM_PER_PERSON, 
-		&pclmaterialinv->clItem[PERSONITEM_INV0], 
-		&pclCI->clCharItem.clItem[PERSONITEM_INV0], 
-		&producenum, &canmakertn, &canmakertnpara1,
-		false) == false)
-	{
-		if(canmakertn == CANMAKE_ERROR_NOMATERIAL)
-		{
-			*returnval		= SRVAL_INSUFFICIENTMATERIAL;		// 원료 부족. 
-			*preturnpara1	= canmakertnpara1;
-		}
-		else 
-		{
-			*returnval	= SRVAL_INSUFFICIENTTOOL;		// 도구 부족. 
-			*preturnpara1	= canmakertnpara1;
-		}
-		return false;
-	}
-
-	*/
 
 
 		//-------------------------------------------
@@ -11486,90 +11411,6 @@ bool cltCharServer::SetReserverMakeItem(DWORD productclock, cltGameMsgRequest_Ma
 
 
 // 제조 관련 물품의  내구도를 감소시킨다. 
-/*void cltCharServer::DecreaseSkillItemEquipDur(SI32 skillunique, bool bluckdemand)
-{
-	if( IsPC(GetCharUnique()) == false)return ;
-
-	cltServer* pclserver = (cltServer*)pclClient;
-
-	SI32 itempos = 0;
-	for(SI32 i = 0;i < 5;i++)
-	{
-		if(i == 0)
-		{
-			itempos = PERSONITEM_HAT;
-		}
-		if(i == 1)
-		{
-			itempos = PERSONITEM_HELMET;
-		}
-		if(i == 2)
-		{
-			itempos = PERSONITEM_ARMOUR;
-		}
-		if(i == 3)
-		{
-			itempos = PERSONITEM_DRESS;
-		}
-		if(i == 4)
-		{
-			itempos = PERSONITEM_NECK;
-		}
-
-		cltItem* pclitem = &pclCI->clCharItem.clItem[itempos];
-		if(pclitem->siUnique <= 0)continue;
-
-		// 특정 기술이 요구되는 경우, 그 기술이 없는 장비는 무시한다. 
-		bool bskillswitch = false; 
-		if(skillunique && pclitem->GetUpgradeSkillLevel(pclClient->pclItemManager, skillunique))
-		{
-			bskillswitch = true;
-		}
-
-		// 행운이 없는 장비는 무시한다. 
-		bool bluckswitch = true;
-		//cyj 장비럭제외
-
-		bool bsuccess = false;
-		// 기술이 요구되는 상황에서 기술이 존재한다.
-		if(skillunique)
-		{
-			if(bskillswitch == true)bsuccess = true;
-		}
-		// 운이 요구되는 상황에서 운이 존재한다. 
-		if(bluckdemand)
-		{
-			if(bluckswitch == true)bsuccess = true;
-		}
-
-		if(bsuccess == false)continue ;
-
-		SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(pclitem->siUnique);
-		if(ref <= 0)	return;
-
-		SI32 decdur = pclClient->pclItemManager->pclItemInfo[ref]->siDecDur;			// 감소시킬 내구도. 
-
-		// 자격이 되지 않는 무기의 사용사 3배의 내구도 감소. 
-		SI32 returnval = 0;
-		if(CheckEquipCondition(pclClient->pclItemManager, itempos, pclitem, &returnval) == false)
-		{
-			decdur = 3;
-		}
-
-		pclitem->DecreaseDurability(pclserver->pclItemManager, decdur);
-		SetWasteDurUpdateSwitch(itempos, true);		// 방어구의 내구도가 변경되었음을 설정 
-
-		// 클라이언트로 업데이트 된 정보를 보낸다. 
-		SI32 option = 0;
-		if(pclitem->siUnique)			{	option = PERSONITEMINFO_OPTION_NONE;	}
-		else							{	option = PERSONITEMINFO_OPTION_WASTE;	}
-		cltGameMsgResponse_PersonItemInfo clinfo(itempos, option, 0, 0, pclitem, 0);
-		cltMsg clMsg(GAMEMSG_RESPONSE_PERSONITEMINFO, sizeof(clinfo), (BYTE*)&clinfo);
-		SendNetMsg((sPacketHeader*)&clMsg);
-
-	}
-
-}*/
 
 void cltCharServer::DecreaseSkillItemEquipDur( SI32 skillunique )
 {
@@ -11962,106 +11803,7 @@ void cltCharServer::DecreaseWeaponDur()
 }
 */
 // 각 장비의 내구도를 감소시킨다. 
-/*
-void cltCharServer::DecreaseEquipDur(SI32 itempos, SI32 durwaste)
-{
-	if(itempos < 0 || itempos >= MAX_ITEM_PER_PERSON)		return;
-
-	cltServer* pclserver = (cltServer*)pclClient;
-
-	cltItem* pclitem = &pclCI->clCharItem.clItem[itempos];
-	if(pclitem->siUnique)
-	{
-		SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(pclitem->siUnique);
-		if(ref >0)
-		{
-			durwaste += pclClient->pclItemManager->pclItemInfo[ref]->siDecDur;				// 방어구에 따라 내구도 감소가 커지는 것이 있다. 
-		}
-
-		SI32 decdur = durwaste;
-
-		// 자격이 되지 않는 장비의 사용사 3배의 내구도 감소. 
-		SI32 returnval = 0;
-		if(CheckEquipCondition(pclClient->pclItemManager, itempos, pclitem, &returnval) == false)
-		{
-			decdur *= 3;
-		}
-		pclitem->DecreaseDurability(pclserver->pclItemManager, decdur);
-		SetWasteDurUpdateSwitch(itempos, true);		// 방어구의 내구도가 변경되었음을 설정 
-
-		// 클라이언트로 업데이트 된 정보를 보낸다. 
-		SI32 option = 0;
-		if(pclitem->siUnique)			{	option = PERSONITEMINFO_OPTION_NONE;	}
-		else							{	option = PERSONITEMINFO_OPTION_WASTE;	}
-		cltGameMsgResponse_PersonItemInfo clinfo(itempos, option, 0, 0, pclitem, 0);
-		cltMsg clMsg(GAMEMSG_RESPONSE_PERSONITEMINFO, sizeof(clinfo), (BYTE*)&clinfo);
-		SendNetMsg((sPacketHeader*)&clMsg);
-
-	}
-
-}
-*/
 // 방구의 내구도를 감소시킨다. 
-/*
-void cltCharServer::DecreaseArmourDur()
-{
-	// 사용자도 아니고 소환수도 아니면, 실패. 
-	if( IsPC(GetCharUnique()) == false
-		&& clIdentity.siIdentity != IDENTITY_PERSON_SUMMON )return ;
-
-	if(rand() % 3 )return ;
-
-	SI32 randpos[] = {	PERSONITEM_ARMOUR,  4, 
-		PERSONITEM_DRESS,	4, 
-		PERSONITEM_HELMET,  4, 
-		PERSONITEM_HAT,		4, 
-		PERSONITEM_SHOES,	8, 
-		PERSONITEM_BELT,	4,
-		PERSONITEM_RING1,	8,
-		PERSONITEM_RING2,	8,
-		PERSONITEM_NECK,	4,
-		PERSONITEM_MANTLE,	4,
-		PERSONITEM_BAG,		4};	
-
-	SI32 tempindex	= (rand() % 11);
-	SI32 itempos	= randpos[ tempindex * 2];
-	SI32 durwaste	= (rand() % randpos[tempindex * 2 + 1] ) ;
-
-	cltItem* pclitem = NULL;
-	SI32 parentid = GetSummonParentID();
-
-	SI32 index = 0;
-	cltCharServer* pclchar = NULL;
-
-	// 소환수이면, 
-	if(parentid)
-	{
-		// 대상 캐릭터를 정한다. 
-		pclchar = (cltCharServer*)(pclCM->CR[parentid]);
-
-		switch(GetSummonIndex())
-		{
-		case 0:	index = PERSONITEM_SUMMON1EQUIP0;	break;
-		case 1:	index = PERSONITEM_SUMMON2EQUIP0;	break;
-		default:
-			MsgBox(TEXT("v222dd83jf"), TEXT("vdfe83:%d"), GetSummonIndex());
-			return ;
-		}
-
-		//durwaste *= 1.3 ;
-	}
-	else
-	{
-		// 대상 캐릭터를 정한다. 
-		pclchar = this;
-	}
-
-
-	// 각 위치의 내구도를 감소시킨다. 
-	//pclchar->DecreaseEquipDur(index + itempos, durwaste);
-
-}
-*/
 // InputItem시 예약된 자리를 정리한다. 
 void cltCharServer::InputItemReserveAction()
 {

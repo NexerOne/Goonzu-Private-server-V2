@@ -1,4 +1,4 @@
-//---------------------------------
+﻿//---------------------------------
 // 2003/5/17 김태곤
 //---------------------------------
 
@@ -616,54 +616,6 @@ bool cltNPCManagerClient::GetKindPos(SI32 kind, cltRegenPos *regenpos, SI32 *siC
 
 			pclclient->GetNearMapInfo(mapindex,pclNPCGroup[i]->siX,pclNPCGroup[i]->siY,regenpos[siAddCount].szNearMapInfo, 50);
 
-			/*			SI32 siVillageUnique;
-			TCHAR strdir[30] = TEXT("") ;
-
-			// 야외지역 
-			if(mapindex == 0)
-			{
-			siVillageUnique = pclClient->pclVillageManager->FindNearVillage(pclNPCGroup[i]->siX, pclNPCGroup[i]->siY);
-			SI32 x = pclClient->pclVillageManager->pclVillageInfo[siVillageUnique]->PosX;
-			SI32 y = pclClient->pclVillageManager->pclVillageInfo[siVillageUnique]->PosY;
-
-			GetDirectionStr(x, y, pclNPCGroup[i]->siX, pclNPCGroup[i]->siY, strdir);
-			pmapname = pclClient->pclMapManager->GetMapName(siVillageUnique);
-			sprintf(buffer, TEXT("%s %s"),		pmapname, strdir);
-			_tcscpy(regenpos[siAddCount].szNearMapInfo, buffer);
-			}
-			else
-			{
-			_tcscpy(strdir, TEXT(""));
-			if(_tcsstr(pmapname,      "수어장대"))		{	_tcscpy(strdir, TEXT("남한산성 상부"));	}
-			else if(_tcsstr(pmapname, TEXT("지하감옥")))		{	_tcscpy(strdir, TEXT("남한산성 하부"));	}
-			else if(_tcsstr(pmapname, TEXT("마늘소굴")))		{	_tcscpy(strdir, TEXT("웅녀동굴 내부"));	}
-			else if(_tcsstr(pmapname, TEXT("화룡성")))			{	_tcscpy(strdir, TEXT("나무소굴 내부"));	}
-			else if(_tcsstr(pmapname, TEXT("깨비집")))			{	_tcscpy(strdir, TEXT("깨비마을 내부"));	}
-			else if(_tcsstr(pmapname, TEXT("초보자사낭터")))	{	_tcscpy(strdir, TEXT("한양 남서쪽 "));		}
-
-			// 지도 바꿀때 꼭 확인할껏 
-			else if(_tcsstr(pmapname, TEXT("남한산성")))		{	_tcscpy(strdir, TEXT("수원 동쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("웅녀동굴")))		{	_tcscpy(strdir, TEXT("홍천 남쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("나무소굴")))		{	_tcscpy(strdir, TEXT("포천 동쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("작은풀숲")))		{	_tcscpy(strdir, TEXT("대구 남쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("깨비마을")))		{	_tcscpy(strdir, TEXT("함양 북서쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("미황사")))			{	_tcscpy(strdir, TEXT("목포 남서쪽"));		}
-
-			else if(_tcsstr(pmapname, TEXT("경상우수영")))		{	_tcscpy(strdir, TEXT("통영 동쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("귀곡산장")))		{	_tcscpy(strdir, TEXT("평안도순천 북쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("금하굴")))			{	_tcscpy(strdir, TEXT("문경 남서쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("용궁")))			{	_tcscpy(strdir, TEXT("해주 북서쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("산타작업장")))		{	_tcscpy(strdir, TEXT("중강진 남쪽"));		}
-
-			else if(_tcsstr(pmapname, TEXT("한과공장")))		{	_tcscpy(strdir, TEXT("덕천 동쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("하회마을")))		{	_tcscpy(strdir, TEXT("안동 서쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("얼음성")))			{	_tcscpy(strdir, TEXT("중강진 남쪽"));		}
-			else if(_tcsstr(pmapname, TEXT("백두산")))			{	_tcscpy(strdir, TEXT("혜산 북동쪽,대흥단 북서쪽"));		}
-
-			if(_tcslen(strdir))	sprintf(buffer, TEXT("%s"),		strdir);
-			else				sprintf(buffer, TEXT("%s"),		pmapname);
-			_tcscpy(regenpos[siAddCount].szNearMapInfo, buffer);
-			}*/
 
 			returnval = true;
 			siAddCount++;
@@ -675,27 +627,6 @@ bool cltNPCManagerClient::GetKindPos(SI32 kind, cltRegenPos *regenpos, SI32 *siC
 	return returnval;
 }
 
-/*bool cltNPCManagerClient::GetDirectionStr(SI32 sx, SI32 sy, SI32 dx, SI32 dy, TCHAR *szText)
-{
-SI32  rsx, rsy, rdx, rdy;
-rsx = sx*2-sy*2;	rsy = sy*1+sx*1;
-rdx = dx*2-dy*2;	rdy = dy*1+dx*1;
-
-switch(DecideDirection8(rsx, rsy, rdx, rdy))
-{
-case SOUTH|EAST:	_tcscpy(szText, TEXT("남동쪽"));	break;
-case SOUTH:			_tcscpy(szText, TEXT("남쪽"));		break;
-case SOUTH|WEST:	_tcscpy(szText, TEXT("남서쪽"));	break;
-case WEST:			_tcscpy(szText, TEXT("서쪽"));		break;
-case WEST|NORTH:	_tcscpy(szText, TEXT("북서쪽"));	break;
-case NORTH:			_tcscpy(szText, TEXT("북쪽"));		break;
-case NORTH|EAST:	_tcscpy(szText, TEXT("북동쪽"));	break;
-case EAST:			_tcscpy(szText, TEXT("동쪽"));		break;
-default:			_tcscpy(szText, TEXT("근처"));		break;
-}
-
-return true;
-}*/
 
 // npc 그룹에서 특정 맵(index)에 있는 몬스터들의 kind를 가져온다.
 bool cltNPCManagerClient::GetKindMapInx(SI32 mapindex, SI32 siKind[], SI32 siKindLevel[], SI32 siMaxSize)

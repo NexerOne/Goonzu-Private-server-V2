@@ -263,35 +263,6 @@ INT_PTR CALLBACK CForeignMerchantDlg::ForeignMerchantDlgProc( HWND hDlg, UINT iM
 				}
 				break;
 			
-			/*
-			case IDC_LIST_SELECT_BUYITEM:
-				{
-					switch( HIWORD( wParam ) )
-					{
-					case CBN_SELCHANGE:
-						{
-							m_siListBoxSelectedIndex = (SI16)SendMessage( GetDlgItem( hDlg, IDC_LIST_SELECT_BUYITEM ), LB_GETCURSEL, 0, 0 );
-
-							if ( m_siListBoxSelectedIndex > -1 )
-							{
-								HDC hdc= GetDC( m_hDlg );
-								if ( m_hItemBitmap )
-								{
-									::DeleteObject( m_hItemBitmap );
-									m_hItemBitmap = NULL;
-								}
-
-								m_hItemBitmap = pclClient->pclItemManager->MakeDDBFromDIB( hdc, pclClient->pclItemManager->GetImage( m_ForeignMerchantNPCInfo.siBuyItemUniqueList[ m_siListBoxSelectedIndex ] ) );
-								SendDlgItemMessage( m_hDlg, IDC_STATIC_FOREIGN_MERCHANT_BUYITEM_IMAGE, STM_SETIMAGE, (WPARAM)IMAGE_BITMAP, (LPARAM)m_hItemBitmap );
-								
-								ReleaseDC( m_hDlg, hdc );
-							}
-						}
-						break;
-					}
-				}
-				break;
-			*/
 			}
 		}
 		break;
@@ -545,38 +516,6 @@ void CForeignMerchantDlg::LoadForeignNPCData()
 	{
 		m_pForeignMerchantNPC->GetForeignMerchantNPCInfo( &m_ForeignMerchantNPCInfo );
 
-		/*
-		if( m_hPortraitBitmap != NULL )
-		{
-			if ( m_hPortraitBitmap )
-			{
-				DeleteObject( m_hPortraitBitmap );
-				m_hPortraitBitmap = NULL;
-			}
-		}
-		
-		char *NPCName = (char*) pclClient->pclKindInfoSet->GetName( m_siForeignMerchantKind );
-			
-		if ( NPCName != NULL )
-		{
-			SetWindowText( m_hDlg, NPCName );
-			
-			char *Kind = pclClient->pclKindInfoSet->pclKI[ m_siForeignMerchantKind ]->szCode;
-			
-			if ( Kind != NULL )
-			{
-				char PortraitBitmapPath[128] = "Interface/Portrait/";
-				strcat( PortraitBitmapPath, Kind );
-				strcat( PortraitBitmapPath, ".bmp" );
-				m_hPortraitBitmap = (HBITMAP)LoadImage( pclClient->GetInstance(), PortraitBitmapPath, IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION | LR_DEFAULTSIZE | LR_LOADFROMFILE );
-				
-				if ( m_hPortraitBitmap != NULL )
-				{
-					SendDlgItemMessage( m_hDlg, IDC_STATIC_FOREIGN_MERCHANT_IMAGE, STM_SETIMAGE, (WPARAM)IMAGE_BITMAP, (LPARAM)m_hPortraitBitmap);
-				}
-			}
-		}
-		*/
 
 		char* pText = GetTxtFromMgr(2474);
 		SetWindowText( GetDlgItem( m_hDlg, IDC_EDIT_FOREIGN_MERCHANT_EXPLAIN1 ), pText );

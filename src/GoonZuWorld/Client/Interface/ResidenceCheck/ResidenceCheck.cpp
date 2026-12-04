@@ -1,4 +1,4 @@
-// ResidenceCheck.cpp: implementation of the CResidenceCheck class.
+﻿// ResidenceCheck.cpp: implementation of the CResidenceCheck class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -68,38 +68,6 @@ INT_PTR CALLBACK CResidenceCheck::ResidenceCheckProc( HWND hDlg, UINT iMsg, WPAR
 		break;
 	case WM_CTLCOLORSTATIC:
 		{
-/*			if ( GetDlgItem( hDlg, IDC_STATIC_RESIDENCE_CHARNAME ) == (HWND)lParam )
-			{
-				HDC hdc = (HDC)wParam;
-				SetTextColor( hdc, COLOR_DIALOG_BLACK );
-				SetBkColor( hdc, COLOR_DIALOG_LIGHTBLUE );
-								
-				return (BOOL)m_hEditBrush;
-			}
-			if ( GetDlgItem( hDlg,IDC_STATIC_RESIDENCE) == (HWND)lParam )
-			{
-				HDC hdc = (HDC)wParam;
-				SetTextColor( hdc, COLOR_DIALOG_BLACK );
-				SetBkColor( hdc, COLOR_DIALOG_LIGHTBLUE );
-								
-				return (BOOL)m_hEditBrush;
-			}
-			if ( GetDlgItem( hDlg,IDC_STATIC_RESIDENCE2) == (HWND)lParam )
-			{
-				HDC hdc = (HDC)wParam;
-				SetTextColor( hdc, COLOR_DIALOG_BLACK );
-				SetBkColor( hdc, COLOR_DIALOG_LIGHTBLUE );
-								
-				return (BOOL)m_hEditBrush;
-			}
-			if ( GetDlgItem( hDlg,IDC_STATIC_RESIDENCE3) == (HWND)lParam )
-			{
-				HDC hdc = (HDC)wParam;
-				SetTextColor( hdc, COLOR_DIALOG_BLACK );
-				SetBkColor( hdc, COLOR_DIALOG_LIGHTBLUE );
-								
-				return (BOOL)m_hEditBrush;
-			}*/
 			HDC hdc = (HDC)wParam;
 			SetTextColor( hdc, COLOR_DIALOG_BLACK );
 			SetBkColor( hdc, COLOR_DIALOG_LIGHTBLUE );

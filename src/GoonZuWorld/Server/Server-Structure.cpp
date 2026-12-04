@@ -324,21 +324,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_CHIEFINFO(cltMsg* pclMsg, SI32 id)
 	SI32 villageunique = pclrank->GetVillageUnique();
 	if(villageunique == 0)return ;
 
-	/*
-	// 마을의 Chief 정보를 확보한다. 
-	cltRank* pclRank = pclRankManager->GetRank(pclrank->siType, pclrank->siVillageUnique);
-	if(pclRank)
-	{
-		cltRank clrank;
-		clrank.Set(pclrank, &pclRank->clPerson);
-
-		// 클라이언트로 정보를 보낸다. 
-		cltMsg clMsg(GAMEMSG_RESPONSE_CHIEFINFO, sizeof(cltRank), (BYTE*)&clrank);
-		
-		pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-
-	}
-	*/
 	
 	sDBRequest_ChiefInfo clMsg(id, pclCM->CR[id]->pclCI->GetPersonID(), pclrank);
 	pclGameDBProcess->SendMsg(DBSELECT_SUB, (sPacketHeader *)&clMsg);

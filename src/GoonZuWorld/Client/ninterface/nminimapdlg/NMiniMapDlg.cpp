@@ -520,37 +520,6 @@ void CALLBACK CNMiniMapDlg::CallBackDialogNMiniMap( UINT nEvent, int nControlID,
 			{
 			case EVENT_BUTTON_CLICKED:
 				{
-					/*
-					cltMapClient *pMap = (cltMapClient * )pclClient->pclMapManager->pclCurrentMap;
-					if ( pMap == NULL )
-					{
-						return;
-					}
-
-					SI16 PreSmallMapRete = m_siCurrentSmallMapRate;
-
-					SI32 ZDelta = 1;
-					m_siCurrentSmallMapRate = max( m_siOrgSmallMapRate, m_siCurrentSmallMapRate + ZDelta * INCREASE_MAP_RATE );
-
-					if ( PreSmallMapRete == m_siCurrentSmallMapRate )
-					{
-						return;
-					}
-
-					SI32 RealMapXSize = pMap->MH.MapXsize * MAP_TILE_XSIZE_HALF + pMap->MH.MapYsize * MAP_TILE_XSIZE_HALF;
-					SI32 RealMapYSize = pMap->MH.MapXsize * MAP_TILE_YSIZE_HALF + pMap->MH.MapYsize * MAP_TILE_YSIZE_HALF;
-
-					if (  m_siMiniMapWidth > RealMapXSize/m_siCurrentSmallMapRate || m_siMiniMapHeight > RealMapYSize/m_siCurrentSmallMapRate )
-					{
-						m_siCurrentSmallMapRate = PreSmallMapRete;
-						return;
-					}
-
-					m_siCurrentMapWidth = RealMapXSize/m_siCurrentSmallMapRate;
-					m_siCurrentMapHeight = RealMapYSize/m_siCurrentSmallMapRate;
-
-					ReadyRateMap( pMap );
-					*/
 				}
 				break;
 			}

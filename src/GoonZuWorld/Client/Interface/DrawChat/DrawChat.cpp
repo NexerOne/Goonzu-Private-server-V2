@@ -1647,23 +1647,6 @@ void CDrawChat::Set( CDrawChatSurface *pDrawChatSurface, TCHAR *text, bool bCont
 
 						return;
 					}
-					/*
-
-					else
-					{
-						m_si32Width = rect.right - rect.left + 1 + 8;
-
-						if ( m_si32Width > MAX_SHOPBANNER_TITLE_WIDTH )
-						{
-							m_si32Width = MAX_SHOPBANNER_TITLE_WIDTH;
-						}
-
-						SI32 Module = m_si32Width % 4;
-						if ( Module !=  0 )
-						{
-							m_siTitleWidth += 4 - m_siTitleWidth % 4;
-						}
-					}*/
 
 					SelectObject( hdc, hOldFont );
 

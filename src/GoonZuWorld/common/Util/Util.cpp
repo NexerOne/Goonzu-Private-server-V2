@@ -578,43 +578,6 @@ SI32 GetAverage(SI32 basicrate, bool brareswitch, SI32 addlevel, bool bCreateHig
 		return min(250, max(10, basicrate + y));
 	}
 }
-/*
-// 평균 0을 기준으로 확률을 구한다. (basicrate은 백분율) 
-SI32 GetAverage(SI32 basicrate, bool brareswitch )
-{
-	//return 350; //무조건 명품을 만들어 보세 
-
-	SI32 x = 10000 - (rand() % 20000);
-	SI32 vary;
-
-	if(TABS(x) <= 6000)	 vary = 500;
-	else if(TABS(x) <= 8500)vary = 450;
-	else if(TABS(x) <= 9000)vary = 400;
-	else if(TABS(x) <= 9400)vary = 350;
-	else if(TABS(x) <= 9600)vary = 300;
-	else if(TABS(x) <= 9800)vary = 250;
-	else if(TABS(x) <= 9900)vary = 200;
-	else if(TABS(x) <= 9950)vary = 150;
-	else if(TABS(x) <= 9985)vary = 100;
-	else if(TABS(x) <= 9995)vary = 50;
-	else vary = 30;
-
-	SI32 y = x / vary;
-
-	// 명품이 나올 수 있는 모드라면, 
-	if(brareswitch)
-	{
-		return min(400, max(10, basicrate + y));
-	}
-	// 명품이 나올 수 없는 모드라면, 
-	else
-	{
-		return min(250, max(10, basicrate + y));
-	}
-
-
-}
-*/
 
 // 평균 0을 기준으로 확률을 구한다. (basicrate은 백분율) 
 SI32 GetAverageWithWeenyOldMan()

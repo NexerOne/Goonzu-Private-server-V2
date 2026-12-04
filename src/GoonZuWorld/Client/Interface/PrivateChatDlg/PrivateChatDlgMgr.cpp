@@ -94,16 +94,6 @@ SI32 CPrivateChatDlgMgr::Push( SI32 siCharUnique, char *strUserName, char *strWh
 	{
 		if ( g_PrivateChatDlg[ i ].IsExist( siCharUnique, strUserName ) )
 		{
-/*			if (szAccountID != NULL && strlen(szAccountID) > 0 )
-			{
-				m_hWhisperProfile[i] = GetDlgItem(g_PrivateChatDlg[i].m_hDlg[i],IDC_STATIC_PRIVATEPROFILE);
-
-				char ProfileURL[256];
-
-				pclClient->GetCZProfileUrl( ProfileURL, szAccountID );
-
-				DisplayHTMLPage(m_hWhisperProfile[i], ProfileURL);
-			}*/
 
 			if ( strWhisperData == NULL )
 			{
@@ -208,50 +198,11 @@ bool CPrivateChatDlgMgr::Pop( stWhisperChatDataSend *pWhisperChatDataSend )
 
 void CPrivateChatDlgMgr::ReadRejectUser()
 {
-	/*
-	FILE *fp = fopen( "Config/RejectUser.dat", "rt" );
-
-	if ( fp == NULL )
-	{
-		return;
-	}
-
-	m_siRejectUserNum = 0;
-
-	while( ! feof( fp ) )
-	{
-		fscanf( fp, "%s", m_strRejectUserList[ m_siRejectUserNum++ ] );
-	}
-
-	fclose( fp );
-	*/
 	return;
 }
 
 void CPrivateChatDlgMgr::WriteRejectUser()
 {
-	/*
-	FILE *fp = fopen( "Config/RejectUser.dat", "wt" );
-
-	if ( fp == NULL )
-	{
-		return;
-	}
-
-	SI32 siCount = 0;
-
-	while( siCount < MAX_REJECT_USER_NUM )
-	{
-		if ( m_strRejectUserList[ siCount ][ 0 ] != NULL )
-		{
-			fprintf( fp, "%s\n", m_strRejectUserList[ siCount ] );
-		}
-
-		++siCount;
-	}
-
-	fclose( fp );
-	*/
 
 	return;
 }

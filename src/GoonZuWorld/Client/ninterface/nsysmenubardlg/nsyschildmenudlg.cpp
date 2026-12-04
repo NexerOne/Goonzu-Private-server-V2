@@ -61,7 +61,6 @@
 #include "Msg/MsgType-Web.h"
 
 // ÈùÆ®
-#include "../../../common/HintDlg/HintDlg.h"
 //-----------------------------
 // Common
 //-----------------------------

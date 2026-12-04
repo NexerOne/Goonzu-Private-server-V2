@@ -1688,17 +1688,6 @@ bool CMagicMgr::GetMinMaxSkillDamage(SI32 si32MagicKind, SI32 si32SkillLevel, SI
 			}
 
 			// 서버에서 사용되는게 없긴한데.. 혹시 모르니까.. 서버에서 사용되면 id를 인자로 받아야 함.
-			/*cltCharServer* pclChar = pclClient->pclCM->GetCharServer(1);
-			if( pclChar )
-			{
-				stMagicAttributeData* psSubMagicData = pclChar->pclCharSkillBookInfo->FindMagicAttributeDataFromParentMagic( si32MagicKind,	siSubMagickind );
-				if( psSubMagicData )
-				{
-					siSubMinDamage  = psSubMagicData->si32MagicMinDamage;
-					siSubMaxDamage  = psSubMagicData->si32MagicMaxDamage;
-					siSubInc		= psSubMagicData->si16MagicSkillIncreaseDamage;
-				}
-			}*/
 		}
 		else // Client는 알필요 없다.
 		{

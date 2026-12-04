@@ -80,16 +80,6 @@ void CFishKind::AnalyzeFishingToolAtb( TCHAR *FishingToolAtb )
 			TMemCpy( FishingToolName, &FishingToolAtb[ PreIndex ], CurrentIndex - PreIndex );
 
 			FishingToolName[ CurrentIndex - PreIndex ] = NULL;
-			/*
-			if ( _tcscmp( FishingToolName, pText[0] ) == 0 )
-			{
-				m_stFishInfo.siFishingRodAtb = m_stFishInfo.siFishingRodAtb|FISHINGROD_ATB_HOOK;
-			}
-			else if ( _tcscmp( FishingToolName, pText[1] ) == 0 )
-			{
-				m_stFishInfo.siFishingRodAtb = m_stFishInfo.siFishingRodAtb|FISHINGROD_ATB_STAND;
-			}
-			*/
 
 			m_stFishInfo.siFishingRodAtb = m_stFishInfo.siFishingRodAtb|FISHINGROD_ATB_STAND;
 

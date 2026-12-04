@@ -649,19 +649,6 @@ void cltCheckProcess::Init()
 BOOL cltCheckProcess::GetGoonZuModuleName( TCHAR* pszGoonZuName, SI32 siTextSize )
 {
 	// 98 호환성을 위해 아래 내용 변경
-	/*
-	HANDLE hThisProcess = GetCurrentProcess();
-
-	if ( hThisProcess )
-	{
-		if ( 0 < GetModuleBaseName(hThisProcess, NULL, pszGoonZuName, siTextSize) )
-		{
-			return TRUE;
-		}
-	}
-
-	return FALSE;
-	*/
 
 	if ( (NULL == pszGoonZuName) || (0 >= siTextSize) )
 	{
@@ -693,48 +680,6 @@ BOOL cltCheckProcess::GetGoonZuModuleName( TCHAR* pszGoonZuName, SI32 siTextSize
 	return TRUE;
 }
 
-/* 이녀석은 95,98d은 지원이 안되니까 아래 만든 녀석으로 쓴다
-SI32 cltCheckProcess::GetGoonZuProcessCount()
-{
-	// 내 모듈 이름(군주)가져오기
-	TCHAR		szGoonZuModuleName[Const_Max_Module_Name] = { '\0',  };
-	if ( FALSE == GetGoonZuModuleName(szGoonZuModuleName, sizeof( szGoonZuModuleName )) )
-	{
-		return 0;
-	}
-	
-	SI32		siReturnCount			= 0;
-
-	DWORD		dwProcessList[1024]		= {0, };
-	DWORD		cb						= 0;
-	SI32		siProcessCount			= 0;
-
-	HANDLE		hProcess;
-	HMODULE		hModule;
-	TCHAR		szProcessName[256]		= {'\0', };
-
-	// 프로세스 목록을 배열에 구하고 개수를 개산.
-	::EnumProcesses(dwProcessList, sizeof(dwProcessList), &cb);
-	siProcessCount = cb/sizeof(cb);
-
-	// 얻어낸 프로세스 목록에서 현재 내 이름과 같은 프로세스를 검색함
-	for ( SI32 siIndex=0; siIndex<siProcessCount; ++siIndex )
-	{
-		hProcess = OpenProcess( PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE, dwProcessList[siIndex] );
-
-		if ( (hProcess) && (EnumProcessModules(hProcess, &hModule, sizeof( hModule ), &cb)) )
-		{
-			GetModuleBaseName( hProcess, hModule, szProcessName, sizeof(szProcessName) );
-			if ( (_tcscmp( szProcessName, szGoonZuModuleName ) == 0) )
-			{
-				++siReturnCount;
-			}
-		} 
-	}
-
-	return siReturnCount;
-}
-*/
 
 SI32 cltCheckProcess::GetGoonZuProcessCount()
 {

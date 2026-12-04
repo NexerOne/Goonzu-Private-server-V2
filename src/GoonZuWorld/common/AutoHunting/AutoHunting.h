@@ -22,23 +22,6 @@ public:
 	~cltAutoHuntingManager();
 
 public: // Client
-/*	void Create( HINSTANCE hInst, HWND hParent );
-
-	static INT_PTR CALLBACK StaticAutoHuntingDlgMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-	INT_PTR CALLBACK AutoHuntingDlgMsgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-
-	// Txt : 요구단어,request : 의뢰자 이름
-	void Set(TCHAR * Txt,SI32 slot,SI32 minuts,SI16 prisontime,SI16 prisonerpenalty);
-	void Hide();
-
-	void SetLeftTime(SI32 time)
-	{
-		m_siLeftTime = time;
-	}
-	SI32 GetLeftTime()
-	{
-		return m_siLeftTime ;
-	}*/
 
 public: // Server
 	void Init();
@@ -52,16 +35,6 @@ public: // Server
 	void PrisonUser(TCHAR* name,SI32 requestid,SI32 time,TCHAR * reason);
 
 private: // Client
-/*	HWND		m_hWnd;
-	HINSTANCE	m_hInst;
-
-	HWND	m_hDlg;
-
-	HBRUSH m_hStaticBrush;
-	HBRUSH m_hDlgBrush;
-
-	SI32	m_siLeftTime;
-	SI32	m_siSlot;*/
 
 protected: // Server
 #ifdef _SAFE_MEMORY

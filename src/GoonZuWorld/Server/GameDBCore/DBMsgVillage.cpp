@@ -773,46 +773,6 @@ void DBGameProtocol::VillageResidentsVisitorsInfo()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 }
-/*
-void DBGameProtocol::NewYearEventSuccess()
-{
-	// 받은 패킷
-	sDBRequest_NewYearEventSuccess *pRecvMsg	= (sDBRequest_NewYearEventSuccess *)m_pPacket;
-
-	// 보낼 패킷
-	sDBResponse_NewYearEventSuccess sendMsg;
-
-	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_NEWYEAREVENTSUCCESS;
-	sendMsg.packetHeader.usSize = sizeof( sendMsg );
-	//	sendMsg.usCharID = pRecvMsg->usCharID;
-
-	BEGIN_SP( "rsp_VillageNewYearEventSuccess" )
-		m_odbc.SetParam( SQL_INTEGER, &pRecvMsg->siVillageUnique, sizeof(pRecvMsg->siVillageUnique));
-		m_odbc.SetParam( SQL_TINYINT, &pRecvMsg->bIsPlus, sizeof(pRecvMsg->bIsPlus));
-	END_SP()
-
-	EXEC_SQL()
-
-	BEGIN_FETCHDATA()
-		m_odbc.GetData( &sendMsg.siWinCount, 0 );
-	END_FETCHDATA()
-
-	sendMsg.siVillageUnique = pRecvMsg->siVillageUnique ;
-
-	// 로그 작성
-	//	if(siResult == 1)
-	{
-		char log[512] = "";
-		sprintf(log, "VillageUnique = %d, Plus = %d, WinCount = %d"
-			, pRecvMsg->siVillageUnique, pRecvMsg->bIsPlus, sendMsg.siWinCount
-			);
-		sDBLogMsg_QueryString LogMsg( "Village NewYearEventSuccess", NULL, NULL, NULL, log);
-		SendLogMsg((sPacketHeader *)&LogMsg);
-	}
-
-	SendPacket((BYTE*)&sendMsg);
-}
-*/
 
 void DBGameProtocol::VillageJoinMakeItem()
 {

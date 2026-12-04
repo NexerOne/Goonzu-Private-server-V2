@@ -981,16 +981,6 @@ void CNVillageDetailInfo::ShowInfo(cltGameMsgResponse_VillageDetailInfo* pclinfo
 				StringCchPrintf(buffer, 256, pText, 
 					i+1, pclClient->pclVillageManager->GetName(villageunique), payBuf );
 			}
-/*			else if(pclinfo->siVillageDetailInfoType == NVILLAGEDETAILINFOTYPE_GUILD)
-			{
-				SI32 siRentpay = pclinfo->siStrData[villageunique] - 1;
-				TCHAR payBuf[128];
-				g_JYLibFunction.SetNumUnit( siRentpay, payBuf, 128 );
-
-				TCHAR* pText = GetTxtFromMgr(1423);
-				StringCchPrintf(buffer, 256, pText, 
-					i+1, pclClient->pclVillageManager->GetName(villageunique), payBuf );
-			}*/
 
 			tmpListBoxItemData.Init();
 			tmpListBoxItemData.Set( 0, buffer );

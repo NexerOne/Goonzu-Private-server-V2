@@ -346,16 +346,6 @@ void CALLBACK CNMasterInfo::DlgProc( UINT nEvent, int nControlID, CControllerObj
 								cltMsg clMsg(GAMEMSG_REQUEST_SKILLMASTERLIST, sizeof(clinfo), (BYTE*)&clinfo);
 								pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
 
-								/*
-								//-------------------------------------
-								// 장인 목록을 삭제한다. 
-								//-------------------------------------
-								clMasterInfo[siCurrentSkillUnique].Init();
-								//---------------------------------------
-								//장인 목록을 보여준다.
-								//---------------------------------------
-								ShowMasterList(siCurrentSkillUnique);
-								*/
 							}
 
 						}

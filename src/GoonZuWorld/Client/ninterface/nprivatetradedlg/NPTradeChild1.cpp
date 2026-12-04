@@ -199,40 +199,6 @@ void CALLBACK CNTradeChild1::NTradeChild1Proc(UINT nEvent, int nControlID, CCont
 				{
 					if(m_siInvSelectedIndex < 0)			return;
 
-					/*
-					
-					// 물품 수리 시에는 한명만 아이템 한개만을 올릴수 있음.
-					if ( m_siSelectedModeIndex == PRIVATETRADE_REPAIR_MODE )
-					{
-						// 상대방 물품 목록에 아이템이 올라가 있는지 체크
-						stTradeData *pTradeData = m_pEachPersonTradeOrderInfo->GetPerson2TradeData();
-						
-						for ( SI32 i = 0; i < MAX_PRIVATETRADEORDER_ITEM_NUM; ++i )
-						{
-							if ( pTradeData->m_clItem[ i ].siUnique != 0 )
-							{
-								TCHAR* pText = GetTxtFromMgr(2314);
-								//SetWindowText( GetDlgItem( hDlg, IDC_EDIT_EXPLAIN ), pText );								
-								//return FALSE;
-								break;
-							}
-						}
-						
-						// 내 물품 목록에 아이템이 올라가 있는지 체크
-						pTradeData = m_pEachPersonTradeOrderInfo->GetPerson1TradeData();
-						
-						for ( i = 0; i < MAX_PRIVATETRADEORDER_ITEM_NUM; ++i )
-						{
-							if ( pTradeData->m_clItem[ i ].siUnique != 0 )
-							{
-								TCHAR* pText = GetTxtFromMgr(2314);
-								//SetWindowText( GetDlgItem( hDlg, IDC_EDIT_EXPLAIN ), pText );
-								//return FALSE;
-								break;
-							}
-						}						
-					}
-					*/
 					
 					/*m_uiLastAcceptFrame = pclClient->GetFrame();	*/
 					m_siLastAcceptTime	=	pclClient->CurrentClock	;

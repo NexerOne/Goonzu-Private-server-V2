@@ -543,19 +543,6 @@ bool cltHuntManager::IsMyInventoryChanged()
 void cltHuntManager::LoadMyInventory()
 {
 
-	/*
-	for ( int i = PERSONITEM_INV0; i < PERSONITEM_SUMMON1EQUIP0; ++i )
-	{
-		m_pclMyItem[i] = pclClient->pclCM->CR[1]->pclCI->clCharItem.clItem[ i ];
-	}
-	
-	if( m_hHuntChiefDlg )
-	{
-		ListView_DeleteAllItems( GetDlgItem( m_hHuntChiefDlg, IDC_LIST_INVENTORY ) );
-		
-		SetInventoryInListView( pclClient->pclItemManager, m_hHuntChiefDlg, IDC_LIST_INVENTORY, NULL, &pclClient->pclCM->CR[1]->pclCI->clCharItem );
-	}
-	*/
 	return;
 }
 
@@ -574,37 +561,6 @@ bool cltHuntManager::IsHuntStorageInventoryChanged()
 
 void cltHuntManager::LoadHuntStorageInventory()
 {
-	/*
-	SendMessage( m_hMonsterComboList, CB_RESETCONTENT, 0, 0 );
-
-	for ( int i = 0; i < MAX_HUNT_STG_NUMBER; ++i )
-	{
-		m_pclHuntStg[i].Set( &clClientStrInfo.clHuntStrInfo.clHuntStg[ i ] );
-		if ( m_pclHuntStg[i].siItemUnique != 0 )
-		{
-			SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique( m_pclHuntStg[i].siItemUnique );
-			if(ref > 0)
-			{
-				SI32 monkind = pclClient->pclItemManager->pclItemInfo[ref]->siMakeKind;
-				TCHAR *strMonsterName = (TCHAR*)pclClient->pclKindInfoSet->GetName( monkind );
-
-				if ( strMonsterName != NULL )
-				{
-					SendMessage( m_hMonsterComboList, CB_ADDSTRING, 0, (LPARAM)strMonsterName );
-				}
-			}
-
-			
-		}
-	}
-
-	// 리스트 뷰에 그려주는 부분
-	if( m_hHuntChiefDlg )
-	{
-		ListView_DeleteAllItems( GetDlgItem( m_hHuntChiefDlg, IDC_LIST_HUNTSTORAGE ) );
-		SetInventoryInListView( pclClient->pclItemManager, m_hHuntChiefDlg, IDC_LIST_HUNTSTORAGE, NULL, m_pclHuntStg, MAX_HUNT_STG_NUMBER, true );
-	}
-	*/
 	return;
 }
 

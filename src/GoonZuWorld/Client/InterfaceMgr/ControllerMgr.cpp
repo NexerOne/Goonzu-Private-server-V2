@@ -509,43 +509,6 @@ void CControllerMgr::Draw( SI32 ScreenRX, SI32 ScreenRY )
 	}
 	//------------------------------------------------------------------------
 
-/*	CControllerObj *pObj = (CControllerObj *)GetExistList()->GetFirst();
-
-	while( pObj )
-	{
-		switch( pObj->GetControllerKind() )
-		{
-		case CONTROLLER_KIND_IMAGESTATIC:
-		case CONTROLLER_KIND_STATIC:
-		case CONTROLLER_KIND_OUTLINE:
-			pObj->Draw( ScreenRX + GetX(), ScreenRY + GetY() );
-			break;
-		default:
-			break;
-		}
-
-		pObj = (CControllerObj *)pObj->GetNext();
-	}
-
-	pObj = (CControllerObj *)GetExistList()->GetFirst();
-
-	while( pObj )
-	{
-		switch( pObj->GetControllerKind() )
-		{
-		case CONTROLLER_KIND_IMAGESTATIC:
-		case CONTROLLER_KIND_STATIC:
-		case CONTROLLER_KIND_OUTLINE:
-		case CONTROLLER_KIND_SCROLL:
-			break;
-		default:
-			pObj->Draw( ScreenRX + GetX(), ScreenRY + GetY() );
-			break;
-		}
-		
-		pObj = (CControllerObj *)pObj->GetNext();
-	}
-*/
 	DrawDialogLast( ScreenRX, ScreenRY );
 	
 	if ( GetDialogControllerKind() == CONTROLLER_KIND_POPUPDIALOG )
@@ -674,20 +637,6 @@ void CControllerMgr::DrawLater( SI32 ScreenRX, SI32 ScreenRY )
 		pObj = (CControllerObj *)pObj->GetNext();
 	}
 
-	/*
-	pObj = (CControllerObj *)GetExistList()->GetFirst();
-
-	while( pObj )
-	{	
-		if( pObj->GetControllerKind() == CONTROLLER_KIND_SCROLL && pObj->IsShow() )
-		{
-			CScroll *pComboBox = static_cast< CScroll * >(pObj);
-			pComboBox->Draw( ScreenRX + GetX(), ScreenRY  + GetY());
-		}
-
-		pObj = (CControllerObj *)pObj->GetNext();
-	}
-	*/
 
 	return;
 }
@@ -1060,27 +1009,6 @@ void CControllerMgr::SetFocus( bool Focus )
 		ClearFocus();
 	}
 
-	/*
-	if ( ! Focus )
-	{
-		SI16 i = 0;
-		for ( i = 0; i < MAX_HAVE_CHILD_DIALOG_NUM; ++i )
-		{
-			if ( m_pChildDialog[ i ] && m_pChildDialog[ i ]->IsShow() )
-			{
-				m_pChildDialog[ i ]->SetFocus( false );
-			}
-		}
-
-		CControllerObj *pObj = (CControllerObj *)GetExistList()->GetFirst();
-
-		while( pObj )
-		{
-			pObj->SetFocus( false );
-			pObj = (CControllerObj *)pObj->GetNext();
-		}
-	}
-	*/
 }
 
 void CControllerMgr::SetFocus( CControllerObj *pControllerObj )

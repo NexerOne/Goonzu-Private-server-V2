@@ -493,84 +493,6 @@ bool CEdit::HandleKeyboard( UINT uMsg, WPARAM &wParam, LPARAM &lParam )
 					}
 
 
-					/*
-					if ( m_siCurrentCaretPos < m_siCurrentEditTextLength )
-					{	
-					list< stLineInfo >::size_type LineInfoListNum;
-					LineInfoListNum = m_LineInfoList.size();
-
-					if ( LineInfoListNum < 1 )
-					{
-					return true;
-					}
-
-					SI16 LineIndex = GetLineIndexFromPos( m_siCurrentCaretPos );
-
-					list< stLineInfo >::iterator itr;
-
-					itr = m_LineInfoList.begin();
-
-					SI32 Counter = 0;
-					while( Counter < LineIndex )
-					{
-					if ( itr == m_LineInfoList.end() )
-					{
-					OutputDebugString(  TEXT("if ( itr == m_LineInfoList.end() )1\r\n") );
-					return true;
-					}
-
-					++Counter;
-					++itr;
-					}
-
-					stLineInfo *pLineInfo = &(*itr);
-					if ( pLineInfo )
-					{
-					if ( pLineInfo->siLineStart != -1 )
-					{
-					if ( m_siCurrentCaretPos >= pLineInfo->siLineStart  )
-					{
-					if ( m_siCurrentCaretPos <= pLineInfo->siLineEnd )
-					{
-					if ( m_siCurrentCaretPos == pLineInfo->siLineEnd )
-					{
-					++m_siCurrentCaretPos;
-					}
-					else
-					{
-					if ( IsDelimiter( m_strText[ m_siCurrentCaretPos ] ) )
-					{
-					++m_siCurrentCaretPos;
-					}
-					else if ( IsDBCS( m_strText[ m_siCurrentCaretPos ], m_strText[ m_siCurrentCaretPos + 1 ] ) )
-					{
-					m_siCurrentCaretPos += 2;
-					}
-					else
-					{
-					++m_siCurrentCaretPos;
-					}
-					}
-
-					UpdateLineInfo( m_siCurrentCaretPos );
-					}
-					else
-					{
-					if ( m_siCurrentCaretPos != pLineInfo->siLineEnd + 1 )
-					{
-					m_siCurrentCaretPos = pLineInfo->siLineEnd + 1;
-					UpdateLineInfo( m_siCurrentCaretPos );
-					}
-					}
-					}
-					}
-					}
-					}
-					else
-					{
-					m_siCurrentCaretPos = m_siCurrentEditTextLength;
-					}
-					*/
 				}
 				return true;
 			case VK_HOME:
@@ -1236,27 +1158,6 @@ bool CEdit::MsgProc( UINT uMsg, WPARAM &wParam, LPARAM &lParam )
 				}
 			}
 
-			/*
-			if ( lParam & GCS_COMPREADSTR )
-			{	
-			m_bReadiingWindowOpen = true;
-
-			ResetReadingString();
-
-			int len = ImmGetCompositionString( hImc, GCS_COMPREADSTR, m_strReadingStr, sizeof( m_strReadingStr ) );
-
-			if ( len > 0 )
-			{
-			m_strReadingStr[ len ] = NULL;
-			m_siReadingStrLen = len;
-
-			MakeReadingStrImgEncBuffer();
-			}
-
-			//OutputDebugString( m_strReadingStr );
-			//OutputDebugString(TEXT("\r\n"));
-			}
-			*/
 
 			if ( lParam & GCS_RESULTREADSTR )
 			{
@@ -1323,16 +1224,6 @@ bool CEdit::MsgProc( UINT uMsg, WPARAM &wParam, LPARAM &lParam )
 
 					CheckInputLocale();
 
-					/*
-					if ( m_siInputMode & EDIT_INPUT_MODE_PASSWORD )
-					{
-					if ( ! IsAlphaNumericMode( pclClient->GetHwnd() ) )
-					{
-					SetImeMode( pclClient->GetHwnd(), true );
-					return true;
-					}
-					}
-					*/
 				}
 				break;
 			case IMN_OPENCANDIDATE:
@@ -1561,43 +1452,11 @@ bool CEdit::Insert( SI32 Pos, TCHAR *str )
 	if( m_siCurrentEditTextLength + InsertLen >= m_siMaxEditTextLimitLength )
 	{
 		m_bDBCS = false;
-		/*
-		HIMC hImc;
-		hImc = ImmGetContext( pclClient->GetHwnd() );
-
-		if ( hImc )
-		{
-		ImmSetOpenStatus( hImc, FALSE );
-		}
-
-		if ( hImc )
-		{
-		ImmReleaseContext( pclClient->GetHwnd(), hImc );
-		}
-		*/
 
 		OutputDebugString(  TEXT("길이 초과\r\n") );
 		return false;
 	}
 
-	/*
-	if ( m_siInputMode & EDIT_INPUT_MODE_PASSWORD )
-	{
-	for ( SI16 i = 0; i < InsertLen; ++i )
-	{
-	if( str[ i ] < 0 )
-	{
-	return false;
-	}
-
-	if ( ! isalnum(  str[ i ] ) )
-	{
-	SetImeMode( pclClient->GetHwnd(), true );
-	return false;
-	}
-	}
-	}
-	*/
 
 	if ( m_siInputMode & EDIT_INPUT_MODE_NUMBER )
 	{
@@ -1658,17 +1517,6 @@ void CEdit::Delete( SI32 Pos, SI16 DelNum )
 	m_siCurrentCaretPos = Pos;
 	m_strText[ m_siCurrentEditTextLength ] = NULL;
 	//strcat( m_strText, TEXT("") );
-	/*
-	if ( m_siCurrentCaretPos >= Pos )
-	{
-	m_siCurrentCaretPos -= DelNum;
-
-	if ( m_siCurrentCaretPos < 0 )
-	{
-	m_siCurrentCaretPos = 0;
-	}
-	}
-	*/
 
 	UpdateLineInfo( Pos );
 	return;
@@ -3385,27 +3233,6 @@ void CEdit::DrawController( SI16 BaseXPos, SI16 BaseYPos, SI32 LeftTime )
 		pclclient->m_pInterfaceMgr->SetCandidateOpenStatus( false );
 	}
 
-	/*
-	if ( IsShow() && m_bCandidateOpen && m_ImgCandidateEncBuffer )
-	{
-	cltTSpr *pCandidateWindowSpr = pclclient->m_pInterfaceMgr->GetInterfaceImgrMgr()->LoadInterfaceImg( EDIT_CANDIDATEWINDOWIMAGE_FILENAME );
-
-	if ( pCandidateWindowSpr )
-	{
-	DrawTileImg( pCandidateWindowSpr, SPR_PUTSPRT, 
-	EDIT_CANDIDATEWINDOWIMAGE_FONTINDEX, 0,
-	BaseXPos + GetX() + m_siCaretXPos + m_siOffsetX + m_siCompStrWidth + 10,
-	BaseYPos + GetY() + m_siCaretYPos,
-	m_siCandidateStrWidth + ( pCandidateWindowSpr->GetXSize() - ( m_siCandidateStrWidth % pCandidateWindowSpr->GetXSize() ) ), m_siCandidateStrHeight,
-	3, true );
-	}
-
-	GP.PutXpr16( BaseXPos + GetX() + m_siCaretXPos + m_siOffsetX + m_siCompStrWidth + 10, BaseYPos + GetY() + m_siCaretYPos, 
-	m_siCandidateStrWidth, m_siCandidateStrHeight,
-	m_ImgCandidateEncBuffer,
-	RGB16_TRANS );
-	}
-	*/
 	if ( IsMouseOver() )
 	{
 		if ( m_bUseToolTip )

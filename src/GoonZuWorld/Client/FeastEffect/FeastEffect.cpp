@@ -12,45 +12,6 @@ CFeastEffect::CFeastEffect()
 {
 	Init();
 }
-/*
-CFeastEffect::CFeastEffect(const CFeastEffect& aFeastEffect)
-{
-	m_pSprFeastEffect = aFeastEffect.m_pSprFeastEffect;
-
-	m_siPositionX = aFeastEffect.m_siPositionX;			// X위치값
-	m_siPositionY = aFeastEffect.m_siPositionY;			// Y위치값
-	m_siDrawType = aFeastEffect.m_siDrawType;			// 0: 그냥 찍기 1: 효과로 찍기
-	m_siCurrentFrame = aFeastEffect.m_siCurrentFrame;
-	m_bEffectLive = aFeastEffect.m_bEffectLive;
-}
-
-CFeastEffect& CFeastEffect::operator=(const CFeastEffect& aFeastEffect)
-{
-	if( this == &aFeastEffect)
-		return *this;
-
-	if(m_pSprFeastEffect)
-	{
-		if(m_pSprFeastEffect->Image)
-		{
-			GP.FreeSpr( *m_pSprFeastEffect );
-		}
-
-		delete m_pSprFeastEffect;
-		m_pSprFeastEffect = NULL;
-	}
-
-	m_pSprFeastEffect = new cltTSpr;
-
-	m_siPositionX = aFeastEffect.m_siPositionX;			// X위치값
-	m_siPositionY = aFeastEffect.m_siPositionY;			// Y위치값
-	m_siDrawType = aFeastEffect.m_siDrawType;			// 0: 그냥 찍기 1: 효과로 찍기
-	m_siCurrentFrame = aFeastEffect.m_siCurrentFrame;
-	m_bEffectLive = aFeastEffect.m_bEffectLive;
-
-	return *this;
-}
-*/
 CFeastEffect::~CFeastEffect()
 {
 	DeleteEffect();

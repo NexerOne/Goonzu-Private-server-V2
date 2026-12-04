@@ -66,39 +66,7 @@ void DBGameProtocol::PersonTotalInfoCreate()
 	END_FETCHDATA()
 	
 	
-/*
-	// cltSimpleRank		- Person의 신분 정보.
-	SI32 siType				= pRecvMsg->info.RankInfo.GetRankType();
-	SI32 siVillageUnique	= pRecvMsg->info.RankInfo.GetVillageUnique();
-	
-	BEGIN_SP( "rsp_SimpleRankCreate" )
-		m_odbc.SetParam( SQL_INTEGER, &siPersonID,		sizeof(siPersonID) );
-		m_odbc.SetParam( SQL_INTEGER, &siType,			sizeof(siType) );
-		m_odbc.SetParam( SQL_INTEGER, &siVillageUnique,	sizeof(siVillageUnique) );
-	END_SP()
-	
-	EXEC_SQL()
-	
-	BEGIN_FETCHDATA()
-		m_odbc.GetData( &siResult, 0 );
-	END_FETCHDATA()
-*/	
 
-/*
-	// cltPersonSkillInfo	- Person의 기술 정보.
-	SI08	siMaxSkillIndex = MAX_SKILL_NUMBER;
-	
-	BEGIN_SP( "rsp_SkillInfoCreate" )
-		m_odbc.SetParam( SQL_INTEGER, &siPersonID,		sizeof(siPersonID) );
-		m_odbc.SetParam( SQL_TINYINT, &siMaxSkillIndex, sizeof(siMaxSkillIndex) );
-	END_SP()
-
-	EXEC_SQL()
-
-	BEGIN_FETCHDATA()
-		m_odbc.GetData( &siResult, 0 );
-	END_FETCHDATA()
-*/	
 	// cltPersonItemInfo	- Person의 아이템 정보.
 	for(SI16 siItemPos = 0; siItemPos < MAX_ITEM_PER_PERSON; siItemPos++)
 	{
@@ -811,31 +779,6 @@ void DBGameProtocol::PersonTotalInfoGetCommon(SI32 siPersonID, UI16 usCharID,boo
 
 	// cltPFriendInfo		clFriendInfo;
 	// By LEEKH 2007.10.03 - 친구정보 CharCommon으로 옮김
-/*	BEGIN_SP( "rsp_FriendInfoGet" )
-		m_odbc.SetParam( SQL_INTEGER, &(siPersonID), sizeof(siPersonID) );
-	END_SP()
-	
-	EXEC_SQL()
-
-	SI32 siGroupIndex = 0;
-	BEGIN_FETCHDATA()
-		m_odbc.GetData( &siGroupIndex );
-		if(siGroupIndex >= MAX_FRIEND_GROUP )
-			continue;
-		m_odbc.GetData( sendMsg.clInfo.clFriendInfo.szGroupName[siGroupIndex], sizeof(sendMsg.clInfo.clFriendInfo.szGroupName[siGroupIndex]) );
-	END_FETCHDATA()
-
-	SI32 siFriendIndex = 0;
-	BEGIN_NEXTRECORDSET()
-		BEGIN_FETCHDATA()
-			if(siFriendIndex >= MAX_FRIEND_NUMBER )
-				break;
-			m_odbc.GetData( &sendMsg.clInfo.clFriendInfo.siGroupID[siFriendIndex], sizeof(sendMsg.clInfo.clFriendInfo.siGroupID[siFriendIndex]) );
-			GetSimplePerson( &sendMsg.clInfo.clFriendInfo.clFriend[siFriendIndex]);
-			m_odbc.GetData( sendMsg.clInfo.clFriendInfo.szAccountID[siFriendIndex++], sizeof(sendMsg.clInfo.clFriendInfo.szAccountID[siFriendIndex++]) );
-		END_FETCHDATA()
-	END_NEXTRECORDSET()
-*/
 
 	// cltPFriendInfo		clFriendInfo;
 	BEGIN_SP( "rsp_DailyQuestGet" )
@@ -1033,60 +976,8 @@ void DBGameProtocol::PersonListInfoGet()
 	// send
 	SendPacket( (BYTE *)&sendMsg );
 
-	/* [영훈] 현재 아이템은 보여지지 않으므로 뺀다
-	index = 0;
-	int siItemPos = 0;
-	BEGIN_NEXTRECORDSET()
-		BEGIN_FETCHDATA()
-			m_odbc.GetData( &index, 0 );
-			m_odbc.GetData( &siItemPos, 0);
-			if(index >= MAX_CHAR_PER_USER || index < 0 || siItemPos >= MAX_SHAPE_ITEM || siItemPos < 0)
-				continue;
-			GetItemData( &sendMsg.personIteminfo[index][siItemPos] );
-		END_FETCHDATA()
-	END_NEXTRECORDSET()
-
-	// send
-	SendPacket( (BYTE *)&sendMsg );
-	
-	*/
 
 
-	/*cyj
-	// 받은 패킷
-	sDBRequest_PersonListInfoGet *pRecvMsg = (sDBRequest_PersonListInfoGet *)m_pPacket;
-	
-	// 보낼 패킷
-	sDBResponse_PersonListInfoGet sendMsg;
-	
-	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_PERSONLISTINFOGET;
-	sendMsg.packetHeader.usSize = sizeof( sendMsg );
-	sendMsg.usCharID = pRecvMsg->usCharID;
-	
-	// DB Query
-	BEGIN_SP( "rsp_PersonListInfoGet" )
-		m_odbc.SetParam( SQL_INTEGER, &(pRecvMsg->idnum), sizeof(pRecvMsg->idnum) );
-	END_SP()
-	
-	EXEC_SQL()
-	
-	int i = 0;
-	int index = 0;
-
-	BEGIN_FETCHDATA()
-		if( i < 3 ) {
-			m_odbc.GetData( &index, sizeof(SI32));
-			m_odbc.GetData( &(sendMsg.personInfo[index].uiKind), 0 );
-			GetSimplePerson( &sendMsg.personInfo[index].clPerson);
-			GetCharPos( &(sendMsg.personInfo[index].clPos) );
-			m_odbc.GetData( &sendMsg.siLevel[index], 0 );
-			i++;
-		}
-	END_FETCHDATA()
-	
-	// send
-	SendPacket( (char *)&sendMsg );
-	*/
 }
 
 

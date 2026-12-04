@@ -1,4 +1,4 @@
-#include "CharPartyEmoticon.h"
+﻿#include "CharPartyEmoticon.h"
 
 #include "..\..\..\..\CommonLogic\CommonLogic.h"
 #include "Graphic_Capsule.h"
@@ -31,26 +31,5 @@ void CCharPartyEmoticon::Draw( TSpr *pXSPR, SI32 XPos, SI32 YPos )
 		YPos,
 		font);		
 
-/*	if ( m_cCurrentDelayFrame++ == 0 )
-	{
-		pXSPR->PutSprT( 
-		XPos, 			
-		YPos,
-		m_cCurrentFrame
-		);		
-	}
-	else
-	{
-		if ( m_cCurrentDelayFrame == DELAYFRAME_NUM )
-		{
-			m_cCurrentDelayFrame = 0;
-			m_cCurrentFrame++;
-			if ( m_cCurrentFrame == pXSPR->clHeader.siFontNum )
-			{
-				m_cCurrentFrame = 0;
-			}
-		}
-	}
-*/
 	return;
 }

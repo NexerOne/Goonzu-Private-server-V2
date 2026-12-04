@@ -38,7 +38,6 @@
 // Common
 //-----------------------------
 #include "PersonInfo.h"
-#include "HintDlg/HintDlg.h"
 #include "Char\CharManager\CharManager.h"
 #include "Skill/Skill-Manager.h"
 
@@ -1052,16 +1051,6 @@ void CALLBACK cltNPersonStatus::NPersonStatusProc( UINT nEvent, int nControlID, 
 					if(id)
 					{
 						// 손재주는 레벨 * 2 까지만 허용한다. - 삭제
-						/*if(pclCM->CR[id]->pclCI->clIP.GetHnd() + m_siTempHnd >= pclCM->CR[id]->pclCI->clIP.GetLevel()*2)
-						{
-							TCHAR* pTitle = GetTxtFromMgr(602);
-							TCHAR* pText = GetTxtFromMgr(603);
-							((CNotifyMsgDlg *)pclclient->m_pDialog[ NOTIFYMSG_DLG ])->m_pTextStatic->SetFontColor( RGB( 255, 0, 0 ) );
-							pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-							((CNotifyMsgDlg *)pclclient->m_pDialog[ NOTIFYMSG_DLG ])->m_pTextStatic->SetFontColor( RGB( 0, 0, 0 ) );
-							return ;
-						}
-						*/
 						// Shift키를 누른상태에서 스탯 분배버튼을 누르면 10씩 증가한다.
 						if (GetKeyState(VK_SHIFT) & 0x8000)
 						{
@@ -1527,17 +1516,6 @@ void cltNPersonStatus::UpdateCharStatusInfo()
 	pclClient->pclKindInfoSet->GetNPCImageFileAndFont(siTmp, szPortrait, sizeof(szPortrait), &siPortraitFont);
 	m_pImagestatic_portrait->SetFileName(szPortrait);
 
-	/*cyj 캐릭터 Portrait  수정
-	switch(siTmp)
-	{
-	case 1:	m_pImagestatic_portrait->SetFontIndex( 0 ); break;//strcpy(strFileName, TEXT("KIND_HERO1"));	break;
-	case 2:	m_pImagestatic_portrait->SetFontIndex( 1 ); break;//strcpy(strFileName, TEXT("KIND_HEROINE1")); break;
-	//#if _DEBUG
-	case 3:	m_pImagestatic_portrait->SetFontIndex( 2 ); break;
-
-	//#endif
-	}
-	*/
 	m_pImagestatic_portrait->SetFontIndex( siPortraitFont );
 
 	SI32 id = cltCharCommon::CharUniqueInfo[CharUnique];
@@ -1879,17 +1857,6 @@ void cltNPersonStatus::UpdateCharStatusInfo()
 	// 방어력 상세 정보를 설정한다. 
 	ShowDetailArmourInfo( &pclchar->clPB );
 
-	/*
-	// 물리저항력. 
-	hwnd = GetDlgItem(hDlg, IDC_EDIT_DAMAGERESIST); 
-	sprintf(buffer, TEXT("%d"), pclCM->CR[id]->clPB.GetTotalDamageResist());
-	SetWindowText(hwnd, buffer);
-
-	// 마법 저항력. 
-	hwnd = GetDlgItem(hDlg, IDC_EDIT_MAGICRESIST); 
-	sprintf(buffer, TEXT("%d"), pclCM->CR[id]->clPB.GetTotalMagicResist());
-	SetWindowText(hwnd, buffer);
-	*/
 
 	//SI32 ButtonDlg[] = {
 	//	IDC_BUTTON_STR, 
@@ -2376,37 +2343,6 @@ SI32 cltNPersonStatus::GetTotalMinDamage(cltParametaBox* pclPB, cltItem* pclitem
 		siRetTotalMinDamage = siRetTotalMinDamage * (100 + pclPB->siGeneralDamage) / 100;
 	}
 
-	/*
-	// 전투향상술 에 의한 뎅미지 상승
-
-	SI32 itemtype = 0 ;
-	if ( pclitemlist )
-		itemtype = pclClient->pclItemManager->GetItemType(pclitemlist[activesweapon].siUnique) ;
-	SI32 skilllevel = 0 ;
-
-	switch ( itemtype )
-	{
-	case ITEMTYPE_SWORD:
-		{
-			//skilllevel = pclchar->pclCI->clCharSkill.GetTotalSkillLevel(SKILL_SWORD_INCWEAAT, 0, 0, pclitemlist);//
-		}
-		break;
-	case ITEMTYPE_GUN:
-		{
-			skilllevel = pclchar->pclCI->clCharSkill.GetTotalSkillLevel(SKILL_GUN_INCWEAAT, 0, 0, pclitemlist);
-		}
-		break;
-	}
-
-	if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-	{
-		// SJY DEBUG
-		SI32 rate = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW2,skilllevel) ;
-
-		siRetTotalMinDamage = siRetTotalMinDamage + siRetTotalMinDamage * rate / 100 ;
-
-	}
-	*/
 
 	//활성제에 의한 데미지 상승
 
@@ -2599,37 +2535,6 @@ SI32 cltNPersonStatus::GetTotalMaxDamage(cltParametaBox* pclPB, cltItem* pclitem
 		siRetTotalMaxDamage = siRetTotalMaxDamage * (100 + pclPB->siGeneralDamage) / 100;
 	}
 
-	/*
-	// 전투향상술 에 의한 뎅미지 상승
-
-	SI32 itemtype = 0 ;
-	if ( pclitemlist )
-		itemtype = pclClient->pclItemManager->GetItemType(pclitemlist[activesweapon].siUnique) ;
-	SI32 skilllevel = 0 ;
-
-	switch ( itemtype )
-	{
-	case ITEMTYPE_SWORD:
-		{
-			//skilllevel = pclchar->pclCI->clCharSkill.GetTotalSkillLevel(SKILL_SWORD_INCWEAAT, 0, 0, pclitemlist);//
-		}
-		break;
-	case ITEMTYPE_GUN:
-		{
-			skilllevel = pclchar->pclCI->clCharSkill.GetTotalSkillLevel(SKILL_GUN_INCWEAAT, 0, 0, pclitemlist);
-		}
-		break;
-	}
-
-	if ( skilllevel > 0 && skilllevel <= MAX_WEAPONSKILL_LEVEL )
-	{
-		// SJY DEBUG
-		SI32 rate = pclClient->pclSkillManager->GetWeaponSkillRate(MAX_WEAPONSKILL_POW2,skilllevel) ;
-
-		siRetTotalMaxDamage = siRetTotalMaxDamage + siRetTotalMaxDamage * rate / 100 ;
-
-	}
-	*/
 
 	//활성제에 의한 데미지 상승
 

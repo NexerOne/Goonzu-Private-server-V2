@@ -142,33 +142,3 @@ void CALLBACK NGeneralMeetingLetterDlg::CallBackDialogNGeneralMeetingLetterDlg( 
 		break;
 	}
 }
-/*
-void NGeneralMeetingLetterDlg::Show()
-{
-	m_bShow = true;
-	CDialogController::Show( true );
-}
-
-void NGeneralMeetingLetterDlg::Hide()
-{
-	m_bShow = false;
-	CDialogController::Show( false );
-}
-
-bool NGeneralMeetingLetterDlg::IsShow()
-{
-	return m_bShow;
-}
-
-void CNErrorMsgPrint::SetEditText( TCHAR* in_pTmp )
-{
-	if(m_pEdit_error_print == NULL ) return;
-	m_pEdit_error_print->SetText( in_pTmp );
-}
-
-void CNErrorMsgPrint::SetTitleCaption( TCHAR* in_pTmp )
-{
-	if( _tcslen(in_pTmp) >= 260 ) return;
-	this->SetTitle( in_pTmp );
-}
-*/

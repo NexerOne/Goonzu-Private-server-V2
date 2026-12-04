@@ -16,8 +16,6 @@
 #include "..\Interface\SoundOnOffDlg\SoundOnOffDlg.h"
 #include "../NInterface/NSoundOnOffDlg/NSoundOnOffDlg.h"
 
-#include "..\Interface\FishingDlg\FishingDlg.h"
-#include "../Interface/FarmingDlg/FarmingDlg.h"
 #include "../NInterface/NFarmingDlg/NFarmingDlg.h"
 #include "..\Interface\DrawChat\DrawChat.h"
 #include "../Interface/NotifyMsgDlg/NotifyMsgDlg.h"

@@ -256,58 +256,6 @@ void CALLBACK CNGacha2Dlg::NGacha2DlgProc( UINT nEvent, int nControlID, CControl
 			}
 		}
 		break;	
-/*	case NGACHA2_BUTTON_CHOOSESILVERKEY:
-		{
-			switch(nEvent)
-			{
-			case EVENT_BUTTON_CLICKED:
-				{
-					if( CheckHaveKey( GACHA_USE_SILVERKEY ) == true )
-					{
-						m_myGachaUseKeyKind = GACHA_USE_SILVERKEY;
-						//ChangeCurrentStepAndInit(GACHASTEP_DROPBOX);
-					}					
-
-				}
-				break;
-			}
-		}
-		break;	
-	case NGACHA_BUTTON_CHOOSEBRONZEKEY:
-		{
-			switch(nEvent)
-			{
-			case EVENT_BUTTON_CLICKED:
-				{
-					if( CheckHaveKey( GACHA_USE_BRONZEKEY ) == true )
-					{
-						m_myGachaUseKeyKind = GACHA_USE_BRONZEKEY;
-						//ChangeCurrentStepAndInit(GACHASTEP_DROPBOX);
-					}					
-
-				}
-				break;
-			}
-		}
-		break;	
-	case NGACHA_BUTTON_CHOOSEKEYPIECE:
-		{
-			switch(nEvent)
-			{
-			case EVENT_BUTTON_CLICKED:
-				{
-					if( CheckHaveKey( GACHA_USE_KEYPIECE ) == true )
-					{
-						m_myGachaUseKeyKind = GACHA_USE_KEYPIECE;
-						//ChangeCurrentStepAndInit(GACHASTEP_DROPBOX);
-					}					
-
-				}
-				break;
-			}
-		}
-		break;
-*/
 	case NGACHA2_BUTTON_STARTCHOOSENKEY:
 		{
 			switch(nEvent)
@@ -614,22 +562,6 @@ void CNGacha2Dlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 	RacccoonKeyNum[0] = m_myGachaRaccoonKeyNum  / 100;
 	RacccoonKeyNum[1] = (m_myGachaRaccoonKeyNum %100)  / 10;
 	RacccoonKeyNum[2] = m_myGachaRaccoonKeyNum %10;
-/*
-	SI32 SilverKeyNum[3];
-	SilverKeyNum[0] = m_myGachaSilverKeyNum  / 100;
-	SilverKeyNum[1] = (m_myGachaSilverKeyNum %100)  / 10;
-	SilverKeyNum[2] = m_myGachaSilverKeyNum %10;
-
-	SI32 BronzeKeyNum[3];
-	BronzeKeyNum[0] = m_myGachaBronzeKeyNum  / 100;
-	BronzeKeyNum[1] = (m_myGachaBronzeKeyNum %100)  / 10;
-	BronzeKeyNum[2] = m_myGachaBronzeKeyNum %10;
-
-	SI32 KeyPieceNum[3];
-	KeyPieceNum[0] = m_myGachaPieceNum / 100;
-	KeyPieceNum[1] = (m_myGachaPieceNum %100)  / 10;
- 	KeyPieceNum[2] = (m_myGachaPieceNum %10);
-*/
 
 	for( SI16 i = 0 ; i < 3 ; i ++)
 	{    
@@ -812,57 +744,6 @@ void CNGacha2Dlg::DrawStepKeyNeed( SI32 ScreenRX, SI32 ScreenRY )
 	}
 
 	
-	/*
-	SI32 imageType = 0 , imageIndex = 0; 
-
-	SI32 GoldKeyItemUnique = GACHA_GOLDKEY_ITEMUNIQUE;
-	SI32 SilverKeyItemUnique = GACHA_SILVERKEY_ITEMUNIQUE;
-	SI32 BronzeKeyItemUnique = GACHA_BRONZEKEY_ITEMUNIQUE;
-	SI32 KeyItemUnique = GACHA_KEYPIECE_ITEMUNIQUE;
-
-	// ¿­¼è ±×·ÁÁÜ
-	if( GoldKeyItemUnique && pclclient->pclItemManager->GetItemGImageFileIndexAndFont( GoldKeyItemUnique , &imageType, &imageIndex ) )
-	{
-		TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( imageType );
-
-		if( pSpr )
-		{
-			GP.PutSpr( pSpr ,ScreenRX + 542 + GetX() ,ScreenRY + 371 +GetY(), imageIndex);
-		}
-	}
-	// ¿­¼è ±×·ÁÁÜ
-	if( SilverKeyItemUnique && pclclient->pclItemManager->GetItemGImageFileIndexAndFont( SilverKeyItemUnique , &imageType, &imageIndex ) )
-	{
-		TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( imageType );
-
-		if( pSpr )
-		{
-			GP.PutSpr( pSpr ,ScreenRX + 562 + GetX() ,ScreenRY + 371 +GetY(), imageIndex);
-		}
-	}
-	// ¿­¼è ±×·ÁÁÜ
-	if( BronzeKeyItemUnique && pclclient->pclItemManager->GetItemGImageFileIndexAndFont( BronzeKeyItemUnique , &imageType, &imageIndex ) )
-	{
-		TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( imageType );
-
-		if( pSpr )
-		{
-			GP.PutSpr( pSpr ,ScreenRX + 582 + GetX() ,ScreenRY + 371 +GetY(), imageIndex);
-		}
-	}
-
-
-	// ¿­¼è Á¶°¢ ±×·ÁÁÜ
-	if( KeyItemUnique && pclclient->pclItemManager->GetItemGImageFileIndexAndFont( KeyItemUnique , &imageType, &imageIndex ) )
-	{
-		TSpr *pSpr = pclclient->pclGImg->GetGlobalSpr( imageType );
-
-		if( pSpr )
-		{
-			GP.PutSpr( pSpr ,ScreenRX + 676 + GetX() ,ScreenRY + 371 + GetY() , imageIndex);
-		}
-	}
-	*/
 
 }
 
@@ -1178,62 +1059,6 @@ void CNGacha2Dlg::DrawLastStepChooseKey( SI32 ScreenRX, SI32 ScreenRY )
 			DrawText( hdc, szBuffer, lstrlen(szBuffer), &rect, DT_CENTER | DT_VCENTER | DT_WORDBREAK );
 		}
 	}
-/*
-	{
-		const TCHAR * pText = pclClient->pclItemManager->GetName( GACHA_SILVERKEY_ITEMUNIQUE );
-		if( pText != NULL)
-		{
-			TCHAR szBuffer[256];
-			//TCHAR * pSrcText = GetTxtFromMgr(676);
-
-  			StringCchPrintf( szBuffer , 256 , TEXT("%s") , pText );
-
-			RECT rect = { 555 , 472 , 630 , 524 };
-			OffsetRect( &rect , GetX()  + ScreenRX , GetY() + ScreenRY );
-
-			SetTextColor(hdc, RGB(3, 28, 56));
-
-			DrawText( hdc, szBuffer, lstrlen(szBuffer), &rect, DT_CENTER | DT_VCENTER | DT_WORDBREAK );
-		}
-	}
-
-	{
-		const TCHAR * pText = pclClient->pclItemManager->GetName( GACHA_BRONZEKEY_ITEMUNIQUE );
-		if( pText != NULL)
-		{
-			TCHAR szBuffer[256];
-			//TCHAR * pSrcText = GetTxtFromMgr(676);
-
-			StringCchPrintf( szBuffer , 256 , TEXT("%s") , pText );
-
-			RECT rect = { 655 , 472 , 730 , 524 };
-			OffsetRect( &rect , GetX()  + ScreenRX , GetY() + ScreenRY );
-
-			SetTextColor(hdc, RGB(3, 28, 56));
-
-			DrawText( hdc, szBuffer, lstrlen(szBuffer), &rect, DT_CENTER | DT_VCENTER | DT_WORDBREAK );
-		}
-	}
-
-
-	{
-  		const TCHAR * pText = pclClient->pclItemManager->GetName( GACHA_KEYPIECE_ITEMUNIQUE );
-		if( pText != NULL)
-		{
-			TCHAR szBuffer[256];
-			//TCHAR * pSrcText = GetTxtFromMgr(676);
-
-  			StringCchPrintf( szBuffer , 256 , TEXT("%s") , pText );
-
-			RECT rect = { 745 , 472 , 820 , 504 };
-			OffsetRect( &rect , GetX()  + ScreenRX , GetY() + ScreenRY );
-
-			SetTextColor(hdc, RGB(3, 28, 56));
-
-			DrawText( hdc, szBuffer, lstrlen(szBuffer), &rect, DT_CENTER | DT_VCENTER | DT_WORDBREAK );
-		}
-	}
-*/
 
 	if(hOldFont)
 	{
@@ -1631,62 +1456,6 @@ void CNGacha2Dlg::DrawLastStepKeyNeed( SI32 ScreenRX , SI32 ScreenRY )
 			DrawText( hdc, szBuffer, lstrlen(szBuffer), &rect, DT_CENTER | DT_VCENTER | DT_WORDBREAK );
 		}
 	}
-/*
-	{
-		const TCHAR * pText = pclClient->pclItemManager->GetName( GACHA_SILVERKEY_ITEMUNIQUE );
-		if( pText != NULL)
-		{
-			TCHAR szBuffer[256];
-			//TCHAR * pSrcText = GetTxtFromMgr(676);
-
-			StringCchPrintf( szBuffer , 256 , TEXT("%s") , pText );
-
-			RECT rect = { 555 , 430 , 630 , 482 };
-			OffsetRect( &rect , GetX()  + ScreenRX , GetY() + ScreenRY );
-
-			SetTextColor(hdc, RGB(3, 28, 56));
-
-			DrawText( hdc, szBuffer, lstrlen(szBuffer), &rect, DT_CENTER | DT_VCENTER | DT_WORDBREAK );
-		}
-	}
-
-	{
-		const TCHAR * pText = pclClient->pclItemManager->GetName( GACHA_BRONZEKEY_ITEMUNIQUE );
-		if( pText != NULL)
-		{
-			TCHAR szBuffer[256];
-			//TCHAR * pSrcText = GetTxtFromMgr(676);
-
-			StringCchPrintf( szBuffer , 256 , TEXT("%s") , pText );
-
-			RECT rect = { 655 , 430 , 730 , 482 };
-			OffsetRect( &rect , GetX()  + ScreenRX , GetY() + ScreenRY );
-
-			SetTextColor(hdc, RGB(3, 28, 56));
-
-			DrawText( hdc, szBuffer, lstrlen(szBuffer), &rect, DT_CENTER | DT_VCENTER | DT_WORDBREAK );
-		}
-	}
-	
-
-	{
-   		const TCHAR * pText = pclClient->pclItemManager->GetName( GACHA_KEYPIECE_ITEMUNIQUE );
-		if( pText != NULL)
-		{
-			TCHAR szBuffer[256];
-			//TCHAR * pSrcText = GetTxtFromMgr(676);
-
- 			StringCchPrintf( szBuffer , 256 , TEXT("%s") , pText );
-
-			RECT rect = { 745 , 430 , 820 , 482 };
-			OffsetRect( &rect , GetX()  + ScreenRX , GetY() + ScreenRY );
-
-			SetTextColor(hdc, RGB(3, 28, 56));
-
-			DrawText( hdc, szBuffer, lstrlen(szBuffer), &rect, DT_CENTER | DT_VCENTER | DT_WORDBREAK );
-		}
-	}
-*/
 
 	if(hOldFont)
 	{
@@ -1795,25 +1564,6 @@ void CNGacha2Dlg::InitStepChooseKey()
 		m_InterfaceFactory.GetButton(NGACHA2_BUTTON_CHOOSERACCOONKEY)->Enable(true);
 	else 
 		m_InterfaceFactory.GetButton(NGACHA2_BUTTON_CHOOSERACCOONKEY)->Enable(false);
-/*	
-	if( bHaveSilverKey == true )
-		m_InterfaceFactory.GetButton(NGACHA_BUTTON_CHOOSESILVERKEY)->Enable(true);
-	else 
-		m_InterfaceFactory.GetButton(NGACHA_BUTTON_CHOOSESILVERKEY)->Enable(false);
-	
-	if( bHaveBronzeKey == true )
-		m_InterfaceFactory.GetButton(NGACHA_BUTTON_CHOOSEBRONZEKEY)->Enable(true);
-	else 
-		m_InterfaceFactory.GetButton(NGACHA_BUTTON_CHOOSEBRONZEKEY)->Enable(false);
-	
-	if( bHaveKeyPiece == true )
-		m_InterfaceFactory.GetButton(NGACHA_BUTTON_CHOOSEKEYPIECE)->Enable(true);
-	else 
-		m_InterfaceFactory.GetButton(NGACHA_BUTTON_CHOOSEKEYPIECE)->Enable(false);
-
-	if( bHaveGoldKey == false && bHaveSilverKey == false && bHaveBronzeKey == false && bHaveKeyPiece == false )
-
-*/
 	if( bHaveRaccoonKey == false )
 	{
 		ChangeCurrentStepAndInit( GACHA2STEP_KEYNEED );
@@ -1960,20 +1710,6 @@ bool CNGacha2Dlg::CheckHaveKey( SI32 GachaUseKeyKind )
 	{
 		KeyItemUnique = GACHA2_RACCOONKEY_ITEMUNIQUE;
 	}
-/*	else if( GachaUseKeyKind == GACHA_USE_SILVERKEY )
-	{
-		KeyItemUnique = GACHA_SILVERKEY_ITEMUNIQUE;
-	}
-	else if( GachaUseKeyKind == GACHA_USE_BRONZEKEY )
-	{
-		KeyItemUnique = GACHA_BRONZEKEY_ITEMUNIQUE;
-	}
-	else if( GachaUseKeyKind == GACHA_USE_KEYPIECE )
-	{
-		KeyItemUnique = GACHA_KEYPIECE_ITEMUNIQUE;
-		KeyNeedNum = 10;
-	}
-*/
 	else 
 	{
 		return false;
@@ -2003,18 +1739,6 @@ bool CNGacha2Dlg::CheckHaveKey( SI32 GachaUseKeyKind )
 
 bool CNGacha2Dlg::CheckHaveKeyPiece()
 {
-/*	m_myGachaPieceNum =	pclClient->pclCM->CR[1]->pclCI->clCharItem.GetItemNum( GACHA_KEYPIECE_ITEMUNIQUE );
-	
-	// ¿­¼è Á¶°¢ÀÌ ¸ðÀÚ¸£´Ù¸é..
-	if( m_myGachaPieceNum < GACHA_KEYPIECE_NEED_NUM )
-	{
-		return false;
-	}
-	else
-	{
-		return true;
-	}
-*/
 	return false;
 }
 
@@ -2052,37 +1776,4 @@ void CNGacha2Dlg::SetGachaGetProductAndCount( cltItem * pclItem , UI16 GachaCnt 
 void CNGacha2Dlg::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, SI16 DataLen )
 {
 
-	/*
-	switch(MsgIndex)
-	{
-	case 0:
-		{
-			if(RetValue)
-			{
-				m_bUseCashKey = false;
-				ChangeCurrentStepAndInit(GACHASTEP_DROPBOX);
-			}
-			else
-			{
-				ChangeCurrentStepAndInit(GACHASTEP_KEYNEED);
-			}
-		}
-		break;
-	case 1:
-		{
-			if(RetValue)
-			{
-				m_bUseCashKey = true;
-				ChangeCurrentStepAndInit(GACHASTEP_DROPBOX);
-			}
-			else
-			{
-				ChangeCurrentStepAndInit(GACHASTEP_KEYNEED);
-			}
-		}
-		break;
-	default:
-		break;
-	}
-*/
 }

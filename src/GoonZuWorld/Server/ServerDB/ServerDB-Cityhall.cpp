@@ -1,4 +1,4 @@
-//---------------------------------
+﻿//---------------------------------
 // 2003/8/12 김태곤
 //---------------------------------
 
@@ -699,19 +699,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GETRESIDENTLIST(sPacketHeader* pPacket)
 	cltMsg clNormalMsg( GAMEMSG_RESPONSE_RESIDENTLIST, sendMsg.GetTotalSize(), (BYTE*)&sendMsg );
 	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clNormalMsg);
 
-/*	
-	sDBResponse_GetResidentList* pclMsg = (sDBResponse_GetResidentList *)pPacket;
-
-	if(pclMsg->siResult == 0)
-	{
-		return ;
-	}
-
-	for( int i = 0; i < MAX_RESIDENT_NUMBER; ++i ) {
-
-		((cltCityHall *)(pclCityHallManager->pclStruct[ pclMsg->siVillageUnique ]))->SetResident( i, &pclMsg->clResident[ i ] );
-	}
-*/
 	
 }
 

@@ -350,21 +350,6 @@ bool CAStarListMgr::FindNextPath( bool bNotUseAStar, int siStartXIndex, int siSt
 		//GetNextPathNotFoundEndPos( siStartXIndex, siStartYIndex, &pNextPos[0].siX, &pNextPos[0].siY );
 		GetNextPathNotFoundEndPos( siStartXIndex, siStartYIndex, pNextPos, psiRetNum );
 
-		/*
-		int OffsetX = siStartXIndex - m_siEndXIndex;
-		int OffsetY = siStartYIndex - m_siEndYIndex;
-		siOriHeuristic = sqrt( (float)( OffsetX*OffsetX + OffsetY*OffsetY ) );
-		OffsetX = (pNextPos[0].siX) - m_siEndXIndex;
-		OffsetY = (pNextPos[0].siY) - m_siEndYIndex;
-		siNewHeuristic = sqrt( (float)( OffsetX*OffsetX + OffsetY*OffsetY ) );
-
-		if ( siOriHeuristic <= siNewHeuristic )
-		{
-		pNextPos[0].siX = siStartXIndex;
-		pNextPos[0].siY = siStartYIndex;
-		*psiRetNum = 1;
-		}
-		*/
 
 
 
@@ -404,16 +389,6 @@ void CAStarListMgr::GetNextPathNotFoundEndPos( int siStartXIndex, int siStartYIn
 		}
 		else if ( SmallestHeuristic == pClosedFirst->GetHeuristic() )
 		{
-			/*
-			OffsetX = siStartXIndex - pClosedFirst->GetTileXIndex();
-			OffsetY = siStartYIndex - pClosedFirst->GetTileYIndex();
-			// 현재 서있는 지점에서의 Heuristic
-			if ( SmallestHeuristic > sqrt( (float)OffsetX*OffsetX+OffsetY*OffsetY ) )
-			{
-			SmallestHeuristic = pClosedFirst->GetHeuristic();
-			pTemp = pClosedFirst;
-			}
-			*/
 			if ( pTemp && pClosedFirst->GetGoal() < pTemp->GetGoal() )
 			{
 				SmallestHeuristic = pClosedFirst->GetHeuristic();
@@ -576,17 +551,6 @@ void CAStarListMgr::GetNextPath( CAStarNode *pNode, int siStartXIndex, int siSta
 		else
 		{
 			//m_pPathList[ m_siPathListNum ++ ] = pParentBest;
-			/*
-			pNextPos[ m_siPathListNum ].siX = pParentBest->GetTileXIndex();
-			pNextPos[ m_siPathListNum ].siY = pParentBest->GetTileYIndex();
-
-			m_siPathListNum++;
-
-			if ( m_siPathListNum == 10 )
-			{
-			break;
-			}
-			*/			
 
 			++m_siPathListNum;
 
@@ -657,40 +621,6 @@ void CAStarListMgr::GetNextPath( CAStarNode *pNode, int siStartXIndex, int siSta
 		}
 	}
 
-	/*
-	if (m_siPathListNum == NULL )
-	{
-	pNextPos[0].siX = siStartXIndex;
-	pNextPos[0].siY = siStartYIndex;
-	*psiRetNum = 1;
-
-	return;
-	}
-	else
-	{
-	if ( m_siPathListNum < *psiRetNum )
-	{
-	for ( int i = 0; i < m_siPathListNum; ++i )
-	{
-	pNextPos[ i ].siX = m_pPathList[ i ]->GetTileXIndex();
-	pNextPos[ i ].siY = m_pPathList[ i ]->GetTileYIndex();
-	}
-	*psiRetNum = m_siPathListNum;
-
-	return;
-	}
-	else
-	{
-	for ( int i = 0; i < *psiRetNum; ++i )
-	{
-	pNextPos[ i ].siX = m_pPathList[ i ]->GetTileXIndex();
-	pNextPos[ i ].siY = m_pPathList[ i ]->GetTileYIndex();
-	}
-
-	return;
-	}
-	}
-	*/
 
 	return;
 }

@@ -1,4 +1,4 @@
-//---------------------------------
+﻿//---------------------------------
 // 2003/5/17 김태곤
 //---------------------------------
 
@@ -2917,24 +2917,6 @@ public:
 
 public:
 
-	/*
-	void Set(SI32 year, SI32 month, SI32 day, SI32 hour, SI32 minute);
-	void Set(const cltDate* pdate);
-	
-	BOOL Increase
-	Time(bool* pbdaychangedswitch, bool bforcetimeswitch);
-	BOOL GetDateText(TCHAR* buffer);		// 시간을 문자열로 만든다. 
-	void AddMonth(SI32 month);			// 달을 더한다. 
-	SI32 GetDateVary();					// 날짜 변수를 구한다. (SI32 변수 하나로 날짜를 모두 뭉뚱그린다) 
-	SI32 GetHourVary();					// 시간 변수를 구한다. 
-	void MakeFullDateFromDateVary(SI32 datevary);		// DateVary를 가지고 완전 날짜 정보를 조합한다. 
-	
-	BOOL IsLaterDayThan( cltDate* pclDate );
-	BOOL IsLaterMonthThan( cltDate* pclDate );
-
-	void DiffDate( cltDate *pCurrentDate, cltDate *pOldDate );
-	SI32 GetDay();
-	*/
 
 	void Set(SI32 year, SI32 month, SI32 day, SI32 hour, SI32 minute)
 	{

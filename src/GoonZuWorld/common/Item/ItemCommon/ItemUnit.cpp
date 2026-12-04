@@ -292,16 +292,6 @@ bool cltItemOptionInfo::GetText(TCHAR* ptext, SI16 txtSize)
 				StringCchCat(ptext, txtSize,  temp);
 			}
 			break;
-		/*cyj 반지제작술 삭제
-		case SCROLL_UNIQUE_FUNCTION_MAKESKILLUPRING:
-			{
-				TCHAR* pText = GetTxtFromMgr(706);
-				rate = para / 10;
-				sprintf(temp, pText, rate);
-				StringCchCat(ptext, txtSize,  temp);
-			}
-			break;
-		*/
 		case SCROLL_UNIQUE_FUNCTION_UPMAXDURABILITY:
 			{
 				TCHAR* pText = GetTxtFromMgr(707);
@@ -534,75 +524,6 @@ cltItem::cltItem(SI32 siunique, SI32 siUseDate, cltItemBag* pcldata)
 
 
 //cyj  내구 생성자
-/*
-cltItem::cltItem(SI32 siunique, cltItemWeapon* pcldata)
-{
-	ZeroMemory(this, sizeof(cltItem));
-
-	siItemNum = 1;		// 최소한 한개는 있다. 
-
-	siUnique = siunique;
-
-	clItemWeapon.Set(pcldata);
-}
-
-cltItem::cltItem(SI32 siunique, cltItemArmour* pcldata)
-{
-	ZeroMemory(this, sizeof(cltItem));
-
-	siItemNum = 1;		// 최소한 한개는 있다. 
-
-	siUnique = siunique;
-
-	clItemArmour.Set(pcldata);
-}
-
-
-cltItem::cltItem(SI32 siunique, cltItemRing* pcldata)
-{
-	ZeroMemory(this, sizeof(cltItem));
-
-	siItemNum = 1;		// 최소한 한개는 있다. 
-
-	siUnique = siunique;
-
-	clItemRing.Set(pcldata);
-}
-
-cltItem::cltItem(SI32 siunique, cltItemNeck* pcldata)
-{
-	ZeroMemory(this, sizeof(cltItem));
-
-	siItemNum = 1;		// 최소한 한개는 있다. 
-
-	siUnique = siunique;
-
-	clItemNeck.Set(pcldata);
-}
-
-cltItem::cltItem(SI32 siunique, cltItemShoes* pcldata)
-{
-	ZeroMemory(this, sizeof(cltItem));
-
-	siItemNum = 1;		// 최소한 한개는 있다. 
-
-	siUnique = siunique;
-
-	clItemShoes.Set(pcldata);
-}
-//cyj  내구 생성자 여기까지
-
-cltItem::cltItem(SI32 siunique, cltItemTool* pcldata)
-{
-	ZeroMemory(this, sizeof(cltItem));
-
-	siItemNum = 1;		// 최소한 한개는 있다. 
-
-	siUnique = siunique;
-
-	clItemTool.Set(pcldata);
-}
-*/
 
 cltItem::cltItem(SI32 siunique, cltItemBag* pcldata)
 {
@@ -1434,24 +1355,6 @@ SI32 cltItem::GetAddMagicalDamage(cltItemManagerCommon* pclItemManager , SI32* C
 	SI32 temNum = 0;
 
 // 기본적으로 마법 뎀쥐를 올려주는 마법 무구는 없다.
-/*
-	switch(type)
-	{
-	case ITEMTYPE_SWORD:
-	case ITEMTYPE_SPEAR:
-	case ITEMTYPE_AXE:
-	case ITEMTYPE_STAFF:
-	case ITEMTYPE_BOW:
-	case ITEMTYPE_GUN:
-	case ITEMTYPE_CANNON:
-	case ITEMTYPE_TORPEDO:
-	case ITEMTYPE_RING:
-		temNum += clItemWeapon.uiMaxDamage;
-		break;
-	default:
-		break;
-	}
-*/
 	// 슬롯을 검사하여 결정체의 능력을 더해준다.
 	if(siUseCrystalNum>0)
 	{
@@ -1635,30 +1538,6 @@ SI32 cltItem::GetMagicalAC(cltItemManagerCommon* pclItemManager , SI32* CrystalP
 	//KHY - 0227 - 결정체 (크리스탈) 제조 추가.
 	SI32 temNum = 0;
 // 마법 방어력을 가지고 있는 방어구는 없다.
-/*
-	switch(type)
-	{
-		case ITEMTYPE_HELMET:
-		case ITEMTYPE_BELT:
-		case ITEMTYPE_ARMOUR:
-			temNum += clItemArmour.uiAC;
-			break;
-
-		case ITEMTYPE_BAG:	
-			temNum += clItemBag.uiAC;
-			break;
-
-		case ITEMTYPE_MANTLE:	
-			temNum += clItemMantle.uiAC;
-			break;
-
-		case ITEMTYPE_SHOES:
-			temNum += clItemShoes.uiAC;
-			break;
-		default:
-			break;
-	}
-*/
 	// 슬롯을 검사하여 결정체의 능력을 더해준다.
 	if(siUseCrystalNum>0)
 	{
@@ -2356,19 +2235,6 @@ SI32 cltItem::GetUpgradeSkillLevel(cltItemManagerCommon* pclItemManager, SI32 sk
 			}
 			break;
 		// 모자하고, 의복 추가 될때는 함수로 만들자.  - 지금은 졸리다.
-		/*
-		case ITEMTYPE_AVATAR_HAT:		
-			{
-				if(skillunique == pclItemManager->pclItemInfo[ref]->siUpgradeSkillUnique)
-					temNum += clItemAvatarHat.uiSkillUp;
-			}
-		case ITEMTYPE_AVATAR_DRESS:
-			{
-				if(skillunique == pclItemManager->pclItemInfo[ref]->siUpgradeSkillUnique)
-					temNum += clItemAvatarDress.uiSkillUp;
-			}
-			break;
-		*/
 		}
 
 		return temNum;		
@@ -2592,31 +2458,6 @@ bool cltItem::GetDecreaseCrystalDurabilityPer(cltItemManagerCommon* pclItemManag
 	{
 		return true; // 걍 다 보낸다.
 	
-		/*
-		// 해당 아이템의 모든 결정체 내구도를 감소시킨다.
-		for(int i = 0; i <MAX_CRYSTAL_NUM ; i++ )
-		{		
-			if(cltItemCrytal[i].GetCrystalType() != 0)
-			{
-				SI16 canDurPer = cltItemCrytal[i].GetDurability()%300; // 300 = 1% 이다.
-				SI16 nowDurPer = (cltItemCrytal[i].GetDurability()*100)/30000; // 현재 내구도 %.
-								
-				if(nowDurPer == 100)
-				{
-					return false; // 100% 일때는 보내지 않는다.
-				}
-				else if((cltItemCrytal[i].GetDurability() > 29989) && (cltItemCrytal[i].GetDurability() < 30000))
-				{
-					return true; // 99% 로 변하는 것만 예외로 처리한다. - 1번만 보내게 하려구.(어치피 5분에 한번꼴로 들어온다)				
-				}
-				else if(canDurPer == 0) // 1% 단위로 바뀌었다면.				
-				{
-					return true; // 하나라도 변했다면, 어차피 해당 아이템의 전체 정보를 보내야한다.
-				}
-				
-			}
-		}
-		*/
 	}
 	return reVal;
 }

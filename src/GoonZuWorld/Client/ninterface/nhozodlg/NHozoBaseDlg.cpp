@@ -31,7 +31,6 @@
 // Common
 //-----------------------------
 #include "../common/PersonInfo.h"
-#include "../common/HintDlg/HintDlg.h"
 #include "../common/Char/CharManager/CharManager.h"
 
 //-----------------------------
@@ -786,40 +785,6 @@ void CNHozoBaseDlg::SetHozoDlg(CMinisterBase *pMini,SI32 residentnum,SI32 maxsho
 
 void CNHozoBaseDlg::ShowChangedNameList(SI32 page , ChangedNameChar changednamechar [])
 {
-/*	if ( page <= 0 ) return ;
-	if ( !m_pNHozoChangedNameDlg->IsShow() ) return ;
-
-	m_pNHozoChangedNameDlg->SetPage(page);
-
-	TCHAR buffer[256] = TEXT("") ;
-	TCHAR* pText = GetTxtFromMgr(2084);
-	StringCchPrintf(buffer, 256, pText,page) ;
-
-	m_pNHozoChangedNameDlg->m_pEdit->SetText(buffer);
-
-	m_pNHozoChangedNameDlg->m_pList->Clear();
-
-	SI32 listindex = 0 ;
-
-	for ( int i = 0 ; i < MAX_HOZO_CHANGEDNAME_LIST ; i ++ )
-	{
-		if ( changednamechar[i].siDate <= 0 ) continue ;
-
-		cltDate cldate;
-		cldate.MakeFullDateFromDateVary(changednamechar[i].siDate);
-		if(cldate.GetDateText(buffer) == false) continue;
-
-		stListBoxItemData Data;
-		Data.Set(0,  buffer);
-		Data.Set(1,  changednamechar[i].szOldName);
-		Data.Set(2,  changednamechar[i].szNewName);
-	
-		m_pNHozoChangedNameDlg->m_pList->AddItem(&Data);
-		
-		listindex ++ ;
-	}
-	m_pNHozoChangedNameDlg->m_pList->Refresh();
-*/
 }
 
 void CNHozoBaseDlg::EnableButton(CButton* pButton, BOOL Flag)

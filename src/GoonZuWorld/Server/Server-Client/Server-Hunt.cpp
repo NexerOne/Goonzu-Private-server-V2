@@ -447,54 +447,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HUNTMONSTEROUT(cltMsg* pclMsg, SI32 id)
 	sDBRequest_HuntStorageMonsterOut clMsg ( FromPersonID, id, pclinfo->siFromHuntStorageItemIndex, EmptyIndex, pclinfo->siVillageUnique, pclinfo->siItemUnique, pclinfo->siItemNum );
 	pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
 
-	/*
-	SI32 i = PERSONITEM_INV0;
-	for ( ; i < MAX_ITEM_PER_PERSON; ++i )
-	{
-		if ( pclCM->CR[id]->pclCI->clCharItem.clItem[ i ].siUnique == pclinfo->siItemUnique )
-		{
-			break;
-		}
-		else
-		{
-			if ( pclCM->CR[id]->pclCI->clCharItem.clItem[ i ].siUnique == 0 && EmptyIndex < 0 )
-			{
-				EmptyIndex = i;
-			}
-		}
-	}
-
-
-	// ItemUnique 값이 같은 아이템이 창고에 존재하는 경우
-	// i 값은 같은 아이템이 존재하는 창고에 아이템 위치
-	if ( i < MAX_ITEM_PER_PERSON )
-	{
-		// 아이템 개수가 중복 개수를 초과할 시에는 강제 조정 ( 최대 개수에 맞게 )
-		if ( pclinfo->siItemNum + pclCM->CR[id]->pclCI->clCharItem.clItem[ i ].siItemNum > MAX_ITEM_PILE_NUMBER )
-		{
-			pclinfo->siItemNum = MAX_ITEM_PILE_NUMBER - pclCM->CR[id]->pclCI->clCharItem.clItem[ i ].siItemNum;
-
-			if ( pclinfo->siItemNum < 1 )
-			{
-				return;
-			}
-		}
-		
-		sDBRequest_HuntStorageMonsterOut clMsg ( FromPersonID, id, pclinfo->siFromHuntStorageItemIndex, i, pclinfo->siVillageUnique, pclinfo->siItemUnique, pclinfo->siItemNum );
-		pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-	}
-	// 같은 아이템은 창고에 없고, 넣을 빈 공간은 있음.
-	// EmptyIndex 값은 창고 빈 공간 위치.
-	else if ( EmptyIndex > -1 )		
-	{
-		sDBRequest_HuntStorageMonsterOut clMsg ( FromPersonID, id, pclinfo->siFromHuntStorageItemIndex, EmptyIndex, pclinfo->siVillageUnique, pclinfo->siItemUnique, pclinfo->siItemNum );
-		pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-	}
-	else							// 같은 아이템은 창고에 없고, 넣을 빈 공간도 없는 경우
-	{
-		return;
-	}
-	*/
 
 	return;
 }

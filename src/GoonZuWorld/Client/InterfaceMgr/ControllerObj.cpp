@@ -191,17 +191,6 @@ void CControllerObj::Draw( SI16 BaseXPos, SI16 BaseYPos )
 		return;
 	}
 
-	/*
-	// 배경 이미지 로딩
-	if ( GetBKImg()->Image == NULL && GetFileName() != NULL )
-	{
-		if( ! LoadBKImg() )
-		{
-			// 배경 없으면 안 그려주면 그만임으로, return 코드는 주석처리함 (ex : Static Controller )
-			//return;
-		}
-	}
-	*/
 
 	DrawController( BaseXPos, BaseYPos );
 }
@@ -339,73 +328,7 @@ bool CControllerObj::MouseMove( SI16 XPos, SI16 YPos, SI16 PreXPos, SI16 PreYPos
 	return false;
 }
 
-/*
-void CControllerObj::SetBKImg( TCHAR *FileName )
-{
-	// NULL 또는 < 1 인 경우는 배경이 RGB 단색으로 되어 있을 수 있음으로...
-	if ( FileName == NULL || _tcslen( FileName ) < 1 )
-	{
-		TMemSet( m_strFileName, 0, MAX_PATH );
-		return;
-	}
-	else
-	{
-		_tcscpy( m_strFileName, FileName );
-	}
 
-	return;
-}
-*/
-
-/*
-bool CControllerObj::LoadBKImg()
-{
-	// NULL 또는 < 1 인 경우는 배경이 RGB 단색으로 되어 있을 수 있음으로...
-	if ( GetFileName() == NULL || _tcslen( GetFileName() ) < 1 )
-	{
-		return false;
-	}
-	else
-	{
-		// 배경 이미지 로드되어 있다면.. 로드 할 필요 없음으로...
-		if ( GetBKImg()->Image == NULL )
-		{	
-			if ( GP.LoadSpr( GetFileName(), GetBKImg() ) == FALSE )
-			{
-				return false;
-			}
-		}
-
-		return true;
-	}
-
-	return false;
-}
-
-bool CControllerObj::LoadCaretImg( TCHAR *FileName )
-{
-	// NULL 또는 < 1 인 경우는 배경이 RGB 단색으로 되어 있을 수 있음으로...
-	if ( FileName == NULL || _tcslen( FileName ) < 1 )
-	{
-		return false;
-	}
-	else
-	{
-		// 배경 이미지 로드되어 있다면.. 로드 할 필요 없음으로...
-		if ( GetCaretImg()->Image == NULL )
-		{	
-			if ( GP.LoadSpr( FileName, GetCaretImg() ) == FALSE )
-			{
-				return false;
-			}
-		}
-
-		return true;
-	}
-
-	return false;
-}
-*/
 
 void CControllerObj::MoveControl( SI16 XPos, SI16 YPos )
 {

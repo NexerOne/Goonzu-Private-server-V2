@@ -434,16 +434,6 @@ void CBlackWarManager::Action()
 						cltCharServer* pclchar = (cltCharServer*)pclClient->pclCM->CR[id];
 						pclchar->siCharMode = CHARMODE_BLACKWAR;
 
-					/*	SI32 villageunique = pclClient->pclVillageManager->FindRandVillage();	// 공격할 마을  
-						if(villageunique)
-						{
-							pclchar->siCharMode			= CHARMODE_BLACKWAR;
-							pclchar->siCharModePara1	= 1;
-						}
-						else
-						{
-							pclchar->siCharMode = CHARMODE_BLACKWAR;
-						}*/
 					}
 				}
 
@@ -701,18 +691,6 @@ void CBlackWarManager::Action()
 			}
 		}
 
-		/*	// 대장이 죽으면 전쟁에서 이긴다.
-		if( true == m_bDieBossSwitch )
-		{
-		if(cmd != BLACKWAR_CMD_LOSE)
-		{
-		BlackWarReward();
-
-		cmd = BLACKWAR_CMD_WIN;
-		WarEnd();
-		}
-		}
-		*/
 		//---------------------------------
 		// 전쟁 승패 여부를 기록한다. 
 		//---------------------------------

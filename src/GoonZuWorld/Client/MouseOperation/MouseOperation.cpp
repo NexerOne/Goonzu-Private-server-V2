@@ -1155,78 +1155,6 @@ BOOL cltClient::GameOverHead()
 		}
 	}
 
-	/*	{
-	SI32 id = 1;
-	if(pclCM->IsAlive(1) == TRUE)
-	{
-	switch(HouseUnitData.si16Msg)
-	{
-	// 인벤에서 창고로 아이템을 넣는다. 
-	case HOUSEUNIT_INPUT_USERINVENTORY_TO_WAREHOUSE:
-	{
-	cltMsg clMsg(GAMEMSG_REQUEST_MOVEITEMINVTOSTG,  
-	sizeof(stHouseUnitData), (BYTE*)&HouseUnitData);
-
-	SendMsgToServer((sPacketHeader*)&clMsg);
-	}
-	break;
-	case HOUSEUNIT_OUTPUT_USERINVENTORY_FROM_WAREHOUSE:
-	{
-	cltMsg clMsg(GAMEMSG_REQUEST_MOVEITEMSTGTOINV, 
-	sizeof(stHouseUnitData), (BYTE*)&HouseUnitData);
-
-	SendMsgToServer((sPacketHeader*)&clMsg);
-	}
-	break;
-	// 아이템을 생산한다. 
-	case HOUSEUNIT_WAREHOUSE_MAKEITEM:
-	{
-	cltGameMsgRequest_MakeItemInStg clInfo(HouseUnitData.si32lParam1, 
-	HouseUnitData.si32lParam2, 
-	HouseUnitData.si32VillageUnique, 
-	HouseUnitData.si32HouseUnitSlot);
-
-	cltMsg clMsg(GAMEMSG_REQUEST_MAKEITEM,
-	sizeof(clInfo), (BYTE*)&clInfo);
-
-	SendMsgToServer((sPacketHeader*)&clMsg);
-
-	}
-	break;
-
-	// 계약 연장. 
-	case HOUSEUNIT_RETAL_EXTENSION:
-	{
-	// 필요 자격 조건을 충족시키고 있는지 확인한다. 
-	if(pclCM->CR[id]->pclCI->clIP.GetLevel() < LEVELLIMIT_USE_HOUSE)
-	{
-	PushEffect(GetUniqueFromHash(TEXT("SOUND_EFFECT_FAILURE")), 0, 0);
-	TCHAR* pTitle = GetTxtFromMgr(1050);
-	TCHAR* pText = GetTxtFromMgr(1051);
-
-
-	m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText, LEVELLIMIT_USE_HOUSE);
-	break;
-	}
-
-	// 게임서버로 계약 연장 요청을 보낸다. 
-	cltGameMsgRequest_ExtendContract clinfo(HouseUnitData.si32VillageUnique, REALESTATE_TYPE_HOUSE, HouseUnitData.si32HouseUnitSlot, &HouseUnitData.clContract);
-
-	cltMsg clMsg(GAMEMSG_REQUEST_EXTENDCONTRACT,
-	sizeof(clinfo), (BYTE*)&clinfo);
-
-	SendMsgToServer((sPacketHeader*)&clMsg);
-
-	}
-	break;
-
-	default:
-	MsgBox(TEXT("fds98n"), TEXT("vcu3:%d"), HouseUnitData.si16Msg);
-	}
-
-	}
-
-	}*/
 
 	//--------------------------------
 	// NPC Trade
@@ -2723,16 +2651,6 @@ BOOL cltClient::GameOverHead()
 					//-----------------------------------------------------
 					// 대상물의 내구도가 최소값이상이어야 한다. 
 					//-----------------------------------------------------
-					/*						if((SI32)clitem.clItemCommon.clCommonInfo.uiDurability <= pcliteminfo->siScrollDecDuration)
-					{
-					PushEffect(EFFECT_FAILURE, 0, 0);
-					TCHAR* pTitle = GetTxtFromMgr(1052);
-					TCHAR* pText = GetTxtFromMgr(1055);
-
-
-					m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-					break;
-					}*/
 
 
 
@@ -3680,16 +3598,6 @@ bool cltClient::OperateAutoRightOrder()
 			{ 
 				if ( g_SoundOnOffDlg.m_bRightMouseMentAllow )
 				{   
-					/*
-					if ( m_pDialog[ NRIGHTMOUSEMENU_DLG ] == NULL )
-					{
-						CreateInterface( NRIGHTMOUSEMENU_DLG  );
-					}
-
-					if ( m_pDialog[ NRIGHTMOUSEMENU_DLG ] )
-					{
-						((CNRightMouseMenuDlg *)m_pDialog[ NRIGHTMOUSEMENU_DLG ])->Set( id, pclCM->CR[id]->GetCharUnique(),GameMouseX-10, GameMouseY-40, pclCM->CR[id]->bPersonalShopSwitch?1:0 );
-					}*/				
 
 					if( pclUnderMouseObject->GetUnderUserCnt() > 1 )
 					{
@@ -4457,23 +4365,6 @@ bool cltClient::OperateAutoLeftOrder()
 			}
 
 			
-			/*   // 장영실은 이제 초보 제조 퀘스트 npc 이다
-			// 장영실이면, 
-			else if(pclCM->CR[id]->GetKind() == KIND_JANGYOUNGSIL)
-			{
-				if ( g_SoundOnOffDlg.m_bFullScreenMode )
-				{
-					if(( m_pDialog[ NNPCREPAIR_DLG  ])==NULL)
-					{
-						CreateInterface( NNPCREPAIR_DLG );
-						((NcltNPCRepairManager*)m_pDialog[ NNPCREPAIR_DLG  ])->Create(pclCM->CR[id]->CharUnique);
-					}
-					else
-					{
-						((NcltNPCRepairManager*)m_pDialog[ NNPCREPAIR_DLG  ])->DeleteDialog();
-					}
-				}
-			}*/
 			// 무수리면, 
 			else if(pclCM->CR[id]->GetKind() == pclClient->GetUniqueFromHash(TEXT("KIND_WAITINGWOMAN")))
 			{
@@ -4622,18 +4513,6 @@ bool cltClient::OperateAutoLeftOrder()
 				}
 
 				// 레벨 10이상부터
-				/*if( pclClient->pclCM->CR[1]->pclCI->clIP.GetLevel() <= 9)
-				{
-					TCHAR* pTitle = GetTxtFromMgr(5598);
-					TCHAR* pText = GetTxtFromMgr(5599);
-					TCHAR buf[256];
-
-					StringCchPrintf(buf, 256, pText, 10);
-
-					m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, buf );
-
-					return false;
-				}*/
 
 				if ( !g_SoundOnOffDlg.m_bFullScreenMode )
 				{
@@ -5001,17 +4880,6 @@ bool cltClient::OperateAutoLeftOrder()
 						pclCM->CR[id]->GetKind() == pclClient->GetUniqueFromHash( TEXT("KIND_BONGSUNI")) || pclCM->CR[id]->GetKind() == pclClient->GetUniqueFromHash( TEXT("KIND_JANGYOUNGSIL")) ) 
 					{
 						// 10이상부터 가능한 퀘스트로 한다
-						/*if(pclCM->CR[1]->pclCI->clIP.GetLevel() <= 9 )
-						{
-							TCHAR* pTitle = GetTxtFromMgr(5598);
-							TCHAR* pText = GetTxtFromMgr(5599);
-							TCHAR buf[256];
-
-							StringCchPrintf(buf, 256, pText, 10);
-
-							m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, buf );
-							return false;
-						}*/
 
 						if( ((cltNQuestDlg *)m_pDialog[ NQUEST_DLG ])->IsShow() )
 							((cltNQuestDlg *)m_pDialog[ NQUEST_DLG ])->Hide();

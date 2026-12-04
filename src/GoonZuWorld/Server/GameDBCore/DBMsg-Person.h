@@ -4050,25 +4050,6 @@ public:
 	}
 };
 //KHY - 0906 -해당계정의 해당이벤트 타입에 따른 쿠폰을 발급여부를 요청한다.
-/*
-class sDBRequest_GetEventCouponInfo
-{
-public:
-	sPacketHeader packetHeader;
-
-	SI32 siPersonID;
-	SI32 siEventType;
-
-	sDBRequest_GetEventCouponInfo( SI32 personid, SI32 evettype)
-	{
-		packetHeader.usSize = sizeof(sDBRequest_GetEventCouponInfo );
-		packetHeader.usCmd = DBMSG_REQUEST_GETEVENTCOUPONINFO;
-
-		siPersonID = personid;
-		siEventType = evettype;
-	}
-};
-*/
 class sDBResponse_GetEventCouponInfo
 {
 public:

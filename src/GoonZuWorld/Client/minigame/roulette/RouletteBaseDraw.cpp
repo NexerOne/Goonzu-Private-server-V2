@@ -1,4 +1,4 @@
-#include "../Client/Client.h"
+﻿#include "../Client/Client.h"
 #include "../CommonLogic/CommonLogic.h"
 #include "../Client/MiniGame\MiniGameManager.h"
 #include "../Client/MiniGame/Roulette/RouletteLogic.h"
@@ -114,16 +114,6 @@ void CRouletteBase::DrawCpuSelect(SI32 dlgx, SI32 dlgy)
 
 		}
 
-/*		if( true == m_pRouletteLogic->GetResult(m_siRandomY[y], m_siRandomX[y]) )
-		{
-			if(pclClient->GetFrame() % 20 == 0)
-				m_pRouletteDraw->DrawCpuSelect(dlgx + m_pRouletteLogic->GetXPosition(m_siRandomY[y],m_siRandomX[y]) - 6 + 3*m_siRandomX[y], dlgy + m_pRouletteLogic->GetYPosition(m_siRandomY[y], m_siRandomX[y]) - 14 + 3*m_siRandomY[y] , 5);
-		}
-		else
-		{
-			m_pRouletteDraw->DrawCpuSelect(dlgx + m_pRouletteLogic->GetXPosition(m_siRandomY[y],m_siRandomX[y]) - 6 + 3*m_siRandomX[y], dlgy + m_pRouletteLogic->GetYPosition(m_siRandomY[y], m_siRandomX[y]) - 14 + 3*m_siRandomY[y] , 4);
-
-		}*/
 	}
 }
 

@@ -20,7 +20,6 @@
 
 #include "../CommonLogic/TextMgr/TextMgr.h"
 
-#include "../Common/HintDlg/HintDlg.h"
 #include "Char\CharManager\CharManager.h"
 #include "../../lib/WebHTML/WebHTML.h"
 

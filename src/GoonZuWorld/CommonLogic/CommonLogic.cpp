@@ -1157,35 +1157,6 @@ void cltCommonLogic::Create()
 	}
 
 	//KHY - 0809 - 텍스트 리소스 암호화.
-	/*
-	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
-	{
-			g_pTextManager.LoadTextFromCryptFile(TEXT("TextMgr\\TextMgr.txt"), textcolnum);
-			g_pTextManager.LoadTextFromCryptFile(TEXT("TextMgr\\TextMgr2.txt"), textcolnum);	
-	}
-	else
-	{
-		if ( pclClient->IsWhereServiceArea( ConstServiceArea_China ) )
-		{
-			g_pTextManager.LoadTextFromCryptFile(TEXT("TextMgr\\TextMgr.txt"), textcolnum);
-			g_pTextManager.LoadTextFromCryptFile(TEXT("TextMgr\\TextMgr2.txt"), textcolnum);
-		}
-		else
-		{
-			g_pTextManager.LoadTextFromFile(TEXT("TextMgr\\TextMgr.txt"), textcolnum);
-			g_pTextManager.LoadTextFromFile(TEXT("TextMgr\\TextMgr2.txt"), textcolnum);
-		}
-	}
-
-	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
-	{
-		g_pItemTextManager.LoadTextFromCryptFile(TEXT("TextMgr\\ItemTextMgr.txt"), textcolnum);	
-	}
-	else
-	{
-		g_pItemTextManager.LoadTextFromFile(TEXT("TextMgr\\ItemTextMgr.txt"), textcolnum);
-	}
-	*/
 
 	//-------------------------------------
 	// GM 관리자. 
@@ -2871,25 +2842,6 @@ bool cltCommonLogic::GetNationCode( OUT char* pszNationCode, IN SI32 siSize )
 
 
 
-/*// 텍스트 매니저에서 텍스트를 얻어온다.
-TCHAR * cltCommonLogic::GetTxtFromMgr(SI32 index , bool bStructure )
-{
-TCHAR * buffer = NULL ;
-if ( bStructure )
-{
-buffer = g_pStructureMgr.GetTextMgr(index);
-if ( !buffer )
-MsgBox(TEXT("NoStructureMsg"),TEXT("%d"),index);
-}
-else
-{
-buffer = g_pTextMgr.GetTextMgr(index);
-if ( !buffer )
-MsgBox(TEXT("NoTextMsg"),TEXT("%d"),index);
-}
-
-return buffer ;
-}*/
 
 
 SI32 cltCommonLogic::GetRecommendPointPerLevel(SI32 level)
@@ -3124,19 +3076,6 @@ bool cltCommonLogic::GetItemByAttendanceDay( SI32 AttendanceDay, cltItem* pclIte
 	pclItem->Init();
 	pclItem->Set(&clItem);
 
-/*   
-	// 출석일수 달성시 아이템 지급.
-	pclItem->Init();
-	pclItem->siUnique = pclAttendanceReward->m_siItemUnique;
-	pclItem->SetItemNum(pclAttendanceReward->m_siItemNum);
-	pclItem->uiDateUseDay = pclAttendanceReward->m_uiDateUseDay;
-
-	// 빅 아이템 얻기
-	if(pclItem->siUnique == -1)
-	{
-		pclItem->siUnique = pclItemManager->GetRandBigWarItem();
-	}
-*/
 	if ( pclItem->siUnique )
 	{
 		return true;
@@ -3146,75 +3085,6 @@ bool cltCommonLogic::GetItemByAttendanceDay( SI32 AttendanceDay, cltItem* pclIte
 		return false;
 	}
 
-/*
-	switch( AttendanceDay )
-	{
-	case 1:
-		pclItem->siUnique = ITEMUNIQUE( 15900 );
-		pclItem->SetItemNum(1);
-		pclItem->uiDateUseDay = 10;
-		break;
-	case 3:
-		pclItem->siUnique = ITEMUNIQUE( 24075 );
-		pclItem->SetItemNum(2);
-		break;
-	case 5:
-		pclItem->siUnique = ITEMUNIQUE( 8035 );
-		pclItem->SetItemNum(2);
-		break;
-	case 8:
-		pclItem->siUnique = ITEMUNIQUE( 24000 );
-		pclItem->SetItemNum(2);
-		break;
-	case 10:
-		pclItem->siUnique = ITEMUNIQUE( 3855 );
-		pclItem->SetItemNum(5);
-		break;
-	case 13:
-		pclItem->siUnique = ITEMUNIQUE( 24045 );
-		pclItem->SetItemNum(2);
-		break;
-	case 16:
-		pclItem->siUnique = ITEMUNIQUE( 8035 );
-		pclItem->SetItemNum(3);
-		break;
-	case 20:
-		pclItem->siUnique = pclItemManager->GetRandBigWarItem();
-		pclItem->SetItemNum(2);
-		break;
-	case 25:
-		pclItem->siUnique = ITEMUNIQUE( 24000 );
-		pclItem->SetItemNum(5);
-		break;
-	case 30:
-		pclItem->siUnique = ITEMUNIQUE( 5370 );
-		pclItem->SetItemNum(5);
-		break;
-	case 35:
-		pclItem->siUnique = ITEMUNIQUE( 24040 );
-		pclItem->SetItemNum(3);
-		break;
-	case 40:
-		pclItem->siUnique = ITEMUNIQUE( 3860 );
-		pclItem->SetItemNum(2);
-		break;
-	case 45:
-		pclItem->siUnique = ITEMUNIQUE( 3903 );
-		pclItem->SetItemNum(2);
-		break;
-	default:
-		break;
-	}
-
-	if ( pclItem->siUnique )
-	{
-		return true;
-	}
-	else
-	{
-		return false;
-	}
-*/
 }
 
 bool cltCommonLogic::LoadGlobalValue()

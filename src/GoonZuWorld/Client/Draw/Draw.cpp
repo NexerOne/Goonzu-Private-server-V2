@@ -614,121 +614,12 @@ bool cltClient::GamaDrawInterface()
 				}
 			}
 			
-			/*
-			if( pclChar->pclCI->clBI.bPCRoom )
-			{
-
-				// 두 시각의 차가 5분을 넘는다면
-
-				if( labs( labs(pclClient->CurrentClock) - labs(siLastDrawClock) ) > 300000L )
-				{
-					siLastDrawClock = pclClient->CurrentClock;
-					siDrawMarkClock = pclClient->CurrentClock;
-				}
-
-				// 그려주는 시각에서 1분 동안은 그림을 그려준다.
-				if( labs( labs(pclClient->CurrentClock) - labs(siDrawMarkClock) ) < 60000L  )
-				{
-					// [GOONZU-649 김영훈 수정:2007.11.28]
-					// [영훈] PC방 프리미엄 강화에 따른 마크 추가
-					const SI32 Const_SpecialPCRoomMark = 4;
-					SI32	siMarkNumber[Const_SpecialPCRoomMark]	= { GIMG_SPECIAL_PCROOM_MARK_1,		// 순간이동
-																		GIMG_SPECIAL_PCROOM_MARK_4,		// 네잎클로버
-																		GIMG_SPECIAL_PCROOM_MARK_2,		// 전투경험치
-																		GIMG_SPECIAL_PCROOM_MARK_3		// 제조경험치
-																	};	
-					SI32	siSubPosition[Const_SpecialPCRoomMark]	= { 286, 234, 182, 130 }; // 기본위치가 되는 좌표
-					SI32	siScreenModeAddPosition					= 0; // 스크린 모드에 따른 위치 추가값
-
-					SI32	siScreenX								= GetScreenRX();
-					SI32	siScreenY								= GetScreenRY();
-
-					TSpr*	psprPCRoomMark							= NULL;
-					
-
-					// 풀스크린일 경우 기본 좌표에 -20을 빼줌
-					if ( g_bFullScreen )
-					{
-						siScreenModeAddPosition = -20;
-					}
-
-					for ( SI32 siIndex = 0; siIndex<Const_SpecialPCRoomMark; siIndex++ )
-					{
-						psprPCRoomMark = NULL;
-						psprPCRoomMark = GetGlobalSpr( siMarkNumber[ siIndex ] );
-
-						if ( psprPCRoomMark != NULL )
-						{
-							SI32 siPositionX = siClientScreenXsize - siSubPosition[ siIndex ] + siScreenX + siScreenModeAddPosition;
-							SI32 siPositionY = siScreenY + 210;
-
-							GP.PutSpr( psprPCRoomMark, siPositionX, siPositionY, 0 );
-						}
-					}
-				}
-			}
-
-			*/
 			SI32	siXPos, siYPos;
 			TSpr* pSpr = GetGlobalSpr(GIMG_BUFIMAGE);
 			TSpr* pSpr2 = GetGlobalSpr(GIMG_BUFPERCENT);
 			siXPos = siClientScreenXsize - 300 - pSpr->GetXSize() +GetScreenRX() - (g_SoundOnOffDlg.m_bMaxWindowMode? 30:0);
 			siYPos = MAP_TILE_YSIZE + GetScreenRY() + 5;
 
-/*
-			// 프리미엄 이미지들이 떠 있으면 좀더 왼쪽으로
-			if (m_pDialog[NPREMIUMSTATUS_DLG] && ((CNPremiumStatus*)m_pDialog[NPREMIUMSTATUS_DLG])->IsPremiumShow() )
-			{
-				siXPos -= 105;
-			}
-
-
-			if(pclCM->CR[1]->clInnerStatus.IsStatus(INNERSTATUS_INCREASEMOVESPEED))
-			{
-				if (pSpr)
-				{
-					GP.PutSpr(pSpr, siXPos, siYPos, 2);
-				}
-				siXPos -= 40;
-			}
-
-			// 버프가 걸려있으면
-			cltBufInfo clBuf;
-			clBuf.SetBuf( &pclCM->CR[1]->pclCI->clBI.clBufInfo );
-			SI16 percent = 0 ;
-			SI16 add = 0;
-			SI32 currentTime = ((cltClient*)pclClient)->clClientDate.GetHourVary();
-
-			for ( SI16 i=0 ; i < MAX_BUF ; i++ )
-			{
-				if ( clBuf.m_stBuf[i].siBufType == 0 ) 
-					continue;
-				if ( currentTime > clBuf.m_stBuf[i].siOverTime )
-					continue;
-
-				if ( currentTime < clBuf.m_stBuf[i].siOverTime )
-				{
-					GP.PutSpr( pSpr, siXPos, siYPos, clBuf.m_stBuf[i].siBufType-1 );
-					if ( clBuf.m_stBuf[i].siPercent )
-					{
-						GP.PutSpr( pSpr2, siXPos+15, siYPos+28, clBuf.m_stBuf[i].siPercent / 10 - 1 );
-					}
-				}
-				else		// 남은 시간이 거의 없을 경우! 깜빡인다.
-				{
-					if ( pclClient->CurrentClock % 1200 > 300 )
-					{
-						GP.PutSpr( pSpr, siXPos, siYPos, clBuf.m_stBuf[i].siBufType-1 );
-						if ( clBuf.m_stBuf[i].siPercent )
-						{
-							GP.PutSpr( pSpr2, siXPos+15, siYPos+28, clBuf.m_stBuf[i].siPercent / 10 - 1 );
-						}
-					}
-
-				}
-				siXPos -= 40;
-			}
-*/
 			// 마을 트리가 건설되어있다면
 			for (SI32 i = 0; i<MAX_HIRED_EVENTNPC_NUM; i++)
 			{
@@ -1104,21 +995,6 @@ void cltClient::UpdateScreen(HWND hwnd, LPDIRECTDRAWSURFACE7 pSurface, bool wait
 	}
 	
 
-	/*
-	if ( siScreenMode == MODE_GRAPHICS1024_768 )
-	{
-	// 1024 * 768 용
-		GP.UpdateScreen(hwnd, pSurface, 1024, 768,
-			xindent, yindent, MAP_TILE_XSIZE + GetScreenRX(), MAP_TILE_YSIZE + GetScreenRY(), waitrefresh);
-	}
-	else
-	{
-		GP.UpdateScreen(hwnd, pSurface, 
-			siClientScreenXsize - (MAP_TILE_XSIZE * 2), 
-			siClientScreenYsize - (MAP_TILE_YSIZE * 2),
-			xindent, yindent, MAP_TILE_XSIZE + GetScreenRX(), MAP_TILE_YSIZE + GetScreenRY(), waitrefresh);
-	}
-	*/
 	int screenXSize = 0;
 	int screenYSize = 0;
 

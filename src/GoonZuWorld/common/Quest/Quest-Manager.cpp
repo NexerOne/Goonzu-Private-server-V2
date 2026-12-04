@@ -2315,18 +2315,6 @@ bool cltQuestManager::GetCurStatusText(cltCharClient* pclchar, SI16 questtype, c
 			StringCchCopy(ptext, txtSize, buffer);
 		}
 		break;
-	/*case QUEST_CLEAR_COND_UPSKILL:
-		{
-			TCHAR*	pText			= GetTxtFromMgr(7856);
-			TCHAR	tszLevel[20]	= {'\0', };
-
-
-			StringCchPrintf( tszLevel, 20, TEXT("%d"), pclquestinfo->clQuestClearConditionInfo.siPara1 );
-			Nsprintf( buffer, pText, TEXT("skilllevel"), tszLevel, NULL );
-
-			StringCchCopy(ptext, txtSize, buffer);
-		}
-		break;*/
 	case QUEST_CLEAR_COND_MEMOCLICK:
 		{
 			TCHAR* pText = GetTxtFromMgr(7857);

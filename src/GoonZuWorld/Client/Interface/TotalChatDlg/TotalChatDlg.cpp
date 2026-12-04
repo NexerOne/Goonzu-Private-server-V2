@@ -100,28 +100,6 @@ INT_PTR CALLBACK CTotalChatDlg::TotalChatDlgProc( HWND hDlg, UINT iMsg, WPARAM w
 			ComboSetting(hDlg);
 			
 			//m_hTotalChatTabDlg1 = CreateDialog( pclClient->GetInstance(), MAKEINTRESOURCE(IDD_DIALOG_TOTALCHAT_TAB1), m_hTotalChatDlg, StatiCTotalChatTabDlg1Proc );
-			 /*RECT rect;
-			 GetClientRect( m_hTotalChatTabDlg1, &rect);
-			 TabCtrl_AdjustRect( m_hTotalChatTabDlg1, FALSE, &rect);
-
-			 MoveWindow( m_hTotalChatDlg,
-				 rect.left, rect.top, rect.right-rect.left,
-				 rect.bottom-rect.top, TRUE);
-
-			 ShowWindow( m_hTotalChatDlg, SW_SHOW );
-			
-
-			// Tab Control의 크기안에 DialogBox 크기를 맞춘다.
-			RECT rect;
-			GetClientRect( m_hTabCtrl, &rect);
-			TabCtrl_AdjustRect( m_hTabCtrl, FALSE, &rect);
-
-			MoveWindow( m_hTotalChatTabDlg,
-				rect.left, rect.top, rect.right-rect.left,
-				rect.bottom-rect.top, TRUE);
-
-			ShowWindow( m_hTotalChatTabDlg, SW_SHOW );
-		*/	
 
 			//m_hButton = GetDlgItem(hDlg,IDOK);
 			//EnableWindow(m_hButton,FALSE);
@@ -146,30 +124,6 @@ INT_PTR CALLBACK CTotalChatDlg::TotalChatDlgProc( HWND hDlg, UINT iMsg, WPARAM w
 				ShowWindow(TabDlg[m_CurrentTabIndex], SW_HIDE) ;
 			}
 
-			/*
-			LPNMHDR lpNmhdr =(LPNMHDR)lParam;
-
-			switch ( lpNmhdr->idFrom )
-			{
-			case IDC_TOTALCHAT_TAB:
-				{
-					if ( lpNmhdr->code == TCN_SELCHANGE )
-					{
-						int index = TabCtrl_GetCurSel( GetDlgItem ( hDlg, IDC_TOTALCHAT_TAB ) );
-
-						if ( index < 0 || index > 4 )
-						{
-							return FALSE;
-						}
-
-
-						m_CurrentTabIndex = index;
-						ShowTabDialog(m_CurrentTabIndex);
-					}
-				}
-				break;
-			}
-			*/
 		}
 		break;
 	case WM_COMMAND:

@@ -1,20 +1,6 @@
 //---------------------------------
 // 2003/5/17 김태곤
 //---------------------------------
-/* ==========================================================================
-클래스 :
-
-작성일 :		05/03/14
-작성자 :		정용래
-
-변경사항 :		없음
-
-차후작업 :		
-1. // leon todo - wParam == nControlID ? 확인 요망
-2. // leon todo - hDlg == NULL => IsShow() 로 변환 가능 여부 확인 요망!!
-3. // leon todo - hDlg => NULL 로 변환 확인 요망!!
-
-========================================================================*/
 //#if defined(__LEON_NCHARSTATUS__) && defined(_DEBUG)
 
 #include "..\Client\Client.h"
@@ -60,7 +46,6 @@
 // Common
 //-----------------------------
 #include "PersonInfo.h"
-#include "HintDlg/HintDlg.h"
 #include "Char\CharManager\CharManager.h"
 
 //-----------------------------
@@ -1856,67 +1841,6 @@ void cltNSummonStatus::UpdateSummonStatusInfo()
 
 			bSummonExist = TRUE;
 
-			/*
-			NTCHARString1024 kBuffer(TEXT(""));
-
-			if(pclClient->IsCountrySwitch(Switch_Summon_EquipSton))
-			{
-				// 소환수 무기 장착석
-				cltKindInfo* pclKI = NULL;
-				if(pclClient->IsCountrySwitch(Switch_Summon_Separate)) 
-				{
-					pclKI = pclClient->pclKindInfoSet->pclSummonKI[pclSummon->siKind];
-				}
-				else
-				{
-					pclKI = pclClient->pclKindInfoSet->pclKI[pclSummon->siKind];
-				}
-
-				if (pclSummon != NULL && pclKI !=NULL && pclKI->siSummonEquip != SUMMON_EQUIPTYPE_NONE ) 
-				{
-					NTCHARString1024	kText1(GetTxtFromMgr(8643));
-					kText1.Replace(TEXT("#Weaponstone#"),SI16ToString(pclSummon->siAttackWearStoneNum) );	// 무기석
-					kText1.Replace(TEXT("#ArmorStone#"),SI16ToString(pclSummon->siDefenseWearStoneNum) );	// 방어구석
-					StringCchCat(kBuffer, 1024, kText1);				
-				}
-			}
-
-			// PCK : 소환수 채팅커맨드를 보여준다.
-			SI32 siSummonLevel	=	pclSummon->clIP.siLevel;	// 소환수 레벨
-			SI32 siSummonKind	=	pclSummon->siKind;			// 소환수 카인드
-
-			for(SI32 i = 0;i < MAX_SUMMON_CHATCOMMANDNUMBER;i++)
-			{
-				if( pclClient->pclKindInfoSet->pclSummonChatCommand[i] == NULL )	continue;
-
-				if(siSummonKind == pclClient->pclKindInfoSet->pclSummonChatCommand[i]->siCharKind)
-				{
-					TCHAR* pChatAction = GetTxtFromMgr(pclClient->pclKindInfoSet->pclSummonChatCommand[i]->siChatTextLine);
-
-					if(siSummonLevel >= pclClient->pclKindInfoSet->pclSummonChatCommand[i]->siLevel)
-					{
-						NTCHARString1024	kText2( GetTxtFromMgr(9747) );
-						kText2.Replace(TEXT("#level#"),SI16ToString(pclClient->pclKindInfoSet->pclSummonChatCommand[i]->siLevel) );
-						kText2.Replace(TEXT("#command#"),pChatAction );
-						StringCchCat(kBuffer, 024, kText2);
-					}
-				}
-			}
-			
-			TCHAR* pszCompareText = m_pEditbox_health_explain->GetText();
-
-			if( pszCompareText )
-			{
-				if(kBuffer.Compare(pszCompareText) != 0)
-				{
-					m_pEditbox_health_explain->SetText(kBuffer);
-				}
-			}
-			else
-			{
-				m_pEditbox_health_explain->SetText(kBuffer);
-			}
-			*/
 		}
 		else 
 			return;
@@ -2143,39 +2067,6 @@ void cltNSummonStatus::UpdateSummonStatusInfo()
 			SI32 totalMinDamage = clPB.GetTotalMinDamage();
 		SI32 totalMaxDamage = clPB.GetTotalMaxDamage();
 
-		/*
-		// 소환수는 기본적으로 공격력 + 10% 의 보너스를 받는다
-		totalMinDamage = totalMinDamage + (SI32)(totalMinDamage * 0.1f);
-		totalMaxDamage = totalMaxDamage + (SI32)(totalMaxDamage * 0.1f);
-
-		SI32 summonskill = 0;
-		summonskill = pclClient->pclCM->CR[1]->pclCI->clCharSkill.GetTotalSkillLevel( SKILL_SUMMON, 0, 0, &pclClient->pclCM->CR[1]->pclCI->clCharItem.clItem[0], 1 );
-
-		SI32 attackBonusPercent = 0;
-		attackBonusPercent = pclClient->GetSummonAttackBonus( summonskill );
-
-		// 소환술에 따라 공격력 보너스를 받는다.
-		if( attackBonusPercent > 0 )
-		{
-			totalMinDamage = totalMinDamage + totalMinDamage * attackBonusPercent / 100;
-			totalMaxDamage = totalMaxDamage + totalMaxDamage * attackBonusPercent / 100;
-		}
-
-		SI32 bonusPercent = 0;
-
-		// 버프에 따라 공격력 보너스를 받는다.
-		if( pclClient->pclCM->CR[1]->pclCI->clBI.clBufInfo.IsHaveBuf(BUF_SUMMONATACUP) == true )
-		{
-			bonusPercent = max( bonusPercent, pclClient->pclCM->CR[1]->pclCI->clBI.clBufInfo.GetBufPercent(BUF_SUMMONATACUP) );
-		}
-		if( pclClient->pclCM->CR[1]->pclCI->clBI.clBufInfo.IsHaveBuf(BUF_LOVEPOWER) == true )
-		{
-			bonusPercent = max( bonusPercent, 20 );
-		}
-
-		totalMinDamage += totalMinDamage * bonusPercent / 100;
-		totalMaxDamage += totalMaxDamage * bonusPercent / 100;
-		*/
 
 			// 공격력  
 			StringCchPrintf(buffer, 256, TEXT("%d - %d"), totalMinDamage ,  totalMaxDamage );
@@ -2192,29 +2083,6 @@ void cltNSummonStatus::UpdateSummonStatusInfo()
 		}
 
 		SI32 totalAC = clPB.GetTotalAC();
-		/*
-		SI32 defBonusPercent = 0;
-		defBonusPercent = pclClient->GetSummonDefBonus( summonskill );
-
-		if( defBonusPercent > 0 )
-		{
-			totalAC += totalAC * defBonusPercent / 100;
-		}
-
-		bonusPercent = 0;
-		// 버프에 따라 공격력 보너스를 받는다.
-		if( pclClient->pclCM->CR[1]->pclCI->clBI.clBufInfo.IsHaveBuf(BUF_SUMMONATACUP) == true )
-		{
-			bonusPercent = max( bonusPercent, pclClient->pclCM->CR[1]->pclCI->clBI.clBufInfo.GetBufPercent(BUF_SUMMONATACUP) );
-		}
-		if( pclClient->pclCM->CR[1]->pclCI->clBI.clBufInfo.IsHaveBuf(BUF_LOVEPOWER) == true )
-		{
-			bonusPercent = max( bonusPercent, 20 );
-		}
-
-		totalAC += totalAC * bonusPercent / 100;
-
-		*/
 			// 방어력  
 			StringCchPrintf(buffer, 256, TEXT("%d"), totalAC );
 		m_pEditbox_armourdefense->SetText( buffer );
@@ -4739,16 +4607,6 @@ void cltNSummonStatus::SetNewAbility( cltParametaBox* pclPB )
 	SI32 totalAC		= pclPB->GetPHysicalDefensive();
 
 	//[진성] 소환수 관련 버프 능력 적용 => 2008-5-19
-	/*
-	if( pclClient->pclCM->CR[1]->pclCI->clBI.clBufInfo.IsHaveBuf(BUF_SUMMONATACUP) == true )
-	{
-		bonusPercent = max( bonusPercent, pclClient->pclCM->CR[1]->pclCI->clBI.clBufInfo.GetBufPercent(BUF_SUMMONATACUP) );
-	}
-	if( pclClient->pclCM->CR[1]->pclCI->clBI.clBufInfo.IsHaveBuf(BUF_LOVEPOWER) == true )
-	{
-		bonusPercent = max( bonusPercent, 20 );
-	}
-	*/
 
 	totalMinDamage += totalMinDamage * bonusPercent / 100;
 	totalMaxDamage += totalMaxDamage * bonusPercent / 100;

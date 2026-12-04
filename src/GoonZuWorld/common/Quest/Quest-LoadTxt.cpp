@@ -111,16 +111,6 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 
 	// 타이틀을 구한다. 
 	_fgetts(buffer, sizeof(buffer), fp);
-	/*TCHAR sztitle[128];
-
-	_tcsncpy(sztitle, buffer, 127);
-	for(i = 0;i < 128;i++)
-	{
-		if(sztitle[i] == '\t')
-		{
-			sztitle[i] ='\0';
-		}
-	}*/
 
 #ifdef _DEBUG
 	if( m_pQuestText == NULL )		MessageBox(NULL, TEXT("m_pQuestText is NULL"), filename, MB_OK|MB_TOPMOST);
@@ -357,21 +347,6 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 
 		}
 		break;
-		/*	case QUEST_CLEAR_COND_GETQUEST:
-		{
-		TCHAR para1[128];
-		//SI32 para1;
-		SI32 para2;
-
-		_fgetts(buffer, 1024, fp);
-		_stscanf(buffer, TEXT("%s %d"), para1, &para2);
-		//_stscanf(buffer, TEXT("%d %d"), para1, &para2);
-
-		clClearCond.siPara1	= pclClient->pclKindInfoSet->FindKindFromCode(para1);
-		//clClearCond.siPara1 = para2;
-		clClearCond.siPara2	= para2;
-		}
-		break;*/
 	case QUEST_CLEAR_COND_ITEMINFO:
 		{
 			//TCHAR szclearconditemname[128];
@@ -972,16 +947,6 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 
 		if( m_pQuestText == NULL )		MessageBox(NULL, TEXT("m_pQuestText is NULL"), filename, MB_OK|MB_TOPMOST);
 #endif
-		/*MStrCpy(txtbuffer,&buffer[13],1024);
-		textlength = _tcslen(txtbuffer) ;
-		for ( SI32 k = 0 ; k < textlength ; k ++ )
-		{
-			if ( (txtbuffer[k] == 92 && txtbuffer[k+1] == 114) && txtbuffer[k+1] != NULL ) // 92번은 TEXT("\"), 114번은 "r"
-			{
-				txtbuffer[k] = '\r';
-				txtbuffer[k+1] = '\n';
-			}
-		}*/
 		kKey  = SI32ToString( questunique );
 		kKey += "_Greeting";
 		kQuestText = m_pQuestText->GetText( kKey );
@@ -996,17 +961,6 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 			MessageBox(NULL, TEXT("Line : 24"), filename, MB_OK|MB_TOPMOST);
 		}
 #endif
-		/*MStrCpy(txtbuffer,&buffer[11],1024);
-		textlength = _tcslen(txtbuffer) ;
-		for ( SI32 k = 0 ; k < textlength ; k ++ )
-		{
-			if ( (txtbuffer[k] == 92 && txtbuffer[k+1] == 114) && txtbuffer[k+1] != NULL ) // 92번은 TEXT("\"), 114번은 "r"
-			{
-				txtbuffer[k] = '\r';
-				txtbuffer[k+1] = '\n';
-			}
-		}
-		MStrCpy(clQuestTxtInfo[questtype][bit].szQuestMiddle,txtbuffer,1024);*/
 		kKey  = SI32ToString( questunique );
 		kKey += "_Middle";
 		kQuestText = m_pQuestText->GetText( kKey );
@@ -1020,17 +974,6 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 			MessageBox(NULL, TEXT("Line : 25"), filename, MB_OK|MB_TOPMOST);
 		}
 #endif
-		/*MStrCpy(txtbuffer,&buffer[10],1024);
-		textlength = _tcslen(txtbuffer) ;
-		for ( SI32 k = 0 ; k < textlength ; k ++ )
-		{
-			if ( (txtbuffer[k] == 92 && txtbuffer[k+1] == 114) && txtbuffer[k+1] != NULL ) // 92번은 TEXT("\"), 114번은 "r"
-			{
-				txtbuffer[k] = '\r';
-				txtbuffer[k+1] = '\n';
-			}
-		}
-		MStrCpy(clQuestTxtInfo[questtype][bit].szQuestClear,txtbuffer,1024);*/
 		kKey  = SI32ToString( questunique );
 		kKey += "_Clear";
 		kQuestText = m_pQuestText->GetText( kKey );
@@ -1091,20 +1034,6 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 
 	TCHAR* pimagefilename = NULL;
 	// 이미지. 
-	/*	TCHAR imagefileswitch[128] = TEXT("") ;
-	TCHAR imagefilename[128] = TEXT("") ;
-	_fgetts(buffer, 1024, fp);
-	_stscanf(buffer, TEXT("%s"), imagefileswitch);
-
-	if(_tcscmp(imagefileswitch, TEXT("TRUE"))==0)
-	{
-	sprintf(imagefilename, TEXT("Quest\\%s\\%03d.bmp"), szQuestTypeName[questtype], questunique);
-	pimagefilename = imagefilename;
-	}
-	else
-	{
-	pimagefilename = NULL;
-	}*/
 
 	// SPR 이미지
 
@@ -1119,24 +1048,6 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 	clQuestTxtInfo[questtype][bit].siClearSpr = clearspr ;
 	
 	// 보상 버프
-/*
-	SI32 buf = 0;
-	
-	// 보상 버프 내용이 추가로 있을경우
-	if(_fgetts(buffer, 1024, fp) != NULL)
-	{
-		if(_fgetts(buffer, 1024, fp) != NULL)
-		{
-			_stscanf(buffer, TEXT("%d"), &buf);
-
-			if( buf == 1)
-			{
-				clReward.bMoveBuf = TRUE;
-			}
-
-		}
-	}
-*/
 	
 
 
@@ -1160,16 +1071,6 @@ bool cltQuestManager::LoadQuestText()
 	m_pQuestText = new NTextManager;
 	m_pQuestText->CreateTextManager();
 
-	/*
-	if( pclClient->IsWhereServiceArea( ConstSwitch_TextEncryption ) )
-	{
-		m_pQuestText->LoadTextFromCryptFile(TEXT("TextMgr\\QuestTextMgr.txt"), pclClient->GetTextColumn());	
-	}
-	else
-	{
-		m_pQuestText->LoadTextFromFile(TEXT("TextMgr\\QuestTextMgr.txt"), pclClient->GetTextColumn());
-	}
-	*/
 
 	TCHAR szFileName[MAX_PATH] = TEXT("");
 

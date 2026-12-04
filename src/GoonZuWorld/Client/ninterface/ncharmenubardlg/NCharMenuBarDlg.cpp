@@ -44,7 +44,6 @@
 #include "../../../common/Master/Master.h"
 #include "../../NInterface/NMaster/NMaster.h"
 
-#include "../../../common/HintDlg/HintDlg.h"
 
 #include "../../../lib/ScreenShot/CaptureJPG.h"
 

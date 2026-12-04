@@ -816,18 +816,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_MOVEITEMSTGTOINV(cltMsg* pclMsg, SI32 id)
 	if(pclitem == NULL)return ;
 
 	// 창고는 제약하지 않는다.
-/*	if(pclClient->IsCountrySwitch(Switch_FourLeaf))
-	{
-		//[진성] 네잎크로버가 현재 사용할수 없는 거면 꺼내지 몬한다. => 2008-8-14
-		if( ITEMUNIQUE(2755) == pclitem->siUnique || ITEMUNIQUE(2754) == pclitem->siUnique )	
-		{	
-			if( pclitem->siUnique != siFourLeafUnique )	
-			{
-				SendServerResponseMsg( 0, SRVAL_RETURN_NOT_USE_FOURLEAF, 0, 0, pclchar->GetID() );
-				return;	
-			}
-		}
-	}*/
 
 	// 같은 아이템인지 비교한다. 
 	cltItem clitem1;
@@ -985,32 +973,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HOUSEUNITSTABLECREATE(cltMsg* pclMsg, SI32
 	//clTempItem.siItemNum = HOUSEUNIT_CREATESTABLE_USEITEMNUM;
 
 
-	/*
-	// 마구간 짓는데서 마을 레벨 제한 해제
-	//------------------------------------------
-	// 마을 레벨이 맞는지 확인 ( 레벨 1에서는 마구간 1개만 2에서는 마구간 2개만 가능... )
-	//------------------------------------------
-	cltStrInfo *pStrInfo = GetStrInfo( VillageUnique, RANKTYPE_CITYHALL );
-
-	if ( pStrInfo == NULL )
-	{
-	return;
-	}
-
-	// 마을 레벨이 0인경우
-	if ( pStrInfo->clCityhallStrInfo.siVillageLevel < 1 )
-	{
-	SendServerResponseMsg(0, SRVAL_HOUSE_VILLAGELEVELLIMIT, 1, 0, id);
-	return;
-	}
-
-	// 마을 레벨이 낮아서 마구간으로 증설할 수 없음.
-	if ( i >= pStrInfo->clCityhallStrInfo.siVillageLevel )
-	{
-	SendServerResponseMsg(0, SRVAL_HOUSE_VILLAGELEVELLIMIT, pStrInfo->clCityhallStrInfo.siVillageLevel + 1, 0, id);
-	return;
-	}
-	*/
 
 	//------------------------------------------
 	// 마구간을 생성하라고 DB 에 요청
@@ -1190,17 +1152,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_HOUSEUNITHORSEOUT(cltMsg* pclMsg, SI32 id)
 		return;
 	}
 
-	/*
-	// 사람에게 말이 있으면 시전에 그 위치에 있는 말과 바꾸기로 했음. (따라서 아래의 말이 있는지 없는지는 확인할 필요가 없음 )
-	//------------------------------------------
-	// Person에게 말이 없는지 확인 ( 말이 없어야 Person 에게 말을 줄 수 있으므로... )
-	//------------------------------------------
-	cltHorse* pclHorse = &pclCM->CR[id]->pclCI->clHorseInfo.clHorse;
-	if ( pclHorse == NULL )
-	{
-	return;
-	}
-	*/	
 
 	SI32 index = pclCM->CR[id]->pclCI->clHorseInfo.FindEmptyHorseIndex();
 	if( index < 0 )

@@ -313,26 +313,6 @@ void CALLBACK CNPrivateRepairDlg::NPrivateRepairDlgProc(UINT nEvent, int nContro
 			}
 		}
 		break;
-/*
-	case NPTRADEREPRAIR_BUTTON2: //꼼지가기 
-		{
-			switch( nEvent )
-			{				
-			case EVENT_BUTTON_CLICKED:
-				{										
-					if ( m_siOtherCharUnique > 0 )
-					{
-						cltGameMsgRequest_Userid clUserid( m_siOtherCharUnique );
-						cltMsg clMsg( GAMEMSG_REQUEST_USERID, sizeof( clUserid ), (BYTE*)&clUserid );
-						cltClient *pclclient = ( cltClient * )pclClient;
-						pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
-					}
-				}
-				break;
-			}
-		}
-		break;
-*/
 	case NPTRADEREPRAIR_BUTTON3: //선택 물품 올리기 
 		{
 			switch( nEvent )

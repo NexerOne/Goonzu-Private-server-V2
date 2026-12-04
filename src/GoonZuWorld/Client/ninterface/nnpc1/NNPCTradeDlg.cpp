@@ -697,19 +697,6 @@ void CNNPCTradeDlg::Show(SI32 npckind)
 }
 
 
-/*
-void CNNPCTradeDlg::Hide()
-{
-	m_siNPCCharUnique = 0;
-	m_siNPCKind = 0;
-	m_bShowFlag = false;
-}
-
-bool CNNPCTradeDlg::IsShow()
-{
-	return m_bShowFlag;
-}
-*/
 
 bool CNNPCTradeDlg::Pop( stNPCTradeData * pNPCTradeData )
 {

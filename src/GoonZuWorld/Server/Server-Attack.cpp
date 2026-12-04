@@ -1052,19 +1052,6 @@ bool cltServer::GetDamage(cltAttackDamageInfo* pcldamageinfo, SI32 myid, SI32 at
 		{
 			bflag =true;
 
-			/*
-			//equipset = EQUIPSET_SUMMON1;   //0 일때 
-			if(pclCM->CR[myid]->GetSummonIndex() == 1)
-			{
-				//equipset = EQUIPSET_SUMMON2;    // 1일때 
-				equiploc = PERSONITEM_SUMMON2EQUIP0;
-			}
-
-
-			myid = pclCM->CR[myid]->clIdentity.clSummonInfo.siParentCharUnique;
-			enchanttype = pclCM->CR[myid]->clPB.pclCI->clCharItem.clItem[equiploc + 2].Element.siType; 
-			enchantgrade =  pclCM->CR[myid]->clPB.pclCI->clCharItem.clItem[equiploc + 2].Element.siPower;
-			*/
 				SI32 siSummonIndex = pclCM->CR[myid]->GetSummonIndex();
 
 			myid = pclCM->CR[myid]->clIdentity.clSummonInfo.siParentCharUnique;
@@ -1809,27 +1796,6 @@ bool cltServer::GetDamage(cltAttackDamageInfo* pcldamageinfo, SI32 myid, SI32 at
 		//KHY - 1220 - 변신시스템.
 		cltCharServer *pclChar = (cltCharServer *)pclCM->CR[myid];
 
-		/*		if(pclChar->clTransFormInfo.bTransFormMode == true) //변신중이고.
-		{
-		//해당 변신 캐릭터 싱크가 100%이면.
-		if(pclChar->clTransFormInfo.GetSynchroTransForm(pclChar->clTransFormInfo.uiNowTransFormKind) == 100)
-		{
-		SI32 attcktype =  pclChar->GetAttackType();
-
-		switch(attcktype)
-		{
-		case ATTACKTYPE_AXE :
-		validpower *= 2.2; //220%
-		break;
-		default:
-		validpower *= 2;
-		break;
-		}
-
-		}		
-		}
-		else
-		*/
 		{
 			validpower *= 2;
 		}
@@ -5048,17 +5014,6 @@ void cltServer::PartyWarItemOperate(SI32 myid, SI32 enemyid, CPartyObj* pPartyOb
 			totalBattlePower += pclCM->CR[ partylist[i] ]->clPB.GetBattlePower();
 
 			totalLevel += pclCM->CR[ partylist[i] ]->pclCI->clIP.GetLevel();
-			/*
-			for(j = 0 ; j < MAX_SUMMON_OWN ; j++  )
-			{
-				cltSummon* pclSummon = pclCM->CR[ partylist[i] ]->clSummonInfo.GetSummon(j) 
-					if( pclSummon != NULL && pclSummon->siKind > 0 && pclSummon->siKind < MAX_KIND_NUMBER )
-					{
-
-
-					}
-			}
-			*/
 		}		
 
 
@@ -6954,17 +6909,6 @@ void cltServer::DeadChar_NPC(SI32 myid, SI32 enemyid)
 				SI32 rate = 0;
 				SI32 expreason	= 0;
 
-				/* 영진 [공성전] 마을 상,하위 시스템 폐지
-				if(pclVillageManager->GetVillageRelation(pclenemychar->pclCI->clBI.siHomeVillage, pclchar->pclCI->clBI.siHomeVillage) == TRUE)
-				{
-					rate = 100;
-					expreason	= GETEXP_REASON_VILLAGEWAR2;	//하위 마을 점령
-				}
-				else
-				{
-					rate = 300;
-					expreason	= GETEXP_REASON_VILLAGEWAR1;	//상위마을 점령. 
-				}*/
 
 					// 석상 뽀갠사람한테 레벨 * 100 의 경험치를 줌.
 
@@ -7601,165 +7545,6 @@ bool cltServer::GiveBigItem( SI32 myid, SI32 enemyid )
 	bool bBigItemGet = false;
 
 	// GiveBigItem_Event 함수로 옮겨감.
-	/*	//================================================
-	//KHY - 0115 발렌타인데이 이벤트.
-	//================================================
-	NDate Today;
-	Today.SetDate(sTime.wYear, sTime.wMonth, sTime.wDay );
-
-	if ( Today.GetDateVary() >= clValentineEventStart.GetDateVary() &&
-	Today.GetDateVary() <= clValentineEventEnd.GetDateVary() )
-	{	
-	// myid가 사람이고 수렵장, 초보자 사냥터가 아닐때
-	if (IsPC(myid) && pclCM->CR[myid]->GetHuntVillageUnique() <= 0 && pclCM->CR[myid]->GetMapIndex() != MAPINDEX_BEGINNER1)
-	{
-	if (pclCM->CR[myid]->pclCI->clIP.GetLevel() <= 0) 
-	return false;
-
-	SI32 randvalue = rand() %  100;
-	// 대박아이템 줌
-	if (randvalue < siValentineAttack)
-	{
-	// 랜덤하게 대박 아이템을 준다. 
-	UI32 randCardvalue = rand() %  3;
-
-	SI32 biItmes[4] = {ITEMUNIQUE(13006),  //V카드 
-	ITEMUNIQUE(13010),	//N1카드
-	ITEMUNIQUE(13009)};//E1카드
-
-	SI32 bigitemunique = biItmes[randCardvalue];
-
-	if(bigitemunique)
-	{
-	// 대박 물품을 만들어낸다. 
-	cltItem clItem;
-
-	SI16 brareswitch = 0;
-	if(pclClient->pclItemManager->MakeRandItemUnique( bigitemunique, &clItem, 0, 0, &brareswitch,
-	0,0,0,0,0,0) == true)
-	{
-	clItem.siItemNum = 1;
-	SI32 rtnvalue = 0;
-
-	cltCharServer *pclchar = (cltCharServer*)pclCM->CR[myid];
-
-	if(pclchar->InputItem(pclClient->pclItemManager, &clItem, INPUTITEMPERSON_OPTION_WAR, &rtnvalue))
-	{
-	// 대박아이템 나오면 로그로 남김
-	//pclClient->pclLog->FilePrint(TEXT("Config\\WhiteDayEventItemDrop.Txt"), TEXT("RareItem Get User : \t[%s]\t / RareItem Unique, Num : \t[%d]\t[%d]"), pclCM->CR[myid]->GetName(), clItem.siUnique, clItem.siItemNum);
-	bBigItemGet = true;
-	}
-	else
-	{
-	// 인벤에 빈자리가 없어서 추가할 수 없다. 
-	if(rtnvalue == CANADDINV_FAIL_FULL)
-	{
-	SendServerResponseMsg( 0, SRVAL_ADDINV_FAIL_FULL,  clItem.siUnique, 0, pclchar->GetCharUnique());
-	}
-	}
-	}
-	}
-	}
-	}
-	}
-
-	//KHY - 0218 화이트데이 이벤트.
-	if ( Today.GetDateVary() >= clWhiteEventStart.GetDateVary() &&
-	Today.GetDateVary() <= clWhiteEventEnd.GetDateVary() )
-	{	
-	// myid가 사람이고 수렵장, 초보자 사냥터가 아닐때
-	if (IsPC(myid) && pclCM->CR[myid]->GetHuntVillageUnique() <= 0 && pclCM->CR[myid]->GetMapIndex() != MAPINDEX_BEGINNER1)
-	{
-	if (pclCM->CR[myid]->pclCI->clIP.GetLevel() <= 0) 
-	return false;
-
-	SI32 randvalue = rand() %  100;
-	UI32 randCardvalue = rand() %  3;
-	// 대박아이템 줌
-	if ((randvalue < siWhiteAttack) &&(randCardvalue == 1)) // 임의로 1/3의 확률을 줘서, 1/300을 만들어준다.
-	{						
-	SI32 bigitemunique =  ITEMUNIQUE(13016); //W 카드.
-
-	if(bigitemunique)
-	{
-	// 대박 물품을 만들어낸다. 
-	cltItem clItem;
-
-	SI16 brareswitch = 0;
-	if(pclClient->pclItemManager->MakeRandItemUnique( bigitemunique, &clItem, 0, 0, &brareswitch,
-	0,0,0,0,0,0) == true)
-	{
-	clItem.siItemNum = 1;
-	SI32 rtnvalue = 0;
-
-	cltCharServer *pclchar = (cltCharServer*)pclCM->CR[myid];
-
-	if(pclchar->InputItem(pclClient->pclItemManager, &clItem, INPUTITEMPERSON_OPTION_WAR, &rtnvalue))
-	{
-	// 대박아이템 나오면 로그로 남김
-	//pclClient->pclLog->FilePrint(TEXT("Config\\WhiteDayEventItemDrop.Txt"), TEXT("RareItem Get User : \t[%s]\t / RareItem Unique, Num : \t[%d]\t[%d]"), pclCM->CR[myid]->GetName(), clItem.siUnique, clItem.siItemNum);
-	bBigItemGet = true;
-	}
-	else
-	{
-	// 인벤에 빈자리가 없어서 추가할 수 없다. 
-	if(rtnvalue == CANADDINV_FAIL_FULL)
-	{
-	SendServerResponseMsg( 0, SRVAL_ADDINV_FAIL_FULL,  clItem.siUnique, 0, pclchar->GetCharUnique());
-	}
-	}
-
-	}
-
-	}
-
-	}
-	}
-	}
-	//================================================
-	// 신년이벤트 아이템 드롭 위치 수정 - by LEEKH 2007.12.21
-	//================================================
-	if(pclClient->pclEventTimeManager->InEventTime("NewYearEvent", &sTime) )
-	{
-	//[추가 : 황진성 2007. 12. 11 신년이벤트에 행운상자 지급.]
-	cltItem clfromitem;
-	clfromitem.Init();
-
-	NewYearLuckyBox(clfromitem);
-
-	if(clfromitem.siUnique > 0)
-	{
-	// 대박 물품을 만들어낸다. 
-	cltItem clItem;
-
-	SI16 brareswitch = 0;
-	if(pclClient->pclItemManager->MakeRandItemUnique( clfromitem.siUnique, &clItem, 0, 0, &brareswitch,
-	0,0,0,0,0,0) == true)
-	{
-	clItem.siItemNum = 1;
-
-	SI32 rtnvalue = 0;
-
-	cltCharServer *pclchar = (cltCharServer*)pclCM->CR[myid];
-
-	if(pclchar->InputItem(pclClient->pclItemManager, &clItem, INPUTITEMPERSON_OPTION_WAR, &rtnvalue))
-	{
-	// 대박아이템 나오면 로그로 남김
-	pclClient->pclLog->FilePrint(TEXT("Config\\NewYearItemInMonster.log"), TEXT("RareItem Get User : \t[%s]\t / RareItem Unique, Num : \t[%d]\t[%d]"), pclCM->CR[myid]->GetName(), clItem.siUnique, clItem.siItemNum);
-	bBigItemGet = true;
-	}
-	else
-	{
-	// 인벤에 빈자리가 없어서 추가할 수 없다. 
-	if(rtnvalue == CANADDINV_FAIL_FULL)
-	{
-	SendServerResponseMsg( 0, SRVAL_ADDINV_FAIL_FULL,  clItem.siUnique, 0, pclchar->GetCharUnique());
-	}
-	}
-	}
-	}
-	}
-	*/
 	//================================================
 	// 책 드롭
 	//================================================

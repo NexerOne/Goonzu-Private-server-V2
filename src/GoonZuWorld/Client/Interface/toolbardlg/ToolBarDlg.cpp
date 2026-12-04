@@ -36,7 +36,6 @@
 #include "../../../common/Master/Master.h"
 #include "../../NInterface/NMaster/NMaster.h"
 
-#include "../../../common/HintDlg/HintDlg.h"
 
 #include "../../../lib/ScreenShot/CaptureJPG.h"
 
@@ -254,52 +253,6 @@ void CToolBarDlg::Create()
 
 		pText = GetTxtFromMgr(5253);
 		m_pToolBarButton[ 6 ]->SetUseToolTip( pText );
-		/*		CDialogController::Create( TOOLBAR_DLG, CONTROLLER_KIND_POPUPDIALOG, NULL, StaticCallBackDialogToolBar, NULL, TEXT("NInterface/Interface/Interface_10x27_00_103.SPR"), 3, true, 3, 80, 40, 586, 27, false, false, false );
-
-		// 상태정보
-		m_pToolBarButton[ 0 ] = new CButton( this );
-		m_pToolBarButton[ 0 ]->Create( TOOLBAR_DIALOG_BUTTON_0, NULL, TEXT("NInterface/Button/BUTTON_20X20_00_000.SPR"), 4, false, 0, 318, 4, 20, 20, 20, 20 );
-
-		// 인벤
-		m_pToolBarButton[ 1 ] = new CButton( this );
-		m_pToolBarButton[ 1 ]->Create( TOOLBAR_DIALOG_BUTTON_0 + 1, NULL, TEXT("NInterface/Button/BUTTON_20X20_00_000.SPR"), 12, false, 0, 342, 4, 20, 20, 20, 20 );
-
-		// 스킬
-		m_pToolBarButton[ 2 ] = new CButton( this );
-		m_pToolBarButton[ 2 ]->Create( TOOLBAR_DIALOG_BUTTON_0 + 2, NULL, TEXT("NInterface/Button/BUTTON_20X20_00_000.SPR"), 16, false, 0, 366, 4, 20, 20, 20, 20 );
-
-		// 아이템몰
-		m_pToolBarButton[ 3 ] = new CButton( this );
-		m_pToolBarButton[ 3 ]->Create( TOOLBAR_DIALOG_BUTTON_0 + 3, NULL, TEXT("NInterface/Button/BUTTON_20X20_00_000.SPR"), 108, false, 0, 390, 4, 20, 20, 20, 20 );
-
-		// 아이템 수령
-		m_pToolBarButton[ 4 ] = new CButton( this );
-		m_pToolBarButton[ 4 ]->Create( TOOLBAR_DIALOG_BUTTON_0 + 4, NULL, TEXT("NInterface/Button/BUTTON_20X20_00_000.SPR"), 68, false, 0, 414, 4, 20, 20, 20, 20 );
-
-		m_pQuitButton = new CButton( this );
-		m_pQuitButton->Create( TOOLBAR_DIALOG_BUTTON_QUIT, NULL, TEXT("NInterface/Button/BUTTON_20X20_00_000.SPR"), 112, false, 0, pclclient->GetScreenXSize() - 214 - 80 - 30, 4, 20, 20, 20, 20 );
-
-
-		m_pDateStatic = new CStatic( this );
-		if( pclClient->siServiceArea == ConstServiceArea_Korea )
-		{
-		m_pDateStatic->Create( TOOLBAR_DIALOG_DATE_STATIC, NULL, TEXT("NInterface/Common/Common_4X17_00_103.SPR"), 3, true, 3, 31, 7, 123, 15, 123, 15 );
-		}
-		else if( pclClient->siServiceArea == ConstServiceArea_China )
-		{
-		m_pDateStatic->Create( TOOLBAR_DIALOG_DATE_STATIC, NULL, TEXT("NInterface/Common/Common_4X17_00_103.SPR"), 3, true, 3, 3 ,7, 160, 15, 160, 15 );
-		}		
-		else
-		{
-		m_pDateStatic->Create( TOOLBAR_DIALOG_DATE_STATIC, NULL, TEXT("NInterface/Common/Common_4X17_00_103.SPR"), 3, true, 3, 3 ,7, 160, 15, 160, 15 );
-		}
-
-		m_pMoneyStatic = new CStatic( this );
-		m_pMoneyStatic->Create( TOOLBAR_DIALOG_MONEY_STATIC, NULL, TEXT("NInterface/Common/Common_4X17_00_103.SPR"), 3, true, 3, 175, 7, 132, 15, 132, 15 );
-
-		m_pPositionStatic = new CStatic( this );
-		m_pPositionStatic->Create( TOOLBAR_DIALOG_POSITION_STATIC, NULL, TEXT("NInterface/Common/Common_4X17_00_103.SPR"), 3, true, 3, 446, 7, 102, 15, 102, 15 );
-		*/
 	}
 
 	SetTopMostWindow( true );
@@ -367,16 +320,6 @@ void CALLBACK CToolBarDlg::CallBackDialogToolBar( UINT nEvent, int nControlID, C
 				{
 					if( pclClient->IsCountrySwitch(Switch_SkillBook) )	
 					{
-						/*
-						if ( ((CNNewMagicInfoDlg*)pclclient->m_pDialog[ NNEWMAGICINFO_DLG ])->IsShow() == false )
-						{
-							((CNNewMagicInfoDlg*)pclclient->m_pDialog[ NNEWMAGICINFO_DLG ])->Show();
-						}
-						else
-						{
-							((CNNewMagicInfoDlg*)pclclient->m_pDialog[ NNEWMAGICINFO_DLG ])->Hide();
-						}
-						*/
 					}
 					else
 					{
@@ -394,58 +337,10 @@ void CALLBACK CToolBarDlg::CallBackDialogToolBar( UINT nEvent, int nControlID, C
 				break;
 			case TOOLBAR_DIALOG_BUTTON_0+4:
 				{	
-					/*
-					if( pclClient->bItemMallUseSwitch == FALSE)
-					{	
-					TCHAR* pText = GetTxtFromMgr(962);
-
-					pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText(TEXT("ItemMall"),pText, pclclient->clSelectedWorldInfo.baseinfo.worldname);
-					}
-					else
-					{
-					if( g_bFullScreen )
-					{
-					ShowWindow( pclclient->GetHwnd(), SW_MINIMIZE );
-					}
-					pclClient->pclItemMallManager->CreateItemMallDlg( pclclient->GetHwnd(), pclclient->GetInstance(), 0 );
-					}
-					*/
 				}
 				break;
 			case TOOLBAR_DIALOG_BUTTON_0+5:
 				{	
-					/*
-					if( pclClient->bItemMallUseSwitch == FALSE)
-					{	
-					TCHAR* pText = GetTxtFromMgr(962);
-
-					pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText(TEXT("ItemMall"),pText, pclclient->clSelectedWorldInfo.baseinfo.worldname);
-					}
-					else
-					{
-					if ( g_SoundOnOffDlg.m_bFullScreenMode )
-					{						
-					if(!pclclient->m_pDialog[NITEMMALL_DLG])
-					{
-					pclclient->CreateInterface(NITEMMALL_DLG);
-					}
-
-					cltGameMsgRequest_ItemMallItemList clinfo(1);
-					cltMsg clMsg(GAMEMSG_REQUEST_ITEMMALLITEMLIST, sizeof(clinfo), (BYTE*)&clinfo);
-					pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-					}
-					else
-					{
-
-					if(pclClient->pclItemMallManager->CreateItemMallDlg( pclclient->GetHwnd(), pclclient->GetInstance(), 1 ) )
-					{				
-					cltGameMsgRequest_ItemMallItemList clinfo(1);
-					cltMsg clMsg(GAMEMSG_REQUEST_ITEMMALLITEMLIST, sizeof(clinfo), (BYTE*)&clinfo);
-					pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-					}
-					}
-					}
-					*/
 				}
 				break;
 

@@ -1,4 +1,4 @@
-//-----------------------------------------------------------------------------
+﻿//-----------------------------------------------------------------------------
 // 2005/11/19 이제완
 //-----------------------------------------------------------------------------
 #include "NUtil.h"
@@ -548,27 +548,6 @@ void TimeAddHour(SYSTEMTIME* pSrc, SI32 siHour, SYSTEMTIME* pRet)
 	// 시간을 분으로 계산해서 함수 호출
 	TimeAddMinute(pSrc, siHour * 60, pRet);
 
-/*	if(uiSec == 0)		MakeBasicTimeValue();
-
-	if(pSrc == NULL)			return;
-	if(pRet == NULL)			return;
-
-	FILETIME	FileTime_Src;
-	FILETIME	FileTime_Ret;
-
-	UI64		uiSrc;
-	UI64		uiRet;
-	UI64		uiAddHour;
-
-	uiAddHour = (uiSec * 60 * 60) * siHour;
-
-	SystemTimeToFileTime(pSrc,	&FileTime_Src);
-	memcpy(&uiSrc, &FileTime_Src, sizeof(uiSrc));
-
-	uiRet = uiSrc + uiAddHour;
-	memcpy(&FileTime_Ret, &uiRet, sizeof(FileTime_Ret));
-
-	FileTimeToSystemTime(&FileTime_Ret, pRet);*/
 }
 
 //---------------------------------------------------------------

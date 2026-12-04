@@ -141,16 +141,6 @@ void CNHouseUserHorseDlg::Show()
 
 void CNHouseUserHorseDlg::Action()
 {
-/*	if(m_pList->GetSelectedIndex() < 0)
-	{
-		EnableButton(m_pButton[1], FALSE);	// 말 넣기
-		EnableButton(m_pButton[2], FALSE);	// 말 꺼내기
-	}
-	else
-	{
-		EnableButton(m_pButton[1], TRUE);	// 말 넣기
-		EnableButton(m_pButton[2], TRUE);	// 말 꺼내기
-	}*/
 	// 시전 소유주가 아닌경우 타이머 돌 필요 없으므로...
 	if( m_pclHouseUnit != NULL &&
 		m_pclHouseUnit->clPerson.GetPersonID() != pclClient->pclCM->CR[1]->pclCI->GetPersonID() )
@@ -222,27 +212,6 @@ void CALLBACK CNHouseUserHorseDlg::CallBackDialogNHouseUserHorseDlg( UINT nEvent
 							EnableButton(m_pButton[1], FALSE);
 							EnableButton(m_pButton[2], FALSE);
 
-						/*	TCHAR strImagePath[ _MAX_PATH ] = TEXT("");
-							GetCurrentDirectory( _MAX_PATH, strImagePath );
-
-							int BufLen = _tcslen( strImagePath );
-							if( strImagePath [ BufLen - 1 ] == '\\' )
-							{
-								strcat( strImagePath, TEXT("Interface\\Stable\\BeforeStable.html") );
-							}
-							else
-							{				
-								strcat( strImagePath, TEXT("\\Interface\\Stable\\BeforeStable.html") );
-							}							
-
-							//==================================
-							// 화면에 보여준다.
-							HWND hwnd = GetDlgItem(hDlg, IDC_STATIC_HOUSEUNIT_HORSEIMAGE);
-							if(hwnd)
-							{
-								DisplayHTMLPage(hwnd, strImagePath);
-							}
-							//==================================*/
 						}
 						else		// 마구간 지어 놓고 비어 있는 경우
 						{
@@ -254,28 +223,6 @@ void CALLBACK CNHouseUserHorseDlg::CallBackDialogNHouseUserHorseDlg( UINT nEvent
 							EnableButton(m_pButton[1], TRUE);	// 말 넣기
 							EnableButton(m_pButton[2], FALSE);
 													
-						/*	TCHAR strImagePath[ _MAX_PATH ] = TEXT("");
-							GetCurrentDirectory( _MAX_PATH, strImagePath );
-
-							int BufLen = _tcslen( strImagePath );
-
-							if( strImagePath [ BufLen - 1 ] == '\\' )
-							{
-								strcat( strImagePath, TEXT("Interface\\Stable\\Stable.html") );
-							}
-							else
-							{
-								strcat( strImagePath, TEXT("\\Interface\\Stable\\Stable.html") );
-							}
-
-							//==================================
-							// 화면에 보여준다.
-							HWND hwnd = GetDlgItem(m_hCurrentTabDlg, IDC_STATIC_HOUSEUNIT_HORSEIMAGE);
-							if(hwnd)
-							{
-								DisplayHTMLPage(hwnd, strImagePath);
-							}
-							//==================================*/
 						}
 						return;
 					}
@@ -289,27 +236,6 @@ void CALLBACK CNHouseUserHorseDlg::CallBackDialogNHouseUserHorseDlg( UINT nEvent
 						}
 					}
 
-					/*
-					SI16 Count = 0;
-					for ( SI16 i = 0; i < MAX_HOUSEUNIT_HORSENUMBER; ++i )
-					{
-					if ( pStgInfo->clHorse[ i ].siHorseUnique > 0 )
-					{
-					if ( SelectedListIndex == Count )
-					{
-					break;
-					}
-
-					++Count;
-					}
-					}
-
-					// 못 찾았음.
-					if ( i == MAX_HOUSEUNIT_HORSENUMBER )
-					{
-					return FALSE;
-					}
-					*/
 
 					TCHAR Buffer[ 256 ] = TEXT("");
 					TCHAR NeedText[ 256 ] = TEXT("");
@@ -341,55 +267,6 @@ void CALLBACK CNHouseUserHorseDlg::CallBackDialogNHouseUserHorseDlg( UINT nEvent
                         break;
 					}
 
-				/*	TCHAR strImagePath[ _MAX_PATH ] = TEXT("");
-					GetCurrentDirectory( _MAX_PATH, strImagePath );	
-
-					int BufLen = _tcslen( strImagePath );
-
-					if( strImagePath [ BufLen - 1 ] == '\\' )
-					{
-
-						//sprintf( Buffer, TEXT("Interface\\Stable\\%d.html"), pStgInfo->clPersonHorse[ SelectedListIndex ].clHorse.siHorseUnique );
-						switch ( pStgInfo->clHorse[ SelectedListIndex ].siHorseUnique )
-						{
-						case 1:
-						case 2:
-						case 3:
-							sprintf( Buffer, TEXT("Interface\\Stable\\%d.html"), pStgInfo->clHorse[ SelectedListIndex ].siHorseUnique );
-							break;
-						default:
-							strcpy( Buffer, TEXT("Interface\\Stable\\1.html") );
-							break;
-						}
-						strcat( strImagePath, Buffer );
-					}
-					else
-					{
-						//sprintf( Buffer, TEXT("Interface\\Stable\\%d.html"), pStgInfo->clPersonHorse[ SelectedListIndex ].clHorse.siHorseUnique );
-						switch ( pStgInfo->clHorse[ SelectedListIndex ].siHorseUnique )
-						{
-						case 1:
-						case 2:
-						case 3:
-							sprintf( Buffer, TEXT("\\Interface\\Stable\\%d.html"), pStgInfo->clHorse[ SelectedListIndex ].siHorseUnique );
-							break;
-						default:
-							strcpy( Buffer, TEXT("\\Interface\\Stable\\1.html") );
-							break;
-						}
-						strcat( strImagePath, Buffer );
-					}
-
-
-
-					//==================================
-					// 화면에 보여준다.
-					HWND hwnd = GetDlgItem(hDlg, IDC_STATIC_HOUSEUNIT_HORSEIMAGE);
-					if(hwnd)
-					{
-						DisplayHTMLPage(hwnd, strImagePath);
-					}
-					//==================================*/
 				}
 				break;
 			}

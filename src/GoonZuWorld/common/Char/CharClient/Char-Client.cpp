@@ -1124,21 +1124,6 @@ void cltCharClient::CharClientAction()
 	{
 		pclCushionCatEffect->Action( siCushion, GetKind() );
 	}
-	/*
-	if( pclCushionEffect )
-	{	
-	pclCushionEffect->Action( 
-	(GetCurrentOrder() == ORDER_SITDOWN)
-	&& bHaveCushion
-	, GetKind() , siDirection );
-	}
-	if( pclCushionCatEffect )
-	{
-	pclCushionCatEffect->Action( (GetCurrentOrder() == ORDER_SITDOWN)
-	&& bHaveCushion
-	, GetKind() );
-	}
-	*/
 	if( pclMVPEffect )
 	{
 		pclMVPEffect->Action();

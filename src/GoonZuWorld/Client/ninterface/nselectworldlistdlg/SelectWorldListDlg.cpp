@@ -570,16 +570,6 @@ void CNSelectWorldListDlg::Action()
 
 void CNSelectWorldListDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 {
-	/*
-	if( pclClient->siServiceArea == ConstServiceArea_Korea )
-	{
-		TSpr * pPCroomSpr	= pclClient->GetGlobalSpr(GIMG_SPECIAL_PCROOM_LARGE_MARK);
-		TSpr * pNoPCroomSpr = pclClient->GetGlobalSpr(GIMG_SPECIAL_NO_PCROOM_LARGE_MARK);
-
-		GP.PutSpr( pPCroomSpr,	 ScreenRX + GetX() + 115, ScreenRY + GetY() + 544 );
-		GP.PutSpr( pNoPCroomSpr, ScreenRX + GetX() + 581, ScreenRY + GetY() + 544 );
-	}
-	*/
 }
 
 void CNSelectWorldListDlg::ShowServerInfo(TCHAR* GoonzuName, GMONEY CurrentPrice, SI32 NPCRate, SI32 PeopleNum, GMONEY BonusMoney )

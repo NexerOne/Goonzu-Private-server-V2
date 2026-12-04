@@ -1,4 +1,4 @@
-//---------------------------------
+﻿//---------------------------------
 // 2003/5/17 김태곤
 //---------------------------------
 
@@ -1260,16 +1260,6 @@ SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidenti
 	{
 		mode = 2;
 	}
-	/*if ( mapindex >= MAPINDEX_DAEMADO && (pclidentity == NULL ||
-	(pclidentity && pclidentity->siIdentity != IDENTITY_PERSON_SUMMON) ) && pclKindInfoSet->pclKI[kind]->IsAtb(ATB_MONSTER) )
-	{
-		mode	= 2;
-	}
-	else
-	{
-		mode	= 0;
-	}
-	*/
 
 	charunique = cltCharServer::FindEmptyCharUnique(mode);
 
@@ -1319,16 +1309,6 @@ SI32 cltServer::SetNPCChar(SI32 kind, SI16 villageunique, cltIdentity* pclidenti
 
 		if(itemmode != NPCITEMMODE_NONE)
 		{
-			/*if ( siEventItemDropRate && rand() % siEventItemDropRate == 0 )
-			{
-				SI32 itemunique = 8150 ; // 반격의 깃발
-				SI32 ref = pclItemManager->FindItemRefFromUnique(itemunique);
-				if(ref > 0)
-				{
-					clItem.Set( &pclItemManager->pclItemInfo[ref]->clItem);
-					bitemreadyswitch = true;
-				}
-			}*/
 				// 대박 아이템을 준다. -글로벌 버전만;
 				if( itemmode != NPCITEMMODE_GM && !bitemreadyswitch && rand() % 10000 == 0
 					&& IsWhereServiceArea( ConstServiceArea_English | ConstServiceArea_NHNChina | ConstServiceArea_EUROPE )
@@ -1893,16 +1873,6 @@ BOOL cltServer::ServerAction()
 	//----------------------------
 	// 통계 데이터 처리 - 날짜가 넘어간 경우
 	//----------------------------
-	/*	if( bChangeDay )
-	{
-	// 이전 날짜 23:59:00.000 ~ 23:59.99.999 사이의 데이터를 처리하기 위해 한번더 저장한다.
-	TCHAR	szFilename[MAX_PATH];
-	SYSTEMTIME stSaveTime;
-	TimeSubDate(&sTime, 1, &stSaveTime);
-	StringCchPrintf(szFilename, sizeof(szFilename), "./Statistics/Statistics_%04d%02d%02d.log", stSaveTime.wYear, stSaveTime.wMonth, stSaveTime.wDay );
-	NStatistics_Write( szFilename, &stSaveTime );
-	}
-	*/
 	//------------------------------------
 	// 서버 초기에 필요한 작업 
 	//------------------------------------
@@ -5519,49 +5489,6 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 
 	//영진 [공성전] 부모-자식 마을 시스템 폐지
 
-	/*	pclVillageManager->SetWarResult( winVillage, loseVillage );
-
-	cltStrInfo *pWinStrInfo, *pLoseStrInfo;
-
-	pWinStrInfo = GetStrInfo( winVillage, RANKTYPE_CITYHALL );
-	if(pWinStrInfo == NULL)return ;
-	pLoseStrInfo = GetStrInfo( loseVillage, RANKTYPE_CITYHALL );
-	if(pLoseStrInfo == NULL)return ;
-
-	if( pWinStrInfo && pLoseStrInfo ) {
-
-		pWinStrInfo->clCityhallStrInfo.siParentVillage = 
-			pclVillageManager->pclVillageInfo[ winVillage ]->clVillageVary.siParentVillage;
-
-		pWinStrInfo->clCityhallStrInfo.siMasterVillage = 
-			pclVillageManager->pclVillageInfo[ winVillage ]->clVillageVary.siMasterVillage;
-
-		pLoseStrInfo->clCityhallStrInfo.siParentVillage = 
-			pclVillageManager->pclVillageInfo[ loseVillage ]->clVillageVary.siParentVillage;
-
-		pLoseStrInfo->clCityhallStrInfo.siMasterVillage = 
-			pclVillageManager->pclVillageInfo[ loseVillage ]->clVillageVary.siMasterVillage;
-
-	}
-
-
-	// DB갱신 
-	{
-
-		sDBRequest_SetParentVillage clMsg( loseVillage, winVillage, 
-			pclVillageManager->pclVillageInfo[ loseVillage ]->clVillageVary.siMasterVillage );
-
-		SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);	
-	}
-
-	{
-		sDBRequest_SetParentVillage clMsg( winVillage, 
-			pclVillageManager->pclVillageInfo[ winVillage ]->clVillageVary.siParentVillage,
-			pclVillageManager->pclVillageInfo[ winVillage ]->clVillageVary.siMasterVillage );
-
-		SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);	
-	}
-	*/
 
 		// 마을 공성전 전적에 따른 포상
 	{
@@ -5702,22 +5629,6 @@ void cltServer::SetWarResult( SI32 winVillage, SI32 loseVillage )
 		WinnerGetVillageMoney    = 10000000 + (RankGap * 60000);
 	}
 
-	/*
-	// 승리 국가 처리
-
-	//관청 자본금 증가
-	{
-		sDBRequest_ChangeStrMoney sendMsg( CHANGESTRMONEY_VILLAGEWAR, 0, winVillage, RANKTYPE_CITYHALL, WinnerGetVillageWarScore );
-		pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
-
-	}
-
-	// 패배 국가 처리
-	//관청 자본금 차감
-	{
-		sDBRequest_ChangeStrMoney sendMsg( CHANGESTRMONEY_VILLAGEWAR, 0, loseVillage, RANKTYPE_CITYHALL, -WinnerGetVillageWarScore );
-		pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
-	}*/
 
 
 		//공성전 끝. 결과 메시지 DB로. 포인트 가감, 자본금 가감 이 이루어짐.
@@ -6692,54 +6603,6 @@ bool cltServer::PushCash(SI16 charunique, SI32 personid, TCHAR* szaccountid, GMO
 	//----------------------------------------------------------------
 
 	if( siServiceArea != ConstServiceArea_Korea ) return false;
-	/*
-	if ( personid < 1 )
-	{
-		return false;
-	}
-
-	if(PushCashListIndex >= MAX_PUSH_CASH_LIST_NUMBER)return false;
-
-	PushCashList[PushCashListIndex].Set( charunique, personid, szaccountid, money, reason, day );
-	PushCashListIndex++;
-
-	TCHAR buffer[256]=TEXT("");
-	sprintf(buffer, TEXT("AccountID:%s Money:%d"), szaccountid, money);
-
-	bool bcheck = false;
-	if(reason == PUSHCASH_REASON_QUEST)
-	{
-		strcat(buffer, TEXT("(Quest)"));
-		bcheck = true;
-	}
-	else if(reason == PUSHCASH_REASON_GAMEMASTER)
-	{
-		strcat(buffer, TEXT("(GM)"));
-		bcheck = true;
-	}
-	else if(reason == PUSHCASH_FOREIGNMERCHANTBUY)
-	{
-		strcat(buffer, TEXT("(ReSell)"));
-		bcheck = true;
-	}
-	/*	else if(reason == PUSHCASH_REASON_ATTENDANCE)
-	{
-		strcat(buffer, TEXT("(Attendance)"));
-		bcheck = true ;
-	}*/
-		/*
-		if(bcheck)
-		{
-			pclLog->FilePrint(TEXT("Config\\Cash.log"), buffer);		
-		}
-
-
-		if(charunique)
-		{
-			SendServerResponseMsg(0, SRVAL_GIVECASH,  money, reason, charunique);
-		}
-
-		*/
 
 			//----------------------------------------------------------------
 			// 서버만 컴파일 됨
@@ -6760,53 +6623,6 @@ bool cltServer::PopCash()
 
 	if(PushCashListIndex <= 0)return false;
 	//if(sTime.wMinute <= 1)return false;
-	/*
-	SI32 i;
-
-	for(i = 0;i < PushCashListIndex;i++)
-	{
-		/*	
-		sDBRequest_GiveCash clMsg( 
-			PushCashList[i].usCharID,
-			PushCashList[i].siPersonID, 
-			PushCashList[i].szAccountID, 
-			PushCashList[i].siMoney,
-			PushCashList[i].siReason );
-
-		pclGameDBProcess->SendMsg( DBSELECT_CASH, (sPacketHeader *)&clMsg);
-
-
-		if( PushCashList[ i ].szAccountID[ 1 ] == '_' &&
-			PushCashList[ i ].szAccountID[ 0 ] == 's' ) {
-
-
-				NCashRequest_GiveEventCash sendMsg(
-					PushCashList[i].usCharID,
-					PushCashList[i].siPersonID, 
-					&PushCashList[i].szAccountID[ 2 ], 
-					PushCashList[i].siMoney,
-					PushCashList[i].siReason,
-					PushCashList[i].siDay,
-					2 );
-
-				pclNCashProcess->SendMsg( 2, (sPacketHeader *)&sendMsg );
-
-			} else {
-
-				NCashRequest_GiveEventCash sendMsg(
-					PushCashList[i].usCharID,
-					PushCashList[i].siPersonID, 
-					PushCashList[i].szAccountID, 
-					PushCashList[i].siMoney,
-					PushCashList[i].siReason,
-					PushCashList[i].siDay,
-					1 );
-
-				pclNCashProcess->SendMsg( 1, (sPacketHeader *)&sendMsg );
-			}
-
-	}
-	*/
 		PushCashListIndex = 0;
 
 
@@ -7491,32 +7307,6 @@ BOOL cltServer::GMOrder( TCHAR *pOrder )
 	}
 
 
-	/*else if( _tcscmp( cmd, TEXT("/giftnt") ) == 0 ) {
-
-	TCHAR RecvGiftName[ 256 ] = TEXT("");
-	TCHAR MasterNoticeMsg[ 256 ] =TEXT("");
-
-	_stscanf( szOrder, TEXT("%s %s"), cmd, RecvGiftName );
-
-	SI32 size = _tcslen( RecvGiftName );
-
-	if( size == 0 || size > 32 ) return FALSE;
-
-	StringCchCopy( MasterNoticeMsg, 256, &szOrder[ 9 + size ] );
-
-	RecvGiftName[ 255 ] = NULL;
-	MasterNoticeMsg[ 255 ] = NULL;
-
-	if( _tcslen( RecvGiftName ) < 1 )
-	{
-	}
-	else
-	{
-		cltGameMsgResponse_GiftNT clinfo( RecvGiftName, MasterNoticeMsg );
-		cltMsg clMsg(GAMEMSG_RESPONSE_GIFTNT, sizeof(clinfo), (BYTE*)&clinfo);
-		pclCM->SendAllPersonMsg((sPacketHeader*)&clMsg);
-	}
-}*/
 
 /*else if( _tcscmp( cmd, TEXT("/ntlogin") ) == 0 ) {
 pclNoticeManager->OnOffLogInNotice();
@@ -8897,74 +8687,6 @@ void cltServer::BegnnerVillage_SetVillageChief( SI32 siPersonID )
 
 	sDBRequest_Candidate clMsg( 0, siPersonID, &clSimpleRank );
 	pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);
-	/*
-	//-- 이미 공작이 영주일 경우 초보자 마을의 영주로 임명하지 않는다
-	cltRank* pclRank = pclRankManager->GetRankInfo( siPersonID );
-	if ( pclRank != NULL )
-	{
-		if ( pclRank->GetRankType() == RANKTYPE_CITYHALL )
-		{
-			return;
-		}
-	}
-
-	//-------------------------------------------------------------------------------------------
-	//	초보자 마을에 기존 영주가 있을경우 해고 시킨다
-	//-------------------------------------------------------------------------------------------
-
-	cltRank* pclOldRank = pclRankManager->GetRank( RANKTYPE_CITYHALL, Const_Beginner_Village );
-
-	if ( pclOldRank != NULL )
-	{
-		cltRank clOldRank;
-		SI32	siOldPersonID	= 0;
-		SI32	siOldCharID		= 0;
-
-		clOldRank.Set( pclOldRank );
-
-		siOldPersonID	= clOldRank.clPerson.GetPersonID();
-		siOldCharID		= pclCM->GetIDFromPersonID( siOldPersonID );
-
-		cltLetterMsg_Fire clFire( &clOldRank.clRank, &pclTime->clDate );
-
-		SendLetterMsg( siOldPersonID, (cltLetterHeader*)&clFire );
-
-		if ( pclCM->IsValidID(siOldCharID) )
-		{
-			pclCM->CR[siOldCharID]->pclCI->clCharRank.Init();
-			pclCM->CR[siOldCharID]->SetUpdateSwitch( UPDATE_RANK, true, 0 );
-		}
-	}
-
-
-	//-------------------------------------------------------------------------------------------
-	//	공작을 영주로 임명한다
-	//-------------------------------------------------------------------------------------------
-
-	//-- 취임 일자
-	cltStrInfo	*pclStrInfo = GetStrInfo( Const_Beginner_Village, RANKTYPE_CITYHALL );
-	pclStrInfo->clCityhallStrInfo.clChiefDate.Set( &pclTime->clDate );
-
-	//-- 신분정보
-	cltSimpleRank	clChiefRank;
-	clChiefRank.Set( RANKTYPE_CITYHALL, Const_Beginner_Village );
-
-	cltSimplePerson	clChiefPerson;
-	clChiefPerson.Set( siPersonID, pclCM->CR[siCharID]->GetName() );
-
-	//-- 새로운 신분으로 업데이트
-	pclRankManager->SetRank( &clChiefRank, &clChiefPerson );
-
-	//-- 임명된 공작에게 쪽지를 보낸다
-	cltLetterMsg_BeRank clBeRank( &clChiefRank, &pclTime->clDate );
-
-	SI32 siLetterID = SendLetterMsg( siPersonID, (cltLetterHeader*)&clBeRank );
-	if ( pclCM->IsValidID( siLetterID ) )
-	{
-		pclCM->CR[siLetterID]->pclCI->clCharRank.Set( &clChiefRank );
-		pclCM->CR[siLetterID]->SetUpdateSwitch( UPDATE_RANK, true, 0 );
-	}
-	*/
 }
 
 void cltServer::ValentineDayNpc( void )

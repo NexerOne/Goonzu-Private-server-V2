@@ -56,16 +56,6 @@ void CALLBACK NVillageTreeDlg::CallBackVillageTreeDlg( UINT nEvent, int nControl
 			pclclient->SetMsgBox( &MsgBox, TempBuffer, Size );
 			
 
-			/*
-			SI32 CharUnique = m_pclStructureManager->CharUnique;
-			SI32 id = 1;
-
-			if( m_selectedVillage > 0 && m_selectedVillage < MAX_VILLAGE_NUMBER ) {
-
-				cltMsg clMsg( GAMEMSG_REQUEST_DECLAREWAR, m_selectedVillage );
-				pclClient->pclCM->CR[id]->SendNetMsg( (BYTE*)&clMsg );
-			}
-			*/
 		}
 		break;
 
@@ -346,17 +336,6 @@ void NVillageTreeDlg::InsertTreeItem( SI32 parentref, cltVillageInfo *pParentVil
 				break;
 			}
 
-/*			
-			ti.hParent = pNode;
-			ti.hInsertAfter = TVI_LAST;
-			ti.item.mask = TVIF_TEXT | TVIF_PARAM;
-			ti.item.pszText = buf;
-			ti.item.lParam = i;
-
-			node = TreeView_InsertItem( htree, &ti );
-
-			InsertTreeItem( htree, node, pclVill );
-*/
 			sTreeItem.siIndex = i;
 			sTreeItem.siFileIndex = -1;
 			sTreeItem.siImageIndex = 0;

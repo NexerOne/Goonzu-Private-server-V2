@@ -85,17 +85,6 @@ bool cltItemManagerServer::GetDismantleMaterial(cltCharServer* pclchar, cltItem 
 	SI32 skilllevel = 0;
 	if(skilllevel <= 0)return false;
 
-	/*
-	SI16 itemgetrate = 40;
-
-	if(skilllevel > 30)
-	{
-	itemgetrate += (skilllevel - 30) / 2;
-	skilllevel = 30;
-	}
-
-	itemgetrate += skilllevel/2;
-	*/
 
 	// ¿ø·á È¹µæ·üÀ» ±¸ÇÑ´Ù. 
 	SI16 itemgetrate = 40 + skilllevel * 2 / 3 + ( skilllevel - 30 ) /2;

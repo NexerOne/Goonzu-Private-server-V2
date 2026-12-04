@@ -276,23 +276,6 @@ bool CNBossMarketDetailDlg::CheckValidation()
 
 void CNBossMarketDetailDlg::UpdateControls( SI16 in_psiIndex )
 {
-/*	if( CheckValidation() == FALSE ) return;
-
-	if(m_bFileNameMode)
-	{
-        m_pDetailImage->SetFileName( m_ppImageFileName[ in_psiIndex ] );
-	}
-	else
-	{
-		m_pDetailImage->SetFontIndex( m_psiImageIndex[ m_siCurSceneIndex ]);
-	}
-
-	TCHAR* pText = NULL;
-	pText = GetTxtFromMgr( m_psiTextIndex[ m_siCurSceneIndex ] );
-
-	if(pText == NULL ) return;
-
-	m_pExplainEdit->SetText( pText );   */                    
 }
 
 void CNBossMarketDetailDlg::SetPortrait( TCHAR* in_pImageFullPath, SI16 in_siIndex )
@@ -305,19 +288,6 @@ void CNBossMarketDetailDlg::SetPortrait( TCHAR* in_pImageFullPath, SI16 in_siInd
 
 void CNBossMarketDetailDlg::SetTextInfo( SI16 *in_pTextNum, SI16 in_siMaxIndex )
 {
-/*	if(in_pTextNum == NULL && in_siMaxIndex <= 0 ) return;
-
-	m_psiTextIndex = new SI16[in_siMaxIndex];
-
-	for(SI16 i=0; i<in_siMaxIndex; i++)
-        m_psiTextIndex[i] = in_pTextNum[i];
-
-	TCHAR* pText = NULL;
-	pText = GetTxtFromMgr( m_psiTextIndex[ m_siCurSceneIndex ] );
-
-	if(pText == NULL ) return;
-
-	m_pExplainEdit->SetText( pText );   */                    
 }
 
 void CNBossMarketDetailDlg::SetMaxScene( SI16 in_siMaxScene )

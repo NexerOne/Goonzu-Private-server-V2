@@ -72,16 +72,6 @@ void CNLetterDlg::Minimi(BOOL bMini )
 		m_siOldPosY = GetY();
 		SetMoveable(FALSE);
 		
-		/*
-		SI16 MiniOffsetX = 0;
-		if( pclclient->m_pDialog[NPARTY_DLG] && ((CNPartyDlg*)pclclient->m_pDialog[NPARTY_DLG])->IsMinimi() )
-			MiniOffsetX += 35;
-
-		if( pclclient->m_pNPrivateChatDlgMgr->IsMinimi())
-			MiniOffsetX += 35;
-		
-		SetDialogPos( pclclient->GetScreenXSize() - 32 - MiniOffsetX, 210, 32, 34 );
-		*/
 		SI16 PartyMinimizedSlot = 0, PrivateChatMinimizedSlot = 0, HelpButtonMiniMizedSlot = 0, LoveLevelMiniMizedSlot = 0 , FamilyCookieEffect = 0  , FamilyMini = 0, siDormancyMiniMizedSlot = 0;
 
 		if( pclclient->m_pDialog[NPARTY_DLG])
@@ -155,17 +145,6 @@ void CNLetterDlg::Minimi(BOOL bMini )
 }
 void CNLetterDlg::Action()
 {
-	/*
-	if(m_bMini)
-	{	
-		if(m_pImageMinimized == NULL) return;
-		
-		// 0 ฐ๚ 1ภฬ นÝบนตส
-		SI32 imgfont = m_pImageMinimized->GetFontIndex() + 1;
-		if(imgfont >= 4 ) imgfont = 2; 
-		m_pImageMinimized->SetFontIndex( imgfont );
-	}
-*/
 	/*
 	Popupflag++;
 	if(Popupflag>200)
@@ -449,44 +428,6 @@ void CALLBACK CNLetterDlg::NLetterDlgProc(UINT nEvent, int nControlID, CControll
 }
 
 
-/*
-
-void CNLetterDlg::Show()
-{
-
-	CDialogController::Show( true);
-	if ( m_bShow )
-	{
-		return;
-	}
-
-	//m_bShow = true;	
-	//ShowWindow ( m_hDlg, SW_SHOWNORMAL );
-
-	return;
-}
-
-void CNLetterDlg::Hide()
-{
-
-	CDialogController::Show( false );
-
-	if ( ! m_bShow )
-	{
-		return;
-	}
-	m_bShow = false;
-	//ShowWindow( m_hDlg, SW_HIDE );
-	m_pLetterMgr->Clear();
-
-	return;
-}
-
-bool CNLetterDlg::IsShow()
-{
-	return m_bShow;
-}
-*/
 
 
 void CNLetterDlg::ShowMinimizeButton(bool haveMinimizeButton)

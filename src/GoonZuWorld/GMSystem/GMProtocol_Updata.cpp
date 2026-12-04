@@ -147,30 +147,6 @@ SI16 CGMProtocol_Updata::BasicInfoUpdata( sGMRequest_UpdateData* pRecvMsg , SI32
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	//  주식 추가하기
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-	/*
-	case UPDATA_ID_BASICINFO_STOCK_ADD:
-		{
-			SI32 siVillageUnique	= 0;
-			SI32 siStockAmount		= 0;
-
-
-			pRecvMsg->GetDataInt( "villageunique", &siVillageUnique );
-			if ( (siVillageUnique <= 0) || (siVillageUnique >= MAX_VILLAGE_NUMBER) )
-			{	
-				return UPDATA_ERROR_MSG_WRONG_VILLAGE_UNIQUE;
-			}
-
-			pRecvMsg->GetDataInt( "stockamount", &siStockAmount );
-			if (siStockAmount <= 0)
-			{	
-				return UPDATA_ERROR_MSG_WRONG_STOCK_AMOUNT;
-			}
-
-			sDBRequest_StockDistributionOrder clMsg( siVillageUnique, siPersonID, siCharID, siStockAmount, 0, false );
-			pclserver->SendDBMsg( DBSELECT_BASE, (sPacketHeader *)&clMsg );	
-		}
-		return Const_UpData_Success;
-	*/
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	//  버프 수정하기
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -262,46 +238,6 @@ SI16 CGMProtocol_Updata::BasicInfoUpdata( sGMRequest_UpdateData* pRecvMsg , SI32
 
 SI16 CGMProtocol_Updata::SkillInfoUpdata( sGMRequest_UpdateData* pRecvMsg , SI32 siButtonID , cltCharServer* pclChar )
 {
-	/*
-	if ( (pRecvMsg == NULL) || (siButtonID <= 0) )
-	{
-		return UPDATA_ERROR_MSG_DO_NOT_RUN;
-	}
-
-	cltServer*	pclserver	= (cltServer*)pclClient;
-	if ( pclserver == NULL )
-	{
-		return UPDATA_ERROR_MSG_DO_NOT_RUN;
-	}
-
-	SI32		siPersonID	= 0;
-	SI32		siCharID	= 0;
-
-
-	pRecvMsg->GetDataInt( "personid", &siPersonID );
-	// PersonID가 0 이하면 잘못받아온 아이디
-	if ( siPersonID <= 0 )
-	{
-		return UPDATA_ERROR_MSG_NO_PERSONID;
-	}
-
-	// pclChar의 포인터값이 존재 한다면(캐릭터가 접속해 있다면) 케릭터 ID를 받아온다
-	if ( pclChar != NULL )
-	{
-		siCharID = pclChar->GetCharID();
-	}
-
-
-	switch( siButtonID ) 
-	{
-		case UPDATA_ID_SKILL_NONE:
-			{
-				return UPDATA_ERROR_MSG_DO_NOT_RUN;
-			}
-	
-		return Const_UpData_Success;
-	}
-	*/
 	return UPDATA_ERROR_MSG_DO_NOT_RUN;
 }
 

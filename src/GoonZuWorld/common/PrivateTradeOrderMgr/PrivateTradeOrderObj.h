@@ -62,16 +62,6 @@ struct stTradeData
 		m_clTradeHorse.Set( pclHorse );
 	}
 
-	/*
-	void ChangeMode()
-	{
-		memset( m_clItem, 0, sizeof( cltItem ) * MAX_PRIVATETRADEORDER_ITEM_NUM );
-		memset( m_siSelectedInventoryPos, 0, sizeof( SI16 ) * MAX_PRIVATETRADEORDER_ITEM_NUM );
-		m_siPrice = 0;
-		m_bMyAccept = false;
-		m_bOtherAccept = false;
-	}
-	*/
 
 };
 

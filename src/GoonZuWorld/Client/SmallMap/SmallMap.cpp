@@ -398,19 +398,6 @@ INT_PTR CALLBACK cltSmallMap::SMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, L
 						DragStartX = MouseX;
 						DragStartY = MouseY;
 					}
-					/*
-
-					SI32 tilex, tiley;
-					GetSmallMapTileXYFromCord(MouseX + DrawStartPosX, MouseY + DrawStartPosY, &tilex, &tiley);
-			
-					if(tilex >= 0 && tilex < MapXsize && tiley >=0 && tiley < MapYsize)
-					{
-						ParentMapX = tilex;
-						ParentMapY = tiley;
-
-						StandardX  = tilex;	StandardY  = tiley;
-					}
-					*/
 
 				}
 			}

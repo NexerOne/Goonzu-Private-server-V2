@@ -72,35 +72,6 @@ cltGateManager::~cltGateManager()
 void cltGateManager::ReadGateData(SI32 ServiceArea)
 {
 	cltGateInfo aGateInfo;
-/*
-	NDataLoader	dataloader;
-	BOOL bLoadFile = FALSE;
-
-	switch(ServiceArea)
-	{
-	case ConstServiceArea_Korea :
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/GateInfoK.txt") );
-		break;
-	case ConstServiceArea_China :
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/GateInfoC.txt") );
-		break;
-	case ConstServiceArea_Japan : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/GateInfoJ.txt") );
-		break;
-	case ConstServiceArea_English : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/GateInfoE.txt") );
-		break;
-	case ConstServiceArea_USA : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/GateInfoU.txt") );
-		break;
-	case ConstServiceArea_Taiwan : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/GateInfoT.txt") );
-		break;
-	default:
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/GateInfo.txt") );
-		break;
-	}
-*/
 	TCHAR	datfilename[30];
 	if( pclClient->siServiceArea == ConstServiceArea_Korea )	// ÇÑ±¹
 	{

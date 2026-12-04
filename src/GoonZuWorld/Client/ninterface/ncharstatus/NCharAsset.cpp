@@ -40,7 +40,6 @@
 // Common
 //-----------------------------
 #include "PersonInfo.h"
-#include "HintDlg/HintDlg.h"
 #include "Char\CharManager\CharManager.h"
 
 //-----------------------------
@@ -480,36 +479,6 @@ void cltNAssetStatus::Action()
 
 	//_LEON_GUILD_STOCK
 	// 길드 주식
-/*	if(pclchar->pclCI->clGuildStock.clInfo.IsSame(&clOldGuildStockInfo) == false)
-	{
-		// 정보를 업데이트 한다. 
-		clOldGuildStockInfo.Set(&pclchar->pclCI->clGuildStock.clInfo);
-
-		// 기존의 리스트를 삭제한다. 
-		m_pListbox_guildstock->Clear();
-
-		for(i = 0;i < MAX_STOCK_KIND_IN_ACOUNT;i++)
-		{
-			SI32 villageunique  = pclchar->pclCI->clGuildStock.clInfo.clUnit[i].siVillageUnique;
-			UI08 unitslot	    = pclchar->pclCI->clGuildStock.clInfo.clUnit[i].uiUnitSlot;
-			SI32 num			= pclchar->pclCI->clGuildStock.clInfo.clUnit[i].siAmount;
-			
-			if(villageunique > 0 && villageunique < MAX_VILLAGE_NUMBER )
-			{
-				if(unitslot >=0 && unitslot < MAX_GUILDUNIT_NUMBER )
-				{
-                    pText = GetTxtFromMgr(5427);
-					StringCchPrintf(buffer, 256, pText, pclClient->pclVillageManager->GetName(villageunique), unitslot+1, num );
-
-					tmpListBoxItemData.Init();
-					tmpListBoxItemData.Set( 0, buffer );
-					m_pListbox_guildstock->AddItem( &tmpListBoxItemData );
-				}
-			}
-		}
-		m_pListbox_guildstock->Refresh();
-
-	}*/
 
 	// 시전 
 	m_pListbox_house->Clear();

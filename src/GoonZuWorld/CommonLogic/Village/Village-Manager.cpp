@@ -836,38 +836,6 @@ void cltVillageManager::GetCurrentVillageUserNum()
 
 void cltVillageManager::SetWarResult( SI32 siWinVillage, SI32 siLoseVillage )
 {
-/*
-	int i=0;
-
-	cltVillageVary *pclWinVillVary, *pclLoseVillVary;
-
-	pclWinVillVary = &pclVillageInfo[ siWinVillage ]->clVillageVary;
-	pclLoseVillVary = &pclVillageInfo[ siLoseVillage ]->clVillageVary;
-
-	int parent = pclWinVillVary->siParentVillage;
-
-	while( parent ) {
-
-		if( parent == siLoseVillage ) {
-
-			pclWinVillVary->siParentVillage = pclLoseVillVary->siParentVillage;
-			pclWinVillVary->siMasterVillage = pclLoseVillVary->siMasterVillage;
-		}
-
-		parent = pclVillageInfo[ parent ]->clVillageVary.siParentVillage;
-
-	}
-
-	// 승리한 마을을 패배한 마을의 부모 마을로 설정한다
-	pclLoseVillVary->siParentVillage = siWinVillage;
-
-	// 패배한 마을의 최고부모마을을 설정한다
-	if( pclWinVillVary->siMasterVillage == 0 ) {
-		pclLoseVillVary->siMasterVillage = siWinVillage;
-	} else {
-		pclLoseVillVary->siMasterVillage = pclWinVillVary->siMasterVillage;
-	}
-*/
 }
 
 void cltVillageManager::ResetDeclareWar()
@@ -1000,33 +968,6 @@ SI32 cltVillageManager::GetPersonalShopNumber(SI32 villageunique)
 // 파일에서 읽어서 지도에 마을을 심는다. 
 BOOL cltVillageManager::LoadVillage(SI32 gamemode, SI32 servicearea)
 {
-/*
-	NDataLoader	dataloader;
-	BOOL bLoadFile=FALSE;
-
-	switch( pclClient->siServiceArea )
-	{
-	case ConstServiceArea_Korea :
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/VillageInfoK.txt") );
-		break;
-	case ConstServiceArea_China :
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/VillageInfoC.txt") );
-		break;
-	case ConstServiceArea_Japan : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/VillageInfoJ.txt") );
-		break;
-	case ConstServiceArea_English : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/VillageInfoE.txt") );
-		break;
-	case ConstServiceArea_Taiwan : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/VillageInfoT.txt") );
-		break;
-	case ConstServiceArea_USA  : 
-		bLoadFile = dataloader.LoadDataFromFile( TEXT("Data/VillageInfoU.txt") );
-		break;
-
-	}
-*/
 	TCHAR	datfilename[25];
 	if( pclClient->siServiceArea == ConstServiceArea_Korea )	// 한국
 	{

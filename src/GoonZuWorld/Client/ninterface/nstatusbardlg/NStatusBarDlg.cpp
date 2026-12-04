@@ -1095,40 +1095,6 @@ void CNStatusBarDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 	//	}
 	//}
 	
-/*	HDC hdc;	
-	if(pclclient->lpBackScreen->GetDC(&hdc) == DD_OK)
-	{
-		SetBkMode(hdc, TRANSPARENT);
-
-
-		HFONT hFont;
-		if ( pclClient->siServiceArea == ConstServiceArea_English )
-		{
-			hFont = g_FontManager.SetFont( 12, TEXT("Tahoma") );
-		}
-		else
-		{
-			hFont = g_FontManager.SetFont( 11 );
-		}
-
-		HFONT hOldFont = NULL;
-		if ( hFont != NULL )
-		{
-			hOldFont = (HFONT)SelectObject( hdc, hFont );
-		}		
-
-		SetTextAlign( hdc, TA_CENTER ); 
- 		SetTextColor(hdc,RGB(255,255,255));
-   		TextOut(hdc,GetX()+ GetWidth() - pVersionSpr->GetXSize() + pclclient->GetScreenRX() + 63 ,GetY() + GetHeight() - pVersionSpr->GetYSize() + pclclient->GetScreenRY() + 8,m_szVersionAndServerName,lstrlen(m_szVersionAndServerName));
-		
-
-		if ( hOldFont )
-		{
-			SelectObject( hdc, hOldFont );			
-		}			
-		pclclient->lpBackScreen->ReleaseDC(hdc);
-	}
-	///////// 텍스트 출력 끝*/
 
 	return;
 }

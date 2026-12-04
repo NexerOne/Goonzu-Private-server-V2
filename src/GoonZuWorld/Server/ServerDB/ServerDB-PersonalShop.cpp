@@ -529,19 +529,6 @@ void cltServer::DOMSG_DBMSG_RESPONSE_PERSONALSHOPSELLITEM(sPacketHeader* pPacket
 				pclCM->CR[shoppercharid]->SetUpdateSwitch(UPDATE_IP, true, 0);
 				
 				// 물건이 몽딴 팔리면 Stop시키도록 한다.
-				/*
-				if(bShopSoldOut == TRUE)
-				{
-					// 캐릭터의 개인상점을 설정한다. 
-					((cltCharServer* )pclCM->CR[shoppercharid])->SetPersonalShopBanner(NULL);
-					((cltCharServer* )pclCM->CR[shoppercharid])->SetPersonalShopData(false, NULL);
-					
-					// 이웃들에게 종료가 되었음을 알려준다.
-					cltGameMsgResponse_StopPersonalShop clinfo(pclCM->CR[shoppercharid]->GetCharUnique(), pclCM->CR[shoppercharid]->pclCI->GetPersonID(), 2);
-					cltMsg clMsg(GAMEMSG_RESPONSE_STOPPERSONALSHOP, sizeof(clinfo), (BYTE*)&clinfo);
-					((cltCharServer*)pclCM->CR[shoppercharid])->SendNeighbourMsg(&clMsg, true);
-				}
-				else*/
 				{
 					// 개인상점 갱신정보를 보낸다.
 					cltGameMsgResponse_UpdatePersonalShopData clinfo(shoppercharid, &clShopData,itemunique ,itemnum, itemcoast,TRUE);

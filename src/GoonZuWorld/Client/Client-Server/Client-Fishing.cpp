@@ -9,7 +9,6 @@
 #include "..\Interface\SoundOnOffDlg\SoundOnOffDlg.h"
 #include "../NInterface/NSoundOnOffDlg/NSoundOnOffDlg.h"
 
-#include "..\Interface\FishingDlg\FishingDlg.h"
 #include "..\NInterface\NFishingDlg\NFishingDlg.h"
 #include "..\Interface\DrawChat\DrawChat.h"
 

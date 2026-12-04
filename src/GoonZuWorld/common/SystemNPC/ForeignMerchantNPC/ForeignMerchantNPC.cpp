@@ -40,20 +40,6 @@ void CForeignMerchantNPC::Initialize()
 
 void CForeignMerchantNPC::Destroy()
 {
-	/*
-	if( pclClient->GameMode == GAMEMODE_SERVER )
-	{
-		if ( m_siStatus == FOREIGNMERCHANT_BUY_STATUS )
-		{
-			cltServer *pclserver = (cltServer *)pclClient;
-
-			// DB 로 교역 NPC 셑팅을 보낸다.
-			sDBRequest_SetForeignMerchantNPCInfo clMsg(m_siForeignMerchantKind, sForeignMerchantNPCInfo.siBuyItemUnique, sForeignMerchantNPCInfo.siBuyItemAveragePrice, sForeignMerchantNPCInfo.siBuyItemRestNum, &sForeignMerchantNPCInfo.clDate );
-			
-			pclClient->SendDBMsg((sPacketHeader *)&clMsg);	
-		}
-	}
-	*/
 }
 
 SI16 CForeignMerchantNPC::GetStatus()
@@ -109,58 +95,6 @@ void CForeignMerchantNPC::Set( SI16 *psiItemUniqueList, GMONEY *psiItemPriceList
 	return;
 }
 
-/*
-// 유니크 값에 따른 시세를 DB 로 부터 받아와 입력함
-// 날짜는 파라미터 값이??
-// 주석 풀때 가격 SI64로 변경해주세요!
-void CForeignMerchantNPC::Set( SI16 siItemUnique, SI32 siItemAveragePrice, SI32 siBuyItemRestNum, cltDate clDate )
-{
-	if ( siItemUnique < 0 || siItemAveragePrice < 1 )
-	{
-		return;
-	}
-
-	m_siStatus = FOREIGNMERCHANT_BUY_STATUS;
-
-	sForeignMerchantNPCInfo.siForeignMerchantKind = m_siForeignMerchantKind;
-
-	sForeignMerchantNPCInfo.siBuyItemUnique = siItemUnique;
-	sForeignMerchantNPCInfo.siBuyItemAveragePrice = siItemAveragePrice;	
-	
-	sForeignMerchantNPCInfo.siBuyItemRestNum = siBuyItemRestNum;
-
-
-
-	if( pclClient->GameMode == GAMEMODE_SERVER )
-	{
-		m_siBuyItemTotalNum = MAX_FOREIGNMERCHANTNPC_BUY_ITEM_TOTAL_PRICE / siItemAveragePrice;
-
-		cltServer *pclserver = (cltServer *)pclClient;	
-
-		cltDate cldate;
-		cldate.Set(&pclserver->pclTime->clDate);
-		cldate.AddMonth(1);								// 구입 최대 시간은 1달임
-		
-		sForeignMerchantNPCInfo.clDate.Set( &cldate );
-
-
-		// DB 로 교역 NPC 셑팅을 보낸다.
-		sDBRequest_SetForeignMerchantNPCInfo clMsg(m_siForeignMerchantKind, siItemUnique, siItemAveragePrice, siBuyItemRestNum, &sForeignMerchantNPCInfo.clDate );
-		
-		pclClient->SendDBMsg((sPacketHeader *)&clMsg);	
-	}
-	else
-	{
-		sForeignMerchantNPCInfo.clDate.Set( &clDate );
-	}
-
-
-
-	m_bAvailable = true;		// 교역 NPC 가 구매할 준비가 완료 되었다.
-
-	return;
-}
-*/
 
 // 현재 정보를 얻어옮
 stForeignMerchantNPCInfo* CForeignMerchantNPC::GetForeignMerchantNPCInfo()
@@ -174,33 +108,6 @@ void CForeignMerchantNPC::GetForeignMerchantNPCInfo( stForeignMerchantNPCInfo * 
 	memcpy( pstForeignMerchantNPCInfo, &sForeignMerchantNPCInfo, sizeof( stForeignMerchantNPCInfo ) );
 }
 
-/*
-// return false 가 가면 새로 아이템을 넣어야 됨.
-bool CForeignMerchantNPC::Buy( UI16 uiItemNum )
-{
-	if ( m_siStatus == FOREIGNMERCHANT_STOP_STAUS && uiItemNum < 1 )
-	{
-		return false;
-	}
-
-	sForeignMerchantNPCInfo.siBuyItemRestNum -= uiItemNum;
-
-	if ( sForeignMerchantNPCInfo.siBuyItemRestNum < 1 )
-	{
-		m_siStatus = FOREIGNMERCHANT_STOP_STAUS;
-
-		m_siBuyItemTotalNum = 0;
-
-		sForeignMerchantNPCInfo.siBuyItemUnique = -1;
-		sForeignMerchantNPCInfo.siBuyItemAveragePrice = -1;
-		sForeignMerchantNPCInfo.siBuyItemRestNum = 0;
-
-		return false;
-	}
-
-	return true;
-}
-*/
 
 void CForeignMerchantNPC::GetBuyInfoText( TCHAR *pBuffer )
 {
@@ -386,19 +293,6 @@ void CForeignMerchantNPCMgr::Action( cltTime *pTime )
 	
 	if(pclClient->GetFrame() % 100 ) return ;
 
-	/*
-	// 서버에서 현재 날짜가 유효한 시간(pTime->clDate.uiYear >= 1)인 경우 그리고 DB로 부터 설정도 끝난 경우임
-
-	if ( ++m_siSaveDelayCount > SAVE_TIME_FOREIGNMERCHANTNPC_BUY_INFO_TO_DB )
-	{
-		for ( int i = 0; i < MAX_FOREIGNMERCHANTNPC_NUM; ++i )
-		{
-			m_ForeignMerchant[ i ].SaveDifferent();
-		}
-
-		m_siSaveDelayCount = 0;
-	}
-	*/
 		
 	//상인이 없는 상태이거나, 주문이 없는 상태면 주문을 만들고, 주문이 있다면 그냥 리턴
 	

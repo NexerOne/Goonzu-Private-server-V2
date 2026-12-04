@@ -645,18 +645,6 @@ bool cltItemManagerCommon::MakeItembyRestore( cltItem* pclEquipItem, cltItem* pc
 #else
 		SI32 SkillLevel = pclchar->pclCI->clCharSkill.GetTotalSkillLevel(SKILL_ARTIFACT, 0, 0,  pclchar->pclCI->clCharItem.clItem);
 #endif
-		/*if(30 <= SkillLevel)
-		{
-			float Percent = 0;
-				 if( 45  >  SkillLevel)  Percent = 0.2f;
-			else if( 60  >  SkillLevel)  Percent = 0.4f;
-			else if( 75  >  SkillLevel)  Percent = 0.6f;
-			else if( 100 >  SkillLevel)  Percent = 0.8f;
-			else						 Percent = 1.0f;
-
-			siItemNum += siItemNum * Percent;
-		}
-		*/
 		SI32 temMinnum = 0;
 		SI32 temnum = 0;
 		SI32 AddPer = 0;
@@ -1199,19 +1187,6 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 					MakeDur(pbrareswitch, orgqualityrate, addlevel, pclitem, false,durrate,monstercorp);
 				}
 			}*/ // -- 내구도 코드 삭제 - by LEEKH 2007.07.30
-			/*else
-			{
-			if ( randaddrate == 0 )
-			{
-			// 내구도를 설정한다.
-			MakeDate(pbrareswitch, orgqualityrate, addlevel,  pclitem, false,durrate);
-			}
-			else
-			{
-			// 내구도를 설정한다.
-			MakeDate(pbrareswitch, orgqualityrate, addlevel,  pclitem, false,durrate,monstercorp);
-			}
-			}*/
 		}
 		break;
 
@@ -1372,17 +1347,6 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 				}
 			}
 
-			/*			//MakeDur(pbrareswitch, 100, pclitem, true);
-			if ( randaddrate == 0 )
-			{
-			// 내구도를 설정한다.
-			MakeDate(pbrareswitch, orgqualityrate, addlevel, pclitem, false,durrate);
-			}
-			else
-			{
-			// 내구도를 설정한다.
-			MakeDate(pbrareswitch, orgqualityrate, addlevel, pclitem, false,durrate,monstercorp);
-			}*/
 		}
 		break;
 	case ITEMTYPE_HAT:
@@ -1448,16 +1412,6 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 			//	pclitem->clItemArmour.uiSkillUp	= min(60, pclitem->clItemArmour.uiSkillUp * qualityrate / 100 );
 			//}
 
-			/*			if ( randaddrate == 0 )
-			{
-			// 내구도를 설정한다.
-			MakeDur(pbrareswitch, orgqualityrate, pclitem, false,durrate);
-			}
-			else
-			{
-			// 내구도를 설정한다.
-			MakeDur(pbrareswitch, orgqualityrate, pclitem, false,durrate,monstercorp);
-			}*/
 			if ( randaddrate == 0 )
 			{
 				// 내구도를 설정한다.
@@ -1570,42 +1524,6 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 	case ITEMTYPE_AVATAR_DRESS:
 		{
 			// 아바타 의복은 다른 능력이 없음으로, 무의미 하다.
-			/*
-			// 아이템의 기본적인 qualityrate 를 결정한다.
-			//---------------------------------------------------------------------------------------------
-			if ( attackrate != 0 && attackrate > 0 && attackrate <= 500 )
-				qualityrate = attackrate ;
-			else
-				qualityrate = GetAverage(orgqualityrate, bCanMakeRareItemSwitch, addlevel);
-			//---------------------------------------------------------------------------------------------
-
-			// 아이템에 미니게임에 의한 qualityrate 증가를 적용한다.
-			//---------------------------------------------------------------------------------------------
-			SI32 randaddrate = rand() % 2 ;
-
-			if ( randaddrate == 0 )	// 미니게임 결과 적용 -> 퀄리티Rate 증가 (공격력과 도력중 한번만 증가한다.)
-			{
-				// 기존 수치의 최대 110%까지만 늘려준다.
-				qualityrate = qualityrate + ( qualityrate * monstercorp / 100000 ) ;
-			}
-			//---------------------------------------------------------------------------------------------
-
-			// 제조실패방지 - 고물품은 능력이 100%보다 낮다. - by LEEKH 2007.07.23
-			//---------------------------------------------------------------------------------------------
-			if( pclClient->IsCountrySwitch( Switch_DoNotFailedMakeItem ) )
-			{
-				if(orgqualityrate < 100)
-				{
-					qualityrate = orgqualityrate;
-					// 고물품
-					*pbrareswitch = -1;
-				}
-			}
-			//---------------------------------------------------------------------------------------------
-			if(qualityrate >= RARE2_ITEM_RATE)*pbrareswitch = 1;		// 명품 생산
-			else if ( qualityrate >= RARE1_ITEM_RATE && *pbrareswitch != 1 )*pbrareswitch = 2; // 호품생산
-			else if ( qualityrate >= RARE3_ITEM_RATE && *pbrareswitch != 1 && *pbrareswitch != 2 )*pbrareswitch = 3; // 고급품생산
-			*/
 			// 제조실패방지 - 고물품은 능력이 100%보다 낮다. - by LEEKH 2007.07.23
 			//---------------------------------------------------------------------------------------------
 			if( pclClient->IsCountrySwitch( Switch_DoNotFailedMakeItem ) )
@@ -1635,42 +1553,6 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 	case ITEMTYPE_AVATAR_HAT:
 		{
 			// 다른 능력이 없는한, 무의미하다.
-			/*
-			// 아이템의 기본적인 qualityrate 를 결정한다.
-			//---------------------------------------------------------------------------------------------
-			if ( attackrate != 0 && attackrate > 0 && attackrate <= 500 )
-				qualityrate = attackrate ;
-			else
-				qualityrate = GetAverage(orgqualityrate, bCanMakeRareItemSwitch, addlevel);
-			//---------------------------------------------------------------------------------------------
-
-			// 아이템에 미니게임에 의한 qualityrate 증가를 적용한다.
-			//---------------------------------------------------------------------------------------------
-			SI32 randaddrate = rand() % 2 ;
-
-			if ( randaddrate == 0 )	// 미니게임 결과 적용 -> 퀄리티Rate 증가 (공격력과 도력중 한번만 증가한다.)
-			{
-				// 기존 수치의 최대 110%까지만 늘려준다.
-				qualityrate = qualityrate + ( qualityrate * monstercorp / 100000 ) ;
-			}
-			//---------------------------------------------------------------------------------------------
-
-			// 제조실패방지 - 고물품은 능력이 100%보다 낮다. - by LEEKH 2007.07.23
-			//---------------------------------------------------------------------------------------------
-			if( pclClient->IsCountrySwitch( Switch_DoNotFailedMakeItem ) )
-			{
-				if(orgqualityrate < 100)
-				{
-					qualityrate = orgqualityrate;
-					// 고물품
-					*pbrareswitch = -1;
-				}
-			}
-			//---------------------------------------------------------------------------------------------
-			if(qualityrate >= RARE2_ITEM_RATE)*pbrareswitch = 1;		// 명품 생산
-			else if ( qualityrate >= RARE1_ITEM_RATE && *pbrareswitch != 1 )*pbrareswitch = 2; // 호품생산
-			else if ( qualityrate >= RARE3_ITEM_RATE && *pbrareswitch != 1 && *pbrareswitch != 2 )*pbrareswitch = 3; // 고급품생산
-			*/
 
 			// 제조실패방지 - 고물품은 능력이 100%보다 낮다. - by LEEKH 2007.07.23
 			//---------------------------------------------------------------------------------------------
@@ -1969,26 +1851,6 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 				}
 			}
 
-			/*			if ( randaddrate == 0 )
-			{
-			// 내구도를 설정한다.
-			MakeDur(pbrareswitch, orgqualityrate, pclitem, false,durrate);
-			}
-			else
-			{
-			// 내구도를 설정한다.
-			MakeDur(pbrareswitch, orgqualityrate, pclitem, false,durrate,monstercorp);
-			}*/
-			/*			if ( randaddrate == 0 )
-			{
-			// 내구도를 설정한다.
-			MakeDate(pbrareswitch, orgqualityrate, addlevel,  pclitem, false,durrate);
-			}
-			else
-			{
-			// 내구도를 설정한다.
-			MakeDate(pbrareswitch, orgqualityrate, addlevel, pclitem, false,durrate,monstercorp);
-			}*/
 		}
 		break;
 
@@ -2030,26 +1892,6 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 				MakeDur(pbrareswitch, orgqualityrate, addlevel, pclitem, false,durrate,monstercorp);
 			}
 
-			/*			if ( randaddrate == 0 )
-			{
-			// 내구도를 설정한다.
-			MakeDur(pbrareswitch, orgqualityrate, pclitem, false,durrate);
-			}
-			else
-			{
-			// 내구도를 설정한다.
-			MakeDur(pbrareswitch, orgqualityrate, pclitem, false,durrate,monstercorp);
-			}*/
-			/*			if ( randaddrate == 0 )
-			{
-			// 내구도를 설정한다.
-			MakeDate(pbrareswitch, orgqualityrate, addlevel,  pclitem, false,durrate);
-			}
-			else
-			{
-			// 내구도를 설정한다.
-			MakeDate(pbrareswitch, orgqualityrate, addlevel,  pclitem, false,durrate,monstercorp);
-			}*/
 		}
 		break;
 
@@ -2084,16 +1926,6 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 				MakeDur(pbrareswitch, orgqualityrate, addlevel, pclitem, false,durrate,monstercorp);
 			}
 
-			/*			if ( randaddrate == 0 )
-			{
-			// 내구도를 설정한다.
-			MakeDur(pbrareswitch, orgqualityrate, pclitem, false,durrate);
-			}
-			else
-			{
-			// 내구도를 설정한다.
-			MakeDur(pbrareswitch, orgqualityrate, pclitem, false,durrate,monstercorp);
-			}*/
 			if ( randaddrate == 0 )
 			{
 				// 내구도를 설정한다.

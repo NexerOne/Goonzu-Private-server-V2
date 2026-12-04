@@ -344,16 +344,6 @@ void cltServer::MarketBuyAction(SI16 id, SI16 villageunique, cltTradeOrder* pclO
 	//---------------------------------------------
 	// 구입후 개수가 최대 허용 개수를 초과하면 실패 
 	//---------------------------------------------
-/*	cltItem cltoitem;
-	if(pclchar)
-	{
-		if(pclchar->pclCI->clCharItem.GetItemNum(clItem.siUnique) +  pclOrder->siAmount > MAX_ITEM_PILE_NUMBER)
-		{
-			SendServerResponseMsg(0, SRVAL_MARKET_SELL_FAIL,  800, 0, pclchar->GetCharUnique());
-			return ;
-		}
-	}
-*/	
 	//--------------------------------------------
 	// 구입한 물품을 위치할 자리를 확인한다. 
 	//--------------------------------------------

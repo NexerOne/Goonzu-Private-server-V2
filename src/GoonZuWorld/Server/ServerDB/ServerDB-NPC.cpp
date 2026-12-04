@@ -209,34 +209,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETFOREIGNMERCHANTNPCINFO( sPacketHeader* p
 // 교역 상인 NPC 의 정보를 DB로 부터 받아온다.
 void cltServer::DoMsg_DBMSG_RESPONSE_GETFOREIGNMERCHANTNPCINFO( sPacketHeader* pPacket )
 {
-	/*
-	sDBResponse_GetForeignMerchantNPCInfo* pclMsg = (sDBResponse_GetForeignMerchantNPCInfo*)pPacket;
-
-	if(pclMsg->siResult == 0)
-	{
-		return ;
-	}
-
-	if ( pclMsg->siResult == -1 )				// 상인 데이터가 없음.
-	{
-		pclForeignMerchantNPCMgr->SetReady( true );
-		return ;
-	}
-
-
-	pclForeignMerchantNPCMgr->Set
-		(
-		pclMsg->siForeignMerchantKind,
-		pclMsg->siItemUnique,
-		pclMsg->siPrice,
-		pclMsg->siRestNum,
-		pclMsg->clDate 
-		);
-
-
-	pclForeignMerchantNPCMgr->SetReady( true );
-
-	*/
 	return;
 }
 
@@ -339,16 +311,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_BUYRECOMMANDPRODUCT(sPacketHeader* pPacket)
 void cltServer::DoMsg_DBMSG_RESPONSE_RECOMMANDPOINTLIST(sPacketHeader* pPacket)
 {
 	sDBResponse_RecommendPointList* pclMsg = (sDBResponse_RecommendPointList*)pPacket;
-	/*
-	if( pclMsg->siResult != 1 )
-	{
-
-		//todo:
-
-
-
-		return ;
-	}*/
 
 	SI32 id = pclMsg->uiCharID;
 	if(pclCM->IsValidID(id) == false) return;

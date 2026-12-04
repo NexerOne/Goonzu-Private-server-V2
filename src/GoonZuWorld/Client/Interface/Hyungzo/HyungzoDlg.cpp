@@ -6,7 +6,6 @@
 
 #include "../../lib/WebHTML/WebHTML.h"
 
-#include "../../common/HintDlg/HintDlg.h"
 
 //-----------------------------
 // CommonLogic

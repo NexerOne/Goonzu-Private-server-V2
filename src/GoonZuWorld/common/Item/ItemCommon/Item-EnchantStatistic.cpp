@@ -294,18 +294,6 @@ void cltItemManagerCommon::AddEnchantNum(SI32 itemunique, SI32 ItemGrade, DBMate
 	if(ref <= 0)return ;
 
 	//ItemGrade = ItemGrade - 1;
-/*
-	if(ItemGrade > 7 || ItemGrade < 0) return;
-
-	if(sucess ==true)
-	{
-		clItemEnchantStatistic.siGradeSucess[ItemGrade][ref] += 1;
-	}
-	else
-	{
-		clItemEnchantStatistic.siGradeFail[ItemGrade][ref] += 1;
-	}
-*/
 	if(ItemGrade > MAX_ITEMGRADE || ItemGrade < 0) return;
 
 	switch(sucess) //인첸트 결과 타입을 구분한다.

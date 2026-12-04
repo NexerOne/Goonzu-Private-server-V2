@@ -133,23 +133,6 @@ INT_PTR CALLBACK CGoonzuDlg::GoonzuDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam,
 			}
 		}
 		break;
-/*	case WM_CTLCOLORBTN:
-		{
-			HDC hdc = (HDC)wParam;
-			SetTextColor( hdc, COLOR_DIALOG_BLACK );
-			SetBkColor( hdc, COLOR_DIALOG_LIGHTBLUE );
-							
-			return (BOOL)m_hEditBrush;
-		}
-	case WM_CTLCOLORDLG:
-		{
-			HDC hdc = (HDC)wParam;
-			SetTextColor( hdc, COLOR_DIALOG_BLACK);
-			SetBkColor( hdc, COLOR_DIALOG_YELLOW);
-								
-			return (BOOL)m_hDlgBrush;
-		}
-		break;*/
 	case WM_COMMAND:
 		switch(LOWORD(wParam))
 		{

@@ -92,20 +92,6 @@ cltItemManagerCommon::cltItemManagerCommon()
 	}
 
 
-/*	for ( i = 0 ; i < MAX_INVESTMENT_ITEM_NUMBER ; i ++ )
-	{
-		stInvestmentLines[i].siInvestmentItemUnique = 0 ;
-		stInvestmentLines[i].siInvestmentItemPrice = 0 ;
-
-		stInvestmentLines[i].siMarginalProfit = 0 ;
-
-		for ( j = 0 ; j < MAX_MATERIAL_NUMBER ; j ++ )
-		{
-			stInvestmentLines[i].siMaterialItemUnique[j] = 0 ;
-			stInvestmentLines[i].siMaterialItemNeedNum[j] = 0 ;
-			stInvestmentLines[i].siMaterialItemPrice[j] = 0 ;
-		}
-	}*/
 
 	// ItemInfoAtb 등록
 	ItemInfoAtbParser.AddAtbInfo( TEXT("ITEMINFOATB_ITEMMALL"),					ITEMINFOATB_ITEMMALL );
@@ -218,34 +204,6 @@ cltItemManagerCommon::~cltItemManagerCommon()
 	}
 
 }
-/*
-bool cltItemManagerCommon::GetLimitDateItemValue(SI32 unique , SI32* usedate)
-{
-	if(unique < 0)return false;
-	if(unique >= MAX_ITEM_UNIQUE)return false;
-
-	cltServer* pclserver = (cltServer*)pclClient;
-
-	if ( unique > 0 )
-	{
-		SI32 ref = ItemRef[unique] ;
-		if ( ref > 0 )
-		{
-			SI32 UseDate = pclItemInfo[ref]->siUseDate ;
-			if ( UseDate )
-				*usedate = pclserver->pclTime->clDate.GetDateVary() + UseDate ;
-			else
-				*usedate = 0 ;
-
-			if ( *usedate > 0 )
-				return true ;
-			else return false ;
-		}
-	}
-	
-	return false ;
-}
-*/
 void cltItemManagerCommon::Create()
 {
 	// 아이템의 비트맵 이미지 정보를 설정한다. (클라이언트 전용) 
@@ -621,23 +579,6 @@ bool cltItemManagerCommon::CheckProperItemPos(cltItem* pclItem, SI32 siDragTo, S
 
 		break;
 
-		/*
-	case PERSONITEM_WEAPON1 + PERSONITEM_SUMMON1EQUIP0:
-	case PERSONITEM_WEAPON1 + PERSONITEM_SUMMON2EQUIP0:
-		if(pclItemInfo[ref]->bCanEquipSwitch == false)return false;
-		// 무기 속성을 가진 아이템이면 오케이.
-		if(pclItemTypeInfo[itemtype]->IsAtb(ITEMATB_WEAPON) == TRUE)return true;
-		if(itemtype == ITEMTYPE_FISHINGROD)	return true;
-		if(itemtype == ITEMTYPE_IRON)		return true;
-		//cyj 화살 및 탄환 장착 가능하도록 수정
-		if(pclItem->IsBulletItem())	return true;
-		break;
-
-	case PERSONITEM_WEAPON2 + PERSONITEM_SUMMON1EQUIP0:
-	case PERSONITEM_WEAPON2 + PERSONITEM_SUMMON2EQUIP0:
-		return false;
-		break;
-	*/
 	case PERSONITEM_HELMET:
 		if(pclItemInfo[ref]->bCanEquipSwitch == false)return false;
 
@@ -1545,58 +1486,6 @@ SI32 cltItemManagerCommon::GetQualityRate(SI32 itemunique, SI32 id, SI32* addlev
 	}
 
 	return min(125, qualityrrate);
-	/*	SI32 ref = FindItemRefFromUnique(itemunique);
-	if(ref <= 0)return 0;
-
-	SI32 qualityrrate = 100;
-
-	//--------------------------------------------
-	// 기술에 의한 품질 지수 변동 
-	//--------------------------------------------
-	SI32 needskillunique	= pclItemInfo[ref]->clSkillInfo.siSkill;
-	if(needskillunique > 0)
-	{
-	SI32 skilllevel			= pclClient->pclCM->CR[id]->pclCI->clCharSkill.GetTotalSkillLevel(needskillunique, 0, 0, &pclClient->pclCM->CR[id]->pclCI->clCharItem.clItem[0]);
-	*addlevel			= max(0, ( skilllevel - pclItemInfo[ref]->clSkillInfo.siSkillLevel));
-
-	if(addlevel > 35)
-	{
-	qualityrrate += ( (addlevel - 35) * 5 / 10);
-	addlevel = 35;
-	}
-
-	if(addlevel > 30)
-	{
-	qualityrrate += ( (addlevel - 30) * 10 / 10);
-	addlevel = 30;
-	}
-
-	qualityrrate  += (addlevel * 15 / 10);	// 스킬당 1.5퍼센트 확률로 성능 향상. 			
-	}
-
-
-	//-------------------------------------------
-	// 손재주에 의한 품질 지수 변동 
-	//-------------------------------------------
-	SI32 needhnd	=  pclItemInfo[ref]->clSkillInfo.siHnd;
-	SI32 addhnd		=  max(0, pclClient->pclCM->CR[id]->clPB.clTotalBA.GetHnd() - needhnd);
-
-	if(addhnd > 150)
-	{
-	qualityrrate	+= (addhnd - 150) * 2 / 50;
-	addhnd		= 150;
-	}
-
-	if(addhnd > 100)
-	{
-	qualityrrate	+= (addhnd - 100) * 5 / 50;
-	addhnd		= 100;
-	}
-
-	qualityrrate    += (addhnd * 10 / 50);	// 잉여 손재주의 1/5을 장비의 항상에 보탠다. 
-
-	return min(200, qualityrrate);
-	*/
 }
 
 // 교역 상인용 아이템 정보를 얻는다. 
@@ -2749,22 +2638,6 @@ bool cltItemManagerCommon::GetItemForStrRepair(GMONEY strprice, SI32* pitemuniqu
 	}
 	SI32 itemindex = 0;
 
-	/*cyj 건물수리에 필요한 재료 석탄, 철광석, 금광석으로 제한
-	for(i = 0;i < MAX_ITEMINFO_NUMBER;i++)
-	{
-		if(pclItemInfo[i] == NULL)continue;
-		if(pclItemInfo[i]->siType != ITEMTYPE_IRON
-		&& pclItemInfo[i]->siType != ITEMTYPE_MINERAL
-		&& pclItemInfo[i]->siType != ITEMTYPE_CLOTH
-		&& pclItemInfo[i]->siType != ITEMTYPE_TREE)continue;
-
-		itemunique[itemindex] = pclItemInfo[i]->clItem.siUnique;
-		itemindex++;
-		
-	}
-
-	if(itemindex <= 0)return false;
-	*/
 	// 석탄 (일본판 유니크)
 	itemunique[0] = ITEMUNIQUE(5000); //ITEMUNIQUE(5300);
 	itemindex++;
@@ -3429,83 +3302,6 @@ void cltItemManagerCommon::GetEnchantNeedItem(cltItem cltOrgItem, stEnchantNeed*
 	memcpy(pclEnchantNeed, &EnchantNeedItem, sizeof(EnchantNeedItem));
 }
 
-/*
-SI32 cltItemManagerCommon::GetGradeItem(cltItem cltOrgItem )
-{
-	if(cltOrgItem.Element.siPower == 0 )      //0단계
-	{
-		return 20;        
-	}
-	else if(cltOrgItem.Element.siPower == 20 ) //1단계
-	{
-		return 30;        
-	}
-	else if(cltOrgItem.Element.siPower == 30 )  //2단계
-	{
-		return 60;        
-	}
-	else if(cltOrgItem.Element.siPower == 60 )  //3단계
-	{
-		return 100;        
-	}
-	else if(cltOrgItem.Element.siPower == 100 )  //4단계
-	{
-		return 150;        
-	}
-	else if(cltOrgItem.Element.siPower == 150 )  //5단계
-	{
-		return 250;        
-	}
-	else if(cltOrgItem.Element.siPower == 250 )  //6단계
-	{
-		return 450;        
-	}
-
-	return 0;
-
-}
-*/
-/*
-
-SI32 cltItemManagerCommon::GetEnchantGrade(SI32 siEnchantDamage)
-{
-	SI32 siEnchantGrade =0;
-
-
-	switch(siEnchantDamage)
-	{
-	case 0:
-		siEnchantGrade = 0;
-		break;
-	case 20:
-		siEnchantGrade = 1;
-		break;
-	case 30:
-		siEnchantGrade = 2;
-		break;
-	case 60:
-		siEnchantGrade = 3;
-		break;
-	case 100:
-		siEnchantGrade = 4;
-		break;
-	case 150:
-		siEnchantGrade = 5;
-		break;
-	case 250:
-		siEnchantGrade = 6;
-		break;
-	case 450:
-		siEnchantGrade = 7;
-		break;
-	default:
-		siEnchantGrade = 0;
-		break;		
-	}
-
-	return siEnchantGrade;
-}
-*/
 
 
 SI32 cltItemManagerCommon::GetEnchantDamageFromGrade(SI32 siGrade)
@@ -3555,45 +3351,6 @@ SI32 cltItemManagerCommon::GetEnchantDamageFromGrade(SI32 siGrade)
 	return siEnchantDamage;
 }
 
-/*
-TCHAR* cltItemManagerCommon::GetEnchantTypeName(TCHAR* szEnchantName, SI32 siEnchantType)
-{
-
-
-	switch(siEnchantType)
-	{
-	case ENCHANT_TYPE_FIRE_A:
-		strcpy(szEnchantName, "불공격");
-		break;
-	case ENCHANT_TYPE_FIRE_D:
-		strcpy(szEnchantName, "불방어");
-		break;
-	case ENCHANT_TYPE_WATER_A:
-		strcpy(szEnchantName, "물공격");
-		break;
-	case ENCHANT_TYPE_WATER_D:
-		strcpy(szEnchantName, "물방어");
-		break;
-	case ENCHANT_TYPE_WIND_A:
-		strcpy(szEnchantName, "바람공격");
-		break;
-	case ENCHANT_TYPE_WIND_D:
-		strcpy(szEnchantName, "바람방어");
-		break;
-	case ENCHANT_TYPE_GROUND_A:
-		strcpy(szEnchantName, "흙공격");
-		break;
-	case ENCHANT_TYPE_GROUND_D:
-		strcpy(szEnchantName, "흙방어");
-		break;
-	default:
-		strcpy(szEnchantName, "없음");
-		break;		
-	}
-
-	return szEnchantName;
-}
-*/
 bool cltItemManagerCommon::IsCheckSkill(cltItem clOutputItem, SI32 materialcharunique)
 {
 	SI32 siItemType = pclClient->pclItemManager->GetItemType(clOutputItem.siUnique);
@@ -6369,61 +6126,10 @@ BOOL cltItemManagerCommon::CanCrystalMixtureData( cltItem* _EquipItem, cltItem* 
 			}
 		}
 		// 결정체가 장비에 조합이 가능한 능력을 가지고 있는지 검사. - 이미 검사했다.
-		/*for( SI32 CrystalCount = 0; CrystalCount < _EquipItem->siUseCrystalNum; ++CrystalCount )
-		{		
-			if( 0 < _CrystalItem[CrystalCount].siUnique )
-			{
-				if(false == IsMixtureAbilityType(_EquipItem, _CrystalItem[CrystalCount].GetCrystalAbility()))
-				{
-					return LIMIT_CRYSTAL_ABILITY;
-				}
-			}
-		}
-		*/
 	}
 	// 중복되는 결정체가 있으면 조합하지 않게.
-	/*for( SI32 EquipCount = 0; EquipCount < _EquipItem->siUseCrystalNum; ++EquipCount )
-	{
-		for( SI32 CrystalCount = 0; CrystalCount < _EquipItem->siUseCrystalNum; ++CrystalCount )
-		{		
-			if( 0 < _EquipItem->cltItemCrytal[ EquipCount ].GetCrystalType() &&
-				0 < _CrystalItem[CrystalCount].siUnique )
-			{
-				if( _EquipItem->cltItemCrytal[ EquipCount ].GetCrystalAblilty() == _CrystalItem[CrystalCount].GetCrystalAbility()) 
-				{
-					// 아래 능력은 중복이 가능하다.
-					switch(_CrystalItem[CrystalCount].GetCrystalAbility())
-					{
-						case CRYSTALABILITY_EFFECT_PHYSICAL_ATTACK:
-						case CRYSTALABILITY_EFFECT_MAGICAL_ATTACK:
-						case CRYSTALABILITY_ATTRIBUTE_FIREATTACK:	
-						case CRYSTALABILITY_ATTRIBUTE_WATERATTACK:
-						case CRYSTALABILITY_ATTRIBUTE_WINDATTACK:	
-						case CRYSTALABILITY_ATTRIBUTE_EARTHATTACK:		
-						case CRYSTALABILITY_EFFECT_PHYSICAL_MIN_ATTACK:	 
-						case CRYSTALABILITY_EFFECT_PHYSICAL_MAX_ATTACK:	
-						case CRYSTALABILITY_EFFECT_MAGICAL_MIN_ATTACK:	
-						case CRYSTALABILITY_EFFECT_MAGICAL_MAX_ATTACK:	continue;
-					}
-					return SAME_CRYSTAL;
-				}
-			}
-		}
-	}
-	*/
 
 	// 결정체가 장비에 조합이 가능한 능력을 가지고 있는지 검사.
-	/*for( SI32 CrystalCount = 0; CrystalCount < _EquipItem->siUseCrystalNum; ++CrystalCount )
-	{		
-		if( 0 < _CrystalItem[CrystalCount].siUnique )
-		{
-			if(false == IsMixtureAbilityType(_EquipItem, _CrystalItem[CrystalCount].GetCrystalAbility()))
-			{
-				return LIMIT_CRYSTAL_ABILITY;
-			}
-		}
-	}
-	*/
 
 	return POSSIBLE;
 }
@@ -6634,32 +6340,6 @@ bool cltItemManagerCommon::IsMixtureAbilityType(cltItem* pclEquipItem, SI32 Cris
 		return false;
 	
 	// ATB를 이용해서 비교 할 필요가 없다.
-	/*if( pclClient->pclItemManager->pclItemTypeInfo[pclEquipItem->GetType(pclClient->pclItemManager)]->IsAtb(ITEMATB_WEAPON) ||
-		pclClient->pclItemManager->pclItemTypeInfo[pclEquipItem->GetType(pclClient->pclItemManager)]->IsAtb(ITEMATB_BOW	  ) ||
-		pclClient->pclItemManager->pclItemTypeInfo[pclEquipItem->GetType(pclClient->pclItemManager)]->IsAtb(ITEMATB_SWORD ) ||
-		pclClient->pclItemManager->pclItemTypeInfo[pclEquipItem->GetType(pclClient->pclItemManager)]->IsAtb(ITEMATB_GUN	  ) ||
-		pclClient->pclItemManager->pclItemTypeInfo[pclEquipItem->GetType(pclClient->pclItemManager)]->IsAtb(ITEMATB_SPEAR ) ||
-		pclClient->pclItemManager->pclItemTypeInfo[pclEquipItem->GetType(pclClient->pclItemManager)]->IsAtb(ITEMATB_STAFF ) ||
-		pclClient->pclItemManager->pclItemTypeInfo[pclEquipItem->GetType(pclClient->pclItemManager)]->IsAtb(ITEMATB_AXE	  )		)
-	{
-		Equip_TYPE = ATTACK_EQUIP;
-	}
-	else
-	{
-		Equip_TYPE = DEFENCE_EQUIP;
-	}
-
-	// 조합할 아이템에 결정체의 능력이 적용되면.
-	if(Equip_TYPE == Crystal_TYPE)
-		return true;
-
-	// 무속성은 무조건 가능.
-	else if(-1 == Crystal_TYPE)
-		return true;
-
-	else
-		return false;
-	*/
 
 }
 // [성웅] 아이템몰에 쓸 파일네임과 이미지 인덱스를 가지고 옵니다.

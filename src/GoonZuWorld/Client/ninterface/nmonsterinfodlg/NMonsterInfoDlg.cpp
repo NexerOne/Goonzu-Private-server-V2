@@ -271,25 +271,6 @@ void CNMonsterInfoDlg::Create( CControllerMgr * pParent)
 
 
 		}
-/*
-		// ToleranceList
-		if(m_pToleranceListList)
-		{
-			m_pToleranceListList->SetFontSize( 12 );
-			m_pToleranceListList->SetFontWeight( 0 );
-			//ListView_SetExtendedListViewStyle( m_hToleranceListCtrl, LVS_EX_FULLROWSELECT | LVS_EX_ONECLICKACTIVATE );
-			TCHAR* pText = GetTxtFromMgr(1023);
-			m_pToleranceListList->SetColumn( 0, 164, pText );
-			pText = GetTxtFromMgr(2363);
-			m_pToleranceListList->SetColumn( 1, 164, pText );
-			m_pToleranceListList->SetColumn( 2, 16, NULL );
-
-			m_pToleranceListList->SetBorder( true );
-			m_pToleranceListList->SetBKColorUse( true );
-
-			m_pToleranceListList->Refresh();
-		}
-*/
 		// SummonList
 		if(m_pSummonListList)
 		{
@@ -419,18 +400,6 @@ void CALLBACK CNMonsterInfoDlg::NMonsterInfoDlgProc( UINT nEvent, int nControlID
 			{
 			case EVENT_BUTTON_CLICKED:
 				{
-					/*cyj 몬스터상세정보버튼 동작안하도록 수정
-					TCHAR strMonsterName[ 128 ] = TEXT("");
-					
-					// leon todo - GetName 부분 고칠 것
-					m_siSelectedIndex = m_pMonsterSelectComboBox->GetSelectedIndex();
-					if ( m_siSelectedIndex > -1 )
-					{
-						_tcscpy(strMonsterName, m_pMonsterSelectComboBox->GetText( m_siSelectedIndex ));
-					}
-					cltClient *pclclient = (cltClient *)pclClient;
-					pclclient->m_pSearchDetailDlg->Show(BULLETINBOARD_KNOWLEDGE, strMonsterName);
-					*/
 				}
 				break;
 			}
@@ -581,47 +550,6 @@ void CALLBACK CNMonsterInfoDlg::NMonsterInfoDlgProc( UINT nEvent, int nControlID
 
 }
 
-/*
-bool CNMonsterInfoDlg::IsShow()
-{
-	return m_bShow;
-}
-
-void CNMonsterInfoDlg::Show()
-{
-	if ( m_bShow )	{	Hide();	return;	}
-
-	switch(m_siSort)
-	{
-	case 0: 
-		m_pNameSortRadioButton->SetCheck( true,	CONTROLLER_KIND_RADIOBUTTON );
-		break;
-	case 1: 
-		m_pLevelSortRadioButton->SetCheck( true, CONTROLLER_KIND_RADIOBUTTON );
-		break;
-	}
-
-	if ( ! m_bComboBoxInit )
-	{
-		if ( AddCombo() )
-			m_bComboBoxInit = true;
-	}
-	m_bShow = true;
-
-	CDialogController::Show( true );
-
-	return;
-}
-
-void CNMonsterInfoDlg::Hide()
-{
-	m_bShow = false;
-
-	CDialogController::Show( false );
-
-	return;
-}
-*/
 
 void CNMonsterInfoDlg::SortName(SI32 comboindex[])
 {
@@ -877,74 +805,6 @@ void CNMonsterInfoDlg::ShowMonsterInfo_Internal( TCHAR* szSelText )
 	//============================================
 	// 무기별 내성도을 출력한다.
 	//============================================
-	/*
-	cltAtkTypeTolerance * pclTolerance = &pclClient->pclKindInfoSet->pclKI[siMonsterKind]->clAtkTypeTolerance ;
-	if(m_pToleranceListList && pclTolerance )
-	{
-		TCHAR buffer[256] = TEXT("") ;
-		// 리스트를 모두 지운다. 
-		m_pToleranceListList->Clear();
-	
-		TCHAR* pTitle = GetTxtFromMgr(2366);
-		TCHAR* pText = GetTxtFromMgr(2367);
-
-		tmpListBoxItemData.Init();
-		tmpListBoxItemData.Set( 0, pTitle );
-		wsprintf(buffer,pText,pclTolerance->siSwordTolerance);
-		tmpListBoxItemData.Set( 1, buffer );
-		m_pToleranceListList->AddItem( &tmpListBoxItemData );
-
-		pTitle = GetTxtFromMgr(2368);
-		pText = GetTxtFromMgr(2369);
-		tmpListBoxItemData.Init();
-		tmpListBoxItemData.Set( 0, pTitle );
-		wsprintf(buffer,pText,pclTolerance->siSpearTolerance);
-		tmpListBoxItemData.Set( 1, buffer );
-		m_pToleranceListList->AddItem( &tmpListBoxItemData );
-
-		pTitle = GetTxtFromMgr(2370);
-		pText = GetTxtFromMgr(2371);
-		tmpListBoxItemData.Init();
-		tmpListBoxItemData.Set( 0, pTitle );
-		wsprintf(buffer,pText,pclTolerance->siAxeTolerance);
-		tmpListBoxItemData.Set( 1, buffer );
-		m_pToleranceListList->AddItem( &tmpListBoxItemData );
-
-		pTitle = GetTxtFromMgr(2372);
-		pText = GetTxtFromMgr(2373);
-		tmpListBoxItemData.Init();
-		tmpListBoxItemData.Set( 0, pTitle );
-		wsprintf(buffer,pText,pclTolerance->siBowTolerance);
-		tmpListBoxItemData.Set( 1, buffer );
-		m_pToleranceListList->AddItem( &tmpListBoxItemData );
-
-		pTitle = GetTxtFromMgr(2374);
-		pText = GetTxtFromMgr(2375);
-		tmpListBoxItemData.Init();
-		tmpListBoxItemData.Set( 0, pTitle );
-		wsprintf(buffer,pText,pclTolerance->siGunTolerance);
-		tmpListBoxItemData.Set( 1, buffer );
-		m_pToleranceListList->AddItem( &tmpListBoxItemData );
-
-		pTitle = GetTxtFromMgr(2376);
-		pText = GetTxtFromMgr(2377);
-		tmpListBoxItemData.Init();
-		tmpListBoxItemData.Set( 0, pTitle );
-		wsprintf(buffer,pText,pclTolerance->siStaffTolerance);
-		tmpListBoxItemData.Set( 1, buffer );
-		m_pToleranceListList->AddItem( &tmpListBoxItemData );
-
-		pTitle = GetTxtFromMgr(2378);
-		pText = GetTxtFromMgr(2379);
-		tmpListBoxItemData.Init();
-		tmpListBoxItemData.Set( 0, pTitle );
-		wsprintf(buffer,pText,pclTolerance->siCannonTolerance);
-		tmpListBoxItemData.Set( 1, buffer );
-		m_pToleranceListList->AddItem( &tmpListBoxItemData );
-	}
-
-	m_pToleranceListList->Refresh();
-	*/
 	//============================================
 	// 출몰위치정보를 출력한다.
 	//============================================
@@ -999,29 +859,6 @@ void CNMonsterInfoDlg::ShowMonsterInfo_Internal( TCHAR* szSelText )
 
 void CNMonsterInfoDlg::ShowMonsterInfo( TCHAR* szSelText )
 {
-	/*
-	 //콤보로 몬스터를 선택하지 않고 외부 창에서 호출했다면
-	 //화면에 떠있지 않다면 Data를 설정한다.
-	if(m_bShow == false)
-	{
-		switch(m_siSort)
-		{
-		case 0: 
-			m_pNameSortRadioButton->SetCheck( true,	CONTROLLER_KIND_RADIOBUTTON );
-			break;
-		case 1: 
-			m_pLevelSortRadioButton->SetCheck( true, CONTROLLER_KIND_RADIOBUTTON );
-			break;
-		}
-
-		if ( ! m_bComboBoxInit )
-		{
-			if ( AddCombo() )
-				m_bComboBoxInit = true;
-		}
-		Show();
-	}
-	*/
 
 	SI16 tmpFindIndex = m_pMonsterSelectComboBox->FindIndexFromText( szSelText );
 
@@ -1058,26 +895,6 @@ void CNMonsterInfoDlg::SetData( void *pData )
 	return;
 }
 
-/*
-void CNMonsterInfoDlg::etText( TCHAR *szSelText, SI16 Param1, SI16 Param2 )
-{
-	switch( Param1 )
-	{
-	case 0:
-		{
-			ShowMonsterInfo_Internal( szSelText );
-		}
-		break;
-	case 1:
-		{
-			ShowMonsterInfo( szSelText );
-		}
-		break;
-	}
-
-	return;
-}
-*/
 
 //// WM_PAINT 메세지로 그리기 전 호출
 //void CNMonsterInfoDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY  )
@@ -1164,33 +981,6 @@ void CNMonsterInfoDlg ::Update(){
 		if( pclki == NULL || pclki->IsAtb( ATB_MONSTER ) == false || pclki->IsAtb( ATB_WARMONSTER ) == true ) 
 			continue;
 
-		/*switch (pclClient->siServiceArea)
-		{
-			case ConstServiceArea_Korea :
-				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_KOREA ) == false)
-					continue;
-				break;
-			case ConstServiceArea_China :
-				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_CHINA ) == false)
-					continue;
-				break;
-			case ConstServiceArea_Japan :
-				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_JAPAN ) == false)
-					continue;
-				break;
-			case ConstServiceArea_English :
-				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_ENGLISH ) == false)
-					continue;
-				break;
-			case ConstServiceArea_Taiwan :
-				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_TAIWAN ) == false)
-					continue;
-				break;
-			case ConstServiceArea_USA :
-				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_USA ) == false)
-					continue;
-				break;
-		}*/
 		if ( ConstServiceArea_China == pclClient->siServiceArea )
 		{
 			if ( pclki->siSortLevel <= 0 || pclki->siSortLevel >= MAX_SORT_LEVEL ) continue ;

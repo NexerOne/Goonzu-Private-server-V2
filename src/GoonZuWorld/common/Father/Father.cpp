@@ -15,7 +15,6 @@
 #include "JwLib\IsCorrectID\IsCorrectID.h"
 #include "NInterface/NHintDlg/NHintDlg.h"
 
-#include "../../common/HintDlg/HintDlg.h"
 #include "Char\CharManager\CharManager.h"
 
 extern cltCommonLogic* pclClient;

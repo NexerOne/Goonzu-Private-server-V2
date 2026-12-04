@@ -419,33 +419,6 @@ INT_PTR CALLBACK CRightMouseMenu::RightMouseMenuDlgProc( HWND hDlg, UINT iMsg, W
 						pclclient->SendMsgToServer((char*)&clMsg);
 					}
 				}
-/*			// 파티 초대 ( 파티중인지 그리고 파티장인지 체크 )
-				if ( g_PartyDlg.IsPartyStatus() )
-				{
-					if ( g_PartyDlg.IsPartyLeader() )
-					{
-						if ( pclClient->pclCM->IsValidID(m_siUnderMouseID) && m_siCharUnique == pclClient->pclCM->CR[m_siUnderMouseID]->GetCharUnique() )
-						{
-							SI32 siCharUnique = pclClient->pclCM->CR[m_siUnderMouseID]->GetCharUnique();
-							
-							cltGameMsgRequest_Party_Invite clPartyInvite( siCharUnique, g_PartyDlg.GetPartyIndex() );
-							cltMsg clMsg( GAMEMSG_REQUEST_PARTY_INVITE, sizeof( clPartyInvite ), (char*)&clPartyInvite );
-							cltClient *pclclient = ( cltClient * )pclClient;
-							pclclient->SendMsgToServer((char*)&clMsg);
-						}
-					}
-				}
-				else		// 파티 중이 아니라면 파티 생성과 초대를 동시에 해야 됨.
-				{
-					if ( pclClient->pclCM->IsValidID(m_siUnderMouseID) && m_siCharUnique == pclClient->pclCM->CR[m_siUnderMouseID]->GetCharUnique() )
-					{
-						SI32 siCharUnique = pclClient->pclCM->CR[m_siUnderMouseID]->GetCharUnique();
-						cltGameMsgRequest_Party_CreateInvite clPartyCreateInvite( siCharUnique );
-						cltMsg clMsg( GAMEMSG_REQUEST_PARTY_CREATEINVITE, sizeof( clPartyCreateInvite ), (char*)&clPartyCreateInvite );
-						cltClient *pclclient = ( cltClient * )pclClient;
-						pclclient->SendMsgToServer((char*)&clMsg);
-					}
-				}*/
 			}
 			else if ( siYPos < 6 + MENU_BUTTON_HEIGHT * 5 )
 			{

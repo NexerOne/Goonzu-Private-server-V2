@@ -6,25 +6,6 @@
 
 #define MAX_TEXTMGR_NUM		6000
 
-/*
-class cltTextMgr
-{
-public:
-	cltTextMgr();
-	~cltTextMgr();
-
-	void Create(TCHAR * szFileName);
-
-	TCHAR * GetTextMgr(SI32 Unique);
-	TCHAR m_szNULL[8] ;
-
-private:
-	BOOL OpenFile(TCHAR * szFileName);
-
-	TCHAR * m_szText[MAX_TEXTMGR_NUM];
-
-};
-*/
 //extern cltTextMgr g_pTextMgr;
 //extern cltTextMgr g_pStructureMgr;
 

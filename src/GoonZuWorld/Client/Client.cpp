@@ -94,7 +94,6 @@
 
 #include "Interface/FocusManager/FocusManager.h"
 
-#include "Interface/LetterDlg/LetterDlg.h"
 
 #include "Interface/RichEditChatMgrDlg/RichEditChatMgrDlg.h"
 
@@ -131,8 +130,6 @@
 
 #include "Interface/ErrorMsgDlg/ErrorMsgDlg.h"
 #include "NInterface/NErrorMsgDlg/NErrorMsgDlg.h"
-#include "Interface/RareItemDlg/RareItemDlg.h"
-#include "Interface/RareItemDlg/RareItemDlg.h"
 
 #include "Interface/PersonalInfo/PersonalInfo.h"
 #include "NInterface/NPersonalInfoDlg/NPersonalInfo.h"
@@ -164,7 +161,6 @@
 #include "../Client/QuitConfirm/QuitConfirm.h"
 #include "../Common/Father/Father.h"
 
-#include "../Common/HintDlg/HintDlg.h"
 
 #include "../Client/Effect/Emoticon/EmoticonMgr.h"
 
@@ -219,7 +215,6 @@
 // 마을 상세 정보 
 #include "NInterface/NVillageDetailInfo/NVillageDetailInfo.h"
 
-#include "../Common/School/School.h"
 
 // 사냥터 상세 정보창
 #include "../../common/HuntMapInfo/HuntMapInfo.h"
@@ -291,7 +286,6 @@
 #include "Interface/MuDang/MuDangDlg.h"
 #include "NInterface/NMudangDlg/NMudangDlg.h"
 
-#include "Interface/FishingDlg/FishingDlg.h"
 //#include "Interface/FarmingDlg/FarmingDlg.h"
 #include "NInterface/NFarmingDlg/NFarmingDlg.h"
 
@@ -3188,22 +3182,6 @@ BOOL cltClient::SendChatMessage(SI16 chatmode, TCHAR* pmsg,SI32 systemtxt)
 			//cyj 귓말메세지 욕설필터 적용
 			//m_pCAbuseFilter->CheckAbuse(pmsg);
 
-			/*
-			TCHAR szname[MAX_PLAYER_NAME] = TEXT("") ;
-			TCHAR code[256] = TEXT("");
-
-			_stscanf(&pChatMsg[1], TEXT("%s %s"), code, szname);
-			szname[ MAX_PLAYER_NAME - 1 ] = NULL;
-			TCHAR* ptext = &pChatMsg[1 + 1+ 1+ (_tcslen(szname) + 1)];
-
-			if ( m_pCAbuseFilter->CheckAbuse(ptext) == false )
-			{
-				TCHAR* pTitle = GetTxtFromMgr(1853);
-				TCHAR* pText = GetTxtFromMgr(1854);
-				m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
-				return FALSE ;
-			}
-			*/
 		}
 
 		bSecret = true ;
@@ -4679,43 +4657,6 @@ BOOL cltClient::ClientAction1()
 
 	// cltCharClient::DrawNormal() 함수에서 스프라이트 파일 체크로 변경 - by LEEKH
 
-/*	if ( siServiceArea != ConstServiceArea_China )
-	{
-		static clock_t lastcheckclock = 0;
-		if(TABS( CurrentClock - lastcheckclock ) > 1000 * 300 )
-		{
-			HANDLE	hFile = NULL ;
-			DWORD	dwSizeHigh = 0 ;
-
-			hFile = CreateFile("char\\DomaFig\\DomaFig.spr", GENERIC_READ , FILE_SHARE_READ , NULL ,
-				OPEN_EXISTING , FILE_ATTRIBUTE_NORMAL , NULL);
-
-			if ( hFile != INVALID_HANDLE_VALUE )
-			{
-				DWORD dwSizeLow = GetFileSize(hFile,&dwSizeHigh);
-
-				if ( dwSizeLow != 4699828 )
-				{
-					MsgBox("Error","Find the Valid File!!");
-					CloseHandle(hFile);
-					dwQuitTimer = 1;	
-					return FALSE ;
-				}
-			}
-			else
-			{
-				if( GAMEMODE_CLIENT ==  GameMode )
-				{
-					MsgBox("Error","Can't Read Important file!!");
-					CloseHandle(hFile);
-					dwQuitTimer = 1;		
-					return FALSE ;
-				}
-			}
-
-			CloseHandle(hFile);
-		}
-	}*/
 
 
 	
@@ -4824,18 +4765,6 @@ BOOL cltClient::ClientAction2()
 
 
 	// 불가사리 사냥 이벤트 중이라면, 
-/*	if(bHuntingEventSwitch)
-	{
-		if((pclClient->CurrentClock / 50) % 1000 == 0)
-		{
-			TCHAR* pText = GetTxtFromMgr(943);
-
-
-			pclMessage->SetMsg(pText);
-		}
-
-	}
-*/
 	// 고구려 유적 방어 이벤트 중이라면, 
 	if(bGoguEventSwitch)
 	{
@@ -5599,22 +5528,6 @@ TCHAR* cltClient::GetToolTip(SI32 idcommand)
 
 BOOL cltClient::GetClientSize(RECT* prect)
 {
-	/*
-	if ( siScreenMode == MODE_GRAPHICS1024_768 )
-	{
-	prect->top		= 0;
-	prect->bottom	= 768;	// siClientScreenYsize - (MAP_TILE_YSIZE * 2);
-	prect->left		= 0;
-	prect->right	= 1024;	// siClientScreenXsize - (MAP_TILE_XSIZE * 2);
-	}
-	else
-	{
-	prect->top		= 0;
-	prect->bottom	= siClientScreenYsize - (MAP_TILE_YSIZE * 2);
-	prect->left		= 0;
-	prect->right	= siClientScreenXsize - (MAP_TILE_XSIZE * 2);
-	}
-	*/
 
 	// KHY - 1218 - 1024x600 해상도 추가. imsi
 	if ( siScreenMode == MODE_GRAPHICS1024_768 )
@@ -6156,22 +6069,6 @@ BOOL cltClient::GameDelay()
 
 		return FALSE;
 	} 
-	/*
-	else
-	if( m_dwDelayTick > (double)siFrameDelay * 2 ) {
-	// Frame Skip
-	m_dwNextFrameTick += siFrameDelay;			
-
-	if( g_graphics.m_bSkipDraw == FALSE ) {
-	g_graphics.SetSkipDraw( TRUE );
-	m_dwDelayTick -= siFrameDelay;
-	//GameDraw( 0 );
-	} else {
-	g_graphics.SetSkipDraw( FALSE );
-	GameDraw( 0 );
-	}
-	} 
-	*/
 	else 
 	{
 
@@ -7178,155 +7075,6 @@ TSpr* cltClient::GetGlobalSpr(SI32 index)
 // 장비의 내구도 검사. 
 void cltClient::CheckuserEquipDur()
 {
-	/*
-	static DWORD dwLastCheckEquipDurClock = 0;
-	TCHAR Nbuffer[512]=TEXT(" ");
-	if((pclClient->CurrentClock / 50) % 200)return ;
-
-	SI32 id	= 1;
-	SI32 stddur	= 40;
-	SI32 mindur	= stddur;
-	// 캐릭터가 유효하고 만들어진지 일정시간이 경과해야 한다. 
-	cltCharClient* pclchar = pclCM->GetCharClient( id );
-	if ( NULL == pclchar )
-	{
-		return;
-	}
-
-	if(TABS(GetFrame() - pclCM->CR[id]->dwMakeFrame) < 100 )return ;
-
-
-	TCHAR buffer[256] = TEXT("");
-	DWORD	 dwDurabilityItem = 0;
-
-	TCHAR* pWeaponText[11];// = NULL;
-	SI32 i;
-	for(i=0;i<11;++i)
-	{
-		pWeaponText[i] = GetTxtFromMgr(1023+i);
-	}
-
-	cltcheckdurinfo cldurinfo[] ={
-		{PERSONITEM_WEAPON1,WEAPON_DURABILITY,	TEXT("")},
-		{PERSONITEM_WEAPON2,WEAPON_DURABILITY,	TEXT("")},
-		{PERSONITEM_HELMET, HELMET_DURABILITY,	TEXT("")},
-		{PERSONITEM_HAT,	HELMET_DURABILITY,	TEXT("")},
-		{PERSONITEM_ARMOUR, ARMOUR_DURABILITY,	TEXT("")},
-		{PERSONITEM_DRESS,	ARMOUR_DURABILITY,	TEXT("")},
-		{PERSONITEM_RING1,	RING_DURABILITY,	TEXT("")},
-		{PERSONITEM_RING2,	RING_DURABILITY,	TEXT("")},
-		{PERSONITEM_BELT,	BELT_DURABILITY,	TEXT("")},
-		{PERSONITEM_SHOES,	SHOES_DURABILITY,	TEXT("")},
-		{PERSONITEM_NECK,	NECK_DURABILITY,	TEXT("")},
-		{PERSONITEM_MANTLE,	MANTLE_DURABILITY,	TEXT("")},
-		{PERSONITEM_BAG,	BAG_DURABILITY,		TEXT("")}
-	};
-
-	TCHAR* pText = GetTxtFromMgr(3812);
-	for(int sun_count=0;sun_count<13; sun_count++)
-	{
-		pText = GetTxtFromMgr(3812+sun_count);
-		StringCchCopy(cldurinfo[sun_count].szName, 24, pText);
-
-	}
-
-
-
-	SI32 checknum	= sizeof(cldurinfo) / sizeof(cltcheckdurinfo);
-
-	cltItem* pclitem;
-	const TCHAR* pname = NULL;
-	SI32 index = 0;
-
-	for(SI32 person = 0;person < 3;person++)
-	{
-		if(person == 0)
-		{
-			pname = pclchar->GetName();
-			index = 0;
-		}
-		else if(person == 1)
-		{
-			pname = pclCM->CR[id]->pclCI->clSummonInfo.clSummon[0].szName;
-			index = PERSONITEM_SUMMON1EQUIP0;
-		}
-		else if(person == 2)
-		{
-			pname = pclCM->CR[id]->pclCI->clSummonInfo.clSummon[1].szName;
-			index = PERSONITEM_SUMMON2EQUIP0;
-		}
-
-		for(SI32 i = 0;i < checknum;i++)
-		{
-			if ( person == 0 )
-			{
-				pclitem = & pclCM->CR[id]
-			}
-			pclitem = &pclCM->CR[id]->pclCI->clCharItem.clItem[ index + cldurinfo[i].siPos ];			
-			if(pclitem->siUnique == 0)continue;
-
-			if(pclitem->GetDurability() <= stddur)
-			{
-				dwDurabilityItem |= cldurinfo[i].siShow;
-
-				// 최저 내구도 물품을 경고한다. 
-				if(pclitem->GetDurability() < mindur)
-				{
-					mindur = pclitem->GetDurability();
-
-					TCHAR* pWaringText = GetTxtFromMgr(1034);
-					TCHAR dura[128]= TEXT(" ") ;
-
-					StringCchPrintf(dura, 128, TEXT("%d"),mindur);
-					Nsprintf(buffer,pWaringText,TEXT("user"), pname   ,TEXT("item"),   cldurinfo[i].szName ,TEXT("dura"), dura   ,NULL);				
-					//sprintf(buffer, pWaringText,
-					//	pname, cldurinfo[i].szName, mindur);
-				}
-			}
-
-			// 위험한 내구도 물품이 없어야 경고가 뜬다. 
-			if(mindur == stddur)
-			{
-				SI32 returnval = 0;
-				if(pclCM->CR[id]->CheckEquipCondition(pclItemManager, index + cldurinfo[i].siPos, pclitem, &returnval) == false)
-				{
-					TCHAR* pWaringText = GetTxtFromMgr(1035);
-
-					Nsprintf(Nbuffer,pText,TEXT("user"), pWaringText   ,TEXT("item"), cldurinfo[i].szName   ,NULL);
-					//sprintf(buffer, pWaringText,
-					//	pname, cldurinfo[i].szName);
-				}
-			}
-
-		}
-
-		if(_tcscmp(buffer, TEXT(""))  && TABS(CurrentClock - dwLastCheckEquipDurClock) > 60000)
-		{
-			dwLastCheckEquipDurClock = CurrentClock;
-
-			PushEffect(pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_DURABILITY_WARNING")), 0, 0);
-
-			pclMessage->SetMsg(buffer);
-		}
-	}
-
-
-	// 내구도가 닳은게 새로 있거나, 모두 수정된 경우이지...
-	// 내구도가 닳은게 새로 있다면, 표시를 하겠고...
-	// 내구도 닳은게 없다면, 표시를 없애야지...
-	if ( pclDurability->IsTypeExist( dwDurabilityItem ) == FALSE )
-	{
-		if ( dwDurabilityItem == 0 )				// 내구도 닳은게 없음.
-		{
-			pclDurability->Set( dwDurabilityItem, FALSE );
-		}
-		else
-		{
-			pclDurability->Set( dwDurabilityItem, TRUE );
-		}
-	}
-
-	*/
 }
 
 BOOL cltClient::GetItemUseAbleDay(cltItem* clItem, SI32 * outUseAbleDay)
@@ -7364,34 +7112,6 @@ BOOL cltClient::GetItemUseAbleDay(cltItem* clItem, SI32 * outUseAbleDay)
 		{
 			if(*outUseAbleDay < 0)
 			{
-/*
-				SI32 GlobalImageIndex = -1;
-				SI32 GlobalImageFont = -1;
-
-				memcpy(&m_clUpViewItem,clItem, sizeof(cltItem));
-
-				if ( pclClient->pclItemManager->GetItemGImageFileIndexAndFont( m_clUpViewItem.siUnique, &GlobalImageIndex, &GlobalImageFont ) )
-				{
-					char *ItemName = (char*)pclClient->pclItemManager->GetName( m_clUpViewItem.siUnique );
-
-					if ( ItemName )
-					{
-						char ToolTipMsg[ MAX_TOOLTIP_MSG_SIZE ] = "";
-
-						pclClient->pclItemManager->GetExplain( &m_clUpViewItem, ToolTipMsg );
-
-						SI32 size = sizeof(ToolTipMsg);
-						SI32 ddd = strlen(ToolTipMsg);
-						SI16 numUpView = 1;
-
-						stListViewItemData ListViewItemData;
-						ListViewItemData.UpViewSet(&numUpView); 
-						ListViewItemData.Set( GlobalImageIndex, GlobalImageFont, 0 , m_clUpViewItem.siItemNum, ItemName, ToolTipMsg );
-
-						m_pClientListView->InsertItem( &ListViewItemData );
-					}
-				}
-*/
 				pclClient->sUpViewEffect = 1;
 				
 			}
@@ -7731,42 +7451,6 @@ BOOL cltClient::IsCorrectOS()
 
 	return FALSE;
 	
-	/* 키보드 레이아웃 방식
-
-	HKL hKeyboardLayout = GetKeyboardLayout( 0 );
-
-	WORD LangType = GetPrimaryLanguage( hKeyboardLayout );
-
-	switch (siServiceArea)
-	{
-	case ConstServiceArea_Korea :
-		{
-			if (LangType == LANG_KOREAN)
-				return TRUE;
-		}
-		break;
-	case ConstServiceArea_China :
-		{
-			if (LangType == LANG_CHINESE)
-				return TRUE;
-		}
-		break;
-	case ConstServiceArea_Japan :
-		{
-			if (LangType == LANG_JAPANESE)
-				return TRUE;
-		}
-		break;
-	case ConstServiceArea_English :
-		{
-			if (LangType == LANG_ENGLISH)
-				return TRUE;
-		}
-		break;
-	}
-
-	return FALSE;
-	*/
 }
 
 bool cltClient::GetFameLevelName( SI16 FameLevel, TCHAR *FameLevelName )

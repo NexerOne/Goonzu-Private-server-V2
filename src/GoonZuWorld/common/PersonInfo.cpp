@@ -141,67 +141,6 @@ void cltSummon::Set(cltSummon* pclSummon)
 	memcpy( this, pclSummon, sizeof(cltSummon) );
 }
 
-/*
-SI16 cltSummon::GetAttackWearStoneNum( void )
-{
-	return siAttackWearStoneNum;
-}
-
-bool cltSummon::SetAttackWearStoneNum( SI16 attackWearStoneNum )
-{
-	if ( 0 > attackWearStoneNum )
-	{
-		return false;
-	}
-
-	siAttackWearStoneNum = attackWearStoneNum;
-
-	return true;
-}
-
-SI16 cltSummon::AddAttackWearStoneNum( SI16 attackWearStoneNum )
-{
-	if ( (0 > attackWearStoneNum) || (0 > ( (SI16)(siAttackWearStoneNum + attackWearStoneNum) )) )
-	{
-		return -1;
-	}
-
-	siAttackWearStoneNum += attackWearStoneNum;
-
-	return siAttackWearStoneNum;
-
-}
-
-SI16 cltSummon::GetDefenseWearStoneNum( void )
-{
-	return siDefenseWearStoneNum;
-}
-
-bool cltSummon::SetDefenseWearStoneNum( SI16 defenseWearStoneNum )
-{
-	if ( 0 > defenseWearStoneNum )
-	{
-		return false;
-	}
-
-	siDefenseWearStoneNum = defenseWearStoneNum;
-
-	return true;
-}
-
-SI16 cltSummon::AddDefenseWearStoneNum( SI16 defenseWearStoneNum )
-{
-	if ( (0 > defenseWearStoneNum) || (0 > ( (SI16)(siDefenseWearStoneNum + defenseWearStoneNum) )) )
-	{
-		return -1;
-	}
-
-	siDefenseWearStoneNum += defenseWearStoneNum;
-
-	return siDefenseWearStoneNum;
-
-}
-*/
 //===============================
 // cltSummon
 //===============================

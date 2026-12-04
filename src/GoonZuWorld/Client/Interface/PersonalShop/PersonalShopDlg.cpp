@@ -196,31 +196,6 @@ INT_PTR CALLBACK CPersonalShopDlg::PersonalShopDlgProc( HWND hDlg, UINT iMsg, WP
 	case WM_TIMER:
 		{		
 			// 돈이 모자라면 상점 종료시킨다
-		/*	if(m_siShopMode == PSHOP_MODE_BUY && m_bShopMoneyCheck == TRUE &&
-				pclclient->pclCM->CR[1]->pclCI->GetPersonID() == m_siShopperPersonID )
-			{
-				SI64 siTotalPrice = 0;
-				SI32 i;
-				for ( i = 0; i < MAX_SHOP_ITEM_NUMBER; ++i )
-				{
-					if(m_clShopData.m_clItem[i].siUnique > 0)
-						siTotalPrice += (m_clShopData.m_clItem[i].siItemNum * (SI64)m_clShopData.m_siPrice[i]);
-				}
-
-				// 내가 갖고 있는돈을 가져와 물건의 가격과 비교한다.
- 				SI64 BuyerMoney   = (SI64)pclClient->pclCM->CR[1]->pclCI->clIP.GetMoney();
-
-				if ( BuyerMoney  < siTotalPrice )
-				{
-					char* pTitle = GetTxtFromMgr(5118);
-					char* pText = GetTxtFromMgr(5119);
-
-					pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-					StopPersonalShop();
-					return FALSE;
-				}
-			}
-		*/
 			if ( IsUserInventoryChanged() )
 			{
 				LoadUserInventory();

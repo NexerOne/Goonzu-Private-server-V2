@@ -9,7 +9,6 @@
 #include "NLib/NUtil.h"
 
 #include "../Common/Map/Map.h"
-#include "../Common/School/School.h"
 #include "Skill/Skill-Manager.h"
 #include "../Common/Father/Father.h"
 #include "Char/CharManager/CharManager.h"
@@ -472,34 +471,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_SETFATHER(cltMsg* pclMsg, SI32 id)
 		}	
 	}
 }
-/*
-// 학교등록  요청. 
-void cltServer::DoMsg_GAMEMSG_REQUEST_SETSCHOOL(cltMsg* pclMsg, SI32 id)
-{
-cltGameMsgRequest_SetSchool* pclinfo = (cltGameMsgRequest_SetSchool*)pclMsg->cData;
-
-if(pclinfo->siSchoolUnique < 0)return ;
-if(pclinfo->siSchoolUnique >= MAX_SCHOOL_NUMBER)return ;
-
-
-// 정보를 업데이트 한다. 
-pclCM->CR[id]->pclCI->clBI.siSchoolUnique = pclinfo->siSchoolUnique;
-
-// 클라이언트로 정보를 보낸다. 
-cltGameMsgResponse_School clinfo(pclCM->CR[id]->GetCharUnique(), pclCM->CR[id]->pclCI->clBI.siSchoolUnique);
-cltMsg clMsg(GAMEMSG_RESPONSE_SCHOOL, sizeof(clinfo), (BYTE*)&clinfo);
-((cltCharServer*)pclCM->CR[id])->SendNeighbourMsg(&clMsg, true);
-
-
-// DB에 저장한다. 
-{
-sDBRequest_SetSchool clMsg(id, pclCM->CR[id]->pclCI->GetPersonID(), pclinfo->siSchoolUnique);
-pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg);
-}
-
-
-}
-*/
 // 게임 플레이 시간 요청. 
 void cltServer::DoMsg_GAMEMSG_REQUEST_PLAYTIME(cltMsg* pclMsg, SI32 id)
 {
@@ -1354,49 +1325,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_SETQUESTGOING(cltMsg* pclMsg, SI32 id)
 					// 군주 스페셜 이벤트 : 겨울맞이! 군주S의 훈훈한 릴레이 이벤트
 					// - by LEEKH 2007.12.21
 					//-----------------------------------------------------------------------
-/*					if(pclClient->IsWhereServiceArea(ConstServiceArea_Korea))
-					{
-						switch(questtype)
-						{
-						case QUEST_TYPE_BATTLE1:			// 지그프리드
-						case QUEST_TYPE_BASIC1:				// 지젤
-						case QUEST_TYPE_HUNTINGGROUND01:	// 소피아
-						case QUEST_TYPE_HUNTINGGROUND02:	// 스파키
-						case QUEST_TYPE_BATTLE2:			// 진
-							{
-								SI32	maxunique = 0;
-								for(int i=0; i<MAX_QUEST_PER_TYPE_NUMBER; i++)
-								{
-									SI32 tmpunique = pclClient->pclQuestManager->GetUniqueFromBit(questtype, i);
-									if (tmpunique > maxunique)
-									{
-										maxunique = tmpunique;
-									}
-								}
-
-								// 마지막 퀘스트 라면...
-								if( maxunique == questunique)
-								{
-									SYSTEMTIME	SEvent, EEvent;
-									ZeroMemory(&SEvent, sizeof(SEvent));
-									ZeroMemory(&EEvent, sizeof(EEvent));
-
-									SEvent.wYear = 2007;	SEvent.wMonth = 12;		SEvent.wDay = 27;
-									EEvent.wYear = 2008;	EEvent.wMonth = 1;		EEvent.wDay = 23;	EEvent.wHour = 23;	EEvent.wMinute = 59;	EEvent.wSecond = 59;
-
-									_SYSTEMTIME stCreateTime = pclchar->pclCI->clBI.GetFirstCreatTime(); //최초 계정 생성 시간.
-
-									// 이벤트 기간과 계정생성 시간을 체크 한다.
-									if( TimeInBounds(&sTime, &SEvent, &EEvent) &&
-										TimeInBounds(&stCreateTime, &SEvent, &EEvent) )
-									{
-											SendLog_SetEventCouponInfo(pclchar, SUPER_ROOKIE_LEVELUP_EVENT, questtype);
-									}
-								}								
-							}
-							break;
-						}
-					}*/
 					//-----------------------------------------------------------------------
 
 					// 돈을 준다. 
@@ -2360,35 +2288,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_ALLCHARINFO(cltMsg* pclMsg, SI32 id)
 	else if(pclCM->CR[id]->pclCI->clIP.GetLevel() >= FATHER_LEVEL)	money = 100;												
 	else money = 0;
 	*/
-	/*					if( siServiceArea == ConstServiceArea_Korea ) {
-	PushCash(id, pclCM->CR[id]->pclCI->GetPersonID(), pclCM->CR[id]->pclCI->clBI.szAccountID, money,
-	PUSHCASH_REASON_ATTENDANCE,3);
-	}
-
-	// 말복
-	if ( sTime.wMonth == 8 && sTime.wDay == 14 )
-	{
-	SI32 itemunique = 3355 ; // 삼계탕
-	SI32 itemnum	= 30;
-	cltItem clItem;
-	bool brareswitch = false;
-	if(pclItemManager->MakeRandItemUnique( itemunique, &clItem, 0, &brareswitch) == true)
-	{
-	clItem.SetItemNum(itemnum);
-
-	TCHAR buffer[256] = TEXT("") ;
-	sprintf(buffer, TEXT("말복 기념으로 [%s] [%d]개를 받았습니다."),clItem.GetShortName(pclItemManager),itemnum);
-	SendPostOfficeItemToPerson((TCHAR*)pclCM->CR[id]->GetName(), &clItem, buffer);
-	}
-	}
-	}
-
-	SendServerResponseMsg(0, SRVAL_ATTENDANCE, money, pclCM->CR[id]->pclCI->clBI.siAttendanceDays, id);
-
-	pclCM->CR[id]->pclCI->clBI.bTodayFirstAttendanceSwitch = false ;
-	}
-	}
-	}*/
 
 }
 
@@ -3039,93 +2938,9 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_SET_WEAPONSKILL(cltMsg* pclMsg,SI32 id)
 	pclchar->bIsWeaponSkillUp = true;
 
 }
-/*
-void cltServer::DoMsg_GAMEMSG_REQUEST_COUNTATTACK_INFO(cltMsg* pclMsg , SI32 id)
-{
-if ( pclCM->IsValidID(id) == false ) return ;
-// 메시지가 너무 자주오는 것을 차단한다. 
-// 마지막 메시지 보낸 시간을 체크한다. 
-if(id && pclCM->CR[id]->CheckLastMsgClock(1000) == true)
-{
-return ;
-}
-
-// 이미 체크중인지 아닌지 검사한다.
-if ( ((cltCharServer*)pclCM->CR[id])->bCheckGameEvent == true ) return ;
-
-SI32 itemunique = 8150 ; // 반격의깃발
-SI32 itemnum = pclCM->CR[id]->pclCI->clCharItem.GetItemNum(itemunique) ;
-SI16 itempos = -1 ;
-
-if ( itemnum > 0 )
-{
-itempos = pclCM->CR[id]->pclCI->clCharItem.GetItemPos(itemunique);
-}
-
-cltItem clItem;
-clItem.Init() ;
-
-if ( itempos > 0 )
-{
-clItem.siUnique = itemunique ;
-clItem.siItemNum = itemnum ;
-}
-else
-{
-itempos = 0 ;
-}
-
-SI32 personid = pclCM->CR[id]->pclCI->GetPersonID();
-if(personid <= 0)return ;
-
-sDBRequest_CountAttack_Info clinfo(personid,id,&clItem,itempos) ;
-pclGameDBProcess->SendMsg(DBSELECT_BASE,  (sPacketHeader *)&clinfo);
-
-((cltCharServer*)pclCM->CR[id])->bCheckGameEvent = true ;
-}*/
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_EVENTNPC(cltMsg* pclMsg , SI32 id)
 {
-	/*	if ( pclCM->IsValidID(id) == false ) return ;
-	// 메시지가 너무 자주오는 것을 차단한다. 
-
-
-	SI32 personid = pclCM->CR[id]->pclCI->GetPersonID();
-	if(personid <= 0)return ;
-
-	SI08 data = 1;
-
-	if ( pclCM->CR[id]->pclCI->clBI.bGameEvent == false )
-	{
-	cltItem clItem;
-	// 반격의 깃발 1개를 준다
-	SI32 itemunique = ITEMUNIQUE(8150);
-	SI32 ref = pclItemManager->FindItemRefFromUnique(itemunique);
-	if(ref > 0)
-	{
-	clItem.Set(&pclItemManager->pclItemInfo[ref]->clItem);
-	clItem.SetItemNum(1);
-
-	cltCharServer* pclmychar = (cltCharServer*)pclCM->CR[id];
-
-	SI32 rtnvalue = 0;
-	if(pclmychar->InputItem(pclItemManager, &clItem, INPUTITEMPERSON_OPTION_NONE, &rtnvalue) == false)
-	{
-	// 인벤에 빈자리가 없어서 추가할 수 없다. 
-	if(rtnvalue == CANADDINV_FAIL_FULL)
-	{
-	SendServerResponseMsg( 0, SRVAL_ADDINV_FAIL_FULL,  clItem.siUnique, 0, pclmychar->GetCharUnique());
-	}
-	}
-	}
-	pclCM->CR[id]->pclCI->clBI.bGameEvent = true ;
-	sDBRequest_Prize_GameEvent clevent(personid, id, (UI08)sTime.wDay, false);
-	SendDBMsg( DBSELECT_BASE, (sPacketHeader *)&clevent);
-	data = 0;
-	}
-
-	cltMsg clMsg(GAMEMSG_RESPONSE_EVENTNPC,1,&data);
-	pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);*/
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_SETGREETING(cltMsg* pclMsg, SI32 id)
@@ -4575,19 +4390,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_BUFF_ROULETTE(cltMsg* pclMsg,SI32 id)
 				SI16 brareswitch = 0;
 				if( pclItemManager->MakeRandItemUnique(CompleteBuffKind, &clItem, 0, 0, &brareswitch, 0, 0, 0, 0, 0, 0) )
 				{
-					/*
-					// 명품 알림 공지를 사용하여 아이템 획득을 알린다.
-					cltGameMsgResponse_RareItemMade	clinfo((TCHAR*)(pclchar->GetName()), pclchar->pclCI->GetPersonID(), 
-															&clItem,
-															RARAITEM_NOTICE_SWITCH_CHRISTMASEVENT,
-															0);
-
-					if(pclchar->GetGameMasterLevel() < BASIC_GAMEMASTER_LEVEL)
-					{
-						cltMsg clMsg(GAMEMSG_RESPONSE_RAREITEMMADE, sizeof(clinfo), (BYTE*)&clinfo);
-						pclCM->SendAllPersonMsg((sPacketHeader*)&clMsg);
-					}
-					*/
 				}
 
 			}

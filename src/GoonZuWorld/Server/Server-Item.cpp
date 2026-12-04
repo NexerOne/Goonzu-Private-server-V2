@@ -583,48 +583,6 @@ void cltServer::MakeItemProcess(SI32 id, cltGameMsgRequest_MakeItemInv* pclinfo)
 	}
 
 
-/*	else if(pclItemManager->GetItemAtb(pclinfo->siItemUnique) & ITEMATB_OBJECT)
-	{
-		//  이전공식
-		//	productclock = min(60000, max(10000,  pclprice->siPrice / 10) );
-
-
-		SI32 skillLevelLimit = pclItemManager->pclItemInfo[ref]->clSkillInfo.siSkillLevel;
-
-		//아이템 제작 필요 레벨에 따른 등급을 구한다.
-		SI32 skillRankLimit = ( skillLevelLimit/6 ) + 1;
-		if( skillRankLimit > 16 )	skillRankLimit = 15;
-
-		//아이템 필요레벨 등급에 따른 제작시간을 구한다.
-		if( skillRankLimit <= 1 )		productclock = 10000;
-		else if (skillRankLimit == 2)	productclock = 15000;
-		else if (skillRankLimit == 3)	productclock = 20000;
-		else if (skillRankLimit == 4)	productclock = 30000;
-		else if (skillRankLimit == 5)	productclock = 45000;
-		else if (skillRankLimit == 6)	productclock = 55000;
-		else if (skillRankLimit > 6)	productclock = 60000;
-
-		SI32 skillunique = pclItemManager->pclItemInfo[ref]->clSkillInfo.siSkill;
-		cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
-
-		// 해당 기술의 현재 수준을 구한다. 
-		SI32 skilllevel = pclchar->pclCI->clCharSkill.GetTotalSkillLevel(skillunique, 0, 0, pclchar->pclCI->clCharItem.clItem);
-		// 스킬 등급을 구한다
-		SI32 skillRank = ( skilllevel/6 ) + 1;
-		skillRank = max( 15, skillRank );
-
-		// 등급에 따른 제작시간 단축
-		if ( skillRank  <= 2 )	{}
-		else productclock -= ( skillRank - 2) * 1000;
-
-		productclock = max( 10000, productclock );
-	}
-	else
-	{
-		GMONEY data = max(100,  pclprice->siPrice) * pclinfo->siItemNum * 5 / 10;
-
-		productclock = (SI32)(max(10000, min(300000, data) ));
-	}*/
 
 	//cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id] ;
 
@@ -674,23 +632,6 @@ void cltServer::MakeItemProcess(SI32 id, cltGameMsgRequest_MakeItemInv* pclinfo)
 					clToolInfo[i].siPos	= PERSONITEM_INV0 + j;
 					clToolInfo[i].clItem.Set(&pclchar->pclCI->clCharItem.clItem[clToolInfo[i].siPos]);
 
-					/* 기간제로 변경
-					// 내구도를 소모시킨다.(필요한 내구도는 생산되는 물건의 시세에 따라 달라진다.) 
-					SI32 requiretooldur = min(100, max(10, (pclprice->siPrice * pclinfo->siItemNum) / 100000));
-
-					if(clToolInfo[i].clItem.GetDurability() > requiretooldur)
-					{
-					clToolInfo[i].clItem.DecreaseDurability(pclItemManager, requiretooldur);
-
-					// 내구도가 모두 떨어진 경우라도 유니크는 살려야 한다. 그래야 DB에서 
-					clToolInfo[i].clItem.siUnique	= pclchar->pclCI->clCharItem.clItem[clToolInfo[i].siPos].siUnique;
-					}
-					else
-					{
-					SendServerResponseMsg(0, SRVAL_NOTENOUGHTOOLDURABILITY, toolunique, requiretooldur, id);
-					return ;
-					}
-					*/
 
 					toolindex++;
 
@@ -720,22 +661,6 @@ void cltServer::MakeItemProcess(SI32 id, cltGameMsgRequest_MakeItemInv* pclinfo)
 		}
 
 		//내구도  - 관련 삭제.
-		/*for ( i = 0 ; i < MAX_TOOL_NUMBER ; i ++ )
-		{
-			if ( clToolInfo[i].clItem.siUnique )
-			{
-				if( clToolInfo[i].siPos >= 0 && clToolInfo[i].siPos < MAX_ITEM_PER_PERSON )
-				{
-					pclchar->pclCI->clCharItem.clItem[clToolInfo[i].siPos].Set(&clToolInfo[i].clItem) ;
-					pclchar->SetWasteDurUpdateSwitch(clToolInfo[i].siPos, true);
-
-					cltGameMsgResponse_PersonItemInfo clinfo(clToolInfo[i].siPos, PERSONITEMINFO_OPTION_TOOLWASTE, 0, 0, &clToolInfo[i].clItem, 0);
-					cltMsg clMsg(GAMEMSG_RESPONSE_PERSONITEMINFO, sizeof(clinfo), (BYTE*)&clinfo);
-					pclchar->SendNetMsg((sPacketHeader*)&clMsg);
-				}
-			}
-		}
-		*/
 	}
 
 	pclchar->SendDBWasteDurability() ;
@@ -1298,69 +1223,6 @@ void cltServer::EnchantItemProcess(SI32 id, cltGameMsgRequest_MakeItemInv* pclin
 	// 생산에 필요한 도구를 정리한다. 
 	//------------------------------------------
 
-	/*
-
-	DBToolInfo clToolInfo[MAX_TOOL_NUMBER] ;
-
-	SI32 toolindex = 0;
-
-	for(SI32 i = 0;i < MAX_TOOL_NUMBER;i++)
-	{
-	clToolInfo[i].Init() ;
-
-	SI32 toolunique = pclItemManager->pclItemInfo[ref]->clProductionInfo.clTool[i].siUnique;
-	if(toolunique <= 0)continue;
-
-	bool alreadydealswitch = false;
-
-
-	//여기여기
-	// 인벤에서 해당 재료를 찾는다. 
-	for(SI32 j = 0;j < MAX_INVITEM_PER_PERSON;j++)
-	{
-	// 이미 필요한 도구를 찾았다면 , 
-	if(alreadydealswitch)continue;
-
-	if(pclchar->pclCI->clCharItem.clItem[PERSONITEM_INV0 + j].siUnique == toolunique)
-	{
-	// 밀봉상태면 못 쓴다.
-	if ( pclchar->pclCI->clCharItem.clItem[PERSONITEM_INV0 + j].IsSealingUp(pclItemManager) == true )
-	{
-	SendServerResponseMsg(0, SRVAL_NOTENOUGHTOOLDURABILITY, toolunique, 0, id);
-	return ;
-	}
-	// 고물품이면 못 쓴다.
-	if ( pclItemManager->CheckNotGoodItem(&pclchar->pclCI->clCharItem.clItem[PERSONITEM_INV0 + j]) == false )
-	{
-	SendServerResponseMsg(0, SRVAL_NOTGOODTOOL, toolunique, 0, id);
-	return ;
-	}
-
-	clToolInfo[i].siPos	= PERSONITEM_INV0 + j;
-	clToolInfo[i].clItem.Set(&pclchar->pclCI->clCharItem.clItem[clToolInfo[i].siPos]);
-
-
-	toolindex++;
-
-	alreadydealswitch = true;
-	}
-	}
-	}
-
-	for ( i = 0 ; i < MAX_TOOL_NUMBER ; i ++ )
-	{
-	if ( clToolInfo[i].clItem.siUnique )
-	{
-	pclchar->pclCI->clCharItem.clItem[clToolInfo[i].siPos].Set(&clToolInfo[i].clItem) ;
-	pclchar->SetWasteDurUpdateSwitch(clToolInfo[i].siPos, true);
-
-	cltGameMsgResponse_PersonItemInfo clinfo(clToolInfo[i].siPos, PERSONITEMINFO_OPTION_TOOLWASTE, 0, 0, &clToolInfo[i].clItem, 0);
-	cltMsg clMsg(GAMEMSG_RESPONSE_PERSONITEMINFO, sizeof(clinfo), (char*)&clinfo);
-	pclchar->SendNetMsg((char*)&clMsg);
-	}
-	}
-
-	*/
 	pclchar->SendDBWasteDurability();
 	pclchar->SendDBSummonWasteDurability();
 
@@ -1774,16 +1636,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_ENCHANT_USEDAYPLUS(cltMsg* pclMsg, SI32 id
 	//if( pclCM->CR[id]->pclCI->clCharItem.clItem[pclinfo->siOrgInx].clItemCommon.clCommonInfo.uiRareInfo != RARELEVEL_5   || pclCM->CR[id]->pclCI->clCharItem.clItem[pclinfo->siOrgInx].uiDateUseDay <= 0 )
 
 	//KHY - 0313 -  영혼의 돌 (기간 연장의 돌) 사용처 늘어남. 
-/*	SI32 itemType  = pclItemManager->GetItemType(pclinfo->siItemUnique);
-
-	if((pclCM->CR[id]->pclCI->clCharItem.clItem[pclinfo->siOrgInx].uiDateUseDay <= 0 )
-		||(itemType != ITEMTYPE_HELMET)
-		||(itemType != ITEMTYPE_ARMOUR)
-		||(itemType != ITEMTYPE_SHOES)
-		||(itemType != ITEMTYPE_BELT))
-	{		
-		return;
-	}*/
 
 	// 기간 연장 아이템이 있는지 체크
 	if( pclCM->CR[id]->pclCI->clCharItem.clItem[pclinfo->siEleInx].siItemNum <= 0 ) return;
@@ -2672,35 +2524,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_DISASSEMBLEITEM(cltMsg* pclMsg, SI32 id)
 			return;
 		}
 
-	/*	SI64 itematb = pclItemManager->GetItemAtb( clItem.siUnique );
-
-		SI32 itemtype = pclItemManager->GetItemType( clItem.siUnique );
-
-
-		if((itematb & ITEMATB_OBJECT) == 0 && pclGachaManager->IsGachaRareItem( clItem.siUnique ) == false )
-			return;
-
-		if ( pclItemManager->IsItemInfoAtb( clItem.siUnique, ITEMINFOATB_ITEMMALL) == false )
-		{
-			if ( pclItemManager->IsItemInfoAtb( clItem.siUnique, ITEMINFOATB_TRADELIST) == false )
-			{
-				SendServerResponseMsg(0, SRVAL_WENNYOLDMAN_FAILDISASSEMBLE_CANNOTITEM, 0, 0, id );
-				return;
-			}
-
-			
-			if( itemtype == ITEMTYPE_NECK || itemtype == ITEMTYPE_MANTLE || itemtype == ITEMTYPE_RING )
-				return;
-		}
-
-		// tys[06/04/09] - 20 레벨 이상 물품만 분해 가능,
-		SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique( clItem.siUnique );
-		SI32 equipLevel = pclClient->pclItemManager->pclItemInfo[ref]->clCondition.siLevel;
-
-		if ( equipLevel <= 20 && pclClient->IsWhereServiceArea(ConstSwitch_WENNYDISASSEMBLELEVEL) )
-		{
-			return;
-		}*/
 
 		//---------------------------------------------
 		// 예약 되어 있는 아이템 사용이 있다면 처리한다. 
@@ -3555,20 +3378,6 @@ void cltServer::DropItem(SI32 mapindex, SI32 x, SI32 y, cltItem* pclitem, SI32 d
 	//------------------------------------------
 	pclMapManager->pclMapArray[mapindex]->SetItemMap(x, y, pclitem->siUnique, index);
 }
-/*
-void cltServer::DoMsg_GAMEMSG_REQUEST_MONSTERCORP_START(cltMsg* pclMsg,SI32 id)
-{
-	if ( pclCM->IsValidID(id) == false )
-	{
-		return;
-	}
-
-	cltCharServer* pclchar = (cltCharServer*)pclCM->CR[id];
-	if (pclchar == NULL ) 
-		return ;
-
-	pclchar->dwStartMiniGame = CurrentClock;
-}*/
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_MONSTERCORP_SCORE(cltMsg* pclMsg,SI32 id)
 {
@@ -4134,17 +3943,6 @@ BOOL cltServer::DistributePileMoveItem(SI32 charid, cltItem clFrom, UI16 uiFrom,
 
 		bBulletMove = TRUE;
 
-		/*
-		// 화살이나 탄환아이템 장착할때 인벤토리가 빈칸이면 아이템 분배를 위해 siUnique를 같게 해줌
-		if (bBulletMove)
-		{
-		if (clTo.siUnique == 0)
-		{
-		clTo.siUnique = clFrom.siUnique;
-		clTo.siItemNum = 0;
-		}
-		}
-		*/
 	}
 
 	// 양쪽다 가능하거나 총알 아이템일 경우
@@ -4942,21 +4740,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_ARTIFACT_REMOVE(cltMsg* pclMsg,SI32 id)
 						// 하나씩만 만들어 질 수 있다.  - 위치값을 잡기가 애매해서.	
 						clCreateCrystalPos[CreateSlotCount] = invpos;
 						++CreateSlotCount;							
-						/*
-						// 이미 선택된 인벤포즈 값이 있는지 검사한다.
-						bool check = true;
-						for(SI32 x = 0; x < MAX_CRYSTAL_NUM ;x++)
-						{
-							if(clCreateCrystalPos[x] == invpos)
-								check = false;
-						}
-
-						if(check == true)
-						{
-							clCreateCrystalPos[CreateSlotCount] = invpos;
-							++CreateSlotCount;							
-						}
-						*/
 					}
 
 					++SaveItemSlotNum;	// 다음 슬롯에 저장하게...

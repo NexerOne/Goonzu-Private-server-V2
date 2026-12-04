@@ -28,7 +28,6 @@
 #include "Interface\DrawChat\DrawChatSurface.h"
 #include "Interface\DrawChat\DrawChat.h"
 #include "Interface\RichEditChatMgrDlg\RichEditChatMgrDlg.h"
-#include "Interface\LetterDlg\LetterDlg.h"
 #include "NInterface\NLetterDlg\NLetterDlg.h"
 #include "NInterface\NGuildChatDlg\NGuildChatDlg.h"
 #include "ninterface\NPlayMatchDlg\NBlackArmyMVPDlg.h"
@@ -52,7 +51,6 @@
 
 #include "Interface\ErrorMsgDlg\ErrorMsgDlg.h"
 #include "Interface\NotifyMsgDlg\NotifyMsgDlg.h"
-#include "Interface\RareItemDlg\RareItemDlg.h"
 #include "NInterface\NRareItemDlg\NRareItemDlg.h"
 #include "Interface\LoginNoticeDlg\LoginNoticeDlg.h"
 
@@ -956,16 +954,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ENEMYCAPTUREALL(cltMsg* pclMsg, SI32 id)
 // 질문 리스트 처리. 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_ASKLIST(cltMsg* pclMsg, SI32 id)
 {
-	/*cltGameMsgResponse_AskList* pclinfo = (cltGameMsgResponse_AskList*)pclMsg->cData;
-
-	for(SI32 i = 0;i < MAX_RESPONSE_ASK_LIST;i++)
-	{
-	if(pclinfo->clList[i].siCharUnique == 0)continue;
-
-	pclAskManager->Add(pclinfo->clList[i].siCharUnique, pclinfo->clList[i].siPersonID, pclinfo->clList[i].szAskPersonName, pclinfo->clList[i].szAskText);
-
-	pclAskManager->bUpdateSwitch = true;
-	}*/
 
 }
 
@@ -2059,113 +2047,11 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_GOGUINFO(cltMsg* pclMsg, SI32 id)
 // 오사카성 이벤트 정보. 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_OSAKAINFO(cltMsg* pclMsg, SI32 id)
 {
-	/*
-	cltGameMsgResponse_OsakaInfo* pclInfo = (cltGameMsgResponse_OsakaInfo*)pclMsg->cData;
-
-	switch( pclInfo->siMode )
-	{
-	case -1:	// 오사카서 졌다
-		{
-			pclWarManager->SetDraw(WAR_OSAKA_LOSE);
-			bOsakaEventSwitch = false;
-			TCHAR* pText = GetTxtFromMgr(5319);
-			pclMessage->SetMsg(pText);
-		}
-		break;
-	case 0:	// 처음 시작
-		{
-			if ( bOsakaEventSwitch == false )
-			{
-				pclMusic->PushEffect(pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_EVENT_GAURI")),0,0);
-				pclWarManager->SetDraw(WAR_OSAKA_BREAK);
-			}
-
-
-			bOsakaEventSwitch = true;
-			pclMessage->SetOsakaEventMsg(pclInfo->siLeftSecond);
-			TCHAR* pText = TEXT("오사카성 전투를 시작합니다");// GetTxtFromMgr(5320);
-			pclMessage->SetMsg(pText);
-		}
-		break;
-
-	case 1:	
-		{
-			bOsakaEventSwitch = true;
-			pclMessage->SetOsakaEventMsg(pclInfo->siLeftSecond);
-			TCHAR* pText = TEXT("오사카성 외성벽을 파괴 시켜야 합니다!!!");
-
-			pclMessage->SetMsg(pText);
-		}
-		break;
-	case 2:	
-		{
-			bOsakaEventSwitch = true;
-			pclMessage->SetOsakaEventMsg(pclInfo->siLeftSecond);
-			TCHAR* pText = TEXT("오사카성 내성벽을 파괴 시켜야 합니다!!!");
-
-			pclMessage->SetMsg(pText);
-		}
-		break;
-	case 3:	// 오사카서 이겼다
-		{
-			bOsakaEventSwitch = true;
-			pclMessage->SetOsakaEventMsg(pclInfo->siLeftSecond);
-			TCHAR* pText = TEXT("오사카성을 파괴 시켜야 합니다!!!");//GetTxtFromMgr(5320);
-
-			pclMessage->SetMsg(pText);
-		}
-		break;
-	case 4:	// 오사카서 이겼다
-		{
-			pclWarManager->SetDraw(WAR_OSAKA_WIN);
-			bOsakaEventSwitch = false;
-			TCHAR* pText = GetTxtFromMgr(5320);
-
-			pclMessage->SetMsg(pText);
-		}
-		break;
-	case 5:	// 영자 명령어로 종료
-		{
-			bOsakaEventSwitch = false;
-			//	TCHAR* pText = GetTxtFromMgr(5319);
-
-			pclMessage->SetMsg(TEXT("운영자에 의해 종료 되었습니다"));
-		}
-		break;
-	}
-	*/
 }
 
 // 강화도 방어 이벤트 정보. 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_KANGHWADOINFO(cltMsg* pclMsg, SI32 id)
 {
-	/*
-	cltGameMsgResponse_KanghwadoInfo* pclInfo = (cltGameMsgResponse_KanghwadoInfo*)pclMsg->cData;
-
-	if(pclInfo->siMode > 0 )
-	{
-		bKanghwadoEventSwitch = false;
-		TCHAR* pText = GetTxtFromMgr(912);
-
-		pclMessage->SetMsg(TEXT("강화도 방어를 성공했습니다"));
-	}
-	else if(pclInfo->siMode < 0 )
-	{
-		bKanghwadoEventSwitch = false;
-		TCHAR* pText = GetTxtFromMgr(913);
-
-		pclMessage->SetMsg(TEXT("강화도 방어를 실패했습니다"));
-	}
-	else
-	{
-		if ( bKanghwadoEventSwitch == false )
-			pclMusic->PushEffect(pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_EVENT_GAURI")),0,0);
-
-		bKanghwadoEventSwitch = true;
-		pclMessage->SetKanghwadoEventMsg(pclInfo->siLeftSecond);
-
-	}
-	*/
 }
 
 // 서버의 게임 속도를 구해온다. 
@@ -2445,33 +2331,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_LEVELUP(cltMsg* pclMsg, SI32 id)
 
 			// 캐릭터의 레벨이 10이나 30이면 스테이터스 초기화 선택창을 내보낸다.
 			// 주의 : pclChar의 레벨을 가져오면 적용이 안됨. pclinfo에 있는 레벨을 사용.
-			/*if ( pclClient->siServiceArea == ConstServiceArea_China )
-			{
-				if(pclinfo->siLevel == INIT_LEVEL )
-				{
-					if(m_pDialog[ NCOMMONMSG_DLG ]==NULL)
-					{
-						CreateInterface( NCOMMONMSG_DLG );
-					}
-					if ( m_pDialog[ NCOMMONMSG_DLG ] )
-				{
-					((CNCommonMsgDlg*)m_pDialog[NCOMMONMSG_DLG])->Set(COMMONDLG_INITLEVEL);
-				}
-				}
-
-			}
-			else
-			{
-				if(pclinfo->siLevel == INIT_LEVEL || pclinfo->siLevel == INIT_LEVEL_SECOND)
-				{
-					if(m_pDialog[ NCOMMONMSG_DLG ]==NULL)
-					{
-						CreateInterface( NCOMMONMSG_DLG );
-					}
-					((CNCommonMsgDlg*)m_pDialog[NCOMMONMSG_DLG])->Set(COMMONDLG_INITLEVEL);
-				}
-
-			}*/
 			if(pclinfo->siLevel == INIT_LEVEL || pclinfo->siLevel == INIT_LEVEL_SECOND)
 			{
 				if(m_pDialog[ NCOMMONMSG_DLG ]==NULL)
@@ -2658,16 +2517,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_NOTICE_ITEMUSEABLEDAY(cltMsg* pclMsg, SI3
 // 운영자가 사용자의 로그를 요청한다.
 void cltClient::DoMsg_GAMEMSG_RESPONSE_PERSONAL_LOG(cltMsg* pclMsg, SI32 id)
 {
-	/*cyj
-	cltGameMsgResponse_Personal_Log* pclInfo = (cltGameMsgResponse_Personal_Log*)pclMsg->cData;
-
-	BOOL bend = TRUE ;
-	if ( pclInfo->siResult == -1 )
-		bend = FALSE ;
-
-	m_pGameMasterPersonalLogDlg->SetLogMsg(pclInfo->stLogData,bend);
-
-	return ;*/
 }
 
 void cltClient::DoMsg_GAMEMSG_RESPONSE_INVESTMENTGETINFO(cltMsg * pclMsg, SI32 id)
@@ -2834,22 +2683,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_AUTOHUNTING_TIMEUPDATE(cltMsg* pclMsg, SI
 	}
 
 
-	/*
-
-	}
-
-
-	else
-	{			
-	pclAutoHuntingManager->SetLeftTime(pclAutoHuntingManager->GetLeftTime() - pclInfo->siMinusTime);
-	if ( pclAutoHuntingManager->GetLeftTime() )
-	{
-	pclAutoHuntingManager->SetStaticTime(pclInfo->siTotalTime);
-	}
-
-	}
-
-	*/
 
 
 

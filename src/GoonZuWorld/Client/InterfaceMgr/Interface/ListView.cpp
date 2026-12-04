@@ -873,17 +873,6 @@ void CListView::DrawController( SI16 BaseXPos, SI16 BaseYPos, SI32 LeftTime )
 				}
 
 				//cyj 봉인이미지 추가
-				/*if (m_pListViewItemData[ i ]->bItemSealed)
-				{
-					pSpr = pclclient->pclGImg->GetGlobalSpr( GIMG_ITEMSEALED );
-					DrawXPos = DrawXPos - 3;
-
-					if ( pSpr )
-					{
-						//이미지 리소스 분리 작업 [2007.07.18 손성웅.]
-						GP.PutSpr(pSpr, DrawXPos, DrawYPos, 0);
-					}
-				}*/
 
 				if(m_pListViewItemData[ i ]->siItemMask & LISTVIEW_ITEMMASK_SEALED)
 				{

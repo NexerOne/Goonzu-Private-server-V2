@@ -36,25 +36,6 @@ void CNMyGuildMasterMark::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 {
 
 
-/*	CImageStatic *pImageMyVill = (CImageStatic *)m_pControlMap[ IMAGE_MYVILLMARK ];
-	CImageStatic *pImageVillage = (CImageStatic *)m_pControlMap[ IMAGE_VILLAGEMARK ];
-
-	TSpr *pspr = pclClient->GetGlobalSpr( GIMG_VILLAGEMARK01 );
-
-	if( pCityhallManager->m_siMyVillMarkIndex > 0 ) {
-
-		GP.PutSpr(pspr, GetX() + pImageMyVill->GetX() + ScreenRX,
-			GetY() + pImageMyVill->GetY() + ScreenRY,
-			pCityhallManager->m_siMyVillMarkIndex - 1 );
-	}
-
-	if( pCityhallManager->m_siVillageMarkIndex > 0 ) {
-
-		//pspr->PutSprT( GetX() + pImageVillage->GetX() + ScreenRX,
-		GP.PutSpr(pspr, GetX() + pImageVillage->GetX() + ScreenRX,
-			GetY() + pImageVillage->GetY() + ScreenRY,
-			pCityhallManager->m_siVillageMarkIndex - 1 );
-	}*/
 }
 
 void CNMyGuildMasterMark::Create( CControllerMgr *pParent )

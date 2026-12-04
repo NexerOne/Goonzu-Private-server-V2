@@ -189,34 +189,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_ITEMMALLGETITEM( cltMsg* pclMsg, SI32 id )
 
 
 	////// 착용 가능 여부 체크
-/*
-	SI32 ref = pclClient->pclItemManager->FindItemRefFromUnique(pclinfo->clItem.siUnique);
- 
-	if(ref <= 0) return;
-
-	cltItemConition * pclCondition = &pclClient->pclItemManager->pclItemInfo[ref]->clCondition;
-
-	if( pclCondition->bForMan == true && pclCondition->bForWoman == false  )
-	{
-		SI32 kind = pclClient->pclCM->CR[id]->GetKind();
-		if( kind == KIND_HEROINE1 ||  kind == KIND_HEROINE2 || kind == KIND_HEROINE3 || kind == KIND_HEROINE4 )
-		{
-			SendServerResponseMsg(0,SRVAL_ITEMMALL_FAIL_EQUIPUNABLE,1,0,id);
-			return ;
-		}							
-	}
-	else if( pclCondition->bForMan == false && pclCondition->bForWoman == true )
-	{
-		SI32 kind = pclClient->pclCM->CR[id]->GetKind();
-		if( kind == KIND_HERO1 ||  kind == KIND_HERO2 || kind == KIND_HERO3 || kind == KIND_HERO4 )
-		{
-			SendServerResponseMsg(0,SRVAL_ITEMMALL_FAIL_EQUIPUNABLE,2,0,id);
-			return ;
-		}
-	}
-
-	/////////////////////// 
-*/
 	SI16 sitopos;
 	cltItem cltoitem;
 
@@ -1371,54 +1343,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_GACHAPAGE_URL(cltMsg* pclMsg, SI32 id)
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_CHANGE_HERO(cltMsg* pclMsg, SI32 id)
 {
-	/*
-	if( pclCM->IsValidID( id ) == false )
-	{
-	return;
-	}
-
-	if(id && pclCM->CR[id]->CheckLastMsgClock(1000) == true)
-	{
-	return ;
-	}
-
-	cltGameMsgRequest_Change_Hero* pclinfo = (cltGameMsgRequest_Change_Hero*)pclMsg->cData;
-
-	if ( pclinfo->bChange )
-	{
-	switch(pclinfo->siCharKind)
-	{
-	case KIND_ONDAL:
-	{
-	if ( pclCM->CR[id]->pclCI->clBI.siChangeHeroCode & 0x1 )
-	{
-	pclCM->CR[id]->pclCI->clBI.siChangeHeroKind = KIND_ONDAL ;
-	}
-	else return ;
-	}
-	break;
-	case KIND_PYEONGGANG:
-	{
-	if ( pclCM->CR[id]->pclCI->clBI.siChangeHeroCode & 0x2 )
-	{
-	pclCM->CR[id]->pclCI->clBI.siChangeHeroKind = KIND_PYEONGGANG ;
-	}
-	else return ;
-	}
-	break;
-	default:
-	return;
-	break;
-	}
-	}
-	else
-	{
-	pclCM->CR[id]->pclCI->clBI.siChangeHeroKind = 0 ;
-	}
-
-	cltWarpInfo clWarpInfo(1, pclCM->CR[id]->GetMapIndex(), false, false, pclCM->CR[id]->GetX(), pclCM->CR[id]->GetY(), -1, -1);
-	((cltCharServer*)pclCM->CR[id])->SetWarpInfo(&clWarpInfo, 2100);
-	*/
 }
 
 void cltServer::DoMsg_GAMEMSG_REQUEST_PRESENT_ANSWER(cltMsg* pclMsg, SI32 id)

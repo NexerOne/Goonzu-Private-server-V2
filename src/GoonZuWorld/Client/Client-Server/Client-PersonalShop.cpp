@@ -483,25 +483,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_UPDATEPERSONALSHOPBANNER(cltMsg* pclMsg, 
 			if(pclinfo->siResult == 0)	CreateInterface( NPERSONALSHOP_DLG );//((CNPersonalShopDlg*)(m_pDialog[ NPERSONALSHOP_DLG ]))->Hide();
 		}
 
-		/*
-		if(pclinfo->siResult > 0)
-		{
-		//=========================================
-		// Personal Shop을 설정한다.
-		//=========================================
-		pclChar->bPersonalShopSwitch = true; 
-		pclChar->siShopMode			 = pclinfo->clShopBanner.m_siShopMode;
-		pclinfo->clShopBanner.MakeBannerText(pclItemManager, pclChar->szPersonalShopText);
-
-		pclChar->pclDrawChat->Set(pclDrawChatSurface, pclChar->szPersonalShopText, true, PERSONALSHOP_BANNER, pclChar->siShopMode);
-		}
-		else
-		{
-		pclChar->pclDrawChat->StopDraw();
-		pclChar->bPersonalShopSwitch = false; 
-		strcpy(pclChar->szPersonalShopText, TEXT(""));
-		}
-		*/
 	}
 }
 

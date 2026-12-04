@@ -1,4 +1,4 @@
-#include "NCandidateDlg.h"
+﻿#include "NCandidateDlg.h"
 
 #include "Interface/Button.h"
 #include "Interface/Static.h"
@@ -63,18 +63,6 @@ void CNCandidateDlg::Create()
 		
 
 
-		/*
-		file.CreateControl(m_pCandidateImage, NCANDIDATE_DIALOG_IMAGE, TEXT("imagestatic_death_info1"));
-		file.CreateControl(m_pCandidateStatic, NCANDIDATE_DIALOG_TEXT, TEXT("statictext_NCandidate"));
-		file.CreateControl(m_pCandidatePButton, NCANDIDATE_DIALOG_PBUTTON, TEXT("button_button_NCandidatep"));
-		file.CreateControl(m_pCandidateNButton, NCANDIDATE_DIALOG_NBUTTON, TEXT("button_button_NCandidaten"));
-		
-		m_pCandidatePButton->SetFileName(TEXT("NInterface/Button/BUTTON_13x22_00_000.SPR"));
-		m_pCandidatePButton->SetFontIndex(0);
-
-		m_pCandidateNButton->SetFileName(TEXT("NInterface/Button/BUTTON_13x22_00_000.SPR"));
-		m_pCandidateNButton->SetFontIndex(4);
-		*/
 	}
 }
 
@@ -159,18 +147,6 @@ void CNCandidateDlg::SetCandidate(TCHAR *Candidate)
 
 void CNCandidateDlg::SetNextOrPre(SI32 CandidateFlag)
 {
-	/*
-
-	TCHAR temp[10];
-	_tcscpy(temp, TEXT("abcdefghig"));
-	SI32 i=0;
-	for( i=0; (CandidateBuffer[CandidateFlag * 8 + i] != NULL &&  i<8 ) ; ++i)
-	{
-		temp[i]= CandidateBuffer[CandidateFlag*8 + i];
-
-	}	
-	temp[i]=NULL;
-	*/
 	for(int i=0 ;i <MAX_CANDIDATE_TEXT; ++i)
 	{
 		m_pCandidateStatic[i]->SetText(TEXT("b"),DT_WORDBREAK);
