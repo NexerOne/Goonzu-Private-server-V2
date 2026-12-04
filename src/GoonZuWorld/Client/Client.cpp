@@ -138,7 +138,6 @@
 
 #include "Interface/LoginNoticeDlg/LoginNoticeDlg.h"
 #include "Interface/ResidenceCheck/ResidenceCheck.h"
-#include "Interface/SiegeWinDlg/SiegeWinDlg.h"
 #include "Interface/FanPriest/FanPriestDlg.h"
 #include "Interface/WennyOldMan/WennyOldMan.h"
 
@@ -270,12 +269,10 @@
 
 
 // 아이템 제조 알림창
-//#include "Interface/MakeItemDlg/MakeItemDlg.h"
 #include "NInterface/NMakeItemDlg/NMakeItemDlg.h"
 
 
 // 공성전 결과 알림창
-#include "Interface/VillageWarInfoDlg/VillageWarInfoDlg.h"
 #include "NInterface/NVillageWarInfoDlg/NVillageWarInfoDlg.h"
 
 // 장길산 창 - SBS
@@ -297,9 +294,6 @@
 #include "Interface/NPCMenuDlg/NPCMenuDlg.h"
 
 // 웹 이벤트
-#include "Interface/EventNotice/EventNotice.h"
-#include "Interface/WebEventDlg/WebEventDlg.h"
-#include "Interface/HtmlDlg/HtmlDlg.h"
 
 // 비밀번호 변경 권고창
 #include "Interface/DecreePasswdDlg/DecreePasswdDlg.h"
@@ -382,7 +376,6 @@
 #include "NInterface/NCharStatus/NCharKindChange.h"
 #include "NInterface/NCharStatus/NCharHorseTypeChange.h"
 #include "NInterface/NCharStatus/NCharSummonReset.h"
-#include "NInterface/NDecreePasswdDlg/NDecreePasswdDlg.h"
 #include "NInterface/NSiegeWinDlg/NSiegeWinDlg.h"
 #include "NInterface/NFishingDlg/NFishingDlg.h"
 #include "NInterface/NMiningDlg/NMiningDlg.h"
@@ -659,7 +652,6 @@
 #include "ninterface/NValantineDlg/NValantineDlg.h"
 
 #include "ninterface/NNewSelectBoxDlg/NNewSelectBoxDlg.h"
-#include "ninterface/NSummonInventory//NSummonInventory.h"
 #include "ninterface/NPlayMatchDlg_New/NGuildDungeonDlg_New.h"	//길드 사냥터 소유 방식 변경
 #include "ninterface/NPlayMatchDlg_New/NRequestHuntingMapWarDlg.h"	//길드 사냥터 소유 방식 변경
 
@@ -682,7 +674,6 @@
 #include "ninterface/NWeddingCeremony/NWeddingCeremonyListDlg.h"
 
 #include "ninterface/NFamilyInfoDlg/NFamilyInfoDlg.h"
-#include "ninterface/NMyFamilyInfoDlg//NMyFamilyInfoDlg.h"
 #include "ninterface/NBalanceCurrencyDlg/NBalanceCurrencyDlg.h"
 
 #include "ninterface/NFamilyInfoDlg//NButtonMenuDlg.h"

@@ -14,7 +14,6 @@
 #include "../Interface/DrawChat/DrawChat.h"
 #include "../Inventory/ItemInventory.h"
 #include "../Interface/ErrorMsgDlg/ErrorMsgDlg.h"
-//#include "../Interface/MakeItemDlg/MakeItemDlg.h"
 #include "../NInterface/NMakeItemDlg/NMakeItemDlg.h"
 #include "../Interface/WennyOldMan/WennyOldMan.h"
 

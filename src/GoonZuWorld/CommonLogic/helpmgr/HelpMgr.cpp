@@ -76,3 +76,7 @@ TCHAR * GetHelpFromMgr(SI32 index , bool bStructure )
 
 	return buffer ;
 }
+
+// the Free() helper above is a local convenience; do not let it escape
+// this translation unit and collide with class methods named Free().
+#undef Free

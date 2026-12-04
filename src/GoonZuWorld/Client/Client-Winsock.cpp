@@ -17,7 +17,6 @@
 #include "GameContract\GameContract.h"
 #include "Char\CharManager\CharManager.h"
 #include "../Client/Interface/SoundOnOffDlg/SoundOnOffDlg.h"
-#include "Interface/HtmlDlg/HtmlDlg.h"
 #include "Interface/ErrorMsgDlg/ErrorMsgDlg.h"
 
 #include <wininet.h>

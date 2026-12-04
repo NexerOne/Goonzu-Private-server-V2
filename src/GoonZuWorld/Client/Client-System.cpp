@@ -45,8 +45,6 @@
 //#include "Interface\PrivateChatDlg\PrivateChatDlgMgr.h"
 
 // 선물 주기
-#include "Interface/EventNotice/EventNotice.h"
-#include "Interface/HtmlDlg/HtmlDlg.h"
 
 #include "Interface\ErrorMsgDlg\ErrorMsgDlg.h"
 #include "Interface\NotifyMsgDlg\NotifyMsgDlg.h"
