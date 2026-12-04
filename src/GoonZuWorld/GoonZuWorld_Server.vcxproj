@@ -2586,7 +2586,6 @@
     <ClInclude Include="Server\Event\GiantRaccoon_Resurrect_Event\GiantRaccoonResurrectEvent.h" />
     <ClInclude Include="Server\Event\ContributionEvent_Common\ContributionEvent_Common.h" />
     <ClInclude Include="Server\Empire\EmpireManager.h" />
-    <ClInclude Include="Server\ChristmasEventManager\GachaManager.h" />
     <ClInclude Include="Server\ArtifactRestoreManager\ArtifactRestoreManager.h" />
     <ClInclude Include="Server\ServerEvent\ServerEvent-InstanceMapInfo.h" />
     <ClInclude Include="Server\ServerEvent\ServerEvent-Quest.h" />
