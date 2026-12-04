@@ -445,16 +445,6 @@ void NCityhallGodDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj *
 
 
 		GMONEY siCost = 100000;
-
-		/*
-		cltKindInfo *pclKindInfo = pclClient->pclKindInfoSet->pclKI[ clClientStrInfo.clCityhallStrInfo.siSymbolKind ];
-
-		if( pclKindInfo != NULL ) {
-
-			siCost = pclKindInfo->GetUpMoneyForVillageGod();
-		}
-		*/
-
 		TCHAR* pText = GetTxtFromMgr(1527);
 		StringCchPrintf( buffer, 256, pText ,siCost );
 

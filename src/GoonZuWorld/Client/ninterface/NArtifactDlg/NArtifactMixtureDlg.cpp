@@ -927,31 +927,6 @@ bool NArtifactMixtureDlg::InsertCrystal( CListView* _pListView, cltItem* _cltIte
 			return false;
 
 	}
-
-	
-	//// 이미 장비 아이템에서 사용중인 결정체가 있다. 유니크는 조합에 영향을 주지 않는다.
-	//if( true == SameEquipCrystalItem(_cltItem) )
-	//{
-	//	NotifyMsg(cltItemManagerCommon::SAME_CRYSTAL);
-	//	return false; 
-	//}
-
-	// 이미 장비 아이템에서 같은 능력을로 사용중인 결정체가 있다.
-	//KHY - 0805 - 아트펙스 수정.
-	/*if(true == SameEquipCrystalAbility(_cltItem))
-	{
-		NotifyMsg(cltItemManagerCommon::SAME_CRYSTAL);
-		return false;
-	}
-	*/
-	/*
-	if(false == IsAbilityType(&m_clArtifactItem[ EQUIP_SLOT ], _cltItem->GetCrystalAbility()))
-	{
-		NotifyMsg(cltItemManagerCommon::LIMIT_CRYSTAL_ABILITY);
-		return false;
-	}
-	*/
-
 	if(false == Islevel( m_clArtifactItem[ EQUIP_SLOT ].siUnique,  _cltItem->siUnique))
 	{
 		NotifyMsg(cltItemManagerCommon::LIMIT_LEVEL);

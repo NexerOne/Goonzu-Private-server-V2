@@ -213,16 +213,6 @@ void cltGameMasterManager:: giveItemTime(UI32 item_hour,UI32 item_min,SI32 item_
 // 운영자 권한을 추가한다. 
 void cltGameMasterManager::Add(SI32 gmlevel, TCHAR* porder, TCHAR* pexplain, TCHAR* psampleuse, SI32 aAtb)
 {
-	/*cyj 운영자 권한 추가 명령 수정
-	for(i = 1;i < MAX_GMINFO_NUMBER;i++)
-	{
-		if(pclGMInfo[i])continue;
-
-		pclGMInfo[i] = new cltGameMasterInfo(i, gmlevel, porder, pexplain, psampleuse, aAtb);
-		return ;
-	}
-	*/
-
 	while (m_siGMInfoCount < MAX_GMINFO_NUMBER && pclGMInfo[m_siGMInfoCount] != NULL)
 	{
 		m_siGMInfoCount++;

@@ -146,18 +146,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DAILYQUESTDEL( sPacketHeader* pPacket)
 					}
 				}
 			}
-
-
-			
-			// 아이템 업데이트
-			
-			/*
-			cltGameMsgResponse_PersonItemInfo clinfo( pclMsg->siInventoryItemIndex, PERSONITEMINFO_OPTION_DAILYQUEST, pclMsg->siChangedItemNum, 0, &pclMsg->clInventoryItem );
-			cltMsg clMsg(GAMEMSG_RESPONSE_PERSONITEMINFO, sizeof(clinfo), (BYTE*)&clinfo);
-			pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-			*/
-			
-			
 			cltGameMsgResponse_DailyQuestEnd clinfo1( pclMsg->uiSuccess, pclChar->pclCI->clIP.GetCurExp(), 
 				pclMsg->siInventoryItemIndex, pclMsg->siChangedItemNum, 
 				&pclMsg->clInventoryItem, pclMsg->siAddMoney, pclMsg->siExp, addGP ); // SI32->SI64 경험치 오버플로우때문에 수정

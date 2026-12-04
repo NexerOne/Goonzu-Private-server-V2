@@ -636,17 +636,6 @@ void cltCharManager::DrawChatBalloon()
 		{
 			CR[id]->DrawChatBalloon();
 		}
-
-		//cyj 죽었을때도 말풍선 나오도록 수정
-		/*
-		if(IsAlive(id))
-		{
-			if(CR[id]->GetDrawFrame() ==pclClient->GetFrame())
-			{
-				CR[id]->DrawChatBalloon();
-			}
-		}
-		*/
 	}
 }
 

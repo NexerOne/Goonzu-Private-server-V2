@@ -678,23 +678,6 @@ BOOL cltServer::MOVEITEMINVTOSTG(SI32 siCharId, SI32 siVillageUnique, SI32 siHou
 			}
 		}
 	}
-
-	/*	SI32 NotUsingData;
-	if ( pclItemManager->GetLimitDateItemValue( clitem1.siUnique, &NotUsingData ) )
-	{
-	return;
-	}*/
-	// SJY DEBUG
-
-	/*cyj 이벤트 아이템유니크 삭제
-	if ( clitem1.siUnique == ITEMUNIQUE(8150) ||
-	clitem1.siUnique == ITEMUNIQUE(14300) ||
-	clitem1.siUnique == ITEMUNIQUE(14400) ||
-	clitem1.siUnique == ITEMUNIQUE(14500) ) // 반격의깃발 등
-	{
-	return ;
-	}
-	*/
 	SI32 PersonID		= pclchar->pclCI->GetPersonID()	;
 
 	// 해당창고가 사용자의 소유인지 확인한다.

@@ -71,42 +71,6 @@ void NHuntChangeMapDlg::InitDlg()
 
 		pHuntManager->m_siHuntMapNumber++;
 	}
-	
-
-	// ¼ö·ÆÀå ¸Ê º¯°æ ¸·À½ [¿µÁø]
-
-	/*
-	((CButton*)m_pControlMap[ BUTTON_PREV ])->Enable(false);
-	((CButton*)m_pControlMap[ BUTTON_NEXT ])->Enable(false);
-	((CButton*)m_pControlMap[ BUTTON_SETUP ])->Enable(false);
-	*/
-
-
-	//cltMapTypeInfo *pMapTypeInfo = NULL;
-
-	//SI32 villagetype = pclClient->pclVillageManager->GetVillateType( pHuntManager->siVillageUnique );
-
-	//for( int i = 0; i < MAX_MAPTYPE_NUMBER; ++i ) {
-
-	//	pMapTypeInfo = pclClient->pclMapManager->pclMapTypeManager->pclMapTypeInfo[ i ];
-
-	//	//pMapTypeInfo->
-
-	//	if( pMapTypeInfo == NULL ) continue;
-
-	//	if( villagetype != 0 ) {
-	//		if( villagetype % 2 == 1 ) {
-
-	//			if( pMapTypeInfo->siAdaptVillageType == 0 ) { // ¸¶À»¿ëÀÌ ¾Æ´Ô
-
-						//pHuntManager->m_siHuntMapUnique[ pHuntManager->m_siHuntMapNumber ] = pMapTypeInfo->siMapUnique;
-						//pHuntManager->m_siHuntMapNumber++;
-	//				}
-	//		}
-	//	}
-
-	//}
-
 	ShowHuntMap();
 }
 

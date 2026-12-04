@@ -1019,19 +1019,6 @@ void CNPersonalShopDlg::Show( SI32 siCharUnique, SI32 siPersonID, SI16 ShopMode,
 	m_siShopperCharUnique = siCharUnique;
 	m_siShopperPersonID   = siPersonID;
 	m_bShopStarted		  = bShopStarted;
-
-
-	/*	HWND hwnd = GetDlgItem(m_hDlg, IDC_STATIC_SHOP_PROFILE);
-	if(hwnd)
-	{
-		TCHAR ProfileURL[MAX_PATH]; // = "" ;
-		pclClient->GetCZProfileUrl( ProfileURL, m_szAccountID);
-		DisplayHTMLPage(hwnd, ProfileURL);
-	}*/
-
-		//---------------------------------
-		// 제작가능한 아이템 목록을 설정한다.
-		//---------------------------------
 		SetMakeableItemList();
 
 	// 자기자신일경우 

@@ -149,16 +149,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_GACHABUY( cltMsg* pclMsg, SI32 id )
 		SendServerResponseMsg(0, SRVAL_GACHA_FAIL_KEYNEED, 0, 0, pclchar->GetID());
 		return; 
 	}
-
-/*
-	SI32 KeyItemPos = pclchar->pclCI->clCharItem.GetItemPos( clKeyItem.siUnique );
-
-	if( KeyItemPos < 0 )
-	{
-		SendServerResponseMsg(0, SRVAL_GACHA_FAIL_KEYNEED, 0, 0, pclchar->GetID());
-		return; 
-	}
-*/
 	SI32 KeyItemPos = -1 ;
 	
 	// 필요한 갯수 이상의 아이템이 한슬롯에 존재해야 한다

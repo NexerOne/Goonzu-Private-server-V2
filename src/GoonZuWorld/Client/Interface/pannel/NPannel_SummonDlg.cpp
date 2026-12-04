@@ -544,16 +544,6 @@ void CNPannel_SummonDlg::DrawMagicCoolTime( cltCharClient* pclParent, SI32 Scree
 	{
 		return;
 	}
-
-	/*
-	if ( m_siSummonIndex != pclSummon->GetSummonIndex() )
-	{
-		m_siSummonIndex			= pclSummon->GetSummonIndex();
-		m_siMagicCoolTime		= 0;
-		m_siMagicCoolTime_Start	= 0;
-	}
-	*/
-
 	SI32 siDummyValue = 0;
 	
 

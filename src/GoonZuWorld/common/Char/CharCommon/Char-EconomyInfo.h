@@ -60,16 +60,6 @@ public:
 class cltPMarketInfo{
 public:
 	cltMarketAccount	clInfo;
-
-	/*cyj
-	cltPMarketInfo();
-
-	void Init();
-	void Set(cltPMarketInfo* pinfo);
-	
-	
-	*/
-
 	cltPMarketInfo()
 	{
 	}
@@ -125,16 +115,6 @@ public:
 
 	// 해당 부동산의 계약 조건. 
 	cltRentContract clContract;
-	
-	/*cyj
-	cltRealEstateUnit();
-	cltRealEstateUnit(SI32 type, SI32 villageunique, SI32 index, cltRentContract* pclinfo);
-
-	void Set(const cltRealEstateUnit* pclinfo);
-	void Set(SI32 type, SI32 villageunique, SI32 index, cltRentContract* pclinfo);
-	void Init();
-	*/
-
 	cltRealEstateUnit()
 	{
 		siType			= 0;

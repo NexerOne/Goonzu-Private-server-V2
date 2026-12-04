@@ -100,17 +100,6 @@ void cltCharServer::DoQuestCheckAndAction(SI32 questclearcond)
 	{
 		cltPersonQuestUnitInfo* pclquestinfo = &pclCI->clQuestInfo.clUnit[questtype];
 		if(pclquestinfo->siCurQuestStep != QUEST_STEP_MIDDLE)return ;
-
-		/*		//KHY - 0822 - ÇØÇÇºó Äù½ºÆ® Ãß°¡.
-		if(questtype == QUEST_TYPE_SPECIAL || questtype == QUEST_TYPE_NAMING || questtype == QUEST_TYPE_HAPPYBEAN )
-		{
-
-		}
-		else
-		{
-			if(pclquestinfo->siCurQuestUnique != questunique)return ;
-		}*/
-
 			switch( questtype )
 		{
 			case QUEST_TYPE_SPECIAL:

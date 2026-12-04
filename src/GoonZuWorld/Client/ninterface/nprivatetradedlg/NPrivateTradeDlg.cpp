@@ -1817,17 +1817,6 @@ void CNPrivateTradeDlg::PrivateTradeOtherAccept( SI16 siResult )
 		m_pNPTradeStatic9->SetText(pText,DT_WORDBREAK);
 		//SetWindowText( GetDlgItem( m_hDlg, IDC_STATIC_OTHER_ACCEPT ), pText );
 	}
-	/*
-	else if ( m_siSelectedModeIndex == PRIVATETRADE_REPAIR_MODE )
-	{
-		TCHAR* pText = GetTxtFromMgr(2347);
-		//SetWindowText( GetDlgItem( m_hDlg, IDC_STATIC_OTHER_ACCEPT ), pText );
-	}
-	*/
-	
-	
-	
-
 	return;
 }
 
@@ -1845,16 +1834,6 @@ void CNPrivateTradeDlg::PrivateTradeOtherCancel()
 		//m_pNPTradeStatic9->SetText(pText,DT_WORDBREAK);
 		//SetWindowText( GetDlgItem( m_hDlg, IDC_STATIC_OTHER_ACCEPT ), pText );
 	}
-	/*
-	else if ( m_siSelectedModeIndex == PRIVATETRADE_REPAIR_MODE )
-	{
-		TCHAR* pText = GetTxtFromMgr(2336);
-		//SetWindowText( GetDlgItem( m_hDlg, IDC_STATIC_OTHER_ACCEPT ), pText );
-	}
-	*/
-
-	
-
 	m_bMyAccept = false;
 	m_pNPTradeButton9->Enable(true);
 	TCHAR* pText = GetTxtFromMgr(3412);

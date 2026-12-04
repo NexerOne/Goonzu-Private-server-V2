@@ -284,18 +284,6 @@ void cltNHorseStatus::Create( CControllerMgr *pParent )
 //		m_siLastHorseComboList = 0;
 
 		InitHorseStatusInfo();
-/*
-		if(m_pCombobox_horse->GetItemNum() > 0 )
-		{
-			m_siLastHorseComboList = 0;
-			m_pCombobox_horse->SetCursel( 0 );
-		}
-*/
-//		m_pCombobox_horse->Show(false); //юс╫ц.
-		
-
-
-		//////////////////////////////////////////////////////////////////////////////////////////////////////////
 		SetTimerOnOff( true );
 		cltHorse* pclhorse = pclCM->CR[1]->pclCI->clHorseInfo.GetCurrentShowHorse();
 

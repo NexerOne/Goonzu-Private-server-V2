@@ -2235,18 +2235,6 @@ void cltNPersonStatus::ShowDetailDamageInfo( cltParametaBox* pclPB, cltItem* pcl
 		tmpComboBoxItemData.Set( buffer );
 		m_pCombobox_apowername->AddItem( &tmpComboBoxItemData );
 	}
-
-	/*	// 세트 아이템에 의한 공격력
-	if ( ((cltCharClient*)pclClient->pclCM->CR[1])->m_siSetItemType > 0 )
-	{
-	pText = GetTxtFromMgr(5416);
-	StringCchPrintf(buffer, 256, pText, 20, '%');
-	tmpComboBoxItemData.Init();
-	tmpComboBoxItemData.Set( buffer );
-	m_pCombobox_apowername->AddItem( &tmpComboBoxItemData );
-	}*/
-
-	// 지휘효과
 	if ( pclPB->siGeneralDamage )
 	{
 		pText = GetTxtFromMgr(656);
@@ -3548,18 +3536,6 @@ void cltNPersonStatus::ShowDetailArmourInfo( cltParametaBox* pclPB )
 	tmpComboBoxItemData.Init();
 	tmpComboBoxItemData.Set( buffer );
 	m_pCombobox_dpowername->AddItem( &tmpComboBoxItemData );
-
-	// 세트 아이템에 의한 방어력
-	/*	if ( ((cltCharClient*)pclClient->pclCM->CR[1])->m_siSetItemType > 0 )
-	{
-	pText = GetTxtFromMgr(5416);
-	StringCchPrintf(buffer, 256, pText, 30, '%');
-	tmpComboBoxItemData.Init();
-	tmpComboBoxItemData.Set( buffer );
-	m_pCombobox_dpowername->AddItem( &tmpComboBoxItemData );
-	}*/
-
-	// 지휘효과
 	if( pclPB->siGeneralAC )
 	{
 		pText = GetTxtFromMgr(656);

@@ -397,23 +397,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PRIVATETRADE_ADDITEM(cltMsg* pclMsg, SI32 
 	{
 		return ;
 	}
-
-/*	SI32 NotUsingData;
-	if ( pclItemManager->GetLimitDateItemValue( clitem1.siUnique, &NotUsingData ) )
-	{
-		return;
-	}*/
-
-	//cyj 아이템 몰에서 산 기간제 아이템만 안되도록 수정
-	// 기간제 아이템은 안된다.
-	//if ( clitem1.uiDateUseDay > 0 )
-/*	if ( pclItemManager->IsItemInfoAtb(clitem1.siUnique,ITEMINFOATB_ITEMMALL) == true )
-	{
-		SendServerResponseMsg(0, SRVAL_NOTRADE_ITEM,  0, 0, id);
-		return ;
-	}*/
-
-	//kkm ITEMINFOATB_NOTTRADE이면 개인거래 품목에 못올리도록 수정
 	if ( pclItemManager->IsItemInfoAtb(clitem1.siUnique,ITEMINFOATB_NOTTRADE) )
 	{
 		SendServerResponseMsg(0, SRVAL_NOTRADE_ITEM,  0, 0, id);

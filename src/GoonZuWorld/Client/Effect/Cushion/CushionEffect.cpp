@@ -174,17 +174,6 @@ void CCushionEffect::Draw( SI32 si32CenterXPos, SI32 si32CenterYPos )
 
 	SI32 XPos = si32CenterXPos - m_pEffectTSPR[m_siSelectedSpr]->GetXSize() / 2;
 	SI32 YPos = si32CenterYPos - m_pEffectTSPR[m_siSelectedSpr]->GetYSize() / 2 - 35;
-
-	/*
-	if( m_bReverse == false )
-	{
-		GP.PutSpr(m_pEffectTSPR[m_siSelectedSpr], XPos, YPos, m_siSelectedFont );    
-	}
-	else
-	{
-		GP.PutSpr(m_pEffectTSPR[m_siSelectedSpr], XPos, YPos, m_siSelectedFont , true );    
-	}*/
-
 	GP.PutSpr(m_pEffectTSPR[m_siSelectedSpr], XPos + m_siAdjustX, YPos  + m_siAdjustY, 0 );    
 	
 }

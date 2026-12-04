@@ -427,19 +427,6 @@ void NMarketUserSellDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerOb
 			return;
 
 		}
-		/*
-		if(pclCM->CR[id]->pclCI->clBank.clAccountNum.siVillageUnique == 0)
-		{
-			pclClient->PushEffect(pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_FAILURE")), 0, 0);
-			TCHAR* pText = GetTxtFromMgr(1669);
-			SetMainExplain(pText);
-			return;
-		}
-		*/
-		//-----------------------------
-		// 종목을 확인한다. 
-		//------------------------------
-		
 		if( m_pMyInventory->CheckCurrentSelect() == FALSE ) return;
 		
 		//------------------------------------

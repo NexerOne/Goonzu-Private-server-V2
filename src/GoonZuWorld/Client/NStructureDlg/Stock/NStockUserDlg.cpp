@@ -567,16 +567,6 @@ void NStockUserDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj *pC
 		// 합계 금액이 잔고에 남아 있는지 확인한다. 
 		//------------------------------------------
 		SI64 totalmoney = (SI64)price * (SI64)amount;
-
-		/*if( price > 2100000000)
-		{
-			TCHAR* pText = GetTxtFromMgr(5484);
-			StringCchPrintf(buffer, 512, pText);
-
-			SetMainExplain(buffer);
-			return;
-		}*/
-
 		GMONEY diff		= totalmoney - pclCM->CR[id]->GetBankMoney();
 
 		if(diff > 0)

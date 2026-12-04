@@ -217,16 +217,6 @@ void CNChatBarDlg::Create()
 		m_pIMEButton = new CButton ( this );
 		m_pIMEButton->Create( NCHAT_DIALOG_BUTTON_IME, NULL, TEXT("NInterface/Button/BUTTON_18x18_00_000.SPR"), 0, false, 0, 10, 5, 18, 18, 18, 18 );
 	}
-/*
-	else
-	{
-		// 채팅창 열기
-		m_pOpenButton = new CButton( this );
-		m_pOpenButton->Create( NCHAT_DIALOG_BUTTON_OPEN, NULL, TEXT("NInterface/Button/InterfaceButton_38x18_CHATOPEN.SPR"), 0, false, 0, 294, 21, 40, 17, 40, 17 );
-	}
-*/
-
-	// 채팅 탭 버튼들
 	for(SI32 i = 0; i < MAX_TABBUTTON; i++)
 	{		
 		m_pTabButton[i] = new CChatTabButton(this);

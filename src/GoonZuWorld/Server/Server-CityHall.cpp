@@ -2275,17 +2275,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_GENERALMEETING_ACCEPTCANDIDATE(cltMsg* pcl
 		SendServerResponseMsg( RANKTYPE_CITYHALL, SRVAL_GENERALMEETING_FAIL_ACCEPTCANDIDATE,  0, 0, pclCM->CR[id]->GetCharUnique() );
 		return;
 	}
-
-	//KHY - 1115 - 주주총회 발동 시점 변경. -대행수 후보자가 본인 동의를 하는 순간 2달을 투표기간으로 설정한다.
-	/*cltDate clStartDate;
-	clStartDate.Set( &pclTime->clDate );
-	SI32 StartDate = clStartDate.GetDateVary();
-	
-	cltDate clDate;
-	clDate.Set( &pclTime->clDate );
-	clDate.AddMonth( 2 );*/
-
-	//[진성] 주주총회 참가자 동의, 투표 시간은 이미 있으므로 그대로 적용.( 발동후 부터 발동후 3달간 ) => 2008-7-21
 	SI32	StartDate = pclCityHall->clGeneralMeetingInfo.clStartDate.GetDateVary();
 	cltDate clDate	  = pclCityHall->clGeneralMeetingInfo.clCloseDate;
 

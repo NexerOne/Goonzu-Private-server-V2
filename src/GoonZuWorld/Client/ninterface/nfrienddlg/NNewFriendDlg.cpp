@@ -764,16 +764,6 @@ void CNNewFriendDlg::Show()
 		Hide();
 		return;
 	}
-
-	/*
-	아래 코드 필요 없음. ( pclClient->친구 리스트 ) 거기꺼 가죠 오면 됨.
-	cltGameMsgRequest_Friend_List clFriendList();
-	cltMsg clMsg( GAMEMSG_REQUEST_FRIEND_LIST, sizeof(clFriendList), (BYTE*)&clFriendList );
-	pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-	*/
-
-	// 친구 정보는 PersonID 랑 캐릭터명 만 있으면 됨.
-
 	LoadFriendList();
 
 	m_bShow = true;

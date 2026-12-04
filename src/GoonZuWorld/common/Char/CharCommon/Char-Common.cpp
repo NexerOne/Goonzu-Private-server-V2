@@ -3313,17 +3313,6 @@ bool cltCharCommon::CanUseItem(cltItem clitem, SI32* preturn, SI32 siPos)
 					*preturn = CANUSEITEM_ERROR_NOTMARRIED;
 					return false;
 				}
-				
-				/*
-				// 이미 최고 애정도라면
-				if ( MARRIAGE_LOVE_LEVEL_10 <= pclMarriage->GetLoveLevel() )
-				{
-					*preturn = CANUSEITEM_ERROR_INVALID;
-					return false;
-				}
-				*/
-
-				// 상대방이 같은맵에 접속해 있지 않다면
 				if ( MARRIAGE_MATE_CONNECT_MODE_SAMEMAP != pclMarriage->GetConnectMode() )
 				{
 					*preturn = CANUSEITEM_ERROR_CANNOT_SAMEMAP;

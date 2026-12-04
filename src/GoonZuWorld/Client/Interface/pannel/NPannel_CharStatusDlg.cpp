@@ -581,20 +581,6 @@ bool CNPannel_CharStatusDlg::GetToolTipText( TCHAR* pszToolTip )
 	bool	bReturnValue						= true;
 	SI32	siHealthTextNum						= 0;
 	TCHAR	szDiseaseText[CHARSTATUS_BUF_SIZE]	= TEXT("");
-
-	// 병에 걸렸을 때
-	/*if ( true == pclchar->clPB.clHealth.GetCurDiseaseName(szDiseaseText, CHARSTATUS_BUF_SIZE) )
-	{
-		TCHAR* pText = GetTxtFromMgr( 5889 );
-
-		if ( pText )
-		{
-			StringCchPrintf( pszToolTip, CHARSTATUS_BUF_SIZE, pText, szDiseaseText );
-		}
-	}*/
-
-
-	// 병에 걸렸을 때
 	if ( true == pclchar->clPB.clHealth.GetCurDiseaseName(szDiseaseText, CHARSTATUS_BUF_SIZE) )
 	{
 		TCHAR* pText = GetTxtFromMgr( 5889 );

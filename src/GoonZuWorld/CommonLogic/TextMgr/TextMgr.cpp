@@ -13,29 +13,6 @@ NTextManager g_pItemTextManager;
 NTextManager g_pQuestTextManager;
 
 TCHAR tokens[ MAX_TOKEN ][ MAX_STRING_LENGTH ];
-
-/*
-void cltTextMgr::Create(TCHAR * szFileName)
-{
-	if ( !OpenFile(szFileName) )
-		MsgBox(TEXT("error"),TEXT("can't open %s file!!"),szFileName);
-}
-*/
-
-/*	return FALSE;
-
-}
-*/
-
-/*
-TCHAR * cltTextMgr::GetTextMgr(SI32 Unique)
-{
-	if ( Unique <= 0 || Unique > MAX_TEXTMGR_NUM ) return NULL ;
-	return m_szText[Unique-1];
-}
-*/
-
-// 텍스트 매니저에서 텍스트를 얻어온다
 TCHAR * GetTxtFromMgr(SI32 index , bool bStructure )
 {
 	TCHAR * buffer = NULL ;

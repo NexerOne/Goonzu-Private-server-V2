@@ -789,19 +789,6 @@ void cltMapClient::MakeRareItemSmoke(bool breverseswitch, SI32 x, SI32 y, SI32 x
 		realy -= 10;
 
 		SI32 smoke = 0;
-/*		if(rare)
-		{
-			rare = 1 + pclClient->GetFrame() / 100 % 4;
-		}
-	*/	
-		/*
-
-		switch(rare)
-		{
-		case RARELEVEL_1:smoke = SMOKE_RAREITEMSMOKE3;	break;
-		default:			smoke = SMOKE_RAREITEMSMOKE1;	break;
-		}*/
-
 		if( rare & JEWELEFFECT_RARE1 )
 		{
 			smoke = SMOKE_RAREITEMSMOKE3;

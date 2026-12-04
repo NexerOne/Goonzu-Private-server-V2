@@ -3354,17 +3354,6 @@ bool cltItem::IsBelonging(cltItemManagerCommon* pclItemManager)
 			return false;
 		}
 	}
-
-/*	if ( ref )
-	{
-		SI32 atb = pclItemManager->pclItemInfo[ref]->siItemInfoAtb ;
-        if( (atb & ITEMINFOATB_ITEMMALL) != 0){
-			return false;
-		}
-	}
-*/
-	//cyj 날짜가 있어도 밀봉 풀면 귀속~~!
-	//if ( uiDateYear > 0 && uiDateMonth > 0 && uiDateDay > 0 && uiDateUseDay == 0 )
 	if ( uiDateYear > 0 && uiDateMonth > 0 && uiDateDay > 0 )
 	{
 

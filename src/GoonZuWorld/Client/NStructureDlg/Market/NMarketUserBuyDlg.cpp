@@ -499,18 +499,6 @@ void NMarketUserBuyDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj
 				kType = kTmp.SubStr(siFind1 + 2, siFind2 - siFind1 - 1);
 
 				kExplain = kTmp.SubStr(siFind2 + 1);
-
-// 				StringCchPrintf( tmp, 1024, TEXT("%s"), &buf[j+1] );
-
-
-/*				((CStatic*)m_pControlMap[STATIC_ITEMNAME])->SetText(name,DT_CENTER);
-				((CStatic*)m_pControlMap[STATIC_ITEMNAME])->Refresh();
-				((CStatic*)m_pControlMap[STATIC_ITEMTYPE])->SetText(type,DT_CENTER);
-				((CStatic*)m_pControlMap[STATIC_ITEMTYPE])->Refresh();
-
-
-				SetEditText( EDIT_EXPLAIN, tmp );*/
-
 				((CStatic*)m_pControlMap[STATIC_ITEMNAME])->SetText(kName,DT_CENTER);
 				((CStatic*)m_pControlMap[STATIC_ITEMNAME])->Refresh();
 				((CStatic*)m_pControlMap[STATIC_ITEMTYPE])->SetText(kType,DT_CENTER);

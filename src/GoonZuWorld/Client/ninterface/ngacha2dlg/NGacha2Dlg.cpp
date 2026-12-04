@@ -1716,16 +1716,6 @@ bool CNGacha2Dlg::CheckHaveKey( SI32 GachaUseKeyKind )
 	}
 
 	SI32 keyItemNum =	pclClient->pclCM->CR[1]->pclCI->clCharItem.GetItemNum( KeyItemUnique );
-/*
-	if( GachaUseKeyKind == GACHA_USE_BRONZEKEY &&
-		keyItemNum < KeyNeedNum )
-	{
-		// 이벤트 키 개수를 체크한다.
-		KeyItemUnique = GACHA_BRONZEKEY_EVENT_ITEMUNIQUE;
-		keyItemNum =	pclClient->pclCM->CR[1]->pclCI->clCharItem.GetItemNum( KeyItemUnique );
-	}
-*/
-	// 열쇠가 모자르다면..
 	if( keyItemNum < KeyNeedNum )
 	{
 		return false;

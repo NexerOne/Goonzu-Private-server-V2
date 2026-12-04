@@ -173,18 +173,6 @@ bool cltDailyQuestInfo::GetDailyQuestRewardText( OUT TCHAR* pszBuffer, IN SI32 s
 		StringCchPrintf(szBuf, 256, pText, m_siRewardExp);
 		StringCchCat(pszBuffer, siBufferSize, szBuf);
 	}
-
-	/* 돈을 보상으로 주는것은 없음
-	// 돈
-	if ( m_gmRewardMoney )
-	{
-		TCHAR* pText= GetTxtFromMgr(3091);
-		StringCchPrintf(szBuf, 256, pText, m_gmRewardMoney);
-		StringCchCat(pszBuffer, siBufferSize, szBuf);
-	}
-	*/
-
-	// 아이템
 	if ( m_siRewardItemUnique )
 	{
 		TCHAR* pitemname	= (TCHAR*)pclClient->pclItemManager->GetName( m_siRewardItemUnique );

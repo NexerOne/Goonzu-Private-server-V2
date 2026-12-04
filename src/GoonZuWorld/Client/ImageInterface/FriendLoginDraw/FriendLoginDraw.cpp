@@ -33,17 +33,6 @@ CFriendLoginDraw::CFriendLoginDraw()
 	}
 
 	m_pImageBuffer = new RGB16[ MAX_FRIENDLOGIN_WIDTH * MAX_FRIENDLOGIN_HEIGHT * 2 ];
-
-	/*
-	if ( GP.CreateOffScreen8( m_lpSurface, MAX_FRIENDLOGIN_WIDTH, MAX_FRIENDLOGIN_HEIGHT ) == FALSE )
-	{
-		MsgBox(TEXT("CreateOffScreen Error, CDrawChatSurface"), TEXT("fdsfsdgadg"));
-	}
-
-	m_LoginImgBuffer = new BYTE[ MAX_FRIENDLOGIN_WIDTH * MAX_FRIENDLOGIN_HEIGHT * 2 ];
-	m_TextEncBuffer = new BYTE[ MAX_FRIENDLOGIN_WIDTH * MAX_FRIENDLOGIN_HEIGHT * 2 ];
-	*/
-
 	m_pLoginSpr = pclClient->GetGlobalSpr(GIMG_FRIENDLOGIN);
 
 

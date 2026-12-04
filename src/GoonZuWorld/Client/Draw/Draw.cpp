@@ -750,31 +750,6 @@ bool cltClient::GamaDrawInterface()
 
 			GP.UnlockSurface(lpBackScreen);
 		 }
-	
-
-
-
-		 //cyj 내시 퀘스트시 마우스 클릭 이미지 나타나도록 
-		 // 내시
-	      /*  
-		 if(pclQuestManager->siQuestType == QUEST_TYPE_BEGINNER2)
-		 {
-			 if( pclQuestManager->  siCurrentQuestUnique == 30003 || pclQuestManager->siCurrentQuestUnique == 30012 ||pclQuestManager->siCurrentQuestUnique == 30024)
-				 pclQuestManager->DrawClickMouse(lpBackScreen, pclQuestManager->siCurrentQuestUnique);
-		 }*/
-		
-
-
-		 /*cyj 역관은 제외
-		 // 역관
-		 if(pclQuestManager->siQuestType == QUEST_TYPE_BEGINNER5)
-		 {
-			 if( pclQuestManager->siCurrentQuestUnique == 25003 || pclQuestManager->siCurrentQuestUnique == 25012 ||pclQuestManager->siCurrentQuestUnique == 25024)
-				 pclQuestManager->DrawClickMouse(lpBackScreen, pclQuestManager->siCurrentQuestUnique);
-		 }
-		 */
-
-		 // 길드전 중이면
 		if (pclGuildWarClient)
 		{
 			if (pclClient->IsCountrySwitch(Switch_NewGuildHuntMapWar))	// 적용후

@@ -546,17 +546,6 @@ void CNEquipWindow::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 
 void CNEquipWindow::LoadItemData()
 {
-	/*
-	SI16 StartPos = 0;
-
-	// 소환수 Tab인 경우.
-	if ( m_siCurrentSummonIndex != -1 )
-	{
-		StartPos = PERSONITEM_SUMMON1EQUIP0 + MAX_SHAPE_ITEM * m_siCurrentSummonIndex;
-	}
-	*/
-
-	// 장착창의 아이템 정보를 읽어와서 셑팅해 준다.
 	SI16 i	= 0;
 	SI32 id	= 1;
 
