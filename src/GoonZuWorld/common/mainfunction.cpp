@@ -1314,7 +1314,7 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 						{
 							if ( pclClient->GameMode == GAMEMODE_MAPEDIT )
 							{
-								if (  MessageBox(NULL, TEXT("진짜 종료?"), TEXT("진짜 종료?"), MB_ICONQUESTION | MB_YESNO) == IDYES ) 
+								if (  MessageBox(NULL, TEXT("Quit the map editor?"), TEXT("Quit"), MB_ICONQUESTION | MB_YESNO) == IDYES ) 
 								{
 									dwQuitTimer = 1;
 								}
@@ -1426,7 +1426,7 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 			{
 				if(pclClient->GameMode == GAMEMODE_MAPEDIT)
 				{
-					if (  MessageBox(NULL, TEXT("진짜 종료?"), TEXT("진짜 종료?"), MB_ICONQUESTION | MB_YESNO) == IDYES ) 
+					if (  MessageBox(NULL, TEXT("Quit the map editor?"), TEXT("Quit"), MB_ICONQUESTION | MB_YESNO) == IDYES ) 
 					{
 						dwQuitTimer = 1;
 					}
