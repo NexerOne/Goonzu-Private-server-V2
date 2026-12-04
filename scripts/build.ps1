@@ -115,12 +115,33 @@ $serverProj = Join-Path $repoRoot "src\GoonZuWorld\GoonZuWorld_Server.vcxproj"
 $gameDbCoreProj = Join-Path $repoRoot "src\GoonZuWorld\Server\GameDBCore\GameDBCore.vcxproj"
 $launcherProj = Join-Path $repoRoot "src\Launcher\LuminaryLauncher.vcxproj"
 
+# The client builds into runtime\Client, but the Server Manager launches the copy in
+# ..\Luminary_Client. Without this step a rebuild never reached the binary that
+# actually runs, so a client change looked like it had done nothing.
+function Copy-ClientToPlayDir {
+    $built = Join-Path $repoRoot "runtime\Client\Goonzu_Client.exe"
+    $playDir = Join-Path $repoRoot "..\Luminary_Client"
+    if (-not (Test-Path $built)) { return }
+    if (-not (Test-Path $playDir)) {
+        Write-Host "Client play directory not found: $playDir (skipping deploy)" -ForegroundColor Yellow
+        return
+    }
+    $dest = Join-Path $playDir "Goonzu_Client.exe"
+    try {
+        Copy-Item $built $dest -Force -ErrorAction Stop
+        Write-Host "Deployed client: $dest" -ForegroundColor Cyan
+    } catch {
+        Write-Host "Could not deploy the client (is it running?): $_" -ForegroundColor Yellow
+    }
+}
+
 switch ($Only) {
     "All" {
         Invoke-MsBuildStep -ProjectFile $gameDbCoreProj -DisplayLabel "GameDBCore" -BuildPlatform $serverPlat -SkipProjectRefs:$serverLibsReady -AllowTargetOverride:$true
         Invoke-MsBuildStep -ProjectFile $serverProj -DisplayLabel "GoonZuWorld_Server" -BuildPlatform $serverPlat -SkipProjectRefs:$serverLibsReady -AllowTargetOverride:$true
         if ($Target -eq "") {
             Invoke-MsBuildStep -ProjectFile $clientProj -DisplayLabel "GoonZuWorld_Client" -BuildPlatform $clientPlat -SkipProjectRefs:$clientLibsReady -AllowTargetOverride:$false
+            Copy-ClientToPlayDir
             Invoke-MsBuildStep -ProjectFile $launcherProj -DisplayLabel "LuminaryLauncher" -BuildPlatform $clientPlat -SkipProjectRefs:$false -AllowTargetOverride:$false
         }
     }
@@ -137,6 +158,7 @@ switch ($Only) {
     }
     "Client" {
         Invoke-MsBuildStep -ProjectFile $clientProj -DisplayLabel "GoonZuWorld_Client" -BuildPlatform $clientPlat -SkipProjectRefs:$clientLibsReady -AllowTargetOverride:$true
+        if ($Target -eq "") { Copy-ClientToPlayDir }
     }
     "Launcher" {
         Invoke-MsBuildStep -ProjectFile $launcherProj -DisplayLabel "LuminaryLauncher" -BuildPlatform $clientPlat -SkipProjectRefs:$false -AllowTargetOverride:$true
