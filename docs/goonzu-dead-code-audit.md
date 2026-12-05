@@ -114,3 +114,72 @@ automatically.
 The `ChristmasEventManager` keept-or-delete decision also covers a class of
 mistake worth naming: a filename can exist twice in the tree, and only the
 spelled `#include` path tells you which copy a file actually receives.
+
+
+
+---
+
+# Second run — additions
+
+## The two loose ends from the first run, both resolved
+
+**The 2.4 MB client size change was a build-mode artifact, not code.** Measured
+directly: the same source builds to **8,792,576 bytes with `-Rebuild`** and
+**11,205,120 bytes with `-Fast`** — a difference of **2,412,544**, which is the
+2.4 MB that looked like growth. An incremental link keeps sections a full rebuild
+would discard. So `-Fast` must never be the build a patch payload is deployed
+from; this run re-verified every deployment with a full `-Rebuild`.
+
+**The `.orig.bak` files shipped to players were a real bug, now fixed.** Six
+editor backups (210,578 bytes) were in the manifest of 185 files. Two causes:
+
+- `patch_server.rebuild_manifest()` hashed **everything** in `patch_files/`,
+  including backups. It now skips `*.orig.bak`, `*.bak` and `*.tmp`.
+- `content_manager`'s write path took a `<file>.orig.bak` copy next to *every*
+  target it wrote, including the `patch_files/` staging copy, where a backup is
+  pointless. Backups are now taken only for the live server and client files.
+
+Manifest went from 185 files / 71,878,597 bytes to 179 / 71,668,019, and 18 stale
+backups were removed from `patch_files/` and `Luminary_Client/`.
+
+## Nine more legacy Client/Interface folders deleted (~1,060 lines)
+
+`ForeignMerchant`, `FriendDlg`, `MonsterInfoDlg`, `Notify_GetItem_From_Monster`,
+`PartyDlg`, `PartyInviteDlg`, `PersonalShop`, `PrivateChatDlg`,
+`ResidentsChatDlg`.
+
+These were the "11 legacy headers" the first run left because they looked used.
+They were not. Three of them looked referenced only because a sibling
+`XBaseInfo.h` in the same folder contained:
+
+    class CPartyDlg;
+    extern CPartyDlg g_PartyDlg;
+
+A forward declaration plus an `extern` global that is declared in exactly one
+place in the tree, never defined, and whose BaseInfo header is itself not
+compiled. The other eight dialog classes are named by no live file at all.
+
+The remaining **31** `Client/Interface` folders were checked the same way and
+**every one is live** — each header is genuinely `#include`d by `Client.cpp`,
+`Client-System.cpp`, `MouseOperation.cpp` and friends. So `Client/Interface` is
+done: 9 dead folders removed, 31 live ones kept.
+
+## Final tree state
+
+| Area | uncompiled .cpp | zero-byte |
+|---|---|---|
+| Client | 2 | 0 |
+| common | 0 | 0 |
+| CommonLogic | 0 | 0 |
+| Lib | 0 | 0 |
+| GMSystem | 0 | 0 |
+| mapEdit | 0 | 0 |
+| Server | 0 | 0 |
+
+The 2 remaining uncompiled files (`RichEditChatDataMgr.cpp`,
+`MyGuildMasterHuntMap.cpp`) were checked and both implement classes that live
+files name, so they stay.
+
+`src/GoonZuWorld` is now 2,505 files / 28 MB. Branch total: **714 files changed,
+86,907 deletions.**
+
