@@ -1,4 +1,4 @@
-//{{NO_DEPENDENCIES}}
+﻿//{{NO_DEPENDENCIES}}
 // Microsoft Visual C++ generated include file.
 // Used by BeTheRich.rc
 //
@@ -75,7 +75,6 @@
 #define IDB_TOOLBAR                     211
 #define IDD_ABOUT                       217
 #define IDB_TOOLBAR_MAPEDIT             218
-#define IDB_BITMAP1                     222
 #define IDD_MAPCAPTURESIZE              223
 #define IDD_NEWMAP                      224
 #define IDD_DIALOG_SELECTCHAR           225
