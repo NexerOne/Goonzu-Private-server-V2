@@ -540,53 +540,6 @@ public:
 };
 
 
-//--------------------------------------------
-// OldItem
-//--------------------------------------------
-class cltItemWeaponOld{
-public:
-	UI32 uiDurability:		10;
-	UI32 uiMaxDurability:	10;
-	UI32 uiMinDamage:		11;
-	UI32 uiMaxDamage:		11;
-};
-
-class cltItemArmourOld{
-public:
-	UI16 uiDurability;
-	UI16 uiMaxDurability;
-
-	UI16 uiAC;
-};
-
-class cltItemRingOld
-{
-public:
-	UI16 uiDurability;
-	UI16 uiMaxDurability;
-	UI16 uiAC;
-	UI08 uiStr;
-	UI08 uiDex;
-	UI08 uiVit;
-	UI08 uiMag;
-};
-class cltItemNeckOld{
-public:
-	UI16 uiDurability;
-	UI16 uiMaxDurability;
-	
-	UI08 uiSkillPointUp;
-};
-class cltItemShoesOld{
-public:
-	UI16 uiDurability;
-	UI16 uiMaxDurability;
-	
-	UI16 uiAC;
-
-	UI08 uiMoveSpeed;
-};
-
 
 
 // 아이템의 유니온 크기. 
