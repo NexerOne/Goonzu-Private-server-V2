@@ -58,10 +58,6 @@ cltNInfoDlg::cltNInfoDlg()
 	m_pButton_npc	 = NULL; 
 
 	//추가
-	//m_pComboBox_Type	= NULL;
-	//m_pEdit_Name		= NULL;
-	//m_pButton_Accept	= NULL;
-	//m_pListBox_AutoMake	= NULL;
 }
 
 cltNInfoDlg::~cltNInfoDlg()
@@ -132,10 +128,6 @@ void cltNInfoDlg::Create()// ( SI32  nDialogID )
 		m_pButton_village		= new 	CButton	( this );
 		m_pButton_npc			= new 	CButton	( this );
 		////추가.
-		//m_pComboBox_Type		= new 	CComboBox	( this );
-		//m_pEdit_Name			= new 	CEdit		( this );
-		//m_pButton_Accept		= new 	CButton		( this );
-		//m_pListBox_AutoMake		= new	CList	( this );
 
 
 		/*file.CreateControl( m_pListBox_AutoMake, NINFODLG_LISTBOX_AUTOBOX, TEXT("listbox_automake") );	*/
@@ -619,40 +611,11 @@ void cltNInfoDlg::MakeComboBox()
 	//TCHAR buffer[256];
 	//stComboBoxItemData ComboBoxItemData;
 	//TCHAR* pTextItem = GetTxtFromMgr(1928);//아이템
-	//TCHAR* pTextMonster = GetTxtFromMgr(3291);
-	//TCHAR* pTextHuntmap = GetTxtFromMgr(6085);
-	//TCHAR* pTextVillage = GetTxtFromMgr(6086);
-	//TCHAR* pTextNPC = GetTxtFromMgr(6087);
 
-	//sprintf( buffer,pTextItem);
-	//ComboBoxItemData.Init();
-	//ComboBoxItemData.Set( buffer );
-	//m_pComboBox_Type->AddItem( &ComboBoxItemData );
-	//m_pComboBox_Type->Refresh();
 
-	//sprintf( buffer,pTextMonster);
-	//ComboBoxItemData.Init();
-	//ComboBoxItemData.Set( buffer );
-	//m_pComboBox_Type->AddItem( &ComboBoxItemData );
-	//m_pComboBox_Type->Refresh();
 	//
-	//sprintf( buffer,pTextHuntmap);
-	//ComboBoxItemData.Init();
-	//ComboBoxItemData.Set( buffer );
-	//m_pComboBox_Type->AddItem( &ComboBoxItemData );
-	//m_pComboBox_Type->Refresh();
 	//
-	//sprintf( buffer,pTextVillage);
-	//ComboBoxItemData.Init();
-	//ComboBoxItemData.Set( buffer );
-	//m_pComboBox_Type->AddItem( &ComboBoxItemData );
-	//m_pComboBox_Type->Refresh();
 	//
-	//sprintf( buffer,pTextNPC);
-	//ComboBoxItemData.Init();
-	//ComboBoxItemData.Set( buffer );
-	//m_pComboBox_Type->AddItem( &ComboBoxItemData );
-	//m_pComboBox_Type->Refresh();
 }
 void cltNInfoDlg :: SelectTab(SI16 Selectindex)//콤보박스를 위해 추가
 {
@@ -841,21 +804,9 @@ void cltNInfoDlg ::Update()
 	//if( m_pEdit_Name->IsFocus() == false && 
 	//	!(m_pListBox_AutoMake->IsFocus() == true || m_pListBox_AutoMake->GetScroll()->IsFocus() == true) )
 	//{
-	//	m_pListBox_AutoMake->Clear();
-	//	m_pListBox_AutoMake->Refresh();
-	//	m_pListBox_AutoMake->Show(false);
-	//	//pclClient->pclLog->LogPrint("Lose Focus\n");
-	//	return;
-	//}
 
 	//if (kInputText.IsEmpty())
 	//{
-	//	m_pListBox_AutoMake->Clear();
-	//	m_pListBox_AutoMake->Refresh();
-	//	m_pListBox_AutoMake->Show(false);
-	//	m_LastInput = kInputText;
-	//	return;
-	//}
 
 	//// 같은 내용은 처리하지 않는다.
 	//if (m_LastInput == kInputText)		return;
@@ -865,15 +816,6 @@ void cltNInfoDlg ::Update()
 	//switch(m_pComboBox_Type->GetSelectedIndex()) {
 	//case 0://아이템
 	//	{
-	//		for(SI32 i = 0; i <MAX_ITEMINFO_NUMBER; i++) {
-	//			cltItemInfo* pinfo = pclclient->pclItemManager->pclItemInfo[i];
-	//			if(pinfo == NULL)continue;			
-	//			TCHAR* findname = _tcsstr(pinfo->GetName(), kInputText);
-	//			if(findname)		AddListItem((TCHAR*)pinfo->GetName());
-	//		}
-	//	}
-	//	break;
-	//case 1://몬스터
 	//	{
 	//		cltKindInfo* pclki= NULL;
 	//		TCHAR	m_szSortName[MAX_KIND_NUMBER][MAX_KIND_NAME_LENGTH] ;
@@ -887,42 +829,7 @@ void cltNInfoDlg ::Update()
 
 	//			switch (pclClient->siServiceArea)
 	//			{
-	//			case ConstServiceArea_Korea :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_KOREA ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_China :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_CHINA ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_Japan :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_JAPAN ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_English :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_ENGLISH ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_Taiwan :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_TAIWAN ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_USA :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_USA ) == false)
-	//					continue;
-	//				break;
-	//			}
-	//			if ( ConstServiceArea_China == pclClient->siServiceArea )
 	//			{
-	//				if ( pclki->siSortLevel <= 0 || pclki->siSortLevel >= MAX_KIND_NUMBER ) continue ;
-	//			}
-	//			StringCchCopy(m_szSortName[i], MAX_KIND_NAME_LENGTH, (TCHAR*)pclki->GetName());
-	//			TCHAR* findname = _tcsstr(m_szSortName[i], kInputText);
-	//			if(findname)		AddListItem(m_szSortName[i]);
-	//		}			
-	//	}
-	//	break;
-	//case 2://사냥터
 	//	{
 
 	//		NDataLoader	dataloader;
@@ -970,23 +877,7 @@ void cltNInfoDlg ::Update()
 	//						if(findname)		AddListItem(GetTxtFromMgr(ptextnum));
 	//						
 
-	//					}
-	//				}
-	//			}
-	//		}			
-	//	}
-	//	break;
-	//case 3://마을
 	//	{
-	//		for (SI32 i = 1 ;i < MAX_VILLAGE_NUMBER; i++ ) {
-	//			cltVillageInfo* pInfo = pclclient->pclVillageManager->pclVillageInfo[i];
-	//			if(pInfo == NULL) continue;
-	//			TCHAR* findname = _tcsstr(pInfo->szName, kInputText);				
-	//			if(findname)	AddListItem(pInfo->szName);
-	//		}	
-	//	}
-	//	break;
-	//case 4://npc
 	//	{
 	//		cltKindInfo* pclki = NULL;
 	//		for ( SI32 i = 10; i < MAX_KIND_NUMBER; ++i )
@@ -999,38 +890,7 @@ void cltNInfoDlg ::Update()
 
 	//			switch (pclClient->siServiceArea)
 	//			{
-	//			case ConstServiceArea_Korea :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_KOREA ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_China :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_CHINA ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_Japan :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_JAPAN ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_English :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_ENGLISH ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_Taiwan :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_TAIWAN ) == false)
-	//					continue;
-	//				break;
-	//			case ConstServiceArea_USA :
-	//				if ( pclki->IsServiceAreaAtb( SERVICEAREA_ATB_USA ) == false)
-	//					continue;
-	//				break;
 
-	//			}
-	//			TCHAR* findname = _tcsstr((TCHAR*)pclki->GetName(), kInputText);
-	//			if(findname)		AddListItem((TCHAR*)pclki->GetName());
-	//		}
-	//	}
-	//	break;
-	//}
 
 	//m_pListBox_AutoMake->Refresh();
 	//m_pListBox_AutoMake->Show(true);

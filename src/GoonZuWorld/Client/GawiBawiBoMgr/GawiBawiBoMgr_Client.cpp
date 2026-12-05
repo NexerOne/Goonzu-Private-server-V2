@@ -461,11 +461,6 @@ GMONEY CGawiBawiBoMgr_Client::GetCalculateCumulativeMoney(SI08 siCount)						//	
 	////	 siIndex의 초기값을 1로 설정한 이유는 리소스상에서 1승의 index 가 1이다.
 	//for(SI08 siIndex = 1; siIndex <= siCount; siIndex++)
 	//{
-	//	if(siIndex == 1)	// 아직 누적금액이 없는 경우.
-	//		siMoneyCumulativeMoney = (siUnitMoney * m_vecStraightWins.at(siIndex)) / 100;	
-	//	else
-	//		siMoneyCumulativeMoney = (siMoneyCumulativeMoney * m_vecStraightWins.at(siIndex)) / 100;
-	//}
 
 	// 보상금액 산출방식 변경
 	siMoneyCumulativeMoney = (siUnitMoney * m_vecStraightWins.at(siCount)) / 100;	

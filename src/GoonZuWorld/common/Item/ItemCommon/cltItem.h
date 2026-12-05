@@ -304,11 +304,6 @@ public:
 //
 //	void Set(cltCompositionManterialItemData* pclcon)
 //	{
-//		siCompositionManterialType			= pclcon->siCompositionManterialType;
-//		siPara								= pclcon->siPara;
-//		siTypeRate							= pclcon->siTypeRate;
-//	}
-//};
 
 //--------------------------------------
 // 아이템 장착 제한. // 2003.10.23

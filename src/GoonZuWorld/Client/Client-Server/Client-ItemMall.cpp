@@ -479,10 +479,6 @@ void cltClient::DoMag_GAMEMSG_RESPONSE_LOGINPAGE_URL(cltMsg* pclMsg, SI32 id)
 		//if( g_bFullScreen)
 		//	ShowWindow( pclclient->GetHwnd(), SW_MINIMIZE );
 
-		//CNdoorsWebManager WebManager;
-		//CString strUrl = LoginPageURL;
-		//CString strPost ;
-		//strPost.Empty();
 	
 		//HWND hWnd;
 

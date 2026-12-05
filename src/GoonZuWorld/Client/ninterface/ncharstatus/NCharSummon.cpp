@@ -2096,10 +2096,6 @@ void cltNSummonStatus::UpdateSummonStatusInfo()
 				//index = 0;
 				//while(ButtonDlg[index] >0)
 				//{
-				//	hwnd = GetDlgItem(hDlg, ButtonDlg[index]); 
-				//	EnableWindow(hwnd, TRUE);
-				//	index++;
-				//}
 			}
 			m_pButton_strength_plus->Enable( true );
 			m_pButton_dex_plus->Enable( true );
@@ -2121,10 +2117,6 @@ void cltNSummonStatus::UpdateSummonStatusInfo()
 				//index = 0;
 				//while(ButtonDlg[index] >0)
 				//{
-				//	hwnd = GetDlgItem(hDlg, ButtonDlg[index]); 
-				//	EnableWindow(hwnd, FALSE);
-				//	index++;
-				//}
 			}
 			m_pButton_strength_plus->Enable( false );
 			m_pButton_dex_plus->Enable( false );
@@ -2356,10 +2348,6 @@ void cltNSummonStatus::UpdateSummonStatusInfo()
 			//index = 0;
 			//while(ButtonDlg[index] >0)
 			//{
-			//	hwnd = GetDlgItem(hDlg, ButtonDlg[index]); 
-			//	EnableWindow(hwnd, FALSE);
-			//	index++;
-			//}
 			m_pButton_strength_plus->Enable( false );
 			m_pButton_dex_plus->Enable( false );
 			m_pButton_magic_plus->Enable( false );
@@ -2427,10 +2415,6 @@ void cltNSummonStatus::SendSummonAttackTypeMessageToServer( SI32 siAttackType )
 		TCHAR SummonName[256]=TEXT("");
 		SI32 SummonIndex = 0;
 
-		//SummonIndex = m_pCombobox_summons->GetSelectedIndex();
-		//pTmpChar = m_pCombobox_summons->GetText(SummonIndex);
-		//if(pTmpChar == NULL) return;
-		//strcpy(	SummonName, pTmpChar );
 		if(GetComboSummonNameIndex( SummonName, 256,  &SummonIndex) == FALSE) return;
 
 		cltSummon *pclSummon = pclSummonInfo->GetSummon(SummonIndex);
@@ -2676,10 +2660,6 @@ void cltNSummonStatus::SendUseSummonBonusMessageToServer( SI16 data,bool bInit )
 		//=======================================
 		TCHAR SummonName[256]=TEXT("");
 		SI32 SummonIndex = 0;
-		//SummonIndex = m_pCombobox_summons->GetSelectedIndex();
-		//pTmpChar = m_pCombobox_summons->GetText(SummonIndex);
-		//if(pTmpChar == NULL) return;
-		//strcpy(	SummonName, pTmpChar );
 		if(GetComboSummonNameIndex( SummonName, 256,  &SummonIndex ) == FALSE) return;
 
 		cltSummon *pclSummon = pclSummonInfo->GetSummon(SummonIndex);
@@ -2780,10 +2760,6 @@ void cltNSummonStatus::SendSummonTakeInOutMessageToServer( SI32 siSummonUnique )
 			//=======================================
 			TCHAR SummonName[256]=TEXT("");
 			SI32 SummonIndex = 0;
-			//SummonIndex = m_pCombobox_summons->GetSelectedIndex();
-			//pTmpChar = m_pCombobox_summons->GetText(SummonIndex);
-			//if(pTmpChar == NULL) return;
-			//strcpy(	SummonName, pTmpChar );
 
 			if( siSummonUnique == -1 )
 			{
@@ -2975,11 +2951,6 @@ void cltNSummonStatus::SendSummonChangeNameMessageToServer()
 	//=======================================
 	TCHAR SummonName[256]=TEXT("");
 	SI32 SummonIndex = 0;
-	//pTmpChar = NULL;
-	//SummonIndex = m_pCombobox_summons->GetSelectedIndex();
-	//pTmpChar = m_pCombobox_summons->GetText(SummonIndex);
-	//if(pTmpChar == NULL) return;
-	//strcpy( SummonName, pTmpChar );
 	if(GetComboSummonNameIndex( SummonName, 256,  &SummonIndex ) == FALSE) return;
 
 	cltSummon *pclSummon = pclSummonInfo->GetSummon(SummonIndex);
@@ -3212,18 +3183,9 @@ void cltNSummonStatus::SendSummonReviveMessageToServer()
 //	
 //	if(_tcslen(TempSummonName) >4)
 //	{
-//		strncpy(TempSummonIndex, TempSummonName, 1);
-//		//SI32 siIndex = _tstoi(TempSummonIndex);
-//		siIndex--;
-//		if(siIndex<0 || siIndex>= MAX_SUMMON_OWN) return FALSE;
 //
 //		strcpy(CurrSummonName,  pclCM->CR[1]->pclCI->clSummonInfo.clSummon[siIndex].szName);
 //
-//		*siSummonIndex = siIndex;
-//		return TRUE;
-//	}
-//	return FALSE;
-//}
 
 void cltNSummonStatus::InitSummonStatusInfo()
 {

@@ -98,18 +98,9 @@ void DBGameProtocol::PersonTotalInfoCreate()
 //	// cltQuestInfo	- Person의 퀘스트정보.
 //	for( SI16 siQuestIndex = 0; siQuestIndex < MAX_QUEST_TYPE; siQuestIndex++ )
 //	{
-//		BEGIN_SP("rsp_QuestInfoCreate")
-//			m_odbc.SetParam( SQL_INTEGER, &siPersonID,		sizeof(siPersonID) );
-//			m_odbc.SetParam( SQL_SMALLINT, &siQuestIndex,	sizeof(siQuestIndex) );
-//			SetQuestUnitInfo( &pRecvMsg->info.clQuestInfo.clUnit[siQuestIndex] );
-//		END_SP()
 //
 //		EXEC_SQL()
 //
-//		BEGIN_FETCHDATA()
-//			m_odbc.GetData( &siResult, 0 );
-//		END_FETCHDATA()
-//	}
 
 	sendMsg.siResult = 1;
 	// send

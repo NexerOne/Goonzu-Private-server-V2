@@ -410,10 +410,6 @@ bool cltLetterUnit::GetText( TCHAR* buffer, SI16 txtSize )
 				StringCchCopy(buffer, txtSize, kText);
 
 				//TCHAR* pText = GetTxtFromMgr(2913);//ÁÖ¹Î¹è´ç±Ý [2007.08.13 ¼Õ¼º¿õ]
-				//TCHAR money[128]= TEXT(" ");
-				//StringCchPrintf(money, 128, TEXT("%I64d"),pclinfo->siMoney);
-				//Nsprintf(temp,pText,TEXT("village"),pclClient->pclVillageManager->GetName( pclinfo->siVillageUnique ),TEXT("money"),money    ,NULL);
-				//StringCchCopy(buffer, txtSize temp);
 				return true;
 			}
 		}

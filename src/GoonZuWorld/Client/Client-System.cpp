@@ -1810,11 +1810,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_BONUSTIME(cltMsg* pclMsg, SI32 id)
 //
 //	if( 0 < pclInfo->siRewardItemUnique && 0 < pclInfo->siRewardItemNum)
 //	{
-//		NTCHARString128 strText( GetTxtFromMgr(40849) );
-//		NTCHARString32 strItemName( pclClient->pclItemManager->GetName(pclInfo->siRewardItemUnique) );
-//		strText.Replace( TEXT("#item#"), strItemName );
-//		strText.Replace( TEXT("#num#"), SI32ToString(pclInfo->siRewardItemNum) );
-//		//strText.Replace( TEXT("#exp#"), SI32ToString(pclInfo->siExp) );
 //
 //		//strBuffer = strBuffer + strText;
 //

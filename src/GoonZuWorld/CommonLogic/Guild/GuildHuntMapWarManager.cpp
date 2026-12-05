@@ -197,20 +197,9 @@ void cltGuildHuntMapWarManager::MixList()
 //		}
 //	for ( SI32 i = 0 ; i < MAX_GUILD_NUM ; i++)
 //	{
-//		SI32 siUnique = pclTempGuildList[i].GetGuildUnique()	;
-//		if ( siUnique == 0)	continue;
-//		List[Emptysolotcount].SetGuildUnique(siUnique);
-//		Emptysolotcount = Emptysolotcount+1;
-//		if ( siListCount == Emptysolotcount)
 //		{
 //			for (SI32 slot = 0; slot <MAX_GUILD_NUM; slot++)
 //			{
-//				pclTempGuildList[slot].SetGuildUnique( List[slot].GetGuildUnique());
-//			}break	;
-//		}
-//	}
-//}
-//void cltGuildHuntMapWarManager::ArrangeGuildList()
 //{
 //	SI32 Emptysolotcount	=	0;	// 쓸대없이 더 도는것을 방지 하기 위해서 사용한다.
 //
@@ -226,18 +215,9 @@ void cltGuildHuntMapWarManager::MixList()
 //	}
 //	for ( SI32 i = 0 ; i < MAX_GUILD_NUM ; i++)
 //	{
-//		SI32 siUnique = pclTempGuildList[i].GetGuildUnique();		if ( siUnique == 0)	continue;
-//		List[Emptysolotcount].SetGuildUnique(siUnique);
-//		Emptysolotcount = Emptysolotcount+1;
-//		if ( siListCount < Emptysolotcount)
 //		{
 //			for (SI32 slot = 0; slot <MAX_GUILD_NUM; slot++)
 //			{
-//				pclGuildList[slot].SetGuildUnique( List[slot].GetGuildUnique());
-//			}break	;
-//		}
-//	}
-//}
 void cltGuildHuntMapWarManager::MakeMatchingList()
 {
 	cltServer* pclserver = (cltServer*)pclClient;

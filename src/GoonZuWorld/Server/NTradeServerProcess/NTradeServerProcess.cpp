@@ -475,10 +475,6 @@ void NTradeServerProcess::DoMsg_NTRADESERVERRESPONSE_SET_BUYORDER( sPacketHeader
 
 		
 
-	//cltItem cltoitem;
-	//cltoitem.Init();
-	//SI16 pos = 0 ;
-	//SI32 returnvalue = 0 ;
 
 	//cltCharServer* pclchar = (cltCharServer*)pclserver->pclCM->CR[pclinfo->siCharID];
 	//if ( pclchar == NULL ) break;

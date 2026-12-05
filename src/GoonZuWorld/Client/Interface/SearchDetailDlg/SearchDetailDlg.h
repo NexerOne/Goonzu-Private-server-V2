@@ -16,16 +16,8 @@
 //	CSearchDetailDlg();
 //	virtual ~CSearchDetailDlg();
 //
-//	static LRESULT CALLBACK	StaticSearchDetailDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-//	static LRESULT CALLBACK StaticBrowserWindowProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-//	LRESULT CALLBACK			BrowserWindowProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
-//	LRESULT CALLBACK			SearchDetailDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam);
 //
 //
-//	void SetToolBar(SI32 index, SI32 style, SI32 bitmap, SI32 idcommand, TCHAR *Tooltip);
-//	void Create( HINSTANCE hInst, HWND hParent );
-//	void Show(SI32 siBulletinBoardType, TCHAR *pKeyWord,SI32 siVillage = 0);
-//	void GoURL(SI32 siBoardType, TCHAR *pKeyword,SI32 siVillage = 0);
 //	
 //
 //private:

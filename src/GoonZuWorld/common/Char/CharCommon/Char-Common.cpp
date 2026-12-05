@@ -1118,11 +1118,6 @@ void cltCharCommon::CharInit(SI32 id, SI32 charunique, SI32 childcharunique, SI3
 	bRacoonDodgeEventCountDown	=	false	;
 
 	// [지연] 복불복 이벤트 : 그래픽 리소스 출력
-	//bBBBEvent_5SecCountDownFlag		= false;		// 5초start 카운트
-	//bBBBEvent_StageFailFlag			= false;		// Lose
-	//bBBBEvent_StageClearFlag		= false;		// win
-	//bBBBEvent_TotalStageClearFlag	= false;		// 10stage win (제이)
-	//siBBBEvent_TotalStageClearResultImageIndex = 0;
 
 	//-------------------------------------
 	// 내부 변수들. 
@@ -2495,10 +2490,6 @@ BOOL cltCharCommon::DoAnimationDelay(BOOL atb)
 	//}
 
 
-	//DWORD clockdelay	= TABS(pclClient->CurrentClock - dwAniStartClock);
-	//DWORD delayperframe = max(50, delay*50);
-	//SI32 frame			= clockdelay / delayperframe;
-	//if(frame >= framenumber)
 	//{
 	//	frame = 0;
 	//	clAniInfo.siRetryNum++;	// 반복회수를 구한다. 
@@ -3941,10 +3932,6 @@ bool cltCharCommon::CanUseItem(cltItem clitem, SI32* preturn, SI32 siPos)
 			//			return false;
 			//		}
 
-			//		return true;
-			//	}
-			//	break;
-			//}
 		}
 		break;
 	}
@@ -4858,11 +4845,6 @@ bool cltCharCommon::CanWarpFrom()
 		//		if(pclClient->GetUniqueFromHash(TEXT("KIND_RETURNTOWER")) != pclinfo->clCityhallStrInfo.clHiredEventNPC[i].siNPCKind)
 		//		{
 		//			// 세워져 있지 않을 경우, 마을에 귀환탑이 설치 되어야 워프 가능하다는 메세지.
-		//			pclserver->SendServerResponseMsg(0, SRVAL_FAIL_WARP_RETURNTOWER, 0, 0, GetCharID()); 
-		//			return false;
-		//		}
-		//	}		
-		//}	
 
 		// 3초 타이머 체크
 		if( true == ((cltCharServer*)this)->m_clCharUpdateTimer[CHAR_UPDATETIMER_3SECOND].IsActivated())	// 타이머가 켜져 있으면

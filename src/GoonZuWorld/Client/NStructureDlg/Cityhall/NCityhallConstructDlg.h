@@ -83,12 +83,6 @@ public:
 	CImageButton	*m_pButton_SelectPostion[MAX_CONSTRUCTION_NUM];
 	SI32			m_siStructureUnique[MAX_CONSTRUCTION_NUM];		// 해당 버튼에 건설되어있는 건물 유니크
 
-	//CList		*m_pList_structure;
-	//CStatic		*m_pStatic_structure;
-	//CStatic		*m_pStatic_destruction;
-	//CStatic		*m_pStatic_construction;
-	//CStatic		*m_pStatic_NONAME1;
-	//CEdit		*m_pEdit_destruction;
 	//CEdit		*m_pEdit_position;	// IDC_EDIT1
 	//CEdit		*m_pEdit_construction;	// IDC_EDIT3
 	//COutLine		*m_pOutLine_NONAME2;

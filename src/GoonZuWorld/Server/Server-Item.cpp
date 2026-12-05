@@ -2558,10 +2558,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_DISASSEMBLEITEM(cltMsg* pclMsg, SI32 id)
 		if ( pclItemManager->IsItemInfoAtb( pclinfo->clItem.siUnique,ITEMINFOATB_ITEMMALL) == true )
 		{
 			//	아이템 사용기간의 남은 일수를 구한다.
-			//  switch( 과금 아이템 환원 결정 루틴 )
-			//		case 1 -> 목걸이나옴 ( 10%부터 남은일수 +1%, 최대 30%)
-			//		case 2 -> 이호식상자 ( 나머지 확률 )
-			//		case 3 -> 실패 ( 2% 고정 )
 			siWennyResult = pclItemManager->GetWennyOldItem( &pclinfo->clItem, &siResolutionRate , true );
 		}
 		//else( 일반 아이템이면 )
@@ -3331,10 +3327,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PERFORMANCEUPGRADEITEM(cltMsg* pclMsg, SI3
 	//	return;
 	//}
 
-	//cltItem clScrollItem;
-	//clScrollItem.Init();
-	//clScrollItem.siUnique = ScrollUnique;
-	//clScrollItem.siItemNum = ScrollNum;
 
 	//sDBRequest_PerformanceUpgradeItem clMsg( id, FromPersonID, pclinfo->siItemPos, &pclinfo->clItem, &clDestItem, ScrollPos, &clScrollItem );
 	//pclGameDBProcess->SendMsg((sPacketHeader *)&clMsg);

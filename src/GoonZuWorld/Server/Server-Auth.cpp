@@ -67,11 +67,6 @@ void cltServer::DoMsg_AUTHMSG_RESPONSE_GAMEAUTH(sPacketHeader* pPacket)
 
 
 			// 다른 사용자 접속으로 접속이 끊김을 알려준다. 
-			//cltGameMsgResponse_Notice clNotice(TEXT("알림"), TEXT("다른 곳에서의 접속으로 인해 현재의 접속을 종료합니다."));
-			//cltMsg clMsg(	GAMEMSG_RESPONSE_NOTICE, clNotice.siDataSize, (BYTE*)&clNotice);
-			//pclCM->CR[tempid]->SendNetMsg((sPacketHeader*)&clMsg);
-			//cltMsg clMsg(GAMEMSG_RESPONSE_ANOTHERAUTH,0,NULL);
-			//pclCM->CR[tempid]->SendNetMsg((sPacketHeader*)&clMsg);
 
 			// 신규 사용자의 IP를 확보한다.
 			//TCHAR * IP = pclCM->CR[id]->GetSession()->GetIP() ;

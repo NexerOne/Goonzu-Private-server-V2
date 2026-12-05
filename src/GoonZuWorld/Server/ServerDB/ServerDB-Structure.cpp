@@ -972,11 +972,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PAYDIVIDEND( sPacketHeader* pPacket )
 	//
 	//sDBResponse_PayDividend* pclMsg = (sDBResponse_PayDividend *)pPacket;
 
-	//id = pclMsg->usCharID;
-	//if(pclCM->IsValidID(id)== false) {
-	//	id = 0;
-	//	return ;
-	//}
 
 	//// 결과를 확인한다. 
 	//if(pclMsg->siResult <= 0 )
@@ -987,10 +982,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PAYDIVIDEND( sPacketHeader* pPacket )
 	//		returnval = SRVAL_DIVIDEND_FAIL_NOTENOUGHMONEY;
 	//		break;
 
-	//	case -2:
-	//		returnval = SRVAL_DIVIDEND_FAIL_WRONGMONEY;
-	//		break;
-	//	}
 	//	
 	//} else {
 

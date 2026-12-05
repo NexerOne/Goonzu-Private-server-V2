@@ -83,10 +83,6 @@ public:
 //
 //	cltGameMsgResponse_AUCTIONEventCoupon(SI32 eventcouponType, SI32 Result )
 //	{
-//		siEventCouponType = eventcouponType;
-//		siResult = Result;
-//	}
-//};
 
 
 //-------------------------------------------------

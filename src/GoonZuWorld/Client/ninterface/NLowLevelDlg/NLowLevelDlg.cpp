@@ -321,14 +321,5 @@ void CNLowLevelDlg::EnableButton(CButton* pButton, char* pText, BOOL Flag /* = f
 {
 	//if(Flag)
 	//{
-	//	pButton->SetFontColor( BUTTON_NORMALFONT_COLOR );
-	//	pButton->SetText(pText, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-	//	pButton->Enable(true);
-	//}
-	//else
 	//{
-	//	pButton->SetFontColor( BUTTON_DISABLEFONT_COLOR );
-	//	pButton->SetText(pText, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-	//	pButton->Enable(false);
-	//}
 }

@@ -656,10 +656,6 @@ void NStockUserDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj *pC
 
 		//if(pclCM->CR[id]->GetBankMoney() == 0)
 		//{
-		//	TCHAR* pText = GetTxtFromMgr(1490);
-		//	SetMainExplain(pText);
-		//	return;
-		//}
 
 		//-----------------------------
 		// 종목을 확인한다. (유니크값) 

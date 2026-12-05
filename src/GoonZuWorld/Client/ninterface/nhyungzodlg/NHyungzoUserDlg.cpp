@@ -223,10 +223,6 @@ void CALLBACK CNHyungzoUserDlg::CallBackDialogNHyungzoUserDlg( UINT nEvent, int 
 				//	buffer, MB_ICONQUESTION | MB_YESNO) == IDNO )
 				//		break;
 
-				//	cltGameMsgRequest_AutoHunting clinfo(name);
-				//	cltMsg clMsg(GAMEMSG_REQUEST_AUTOHUNTING, sizeof(clinfo), (BYTE*)&clinfo);
-				//	pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-				//	m_pEdit[0]->SetText(TEXT(""));
 				}
 				break;
 			}

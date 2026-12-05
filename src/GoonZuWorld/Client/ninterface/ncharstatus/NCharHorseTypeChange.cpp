@@ -184,11 +184,6 @@ void cltNHorseTypeChange::Create()
 		//bool bInit = false ;
 		//for( SI32 i = 0; i < MAX_HORSE_TYPE_INFO; i++ )
 		//{
-		//	if ( i == m_siOriUnique ) continue ;
-		//	cltHorseTypeInfo *pclHorseTypeInfo = pclClient->pclHorseManager->pclHorseTypeInfo[i];
-		//	if ( pclHorseTypeInfo == NULL ) continue ;
-		//	TCHAR* pText = GetTxtFromMgr(667);
-		//	if ( !_tcscmp(pText,pclHorseTypeInfo->szSpecies) ) continue ;
 
 		//	if ( !bInit )
 		//	{
@@ -418,14 +413,6 @@ void cltNHorseTypeChange::SetHorsePortrait()
 			}break;
 		
 
-	//case 1:	_tcscpy(strFileName, TEXT("BROWN_HORSE"));	break;
-	//case 2:	_tcscpy(strFileName, TEXT("BLACK_HORSE")); break;
-	//case 3:	_tcscpy(strFileName, TEXT("WHITE_HORSE")); break;
-	//case 4:	_tcscpy(strFileName, TEXT("RED_HORSE"));	break;
-	//case 5: _tcscpy(strFileName,	TEXT("ZEBRA_HORSE"));	break;
-	//case 6: _tcscpy(strFileName,	TEXT("RUDOLF"));	break;
-	//case 7: _tcscpy(strFileName,	TEXT("THOUSAND_HORSE")); break;
-	//default:_tcscpy(strFileName, TEXT("BROWN_HORSE"));	break;
 	}
 	//sprintf( strPathFileName, TEXT("Interface/Portrait/%s.bmp"),	strFileName );
 	//m_hHorseBitmap = (HBITMAP)LoadImage( pclClient->GetInstance(), strPathFileName, IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION | LR_DEFAULTSIZE | LR_LOADFROMFILE );

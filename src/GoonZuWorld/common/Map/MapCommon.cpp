@@ -112,21 +112,8 @@ cltMapCommon::cltMapCommon(SI32 mapindex, SI32 mapunique, SHORT xsize, SHORT ysi
 	//	for(j=0;j<MH.MapXsize;j++)
 	//	{
 	//		// Layor 0 
-	//		pclLayer[0]->SetUnique(j, i, unique1);
-	//		pclLayer[0]->SetDrawInfo_Unique(j, i, unique1);
-	//		SI32 siref = pclTileManager->FindRefFromUnique_TileSet(unique1);
-	//		pclLayer[0]->SetDrawInfo_Ref(j, i, siref);
-	//		pclLayer[0]->SetDrawInfo_File(j, i, 0 );
-	//		pclLayer[0]->SetDrawInfo_Font(j, i, 0);
 
 	//		// Layor 1 
-	//		pclLayer[1]->SetUnique(j, i, unique2);
-	//		pclLayer[1]->SetDrawInfo_Unique(j, i, unique2);
-	//		siref = pclTileManager->FindRefFromUnique_TileSet(unique2);
-	//		pclLayer[1]->SetDrawInfo_Ref(j, i, siref);
-	//		pclLayer[1]->SetDrawInfo_File(j, i, 0 );
-	//		pclLayer[1]->SetDrawInfo_Font(j, i, 0);
-	//	}
 	//-----------------------------------------------------------------------------------------
 		
 	// 지형 안내 정보 생성. 

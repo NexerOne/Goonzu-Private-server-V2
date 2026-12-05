@@ -170,10 +170,6 @@ void CDrawCharName::Set( CDrawCharNameSurface *pDrawCharNameSurface, TCHAR *text
 
 		//if ( pSchoolSprImageList->GetYSize() > MAX_CHARNAME_SURFACE_HEIGHT )
 		//{
-		//	SelectObject( hdc, hOldFont );
-		//	lpSurface->ReleaseDC(hdc);
-		//	return;
-		//}
 
 		// 좌상단 테두리를 위한 문자 출력
 
@@ -242,10 +238,6 @@ void CDrawCharName::Set( CDrawCharNameSurface *pDrawCharNameSurface, TCHAR *text
 
 			//if ( pSchoolSprImageList )
 			//{
-			//	GP.PutSpr(pSchoolSprImageList,(m_siWidth/2 - calcWidth/2), 0, SchoolSprImageListIndex );
-			//	xIndent += pSchoolSprImageList->GetXSize();
-			//}
-			//if ( guildicon >= 0 && GuildImageList )
 			//{
 			//	GP.PutSpr(GuildImageList,(  m_siWidth/2 + calcWidth/2 )+xIndent , 0, guildicon );
 			//}
@@ -327,42 +319,22 @@ void CDrawCharName::Set( CDrawCharNameSurface *pDrawCharNameSurface, TCHAR *text
 	//		//좌상
 
 
-	//		rect.left = 0; 
-	//		rect.right = MAX_CHARNAME_SURFACE_WIDTH - 3;
-	//		rect.top = 0;
-	//		rect.bottom = MAX_CHARNAME_SURFACE_HEIGHT - 3;
 
 
 
 	//		m_siHeight = DrawText( hdc, text, _tcslen(text), &rect, DT_CENTER|DT_WORDBREAK );
 	//		if ( m_siHeight +2  > MAX_CHARNAME_SURFACE_HEIGHT )
 	//		{
-	//			SelectObject( hdc, hOldFont );
-	//			lpSurface->ReleaseDC(hdc);
-	//			return;
-	//		}
 
 	//		// 우상
-	//		rect.left = 2; 
-	//		rect.right = MAX_CHARNAME_SURFACE_WIDTH - 1;
-	//		rect.top = 0;
-	//		rect.bottom = MAX_CHARNAME_SURFACE_HEIGHT - 1;
 
 	//		DrawText( hdc, text, _tcslen(text), &rect, DT_CENTER|DT_WORDBREAK );
 	//	
 	//		//좌하
-	//		rect.left = 0; 
-	//		rect.right = MAX_CHARNAME_SURFACE_WIDTH - 3;
-	//		rect.top = 2;
-	//		rect.bottom = MAX_CHARNAME_SURFACE_HEIGHT - 3;
 
 	//		DrawText( hdc, text, _tcslen(text), &rect, DT_CENTER|DT_WORDBREAK );
 	//	
 	//		//우하
-	//		rect.left = 2; 
-	//		rect.right = MAX_CHARNAME_SURFACE_WIDTH - 1;
-	//		rect.top = 2;
-	//		rect.bottom = MAX_CHARNAME_SURFACE_HEIGHT - 1;
 
 	//		 DrawText( hdc, text, _tcslen(text), &rect, DT_CENTER|DT_WORDBREAK );
 	//		
@@ -370,10 +342,6 @@ void CDrawCharName::Set( CDrawCharNameSurface *pDrawCharNameSurface, TCHAR *text
 	//		// 알맹이 글자 찍기 (흰색)
 	//		SetTextColor( hdc, RGB(255, 255, 255));
 
-	//		rect.left = 1;
-	//		rect.top = 1;
-	//		rect.right = MAX_CHARNAME_SURFACE_WIDTH - 2;
-	//		rect.bottom = MAX_CHARNAME_SURFACE_HEIGHT - 2;
 
 	//		
 	//		m_siWidth = rect.right - rect.left ;
@@ -399,10 +367,6 @@ void CDrawCharName::Set( CDrawCharNameSurface *pDrawCharNameSurface, TCHAR *text
 
 	//				//GP.PutSpr(GuildImageList, iconpos , 0, guildicon );
 
-	//				GP.UnlockSurface( lpSurface );
-	//			}
-	//		}
-	//	}
 
 	//	{
 	//		int size;
@@ -412,13 +376,6 @@ void CDrawCharName::Set( CDrawCharNameSurface *pDrawCharNameSurface, TCHAR *text
 	//				MAX_CHARNAME_SURFACE_WIDTH + 10,
 	//				MAX_CHARNAME_SURFACE_HEIGHT + 10,
 	//				RGB16_TRANS,
-	//				&size );
-	//			GP.UnlockSurface( lpSurface );
-	//		}
-	//	}
-	//	m_bSet = true;
-	//	m_bSchool = false;
-	//}
 
 	m_bForceDraw = false;
 

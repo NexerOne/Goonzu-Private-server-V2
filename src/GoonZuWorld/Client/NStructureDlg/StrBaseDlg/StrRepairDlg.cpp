@@ -186,10 +186,6 @@ void NStrRepairDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj *pC
 			//// 내구도가 10000 이상이면 수리할 필요가 없다.
 			//if(m_pStrManager->clClientStrInfo.clCommonInfo.siStrDura >= 10000)
 			//{
-			//	TCHAR* pText = GetTxtFromMgr(7219);
-			//	SetMainExplain(pText);
-			//	return;
-			//}
 			SI32 RepairAmount = atoi( GetEditText( EDIT_NEEDREPAIR ) );
 			// 내구도 양을 입력해라는 표시.
 			if( 1000 == RepairAmount)
@@ -309,10 +305,6 @@ void NStrRepairDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj *pC
 		//// 내구도가 10000 이상이면 수리할 필요가 없다.
 		//if(m_pStrManager->clClientStrInfo.clCommonInfo.siStrDura >= 10000)
 		//{
-		//	TCHAR* pText = GetTxtFromMgr(7219);
-		//	SetMainExplain(pText);
-		//	return;
-		//}
 		
 
 		SI32 tempLimitRepairAmount = m_pStrManager->clClientStrInfo.clCommonInfo.siRepairStrDura + tempRepairAmount;

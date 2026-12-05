@@ -153,10 +153,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_WEDDING_RESERVE(sPacketHeader* pPacket)
 
 	if ( IsWhereServiceArea(ConstSwitch_NewLog) )
 	{
-		// param1 = 예약 년
-		// param2 = 예약 월
-		// param3 = 예약 일
-		// param4 = 예약 시
 
 		SendLog_WriteLogToDB( LOGCOMMAND_TYPE_FAMILY, LOGCOMMAND_INDEX_FAMILY_RESERVE_WEDDING, 
 			0, NULL, NULL, pclMsg->m_siPersonID, pclMsg->m_gmReserveMoney, pclMsg->m_gmLeftBankMoney, NULL, 0, 0, 0, 0, 0, 0, 

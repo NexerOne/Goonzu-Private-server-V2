@@ -2712,10 +2712,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 
 				//if ( index > -1 )
 				//{
-				//	stBuf addBuf(BUF_ATTACKUP, 20, usetime);
-				//	//AddBufThroughDB( index, &addBuf , true , itempos , &clitem );
-				//	AddBufThroughDB_AccumulateEnable( &addBuf , true , itempos , &clitem );
-				//}
 
 				return false ;
 			}
@@ -2758,10 +2754,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 
 				//if ( index > -1 )
 				//{
-				//	stBuf addBuf(BUF_DEFENSEUP, 20, usetime);
-				//	//AddBufThroughDB( index, &addBuf , true , itempos , &clitem );
-				//	 AddBufThroughDB_AccumulateEnable( &addBuf , true , itempos , &clitem );
-				//}
 
 				return false ;
 			}
@@ -2907,12 +2899,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 
 				//if ( index > -1 )
 				//{
-				//	stBuf addBuf(BUF_PREMIUMEXPUP, 0, usetime);
-				//	/*addBuf.siBufType =	BUF_PREMIUMEXPUP;
-				//	addBuf.siPercent = 0;
-				//	addBuf.siAdd = 0;
-				//	addBuf.siOverTime = usetime;
-				//	addBuf.bOverlap = false;*/
 
 				//		//AddBufThroughDB( index, &addBuf , true , itempos , &clitem );
 				//		AddBufThroughDB_AccumulateEnable( &addBuf , true , itempos , &clitem );
@@ -2952,10 +2938,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 				//SI16 index = pclCI->clBI.clBufInfo.FindEmptySlot( BUF_NOFIRSTATTACK, false );
 				//if ( index > -1 )
 				//{
-				//	stBuf addBuf(BUF_NOFIRSTATTACK, 0, usetime);
-				//	//AddBufThroughDB( index, &addBuf , true , itempos , &clitem );
-				//	AddBufThroughDB_AccumulateEnable( &addBuf , true , itempos , &clitem );
-				//}
 				return false ;				
 			}
 
@@ -5272,10 +5254,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 			//		if(Make_GoonzuDayMission() == false)
 			//		{
 			//			// 일단 퀘를 생성하지 못한 상황이 발생하는것에 대해선 보류
-			//			return false;
-			//		}
-			//	}	
-			//}
 			//------------------------------------------------------------------------------------------------------
 			// 간식용 쿠키
 			else if ( (ITEMUNIQUE(8122) == clitem.siUnique))
@@ -6299,17 +6277,7 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 			//	SI32 rndVal = rand() % 100;
 			//	SI32 rndItemNum = 0;
 
-			//	if( rndVal < 20 )			{			rndItemUnique = ITEMUNIQUE(5020);			rndItemNum = rand()%3+1 ;	}
-			//	else if( rndVal < 40 )		{			rndItemUnique = ITEMUNIQUE(5010);			rndItemNum = rand()%3+1 ;	}
-			//	else if( rndVal < 55 )		{			rndItemUnique = ITEMUNIQUE(5050);			rndItemNum = rand()%3+1 ;	}
-			//	else if( rndVal < 70 )		{			rndItemUnique = ITEMUNIQUE(5040);			rndItemNum = rand()%3+1 ;	}
 
-			//	else if( rndVal < 75 )		{			rndItemUnique = ITEMUNIQUE(13051);			rndItemNum = 1	; }
-			//	else if( rndVal < 80 )		{			rndItemUnique = ITEMUNIQUE(13052);			rndItemNum = 1	;}
-			//	else if( rndVal < 85 )		{			rndItemUnique = ITEMUNIQUE(13053);			rndItemNum = 1	;}
-			//	else if( rndVal < 90 )		{			rndItemUnique = ITEMUNIQUE(13054);			rndItemNum = 1	;}
-			//	else if( rndVal < 95 )		{			rndItemUnique = ITEMUNIQUE(13055);			rndItemNum = 1	;}
-			//	else if( rndVal < 100 )		{			rndItemUnique = ITEMUNIQUE(13056);			rndItemNum = 1	;}
 
 			//	SI16 brareswitch = 0;
 			//	SI32 usedate = 0;
@@ -6322,10 +6290,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 			//	//------------------------------------------
 			//	// 인벤에 물품을 넣을 공간이 있는지 확인한다. 
 			//	//------------------------------------------
-			//	SI16 invpos;
-			//	cltItem cltoitem;
-			//	SI32 rtnvalue;
-			//	if(CanAddInv(INVMODE_ALL, &clDrawItem, &invpos, &cltoitem, &rtnvalue) == false)
 			//	{
 			//		((cltServer*)pclClient)->SendServerResponseMsg(0, SRVAL_TREASUREBOX_FAILEDOPEN_FULLINVEN, 0, 0, GetID());
 			//		return false;
@@ -8165,10 +8129,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 
 			//	if ( pItemValue == NULL )		return false;
 
-			//	SI16 brareswitch = 0;
-			//	SI32 ItemUnique  = pItemValue->siPara1;
-			//	SI32 Count		 = pItemValue->siPara2;
-			//	SI32 usedate	 = pItemValue->siPara3;
 
 			//	if(pclClient->pclItemManager->MakeRandItemUnique( ItemUnique, &clOutPutItem[0], 0, 0, &brareswitch, 0, 0, 0, 0, 0, usedate) == false)
 			//		return false;
@@ -8700,10 +8660,6 @@ bool cltCharServer::UseItem(cltItem clitem,SI32 itempos)
 			//		return false;
 			//	}
 
-			//	SI32 siSourceX		= GetX();
-			//	SI32 siSourceY		= GetY();
-			//	SI32 siDestX		= 0;
-			//	SI32 siDestY		= 0;
 
 			//	bool bIsCreated		= false;
 
@@ -9259,10 +9215,6 @@ bool cltCharServer::CanEnchantItem(cltGameMsgRequest_MakeItemInv* pclinfo, SI32 
 	clOutputItem.Set(&pclClient->pclItemManager->pclItemInfo[ref]->clItem);
 	clOutputItem.SetItemNum( makeitemnum );
 
-	//SI16 sitopos;
-	//cltItem cltoitem;
-	//SI32 rtnvalue;
-	//if(pclmaterialinv->CanAddInv(pclClient->pclItemManager, INVMODE_ALL, &clOutputItem, NULL, &sitopos,&cltoitem, &rtnvalue) ==  false)
 	//{
 	//	*returnval	= SRVAL_NOEMPTYAREA;		// 빈 자리가 없어서 실패. 
 	//	return false;
@@ -10040,10 +9992,6 @@ bool cltCharServer::MakeItem(cltGameMsgRequest_MakeItemInv* pclinfo)
 		//// 1만개 이상 생산은 불가. 
 		//if(makeitemnum > MAX_ITEM_PILE_NUMBER)
 		//{
-		//	returnval	= SRVAL_TOOMANYITEMMAKE;	
-		//	para1		= makeitemnum;
-		//	return false;
-		//}
 
 		//------------------------------------------
 		// 만들어낼 물건을 준비한다. 
@@ -10103,12 +10051,6 @@ bool cltCharServer::MakeItem(cltGameMsgRequest_MakeItemInv* pclinfo)
 		//					makeitemnum	= 1;
 		//					qualityrrate = 20 + rand() % 10;
 		//					
-		//					bluckuseswitch		= true;
-		//					balmostfailswitch	= true;
-		//				}
-		//			}
-		//		}
-		//	}
 		//	
 		//	// 운에 의해 성능이 개선될지 여부, 
 		//	curprice	= pclprice->siPrice;
@@ -10125,13 +10067,6 @@ bool cltCharServer::MakeItem(cltGameMsgRequest_MakeItemInv* pclinfo)
 		//				SI32 data = pclprice->siPrice / 10000;
 		//				if(data)
 		//				{
-		//					luckquality = min(15, luck * 100 / data);
-		//					bluckuseswitch	= true;
-		//				}
-		//			}
-		//		}
-		//	}
-		//}
 
 
 		cltItem clOutputItem;

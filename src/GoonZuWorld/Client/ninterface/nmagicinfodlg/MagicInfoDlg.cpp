@@ -1504,10 +1504,6 @@ void CNMagicInfoDlg::DrawMagicIcon(LPDIRECTDRAWSURFACE7 lpsurface,SI32 x , SI32 
 	//===============================================================
 	SI32 CurrentMagic = pclClient->pclCM->CR[1]->GetCurrentMagic(); 
 	if ( CurrentMagic < MAGIC_INDEX_START ) return ;
-	//CMagicAttribute *pMagicAttributePtr = pclClient->pclMagicManager->GetMagicAttributePtr();
-	//SI32 Group = pMagicAttributePtr->GetMagicGroup(CurrentMagic);
-	//if ( Group <= 0 ) return ;
-	//if ( Group >= m_MagicIcon.clHeader.siFontNum )
 	
 
 	CMagicAttribute *pMagicAttributePtr = pclClient->pclMagicManager->GetMagicAttributePtr();

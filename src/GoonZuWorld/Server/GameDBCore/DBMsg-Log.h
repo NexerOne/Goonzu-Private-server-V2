@@ -325,10 +325,6 @@ public:
 //
 //	sDBRequest_TradingByIDNum(SI32 id, SI32 idnum)
 //	{
-//		packetHeader.usSize = sizeof( sDBRequest_TradingByIDNum );
-//		packetHeader.usCmd = DBMSG_REQUEST_GMTOOL_TRADINGINFO;
-//		usCharID			= id;
-//		siIDNum	= idnum;
 //
 //	}
 //};

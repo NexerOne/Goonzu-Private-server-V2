@@ -484,13 +484,6 @@ void cltClient::NPCMgr( )
 	//	if ( !szname || !szkind ) break ;
 	//	{
 
-	//		szindex= _tcstok(szname,TEXT(":"));
-	//		szname =_tcstok(NULL,TEXT(" ") );
-	//		StringCchCopy(m_NPCName[i], 64, szname);
-	//	}
-	//	m_NPCImgIndex[i] = _tstoi(szkind);
-	//	i ++ ;
-	//}
 
 	//fclose(fp);	
 }

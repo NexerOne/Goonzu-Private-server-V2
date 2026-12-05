@@ -1131,11 +1131,6 @@ void CRacoonDodgeEventMgr::KillEventMonster(void )	// 이벤트 몬스터를 다 죽인다.
 //	{
 //		if ( MakeMonsterArray[monstermakeindex] == 0 ) 
 //		{
-//			MakeMonsterArray[monstermakeindex] = siID	;
-//			return ;
-//		}
-//	}
-//}
 
 //보상을 주자 
 void CRacoonDodgeEventMgr::RewardMoney(void)

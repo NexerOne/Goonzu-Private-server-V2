@@ -604,17 +604,6 @@ SI32 GetAverageWithWeenyOldMan()
 	return vary;
 
 	//	// 이전공식	
-	//	if(TABS(x) <= 6000)	 vary = 550;
-	//	else if(TABS(x) <= 8500)vary = 500;
-	//	else if(TABS(x) <= 9000)vary = 450;
-	//	else if(TABS(x) <= 9400)vary = 400;
-	//	else if(TABS(x) <= 9600)vary = 350;
-	//	else if(TABS(x) <= 9800)vary = 300;
-	//	else if(TABS(x) <= 9900)vary = 250;
-	//	else if(TABS(x) <= 9950)vary = 200;
-	//	else if(TABS(x) <= 9985)vary = 150;
-	//	else if(TABS(x) <= 9995)vary = 100;
-	//	else vary = 50;
 
 	//	SI32 y = x / vary;
 

@@ -377,11 +377,6 @@ public:
 //	{
 //		if ( bStart )
 //		{
-//			packetHeader.usSize = sizeof( sDBRequest_Guild_ChangeVillageList );
-//			packetHeader.usCmd	= DBMSG_REQUEST_GUILD_CHANGEVILLAGELIST;
-//		}
-//	}
-//};
 //
 //class sDBResponse_Guild_ChangeVillageList
 //{

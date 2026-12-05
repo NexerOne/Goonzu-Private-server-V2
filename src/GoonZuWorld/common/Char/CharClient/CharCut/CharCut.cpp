@@ -7,12 +7,6 @@ extern cltCommonLogic* pclClient;
 
 CCharCut::CCharCut()
 {	
-//	m_pCutXSPR[0] = pclClient->GetGImgPointer(GIMG_CUT);
-//	m_pCutXSPR[1] = pclClient->GetGImgPointer(GIMG_NEW_ATTACK_STAFF);
-//	m_pCutXSPR[2] = pclClient->GetGImgPointer(GIMG_NEW_ATTACK_SWORD);
-//	m_pCutXSPR[3] = pclClient->GetGImgPointer(GIMG_NEW_ATTACK_SPEAR);
-//	m_pCutXSPR[4] = pclClient->GetGImgPointer(GIMG_NEW_ATTACK_AXE);
-//	m_pCutXSPR[5] = pclClient->GetGImgPointer(GIMG_NEW_ATTACK_BOWGUN);
 	
 	m_pCutXSPR = NULL;
     m_cCurrentFrame = 0;

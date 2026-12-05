@@ -194,17 +194,7 @@ SI32 cltGeneralMeetingInfo::GetTotalNotParticipate()//참여하지 않음을 누른 사람 
 //				// 주총 발의 기간으로 부터 1달이 지났다면.
 //				if(clAcceptClosedate.GetDateVary() < cldate.GetDateVary() )
 //				{
-//					sDBRequest_GeneralMeeting_CloseChief sendMsg( _siVillageUnique, 0, &((cltServer *)pclClient)->pclTime->clDate );
-//					((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
-//				}
-//			}
-//		}
 //		// 주총 발의 시간(주총발의 후 3개월)에서 종료 시간 사이의 시간이 아니면.
 //		else 
 //		{
-//			sDBRequest_GeneralMeeting_CloseChief sendMsg( _siVillageUnique, 0, &((cltServer *)pclClient)->pclTime->clDate );
-//			((cltServer *)pclClient)->pclGameDBProcess->SendMsg( (sPacketHeader *)&sendMsg );
-//		}
-//	}
-//}
 

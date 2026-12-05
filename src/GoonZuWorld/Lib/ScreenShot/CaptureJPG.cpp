@@ -61,10 +61,6 @@ BOOL CaptureJPG::InitCapture()
 	GetClientRect(GetWindowHandle(), &m_WindowRect);
 
 
-	//if(m_WindowRect.right > m_ScreenWidth) m_WindowRect.right = m_ScreenWidth;
-	//if(m_WindowRect.bottom > m_ScreenHeight) m_WindowRect.bottom = m_ScreenHeight;
-	//if(m_WindowRect.top < 0) m_WindowRect.top = 0;
-	//if(m_WindowRect.left < 0 ) m_WindowRect.left = 0;
 
 	m_WindowHeight = m_WindowRect.bottom - m_WindowRect.top;
 	m_WindowWidth = m_WindowRect.right - m_WindowRect.left;

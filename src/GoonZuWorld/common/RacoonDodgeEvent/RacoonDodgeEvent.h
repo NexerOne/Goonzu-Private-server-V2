@@ -164,17 +164,9 @@ public:
 	//{
 	//	if(siIndex < MAX_MONSTER_ROC)
 	//	{
-	//		pclRocData[siIndex].SetRocX( siX)	;
-	//	}
-	//};
-	//void SetRocY( SI32 siIndex, SI32 siY)
 	//{
 	//	if(siIndex < MAX_MONSTER_ROC)
 	//	{
-	//		pclRocData[siIndex].SetRocY(siY)	;
-	//	}
-	//};
-	//void SetStage( SI32 siIndex, SI32 siStage)
 	//{
 	//	if(siIndex < MAX_MONSTER_ROC)
 	//	{

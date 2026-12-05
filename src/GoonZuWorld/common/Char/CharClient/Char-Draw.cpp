@@ -176,15 +176,7 @@ bool cltCharClient::MakeCharName(cltCharClient* pclchar)
 				//		}
 				//		else
 				//		{
-				//			StringCchPrintf(buffer, 256, TEXT("Lv%d "), pclchar->clPB.GetBattleLevel() );
-				//		}
-				//	}
-				//	else
 				//	{
-				//		StringCchPrintf(buffer, 256, TEXT("Lv%d "), pclchar->pclCI->clIP.GetLevel() );
-				//	}
-				//}
-				//else
 				//{
 				//		StringCchPrintf(buffer, 256, TEXT("Lv%d "), pclchar->pclCI->clIP.GetLevel());		
 				//}
@@ -207,11 +199,6 @@ bool cltCharClient::MakeCharName(cltCharClient* pclchar)
 			//	&& pclchar->pclMap->siMapIndex == MAPINDEX_DOCKDO )
 			//{
 
-			//	TCHAR* pText = GetTxtFromMgr(3513);
-			//	StringCchPrintf(temp, 256, TEXT("[%s]"), pText);
-			//	StringCchCat(buffer2, 256, temp);
-			//}
-			//else
 			//{
 			StringCchPrintf(temp, 256, TEXT("[%s]"), pclchar->GetName());
 			StringCchCat(buffer, 256, temp);
@@ -300,11 +287,6 @@ bool cltCharClient::MakeCharName(cltCharClient* pclchar)
 			//	&& pclchar->pclMap->siMapIndex == MAPINDEX_DOCKDO )
 			//{
 
-			//	TCHAR* pText = GetTxtFromMgr(3513);
-			//	StringCchPrintf(temp, 256, TEXT("[%s]"), pText);
-			//	StringCchCat(buffer2, 256, temp);
-			//}
-			//else
 			//{
 			StringCchPrintf(temp, 256, TEXT("[%s]"), pclchar->GetName());
 			StringCchCat(buffer2, 256, temp);
@@ -2959,11 +2941,6 @@ bool cltCharClient::DrawHero()
 	//		{
 	//			if(RARELEVEL_6 != pclCI->clCharItem.clItem[ ActiveWeapon ].clItemCommon.clCommonInfo.uiRareInfo)
 	//			{				
-	//				rareInfo = NEWYEAR_EFFECT;
-	//			}
-	//		}
-	//	}
-	//}
 
 
 	// 무기 이펙트 설정.
@@ -3606,11 +3583,6 @@ SI32 cltCharClient::CheckJewelEffect( UI32 rare , SI32 enchanttype , SI32 enchan
 		//	{
 		//		if(true == Flag)
 		//		{
-		//			jewelEffect = 0;
-		//			jewelEffect |= JEWELEFFECT_RARE1;
-		//		}
-		//	}
-		//}
 	}
 	else if(rare == MARRIED_FULLDRESS_EFFECT)
 	{

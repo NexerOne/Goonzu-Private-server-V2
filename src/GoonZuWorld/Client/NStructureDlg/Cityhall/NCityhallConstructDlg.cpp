@@ -65,16 +65,6 @@ NConstructDlg::NConstructDlg()
 		m_pButton_SelectPostion[i] = NULL;
 		m_siStructureUnique[i] = 0;
 	}
-	//m_pList_structure	 = NULL; 
-	//m_pStatic_NONAME1	 = NULL; 
-	//m_pOutLine_NONAME2	 = NULL; 
-	//m_pStatic_structure	 = NULL; 
-	//m_pStatic_destruction	 = NULL; 
-	//m_pStatic_construction	 = NULL; 
-	//m_pEdit_destruction	 = NULL; 
-	//m_pEdit_position	 = NULL; 
-	//m_pEdit_construction	 = NULL; 
-	//m_pOutLine_NONAME3	 = NULL; 
 
 }
 
@@ -92,16 +82,6 @@ NConstructDlg::~NConstructDlg()
 		SAFE_DELETE( m_pButton_SelectPostion[i] );
 	}
 
-	//if( 	m_pList_structure	 )  	delete 	m_pList_structure	;	
-	//if( 	m_pStatic_NONAME1	 )  	delete 	m_pStatic_NONAME1	;
-	//if( 	m_pOutLine_NONAME2	 )  	delete 	m_pOutLine_NONAME2	;
-	//if( 	m_pStatic_structure	 )  	delete 	m_pStatic_structure	;
-	//if( 	m_pStatic_destruction	 )  	delete 	m_pStatic_destruction	;
-	//if( 	m_pStatic_construction	 )  	delete 	m_pStatic_construction	;
-	//if( 	m_pEdit_destruction	 )  	delete 	m_pEdit_destruction	;
-	//if( 	m_pEdit_position	 )  	delete 	m_pEdit_position	;
-	//if( 	m_pEdit_construction	 )  	delete 	m_pEdit_construction	;
-	//if( 	m_pOutLine_NONAME3	 )  	delete 	m_pOutLine_NONAME3	;
 
 	SetTimerOnOff( false );
 

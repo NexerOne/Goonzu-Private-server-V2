@@ -171,10 +171,6 @@ INT_PTR CALLBACK cltMapEdit::NewMapDlgProc(HWND hDlg, UINT iMsg, WPARAM wParam, 
 						//	pclMapManager->MakeLastMap(pclMapManager->CurrentMapIndex);
 						//	pclMapManager->pclCurrentMap  = pclMapManager->pclMapArray[pclMapManager->CurrentMapIndex ];
 
-						//	pclMapManager->pclCurrentMap->MH.TileSet1	= 230;
-						//	pclMapManager->pclCurrentMap->MH.TileSet2	= 121;
-						//}
-						//else
 						//{
 							pclTileManager->LoadTileSet(0, 90);
 
@@ -617,14 +613,6 @@ void cltMapEdit::MapEditAction()
 			}
 
 			// Map에서의 모든 Custom Collision을 제거한후에 설정한다.
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_CUSTOM);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT1);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT2);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT3);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT4);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT5);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT6);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT7);
 
 			//pclMapManager->pclCurrentMap->SetCollMap(mapx, mapy, CurrentCustomCollision);
 		}
@@ -712,14 +700,6 @@ void cltMapEdit::MapEditAction()
 			}
 
 
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_CUSTOM);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT1);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT2);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT3);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT4);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT5);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT6);
-			//pclMapManager->pclCurrentMap->DeleteCollMap(mapx, mapy, BLOCK_EVENT7);
 		}   
 		
 		

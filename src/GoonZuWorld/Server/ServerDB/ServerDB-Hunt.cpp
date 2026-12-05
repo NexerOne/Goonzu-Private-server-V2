@@ -557,11 +557,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RANKINGLIST( sPacketHeader *pPacket )
 					//ExpireDate.SetDate( sTime.wYear, sTime.wMonth, sTime.wDay );
 					//ExpireDate.AddDays( 12 );
 
-					//_SYSTEMTIME sExpireTime;
-					//ZeroMemory( &sExpireTime, sizeof(_SYSTEMTIME) );
-					//sExpireTime.wYear = ExpireDate.m_uiYear;
-					//sExpireTime.wMonth = ExpireDate.m_uiMonth;
-					//sExpireTime.wDay = ExpireDate.m_uiDay;
 
 					//clInfo.m_sExpireTime = sExpireTime;
 					// 지급받은 날부터 12일동안만 수령할 수 있다.

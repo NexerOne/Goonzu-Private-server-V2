@@ -161,10 +161,6 @@ private:
 //	CButton		*m_pWinampButton;
 
 	// Ã¤ÆÃÂÊ
-//	CChatEdit	*m_pChatEdit;
-//	CEdit		*m_pInputEdit;
-	//CComboBox	*m_pComboBox;
-//	CButton		*m_pOpenButton;
 
 	CButton*	m_pButton_Menu;
 	CStatic*	m_pStatic_ServerName;

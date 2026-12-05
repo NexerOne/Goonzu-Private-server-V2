@@ -330,11 +330,6 @@ void CNPrivateChatDlg::SendChat()
 
 	//if( g_SoundOnOffDlg.m_bWhisperChatReject )
 	//{
-	//	TCHAR* pTitle = GetTxtFromMgr(2395);
-	//	TCHAR* pText = GetTxtFromMgr(2396);
-	//	pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
-	//	return;
-	//}
 	if ( pclclient->m_pCAbuseFilter->CheckAbuse( ChatText ) == false )
 	{
 		TCHAR* pTitle = GetTxtFromMgr(1853);

@@ -73,10 +73,6 @@ void NHalloweenSpiritBoxDlg::Create()
 		//{
 		//	if(FALSE == pclClient->pclItemManager->GetItemGImageFileIndexAndFont(m_siItemUnique[siIndex], &m_siImageType[siIndex], &m_siImageIndex[siIndex]))
 		//	{
-		//		_ASSERT(0);
-		//		pclClient->pclLog->LogPrint("[nhalloweenspiritbox.cpp]	아이템 이미지를 찾을 수 없습니다.");
-		//	}
-		//}
 	}
 	else
 		DeleteDialog();

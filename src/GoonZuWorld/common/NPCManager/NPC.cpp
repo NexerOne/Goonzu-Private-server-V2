@@ -366,19 +366,6 @@ BOOL cltNPCManagerCommon::SetNPCGroup()
 	//	return FALSE;
 	//}
 
-	//TCHAR	szGroupName[MAX_PATH] = TEXT("");
-	//SI32	siMaxNum = 0;
-	//SI32	siMapIndex = 0;
-	//SI32	siCenterX = 0;
-	//SI32	siCenterY = 0;
-	//SI32	siRadius = 0;
-	//SI32	siInterval = 0;
-	//SI32	siIsGroup = 0;
-	//SI32	siIsBoss = 0;
-	//TCHAR	szNPCCode[MAX_MONSTER_KIND_PER_GROUP][64];
-	//SI32	siMinNum[MAX_MONSTER_KIND_PER_GROUP] = {0,};
-	//SI32	siLevel[MAX_MONSTER_KIND_PER_GROUP] = {0,};
-	//SI32	siValue[MAX_MONSTER_KIND_PER_GROUP] = {0,};
 
 	//NDataTypeInfo pDataTypeInfo[] =
 	//{
@@ -416,10 +403,6 @@ BOOL cltNPCManagerCommon::SetNPCGroup()
 
 	//dataloader.RegDataType(pDataTypeInfo );
 
-	//bool	bGroup;
-	//bool	bBoss;
-	//SI32	id = 1;
-	//SI32	group = 1;
 
 	//while( !dataloader.IsEndOfData() ) 
 	//{
@@ -453,12 +436,6 @@ BOOL cltNPCManagerCommon::SetNPCGroup()
 	//			{
 	//				if ( bGroup == true )
 	//				{
-	//					pKind[k] = kind ;
-	//					pLevel[k] = siLevel[i] ;
-	//					pValue[k] = siValue[i] ;
-	//					siMinNum[i] = 0 ;
-	//					++k;
-	//				}
 
 	//				pclNPCGroup[id]->AddNPCKind( kind, siMinNum[i], siLevel[i] );
 	//			}
@@ -476,13 +453,6 @@ BOOL cltNPCManagerCommon::SetNPCGroup()
 	//			}
 	//			else
 	//			{
-	//				MsgBox(TEXT("fsjyvvc"), TEXT("fdf3fdjy:%s"), szGroupName);
-	//			}
-	//		}
-	//		++id;
-	//	}
-	//}
-	//return TRUE;
 }
 
 // NPCGroup범위안에 존재하는가 ?

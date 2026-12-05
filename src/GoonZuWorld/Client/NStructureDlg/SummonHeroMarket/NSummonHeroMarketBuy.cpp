@@ -198,10 +198,6 @@ void NSummonHeroMarketBuyDlg::NDlgTabProc( UINT nEvent, int nControlID, CControl
 	//	{
 	//		case EVENT_LISTBOX_SELECTION:
 	//		{
-	//		}
-	//		break;
-	//	}
-	//}
 	else CASE_CONTROL( BUTTON_SELECTORDER )
 	{
 		switch( nEvent )
@@ -432,12 +428,6 @@ void NSummonHeroMarketBuyDlg::ShowResponseExplain()
 
 	//for( int i = 0; i < 13; i++ )
 	//{
-	//	stListBoxItemData stTmpListBoxItemData;
-	//	stTmpListBoxItemData.Init();
-	//	stTmpListBoxItemData.Set( 0, pText[ i ] );
-	//	pList_explain->AddItem( &stTmpListBoxItemData );
-	//}	
-	//pList_explain->Refresh();
 
 	if( pSummonHeroManager->siSelectedIndex < 0 ) return;
 

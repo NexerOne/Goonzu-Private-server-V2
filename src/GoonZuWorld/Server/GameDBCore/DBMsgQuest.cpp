@@ -180,11 +180,6 @@ void DBGameProtocol::DailyQuestDel()
 	SendPacket( (BYTE *)&sendMsg );
 
 	// 로그 작성 - 실패도 로그에 남겨본다 - LEEKH - 2007.04.02
-	// Result = -2 : 서버가 요청한 위치에 아이템이 존재 (같은 유니크면 합치는건 가능)
-	// Result = -1 : 오류 (경험치, 퀘스트정보 삭제)
-	// Result =  0 : 프로시져 에러
-	// Result =  1 : 성공
-	//if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
 		sprintf(log, "Result = %d, Success = %d, CurrentExp = %d, RewardItemNum = %d, LeftInvItemNum = %d, AddMoney = %I64d"
@@ -603,10 +598,6 @@ void DBGameProtocol::GetHappyBeanClearInfo()
 		m_odbc.GetData( &sendMsg.siQuest_CompleteCount );
 	END_FETCHDATA()
 /*
-	//if(siResult < 0)
-	//	sendMsg.siResult = 0;
-	//else
-	//	sendMsg.siResult = siResult;
 */
 	// send
 
@@ -755,11 +746,6 @@ void DBGameProtocol::DailyQuest2Del()
 	SendPacket( (BYTE *)&sendMsg );
 
 	// 로그 작성 - 실패도 로그에 남겨본다 - LEEKH - 2007.04.02
-	// Result = -2 : 서버가 요청한 위치에 아이템이 존재 (같은 유니크면 합치는건 가능)
-	// Result = -1 : 오류 (경험치, 퀘스트정보 삭제)
-	// Result =  0 : 프로시져 에러
-	// Result =  1 : 성공
-	//if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
 		sprintf(log, "Result = %d, Success = %d, CurrentExp = %d, RewardItemNum = %d, LeftInvItemNum = %d, AddMoney = %I64d, Hidden = %d"
@@ -943,11 +929,6 @@ void DBGameProtocol::DailyQuest3Del()
 	SendPacket( (BYTE *)&sendMsg );
 
 	// 로그 작성 - 실패도 로그에 남겨본다 - LEEKH - 2007.04.02
-	// Result = -2 : 서버가 요청한 위치에 아이템이 존재 (같은 유니크면 합치는건 가능)
-	// Result = -1 : 오류 (경험치, 퀘스트정보 삭제)
-	// Result =  0 : 프로시져 에러
-	// Result =  1 : 성공
-	//if(sendMsg.siResult == 1)
 	{
 		char log[512] = "";
 		sprintf(log, "Result = %d, Success = %d, CurrentExp = %d, RewardItemNum = %d, LeftInvItemNum = %d, AddMoney = %I64d, Hidden = %d"

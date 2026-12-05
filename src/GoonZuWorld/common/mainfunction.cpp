@@ -903,19 +903,7 @@ LRESULT WINAPI WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 					//			{
 					//				SI16 summonindex = pclclient->pclCM->CR[summonid]->GetSummonIndex();
 
-					//				cltGameMsgRequest_Select_SummonChar clinfo(summonindex);
-					//				cltMsg clMsg(GAMEMSG_REQUEST_SELECT_SUMMONCHAR, sizeof(clinfo), (BYTE*)&clinfo);
-					//				pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
-					//			}
-					//			else
 					//			{
-					//				cltGameMsgRequest_Select_SummonChar clinfo(-1);
-					//				cltMsg clMsg(GAMEMSG_REQUEST_SELECT_SUMMONCHAR, sizeof(clinfo), (BYTE*)&clinfo);
-					//				pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
-					//			}
-					//		}
-					//	}
-					//	break;
 					//[진성] 나만의 메뉴. 버튼 액션. => 2008-9-3
 					case ID_SHORT_ALT_1: // 내가 써
 					case ID_SHORT_ALT_2: // 내가 써

@@ -404,10 +404,6 @@ void CNQuestNoticeDlg::NoticeEvent( SI32 siNpcKind, const TCHAR* pszTitle, const
 
 //	if ( false == pclClient->pclKindInfoSet->GetNPCImageFileAndFont(siNpcKind, szFileName, 512, &siFont) )
 //	{
-//		return;
-//	}
-//	pclFaceImage->SetFileName( szFileName );
-//	pclFaceImage->SetFontIndex( siFont );
 	
 	pclFaceImage->SetFileName("Gimg/hcandy.SPR");
 	pclFaceImage->SetFontIndex( 0 );

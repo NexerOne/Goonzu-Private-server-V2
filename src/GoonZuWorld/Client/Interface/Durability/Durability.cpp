@@ -146,23 +146,6 @@ void CDurability::Draw(LPDIRECTDRAWSURFACE7 lpsurface,SI32 x , SI32 y )
 
 	//	if ( m_bDraw )
 	//	{
-	//		if ( m_dwType & MANTLE_DURABILITY )
-	//			GP.PutSpr(&m_DurabilityMantle, siScreenDrawX, siScreenDrawY, 0 );
-	//		if ( m_dwType & WEAPON_DURABILITY )
-	//			GP.PutSpr(&m_DurabilityWeapon, siScreenDrawX, siScreenDrawY, 0 );
-	//		if ( m_dwType & ARMOUR_DURABILITY )
-	//			GP.PutSpr(&m_DurabilityArmour, siScreenDrawX, siScreenDrawY, 0 );
-	//		if ( m_dwType & HELMET_DURABILITY )
-	//			GP.PutSpr(&m_DurabilityHelmet, siScreenDrawX, siScreenDrawY, 0 );
-	//		if ( m_dwType & BELT_DURABILITY )
-	//			GP.PutSpr(&m_DurabilityBelt, siScreenDrawX, siScreenDrawY, 0 );
-	//		if ( m_dwType & SHOES_DURABILITY )
-	//			GP.PutSpr(&m_DurabilityShoes, siScreenDrawX, siScreenDrawY, 0 );
-	//		if ( m_dwType & RING_DURABILITY )
-	//			GP.PutSpr(&m_DurabilityRing, siScreenDrawX, siScreenDrawY, 0 );
-	//		if ( m_dwType & NECK_DURABILITY )
-	//			GP.PutSpr(&m_DurabilityNeck, siScreenDrawX, siScreenDrawY, 0 );
-	//	}
 
 	//	GP.UnlockSurface(lpsurface);
 	//}

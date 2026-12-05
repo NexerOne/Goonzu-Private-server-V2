@@ -194,10 +194,6 @@ void CALLBACK CNHyungzoCriminalListDlg::CallBackDialogNHyungzoCriminalListDlg( U
 						break;
 					}
 
-					//TCHAR timelimit[16] = TEXT("") ;
-					//	hwnd = GetDlgItem(hDlg,IDC_EDIT_LIMIT_PRISON);
-					//	GetWindowText(hwnd,timelimit,16);
-					//MStrCpy(timelimit, m_pEdit[3]->GetText(), 16);
 					hyungzomember.siPrisonSecond = 30;
 					if ( hyungzomember.siPrisonSecond <= 0 || hyungzomember.siPrisonSecond > MAX_PRISON_SECOND )
 					{

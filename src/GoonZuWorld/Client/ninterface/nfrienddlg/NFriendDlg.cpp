@@ -185,10 +185,6 @@ void CNFriendDlg::Create()
 	//file.CreateControl(m_pFriendIntroStatic,       NFRIEND_DIALOG_FRIENDINTRO,       "statictext_friend_intro");
 
 	// leon to - bmp 로드 차후 추가 필요!!
-	//m_hLogInOutImg = ImageList_LoadBitmap( pclClient->GetInstance(), MAKEINTRESOURCE( IDB_BITMAP_FRIEND_LOGINOUT ), 16, 1, 0 );
-	//SendMessage( m_hFriendListCtrl, LVM_SETIMAGELIST, (WPARAM)LVSIL_SMALL, (LPARAM)m_hLogInOutImg );
-	//m_hFriendWarpBtnBitmap = (HBITMAP)LoadImage( pclClient->GetInstance(), TEXT("Interface/FriendDlg/FriendWarpBtn.bmp"), IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION | LR_DEFAULTSIZE | LR_LOADFROMFILE );
-	//=> m_pFriendProfileImage->SetFileName(TEXT("..."));
 	
 	TCHAR* pText = GetTxtFromMgr(1556);
 	m_pFriendList->SetColumn( 0, 128, pText );

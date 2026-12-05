@@ -33,10 +33,6 @@ CZooKeeperBase::~CZooKeeperBase()
 		m_ZooDraw = NULL;
 	}
 
-//	cltClient* pclclient = (cltClient*)pclClient;
-//	pclclient->pclMusic->pclSoundManager->BackGroundSoundStop();
-//	SI32 mapindex = pclclient->pclMapManager->pclCurrentMap->siMapIndex;
-//	pclclient->PlayBackgroundMusic(mapindex);
 }
 
 bool CZooKeeperBase::LoadSpr()

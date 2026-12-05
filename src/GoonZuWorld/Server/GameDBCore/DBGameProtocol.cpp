@@ -1227,15 +1227,7 @@ void DBGameProtocol::WriteLogSetEventCouponInfo()
 //
 //	EXEC_SQL()
 //
-//	BEGIN_FETCHDATA()
-//		ZeroMemory( sendMsg.szNewsTitle, sizeof(sendMsg.szNewsTitle) );
-//		ZeroMemory( sendMsg.szNewspaperName, sizeof(sendMsg.szNewspaperName) );
-//		ZeroMemory( sendMsg.szNewURL, sizeof(sendMsg.szNewURL) );
 //
-//		sendMsg.siResult = 1;
-//		m_odbc.GetData( sendMsg.szNewspaperName, sizeof(sendMsg.szNewspaperName) );
-//		m_odbc.GetData( sendMsg.szNewsTitle, sizeof(sendMsg.szNewsTitle) );
-//		m_odbc.GetData( sendMsg.szNewURL, sizeof(sendMsg.szNewURL) );
 //		// send
 //		SendPacket( (BYTE *)&sendMsg );
 //	END_FETCHDATA()

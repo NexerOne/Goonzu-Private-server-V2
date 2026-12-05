@@ -256,18 +256,6 @@ void cltItemManagerCommon::Create()
 	//		if( pclItemInfo[i]->clItem.siUnique == pclItemInfo[j]->clItem.siUnique )	continue;
 	//		if( _tcscmp( pclItemInfo[i]->GetName(), pclItemInfo[j]->GetName() ) == 0 )
 	//		{
-	//			NTCHARString256 kMsg;
-	//			kMsg += "유니크[";
-	//			kMsg += SI16ToString(pclItemInfo[i]->clItem.siUnique);
-	//			kMsg += "]와 ";
-	//			kMsg += "유니크[";
-	//			kMsg += SI16ToString(pclItemInfo[j]->clItem.siUnique);
-	//			kMsg += "] 의 ";
-	//			kMsg += "이름이 같습니다.";
-	//			MessageBox(NULL, kMsg, "ITEMNAME ERROR", MB_OK);
-	//		}
-	//	}
-	//}
 #endif
 }
 
@@ -639,10 +627,6 @@ bool cltItemManagerCommon::CheckProperItemPos(cltItem* pclItem, SI32 siDragTo, S
 
 	case PERSONITEM_RING1:
 	case PERSONITEM_RING2:
-	//case PERSONITEM_RING1 + PERSONITEM_SUMMON1EQUIP0:
-	//case PERSONITEM_RING1 + PERSONITEM_SUMMON2EQUIP0:
-	//case PERSONITEM_RING2 + PERSONITEM_SUMMON1EQUIP0:
-	//case PERSONITEM_RING2 + PERSONITEM_SUMMON2EQUIP0:
 		if(pclItemInfo[ref]->bCanEquipSwitch == false)return false;
 		if(itemtype == ITEMTYPE_RING || itemtype == ITEMTYPE_AVATAR_RING)return true;
 		break;
@@ -5140,10 +5124,6 @@ SI32 cltItemManagerCommon::GetCountEquipPersonitemAbility(cltItem* pclitemlist, 
 		//	temReturnVal += oldTemReturnVal;
 		//	oldTemReturnVal = 0;
 
-		//	*ReturnValPer += oldReturnValPer;
-		//	oldReturnValPer = 0;				
-		//}
-		//else 
 		//{
 		//	//아바타 아이템이 아니라면.
 		//	if(oldTemReturnVal > temReturnVal)
@@ -5154,10 +5134,6 @@ SI32 cltItemManagerCommon::GetCountEquipPersonitemAbility(cltItem* pclitemlist, 
 
 		//	if(oldReturnValPer > *ReturnValPer)
 		//	{
-		//		*ReturnValPer = oldReturnValPer;
-		//		oldReturnValPer = 0;
-		//	}
-		//}
 
 		
 
@@ -5339,10 +5315,6 @@ SI32 cltItemManagerCommon::GetCountEquipPersonitemAbility(cltItem* pclitemlist, 
 	//	temReturnVal += oldTemReturnVal;
 	//	oldTemReturnVal = 0;
 
-	//	*ReturnValPer += oldReturnValPer;
-	//	oldReturnValPer = 0;				
-	//}
-	//else 
 	//{
 	//	if(oldTemReturnVal > temReturnVal)
 	//	{
@@ -5352,10 +5324,6 @@ SI32 cltItemManagerCommon::GetCountEquipPersonitemAbility(cltItem* pclitemlist, 
 
 	//	if(oldReturnValPer > *ReturnValPer)
 	//	{
-	//		*ReturnValPer = oldReturnValPer;
-	//		oldReturnValPer = 0;
-	//	}
-	//}
 
 
 	if(oldTemReturnVal > temReturnVal)
@@ -5739,29 +5707,10 @@ bool cltItemManagerCommon::IsExpiredDate(cltItem* pclitem)
 //
 //	switch(itemtype)
 //	{
-//		case ITEMTYPE_SWORD:				// 검
-//		case ITEMTYPE_SPEAR:				// 창
-//		case ITEMTYPE_STAFF:				// 지팡이
-//		case ITEMTYPE_AXE:					// 도끼
-//		case ITEMTYPE_BOW:					// 활
-//		case ITEMTYPE_GUN:					// 총
-//		case ITEMTYPE_ARMOUR:				// 갑옷
-//		case ITEMTYPE_BELT:					// 허리띠
-//		case ITEMTYPE_SHOES:				// 신발
-//		case ITEMTYPE_HELMET:				// 투구
 //
 //		// [진성] 아바타 결정체. 아바타 아이템의 결정체 조합 여부 추가.
-//		case ITEMTYPE_NECK:					// 목걸이
-//		case ITEMTYPE_RING:					// 반지
-//		case ITEMTYPE_HAT:					// 모자
-//		case ITEMTYPE_DRESS:				// 의복
-//		case ITEMTYPE_MANTLE:				// 망토
 //		//case ITEMTYPE_CANNON:				// 대포
 //			{
-//				bResult = true; 
-//			}
-//			break;			
-//	}
 //
 //	// 번외로 타입은 아닌데 유니크로 적용되는 아이템이 있을지도 몰라서 만듬.
 //	if( false == bResult )
@@ -5773,10 +5722,6 @@ bool cltItemManagerCommon::IsExpiredDate(cltItem* pclitem)
 //		{
 //			if(UsedSlotItem[Count] == siUnique)
 //			{
-//				bResult = true;
-//			}
-//		}
-//	}
 //	
 //	return bResult;
 //}
@@ -5948,12 +5893,6 @@ SI32 cltItemManagerCommon::UsedSlotItem(SI32 siUnique)
 		}
 		break;
 
-	//case ITEMTYPE_NECK:				// 목걸이
-	//case ITEMTYPE_RING:				// 반지
-	//case ITEMTYPE_HAT:				// 모자
-	//case ITEMTYPE_DRESS:				// 의복
-	//case ITEMTYPE_MANTLE:				// 망토
-	//case ITEMTYPE_CANNON:				// 대포
 
 	case ITEMTYPE_AVATAR_MANTLE:	// 아바타 망토
 	case ITEMTYPE_AVATAR_DRESS:		// 아바타 의복

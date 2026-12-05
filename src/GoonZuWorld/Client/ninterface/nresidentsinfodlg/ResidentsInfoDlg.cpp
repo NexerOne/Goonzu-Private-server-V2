@@ -549,16 +549,7 @@ void CNResidentsInfoDlg::ShowResidentInfo( SI32 index )
 	}
 	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_RUSSIATRADER")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(299);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
-	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_CHINATRADER")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(300);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
 	else if ( siSystemNPCKind == pclClient->GetUniqueFromHash( TEXT("KIND_SUMMONMERCHANT") ) )
 	{
 		TCHAR* pText = GetTxtFromMgr(300);
@@ -567,10 +558,6 @@ void CNResidentsInfoDlg::ShowResidentInfo( SI32 index )
 	}
 	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_HAMEL")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(2384);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
 	else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_JANGILSAN")) )
 	{
 		TCHAR* pText = GetTxtFromMgr(2385);
@@ -616,16 +603,7 @@ void CNResidentsInfoDlg::ShowResidentInfo( SI32 index )
 	}
 	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_BOBUSANG")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(988);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
-	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_WANGCHO")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(988);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
 	else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_HONGILDONG")) )
 	{
 		TCHAR* pText = GetTxtFromMgr(5235);
@@ -761,10 +739,6 @@ void CNResidentsInfoDlg::ShowResidentInfo( SI32 index )
 	}
 	//else if (siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_BBB")) ) // 키엘리니(복불복NPC)-임시
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(9782);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
 	else if( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_ALEX")) ) // 알렉스(전투향상술NPC)
 	{
 		TCHAR* pText = GetTxtFromMgr(9852);
@@ -793,23 +767,10 @@ void CNResidentsInfoDlg::ShowResidentInfo( SI32 index )
 	// 복불복용 NPC추가.
 	//else if(siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_BOKBULBOK")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr();
-	//	SetRegenPos(pText);
-	//	return;
-	//}
 
 	//else if( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_FRANK")) ) // 프랑크
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(8223);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
-	//else if( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_AIRIN")) ) // 아이린
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(8224);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
 	
 
 
@@ -858,16 +819,7 @@ void CNResidentsInfoDlg::ShowResidentInfoByKind( SI32 Kind, TCHAR * Name )
 	}
 	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_RUSSIATRADER")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(299);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
-	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_CHINATRADER")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(300);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
 	else if ( siSystemNPCKind == pclClient->GetUniqueFromHash( TEXT("KIND_SUMMONMERCHANT") ) )
 	{
 		TCHAR* pText = GetTxtFromMgr(300);
@@ -876,10 +828,6 @@ void CNResidentsInfoDlg::ShowResidentInfoByKind( SI32 Kind, TCHAR * Name )
 	}
 	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_HAMEL")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(2384);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
 	else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_JANGILSAN")) )
 	{
 		TCHAR* pText = GetTxtFromMgr(2385);
@@ -919,16 +867,7 @@ void CNResidentsInfoDlg::ShowResidentInfoByKind( SI32 Kind, TCHAR * Name )
 	}
 	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_BOBUSANG")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(988);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
-	//else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_WANGCHO")) )
 	//{
-	//	TCHAR* pText = GetTxtFromMgr(988);
-	//	SetRegenPos(pText);
-	//	return;
-	//}
 	else if ( siSystemNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_HONGILDONG")) )
 	{
 		TCHAR* pText = GetTxtFromMgr(5235);

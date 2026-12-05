@@ -233,10 +233,6 @@ void NSummonMarketBuyDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerO
 	//	{
 	//		case EVENT_LISTBOX_SELECTION:
 	//		{
-	//		}
-	//		break;
-	//	}
-	//}
 	else CASE_CONTROL( BUTTON_SELECTORDER )
 	{
 		switch( nEvent )

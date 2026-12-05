@@ -472,11 +472,6 @@ void CMagicUpperDragonObj::Draw( )
 	//		{
 	//			if(pclClient->pclCM->IsAlive(1) == TRUE)			
 	//			{
-	//				pclClient->PushEffect( pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_GREATWALLTWINHEAD_MAGIC")), pclClient->pclCM->CR[1]->GetX(), pclClient->pclCM->CR[1]->GetY() );
-	//			}
-	//		}
-	//	}
-	//	break;
 		///////////////
 
 

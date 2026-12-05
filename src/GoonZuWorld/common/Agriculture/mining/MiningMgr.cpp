@@ -238,10 +238,6 @@ SI16 CMiningMgr::GetMineItemUniqueRandom( SI16 VillageUnique )
 	//		}
 	//		else if (randdata <= 100) 
 	//		{
-	//			return m_pstMiningData[ i ]->siMineItemUnique[8];
-	//		}
-	//	}
-	//}
 
 	return 0;
 }

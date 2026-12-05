@@ -385,10 +385,6 @@ bool cltClient::GamaDrawInterface()
 			cltCharCommon* pclChar = pclCM->CR[1];
 			
 			// 신분 이름 구하기. 
-			//TCHAR rankname[128]=TEXT("");
-			//cltSimpleRank* pclrank = &pclChar->pclCI->clCharRank;
-			//UI08 grank = pclChar->pclCI->clBI.uiGRank ;
-			//GetRankName(pclrank, rankname, 128, grank);
 
 			static bool bRandStart = true ;
 			static SI32 siRandX = 0 ;

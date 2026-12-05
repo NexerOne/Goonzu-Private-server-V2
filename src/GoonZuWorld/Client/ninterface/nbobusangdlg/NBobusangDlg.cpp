@@ -79,15 +79,7 @@ void cltNBobusangDlg::Create()
 //		file.LoadFile(TEXT("NInterface/Data/DLG_NBobusang.ddf"));
 //		file.CreatePopupDialog( this, NBOBUSANG_DLG, TEXT("dialog_BOBUSANG"), StaticDlgProc );
 //
-//		file.CreateControl(m_pPortrait,NBOBUSANG_DIALOG_PORTRAIT,TEXT("imagestatic_PORTRAIT"));
-//		m_pPortrait->SetBorder(true);
-//		m_pPortrait->SetFileName(TEXT("Interface/Portrait/PortraitIcon.SPR"));
-//		m_pPortrait->SetFontIndex(pclClient->GetUniqueFromHash(TEXT("KIND_BOBUSANG"))-1);
 //
-//		TCHAR* pText = GetTxtFromMgr(3373);
-//		file.CreateControl( m_pEdit, NBOBUSANG_DIALOG_EDIT, TEXT("editbox_BOBUSANG_EDIT"));
-//		m_pEdit->SetBorder(true);
-//		m_pEdit->SetText(pText);
 //
 //		file.CreateControl( m_pOKButton, NBOBUSANG_DIALOG_BUTTON, TEXT("button_OK"));
 //		m_pOKButton->SetBorder(true);
@@ -113,10 +105,6 @@ void cltNBobusangDlg::Create()
 //		m_pListView->Show( FALSE );
 //
 //
-//		//cltMsg clMsg(GAMEMSG_REQUEST_PRIZE_GAMEEVENT,0,NULL);
-//		//pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
-	//}
-	//else
 	//{
 	//	/*DeleteDialog();*/
 	//}
@@ -130,20 +118,8 @@ cltNBobusangDlg::~cltNBobusangDlg()
 
 	//if ( m_pOKButton )
 	//{
-	//	delete m_pOKButton ;
-	//	m_pOKButton = NULL ;
-	//}
-	//if ( m_pListView )
 	//{
-	//	delete m_pListView ;
-	//	m_pListView = NULL ;
-	//}
-	//if ( m_pEdit )
 	//{
-	//	delete m_pEdit ;
-	//	m_pEdit = NULL ;
-	//}
-	//if ( m_pPortrait )
 	//{
 	//	delete m_pPortrait ;
 	//	m_pPortrait = NULL ;
@@ -167,12 +143,6 @@ void cltNBobusangDlg::SetData( void *pData )
 	//		m_pListView->SetText(pText);
 	//	}
 
-	//	m_pListView->Show(true);
-	//	m_pButton[0]->Show(false);
-	//	m_pButton[1]->Show(false);
-	//	m_pButton[2]->Show(false);
-	//}
-	//else if ( pclinfo->siType == 1 )
 	//{
 	//}
 }
@@ -202,12 +172,6 @@ void CALLBACK cltNBobusangDlg::DlgProc( UINT nEvent, int nControlID, CController
 //			{
 //			case EVENT_BUTTON_CLICKED:
 //				{
-//					DeleteDialog();
-//				}
-//				break;
-//			}
-//		}
-//		break;
 //
 //	case NBOBUSANG_DIALOG_BUTTON1:
 //		{
@@ -217,13 +181,6 @@ void CALLBACK cltNBobusangDlg::DlgProc( UINT nEvent, int nControlID, CController
 //				{
 //					/*cltMsg clMsg(GAMEMSG_REQUEST_COUNTATTACK_INFO,0,NULL);
 //					pclclient->SendMsgToServer((sPacketHeader*)&clMsg);*/
-//					cltMsg clMsg(GAMEMSG_REQUEST_PRIZE_GAMEEVENT,0,NULL);
-//					pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
-//				}
-//				break;
-//			}
-//		}
-//		break;
 //
 //	case NBOBUSANG_DIALOG_BUTTON2:
 //		{
@@ -232,12 +189,6 @@ void CALLBACK cltNBobusangDlg::DlgProc( UINT nEvent, int nControlID, CController
 //			case EVENT_BUTTON_CLICKED:
 //				{
 //					//cyj SCHOOLList »èÁ¦
-//					//pclclient->CreateInterface(NSCHOOLLIST_DLG);
-//				}
-//				break;
-//			}
-//		}
-//		break;
 //
 //	case NBOBUSANG_DIALOG_BUTTON3:
 //		{
@@ -245,10 +196,4 @@ void CALLBACK cltNBobusangDlg::DlgProc( UINT nEvent, int nControlID, CController
 //			{
 //			case EVENT_BUTTON_CLICKED:
 //				{
-//				}
-//				break;
-//			}
-//		}
-//		break;
-//	}
 }

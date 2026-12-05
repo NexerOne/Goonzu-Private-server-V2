@@ -214,11 +214,6 @@ void CNSelectItemCountDlg::DropItem()//  갯수가 있는 아이템드롭했을때
 			// 그냥 삭제 해도 되는지 삭제할 아이템 이름을 넣어야 하는 건지 구분 한다
 			//if( pclClient->pclItemManager->IsCanDestroyDropItem(dropitem.siUnique) == true ){ // 그냥 부셔버린다.
 			//	// 게임서버로 드랍이이템을 파괴한다.
-			//	cltGameMsgRequest_InvDrop cldrop(m_siSelectedItemIndex, &dropitem);
-			//	cltMsg clMsg(GAMEMSG_REQUEST_BELONGITEM_DESTROY, sizeof(cldrop), (BYTE*)&cldrop);
-			//	pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-			//}
-			//else{
 				cltClient *pclclient = (cltClient*)pclClient;
 				pclclient->CreateInterface( NDESTROYITEM_DLG );	
 				((NDestroyItemDlg*)pclclient->m_pDialog[NDESTROYITEM_DLG])->SetDropItem(m_siSelectedItemIndex, dropitem );

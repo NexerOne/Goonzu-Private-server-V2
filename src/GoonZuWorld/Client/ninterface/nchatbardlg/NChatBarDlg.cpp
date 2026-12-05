@@ -356,10 +356,6 @@ void CALLBACK CNChatBarDlg::CallBackDialogBar( UINT nEvent, int nControlID, CCon
 		{
 			//if(pclclient->m_pInterfaceMgr->GetToggleState() == IMEUI_STATE_ON )    
 			//{
-			//	m_pIMEButton->SetFontIndex(0);
-			//	pclclient->m_pInterfaceMgr->CheckToggleState();
-			//}
-			//else
 			//{
 			//	m_pIMEButton->SetFontIndex(4);
 			//	pclclient->m_pInterfaceMgr->CheckToggleState();

@@ -378,10 +378,6 @@ void CNQuestViewerDlg::ShowOtherThings(SI32 QuestUnique, SI32 QuestStep)
 	}
 	//else if(NPCkind==5)
 	//{
-	//	m_siNpcKind = pclClient->GetUniqueFromHash( TEXT("KIND_WAITINGMAN3") ); //역관
-	//	pclClient->pclQuestManager->siQuestType =QUEST_TYPE_BEGINNER5;
-	//	m_sirealNpcKind=8;
-	//}
 
 	else
 		m_siNpcKind = 0;
@@ -540,10 +536,6 @@ void CNQuestViewerDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 		//		}
 		//		else if(m_siNpcFontType == 3)	// 임무 완료했을때 모습
 		//		{
-		//			GP.PutSpr(&m_SprNpcFace,pclclient->GetScreenXSize() - 810 + ScreenRX, pclclient->GetScreenYSize() - 279 + ScreenRY , 25);
-		//		}
-		//	}
-		//	else
 		//	{
 		//		if(m_siNpcFontType == 0)	// 임무 받을때 모습
 		//		{
@@ -559,11 +551,6 @@ void CNQuestViewerDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 		//		}
 		//		else if(m_siNpcFontType == 3)	// 임무 완료했을때 모습
 		//		{
-		//			GP.PutSpr(&m_SprNpcFace,pclclient->GetScreenXSize() - 810 + ScreenRX, pclclient->GetScreenYSize() - 259 + ScreenRY , 1);
-		//		}
-		//	}
-		//}
-		//else
 		{
 			if( g_SoundOnOffDlg.m_bFullScreenMode )
 			{

@@ -766,17 +766,7 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ALLCHARINFOONE(cltMsg* pclMsg, SI32 id)
 		//	ZeroMemory(&sStartEventDay,sizeof(_SYSTEMTIME));
 		//	ZeroMemory(&sEndEventDay,sizeof(_SYSTEMTIME));
 
-		//	sStartEventDay.wYear = 2007;
-		//	sStartEventDay.wMonth = 9;
-		//	sStartEventDay.wDay = 20;
-		//	sStartEventDay.wHour = 0;
-		//	sStartEventDay.wMinute = 0;
 
-		//	sEndEventDay.wYear = 2007;
-		//	sEndEventDay.wMonth = 10;
-		//	sEndEventDay.wDay = 19;
-		//	sEndEventDay.wHour = 0;
-		//	sEndEventDay.wMinute = 0;
 
 		//	SI32 startEventdatevary = pclClient->GetMinuteFromsTime(sStartEventDay);
 		//	SI32 endEventdatevary = pclClient->GetMinuteFromsTime(sEndEventDay);
@@ -789,11 +779,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_ALLCHARINFOONE(cltMsg* pclMsg, SI32 id)
 		//	{
 		//		if(m_pDialog[ NCOMMONMSG_DLG ]==NULL)
 		//		{
-		//			CreateInterface( NCOMMONMSG_DLG );
-		//		}
-		//		((CNCommonMsgDlg*)m_pDialog[ NCOMMONMSG_DLG ])->Set(COMMONDLG_GOSTOPPOCKERSTART);
-		//	}
-		//}
 	}
 	else
 	{
@@ -2583,11 +2568,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_EVENTCOUPON(cltMsg* pclMsg, SI32 id)
 //cltCharClient* pclchar = (cltCharClient*)pclCM->CR[1];
 //((CNCommonMsgDlg*)m_pDialog[NCOMMONMSG_DLG])->SetWarpMoney(siMapindex ,WarpMoney());
 //  퀘스트인 경우 보상 내용도 나온다. 
-//TCHAR szreward[256] =TEXT("");
-//pclinfo->clQuestRewardInfo.GetExplainText(szreward, 256);		
-//TCHAR* pText = GetTxtFromMgr(10152);
-//TCHAR* pText2 = GetTxtFromMgr(7149);	
-//m_pDialog[ NMSGBOX_DLG ]->SetText( pText);
 
 //옥션이벤트일 경우.[2007.09.10 손성웅]
 //void cltClient::DoMsg_GAMEMSG_RESPONSE_AUCTIONEVENTCOUPON(cltMsg* pclMsg, SI32 id)
@@ -2598,11 +2578,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_EVENTCOUPON(cltMsg* pclMsg, SI32 id)
 //	{
 //		if(m_pDialog[ NAUCTIONEVENT_DLG ]==NULL)
 //		{
-//			CreateInterface( NAUCTIONEVENT_DLG );
-//		}
-//		((CNCommonMsgDlg*)m_pDialog[ NAUCTIONEVENT_DLG ])->Set(COMMONDLG_AUCTIONEVENTCOUPON);
-//	}
-//}
 
 
 

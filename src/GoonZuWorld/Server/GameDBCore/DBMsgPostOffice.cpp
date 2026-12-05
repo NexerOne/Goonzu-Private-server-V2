@@ -421,10 +421,6 @@ void DBGameProtocol::PostOffice_DelMsg()
 	sDBRequest_PostOfficeDelMsg *pRecvMsg = (sDBRequest_PostOfficeDelMsg *)m_pPacket;
 	
 	// 보낼 패킷
-//	sDBResponse_PostOfficeDelMsg sendMsg;
-//	sendMsg.packetHeader.usCmd = DBMSG_RESPONSE_POSTOFFICE_DELMSG;
-//	sendMsg.packetHeader.usSize = sizeof(sendMsg);
-//	sendMsg.usCharID = pRecvMsg->usCharID;
 
 	// DB Query
 	BEGIN_SP( "rsp_PostDelMsg" )

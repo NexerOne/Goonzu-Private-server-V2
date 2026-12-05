@@ -527,10 +527,6 @@ void DBGameProtocol::GetStockBidVillageList()
 
 	BEGIN_FETCHDATA()
 		GetStockBidVillageInfo(&sendMsg.clStockBidVillageInfo[sendMsg.usCount]);
-//		m_odbc.GetData( &(sendMsg.clStockBidVillageInfo[sendMsg.usCount].siVillageUnique), 0 );
-//		m_odbc.GetData( &(sendMsg.clStockBidVillageInfo[sendMsg.usCount].siStockAmount), 0 );
-//		GetGameDate( &sendMsg.clStockBidVillageInfo[sendMsg.usCount].clBiddingDate );
-//		m_odbc.GetData( &(sendMsg.clStockBidVillageInfo[sendMsg.usCount].siBeginningPrice), 0 );
 		sendMsg.usCount++;
 	END_FETCHDATA()
 
@@ -907,11 +903,6 @@ void DBGameProtocol::BidStock()
 	BEGIN_FETCHDATA()
 		m_odbc.GetData( &sendMsg.siResult, 0 );
 		GetStockBidVillageInfo(&sendMsg.clStockBidVillageInfo);
-//		m_odbc.GetData( &sendMsg.clStockBidVillageInfo.siVillageUnique_, 0 );
-//		m_odbc.GetData( &sendMsg.clStockBidVillageInfo.siTotalStockAmount_, 0 );
-//		m_odbc.GetData( &sendMsg.clStockBidVillageInfo.siTottalIncreaseStockAmount_, 0 );
-//		m_odbc.GetData( &sendMsg.clStockBidVillageInfo.siLeftIncreaseStockAmount_, 0 );
-//		m_odbc.GetData( &sendMsg.clStockBidVillageInfo.siCurrentStockPrice_, 0 );
 	END_FETCHDATA()
 
 	// send

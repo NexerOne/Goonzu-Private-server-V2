@@ -848,10 +848,6 @@ bool CControllerMgr::MsgProc( UINT iMsg, WPARAM &wParam, LPARAM &lParam, bool Mo
 				return false;
 
 			cltClient *pclclient = (cltClient *)pclClient;
-			//SI32 XPos = GET_X_LPARAM(lParam); 
-			//SI32 YPos = GET_Y_LPARAM(lParam); 
-			//SI32 XPos = LOWORD(lParam);
-			//SI32 YPos = HIWORD(lParam);
 		
 			
 			POINT mousePoint;
@@ -900,12 +896,6 @@ bool CControllerMgr::MsgProc( UINT iMsg, WPARAM &wParam, LPARAM &lParam, bool Mo
 				//	CControllerObj *pScrollParent = pScroll->GetScrollParent();
 				//	if ( pScrollParent )
 				//	{
-				//		POINT ScrollPt;
-				//		ScrollPt.x = mousePoint.x - pScrollParent->GetX();
-				//		ScrollPt.y = mousePoint.y - pScrollParent->GetY();
-				//	}
-				//}
-				//else
 				//{
 			
 				if ( pControl->HandleMouse( iMsg, mousePoint, wParam, lParam ) )

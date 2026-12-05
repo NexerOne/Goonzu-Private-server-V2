@@ -1164,17 +1164,7 @@ BOOL cltItemManagerClient::GetExplain(cltItem* pclitem, TCHAR* ptext, bool numbs
 				//	SI32 skilltype = pclItemInfo[ref]->siUpgradeSkillType;
 				//	if(skilltype & UPGRADESKILLTYPE_MAKE)
 				//	{
-				//		pText = GetTxtFromMgr(3560);
-				//		StringCchPrintf(temp, 1024, pText, pclitem->clItemStatusArmour.uiSkillUp);
-				//		StringCchCat(buffer, 1024, temp);
-				//	}
-				//	if(skilltype & UPGRADESKILLTYPE_USEWEAPON)
 				//	{
-				//		pText = GetTxtFromMgr(3561);
-				//		StringCchPrintf(temp, 1024, pText, pclitem->clItemStatusArmour.uiSkillUp);
-				//		StringCchCat(buffer, 1024, temp);
-				//	}
-				//}
 
 				// 고정된 기술 향상이 존재할 때, 
 				if( pclItemInfo[ref]->siUpgradeSkillUnique)

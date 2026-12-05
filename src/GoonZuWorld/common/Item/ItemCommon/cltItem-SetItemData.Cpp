@@ -3275,11 +3275,6 @@ void cltItemManagerCommon::AddDressItem(TCHAR* datfilename)
 	TCHAR	szIncSkillUnique[128]	= TEXT("");
 	TCHAR	szincskilltype[128]		= TEXT("");
 	SI32	incskillamount			= 0;
-	//	UI32 sistr;
-	//	UI32 sidex;
-	//	UI32 sivit;
-	//	UI32 simag;
-	//	UI32 siluk;
 	SI32	decdur					= 0;
 	SI32	man						= 0;
 	SI32	woman					= 0;
@@ -3486,11 +3481,6 @@ void cltItemManagerCommon::AddAvatarDressItem(TCHAR* datfilename)
 	TCHAR	szIncSkillUnique[128]	= TEXT("");
 	TCHAR	szincskilltype[128]		= TEXT("");
 	SI32	incskillamount			= 0;
-	//	UI32 sistr;
-	//	UI32 sidex;
-	//	UI32 sivit;
-	//	UI32 simag;
-	//	UI32 siluk;
 	SI32	decdur					= 0;
 	SI32	man						= 0;
 	SI32	woman					= 0;
@@ -3685,11 +3675,6 @@ void cltItemManagerCommon::AddHatItem(TCHAR* datfilename)
 	TCHAR	szIncSkillUnique[128]	= TEXT("");
 	TCHAR	szincskilltype[128]		= TEXT("");
 	SI32	incskillamount			= 0;
-	//UI32 sistr;
-	//UI32 sidex;
-	//UI32 sivit;
-	//UI32 simag;
-	//UI32 siluk;
 
 	SI32	decdur					= 0;
 	SI32	man						= 0;
@@ -3913,11 +3898,6 @@ void cltItemManagerCommon::AddAvatarHatItem(TCHAR* datfilename)
 	TCHAR	szIncSkillUnique[128]	= TEXT("");
 	TCHAR	szincskilltype[128]		= TEXT("");
 	SI32	incskillamount			= 0;
-	//UI32 sistr;
-	//UI32 sidex;
-	//UI32 sivit;
-	//UI32 simag;
-	//UI32 siluk;
 
 	SI32	decdur					= 0;
 	SI32	man						= 0;
@@ -8056,10 +8036,6 @@ void cltItemManagerCommon::AddTradeServerRank(TCHAR *filename)
 	//{
 	//	char buffer[256] = {'\0'};
 
-	//	sprintf(buffer, "AddTradeServerRank()", "LoadError:[%s]", filename);
-	//	MessageBox(NULL, "Error", buffer, MB_OK|MB_TOPMOST);
-	//	return ;
-	//}
 
 	//if( pHeader->id[ 0 ] == 'N' &&
 	//	pHeader->id[ 1 ] == 'C' &&
@@ -8078,11 +8054,6 @@ void cltItemManagerCommon::AddTradeServerRank(TCHAR *filename)
 
 	//		if( buffer[ pos ] == 13 ) 
 	//		{
-	//			++lc; 
-	//			pos+=2;
-	//		}
-	//		else ++pos;
-	//	}
 
 	//	lc = 0;
 	//	pStart = &buffer[ pos ];
@@ -8101,22 +8072,9 @@ void cltItemManagerCommon::AddTradeServerRank(TCHAR *filename)
 
 	//				if ( rankindex > 0 && rankindex < MAX_TRADESERVER_OBJECT_RANK )
 	//				{
-	//					siTradeServerObejectRank[rankindex-1] = quality ;
-	//				}
-	//			}
-	//		}
-	//		else
-	//			++pos;
-	//	}
-	//}
-	//else
 	//{
 	//	char buffer[256] = {'\0'};
 
-	//	sprintf(buffer, "AddTradeServerRank()", "LoadError:[%s]", filename);
-	//	MessageBox(NULL, "Error", buffer, MB_OK|MB_TOPMOST);
-	//	return ;
-	//}
 }
 
 

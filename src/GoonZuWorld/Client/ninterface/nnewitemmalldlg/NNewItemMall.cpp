@@ -121,12 +121,6 @@ CNNewItemMallDlg::CNNewItemMallDlg() : CDialogController()
 	m_pButtonBuy5			= NULL;
 	m_pButtonBuy6			= NULL;
 
-//	m_pButtonPresent1		= NULL;
-//	m_pButtonPresent2		= NULL;
-//	m_pButtonPresent3		= NULL;
-//	m_pButtonPresent4		= NULL;
-//	m_pButtonPresent5		= NULL;
-//	m_pButtonPresent6		= NULL;
 
 	m_pButtonReset			= NULL;
 	m_pButtonNcoin			= NULL;
@@ -273,12 +267,6 @@ CNNewItemMallDlg::~CNNewItemMallDlg()
 	SAFE_DELETE(m_pButtonBuy5);
 	SAFE_DELETE(m_pButtonBuy6);
 
-//	SAFE_DELETE(m_pButtonPresent1);
-//	SAFE_DELETE(m_pButtonPresent2);
-//	SAFE_DELETE(m_pButtonPresent3);
-//	SAFE_DELETE(m_pButtonPresent4);
-//	SAFE_DELETE(m_pButtonPresent5);
-//	SAFE_DELETE(m_pButtonPresent6);
 
 	SAFE_DELETE(m_pButtonReset);
 	SAFE_DELETE(m_pButtonNcoin);
@@ -381,12 +369,6 @@ void CNNewItemMallDlg::Create()
 		NEWCBUTTON(m_pButtonBuy5);
 		NEWCBUTTON(m_pButtonBuy6);
 
-	//	NEWCBUTTON(m_pButtonPresent1);
-	//	NEWCBUTTON(m_pButtonPresent2);
-	//	NEWCBUTTON(m_pButtonPresent3);
-	//	NEWCBUTTON(m_pButtonPresent4);
-	//	NEWCBUTTON(m_pButtonPresent5);
-	//	NEWCBUTTON(m_pButtonPresent6);
 
 		NEWCBUTTON(m_pButtonReset);
 		NEWCBUTTON(m_pButtonNcoin);
@@ -623,10 +605,6 @@ void CNNewItemMallDlg::Create()
 		//if(pclClient->IsWhereServiceArea(ConstServiceArea_Korea))
 		//	//if( pclClient->siServiceArea == ConstServiceArea_Korea )
 		//{
-		//	m_pStaticMyNcoin->Move(0,-3);
-		//	//m_pStaticEvenyMoney->Move(0,-3);
-		//	m_pStaticEvenyMoney->Show(false);
-		//}
 
 
 		SetTopMostWindow( true );

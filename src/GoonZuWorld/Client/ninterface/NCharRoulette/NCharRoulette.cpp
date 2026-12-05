@@ -627,11 +627,6 @@ void CNCharRouletteDlg::Action()
 			m_siCurIndex = m_siCurIndex % m_siCharBufCount;
 			m_siStartY = 0;
 
-//			if(m_siCurCount == m_siTotalCount - 40)			m_siSpeed = 20;
-//			else if(m_siCurCount == m_siTotalCount - 15)	m_siSpeed = 10;
-//			else if(m_siCurCount == m_siTotalCount - 7)		m_siSpeed = 8;
-//			else if(m_siCurCount == m_siTotalCount - 3)		m_siSpeed = 5;
-//			else if(m_siCurCount ==  m_siTotalCount - 1)	m_siSpeed = 2;
 
 			pclClient->PushEffect(pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_STATUE_BUFF")), 0, 0);
 		}

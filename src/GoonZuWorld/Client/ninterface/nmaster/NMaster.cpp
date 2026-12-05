@@ -100,10 +100,6 @@ CNMasterInfo::~CNMasterInfo()
 		delete m_pMasterSkillComboBox;
 	if(m_pMasterList)
 		delete m_pMasterList;         
-	//if(m_pProfileStatic)
-	//	delete m_pProfileStatic;      
-	//if(m_pIntroStatic)
-	//	delete m_pIntroStatic;        
 	if(m_pGGOMZIButton)
 		delete m_pGGOMZIButton;       
 	if(m_pMasterChatButton)
@@ -288,15 +284,7 @@ void CALLBACK CNMasterInfo::DlgProc( UINT nEvent, int nControlID, CControllerObj
 	//		HWND hwnd = GetDlgItem(hDlg, IDC_STATIC_PROFILE );
 	//		if( hwnd )
 	//		{
-	//			ResizeBrowser(hwnd, LOWORD(lParam), HIWORD(lParam));
-	//		}
-	//		hwnd = GetDlgItem(hDlg, IDC_STATIC_INTRO);
-	//		if( hwnd )
 	//		{
-	//			ResizeBrowser(hwnd, LOWORD(lParam), HIWORD(lParam));
-	//		}
-	//	}
-	//	return TRUE;
 	case COMMON_DIALOG_CLOSEBUTTON:
 		{
 			DeleteDialog();
@@ -471,16 +459,6 @@ void CALLBACK CNMasterInfo::DlgProc( UINT nEvent, int nControlID, CControllerObj
 	//				{	
 	//					if ( clMasterInfo[siCurrentSkillUnique].clUnit[m_siSelectedIndex].siCharUnique > 0 )
 	//					{
-	//						cltGameMsgRequest_PersonPrivateInfoByPersonID clinfo(clMasterInfo[siCurrentSkillUnique].clUnit[m_siSelectedIndex].siCharUnique);
-	//						cltMsg clMsg(GAMEMSG_REQUEST_PERSONPRIVATEINFOBYPERSONID, sizeof(clinfo), (BYTE*)&clinfo);
-	//						pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-	//					}
-	//				}
-	//			}
-	//			break;
-	//		}
-	//	}
-	//	break;
 }
 
 void CNMasterInfo::Sort(SI32 sisortdata[])
@@ -692,10 +670,6 @@ void CNMasterInfo::SetSkillList()
 
 	//	stComboBoxItemData tmpComboBoxItemData;
 
-	//	tmpComboBoxItemData.Init();
-	//	tmpComboBoxItemData.Set( pclskillinfo->szName );
-	//	m_pMasterSkillComboBox->AddItem( &tmpComboBoxItemData );
-	//}
 }
 
 // Action() : WM_TIMER 처리 함수

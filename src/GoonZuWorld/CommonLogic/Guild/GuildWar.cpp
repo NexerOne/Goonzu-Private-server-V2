@@ -153,10 +153,6 @@ void cltGuildWarReserveManager::Init()
 	//		if(fieldindex >= GUILDWAR_FIELDNUM_OLD) continue	;
 	//		for ( SI32 roomindex = 0; roomindex < GUILDWAR_ROOMNUM; roomindex++)
 	//		{
-	//			m_clUnit[fieldindex][roomindex].Init();
-	//			m_clUnit[fieldindex][roomindex].m_siRoomIndex = roomindex;
-	//		}
-	//	}
 
 	//}
 	//else// ¹Ù²î±âÀü 
@@ -166,10 +162,6 @@ void cltGuildWarReserveManager::Init()
 	//		if(fieldindex >= GUILDWAR_FIELDNUM) continue	;
 	//		for ( SI32 roomindex = 0; roomindex < GUILDWAR_ROOMNUM; roomindex++)
 	//		{
-	//			m_clUnit[fieldindex][roomindex].Init();
-	//			m_clUnit[fieldindex][roomindex].m_siRoomIndex = roomindex;
-	//		}
-	//	}
 
 	//}
 	for ( SI32 fieldindex = 0; fieldindex < GUILDWAR_FIELDNUM; fieldindex++ )

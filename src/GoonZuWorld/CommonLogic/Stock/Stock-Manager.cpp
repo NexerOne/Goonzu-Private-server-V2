@@ -424,11 +424,6 @@ void cltStockManager::InitClientStockBidder()
 
 //void cltStockManager::SetStockBidVillage( SI32 villageUnique, cltDate *pclDate, SI32 stockAmount, SI32 beginningPrice )
 //{
-//	clStockBidVillageInfo[ villageUnique ].siVillageUnique_ = villageUnique;
-//	clStockBidVillageInfo[ villageUnique ].clBiddingDate.Set( pclDate );
-//	clStockBidVillageInfo[ villageUnique ].siStockAmount = stockAmount;
-//	clStockBidVillageInfo[ villageUnique ].siBeginningPrice = beginningPrice;
-//}
 void cltStockManager::SetStockBidVillage( SI32 VillageUnique, SI32 TotalStockAmount, SI32 TottalIncreaseStockAmount, SI32 LeftIncreaseStockAmount, SI64 CurrentStockPrice, cltDate *pclDate )
 {
 	if( VillageUnique < 0 || VillageUnique >= MAX_VILLAGE_NUMBER )	return;

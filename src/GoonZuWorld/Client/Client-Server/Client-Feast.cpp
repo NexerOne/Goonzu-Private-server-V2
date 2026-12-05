@@ -137,11 +137,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_PARTYHALL_TOTAL_INFO(cltMsg* pclMsg, SI32
 	//		NPartyHallReservationDlg* pPartyHallReservationDlg = (NPartyHallReservationDlg*)((NFeastDlg*)m_pDialog[ NFEAST_DLG ]->GetChildDialog(2));
 	//		pPartyHallReservationDlg->SetReservationList();
 
-	//		NPartyHallPresentDlg* pPartyHallPresentDlg = (NPartyHallPresentDlg*)((NFeastDlg*)m_pDialog[ NFEAST_DLG ]->GetChildDialog(1));
-	//		//pPartyHallPresentDlg->SetMyInventory();
-	//		pPartyHallPresentDlg->SetPresentItem();
-	//	}
-	//}
 }
 
 // 파티장 예약.			=> 2008. 3. 15

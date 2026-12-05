@@ -142,10 +142,6 @@ void NPostOfficeSendItemDlg::NDlgTabProc( UINT nEvent, int nControlID, CControll
 
 		//if ( !IsCorrectID(personName) )
 		//{
-		//	TCHAR* pText = GetTxtFromMgr(2039);
-		//	SetMainExplain( pText );
-		//	return;
-		//}
 
 		if( m_pMyInventory->m_siSelectedIndex < 0 )
 		{

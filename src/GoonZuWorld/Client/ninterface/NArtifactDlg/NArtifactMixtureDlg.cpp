@@ -375,10 +375,6 @@ void NArtifactMixtureDlg::DrawDialogLast( SI32 ScreenRX, SI32 ScreenRY  )
 			//SI16 cCount = 0;
 
 			// 첫번째 장비슬롯의 경우만 예외로 두고, 다른 슬롯의 경우는 계산한다.
-			//if(CrystalCount == 0 )
-			//	cCount = 1;
-			//else
-			//	cCount = CrystalCount;
 
 			//if( 0 < m_clArtifactItem[cCount].siUnique )
 			if( 0 < m_clArtifactItem[CrystalCount+1].siUnique )

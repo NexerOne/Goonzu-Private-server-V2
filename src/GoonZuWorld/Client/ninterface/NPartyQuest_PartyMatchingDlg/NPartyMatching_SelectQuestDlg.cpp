@@ -189,10 +189,6 @@ void CNSelectQuest_PartyMatching::Create()
 
 
 
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface(BUTTON, NSELECT_QUEST_BASE_DLG_BUTTON_QUEST_11_20, this), NSELECT_QUEST_BASE_DLG_BUTTON_QUEST_11_20, TEXT("button_quest_11_20") );
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface(BUTTON, NSELECT_QUEST_BASE_DLG_BUTTON_QUEST_21_30, this), NSELECT_QUEST_BASE_DLG_BUTTON_QUEST_21_30, TEXT("button_quest_21_30") );
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface(BUTTON, NSELECT_QUEST_BASE_DLG_BUTTON_QUEST_31_40, this), NSELECT_QUEST_BASE_DLG_BUTTON_QUEST_31_40, TEXT("button_quest_31_40") );
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface(BUTTON, NSELECT_QUEST_BASE_DLG_BUTTON_QUEST_41_50, this), NSELECT_QUEST_BASE_DLG_BUTTON_QUEST_41_50, TEXT("button_quest_41_50") );
 
 	// PC¹æ Äù½ºÆ®
 	//

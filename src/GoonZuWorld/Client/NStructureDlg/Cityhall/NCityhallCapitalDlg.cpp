@@ -199,13 +199,6 @@ void NCityhallCapitalDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerO
 //			cltSimpleRank clrank( m_pStrManager->siRankType, m_pStrManager->siVillageUnique);
 //			if( pclCM->CR[1]->pclCI->clCharRank.IsSame(&clrank) == FALSE )
 //			{
-//				TCHAR* pText;
-//				if( m_pStrManager->siRankType == RANKTYPE_CITYHALL ) pText = GetTxtFromMgr(1547);
-//				else pText = GetTxtFromMgr(1440);
-//				SetMainExplain(pText);
-//				return;
-//			}
-//		}
 //
 //
 //		SI32 id = 1;
@@ -221,10 +214,6 @@ void NCityhallCapitalDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerO
 //			SetMainExplain( pText);
 //			pclClient->PushEffect( pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_FAILURE")), 0, 0 );
 //
-//		} else if( totdividend < 100000 ) {
-//			TCHAR* pText = GetTxtFromMgr(1511);
-//			SetMainExplain( pText);
-//			pclClient->PushEffect( pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_FAILURE")), 0, 0 );
 //
 //		} else {
 //
@@ -248,13 +237,6 @@ void NCityhallCapitalDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerO
 //			cltSimpleRank clrank( m_pStrManager->siRankType, m_pStrManager->siVillageUnique);
 //			if( pclCM->CR[1]->pclCI->clCharRank.IsSame(&clrank) == FALSE )
 //			{
-//				TCHAR* pText;
-//				if( m_pStrManager->siRankType == RANKTYPE_CITYHALL ) pText = GetTxtFromMgr(1547);
-//				else pText = GetTxtFromMgr(1440);
-//				SetMainExplain(pText);
-//				return;
-//			}
-//		}
 //
 //		cltMoney clTotalShare;
 //		
@@ -278,27 +260,10 @@ void NCityhallCapitalDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerO
 //			cltSimpleRank clrank( m_pStrManager->siRankType, m_pStrManager->siVillageUnique);
 //			if( pclCM->CR[1]->pclCI->clCharRank.IsSame(&clrank) == FALSE )
 //			{
-//				TCHAR* pText;
-//				if( m_pStrManager->siRankType == RANKTYPE_CITYHALL ) pText = GetTxtFromMgr(1547);
-//				else pText = GetTxtFromMgr(1440);
-//				SetMainExplain(pText);
-//				return;
-//			}
-//		}
 //
 //		int money = _tstoi( GetEditText( EDIT_MONEY ) );
 //
-//		if( money == 0 ) {
-//			TCHAR* pText = GetTxtFromMgr(1512);
-//			SetMainExplain( pText );
-//			return;
-//		} 
 //
-//		if( money > 100000000 ) {
-//			TCHAR* pText = GetTxtFromMgr(1513);
-//			SetMainExplain( pText );
-//			return;
-//		}
 //
 //		cltGameMsgRequest_ProfitToCapitalFund sendMsg( money );
 //

@@ -2409,22 +2409,7 @@ SI32 cltNPersonStatus::GetTotalMinDamage(cltParametaBox* pclPB, cltItem* pclitem
 		//	{
 		//		switch (siHorseunique )
 		//		{
-		//		case HORSEUNIQUE_BROWN:	// 갈색마
-		//		case HORSEUNIQUE_BLACK:// 흑마
-		//		case HORSEUNIQUE_WHITE:// 백마
-		//		case HORSEUNIQUE_RED://적토마
-		//		case HORSEUNIQUE_RUDOLF ://루돌프
-		//		case HORSEUNIQUE_STEEL ://철기마
-		//		case HORSEUNIQUE_BEAST ://구미호
-		//		case HORSEUNIQUE_THOUSAND ://천리마
-		//		case HORSEUNIQUE_ZEBRA ://얼룩마
 		//			{
-		//				percent += 5;
-		//			}
-		//			break;
-		//		}
-		//	}	
-		//}
 	}
 
 	for (SI32 i = 0; i < MAX_HIRED_EVENTNPC_NUM; i++) 
@@ -2613,22 +2598,7 @@ SI32 cltNPersonStatus::GetTotalMaxDamage(cltParametaBox* pclPB, cltItem* pclitem
 	//	{
 	//		switch (siHorseunique )
 	//		{
-	//		case HORSEUNIQUE_BROWN:	// 갈색마
-	//		case HORSEUNIQUE_BLACK:// 흑마
-	//		case HORSEUNIQUE_WHITE:// 백마
-	//		case HORSEUNIQUE_RED://적토마
-	//		case HORSEUNIQUE_RUDOLF ://루돌프
-	//		case HORSEUNIQUE_STEEL ://철기마
-	//		case HORSEUNIQUE_BEAST ://구미호
-	//		case HORSEUNIQUE_THOUSAND ://천리마
-	//		case HORSEUNIQUE_ZEBRA ://얼룩마
 	//			{
-	//				percent += 5;
-	//			}
-	//			break;
-	//		}
-	//	}	
-	//}
 	
 	if ( pclchar->pclCI->clPersonNaming.m_siSelectedLevel > 0 )
 	{

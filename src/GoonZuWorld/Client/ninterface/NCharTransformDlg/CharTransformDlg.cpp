@@ -504,10 +504,6 @@ void CALLBACK CNChartransformDlg::NChartransformDlgProc( UINT nEvent, int nContr
 
 			//if(pclClient->pclCM->CR[1]->siEnemUnique > 0 )
 			//{
-			//	TCHAR* pTitle = GetTxtFromMgr(512);
-			//	TCHAR* pText  = GetTxtFromMgr(9575);
-			//	pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-			//	return;	
 
 			//}
 			cltGameMsgRequest_SetTransForm clinfo(NowTransformkind);
@@ -959,10 +955,6 @@ void CNChartransformDlg::RetMsgBox( bool RetValue, SI16 MsgIndex, BYTE *pData, S
 				//// 전투중에는 변신 할수 없음 
 				//if(pclClient->pclCM->CR[1]->siEnemUnique > 0 )
 				//{
-				//	TCHAR* pTitle = GetTxtFromMgr(512);
-				//	TCHAR* pText  = GetTxtFromMgr(9575);
-				//	pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-				//	return;	
 
 				//}
 

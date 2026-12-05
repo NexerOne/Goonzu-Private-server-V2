@@ -3442,10 +3442,6 @@ public:
 //public:
 //	sPacketHeader		packetHeader;
 //
-//	TCHAR				szServerName[50];
-//	TCHAR				szAccountID[MAX_PLAYER_NAME];
-//	TCHAR				szCharName[MAX_PLAYER_NAME];
-//	SI32				siPersonID;
 //	SI32				siEventType; //GAMEROOM_COUPON_EVENT = 1,
 //
 //	sDBRequest_Log_SetAUCTIONEventCouponInfo(TCHAR* servername, TCHAR* accountid, TCHAR* charname, SI32 personid, SI32 eventtype )
@@ -3461,10 +3457,6 @@ public:
 //		if(accountid)		StringCchCopy(szAccountID, sizeof(szAccountID), accountid);
 //		if(charname)		StringCchCopy(szCharName, sizeof(szCharName), charname);
 //
-//		siPersonID	= personid;
-//		siEventType = eventtype;
-//	}
-//};
 
 // 로그로 옮김
 // KHY - 0906 - 이벤트 진행관련 정보를 DB로 부터 전달 받아 확인한다.

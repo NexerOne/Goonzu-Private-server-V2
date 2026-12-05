@@ -297,19 +297,9 @@ void CALLBACK CNForeignMerchantBuyCashItemDlg::CallBackDialogNForeignMerchantBuy
 
 				//	if ( uiSellItemNum < 1 )
 				//	{
-				//		TCHAR* pText = GetTxtFromMgr(1861);
-				//		TCHAR* pTitle = GetTxtFromMgr(1862);
-				//		MessageBox( NULL, pText, pTitle, MB_OK|MB_TOPMOST );
-				//		break;
-				//	}
 
 				//	if ( uiSellItemNum > 10 )
 				//	{
-				//		TCHAR* pText = GetTxtFromMgr(1863);
-				//		TCHAR* pTitle = GetTxtFromMgr(1864);
-				//		pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pText, pTitle );
-				//		return;
-				//	}
 
 					if ( m_siSelectedIndex < 0 )
 					{

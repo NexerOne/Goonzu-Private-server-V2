@@ -60,10 +60,6 @@ void NMarketUserSellDlg::InitDlg()
 
 	SetControlMap( STATIC_MONEYUNIT, TEXT("statictext_MoneyUnit") );
 	
-//	((CEdit*)m_pControlMap[ EDIT_ITEMPRICE1 ])->SetTextPrintOption( DT_RIGHT | DT_VCENTER | DT_SINGLELINE );
-//	((CEdit*)m_pControlMap[ EDIT_ITEMPRICE2 ])->SetTextPrintOption( DT_RIGHT | DT_VCENTER | DT_SINGLELINE );
-//	((CEdit*)m_pControlMap[ EDIT_ITEMPRICE3 ])->SetTextPrintOption( DT_RIGHT | DT_VCENTER | DT_SINGLELINE );
-//	((CEdit*)m_pControlMap[ EDIT_ITEMPRICE4 ])->SetTextPrintOption( DT_RIGHT | DT_VCENTER | DT_SINGLELINE );
 
 	((CEdit*)m_pControlMap[ EDIT_ITEMPRICE1 ])->ShowScrollBar(false);
 	((CEdit*)m_pControlMap[ EDIT_ITEMPRICE2 ])->ShowScrollBar(false);

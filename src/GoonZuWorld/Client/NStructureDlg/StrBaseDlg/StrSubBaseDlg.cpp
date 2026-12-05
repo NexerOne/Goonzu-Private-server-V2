@@ -129,10 +129,6 @@ void NStrSubBaseDlg::CreateDlg( SI16 id, cltStructureMngBasic *pStrManager, int 
 
 		GreetingMsg();
 
-		//if( m_pStrManager ) {
-		//	m_pStrManager->pStrBaseDlg = this;
-		//	m_pStrManager->Do_WM_INITDIALOG( id );
-		//}
 
 	} else {
 

@@ -23,19 +23,11 @@ extern cltCommonLogic* pclClient;
 
 //CNWennyOldManPerformanceUpgradeItem::CNWennyOldManPerformanceUpgradeItem()
 //{
-//	m_pNWennyPerformanceListview = NULL;	
-//	m_pNWennyPerformanceButton1 = NULL;
-//	m_pNWennyPerformanceButton2 = NULL;
-//}
 //
 //
 //
 //CNWennyOldManPerformanceUpgradeItem::~CNWennyOldManPerformanceUpgradeItem()
 //{	
-//	SAFE_DELETE(m_pNWennyPerformanceListview);
-//	SAFE_DELETE(m_pNWennyPerformanceButton1);
-//	SAFE_DELETE(m_pNWennyPerformanceButton2);	
-//}
 //
 //
 //
@@ -54,22 +46,10 @@ extern cltCommonLogic* pclClient;
 //		m_pNWennyPerformanceButton2 = new CButton(this);
 //
 //		
-//		file2.CreateControl(m_pNWennyPerformanceListview, NWENNYMANCHILD2_LISTVIEW, TEXT("listview_NWennyChild2") );
-//		m_pNWennyPerformanceListview->SetBorder(true);
-//		file2.CreateControl(m_pNWennyPerformanceButton1,NWENNYMANCHILD2_BUTTON1, TEXT("button_NWennyChild11") );
-//		file2.CreateControl(m_pNWennyPerformanceButton2, NWENNYMANCHILD2_BUTTON2, TEXT("button_NWennyChild22") );
-//		LoadPerformanceUpgradeItemData();
-//		Hide();
-//	}
-//}
 //
 //
 //void CNWennyOldManPerformanceUpgradeItem::Show()
 //{
-//	cltClient *pclclient = (cltClient *)pclClient;
-//	CDialogController::Show( true );
-//	m_siVillage = pclclient->pclCM->CR[1]->GetMapIndex() ;
-//}
 //
 //
 //
@@ -122,16 +102,7 @@ extern cltCommonLogic* pclClient;
 //						TCHAR Temp[ 512 ] = TEXT("");
 //						if ( pclClient->pclItemManager->GetExplain( &clDestItem, Temp ) )
 //						{
-//							TCHAR Buffer[ 1024 ] = TEXT("");
-//							TCHAR* pText = GetTxtFromMgr(1906);
-//							StringCchPrintf( Buffer, 1024, pText, Temp );
-//							(((CNWennyOldMan*)pclclient->m_pDialog[ NWENNYMAN_DLG])->m_pNWennyEdit)->SetText(Buffer);
 //
-//						}
-//					}
-//				}
-//				break;
-//			}
 //
 //		}
 //		break;
@@ -198,32 +169,10 @@ extern cltCommonLogic* pclClient;
 //							{
 //							case SCROLLTUNE_ERR_MINDAMAGE:
 //								{
-//									TCHAR* pTitle = GetTxtFromMgr(1907);
-//									TCHAR* pText  = GetTxtFromMgr(1910);
-//								pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText, SCROLL_TUNE_MAX_RATE );
-//								}
-//								break;
-//							case SCROLLTUNE_ERR_MAXDAMAGE:
 //								{
-//									TCHAR* pTitle = GetTxtFromMgr(1907);
-//									TCHAR* pText  = GetTxtFromMgr(1911);
-//									pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText, SCROLL_TUNE_MAX_RATE );
-//								}
-//								break;
-//							case SCROLLTUNE_ERR_AC:
 //								{
-//									TCHAR* pTitle = GetTxtFromMgr(1907);
-//									TCHAR* pText  = GetTxtFromMgr(1912);
-//									pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText, SCROLL_TUNE_MAX_RATE );
-//								}
-//								break;
 //							default:
 //								{
-//									TCHAR* pTitle = GetTxtFromMgr(1907);
-//									TCHAR* pText  = GetTxtFromMgr(1908);
-//									pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText );
-//								}
-//							}
 //							
 //							break;
 //						}
@@ -243,14 +192,6 @@ extern cltCommonLogic* pclClient;
 //							
 //							if ( ScrollName != NULL )
 //							{
-//								TCHAR* pTitle = GetTxtFromMgr(1907);
-//								TCHAR* pText  = GetTxtFromMgr(1913);
-//								TCHAR num[128]= TEXT(" ") ;
-//								StringCchPrintf(num, 128, TEXT("%d"),ScrollNum);
-//								Nsprintf(Nbuffer,pText,TEXT("item"),  ScrollName  ,TEXT("num"), num   ,NULL);
-//								pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle,Nbuffer);
-//								//pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText, ScrollName, ScrollNum );
-//							}
 //							
 //							break;
 //						}
@@ -261,30 +202,14 @@ extern cltCommonLogic* pclClient;
 //							
 //							if ( ScrollName != NULL )
 //							{
-//								TCHAR* pTitle = GetTxtFromMgr(1907);
-//								TCHAR* pText  = GetTxtFromMgr(1913);
-//								TCHAR num[128]= TEXT(" ") ;
-//								StringCchPrintf(num, 128, TEXT("%d"),ScrollNum);
-//								Nsprintf(Nbuffer,pText,TEXT("item"),  ScrollName  ,TEXT("num"), num   ,NULL);
-//								pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle,Nbuffer);
-//								//pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText, ScrollName, ScrollNum );
-//							}
 //							
 //							break;
 //						}
 //						
-//						TCHAR buffer[256] = TEXT("");
-//						TCHAR* pText = GetTxtFromMgr(1914);
-//						TCHAR* pTitle = GetTxtFromMgr(1915);
-//						StringCchPrintf( buffer, 256, pText, ScrollName, ScrollNum );
 //
 //						/*
 //						if (  MessageBox(NULL, buffer, pTitle, MB_ICONQUESTION | MB_YESNO) == IDYES )
 //						{
-//							cltGameMsgRequest_PerformanceUpgradeItem clinfo( m_siVillage, m_siSelectIndex, &m_clUserItem[ m_siSelectIndex ] );
-//							cltMsg clMsg(GAMEMSG_REQUEST_PERFORMANCEUPGRADEITEM, sizeof(clinfo), (BYTE*)&clinfo);
-//							pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
-//						}
 //						*/
 //
 //						stMsgBox MsgBox;
@@ -292,21 +217,9 @@ extern cltCommonLogic* pclClient;
 //						CControllerMgr *pParent = NULL;
 //						pParent = this->GetParentDialog();
 //						
-//						if(pParent == NULL ) return;
-//						MsgBox.Set( pParent, pTitle, buffer, MSGBOX_TYPE_YESNO, 1 );
-//						BYTE TempBuffer[ 128 ];
-//						SI16 Size = sizeof(  m_siSelectIndex )+ sizeof(m_siVillage);
-//						memcpy( TempBuffer, &m_siSelectIndex,sizeof( m_siSelectIndex) );
-//						memcpy(&TempBuffer[sizeof( m_siSelectIndex)],&m_siVillage, sizeof(m_siVillage));
-//						pclclient->SetMsgBox( &MsgBox, TempBuffer, Size );
 //						
 //
 //
-//					}break;
-//				}
-//				//LoadPerformanceUpgradeItemData();
-//		}
-//		break;
 //
 //	case NWENNYMANCHILD2_BUTTON2:
 //		{			
@@ -314,13 +227,6 @@ extern cltCommonLogic* pclClient;
 //				{			
 //				case EVENT_BUTTON_CLICKED:
 //					{		
-//						(pclclient->m_pDialog[NWENNYMAN_DLG])->DeleteDialog();
-//					}
-//					break;
-//				}
-//		}
-//		break;
-//	}	
 //
 //
 //
@@ -342,21 +248,7 @@ extern cltCommonLogic* pclClient;
 //void CNWennyOldManPerformanceUpgradeItem::LoadPerformanceUpgradeItemData()
 //{
 //	   
-//	cltClient *pclclient = (cltClient*)pclClient;
-//	m_pPersonItemInfo =& pclclient->pclCM->CR[1]->pclCI->clCharItem;
-//	SI32 GlobalImageIndex = -1;
-//	SI32 GlobalImageFont = -1;
-//	SI32 StartPos=15;  
-//	SI32 id = 1;
-//	m_siSelectIndex =-1;
-//	m_pNWennyPerformanceListview->DeleteAllItems();
-//	m_pNWennyPerformanceListview->SetStartItemPos( StartPos );
 //	
-//	SI16 Counter = 0;
-//	TCHAR ItemName[128]=TEXT("");
-//	TCHAR buffer[ 256 ] = TEXT("");
-//	cltItem clDestItem;
-//	clDestItem.Init();
 //	
 //	SI32 ScrollUnique;
 //	SI32 ScrollNum;
@@ -386,12 +278,6 @@ extern cltCommonLogic* pclClient;
 //						ListViewItemData.Set( GlobalImageIndex, GlobalImageFont, i - StartPos, m_clUserItem[ i ].siItemNum, ItemName, ToolTipMsg );														
 //						m_pNWennyPerformanceListview->InsertItem( &ListViewItemData );
 //						
-//					}
-//				}
-//			}
-//		}
-//	}//end for	
-//}
 //
 //
 //
@@ -404,10 +290,6 @@ extern cltCommonLogic* pclClient;
 //		
 //	if(IsChangedInvItem())
 //	{
-//		LoadPerformanceUpgradeItemData();
-//	}
-//	//LoadPerformanceUpgradeItemData();
-//}
 //
 //
 //
@@ -425,10 +307,6 @@ extern cltCommonLogic* pclClient;
 //		{
 //			if( src[i] != dst[i] )
 //			{
-//				return true;
-//			}
-//		}//end for
-//	}//large endfor
 //
 //	return false;
 //}
@@ -454,11 +332,4 @@ extern cltCommonLogic* pclClient;
 //				
 //					
 //
-//				cltGameMsgRequest_PerformanceUpgradeItem clinfo( m_siVillage, m_siSelectIndex, &m_clUserItem[ m_siSelectIndex ] );
-//				cltMsg clMsg(GAMEMSG_REQUEST_PERFORMANCEUPGRADEITEM, sizeof(clinfo), (BYTE*)&clinfo);
-//				pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
-//			}
-//		}
-//		break;
-//	}
 //}

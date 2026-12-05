@@ -1237,23 +1237,11 @@ void cltStructureMngBasic::CommonAction(cltTime *pcltime)
 //
 //							if( siChangeDura > 1000 ) siChangeDura = 1000;
 //
-//							sDBRequest_ChangeStrDura sendMsg( i, siRankType, siChangeDura );
-//							pclClient->SendDBMsg(DBSELECT_BASE,  (sPacketHeader *)&sendMsg );
-//						}
-//					}
 //
 //					// 새로운 아이템을 설정한다
 //					{
 //						pclClient->pclItemManager->GetItemForStrRepair( siTotalItemMoney, &siRepairItemUnique, &siRepairItemNum );
 //
-//						sDBRequest_SetStrRepairItem sendMsg( i, siRankType, siRepairItemUnique, siRepairItemNum );
-//						pclClient->SendDBMsg(DBSELECT_BASE,  (sPacketHeader *)&sendMsg );
-//					}
-//				}
-//			}
-//		}
-//	}
-//}
 
 
 

@@ -1974,10 +1974,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ARTIFACT_MIXTURE(sPacketHeader *pPacket)
 	//		cltServer* pclServer = (cltServer*)pclClient;
 	//		pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_ARTIFACT, LOGCOMMAND_INDEX_ARTIFACT_MIXTURE, 
 	//										0, pclchar, NULL, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 
-	//										-1, 0, 0, 0, 0, NULL, NULL);
-	//	}
-	//	return;
-	//}
 	
 	pclchar->pclCI->clCharItem.clItem[pclMsg->m_siEquipItemPos].Set( &pclMsg->m_clEquipItem );
 	
@@ -2057,10 +2053,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ARTIFACT_REMOVE(sPacketHeader *pPacket)
 	//		cltServer* pclServer = (cltServer*)pclClient;
 	//		pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_ARTIFACT, LOGCOMMAND_INDEX_ARTIFACT_REMOVE, 
 	//										0, pclchar, NULL, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 
-	//										-1, 0, 0, 0, 0, NULL, NULL);
-	//	}
-	//	return;
-	//}
 
 	SI32	 ItemPos		  = -1;
 	cltItem* pclCreateCrystal = NULL; 
@@ -2124,10 +2116,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_ARTIFACT_SLOT_CREATE(sPacketHeader *pPacket
 	//		cltServer* pclServer = (cltServer*)pclClient;
 	//		pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_ARTIFACT, LOGCOMMAND_INDEX_ARTIFACT_SLOT_CREATE, 
 	//										0, pclchar, NULL, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 
-	//										-1, 0, 0, 0, 0, NULL, NULL);
-	//	}
-	//	return;
-	//}
 
 	
 

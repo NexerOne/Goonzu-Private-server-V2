@@ -1089,10 +1089,6 @@ void CCharacterDrawing::DrawCharacter(	short ssActionIndex,
 							////풀파츠 일때 
 							//if( siPremiumpartsUnique_Slot1 > 0 && siPremiumpartsUnique_Slot2 > 0 && siPremiumpartsUnique_Slot3 > 0 )
 							//{
-							//	TCHAR szTempEnchantEffectFileName[256];
-							//	ZeroMemory(szTempEnchantEffectFileName, sizeof(szTempEnchantEffectFileName));
-							//	GetPremiumPartsFullEffectFileName(m_strWeapon, siPremiumpartsUnique_Slot1 ,siPremiumpartsUnique_Slot2 ,siPremiumpartsUnique_Slot3 ,g_BaseDataMgr.m_pstAction[m_cCurrentActionIndex].strActionCode, szTempEnchantEffectFileName, 256);
-							//	if (strlen(szTempEnchantEffectFileName) > 0)
 							//	{
 							//		TSpr *pImgEnhantSpr = g_XSPRMgr.PutSprScreenRT( ssActionIndex, szTempEnchantEffectFileName, ssBottomX, ssBottomY, CHARACTER_TILE_WIDTH, CHARACTER_TILE_HEIGHT, m_ssCurrentAnimationIndex );
 							//	}
@@ -1403,10 +1399,6 @@ void CCharacterDrawing::DrawCharacter(	short ssActionIndex,
 							////풀파츠 일때 
 							//if( siPremiumpartsUnique_Slot1 > 0 && siPremiumpartsUnique_Slot2 > 0 && siPremiumpartsUnique_Slot3 > 0 )
 							//{
-							//	TCHAR szTempEnchantEffectFileName[256];
-							//	ZeroMemory(szTempEnchantEffectFileName, sizeof(szTempEnchantEffectFileName));
-							//	GetPremiumPartsFullEffectFileName(m_strWeapon, siPremiumpartsUnique_Slot1 ,siPremiumpartsUnique_Slot2 ,siPremiumpartsUnique_Slot3 ,g_BaseDataMgr.m_pstAction[m_cCurrentActionIndex].strActionCode, szTempEnchantEffectFileName, 256);
-							//	if (strlen(szTempEnchantEffectFileName) > 0)
 							//	{
 							//		TSpr *pImgEnhantSpr = g_XSPRMgr.PutSprScreenT( ssActionIndex, szTempEnchantEffectFileName, ssBottomX, ssBottomY, CHARACTER_TILE_WIDTH, CHARACTER_TILE_HEIGHT, m_ssCurrentAnimationIndex );
 							//	}
@@ -2435,10 +2427,6 @@ void CCharacterDrawing::GetPremiumPartsEffectFileName_Motor(TCHAR* pszWeaponCode
 	ZeroMemory(szTempEffectCode, sizeof(szTempEffectCode));
 
 	// 유니크에 따라서 .나머지 이팩트이름을 정한다.고삐 고글 등자 헤드라이트, 불꽃휠 안테나 
-	//if      ( siPremiumpartsUnique == ITEMUNIQUE(13640) )	{	strncpy(szTempEffectCode, "GGLE", sizeof(szTempEffectCode));	}	// 고글
-	//else if ( siPremiumpartsUnique == ITEMUNIQUE(13639) )	{	strncpy(szTempEffectCode, "REIN", sizeof(szTempEffectCode));	}	// 고삐
-	//else if ( siPremiumpartsUnique == ITEMUNIQUE(13638) )	{	strncpy(szTempEffectCode, "STIR", sizeof(szTempEffectCode));	}	// 등자
-	//else 
 	if ( siPremiumpartsUnique == ITEMUNIQUE(13635) )	{	strncpy(szTempEffectCode, "HEAD", sizeof(szTempEffectCode));	}	// 헤드라이트
 	else if ( siPremiumpartsUnique == ITEMUNIQUE(13636) )	{	strncpy(szTempEffectCode, "WHEL", sizeof(szTempEffectCode));	}	// 불꽃휠
 	else if ( siPremiumpartsUnique == ITEMUNIQUE(13637) )	{	strncpy(szTempEffectCode, "ANTE", sizeof(szTempEffectCode));	}	// 안테나

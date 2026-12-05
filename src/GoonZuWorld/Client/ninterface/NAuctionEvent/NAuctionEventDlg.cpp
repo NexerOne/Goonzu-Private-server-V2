@@ -120,13 +120,3 @@ void CNAuctionEventDlg::SetCoupon( SI32 siCoupon )
 //
 //	switch(siCoupon)
 //	{
-//	case AUCTION_EVENT_COUPON_1000WON:		textstaticcongra->SetSetFontIndex( 4 );		break;
-//	case AUCTION_EVENT_COUPON_3000WON:		textstaticcongra->SetFontIndex( 9 );		break;
-//	case AUCTION_EVENT_COUPON_5000WON:		textstaticcongra->SetFontIndex( 6 );		break;
-//	case AUCTION_EVENT_COUPON_50POINT:		textstaticcongra->SetFontIndex( 0 );		break;
-//	case AUCTION_EVENT_COUPON_100POINT:		textstaticcongra->SetFontIndex( 1 );		break;
-//	case AUCTION_EVENT_COUPON_500POINT:		textstaticcongra->SetFontIndex( 2 );		break;
-//	default:																			break;
-//	}
-//	pImageStatic_Coupon->Show( true );
-//}

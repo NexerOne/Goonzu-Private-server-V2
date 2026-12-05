@@ -832,26 +832,7 @@ void cltParametaBox::SetPhysicalAttackDemage(cltCharCommon* pclchar, cltItem* pc
 	//				SI32 siHorseunique = pclHorse->siHorseUnique	;
 	//				switch (siHorseunique )
 	//				{
-	//				case HORSEUNIQUE_BROWN:	// 갈색마
-	//				case HORSEUNIQUE_BLACK:// 흑마
-	//				case HORSEUNIQUE_WHITE:// 백마
-	//				case HORSEUNIQUE_RED://적토마
-	//				case HORSEUNIQUE_RUDOLF ://루돌프
-	//				case HORSEUNIQUE_STEEL ://철기마
-	//				case HORSEUNIQUE_BEAST ://구미호
-	//				case HORSEUNIQUE_THOUSAND ://천리마
-	//				case HORSEUNIQUE_ZEBRA ://얼룩마
 	//					{
-	//						CrysTalMinPer += 5 ;
-	//						CrysTalMaxPer += 5 ;
-	//					}
-	//					break;
-	//				}
-	//			}
-	//		}
-	//	}
-	//}
-	//else if(gamemode == GAMEMODE_CLIENT)
 	//{
 	//	if ( pclchar && pclchar->GetID() == 1 )
 	//	{
@@ -864,23 +845,7 @@ void cltParametaBox::SetPhysicalAttackDemage(cltCharCommon* pclchar, cltItem* pc
 	//				SI32 siHorseunique = pclHorse->siHorseUnique	;
 	//				switch (siHorseunique )
 	//				{
-	//				case HORSEUNIQUE_BROWN:	// 갈색마
-	//				case HORSEUNIQUE_BLACK:// 흑마
-	//				case HORSEUNIQUE_WHITE:// 백마
-	//				case HORSEUNIQUE_RED://적토마
-	//				case HORSEUNIQUE_RUDOLF ://루돌프
-	//				case HORSEUNIQUE_STEEL ://철기마
-	//				case HORSEUNIQUE_BEAST ://구미호
-	//				case HORSEUNIQUE_THOUSAND ://천리마
-	//				case HORSEUNIQUE_ZEBRA ://얼룩마
 	//					{
-	//						CrysTalMinPer += 5 ;
-	//						CrysTalMaxPer += 5 ;
-	//					}
-	//					break;
-	//				}
-	//			}
-	//		}
 	//		
 	//	}		
 	//}
@@ -6106,26 +6071,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 		//				SI32 siHorseUnique = pclHorse->siHorseUnique ;
 		//				switch (siHorseUnique )
 		//				{
-		//				case HORSEUNIQUE_BROWN:	// 갈색마
-		//				case HORSEUNIQUE_BLACK:// 흑마
-		//				case HORSEUNIQUE_WHITE:// 백마
-		//				case HORSEUNIQUE_RED://적토마
-		//				case HORSEUNIQUE_RUDOLF ://루돌프
-		//				case HORSEUNIQUE_STEEL ://철기마
-		//				case HORSEUNIQUE_BEAST ://구미호
-		//				case HORSEUNIQUE_THOUSAND ://천리마
-		//				case HORSEUNIQUE_ZEBRA ://얼룩마
 		//					{
-		//						TotalMinDamage = TotalMinDamage + TotalMinDamage * 5 / 100 ;
-		//						TotalMaxDamage = TotalMaxDamage + TotalMaxDamage * 5 / 100 ;
-		//					}
-		//				}
-		//			}
 		//			
-		//		}
-		//	}
-		//}
-		//else if(gamemode == GAMEMODE_CLIENT)
 		//{
 		//	if ( pclchar && pclchar->GetID() == 1 )
 		//	{
@@ -6141,25 +6088,8 @@ BOOL cltParametaBox::Action(cltCharCommon* pclchar, SI32 personid, SI32 activewe
 		//				SI32 siHorseUnique = pclHorse->siHorseUnique ;
 		//				switch (siHorseUnique )
 		//				{
-		//				case HORSEUNIQUE_BROWN:	// 갈색마
-		//				case HORSEUNIQUE_BLACK:// 흑마
-		//				case HORSEUNIQUE_WHITE:// 백마
-		//				case HORSEUNIQUE_RED://적토마
-		//				case HORSEUNIQUE_RUDOLF ://루돌프
-		//				case HORSEUNIQUE_STEEL ://철기마
-		//				case HORSEUNIQUE_BEAST ://구미호
-		//				case HORSEUNIQUE_THOUSAND ://천리마
-		//				case HORSEUNIQUE_ZEBRA ://얼룩마
 		//					{
-		//						TotalMinDamage = TotalMinDamage + TotalMinDamage * 5 / 100 ;
-		//						TotalMaxDamage = TotalMaxDamage + TotalMaxDamage * 5 / 100 ;
-		//					}
-		//				}
 
-		//			}
-		//		}
-		//	}		
-		//}		
 		// 버프에 의한 공격력 상승
 		if( gamemode == GAMEMODE_SERVER )
 		{

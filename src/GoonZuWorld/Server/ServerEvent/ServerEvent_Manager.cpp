@@ -122,11 +122,6 @@ void CNServerEvent_Manager::InstanceMapClearReward(void)
 		if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 		{
 			// [로그추가 : 황진성 2008. 7. 7] 서버 이벤트
-			// param1 = 인던 1번 단계 수.
-			// param2 = 인던 2번 단계 수.
-			// param3 = 인던 3번 단계 수.
-			// param4 = 인던 4번 단계 수.
-			// param5 = 아이템 유니크.
 			cltServer * pclServer = (cltServer*)pclClient;
 			pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_SERVER_EVENT, LOGCOMMAND_INDEX_SERVER_EVENT_DAILY_BONUS_ITEM, 
 											0, NULL, NULL, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 
@@ -277,11 +272,6 @@ void CNServerEvent_Manager::SendDBMsgServerDailyScoreAdd(void)
 	if(pclClient->IsWhereServiceArea(ConstSwitch_NewLog)) 
 	{
 		// [로그추가 : 황진성 2007. 10. 9] // 마을 이벤트 성공.
-		// param1 = 인던 1번 단계 수.
-		// param2 = 인던 2번 단계 수.
-		// param3 = 인던 3번 단계 수.
-		// param4 = 인던 4번 단계 수.
-		// param5 = 하루 서버 점수에 추가 점수.
 		cltServer * pclServer = (cltServer*)pclClient;
 		pclServer->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_SERVER_EVENT, LOGCOMMAND_INDEX_SERVER_EVENT_DAILY_SCORE, 
 										0, NULL, NULL, 0, 0, 0, NULL, 0, 0, 0, 0, 0, 0, 

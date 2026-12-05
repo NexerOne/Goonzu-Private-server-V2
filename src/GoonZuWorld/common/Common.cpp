@@ -743,10 +743,6 @@ void cltFee::Set(cltFee* pclfee,SI32 value)
 
 //	if ( value == 1000 )
 //	{
-//		if( siFeeRate < 10 )
-//			siFeeRate = 10;
-//	}
-//	else if ( value == 100 )
 //	{
 		if( siFeeRate < 1 )
 			siFeeRate = 1;
@@ -1157,25 +1153,10 @@ void cltCharChangeStatusInfo::Set(cltCharChangeStatusInfo *pclInfo)
 //====================================
 cltCharAddStatusInfo::cltCharAddStatusInfo ()
 {
-	//siIdentity			= 0;
-	//siHome				= 0;
-	//siCapa				= 0;
-	//siChildCharUnique	= 0;
-	//siParentCharUnique	= 0;
-	//siParentPersonID	= 0;
-	//siSummonIndex		= 0;
 };
 
 //cltCharAddStatusInfo::cltCharAddStatusInfo (SI08 identity, SI16 home, SI16 capa, SI32 childunique, SI32 parentunique, SI32 parentperson, SI16 summonindex)
 //{
-//siIdentity			= identity;
-//siHome				= home;
-//siCapa				= capa;
-//siChildCharUnique	= childunique;
-//siParentCharUnique	= parentunique;
-//siParentPersonID	= parentperson;
-//siSummonIndex		= summonindex;
-//};
 
 
 void cltCharAddStatusInfo::Init()
@@ -1183,24 +1164,10 @@ void cltCharAddStatusInfo::Init()
 #ifdef _SAFE_MEMORY
 	siReserved.ZeroMem();
 #endif
-	//siIdentity			= 0;
-	//siHome				= 0;
-	//siCapa				= 0;
-	//siChildCharUnique	= 0;
-	//siParentCharUnique	= 0;
-	//siParentPersonID	= 0;
-	//siSummonIndex		= 0;
 };
 
 void cltCharAddStatusInfo::Set(cltCharAddStatusInfo *pclInfo)
 {
-	//siIdentity			= pclInfo->siIdentity;
-	//siHome				= pclInfo->siHome;
-	//siCapa				= pclInfo->siCapa;
-	//siChildCharUnique	= pclInfo->siChildCharUnique;	
-	//siParentCharUnique	= pclInfo->siParentCharUnique;
-	//siParentPersonID	= pclInfo->siParentPersonID;	
-	//siSummonIndex		= pclInfo->siSummonIndex;
 
 }
 

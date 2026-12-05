@@ -1096,10 +1096,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 //			if ( pclCI->clCharSkill.GetTotalSkillLevel(siSkillType[uiCount], 0, 0, pclCI->clCharItem.clItem) >= pclcond->siPara1 )
 //#endif
 //			{
-//				return true;
-//			}
-//		}
-//	}
     
 	// 가방칸 2칸중에 한칸이라도 가방이 장창되어 있는가?
 	if (pclcond->siFlag == QUEST_CLEAR_COND_EQUIPBAG)
@@ -1431,10 +1427,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 	//		// para1 갯수 이상이면.
 	//		if ( pclCI->clQuestInfo.clUnit[questtype].siQuestPara1 >= pclcond->siPara2 )
 	//		{
-	//			return true;
-	//		}
-	//	}
-	//}
 //		//192 para1레벨까지 스킬올리기
 //	if ( pclcond->siFlag == QUEST_CLEAR_COND_UPSKILL )
 //	{
@@ -1489,11 +1481,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 //				if ( pclCI->clCharSkill.GetTotalSkillLevel(siSkillType[uiCount], 0, 0, pclCI->clCharItem.clItem) >= pclcond->siPara1 )
 //#endif
 //				{
-//					return true;
-//				}
-//			}
-//		}
-//	}
 	////193 데일리 퀘스트 2,3 을 para1만큼 클리어
 	//if ( pclcond->siFlag == QUEST_CLEAR_COND_DAILY23SUCCES )
 	//{
@@ -1503,10 +1490,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 	//		// para1 갯수 이상이면.
 	//		if ( pclCI->clQuestInfo.clUnit[questtype].siQuestPara1 >= pclcond->siPara1 )
 	//		{
-	//			return true;
-	//		}
-	//	}
-	//}
 	////193 변신 싱크로 para1 만큼 달성
 	//if ( pclcond->siFlag == QUEST_CLEAR_COND_CHANGELING )
 	//{
@@ -1517,10 +1500,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 	//		
 	//		if ( sisync >= pclcond->siPara1 )
 	//		{
-	//			return true;
-	//		}
-	//	}		
-	//}
 	////194 마법/물리 공격력을 para1만큼 달성 -> QUEST_CLEAR_COND_CHECKSTATUS이걸로 대체 .
 	//if ( pclcond->siFlag == QUEST_CLEAR_COND_ATTACKPOINT )
 	//{
@@ -1535,10 +1514,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 	//		// para1 갯수 이상이면.
 	//		if ( pclCI->clQuestInfo.clUnit[questtype].siQuestPara1 >= pclcond->siPara1 )
 	//		{
-	//			return true;
-	//		}
-	//	}
-	//}
 	////196 마을 이벤트 PARA1 회 이상 참여
 	//if ( pclcond->siFlag == QUEST_CLEAR_COND_VILLAGEEVENT )
 	//{
@@ -1548,10 +1523,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 	//		// para1 갯수 이상이면.
 	//		if ( pclCI->clQuestInfo.clUnit[questtype].siQuestPara1 >= pclcond->siPara1 )
 	//		{
-	//			return true;
-	//		}
-	//	}
-	//}
 	////197 pvp 참여 para1 회 이상 참여
 	//if (pclcond->siFlag == QUEST_CLEAR_COND_PVP_PLAYING )
 	//{
@@ -1561,10 +1532,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 	//		// para1 갯수 이상이면.
 	//		if ( pclCI->clQuestInfo.clUnit[questtype].siQuestPara1 >= pclcond->siPara1 )
 	//		{
-	//			return true;
-	//		}
-	//	}
-	//}
 	////198 도우미 시스템 이용답변 para1개 이상
 	//if (pclcond->siFlag == QUEST_CLEAR_COND_HELPERSERVICE )
 	//{
@@ -1574,10 +1541,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 	//		// para1 갯수 이상이면.
 	//		if ( pclCI->clQuestInfo.clUnit[questtype].siQuestPara1 >= pclcond->siPara1 )
 	//		{
-	//			return true;
-	//		}
-	//	}
-	//}
 	////199 보스 몬스터 10마리 잡기.
 	//if (pclcond->siFlag == QUEST_CLEAR_COND_KILLBOSS )
 	//{
@@ -1587,10 +1550,6 @@ bool cltCharCommon::IsClearCondition(SI32 questtype, cltQuestClearConditionInfo*
 	//		// para1 갯수 이상이면.
 	//		if ( pclCI->clQuestInfo.clUnit[questtype].siQuestPara1 >= pclcond->siPara1 )
 	//		{
-	//			return true;
-	//		}
-	//	}
-	//}
 	return false;
 }
 

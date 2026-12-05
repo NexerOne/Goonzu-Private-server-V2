@@ -21,10 +21,6 @@ extern cltCommonLogic* pclClient;
 
 //CNWennyOldManUpgradeItem::CNWennyOldManUpgradeItem()
 //{
-//	m_pNWennyUpgradeListview = NULL;	
-//	m_pNWennyUpgradeButton1 = NULL;
-//	m_pNWennyUpgradeButton2 = NULL;
-//}
 //
 //CNWennyOldManUpgradeItem::~CNWennyOldManUpgradeItem()
 //{	
@@ -46,40 +42,18 @@ extern cltCommonLogic* pclClient;
 //		m_pNWennyUpgradeButton2 = new CButton(this);
 //
 //
-//		file.CreateControl( m_pNWennyUpgradeListview,NWENNYMANCHILD1_LISTVIEW, TEXT("listview_NWennyChild1") );
-//		m_pNWennyUpgradeListview->SetBorder(true);
-//		file.CreateControl(m_pNWennyUpgradeButton1, NWENNYMANCHILD1_BUTTON1, TEXT("button_NWennyChild1") );
-//		file.CreateControl(m_pNWennyUpgradeButton2, NWENNYMANCHILD1_BUTTON2, TEXT("button_NWennyChild2") );
-//		LoadUpgradeItemData();
-//		Hide();
 //	
 //}
 //void CNWennyOldManUpgradeItem::Show()
 //{
-//	cltClient *pclclient = (cltClient*)pclClient;
-//	CDialogController::Show( true );
-//	m_siVillage = pclclient->pclCM->CR[1]->GetMapIndex() ;
-//	SetTimerOnOff( true );
-//	SetActionTimer( 200);
-//}
 //
 //void CNWennyOldManUpgradeItem::Hide()
 //{
-//	CDialogController::Show( false );
-//	SetTimerOnOff( true );
-//	SetActionTimer( 200);
-//	//SetTimerOnOff( false );
-//}
 //
 //
 //void CALLBACK CNWennyOldManUpgradeItem::StaticNWennyOldManUpgradeItemProc(CControllerMgr *pControllerMgr, UINT nEvent, int nControlID, CControllerObj *pControl)
 //{
 //	
-//	CNWennyOldManUpgradeItem *pThis = (CNWennyOldManUpgradeItem*)pControllerMgr;
-//	pThis->NWennyOldManUpgradeItemProc( nEvent, nControlID, pControl );
-//	//cltClient *pclclient = (cltClient*)pclClient;
-//	//return pclclient->m_pNWennyOldMan->NWennyOldManUpgradeItemProc( hDlg, iMsg, wParam, lParam );
-//}
 //
 //void CALLBACK CNWennyOldManUpgradeItem::NWennyOldManUpgradeItemProc(UINT nEvent, int nControlID, CControllerObj* pControl )
 //{
@@ -96,10 +70,6 @@ extern cltCommonLogic* pclClient;
 //			{
 //			case EVENT_LISTVIEW_LBUTTONDOWN:
 //				{
-//                    m_siSelectIndex = m_pNWennyUpgradeListview->GetSelectedItemIndex();
-//				}
-//				break;
-//			}
 //
 //		
 //
@@ -147,13 +117,6 @@ extern cltCommonLogic* pclClient;
 //						CControllerMgr *pParent = NULL;
 //						pParent = this->GetParentDialog();
 //						
-//						if(pParent == NULL ) return;
-//						MsgBox.Set( pParent, pTitle, pText, MSGBOX_TYPE_YESNO, 0 );
-//						BYTE TempBuffer[ 128 ];
-//						SI16 Size = sizeof(  m_siSelectIndex )+ sizeof(m_siVillage);
-//						memcpy( TempBuffer, &m_siSelectIndex,sizeof( m_siSelectIndex) );
-//						memcpy(&TempBuffer[sizeof( m_siSelectIndex)],&m_siVillage, sizeof(m_siVillage));
-//						pclclient->SetMsgBox( &MsgBox, TempBuffer, Size );
 //							
 //					
 //
@@ -169,10 +132,6 @@ extern cltCommonLogic* pclClient;
 //						*/
 //
 //
-//					}break;
-//				}
-//				//LoadUpgradeItemData();		
-//				//Show();
 //               			
 //		}
 //		break;
@@ -183,13 +142,6 @@ extern cltCommonLogic* pclClient;
 //				{			
 //				case EVENT_BUTTON_CLICKED:
 //					{		
-//						(pclclient->m_pDialog[NWENNYMAN_DLG])->DeleteDialog();
-//					}
-//					break;
-//				}
-//		}
-//		break;
-//	}
 //
 //
 //	
@@ -249,18 +201,7 @@ extern cltCommonLogic* pclClient;
 //void CNWennyOldManUpgradeItem::LoadUpgradeItemData()
 //{
 //
-//    cltClient *pclclient = (cltClient*)pclClient;
-//	m_pPersonItemInfo =& pclclient->pclCM->CR[1]->pclCI->clCharItem;
-//	SI32 GlobalImageIndex = -1;
-//	SI32 GlobalImageFont = -1;
-//	m_siSelectIndex =-1;
 //	SI32 StartPos=15;   //장착하고 있는 장비 제외하고 말, 사람, 가방에 있는 아이템만 출력 ^^* by tae yang
-//	SI32 id = 1;
-//	m_pNWennyUpgradeListview->DeleteAllItems();
-//	m_pNWennyUpgradeListview->SetStartItemPos( StartPos );	
-//	SI16 Counter = 0;
-//	TCHAR ItemName[128]=TEXT("");
-//	TCHAR buffer[ 256 ] = TEXT("");
 //
 //      
 //
@@ -289,11 +230,6 @@ extern cltCommonLogic* pclClient;
 //							ListViewItemData.Set( GlobalImageIndex, GlobalImageFont, i - StartPos, m_clUserItem[ i ].siItemNum, ItemName, ToolTipMsg );														
 //							m_pNWennyUpgradeListview->InsertItem( &ListViewItemData );
 //							
-//						}
-//					}
-//				}
-//			}
-//		}//end for		
 //
 //	return;
 //}
@@ -314,10 +250,6 @@ extern cltCommonLogic* pclClient;
 //		{
 //			if( src[i] != dst[i] )
 //			{
-//				return true;
-//			}
-//		}
-//	}
 //
 //	return false;
 //}
@@ -339,12 +271,5 @@ extern cltCommonLogic* pclClient;
 //				//SI32 *m_siSelectIndex= (SI32 *)pData;
 //				//SI32 *m_siVillage = (SI32 *)&pData[4];
 //
-//				cltGameMsgRequest_UpgradeItem clinfo( m_siSelectIndex, m_siVillage );
-//				cltMsg clMsg(GAMEMSG_REQUEST_UPGRADEITEM, sizeof(clinfo), (BYTE*)&clinfo);
-//				pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
-//			}
-//		}
-//		break;
-//	}
 //
 //}

@@ -2133,12 +2133,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_DONATEMEMBERLIST( sPacketHeader *pPacket )
 //			break;
 //		default:
 //			{
-//				pclStrInfo->clCityhallStrInfo.usCurStatus = pclMsg->usPrevStatus;
-//			}
-//			break;
-//		}
-//	}
-//	else
 //	{
 //		pclStrInfo->clCityhallStrInfo.usCurStatus = pclMsg->usPrevStatus;
 //	}
@@ -2221,11 +2215,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_EVENT_INSERTMATERIAL( sPacketHeader *pPacke
 
 			//for(i=0; i<MAX_MATERIAL_NUMBER; i++)
 			//{
-			//	clinfo[i].siItemUnique	= pEventStruct->clMaterial[i].siUnique;
-			//	clinfo[i].siNeedNum		= pEventStruct->clMaterial[i].siNeedNum;
-			//	clinfo[i].siUseItemNum	= 0;
-			//	clinfo[i].siStgPos		= -1;
-			//}
 
 			//sDBRequest_Event_InsertMaterial clMsg2( id, pclchar->pclCI->GetPersonID(), pclMsg->m_siVillageUnique , pclMsg->m_siConstructType, clinfo );
 			//pclGameDBProcess->SendMsg( (sPacketHeader *)&clMsg2);

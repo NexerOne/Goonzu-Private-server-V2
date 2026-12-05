@@ -126,10 +126,6 @@ TCHAR* cltIPToCountryMgr::GetCountryCode_two(TCHAR* ipaddr)
 
 TCHAR* cltIPToCountryMgr::GetCountryCode_name(TCHAR* ipaddr)
 {
-	//cltIPToCountryMember *ptr = GetCountryCode_Common(ipaddr);
-	//if (ptr)
-	//	return ptr->szCountryCode_name;
-	//else
 	return NULL;
 }
 

@@ -3659,11 +3659,6 @@ BOOL cltServer::OperateGameMasterOrder(TCHAR* pstring, SI32 serverid)
 	//		questInfo.clQuestClearConditionInfo.siPara1;
 	//		questInfo.clQuestClearConditionInfo.siPara2;
 	//		
-	//		bool b = true;
-	//		sDBRequest_SetSpecialQuestInfo clMsg(pclchar->pclCI->GetPersonID(), &(pclchar->pclCI->clQuestInfo.clSpecialQuestInfo), &b);
-	//		SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
-	//	}
-	//}
 	
 	//----------------------------------------------------------------------------------------------
 	// else if 가 너무 많아 컴파일러 오류가 발생하여 한번 나눠 줌

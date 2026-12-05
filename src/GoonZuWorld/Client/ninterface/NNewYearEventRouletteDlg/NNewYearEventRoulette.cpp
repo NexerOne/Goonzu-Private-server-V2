@@ -179,10 +179,6 @@ void CNNewYearEventRoulette::Create()
 			//	// 룰렛을 돌리고 있는 마을과 가입된 마을이 같다면, 0.7배 가격
 			//	if( pclchar->GetMapIndex() == pclchar->pclCI->clBI.siHomeVillage)
 			//	{
-			//		m_siNeedPrice *= 0.7;
-			//	}
-			//}
-			//else
 			//{
 			//	// 마을에 가입조차 되어있지 않으면 1.5배 가격
 			//	m_siNeedPrice *= 1.5;
@@ -402,22 +398,8 @@ void CALLBACK CNNewYearEventRoulette::CallBackDialogNNewYearEventRoulette( UINT 
 			//	// 룰렛을 돌리고 있는 마을과 가입된 마을이 같다면, 0.7배 가격
 			//	if( pclchar->GetMapIndex() == pclchar->pclCI->clBI.siHomeVillage)
 			//	{
-			//		kText = GetTxtFromMgr(8871);
-			//		g_JYLibFunction.SetNumUnit(m_siNeedPrice, szBuf, sizeof(szBuf));
-			//		kText.Replace("#transmoney#", szBuf);
-			//		m_siNeedPrice *= 0.7;
-			//		g_JYLibFunction.SetNumUnit(m_siNeedPrice, szBuf, sizeof(szBuf));
-			//		kText.Replace("#distransmoney#", szBuf);
-			//	}
-			//}
-			//else
 			//{
 			//	// 마을에 가입조차 되어있지 않으면 1.5배 가격
-			//	m_siNeedPrice *= 1.5;
-			//	kText = GetTxtFromMgr(8870);
-			//	g_JYLibFunction.SetNumUnit(m_siNeedPrice, szBuf, sizeof(szBuf));
-			//	kText.Replace("#transmoney#", szBuf);
-			//}
 
 			// 소지금 확인
 			if( m_siNeedPrice <= 0 || pclchar->pclCI->clIP.GetMoney() < m_siNeedPrice )
@@ -490,11 +472,6 @@ void CNNewYearEventRoulette::Action()
 			m_siCurIndex = m_siCurIndex % m_siDivinationCount;
 			m_siStartY = 0;
 
-			//			if(m_siCurCount == m_siTotalCount - 40)			m_siSpeed = 20;
-			//			else if(m_siCurCount == m_siTotalCount - 15)	m_siSpeed = 10;
-			//			else if(m_siCurCount == m_siTotalCount - 7)		m_siSpeed = 8;
-			//			else if(m_siCurCount == m_siTotalCount - 3)		m_siSpeed = 5;
-			//			else if(m_siCurCount ==  m_siTotalCount - 1)	m_siSpeed = 2;
 
 			pclClient->PushEffect(pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_STATUE_BUFF")), 0, 0);
 		}

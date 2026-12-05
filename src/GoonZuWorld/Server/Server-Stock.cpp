@@ -382,10 +382,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_BIDSTOCK(cltMsg* pclMsg, SI32 id)
 	//	{
 	//		if( pclInfo->clPrice.itMoney < pclStockManager->clStockBidderManager[ pclInfo->siVillageUnique ].clStockBidder[0].siPrice * 1.1 )
 	//		{
-	//			SendServerResponseMsg(RANKTYPE_STOCK, SRVAL_STOCK_FAIL_BIDDING_WRONGVALUE10,  0, 0, pclCM->CR[id]->GetCharUnique());
-	//			return;
-	//		}
-	//	}
 
 
 

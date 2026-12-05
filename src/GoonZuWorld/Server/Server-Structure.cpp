@@ -244,10 +244,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_PAYDIVIDEND(cltMsg *pclMsg, SI32 id )
 
 	//	if( pclTime->clDate.IsLaterMonthThan( pclDate ) == FALSE ) {
 	//		
-	//		SendServerResponseMsg(RANKTYPE_CITYHALL, SRVAL_DIVIDEND_FAIL_DATEERROR,  0, 0, pclCM->CR[id]->GetCharUnique());
-	//		return;
-	//	}
-	//}
 
 	//// 대행수 급여 
 	//SI32 siChiefPay = (SI32)(pclInfo->clTotalDividend.itMoney * 0.05);

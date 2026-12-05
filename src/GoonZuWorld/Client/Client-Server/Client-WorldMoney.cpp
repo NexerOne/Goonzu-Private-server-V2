@@ -238,16 +238,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_TRADESERVER_SET_BUYORDER(cltMsg* pclMsg, 
 		//{
 		//	if ( pclCM->CR[1]->pclCI->clWorldOrder.siUnique == 0 )
 		//	{
-		//		pclCM->CR[1]->pclCI->clWorldOrder.siUnique = pclinfo->clOrder.clitem.siUnique ;
-		//		pclCM->CR[1]->pclCI->clWorldOrder.siIndex = pclinfo->clOrder.siIndex ;
-		//		pclCM->CR[1]->pclCI->clWorldOrder.siItemNum = pclinfo->clOrder.clitem.siItemNum ;
-		//		pclCM->CR[1]->pclCI->clWorldOrder.siPower = pclinfo->clOrder.clitem.siPower ;
-		//		pclCM->CR[1]->pclCI->clWorldOrder.siPrice = pclinfo->clOrder.clitem.siPrice ;
-		//		pclCM->CR[1]->pclCI->clWorldOrder.siRank = pclinfo->clOrder.clitem.siRank ;
-		//		pclCM->CR[1]->pclCI->clWorldOrder.siRareType = pclinfo->clOrder.clitem.siRareType ;
-		//		pclCM->CR[1]->pclCI->clWorldOrder.siType = pclinfo->clOrder.clitem.siType ;
-		//	}
-		//}
 
 		const TCHAR* name = pclItemManager->GetName(pclinfo->clLeftItem.siUnique);
 		if ( name )

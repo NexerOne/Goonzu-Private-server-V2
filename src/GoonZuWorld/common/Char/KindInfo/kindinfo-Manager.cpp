@@ -262,10 +262,6 @@ cltKindInfoSet::cltKindInfoSet()
 	//pclClient->pclHashTableString->Insert(TEXT("MAPINDEX_BATTLESEA"), MAPINDEX_BATTLESEA);
 	//pclClient->pclHashTableString->Insert(TEXT("MAPINDEX_DOCKDO	"), MAPINDEX_DOCKDO	);
 	pclClient->pclHashTableString->Insert(TEXT("MAPINDEX_MASTERWORLD"), MAPINDEX_MASTERWORLD);
-	//pclClient->pclHashTableString->Insert(TEXT("MAPINDEX_DAEMADOGATE"), MAPINDEX_DAEMADOGATE);
-	//pclClient->pclHashTableString->Insert(TEXT("MAPINDEX_DAEMADO"), MAPINDEX_DAEMADO);
-	//pclClient->pclHashTableString->Insert(TEXT("MAPINDEX_CHINABORDER"), MAPINDEX_CHINABORDER);
-	//pclClient->pclHashTableString->Insert(TEXT("MAPINDEX_BEGINNER2"), MAPINDEX_BEGINNER2);
 
 	// Sound 해쉬테이블에 등록
 	// Tys
@@ -1134,10 +1130,6 @@ void cltKindInfoSet::GetCharAttackInfo( SI32 siKind, TCHAR *pBuffer, SI16 txtSiz
 	SI32 windA = pclKI[siKind]->pclCharElemental.GetWindA();
 	SI32 landA = pclKI[siKind]->pclCharElemental.GetLandA();
 	SI32 waterA = pclKI[siKind]->pclCharElemental.GetWaterA();
-	//SI32 fire = pclKI[siKind]->pclCharElemental.GetFire();
-	//SI32 wind = pclKI[siKind]->pclCharElemental.GetWind();
-	//SI32 land = pclKI[siKind]->pclCharElemental.GetLand();
-	//SI32 water = pclKI[siKind]->pclCharElemental.GetWater();
 
 	TCHAR* attBuffer;
 
