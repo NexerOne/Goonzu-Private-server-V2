@@ -1,4 +1,4 @@
-#include "../Client/NInterface/NItemInfoDlg/ItemInfoDlg.h"
+﻿#include "../Client/NInterface/NItemInfoDlg/ItemInfoDlg.h"
 
 #include "../Client/InterfaceMgr/Interface/Static.h"
 #include "../Client/InterfaceMgr/Interface/Edit.h"
@@ -22,7 +22,6 @@
 #include "..\..\Resource.h"
 #include "Msg\MsgType-Quest.h"
 #include "../Client/Interface/SearchDetailDlg/SearchDetailDlg.h"
-//#include "../Client/Interface/MonsterInfoDlg//MonsterInfoDlg.h"
 #include "../Client/Interface/SoundOnOffDlg/SoundOnOffDlg.h"
 #include "../Client/NInterface/NMonsterInfoDlg/NMonsterInfoDlg.h"
 

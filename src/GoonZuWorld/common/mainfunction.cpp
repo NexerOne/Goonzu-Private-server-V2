@@ -25,23 +25,19 @@
 #include "../Client/Interface/LoginNoticeDlg/LoginNoticeDlg.h"
 #include "../Client/NInterface/NMonsterInfoDlg/NMonsterInfoDlg.h"
 
-//#include "../Client/Interface/ForeignMerchant/ForeignMerchantDlg.h"
 #include "../Client/Interface/SoundOnOffDlg/SoundOnOffDlg.h"
 #include "../Client/NInterface/NSoundOnOffDlg/NSoundOnOffDlg.h"
 
 
-#include "../Client/Interface/ForeignMerchant/ForeignMerchantBuyCashItemDlg.h"
 #include "../Client/Cursor/Cursor.h"
 #include "Char/CharCommon/Char-Common.h"
 #include "../Client/Interface/RichEditChatMgrDlg/RichEditChatMgrDlg.h"
-#include "../Client/Interface/FriendDlg/FriendDlg.h"
 #include "../Client/NInterface/NFriendDlg/NFriendDlg.h"
 #include "../Client/NInterface/NStatusBarDlg/NStatusBarDlg.h"
 #include "../Client/NInterface/NChatBarDlg/NChatBarDlg.h"
 
 #include "../Client/Interface/ResidentsViewDlg/ResidentsViewDlg.h"
 #include "../Client/Interface/OnGameNetEnviroment/OnGameNetEnviromentDlg.h"
-//#include "../Client/Interface/PersonalShop/PersonalShopDlg.h"
 #include "../Client/InterfaceMgr/InterfaceMgr.h"
 #include "../Client/Interface/NoticeEventMsgDlg/NoticeEventMsgDlg.h"
 #include "../Client/Interface/TestDlg/TestDlg.h"

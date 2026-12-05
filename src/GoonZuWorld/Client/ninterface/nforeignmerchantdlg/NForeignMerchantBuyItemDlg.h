@@ -4,7 +4,6 @@
 
 #include "../../InterfaceMgr/DialogController.h"
 #include "Msg/MsgType-NPC.h"
-//#include "../Client/Interface/ForeignMerchant/ForeignMerchantBaseInfo.h"
 
 class CImageStatic;
 class CButton;

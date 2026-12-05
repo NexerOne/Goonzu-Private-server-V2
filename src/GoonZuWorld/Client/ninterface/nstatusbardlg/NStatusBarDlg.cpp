@@ -17,7 +17,6 @@
 #include "Char\CharManager\CharManager.h"
 
 #include "../../Interface/ChatDlg/ChatDlg.h"
-//#include "../../Interface/ResidentsChatDlg/ResidentsChatDlg.h"
 #include "../../Interface/RichEditChatMgrDlg/RichEditChatMgrDlg.h"
 
 #include "../../Interface/SoundOnOffDlg/SoundOnOffDlg.h"
@@ -48,7 +47,6 @@
 #include "../../StatusBar/ChatStatusBar/ChatStatusBarBuffer.h"
 
 #include "../../Interface/ChatDlg/ChatDlg.h"
-//#include "../../Interface/ResidentsChatDlg/ResidentsChatDlg.h"
 #include "../../Interface/RichEditChatMgrDlg/RichEditChatMgrDlg.h"
 
 #include "../../../lib/ScreenShot/CaptureJPG.h"

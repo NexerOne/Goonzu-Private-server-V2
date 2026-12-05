@@ -13,7 +13,6 @@
 #include "../../ninterface/NNewinventory/NNewInventory.h"
 #include "../../ninterface/ncharstatus/NEquipWindow.h"
 #include "../../ninterface/ncharstatus/NCharQuest.h"
-//#include "../../Interface/MonsterInfoDlg/MonsterInfoDlg.h"
 
 #include "../../Client.h"
 
@@ -22,7 +21,6 @@
 #include "../../NInterface/NMonsterInfoDlg/NMonsterInfoDlg.h"
 
 #include "../../Interface/ResidentsViewDlg/ResidentsViewDlg.h"
-#include "../../Interface/FriendDlg/FriendDlg.h"
 #include "../../NInterface/NFriendDlg/NFriendDlg.h"
 
 #include "../../Interface/NotifyMsgDlg/NotifyMsgDlg.h"

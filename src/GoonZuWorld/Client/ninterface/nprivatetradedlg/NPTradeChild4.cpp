@@ -1,10 +1,9 @@
-#include "NPTradeChild4.h"
+﻿#include "NPTradeChild4.h"
 #include "NPrivateTradeDlg.h"
 
 #include "..\..\..\Common\SMLib\LibList\LibList.h"
 #include "..\..\..\Common\PrivateTradeOrderMgr\PrivateTradeOrderObj.h"
 
-//#include "..\..\Interface\PrivateChatDlg\PrivateChatDlgMgr.h"
 
 #include "..\..\Interface\ErrorMsgDlg\ErrorMsgDlg.h"
 #include "..\..\Interface\NotifyMsgDlg\NotifyMsgDlg.h"

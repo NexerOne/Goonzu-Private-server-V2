@@ -1,4 +1,4 @@
-#include "../Client/NInterface/NHuntMapInfoDlg/HuntMapInfoDlg.h"
+﻿#include "../Client/NInterface/NHuntMapInfoDlg/HuntMapInfoDlg.h"
 
 
 #include "../Client/InterfaceMgr/InterfaceMgr.h"
@@ -26,7 +26,6 @@
 #include "..\..\Resource.h"
 #include "Msg\MsgType-Quest.h"
 #include "../Client/Interface/SearchDetailDlg/SearchDetailDlg.h"
-//#include "../Client/Interface/MonsterInfoDlg//MonsterInfoDlg.h"
 
 #include "CommonLogic.h"
 
@@ -42,7 +41,6 @@
 #include "../../Client/Interface/ErrorMsgDlg/ErrorMsgDlg.h"
 #include "../../Client/Interface/NotifyMsgDlg/NotifyMsgDlg.h"
 #include "../../Client/Interface/SearchDetailDlg/SearchDetailDlg.h"
-//#include "../../Client/Interface/MonsterInfoDlg//MonsterInfoDlg.h"
 
 #include "../../Client/ninterface/nresidentsinfodlg/ResidentsInfoDlg.h"
 #include "../../Client/NInterface/NMonsterInfoDlg/NMonsterInfoDlg.h"

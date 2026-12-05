@@ -36,14 +36,10 @@
 #include "../CommonLogic/MsgType-Person.h"
 
 
-//#include "Interface/ForeignMerchant/ForeignMerchantDlg.h"
 
 
-//#include "Interface/PartyDlg/PartyDlg.h"
-//#include "Interface/PartyInviteDlg/PartyInviteDlg.h"
 
 
-#include "Interface/FriendDlg/FriendDlg.h"
 #include "NInterface/NFriendDlg/NFriendDlg.h"
 
 
@@ -117,8 +113,6 @@
 
 
 // 귓속말 채팅 관련. 
-//#include "Interface/PrivateChatDlg/PrivateChatBaseInfo.h"
-//#include "Interface/PrivateChatDlg/PrivateChatDlgMgr.h"
 
 // 사운드 on off 창
 #include "Interface/SoundOnOffDlg/SoundOnOffDlg.h"

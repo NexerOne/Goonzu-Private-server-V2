@@ -14,7 +14,6 @@
 #include "Interface\NPC1\NPCTradeBaseInfo.h"
 #include "Interface\NPC1\NPCTradeDlg.h"
 #include "Interface\NPC1\NPCTradeDlg.h"
-#include "Interface/ForeignMerchant/ForeignMerchantBuyCashItemDlg.h"
 #include "NInterface/NNPC1/NNPCTradeDlg.h"
 #include "NInterface/NForeignMerchantDlg/NForeignMerchantBuyCashItemDlg.h"
 #include "NInterface/NForeignMerchantDlg/NForeignMerchantBuyItemDlg.h"
@@ -66,14 +65,10 @@
 #include "../CommonLogic/MsgType-Person.h"
 
 
-//#include "Interface/ForeignMerchant/ForeignMerchantDlg.h"
 
 
-//#include "Interface/PartyDlg/PartyDlg.h"
-//#include "Interface/PartyInviteDlg/PartyInviteDlg.h"
 
 
-#include "Interface/FriendDlg/FriendDlg.h"
 #include "NInterface/NFriendDlg/NFriendDlg.h"
 
 
@@ -147,8 +142,6 @@
 
 
 // 귓속말 채팅 관련. 
-//#include "Interface/PrivateChatDlg/PrivateChatBaseInfo.h"
-//#include "Interface/PrivateChatDlg/PrivateChatDlgMgr.h"
 
 // 사운드 on off 창
 #include "Interface/SoundOnOffDlg/SoundOnOffDlg.h"

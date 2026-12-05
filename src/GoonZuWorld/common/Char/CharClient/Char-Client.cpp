@@ -26,7 +26,6 @@
 #include "../../Client/NInterface/NLetterDlg/NLetterDlg.h"
 
 #include "../../Client/Interface/SoundOnOffDlg/SoundOnOffDlg.h"
-//#include "../../Client/Interface/PartyDlg/PartyDlg.h"
 #include "../../Client/NInterface/NPartyDlg/NPartyDlg.h"
 
 #include "../../Client/InterfaceMgr/InterfaceMgr.h"
@@ -38,7 +37,6 @@
 #include "CharPartyEmoticon/CharPartyEmoticon.h"
 #include "../../CommonLogic/MsgType-Person.h"
 #include "../../CommonLogic/Msg/MsgType-Personalshop.h"
-//#include "../Client/Interface/PersonalShop/PersonalShopDlg.h"
 
 #include "../../CommonLogic/Msg/MsgType-RacoonDodgeEvent.h"
 

@@ -35,8 +35,6 @@
 #include "../../lib/WebHTML/WebHTML.h"
 
 // 귓속말 채팅 관련. 
-//#include "..\..\Client\Interface\PrivateChatDlg\PrivateChatBaseInfo.h"
-//#include "..\..\Client\Interface\PrivateChatDlg\PrivateChatDlgMgr.h"
 
 #include "..\..\Client\Interface\ErrorMsgDlg\ErrorMsgDlg.h"
 #include "..\..\Client\Interface\NotifyMsgDlg\NotifyMsgDlg.h"
