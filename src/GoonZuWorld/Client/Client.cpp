@@ -2292,11 +2292,6 @@ void cltClient::CreateInterface( SI16 DialogID, bool ShowHideMethod )
 	//	{
 	//		if ( g_SoundOnOffDlg.m_bFullScreenMode )
 	//		{				
-	//			CREATE_INTERFACE( m_pDialog[ DialogID ], CNSysMenuBarDlg, ShowHideMethod );
-	//			m_pDialog[ DialogID ]->Show( false );
-	//		}
-	//	}
-	//	break;
 	case NCHATBAR_DLG:
 		{
 			if ( g_SoundOnOffDlg.m_bFullScreenMode )
@@ -5617,24 +5612,12 @@ bool cltClient::DoMsg_WM_COMMAND(WPARAM wParam)
 			//SI16 questclearcond =  QUEST_CLEAR_COND_NEWS;
 			//if(pclCM->CR[1]->pclCI->clQuestInfo.IsQuestGoing(questclearcond, &questtype, &questunique, &para1, &para2) == true)
 			//{
-			//	cltGameMsgRequest_QuestStatus clinfo(questtype, questunique, questclearcond, para1, para2  );
-			//	cltMsg clMsg(GAMEMSG_REQUEST_QUESTSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-			//	SendMsgToServer((sPacketHeader*)&clMsg);
-			//}
 
 		}
 		break;
 	//case ID_MENUITEM_KNOWLEDGE:
 	//	{
-	//		if(m_pSearchDetailDlg)	m_pSearchDetailDlg->Show(BULLETINBOARD_KNOWLEDGE, TEXT(""));
-	//	}
-	//	break;
-	//case ID_MENUITEM_SARANGBANG:
 	//	{	
-	//		if(m_pSearchDetailDlg)	m_pSearchDetailDlg->Show(BULLETINBOARD_SARANGBANG, TEXT(""));
-	//	}
-	//	break;
-	//case ID_MENUITEM_HYUNGZO:
 	//	{
 	//		if(m_pSearchDetailDlg)	m_pSearchDetailDlg->Show(BULLETINBOARD_HYUNGZO, TEXT(""));
 	//	}
@@ -5648,11 +5631,6 @@ bool cltClient::DoMsg_WM_COMMAND(WPARAM wParam)
 	//			m_pSearchDetailDlg->Show(BULLETINBOARD_VILLAGERESIDENT, TEXT(""));
 	//		else
 	//		{
-	//			cltMsg clMsg(GAMEMSG_REQUEST_VILLAGEBOARD,0,NULL);
-	//			SendMsgToServer((sPacketHeader*)&clMsg);
-	//		}
-	//	}
-	//	break;
 	case ID_MENUITEM_MARKET:
 		{	
 			//if(m_pSearchDetailDlg)	m_pSearchDetailDlg->Show(BULLETINBOARD_MARKET, TEXT(""));
@@ -6303,10 +6281,6 @@ bool cltClient::RequestSecretChatByCharUnique(SI32 charunique,TCHAR * buf)
 
 		if ( pclCM->CR[1]->GetCharUnique() == charunique )//[¿µÁø]
 		{
-			//TCHAR* pTitle = GetTxtFromMgr(312);
-			//TCHAR* pText = GetTxtFromMgr(312);
-			//m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-			//pclMessage->SetMsg(pText);
 			return FALSE ;
 		}
 

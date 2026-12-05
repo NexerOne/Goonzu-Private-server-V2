@@ -2705,10 +2705,6 @@ void CNNewInventory::LoadInventoryTabData()
 
 	//if ( pclClient->pclCM->CR[id]->pclCI->clCharItem.clItem[ PERSONITEM_BAG ].siUnique > 0 )
 	//{
-	//	m_bBagHave = true;
-	//	m_pButtonBagInventory->Enable( true );
-	//}
-	//else
 	//{
 	//	m_bBagHave = false;
 	//	m_pButtonBagInventory->Enable( false );
@@ -3198,19 +3194,11 @@ void CNNewInventory::IsMinimi(bool bSet)
 
 		//SetMoveable( true );
 
-		//m_pMakeItemBtn->Show( true );
-		////m_pMakeItemComboBox->Show( true );
-		////		m_pMakeItemStatic->Show( true );
-		////	m_pMakeItemInputEdit->Show( true );
 
 		//m_pInventoryListView->Show( true );
 		//m_pMoveItemToHorseListView->Show( true );
 		//m_pMoveItemToBagListView->Show( true );
 
-		//m_pButtonMini->Show( true );
-		////m_pButtonManInventory->Show( true );
-		////m_pButtonHorseInventory->Show( true );
-		////m_pButtonBagInventory->Show( true );
 
 		//m_pStatic[0]->Show( true );
 		//m_pStatic[1]->Show( true );
@@ -3227,12 +3215,6 @@ void CNNewInventory::ChangeMaxMode(bool bSet)//손성웅
 	CNNewInventory* bag0inventory = (CNNewInventory*)pclclient->m_pDialog[NNEWINVENTORY_BAG0_DLG];
 	CNNewInventory* bag1inventory = (CNNewInventory*)pclclient->m_pDialog[NNEWINVENTORY_BAG1_DLG];
 
-	//if (HORSEACTION_DIE) {//말이 죽으면 아이템이 밀리는 등의 버그가 발생하여 죽었을경우 처리.[2008.08.02 손성웅]
-	//	horseinventory->CDialogController::Show( false );
-	//	bag0inventory->CDialogController::Show( false );
-	//	bag1inventory->CDialogController::Show( false );
-	//	personinventory->SetFileName( TEXT("NInterface/interface/INTERFACE_218x280_00_000.SPR") );
-	//	personinventory->SetDialogPos( pclclient->GetScreenXSize() - 218 , 250 , 218, 280 );
 	//	TCHAR* pText = GetTxtFromMgr(5067); //  "소지품( alt+i)"
 	//	personinventory->SetTitle(pText,CONTROLLER_TITLE_COLOR,11);
 	//	personinventory->m_pInventoryListView->MoveController( 40, 17 );
@@ -3242,22 +3224,11 @@ void CNNewInventory::ChangeMaxMode(bool bSet)//손성웅
 	//	personinventory->m_pMoveItemToBag0ListView->Show( false );
 	//	personinventory->m_pMoveItemToBag1ListView->Show( false );
 	//	//////////////////////
-	//	personinventory->m_pMakeItemBtn->Show( true );
-	//	personinventory->m_pEnchantItemBtn->Show( true );
-	//	personinventory->m_pItemmallListBtn->Show( true );
-	//	personinventory->m_pButtonMini->Show( true );
-	//	personinventory->m_pButtonMax->Show( true );
-	//	personinventory->SetMoveable( true );	
 	//	//KHY - 0618 - 삭제.항상 false. 
 	//	personinventory->m_pStatic[0]->Show( false );
 	//	personinventory->m_pStatic[1]->Show( false );
 	//	personinventory->m_pStatic[2]->Show( false);
 	//	//////////////////////
-	//	personinventory->m_pCloseButton->Show(true);
-	//	personinventory->m_pCloseButton->MoveController(GetWidth() - 16, 3);
-	//	//personinventory->m_pMakeItemBtn->MoveController( 23, 280 );
-	//	//personinventory->m_pItemmallListBtn->MoveController( 23, 300 );
-	//}
 
 	if ( ( pclclient->pclCM->CR[1]->HaveHorse() == false )  &&
 		( pclClient->pclCM->CR[1]->pclCI->clCharItem.clItem[ PERSONITEM_BAG ].siUnique < 1) && 
@@ -3331,12 +3302,6 @@ void CNNewInventory::ChangeMaxMode(bool bSet)//손성웅
 		if ( pclClient->pclCM->CR[1]->pclCI->clCharItem.clItem[ PERSONITEM_BAG ].siUnique > 0 )
 		{
 			bag0inventory->CDialogController::Show( true );
-			//personinventory->m_pMakeItemBtn->Show( false );
-			//personinventory->m_pItemmallListBtn->Show( false );
-			//bag0inventory->m_pMakeItemBtn->MoveController( 23, 151 );
-			//bag0inventory->m_pMakeItemBtn->Show( true );
-			//bag0inventory->m_pItemmallListBtn->MoveController( 23, 171 );
-			//bag0inventory->m_pItemmallListBtn->Show( true );
 		}
 		//else
 		//{
@@ -3423,28 +3388,14 @@ void CNNewInventory::SelectInven(SI16 SelectInventoryIndex)//주석처리 됐었던 부�
 //		m_pStatic[0]->SetFontIndex( INVENTORY_TAB_IMAGE_FONT_INDEX_HORSE );
 //		m_pStatic[1]->SetFontIndex( INVENTORY_TAB_IMAGE_FONT_INDEX_BAG );
 //
-//		m_pButtonManInventory->SetSelect(TRUE);
-//		m_pButtonHorseInventory->SetSelect(FALSE);
-//		m_pButtonBagInventory->SetSelect(FALSE);
-//	}
-//	else if( m_siCurrentInventoryIndex == TAB_SELECTED_HORSE)
 //	{
 //		m_pStatic[0]->SetFontIndex( INVENTORY_TAB_IMAGE_FONT_INDEX_PERSON );
 //		m_pStatic[1]->SetFontIndex( INVENTORY_TAB_IMAGE_FONT_INDEX_BAG );	
 //
-//		m_pButtonManInventory->SetSelect(FALSE);
-//		m_pButtonHorseInventory->SetSelect(TRUE);
-//		m_pButtonBagInventory->SetSelect(FALSE);
-//	}
-//	else if( m_siCurrentInventoryIndex == TAB_SELECTED_BAG)
 //	{
 //		m_pStatic[0]->SetFontIndex( INVENTORY_TAB_IMAGE_FONT_INDEX_PERSON );
 //		m_pStatic[1]->SetFontIndex( INVENTORY_TAB_IMAGE_FONT_INDEX_HORSE );
 //
-//		m_pButtonManInventory->SetSelect(FALSE);
-//		m_pButtonHorseInventory->SetSelect(FALSE);
-//		m_pButtonBagInventory->SetSelect(TRUE);
-//	}
 }
 
 void CNNewInventory::ShowInvenWeight()

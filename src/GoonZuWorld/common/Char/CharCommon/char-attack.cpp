@@ -701,17 +701,9 @@ bool cltCharCommon::IsEnemyPCvsPC(SI32 id)
 
 	//SI32 siMyParentID				=	pclCM->CR[siMyID]->GetSummonParentID() ;		// 나의 PARENTID
 	//SI32 siEnemyParentID			=	pclCM->CR[siEnemyID]->GetSummonParentID() ;		// 적의 PARENTID	
-	//SI32 siParentPVPId				=	0	;
-	//SI32 siEnemyParentPVPId			=	0	;
-	//SI32 siMyParentCharUnique		=	0	;
-	//SI32 siEnemyParentCharUnique	=	0	;
 	//// 소환수 일때만 구하기 위해서
 	//if ( siMyParentID > 0) 
 	//{
-	//	siParentPVPId				=	pclCM->CR[siMyParentID]->siEnemyID	;			// 나의 PARENT가 가기진 적 ID
-	//	siMyParentCharUnique		=	pclCM->GetIDFromCharUnique( siMyParentID )	;	// 나 부모의 CHARUNIQUE
-	//}
-	//if ( siEnemyParentID >0 ) 
 	//{
 	//	siEnemyParentPVPId			=	pclCM->CR[siEnemyParentID]->siEnemyID	;		// 적의 PARENT가 가기진 적 ID
 	//	siEnemyParentCharUnique	=	pclCM->GetIDFromCharUnique( siEnemyParentID )	;	// 적의 부모의 CHARUNIQUE
@@ -725,11 +717,6 @@ bool cltCharCommon::IsEnemyPCvsPC(SI32 id)
 	//	{
 	//		if( siMyParentID == siEnemyParentPVPId )	// 나의 부모 아이디와 적의 적케릭터가 동일하면
 	//		{
-	//			return true	;
-	//		}
-	//	}
-	//}
-	//else if (siEnemyParentID) // 적이 패런트 아이디가 있는 소환수이고
 	//{
 	//	if( siEnemyParentCharUnique == siMyPVPCharUnique )
 	//	{

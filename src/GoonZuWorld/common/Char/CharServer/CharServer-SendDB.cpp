@@ -47,10 +47,6 @@ void cltCharServer::SendDB_PosLifeMana()
 	//	// param5 = Pos y
 	//	// charparam1 = "PlaySec = %d, PlayEventSec = %d"
 	//	// charparam2 = ""
-	//	TCHAR szCharParam1[50] = { '\0', };
-	//	TCHAR szCharParam2[50] = { '\0', };
-	//	StringCchPrintf(szCharParam1, sizeof(szCharParam1), TEXT("PlaySec = %d, PlayEventSec = %d"), pclCI->clBI.siPlaySecond, pclCI->clBI.siPlayEventSecond);
-	//	StringCchPrintf(szCharParam2, sizeof(szCharParam2), TEXT(""));
 
 	//	cltServer* pclserver = (cltServer*)pclClient;
 	//	pclserver->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_INPORTANTPARAMEATA, LOGCOMMAND_INDEX_INPORTANTPARAMEATA_SETPOSLIFEMANA,

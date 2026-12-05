@@ -71,12 +71,6 @@ void CNBeginnerWeaponNPCDlg::Create()
 	file.CreateControl( m_InterfaceFactory.CreateUserInterface( RADIOBUTTON ,NBEGINNERWEAPONNPC_RADIO_ITEM6, this) ,NBEGINNERWEAPONNPC_RADIO_ITEM6, TEXT("radiobutton_itemname6"));
 
 	// 설명 보여주는 부분 임시 삭제
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface( STATIC ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN1, this) ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN1, TEXT("statictext_explain1"));
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface( STATIC ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN2, this) ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN2, TEXT("statictext_explain2"));
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface( STATIC ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN3, this) ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN3, TEXT("statictext_explain3"));
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface( STATIC ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN4, this) ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN4, TEXT("statictext_explain4"));
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface( STATIC ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN5, this) ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN5, TEXT("statictext_explain5"));
-	//file.CreateControl( m_InterfaceFactory.CreateUserInterface( STATIC ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN6, this) ,NBEGINNERWEAPONNPC_STATIC_EXPLAIN6, TEXT("statictext_explain6"));
 
 	file.CreateControl( m_InterfaceFactory.CreateUserInterface( BUTTON ,NBEGINNERWEAPONNPC_BUTTON_RECEIVE, this) ,NBEGINNERWEAPONNPC_BUTTON_RECEIVE, TEXT("button_receive"));
 

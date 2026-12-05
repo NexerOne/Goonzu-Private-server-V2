@@ -108,13 +108,6 @@ void NStrSubRepairDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj 
 		//	cltSimpleRank clrank( m_pStrManager->siRankType, m_pStrManager->siVillageUnique);
 		//	if( pclCM->CR[id]->pclCI->clCharRank.IsSame(&clrank) == FALSE )
 		//	{
-		//		TCHAR* pText;
-		//		if( m_pStrManager->siRankType == RANKTYPE_CITYHALL ) pText = GetTxtFromMgr(1547);
-		//		else pText = GetTxtFromMgr(1440);
-		//		SetMainExplain(pText);
-		//		return;
-		//	}
-		//}
 
 		//int index = m_pMyInventory->FindIndexFromUnique( 
 		//	m_pStrManager->clClientStrInfo.clCommonInfo.siNeedItemUnique );

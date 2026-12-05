@@ -686,11 +686,6 @@ SI32 cltSummonInfo::GetSummonEquipDrainRate( SI16 siSummonIndex, cltItemManagerC
 //{
 //if(siCurrentSummon>=0 && siCurrentSummon<MAX_SUMMON_OWN)	
 //{
-//if(clSummon[siCurrentSummon].siKind >0 && clSummon[siCurrentSummon].siKind <MAX_KIND_NUMBER) 
-//return &clSummon[siCurrentSummon];
-//}
-//return NULL;
-//}
 //
 //void cltSummonInfo::CurrentSummonInit()
 //{

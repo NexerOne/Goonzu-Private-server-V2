@@ -1558,10 +1558,6 @@ bool cltEventTimeManager::EventAction_MonsterAppear( SI16 siType, cltEventTime* 
 				//// 만약 빈 케릭터 로케이션이 아니면 그냥 케이트 입구로 
 				//if(pclmap->FindEmptyAreaForCharLocate( Kind , siX, siY, 150, &X, &Y, false ) == false)
 				//{
-				//	siX = clGate.DstX	;
-				//	siY = clGate.DstY	;
-				//	pclmap->FindEmptyAreaForCharLocate( Kind , clGate.DstX, clGate.DstY, 150, &X, &Y, false );
-				//}
 				TCHAR * mapname = pclserver->pclMapManager->GetMapName(siMapIndex);
 				SI32 id = pclserver->SetNPCChar(Kind, VILLAGE_NONE, NULL, 1, 500, X, Y, siMapIndex, NPCITEMMODE_NORMAL, NULL );
 

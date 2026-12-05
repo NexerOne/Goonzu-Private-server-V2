@@ -236,20 +236,6 @@ void cltHorseMarketManager::Action( bool bdaychangedswitch )
 
 	//			switch ( pclHorseOrder[ i ].clHorse.siHorseUnique )
 	//			{
-	//			case 1:
-	//				HorsePrice = ((cltServer*)pclClient)->siHorseCurrentPrice;
-	//				break;
-	//			case 2:
-	//				HorsePrice = ((cltServer*)pclClient)->siHorseCurrentPrice * 1.3;
-	//				break;
-	//			case 3:
-	//				HorsePrice = ((cltServer*)pclClient)->siHorseCurrentPrice * 1.6;
-	//				break;
-	//			case 4:
-	//			case 5:
-	//				HorsePrice = ((cltServer*)pclClient)->siHorseCurrentPrice * 1.9;
-	//				break;
-	//			}
 
 	//			HorsePrice = HorsePrice * 0.8;
 
@@ -261,19 +247,10 @@ void cltHorseMarketManager::Action( bool bdaychangedswitch )
 	//				( pclHorseOrder[ i ].clHorse.GetAge( ((cltServer*)pclClient)->pclTime->clDate.GetDateVary() ) ) &&
 	//				( pclHorseOrder[ i ].clHorse.siMoveSpeed >= 1500 ) ) {
 
-	//				price = pclHorseOrder[ i ].siPrice;
-	//				orderindex = pclHorseOrder[ i ].siIndex;
-	//			}
-	//		}
 
 	//		if( count >= siTotalOrderNumber ) break;
 	//	}
 
-	//	if( orderindex != -1 ) {
-	//		sDBRequest_HorseMarketBuyHorse sendMsg( 0, 0, 0,siVillageUnique, orderindex, price );
-	//		((cltServer *)pclClient)->pclGameDBProcess->SendMsg((sPacketHeader *)&sendMsg);
-	//	}
-	//}
 }
 
 

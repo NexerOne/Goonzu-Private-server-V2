@@ -923,11 +923,6 @@ public:
 //		clMoney.Init();
 //		strNotice[ 0 ] = NULL;
 //
-//		siStrDura = 0;
-//		siNeedItemUnique = 0;
-//		siNeedItemNum = 0;
-//		siUseItemNum = 0;
-//	}
 //
 //	void Set(cltStrCommonInfo* pclinfo)
 //	{
@@ -938,11 +933,6 @@ public:
 //
 //		memcpy( strNotice, pclinfo->strNotice, MAX_STR_NOTICE_SIZE );
 //
-//		siStrDura = pclinfo->siStrDura;
-//		siNeedItemUnique = pclinfo->siNeedItemUnique;
-//		siNeedItemNum = pclinfo->siNeedItemNum;
-//		siUseItemNum = pclinfo->siUseItemNum;
-//	}
 //	
 //};
 

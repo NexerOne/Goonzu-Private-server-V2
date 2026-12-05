@@ -154,10 +154,6 @@ CSoundOnOffDlg::CSoundOnOffDlg()
 			m_bRightMouseMentAllow  = true;
 		else 
 			m_bRightMouseMentAllow  = false;
-		//if( WhisperChatReject > 0 )	
-		//	m_bWhisperChatReject  = true; 
-		//else 
-		//	m_bWhisperChatReject  = false;
 		m_bWhisperChatReject  = false;	// 시작시 귓속말 항상 허용!!
 
 		if( PrivateTradeReject > 0 )
@@ -168,10 +164,6 @@ CSoundOnOffDlg::CSoundOnOffDlg()
 			m_bJewelItemNotifyReject  = true; 
 		else 
 			m_bJewelItemNotifyReject  = false;
-		//if( PartyInviteNotifyReject > 0 )	
-		//	m_bPartyInviteNotifyReject  = true;
-		//else 
-		//	m_bPartyInviteNotifyReject  = false;
 		m_bPartyInviteNotifyReject = false;	// 시작시 파티 초대 항상 허용!!
 
 		if( ShowCharName > 0)

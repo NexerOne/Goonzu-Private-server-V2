@@ -853,10 +853,6 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 	//	_fgetts(buffer, sizeof(buffer), fp);
 	//	_stscanf(buffer, TEXT("%d"), &clQuestTxtInfo[questtype][bit].siStartConversationNum);
 
-	//	TCHAR ConversationHead[50] = TEXT("");
-	//	TCHAR Conversationbuffer[1024] = TEXT("");
-	//	SI32 textlength = 0 ;
-	//	SI32 SprFontIndex = 0;
 
 	//	for(i=0; i<clQuestTxtInfo[questtype][bit].siStartConversationNum; ++i)
 	//	{
@@ -870,32 +866,15 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 	//		{
 	//			if ( (Conversationbuffer[k] == 92 && Conversationbuffer[k+1] == 114) && Conversationbuffer[k+1] != NULL ) // 92번은 TEXT("\"), 114번은 "r"
 	//			{
-	//				Conversationbuffer[k] = '\r';
-	//				Conversationbuffer[k+1] = '\n';
-	//			}
-	//		}
-	//		MStrCpy(clQuestTxtInfo[questtype][bit].szStartQuestConversation[i],Conversationbuffer,1024);
-	//		clQuestTxtInfo[questtype][bit].siStartSprIndex[i] = SprFontIndex;
-	//	}
 
 	//	//-------------------------------------
 	//	// 1줄 무시. 
 	//	//-------------------------------------
 	//	_fgetts(buffer, sizeof(buffer), fp);
 	//	// Middle
-	//	TCHAR txtbuffer[2048] = TEXT("") ;
-	//	_fgetts(buffer, sizeof(buffer), fp);
-	//	MStrCpy(txtbuffer,&buffer[11],1024);
-	//	textlength = _tcslen(txtbuffer) ;
-	//	for ( SI32 k = 0 ; k < textlength ; k ++ )
 	//	{
 	//		if ( (txtbuffer[k] == 92 && txtbuffer[k+1] == 114) && txtbuffer[k+1] != NULL ) // 92번은 TEXT("\"), 114번은 "r"
 	//		{
-	//			txtbuffer[k] = '\r';
-	//			txtbuffer[k+1] = '\n';
-	//		}
-	//	}
-	//	MStrCpy(clQuestTxtInfo[questtype][bit].szQuestMiddle,txtbuffer,1024);
 
 	//	//-------------------------------------
 	//	// 2줄 무시. 
@@ -918,15 +897,6 @@ bool cltQuestManager::LoadQuestText(SI32 questtype, SI32 questunique)
 	//		{
 	//			if ( (Conversationbuffer[k] == 92 && Conversationbuffer[k+1] == 114) && Conversationbuffer[k+1] != NULL ) // 92번은 TEXT("\"), 114번은 "r"
 	//			{
-	//				Conversationbuffer[k] = '\r';
-	//				Conversationbuffer[k+1] = '\n';
-	//			}
-	//		}
-	//		MStrCpy(clQuestTxtInfo[questtype][bit].szEndQuestConversation[i],Conversationbuffer,1024);
-	//		clQuestTxtInfo[questtype][bit].siEndSprIndex[i] = SprFontIndex;
-	//	}
-	//}
-	//else
 	//{
 		//-------------------------------------
 		// 1줄 무시. 

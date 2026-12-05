@@ -165,11 +165,6 @@ void CServer_BBBMgr::SendWaitListToClient(SI32 siPersonID, bool bResult)
 //		NPCITEMMODE_NONE,
 //		NULL );
 //
-//	if(m_siBokBulBok_NPC_ID != 0 )
-//		return true;
-//	else 
-//		return false;
-//}
 
 void CServer_BBBMgr::Action()
 {

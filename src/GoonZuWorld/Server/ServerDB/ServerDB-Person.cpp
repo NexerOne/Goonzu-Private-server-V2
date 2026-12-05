@@ -113,17 +113,9 @@ void cltServer::DoMsg_DBMSG_RESPONSE_INITSTATUS(sPacketHeader* pPacket)
 
 	//if ( siServiceArea == ConstServiceArea_China )
 	//{
-	//	cltWarpInfo clWarpInfo(1, MAPINDEX_PALACE, false, false, 27, 87, -1, -1);
-	//	pclCM->CR[id]->SetWarpInfo(&clWarpInfo, 1900);
-	//}
-	//else
 	//{
 	//	if ( pclCM->CR[id]->pclKI->siDefaultCountry == ConstServiceArea_China )
 	//	{
-	//		cltWarpInfo clWarpInfo(1, MAPINDEX_CHINABORDER, false, false, 17, 19, -1, -1);
-	//		pclCM->CR[id]->SetWarpInfo(&clWarpInfo, 1900);
-	//	}
-	//	else
 	//	{
 			cltWarpInfo clWarpInfo(1, MAPINDEX_PALACE, false, false, 27, 87, -1, -1);
 			pclCM->CR[id]->SetWarpInfo(&clWarpInfo, 1900);
@@ -2026,15 +2018,7 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 	//{
 	//	// 신의주로 이동한다. 
 
-	//	SI32 villageunique = 69;
-	//	SI32 maptypeunique = pclMapManager->pclMapArray[villageunique]->siMapUnique;
-	//	SI32 x = pclMapManager->pclMapTypeManager->pclMapTypeInfo[maptypeunique]->siCenterX;
-	//	SI32 y = pclMapManager->pclMapTypeManager->pclMapTypeInfo[maptypeunique]->siCenterY;
 
-	//	clPersonInfo.clBI.SetMapIndex(villageunique);
-	//	clPersonInfo.clBI.SetX(x);
-	//	clPersonInfo.clBI.SetY(y);
-	//}
 
 	//---------------------------------------------------
 	// 수렵장이면 연결된 마을로 간다. 
@@ -2073,20 +2057,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_PERSONTOTALINFOGETBYIDNUM(sPacketHeader* pP
 		//if ( siServiceArea == ConstServiceArea_China )
 		//{
 		//	// 마을정보를 얻어와 이동시킨다.
-		//	mapindex = MAPINDEX_PALACE;		// 경복궁 
-		//	centerx  = 26;
-		//	centery  = 72;
-		//}
-		//else
 		//{
 		//	if ( pclCM->CR[id]->pclKI->siDefaultCountry == ConstServiceArea_China )
 		//	{
 		//		// 마을정보를 얻어와 이동시킨다.
-		//		mapindex = MAPINDEX_CHINABORDER;		// 국경선
-		//		centerx  = 17;
-		//		centery  = 19;
-		//	}
-		//	else
 		//	{
 				// 마을정보를 얻어와 이동시킨다.
 				mapindex = MAPINDEX_PALACE;		// 경복궁 
@@ -3677,12 +3651,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETPOSLIFEMANA(sPacketHeader* pPacket)
 
 	cltCharServer* pclchar = pclCM->GetCharServer(CharID);
 
-	// param1 = Life, 
-	// param2 = Mana, 
-	// param3 = Map Index, 
-	// param4 = Pos x, 
-	// param5 = Pos y
-	// charparam1 = "PlaySec = %d, PlayEventSec = %d"
 	TCHAR szCharParam[50] = { '\0', };
 	StringCchPrintf(szCharParam, sizeof(szCharParam), TEXT("PlaySec = %d, PlayEventSec = %d"), pclMsg->siPlaySecond, pclMsg->siPlayEventSecond);
 
@@ -5543,11 +5511,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETATTEND( sPacketHeader* pPacket )
 //					ExpireDate.SetDate( sTime.wYear, sTime.wMonth, sTime.wDay );
 //					ExpireDate.AddMonths( 1 );
 //
-//					_SYSTEMTIME sExpireTime;
-//					ZeroMemory( &sExpireTime, sizeof(_SYSTEMTIME) );
-//					sExpireTime.wYear		= ExpireDate.m_uiYear;
-//					sExpireTime.wMonth		= ExpireDate.m_uiMonth;
-//					sExpireTime.wDay		= ExpireDate.m_uiDay;
 //
 //					clInfo.m_sExpireTime	= sExpireTime;
 

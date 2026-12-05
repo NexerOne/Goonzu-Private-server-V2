@@ -106,19 +106,6 @@ void CNBuffstatus::Create()
 			if(m_BuffStatic[21])	m_BuffStatic[21]->SetUseToolTip( GetTxtFromMgr(7939));//[추가 : 황진성 2007. 12. 14. 신년 이벤트. 버프 정보 보이기]
 			if(m_BuffStatic[22])	m_BuffStatic[22]->SetUseToolTip( GetTxtFromMgr(7960));//농경 광산 음식			
 			
-			//TCHAR buffer[32] = "";
-			//StringCchPrintf(buffer, sizeof(buffer), GetTxtFromMgr(8473), 30);
-			//if(m_BuffStatic[23])	m_BuffStatic[23]->SetUseToolTip(buffer);	//[진성] 스텟 적용 버프. 힘     + a=> 2008-6-19
-			//StringCchPrintf(buffer, sizeof(buffer), GetTxtFromMgr(8474), 30);
-			//if(m_BuffStatic[24])	m_BuffStatic[24]->SetUseToolTip(buffer);	//[진성] 스텟 적용 버프. 순발력 + a=> 2008-6-19
-			//StringCchPrintf(buffer, sizeof(buffer), GetTxtFromMgr(8475), 30);
-			//if(m_BuffStatic[25])	m_BuffStatic[25]->SetUseToolTip(buffer);	//[진성] 스텟 적용 버프. 마력   + a=> 2008-6-19
-			//StringCchPrintf(buffer, sizeof(buffer), GetTxtFromMgr(8476), 30);
-			//if(m_BuffStatic[26])	m_BuffStatic[26]->SetUseToolTip(buffer);	//[진성] 스텟 적용 버프. 생명력 + a=> 2008-6-19
-			//StringCchPrintf(buffer, sizeof(buffer), GetTxtFromMgr(8477), 30);
-			//if(m_BuffStatic[27])	m_BuffStatic[27]->SetUseToolTip(buffer);	//[진성] 스텟 적용 버프. 손재주 + a=> 2008-6-19
-			//StringCchPrintf(buffer, sizeof(buffer), GetTxtFromMgr(8541), 200);
-			//if(m_BuffStatic[28])	m_BuffStatic[28]->SetUseToolTip(buffer);	//[진성] 경험치					+ a=> 2008-6-19
 			
 			if(m_BuffStatic[29])	m_BuffStatic[29]->SetUseToolTip( GetTxtFromMgr(8516));//[강형] 이관 보상 아이템
 			if(m_BuffStatic[30])	m_BuffStatic[30]->SetUseToolTip( GetTxtFromMgr(9553));//[춘기] 제조 프리미엄 아이템
@@ -693,20 +680,8 @@ void CNBuffstatus ::Action()
 		//for (SI32 i = 0; i<MAX_HIRED_EVENTNPC_NUM; i++){
 		//	if(pclcharclient->siEventNPCKind[i] == pclClient->GetUniqueFromHash(TEXT("KIND_NEWYEARTREE")))
 		//	{
-		//		m_BuffStatic[20]->Show(true);
-		//		m_BuffStatic[20]->MoveControl(xIndet,ylndet);
-		//		m_BuffShow = true;
-		//		if (xIndet<= -300 && xIndet< -340)
 		//		{
-		//			ylndet += m_siImageYSize;
-		//			xIndet -= m_siImageXsize+300;
-		//		}
-		//		if(xIndet<40)
 		//		{
-		//			xIndet -= m_siImageXsize;
-		//		}
-		//	}
-		//	else
 		//	{
 		//		m_BuffStatic[20]->Show(false);
 		//	}

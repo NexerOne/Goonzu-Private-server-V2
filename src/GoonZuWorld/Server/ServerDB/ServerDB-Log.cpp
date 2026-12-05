@@ -49,41 +49,10 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GMTOOL_ANIMALINFO(sPacketHeader* pPacket){
 	pclGMProtocol->SendPacket( pclMsg->siClientID, (sPacketHeader*)&beginmsg ); 
 	printf( "메시지 보냄 : GMMSG_RESPONSE_BEGINPAGE\n" );
 
-	//cltHorse* pclHorse = pclMsg->clHorseInfo.GetCurrentShowHorse();
-	//SI32 horseunique = pclHorse->siHorseUnique;
-	//SI32 horsebirthYear = pclHorse->clBirthDate.uiYear;
-	//SI32 horsebirthMonth = pclHorse->clBirthDate.uiMonth;
-	//SI32 horsebirthDay = pclHorse->clBirthDate.uiDay;
-	//SI32 horsebirthHour = pclHorse->clBirthDate.uiHour;
-	//SI32 lifeSpan = pclHorse->siLife;
-	//SI32 datevary = pclTime->clDate.GetDateVary();
-	//TCHAR* horsetype = pclHorseManager->pclHorseTypeInfo[horseunique]->szSpecies;
 
 	/////여기부터 데이터 추가.
 
-	//pSectionData->ClearData();
-	//pSectionData->BeginData( "animalbasic" );
-	//pSectionData->AddDataStr( "animalname", pclHorse->szName);
-	//if (horseunique == 0) {
-	//	pSectionData->AddDataStr( "animaltype","No Horse");//에게 되려나 ;
-	//}
-	//else{
-	//	pSectionData->AddDataStr( "animaltype",horsetype);//에게 되려나 ;
-	//}
-	//pSectionData->AddDataFormat( "animalbirth", "Y:%d M:%d D:%dth H:%d",horsebirthYear, horsebirthMonth,horsebirthDay,horsebirthHour );	
- //   pSectionData->AddDataInt( "anumallifespan",lifeSpan);
-	//pSectionData->AddDataInt( "animalage", pclHorse->GetAge(datevary) );	
-	//if (pclHorse->siSex == 1) {pSectionData->AddDataStr( "animalgender", "Female" );}
-	//else{pSectionData->AddDataStr( "animalgender", "Male" );}	
-	//pSectionData->EndData( "animalbasic" );
 
-	//pSectionData->BeginData( "anmalstatusinfo" );
-	//pSectionData->AddDatafloat( "animalspeed",pclHorse->siMoveSpeed/100);
-	//pSectionData->AddDatafloat( "animalstr",pclHorse->siStr/100 );
-	//pSectionData->AddDatafloat( "animalagi",pclHorse->siDex/100 );
-	//pSectionData->AddDatafloat( "animalwis",pclHorse->siMag/100 );
-	//pSectionData->AddDatafloat( "animalbonus",pclHorse->siStatusBonus );
-	//pSectionData->EndData( "anmalstatusinfo" );
 
 	cltHorse* pclHorse1 = pclMsg->clHorseInfo.GetHorse(0);
 	cltHorse* pclHorse2 = pclMsg->clHorseInfo.GetHorse(1);

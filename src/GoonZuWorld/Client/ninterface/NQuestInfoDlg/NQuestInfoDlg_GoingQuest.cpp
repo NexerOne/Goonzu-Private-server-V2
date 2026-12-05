@@ -712,10 +712,6 @@ bool CNQuestInfoDlg_GoingQuest::AddQuestInfo( SI32 siQuestType, cltPersonQuestUn
 
 				//StringCchPrintf( szQuestType, Const_Max_Buf_Size, TEXT("[ %s ]"), pText );
 
-				//SI32 siNpcKind = pclClient->GetUniqueFromHash( TEXT("KIND_HALLOWEENPC"));
-				//pclClient->pclKindInfoSet->GetNPCGlobalImageIndexAndFont( siNpcKind, &siGlobalImageIndex, &siFontIndex );
-				//siGlobalImageIndex = -1;
-				//siFontIndex = 0;
 			}
 			break;
 

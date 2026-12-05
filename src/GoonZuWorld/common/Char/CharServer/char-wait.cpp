@@ -174,19 +174,7 @@ bool cltCharServer::SearchEnemy(SI32 range)
 					//		SI32 siHorseUnique = pclHorse->siHorseUnique ;
 					//		switch ( siHorseUnique )
 					//		{
-					//		case HORSEUNIQUE_TIGER :// 호랑이
-					//		case HORSEUNIQUE_WOLF:// 늑대
-					//		case HORSEUNIQUE_CAMEL:// 낙타
-					//		case HORSEUNIQUE_ELEPHANT:// 코끼리
-					//		case HORSEUNIQUE_MOTORCYCLE:// 오토바이
-					//		case HORSEUNIQUE_FIREHATCH:// 불해치
 					//			{
-					//				continue	;
-					//			}
-					//			break;
-					//		}
-					//	}
-					//}
 
 					// 명령을 만든다. 
 					OrderAttack(siID, id, BY_PLAYER);

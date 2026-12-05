@@ -125,10 +125,6 @@ bool cltItemConition::Check(SI32 itemtype, SI32 kind, SI32 level, SI32 str, SI32
 	//	if(pclClient->pclItemManager->pclItemTypeInfo[itemtype]->IsAtb(ITEMATB_WEAPON) == TRUE
 	//	&& itemtype != ITEMTYPE_BOW)
 	//	{
-	//		*returnval = ITEMEQUIP_FAIL_NOEQUIPFORHERO;
-	//		return false;
-	//	}
-	//}
 
 	// 권율이면 칼만 장착 가능. 
 	//if(kind == pclClient->GetUniqueFromHash(TEXT("KIND_GWONYOOL")))
@@ -149,10 +145,6 @@ bool cltItemConition::Check(SI32 itemtype, SI32 kind, SI32 level, SI32 str, SI32
 	//	if(pclClient->pclItemManager->pclItemTypeInfo[itemtype]->IsAtb(ITEMATB_WEAPON) == TRUE
 	//	&& itemtype != ITEMTYPE_SWORD)
 	//	{
-	//		*returnval = ITEMEQUIP_FAIL_NOEQUIPFORHERO;
-	//		return false;
-	//	}
-	//}
 
 	// 최무선이면 대포만 장착 가능. 
 	//if(kind == pclClient->GetUniqueFromHash(TEXT("KIND_CHOIMOOSUN")) )
@@ -173,10 +165,6 @@ bool cltItemConition::Check(SI32 itemtype, SI32 kind, SI32 level, SI32 str, SI32
 	//	if(pclClient->pclItemManager->pclItemTypeInfo[itemtype]->IsAtb(ITEMATB_WEAPON) == TRUE
 	//		&& itemtype != ITEMTYPE_CANNON)
 	//	{
-	//		*returnval = ITEMEQUIP_FAIL_NOEQUIPFORHERO;
-	//		return false;
-	//	}
-	//}
 
 	// 사명대사면 지팡이만 장착 가능
 	//if(kind == pclClient->GetUniqueFromHash( TEXT("KIND_SAMYOUNGSAINT")) )
@@ -197,10 +185,6 @@ bool cltItemConition::Check(SI32 itemtype, SI32 kind, SI32 level, SI32 str, SI32
 	//	if(pclClient->pclItemManager->pclItemTypeInfo[itemtype]->IsAtb(ITEMATB_WEAPON) == TRUE
 	//		&& itemtype != ITEMTYPE_STAFF)
 	//	{
-	//		*returnval = ITEMEQUIP_FAIL_NOEQUIPFORHERO;
-	//		return false;
-	//	}
-	//}
 
 	
 	// 다모라면, 총만 장착 가능. 
@@ -222,10 +206,6 @@ bool cltItemConition::Check(SI32 itemtype, SI32 kind, SI32 level, SI32 str, SI32
 	//	if(pclClient->pclItemManager->pclItemTypeInfo[itemtype]->IsAtb(ITEMATB_WEAPON) == TRUE
 	//		&& itemtype != ITEMTYPE_GUN )
 	//	{
-	//		*returnval = ITEMEQUIP_FAIL_NOEQUIPFORHERO;
-	//		return false;
-	//	}
-	//}
 
 	// 김시민이나 관우라면, 창만 장착 가능. 
 	//if( kind == pclClient->GetUniqueFromHash(TEXT("KIND_KIMSIMIN")) || kind == pclClient->GetUniqueFromHash(TEXT("KIND_GWANWOO")) )
@@ -246,10 +226,6 @@ bool cltItemConition::Check(SI32 itemtype, SI32 kind, SI32 level, SI32 str, SI32
 	//	if(pclClient->pclItemManager->pclItemTypeInfo[itemtype]->IsAtb(ITEMATB_WEAPON) == TRUE
 	//		&& itemtype != ITEMTYPE_SPEAR )
 	//	{
-	//		*returnval = ITEMEQUIP_FAIL_NOEQUIPFORHERO;
-	//		return false;
-	//	}
-	//}
 
 	// 명성등급 확인. 
 	if(siFameLevel)

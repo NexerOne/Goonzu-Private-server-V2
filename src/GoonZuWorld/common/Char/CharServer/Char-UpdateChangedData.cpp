@@ -275,10 +275,6 @@ BOOL cltCharServer::SendChangedDataToClient()
 		//	cltSummon *pclSummon = pclCI->clSummonInfo.GetSummon(summonidex);
 		//	if(pclSummon)
 		//	{
-		//		cltGameMsgResponse_Summon clInfo(GetCharUnique(), pclSummon);
-		//		cltMsg clMsg(GAMEMSG_RESPONSE_SUMMONINFO, sizeof(clInfo), (BYTE*)&clInfo);
-		//		SendNetMsg((sPacketHeader*)&clMsg);
-		//	}
 
 		//}
 

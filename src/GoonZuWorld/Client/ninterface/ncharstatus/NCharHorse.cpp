@@ -357,32 +357,11 @@ void cltNHorseStatus::Create( CControllerMgr *pParent )
 		//	TCHAR strPathFileName[ 128 ] = TEXT("");
 		//	switch(pclhorse->siHorseUnique)
 		//	{
-		//	case 1:	_tcscpy(strFileName, TEXT("갈색망아지"));	break;
-		//	case 2:	_tcscpy(strFileName, TEXT("흑색망아지")); break;
-		//	case 3:	_tcscpy(strFileName, TEXT("백색망아지")); break;
-		//	case 4:	_tcscpy(strFileName, TEXT("적토마"));	break;
-		//	case 5: _tcscpy(strFileName,	TEXT("얼룩마"));	break;
-		//	case 6: _tcscpy(strFileName,	TEXT("루돌프"));	break;
-		//	case 7: _tcscpy(strFileName,	TEXT("천리마")); break;
-		//	default:_tcscpy(strFileName, TEXT("갈색망아지"));	break;
-		//	//case 1:	_tcscpy(strFileName, TEXT("BROWN_HORSE"));	break;
-		//	//case 2:	_tcscpy(strFileName, TEXT("BLACK_HORSE")); break;
-		//	//case 3:	_tcscpy(strFileName, TEXT("WHITE_HORSE")); break;
-		//	//case 4:	_tcscpy(strFileName, TEXT("RED_HORSE"));	break;
-		//	//case 5: _tcscpy(strFileName, TEXT("ZEBRA_HORSE")); break;
-		//	//case 6: _tcscpy(strFileName, TEXT("RUDOLF")); break;
-		//	//case 7: _tcscpy(strFileName,	TEXT("THOUSAND_HORSE")); break;
-		//	//default:_tcscpy(strFileName, TEXT("BROWN_HORSE"));	break;
-		//	}
 		//	// leon - todo strFileName 셋팅 하는 문자열 테스트 필요!
 		//	m_pImagestatic_portrait->SetFileName( TEXT("Interface/Portrait/PortraitIcon.SPR") );
 		//	SI16 tmpSelectedIndex = pclClient->pclKindInfoSet->FindKindFromName( strFileName );
 		//	m_pImagestatic_portrait->SetFontIndex( tmpSelectedIndex  -1 );
 
-			//sprintf( strPathFileName, TEXT("Interface/Portrait/%s.bmp"),	strFileName );
-			//m_hHorsePortraitBitmap = (HBITMAP)LoadImage( pclClient->GetInstance(), strPathFileName, IMAGE_BITMAP, 0, 0, LR_CREATEDIBSECTION | LR_DEFAULTSIZE | LR_LOADFROMFILE );
-		//}
-		//if ( m_hHorsePortraitBitmap != NULL )
 		//{
 		//	SendDlgItemMessage( hDlg, IDC_STATIC_HORSE_PORTRAIT, STM_SETIMAGE, (WPARAM)IMAGE_BITMAP, (LPARAM)m_hHorsePortraitBitmap );
 		//}
@@ -1234,11 +1213,6 @@ void cltNHorseStatus::UpdateHorseStatusInfo()
 	{
 		m_pImagestatic_portrait->SetFileName(TEXT(""));
         m_pEditbox_horsename->SetText( TEXT("") );
-		//m_pStatictext_horsekindname->SetText(TEXT(""), DT_CENTER|DT_VCENTER|DT_SINGLELINE );
-		//m_pStatictext_birthdayname->SetText(TEXT(""), DT_CENTER|DT_VCENTER|DT_SINGLELINE );
-		//m_pStatictext_agevalue->SetText(TEXT(""), DT_CENTER|DT_VCENTER|DT_SINGLELINE);
-		//m_pStatictext_lifevalue->SetText(TEXT(""), DT_CENTER|DT_VCENTER|DT_SINGLELINE);
-		//m_pStatictext_sexkind->SetText(TEXT(""), DT_CENTER|DT_VCENTER|DT_SINGLELINE);
 		m_pStatictext_horsekindname->SetText(TEXT(""), DT_LEFT|DT_VCENTER|DT_SINGLELINE );
 		m_pStatictext_birthdayname->SetText(TEXT(""), DT_LEFT|DT_VCENTER|DT_SINGLELINE );
 		m_pStatictext_agevalue->SetText(TEXT(""), DT_LEFT|DT_VCENTER|DT_SINGLELINE);

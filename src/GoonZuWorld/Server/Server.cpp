@@ -4922,15 +4922,6 @@ void  cltServer::DrawServerInfo(HDC hdc)
 	y += yindent;
 
 	//// DB지연 시간. 
-	//if( pclGameDBProcess ) {
-	//	refreshinfo.usDBLatency = (UI16)( pclGameDBProcess->m_dwCurrentDBLatency / 1000 );
-	//} else {
-	//	refreshinfo.usDBLatency = 0;
-	//}
-	//pText = GetTxtFromMgr(3864);
-	//sprintf( buffer,pText, dwDBLatency / 1000 );
-	//TextOut(hdc, 20, y, buffer, lstrlen(buffer) );
-	//y += yindent;
 
 	// 동접 수. 
 	siCurUserNum = pclGameProtocol->GetSessionManager()->GetActiveSessionCount();
@@ -8907,11 +8898,6 @@ NTCHARString<4> cltServer::GetTradeServer_ServerNation( SI32 ServiceArea )
 	{
 	case ConstServiceArea_Japan:		{		kRet = "jpn";		}		break;
 	case ConstServiceArea_English:		{		kRet = "eng";		}		break;
-		//case ConstServiceArea_China:		{		kRet = "chi";		}		break;	// 환락시공 군주 중국
-		//case ConstServiceArea_NHNChina:		{		kRet = "nch";		}		break;	// HANGAME 군주 중국
-		//case ConstServiceArea_Taiwan:		{		kRet = "tai";		}		break;
-		//case ConstServiceArea_Korea:		{		kRet = "nkr";		}		break;	// HANGAME 군주 Special
-		//case ConstServiceArea_USA:			{		kRet = "usa";		}		break;	// HANGAME 군주 Special
 	}
 
 #ifdef _DEBUG

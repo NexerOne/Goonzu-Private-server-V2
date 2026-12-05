@@ -790,11 +790,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_CLIENTCHARUNIQUE(cltMsg* pclMsg, SI32 id)
 
 	//		if(m_pDialog[ NDECREEPASSWD_DLG]==NULL)
 	//		{
-	//			CreateInterface(NDECREEPASSWD_DLG);						
-	//		}
-	//	}
-	//	//((CNDecreePasswdDlg*)m_pDialog[ NDECREEPASSWD_DLG])->Set(szID, szPassword);
-	//}				
 
 	//	}
 	//윈도우 모드 일때.

@@ -47,11 +47,6 @@ void NStrSubResignChiefDlg::NDlgTabProc( UINT nEvent, int nControlID, CControlle
 			//}
 			//else
 			//{
-			//	TCHAR* pText;
-			//	if( m_pStrManager->siRankType == RANKTYPE_CITYHALL ) pText = GetTxtFromMgr(1547);
-			//	else pText = GetTxtFromMgr(1440);
-			//	SetMainExplain(pText);
-			//}
 
 		}		
 

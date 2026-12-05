@@ -669,34 +669,10 @@ bool cltSkillManager::IsManufactureSkill(SI32 skillunique)
 	bool	bRet = false;
 	switch(pclSkillInfo[skillunique]->siSkillType)
 	{
-	//case SKILLTYPE_WEAR:			// 장비제작술  
-	//case SKILLTYPE_ACCESSARY:		// 장신구제작술
-	//case SKILLTYPE_MAKEWEAPON:		// 무기제작술
-	//case SKILLTYPE_MAKETOOL:		// 도구제작술
 	//	{
-	//		bRet = true;
-	//	}
-	//	break;
-	//case SKILLTYPE_SEA:				// 해양기술
 	//	{
-	//		if(skillunique == SKILL_MAKETOOL1)		bRet= true;
-	//	}
-	//	break;
-	//case SKILLTYPE_HARVEST:			// 기본생산술
 	//	{
-	//		if(skillunique == SKILL_MAKEMED)		bRet= true;
-	//		if(skillunique == SKILL_MAKEFOOD)		bRet= true;
-	//	}
-	//	break;
-	//case SKILLTYPE_MAKEAVATAR:		// [지연] 아바타아이템 제작술
 	//	{
-	//		if(skillunique == SKILL_MAKEAVATAR_DRESS)	bRet=true;
-	//		if(skillunique == SKILL_MAKEAVATAR_HAT)		bRet=true;
-	//		if(skillunique == SKILL_MAKEAVATAR_MANTLE)	bRet=true;
-	//		if(skillunique == SKILL_MAKEAVATAR_RING)	bRet=true;
-	//		if(skillunique == SKILL_MAKEAVATAR_NECK)	bRet=true;
-	//	}
-	//	break;
 
 	//	[종호_SKILLINTERFACE]
 		case SKILLTYPE_R_MAKEWEAPON:	// 무기제작술

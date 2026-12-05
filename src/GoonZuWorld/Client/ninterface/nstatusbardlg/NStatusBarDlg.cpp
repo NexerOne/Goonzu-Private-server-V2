@@ -1083,10 +1083,6 @@ void CNStatusBarDlg::DrawDialogFirst( SI32 ScreenRX, SI32 ScreenRY )
 	//	TSpr *pImeSpr = pclclient->m_pInterfaceMgr->GetInterfaceImgrMgr()->LoadInterfaceImg( TEXT("Ninterface/common/common_18x18_00_000.SPR") );
 	//	if( NULL != pImeSpr )
 	//	{
-	//		GP.PutSpr( pImeSpr, GetX()+ GetWidth() - pVersionSpr->GetXSize() + pclclient->GetScreenRX() +2 , GetY() + GetHeight() - pVersionSpr->GetYSize() + pclclient->GetScreenRY() + 5 ,0 );
-	//	}
-	//}
-	//else
 	//{
 	//	TSpr *pImeSpr = pclclient->m_pInterfaceMgr->GetInterfaceImgrMgr()->LoadInterfaceImg( TEXT("Ninterface/common/common_18x18_00_000.SPR") );
 	//	if( NULL != pImeSpr )

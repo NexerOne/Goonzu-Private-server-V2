@@ -114,12 +114,6 @@ void NHorseMarketUserDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerO
 
 				// 팔수 있는 말인지 체크한다.
 				// KHY - 0622 - 군주S 초보자용  망아지 추가.   //KHY - 0911 - 호랑이 추가.
-				// PCK : 낙타추가 (08.03.06)
-				// PCK : 이벤트용 호랑이 추가 (08.04.01)
-				// PCK : 코끼리 추가 (08.06.12)
-				// PCK : 백호 추가 (08.08.14)
-				// PCK : 오토바이 추가 (08.09.02)
-				// PCK : 불해치 추가 (08.12.10)
 				// 체험용 백마 : 손성웅-2009.03.17
 				// PCK : 바포메트 추가 (09.07.30)
 				switch ( pclHorse->siHorseUnique )

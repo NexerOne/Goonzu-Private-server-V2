@@ -438,18 +438,7 @@ void CNNPCTradeDlg::LoadUserInventory()
 	//	{
 	//		if(m_pPersonItemInfo->clItem[i].siUnique == ITEMUNIQUE(24105))
 	//		{
-	//			m_clUserItem[ i ] = m_pPersonItemInfo->clItem[ i ];
-	//			m_siUserItemPrice[ i ] = pclClient->pclItemManager->pclItemPrice->GetPriceSellToNPC(pclClient->pclItemManager,  m_clUserItem[ i ].siUnique );
-	//		}
-	//		else
 	//		{
-	//			m_clUserItem[ i ].Init();
-	//			m_siUserItemPrice[ i ] = 0;				
-	//		}
-	//	}
-	//	m_clUserItem[ i ] = m_pPersonItemInfo->clItem[ i ];
-	//	m_siUserItemPrice[ i ] = pclClient->pclItemManager->pclItemPrice->GetPriceSellToNPC(pclClient->pclItemManager,  m_clUserItem[ i ].siUnique );
-	//}	
 	SettingListView();
 	
 	return;
@@ -674,14 +663,6 @@ void CNNPCTradeDlg::Show(SI32 npckind)
 
 	//else if ( m_siNPCKind == pclClient->GetUniqueFromHash(TEXT("KIND_RUSSIATRADER")) )
 	//{
-	//	m_pNNPCTradeStatic1->SetFileName(TEXT("Interface/Portrait/portraiticon.spr"));
-	//	m_pNNPCTradeStatic1->SetFontIndex(pclClient->GetUniqueFromHash(TEXT("KIND_RUSSIATRADER"))-1);
-	//	TCHAR* pText = GetTxtFromMgr(1175);			
-	//	SetTitle(pText);
-	//	pText = GetTxtFromMgr(1176);
-	//	m_pNNPCTradeStatic2->SetBKColorUse(true);
-	//	m_pNNPCTradeStatic2->SetBorder(true);
-	//	m_pNNPCTradeStatic2->SetText(pText,DT_WORDBREAK);	
 
 	//}
 	else{}
@@ -1125,11 +1106,6 @@ void CNNPCTradeDlg::SetText( SI32 siTextIndex )
 	//			TCHAR* pText = GetTxtFromMgr(1183);
 
 
-	//			//	SetWindowText( m_hNPCTradeInfoViewEdit, pText );
-	//			m_pNNPCTradeStatic2->SetText(pText,DT_WORDBREAK);
-	//		}
-	//		break;
-	//	case SYSTEMNPC_FAIL_BUY_REASPON_MONEY_INSUFFICIENTY:
 	//		{
 	//			cltClient *pclclient = (cltClient*)pclClient;
 	//			pclclient->pclMusic->PushEffect( pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_FAILURE")), 0, 0 );
@@ -1137,11 +1113,6 @@ void CNNPCTradeDlg::SetText( SI32 siTextIndex )
 	//			TCHAR* pText = GetTxtFromMgr(1184);
 
 
-	//			//SetWindowText( m_hNPCTradeInfoViewEdit, pText );
-	//			m_pNNPCTradeStatic2->SetText(pText,DT_WORDBREAK);
-	//		}
-	//		break;
-	//	case SYSTEMNPC_SUCCESS_SELL:
 	//		{
 	//			cltClient *pclclient = (cltClient*)pclClient;
 	//			pclclient->pclMusic->PushEffect( pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_SUCCESS")), 0, 0 );
@@ -1149,11 +1120,6 @@ void CNNPCTradeDlg::SetText( SI32 siTextIndex )
 	//			TCHAR* pText = GetTxtFromMgr(1185);
 
 
-	//			//SetWindowText( m_hNPCTradeInfoViewEdit, pText );
-	//			m_pNNPCTradeStatic2->SetText(pText,DT_WORDBREAK);
-	//		}
-	//		break;
-	//	case SYSTEMNPC_FAIL_SELL_BULLETITEM:
 	//		{
 	//			cltClient *pclclient = (cltClient*)pclClient;
 	//			pclclient->pclMusic->PushEffect( pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_FAILURE")), 0, 0 );
@@ -1161,10 +1127,6 @@ void CNNPCTradeDlg::SetText( SI32 siTextIndex )
 	//			TCHAR* pText = GetTxtFromMgr(5837);
 	//			m_pNNPCTradeStatic2->SetText(pText,DT_WORDBREAK);
 
-	//			//SetWindowText( m_hNPCTradeInfoViewEdit, pText );
-	//		}
-	//		break;
-	//	case SYSTEMNPC_FAIL_SELL_ITEMMALLITEM:
 	//		{
 	//			cltClient *pclclient = (cltClient*)pclClient;
 	//			pclclient->pclMusic->PushEffect( pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_FAILURE")), 0, 0 );
@@ -1172,19 +1134,10 @@ void CNNPCTradeDlg::SetText( SI32 siTextIndex )
 	//			TCHAR* pText = GetTxtFromMgr(5588);
 	//			m_pNNPCTradeStatic2->SetText(pText,DT_WORDBREAK);
 
-	//			//SetWindowText( m_hNPCTradeInfoViewEdit, pText );
-	//		}
-	//		break;
-	//	case SYSTEMNPC_FAIL_SELL_QUESTITEM:
 	//		{
 	//			cltClient *pclclient = (cltClient*)pclClient;
 	//			pclclient->pclMusic->PushEffect( pclClient->GetUniqueFromHash(TEXT("SOUND_EFFECT_FAILURE")), 0, 0 );
 
-	//			TCHAR* pText = GetTxtFromMgr(6142);
-	//			m_pNNPCTradeStatic2->SetText(pText,DT_WORDBREAK);
-	//		}
-	//		break;
-	//	}			
 
 	//}
 	else

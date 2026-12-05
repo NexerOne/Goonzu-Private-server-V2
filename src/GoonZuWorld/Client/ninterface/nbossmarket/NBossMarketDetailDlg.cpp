@@ -35,48 +35,17 @@ extern cltCommonLogic* pclClient;
 
 CNBossMarketDetailDlg::CNBossMarketDetailDlg()
 {
-	//m_bShow = true;
-	//m_bFileNameMode = false;	// 디폴트가 그림 파일 하나, Index만 바뀜
-	//m_bMustDelete = false;		// m_psiImageIndex를 new로 할당 했는지 여부
-	//m_siCurSceneIndex = 0;		// 현재 장면 번호
-	//m_siMaxScene = -1;			
-	//m_psiTextIndex = NULL;		
-	//m_psiImageIndex = NULL;		
-	//m_ppImageFileName = NULL;
 
-	//m_pPortraitImage = NULL;
-	//m_pDetailImage = NULL;
-	//m_pExplainEdit = NULL;
-	//m_pPrevButton = NULL;
-	//m_pNextButton = NULL;
-	//m_pCloseButton = NULL;
 
 }
 
 CNBossMarketDetailDlg::~CNBossMarketDetailDlg()
 {
-	//if(m_pPortraitImage)
-	//	delete m_pPortraitImage ;
-	//if(m_pDetailImage)
-	//	delete m_pDetailImage ;
-	//if(m_pExplainEdit)
-	//	delete m_pExplainEdit ;
-	//if(m_pPrevButton)
-	//	delete m_pPrevButton ;
-	//if(m_pNextButton)
-	//	delete m_pNextButton ;
-	//if(m_pCloseButton)
-	//	delete m_pCloseButton ;
 
 	//if(m_psiTextIndex)
 	//	delete m_psiTextIndex;
 	//if(m_bMustDelete && m_psiImageIndex)
 	//{
-	//	delete m_psiImageIndex;
-	//	m_psiImageIndex = NULL;
-	//}		
-	//if(m_ppImageFileName)
-	//	delete [] m_ppImageFileName;
  //   // WM_TIMER 를 사용할때
 	////SetTimerOnOff( false );
 
@@ -93,12 +62,6 @@ void CNBossMarketDetailDlg::Create()
 	//	file.LoadFile(TEXT("NInterface/Data/NBossMarketDlg/DLG_NBossMarketDetail.ddf"));
 	//	file.CreatePopupDialog( this, NBOSSMARKETDETAIL_DLG, TEXT("dialog_bossmarketdetail"), StaticNBossMarketDetailDlgProc );
 
-	//	m_pPortraitImage = new CImageStatic( this );
-	//	m_pDetailImage = new CImageStatic( this );
-	//	m_pExplainEdit = new CEdit( this );
-	//	m_pPrevButton = new CButton( this );
-	//	m_pNextButton = new CButton( this );
-	//	m_pCloseButton = new CButton( this );
 
 	//	// Dialog 고정 위치 지정!
 	//	if(pclclient && pclclient->m_pDialog[ NSOUNDONOFF_DLG ])
@@ -119,18 +82,7 @@ void CNBossMarketDetailDlg::Create()
 	//	file.CreateControl(m_pExplainEdit,		NBOSSMARKETDETAIL_DLG_EXPLAINEDIT,     TEXT("editbox_explain"));
 	//	// NBOSSMARKET_DLG_BUTTON1 ~ NBOSSMARKET_DLG_BUTTON5까지
 
-	//	file.CreateControl(m_pPrevButton, NBOSSMARKETDETAIL_DLG_PREVBUTTON,	TEXT("button_prev"));
-	//	file.CreateControl(m_pNextButton, NBOSSMARKETDETAIL_DLG_NEXTBUTTON,	TEXT("button_next"));
-	//	file.CreateControl(m_pCloseButton, NBOSSMARKETDETAIL_DLG_CLOSE,	TEXT("button_close"));
-	//	TCHAR* pTitle = GetTxtFromMgr(3707);
-	//	SetTitle(pTitle);
 
-	//	TCHAR* pText = GetTxtFromMgr(3708);
-	//	m_pPrevButton->SetText(pText, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-	//	pText = GetTxtFromMgr(3709);
-	//	m_pNextButton->SetText(pText, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-	//	pText = GetTxtFromMgr(3303);
-	//	m_pCloseButton->SetText(pText, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
 
 	//	CheckValidation();
@@ -168,10 +120,6 @@ void CALLBACK CNBossMarketDetailDlg::NBossMarketDetailDlgProc( UINT nEvent, int 
 
 	//case NBOSSMARKETDETAIL_DLG_CLOSE:
 	//	{
-	//		Hide();
-	//	}
-	//	break;
-	//case NBOSSMARKETDETAIL_DLG_PREVBUTTON:
 	//	{
 	//		switch( nEvent )
 	//		{
@@ -179,16 +127,6 @@ void CALLBACK CNBossMarketDetailDlg::NBossMarketDetailDlgProc( UINT nEvent, int 
 	//			{
 	//				m_siCurSceneIndex--;
 
-	//				if( CheckValidation() == TRUE )
-	//					UpdateControls( m_siCurSceneIndex );
-	//				else
-	//					m_siCurSceneIndex++;
-	//			}
-	//			break;
-	//		}
-	//	}
-	//	break;
-	//case NBOSSMARKETDETAIL_DLG_NEXTBUTTON:
 	//	{
 	//		switch( nEvent )
 	//		{
@@ -196,16 +134,6 @@ void CALLBACK CNBossMarketDetailDlg::NBossMarketDetailDlgProc( UINT nEvent, int 
 	//			{
  //                   m_siCurSceneIndex++;
 
-	//				if( CheckValidation() == TRUE )
-	//					UpdateControls( m_siCurSceneIndex );
-	//				else
-	//					m_siCurSceneIndex--;
-	//			}
-	//			break;
-	//		}
-	//	}
-	//	break;
-	//}
 }
 
 bool CNBossMarketDetailDlg::CheckValidation()
@@ -216,16 +144,7 @@ bool CNBossMarketDetailDlg::CheckValidation()
 
 	//	for(SI16 i= 0; i<m_siMaxScene; i++)
 	//	{
-	//		if(m_ppImageFileName[i] == NULL)
-	//			return FALSE;
-	//	}
-	//}
-	//else
 	//{
-	//	if( m_siCurSceneIndex <= 0 ) 
- //           m_pPrevButton->Enable( false );
-	//	else
-	//		m_pPrevButton->Enable( true );
 
 	//	if( m_psiTextIndex == NULL || m_siMaxScene <= 0 ) return FALSE;
 
@@ -243,10 +162,6 @@ bool CNBossMarketDetailDlg::CheckValidation()
 	//			//	cltMsg clMsg(GAMEMSG_REQUEST_QUESTSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
 	//			//	pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
 	//			//}
-	//		}
-	//	}
-	//	else
-	//		m_pNextButton->Enable( true );
 	//
 	//	if(m_siCurSceneIndex < 0 || m_siCurSceneIndex >= m_siMaxScene )
 	//		return FALSE;
@@ -266,10 +181,6 @@ bool CNBossMarketDetailDlg::CheckValidation()
 	//		m_psiImageIndex = new SI16[m_siMaxScene];
 	//		for(SI16 i= 0; i<m_siMaxScene; i++)
 	//		{
- //               m_psiImageIndex[ i ] = i;           
-	//		}
-	//	}
-	//}
 
 	return TRUE;
 }
@@ -317,11 +228,6 @@ void CNBossMarketDetailDlg::SetImageInfo( TCHAR* in_pImageFullPath, SI16 in_siMa
 
 	//for(SI16 i=0; i<in_siMaxIndex; i++)
 	//{
-	//	if(in_pImageFont != NULL )
-	//		m_psiImageIndex[ i ] = in_pImageFont[ i ];
-	//	else
-	//		m_psiImageIndex[ i ] = i;
-	//}
 
 	//m_pDetailImage->SetFontIndex( m_siCurSceneIndex );
 }
@@ -356,20 +262,12 @@ bool CNBossMarketDetailDlg::IsShow()
 
 void CNBossMarketDetailDlg::Show()
 {
-	//if( m_bShow == true )
-	//	m_bShow = false;
-	//else
-	//	m_bShow = true;
 
 	//CDialogController::Show( m_bShow );
 }
 
 void CNBossMarketDetailDlg::Hide()
 {
-	//if( m_bShow == false )
-	//	m_bShow = true;
-	//else
-	//	m_bShow = false;
 
 	//CDialogController::Show( m_bShow );
 }

@@ -1728,10 +1728,6 @@ void CInterfaceMgr::SetCandidateWindow( LPCANDIDATELIST pCandidateList, SI16 Can
 						//if( pclClient->IsWhereServiceArea(ConstServiceArea_Taiwan) &&
 						//	(pCandidateList->dwCount -1) / 9 + 1 > 1)
 						//{
-						//	StringCchPrintf(szBuffer, 256, TEXT(" Shift+"));							
-						//	Rect.top += 1;
-						//	DrawText( hDC, szBuffer, _tcslen( szBuffer ), &Rect, DT_LEFT | DT_VCENTER | DT_SINGLELINE );
-						//}							
 					}
  					else
 					{

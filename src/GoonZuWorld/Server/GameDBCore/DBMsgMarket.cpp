@@ -776,10 +776,6 @@ void DBGameProtocol::NewOrderMarket()
 	//	char log[512] = "";
 	//	sprintf(log, "VillageUnique = %d, FromInvPos = %d, MarketIndex = %d, Amount = %d, Price = %I64d"
 	//		, pRecvMsg->siVillageUnique, pRecvMsg->siItemPos, sendMsg.clOrder.siOrderIndex, pRecvMsg->clOrder.siAmount, pRecvMsg->clOrder.siPrice
-	//		);
-	//	sDBLogMsg_QueryString LogMsg("Set UnionMarket Order", sendMsg.clOrder.siPersonID, NULL, 0, pRecvMsg->clOrder.clItemData.siUnique, log);
-	//	SendLogMsg((sPacketHeader *)&LogMsg);
-	//}
 }
 
 void DBGameProtocol::UnionMarketAccount()

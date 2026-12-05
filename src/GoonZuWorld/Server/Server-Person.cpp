@@ -3446,20 +3446,11 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_USERLISTBYCOUNTRY( cltMsg* pclMsg, SI32 id
 		//			( pclCM->CR[tempid]->pclCI->clBI.bShowCountry == TRUE || 
 		//			pclCM->CR[tempid]->pclCI->clBI.siCountryID == pclCM->CR[id]->pclCI->clBI.siCountryID ) )
 		//		{
-		//			personid[usercount] = pclCM->CR[tempid]->pclCI->GetPersonID();
-		//			StringCchCopy( charname[usercount], MAX_PLAYER_NAME, pclCM->CR[tempid]->GetName() );
-		//			charlevel[usercount] = pclCM->CR[tempid]->pclCI->clIP.GetLevel();
-		//			TCHAR* homevillage = pclClient->pclVillageManager->GetName( pclCM->CR[tempid]->pclCI->clBI.siHomeVillage );
-		//			if ( homevillage == NULL ) 
 		//			{
 		//				StringCchCopy( villagename[usercount], 32,  TEXT("") );	
 		//			}
 		//			else
 		//			{
-		//				StringCchCopy( villagename[usercount], 32,  homevillage );	
-		//			}
-		//			usercount++;
-		//		}
 
 		//		if ( usercount >= MAX_USERLIST_NUM ) break;
 		//	}
@@ -3500,13 +3491,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_LOWLEVELLIST(cltMsg* pclMsg, SI32 id)
 	//		{
 	//			if( pclCM->CR[id]->GetCharUnique() != pclCM->CR[siLowLevelCharUnique[NumUser]]->GetCharUnique() )
 	//			{
-	//				LowLevel[NumUser].clPerson = pclCM->CR[siLowLevelCharUnique[NumUser]]->pclCI->clBI.clPerson;
-	//				LowLevel[NumUser].siLevel = pclCM->CR[siLowLevelCharUnique[NumUser]]->pclCI->clIP.GetLevel();
-	//				strcat(LowLevel[NumUser].szAccountID, pclCM->CR[siLowLevelCharUnique[NumUser]]->pclCI->clBI.szAccountID);
-	//			}
-	//		}
-	//	}
-	//}
 	while(userid = pclCM->GetCharOrder(index) )
 	{
 		index++;
@@ -6101,10 +6085,6 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_DIVINATION_ROULETTE(cltMsg* pclMsg,SI32 id
 			//	// 룰렛을 돌리고 있는 마을과 가입된 마을이 같다면, 0.7배 가격
 			//	if( pclchar->GetMapIndex() == pclchar->pclCI->clBI.siHomeVillage)
 			//	{
-			//		siPrice *= 0.7;
-			//	}
-			//}
-			//else
 			//{
 			//	// 마을에 가입조차 되어있지 않으면 1.5배 가격
 			//	siPrice *= 1.5;

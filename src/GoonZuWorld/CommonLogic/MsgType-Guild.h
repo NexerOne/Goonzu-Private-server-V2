@@ -1196,10 +1196,6 @@ public:
 //
 //	cltGameMsgResponse_SendUserList( InGuidWar* pHomUserList, InGuidWar* pAwayUserList  )
 //	{
-//		memcpy(HomeUseerList,pHomUserList,sizeof(InGuidWar)*MAX_INMAPPERSONNUM);
-//		memcpy(AwayUseerList,pAwayUserList,sizeof(InGuidWar)*MAX_INMAPPERSONNUM);
-//	}
-//};
 //enum
 //{
 //	END_WIN	=	0,	// ½Â ¹« ÆÐ 

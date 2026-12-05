@@ -1325,26 +1325,12 @@ void CPVP_LeagueMgr::PVP_League_LevelUp( SI32 siID ,SI32 siStrightWinCountGrade 
 	//	SI32 ChangedGrade = siGradeNow + MAX_PVP_LEAGUE_GRADE_UP_DOWN_POINT	;
 	//	if ( ChangedGrade > PVP_LEAGUE_GRADE_1 ) 
 	//	{
-	//		ChangedGrade = PVP_LEAGUE_GRADE_1	;
-	//	}
-	//	pclChar->SetPVP_LeagueStraight_Win_Grade( 0 )	;
-	//	LogGradeUpDown(pclChar->pclCI->GetPersonID() ,siGradeNow, ChangedGrade,LOGCOMMAND_INDEX_PVP_LEAGUE_GRADE_UP );
-	//	sDBRequest_PVP_League_Battle_ChangeGrade clMsg(  pclChar->pclCI->GetPersonID() ,  ChangedGrade );
-	//	pclserver->pclGameDBProcess->SendMsg( DBSELECT_SYSTEM, (sPacketHeader *)&clMsg);
-	//}
 	//// 5등급 미만 2연승 했을 경우 케릭터의 등급을 올려준다
 	//else if(siGradeNow <= PVP_LEAGUE_GRADE_6 && siStrightWinCountGrade != 0  && siStrightWinCountGrade % 2 == 0 )
 	//{
 	//	SI32 ChangedGrade = siGradeNow + MAX_PVP_LEAGUE_GRADE_UP_DOWN_POINT	;
 	//	if ( ChangedGrade >  PVP_LEAGUE_GRADE_1 ) 
 	//	{
-	//		ChangedGrade = PVP_LEAGUE_GRADE_1	;
-	//	}
-	//	pclChar->SetPVP_LeagueStraight_Win_Grade( 0 )	;
-	//	LogGradeUpDown(pclChar->pclCI->GetPersonID() ,siGradeNow, ChangedGrade,LOGCOMMAND_INDEX_PVP_LEAGUE_GRADE_UP );
-	//	sDBRequest_PVP_League_Battle_ChangeGrade clMsg(  pclChar->pclCI->GetPersonID() ,  ChangedGrade );
-	//	pclserver->pclGameDBProcess->SendMsg( DBSELECT_SYSTEM, (sPacketHeader *)&clMsg);		
-	//}
 }
 
 void CPVP_LeagueMgr::PVP_League_LevelDown( SI32 siID , SI32 siStrightLoseCountGrade )
@@ -1373,13 +1359,6 @@ void CPVP_LeagueMgr::PVP_League_LevelDown( SI32 siID , SI32 siStrightLoseCountGr
 	//	SI32 ChangeGrade = siMyGrade - MAX_PVP_LEAGUE_GRADE_UP_DOWN_POINT	;
 	//	if ( ChangeGrade <= PVP_LEAGUE_GRADE_9 ) 
 	//	{
-	//		ChangeGrade = PVP_LEAGUE_GRADE_9	;
-	//	}
-	//	pclChar->SetPVP_LeagueStraight_Lose_Grade( 0 )	;
-	//	LogGradeUpDown(pclChar->pclCI->GetPersonID() ,siMyGrade, ChangeGrade,LOGCOMMAND_INDEX_PVP_LEAGUE_GRADE_DOWN );
-	//	sDBRequest_PVP_League_Battle_ChangeGrade clMsg(  pclChar->pclCI->GetPersonID() ,  ChangeGrade );
-	//	pclserver->pclGameDBProcess->SendMsg( DBSELECT_SYSTEM, (sPacketHeader *)&clMsg);		
-	//}
 	//// 5등급 미만 2연패 했을 경우 케릭터의 등급을 내린다.
 	//else if(pclChar->GetPVP_LeagueGrade() <= PVP_LEAGUE_GRADE_6  &&	siStrightLoseCountGrade != 0 && siStrightLoseCountGrade % 2 == 0 ) 
 	//{
@@ -1387,12 +1366,6 @@ void CPVP_LeagueMgr::PVP_League_LevelDown( SI32 siID , SI32 siStrightLoseCountGr
 	//	SI32 ChangeGrade = siMyGrade - MAX_PVP_LEAGUE_GRADE_UP_DOWN_POINT	;
 	//	if ( ChangeGrade <= PVP_LEAGUE_GRADE_9 ) 
 	//	{
-	//		ChangeGrade = PVP_LEAGUE_GRADE_9	;
-	//	}
-	//	pclChar->SetPVP_LeagueStraight_Lose_Grade( 0 )	;
-	//	LogGradeUpDown(pclChar->pclCI->GetPersonID() ,siMyGrade, ChangeGrade,LOGCOMMAND_INDEX_PVP_LEAGUE_GRADE_DOWN );
-	//	sDBRequest_PVP_League_Battle_ChangeGrade clMsg(  pclChar->pclCI->GetPersonID() ,  ChangeGrade );
-	//	pclserver->pclGameDBProcess->SendMsg( DBSELECT_SYSTEM, (sPacketHeader *)&clMsg);		
 
 	//}
 }

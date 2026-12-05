@@ -337,10 +337,6 @@ cltCharServer::cltCharServer() : cltCharCommon()
 	//siMiningRentVillageUnique = 0;
 	bAutoMining = false;
 	dwPreGetMiningItemClock = 0;
-	//dwMiningClock = 0;
-	//dwStartAgricultureClock = 0;
-	//siLeaseLandVillage = 0;
-	//uiLeaseLandExpire = 0;
 
 	//-----------------------------
 	// 생산활동 정보
@@ -4635,11 +4631,6 @@ void cltCharServer::DeathPenalty(SI32 killedmode, TCHAR* szkillername)
 		//		cltGuildInfo* pGuild = pclClient->pclGuildManager->GetGuildInfo(pclCI->clBI.clGuildRank.GetGuildUnitIndex());
 		//		if ( pGuild )
 		//		{
-		//			sDBRequest_Guild_ChangeGuildPoint clMsg(pclCI->clBI.clGuildRank.GetGuildUnitIndex(),pclCI->GetPersonID(),-3,TYPE_GUILDPOINT_REMOVE_DEAD);
-		//			pclClient->SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
-		//		}
-		//	}
-		//}
 
 	}
 
@@ -6635,12 +6626,6 @@ void cltCharServer::DecreaseCrystalDurDE(SI16 durvary)
 	SubDecreaseCrystalDur(PERSONITEM_SHOES,durvary);
 
 	// 아바타 결정체는 내구도를 감소 시키지 않는다.
-	//SubDecreaseCrystalDur(PERSONITEM_NECK,durvary);
-	//SubDecreaseCrystalDur(PERSONITEM_RING1,durvary);
-	//SubDecreaseCrystalDur(PERSONITEM_RING2,durvary);
-	//SubDecreaseCrystalDur(PERSONITEM_MANTLE,durvary);
-	//SubDecreaseCrystalDur(PERSONITEM_HAT,durvary);
-	//SubDecreaseCrystalDur(PERSONITEM_DRESS,durvary);
 }
 
 void cltCharServer::SubSendClientCrystalDurability(SI16 ActiveItem)

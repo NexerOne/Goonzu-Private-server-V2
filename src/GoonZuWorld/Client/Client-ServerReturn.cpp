@@ -3266,10 +3266,6 @@ void cltClient::OperateByServerResponseValueGlobal(const cltServerResponseValue*
 			//	if ( !pText ) break ;
 			//	if( pclClient->siServiceArea ==  ConstServiceArea_Korea )
 			//	{
-			//		( (CNoticeEvnetMsgDlg *)m_pDialog[ NOTICEEVENTMSG_DLG ])->SetGlobalImage(pText, gimg);
-			//	}
-			//}
-			//else if( pclClient->siServiceArea == ConstServiceArea_China ) //Áß±¹¾î
 			//{
 
 			//}

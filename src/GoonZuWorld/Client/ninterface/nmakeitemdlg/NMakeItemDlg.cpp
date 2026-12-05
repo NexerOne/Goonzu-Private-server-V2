@@ -112,11 +112,6 @@ void CNMakeItemDlg::Set( cltItem *pclItem, SI32 baseexp, SI32 skillunique,SI32 s
 
 	//switch( m_siImageType )
 	//{
-	//case GIMG_ITEMIMG0 : m_pNMakeitemImage->SetFileName(TEXT("GImg/ItemImg0.SPR")); break;
-	//case GIMG_ITEMIMG1 : m_pNMakeitemImage->SetFileName(TEXT("GImg/ItemImg1.SPR")); break;
-	//case GIMG_ITEMIMG2 : m_pNMakeitemImage->SetFileName(TEXT("GImg/ItemImg2.SPR")); break;
-	//case GIMG_ITEMIMG3 : m_pNMakeitemImage->SetFileName(TEXT("GImg/ItemImg3.SPR")); break;
-	//}
 	m_pNMakeitemImage->SetItemSprType(m_siImageType);
 	m_pNMakeitemImage->SetFontIndex(m_siImageIndex);
 

@@ -345,15 +345,7 @@ SI32 cltItemManagerCommon::GetHighItemDate()
 	//SI32 siRand = rand()% 100;
 	//if(siRand >= 0 && siRand < 10)			// 10% : 7 ~ 13일
 	//{
-	//	siUseDate = 7;
-	//	siUseDate += rand() % 7;
-	//}
-	//else if(siRand >= 10 && siRand < 80)	// 70% : 14일 ~ 22일
 	//{
-	//	siUseDate = 18;
-	//	siUseDate += (rand() % 9) - 4;
-	//}
-	//else if(siRand >= 80 && siRand < 100)	// 20% : 23 ~ 28일
 	//{
 	//	siUseDate = 23;
 	//	siUseDate += rand() % 6;
@@ -1373,20 +1365,10 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 			//// 행운을 설정한다. 
 			//if(pclitem->clItemArmour.uiLuck)
 			//{
-			//	if ( magrate != 0 && magrate > 0 && magrate <= 500 )
-			//		qualityrate = magrate ;
-			//	else
-			//		qualityrate = GetAverage(orgqualityrate, bCanMakeRareItemSwitch, addlevel);
-			//	if ( randaddrate == 1 )
 			//	{
 			//		randaddrate = rand() % 2 ;
 			//		if ( randaddrate == 0 )
 			//		{
-			//			qualityrate = qualityrate + ( qualityrate * monstercorp / 100000 ) ;
-			//		}
-			//	}
-			//	if(qualityrate >= RARE2_ITEM_RATE)*pbrareswitch = 1;		// 명품 생산
-			//	else if ( qualityrate >= RARE1_ITEM_RATE && *pbrareswitch != 1 )*pbrareswitch = 2; // 호품생산
 
 			//	pclitem->clItemArmour.uiLuck	= min(500, pclitem->clItemArmour.uiLuck * qualityrate / 100 );
 			//}
@@ -1394,20 +1376,10 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 			//// 기술 향상을 설정한다. 
 			//if(pclitem->clItemArmour.uiSkillUp)
 			//{
-			//	if ( skillrate != 0 && skillrate > 0 && skillrate <= 500 )
-			//		qualityrate = skillrate ;
-			//	else
-			//		qualityrate = GetAverage( max(10, orgqualityrate) , bCanMakeRareItemSwitch, addlevel);
-			//	if ( randaddrate == 1 )
 			//	{
 			//		randaddrate = rand() % 2 ;
 			//		if ( randaddrate == 0 )
 			//		{
-			//			qualityrate = qualityrate + ( qualityrate * monstercorp / 100000 ) ;
-			//		}
-			//	}
-			//	if(qualityrate >= RARE2_ITEM_RATE)*pbrareswitch = 1;		// 명품 생산
-			//	else if ( qualityrate >= RARE1_ITEM_RATE && *pbrareswitch != 1 )*pbrareswitch = 2; // 호품생산
 
 			//	pclitem->clItemArmour.uiSkillUp	= min(60, pclitem->clItemArmour.uiSkillUp * qualityrate / 100 );
 			//}
@@ -1581,10 +1553,6 @@ bool cltItemManagerCommon::MakeRandItemUnique(SI32 siunique, cltItem* pclitem,
 		{
 			// 아이템의 기본적인 qualityrate 를 결정한다.
 			//---------------------------------------------------------------------------------------------
-			//if ( attackrate != 0 && attackrate > 0 && attackrate <= 500 )
-			//	qualityrate = attackrate ;
-			//else
-			//	qualityrate = GetAverage(orgqualityrate, bCanMakeRareItemSwitch, addlevel);
 
 			if(pclitem->clItemAvatarNeck.uiSkillValue >0 )
 			{

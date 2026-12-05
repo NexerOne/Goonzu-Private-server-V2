@@ -42,10 +42,6 @@ void CDailyQuestMgr::Action( clock_t CurrentClock )
 	{
 		if ( m_pDailyQuestObjDataList[ i ].m_siMonsterKind == 0 )
 		{
-			//int pcroom = 0;
-//			for( int j = 0; j < MAX_AVAILABLE_DAILYQUEST_NUM; ++j ) {
-//				if( m_pDailyQuestObjDataList[ j ].m_bPCRoomQuest ) pcroom++;
-//			}
 
 //			if( pcroom < 5 ) {
 //				SetDailyQuestList( i, 0, TRUE );

@@ -146,11 +146,6 @@ public:
 
 	CButton*			m_pButtonPresent[6];
 //	CButton*			m_pButtonPresent1;				// 선물 버튼1
-//	CButton*			m_pButtonPresent2;
-//	CButton*			m_pButtonPresent3;
-//	CButton*			m_pButtonPresent4;
-//	CButton*			m_pButtonPresent5;
-//	CButton*			m_pButtonPresent6;
 
 	CButton*			m_pButtonReset;					// 미리 보기창 초기화
 	CButton*			m_pButtonNcoin;					// 엔코인 충전하기

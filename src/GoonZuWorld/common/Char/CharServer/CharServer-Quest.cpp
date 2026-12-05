@@ -277,11 +277,6 @@ bool cltCharServer::MakeSpecialQuest_Farm()
 	//{
 	//	if(pfarmlist)
 	//	{
-	//		delete[] pfarmlist;
-	//		pfarmlist = NULL;
-	//	}
-	//	return false;
-	//}
 
 	//if(farmitemnum <= 0)return false;
 
@@ -1016,10 +1011,6 @@ bool cltCharServer::MakeQuest_RemoveUnLuckStatus_NPCQuestComplete()
 	// 		siQuestUnique = m_arRemoveUnluckQuest_Unique[i];
 	// 		if ( false == pclCI->clQuestInfo.IsClear( pclClient->pclQuestManager, siQuestUnique ) )
 	// 		{
-	// 			siNPCKindUnique = pclClient->GetUniqueFromHash( ((TCHAR*)(m_arRemoveUnluckQuest_NPC[i])) );
-	// 			break;
-	// 		}
-	// 	}
 
 	//////////////////////////////////////////////////////////////////////////
 

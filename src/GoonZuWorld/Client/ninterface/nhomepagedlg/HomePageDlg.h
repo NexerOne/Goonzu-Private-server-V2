@@ -1,15 +1,9 @@
-#pragma once
+﻿#pragma once
 //#ifndef _NHOMEPAGE_H_
 //#define _NHOMEPAGE_H_
 //
 //#include "../Client/InterfaceMgr/DialogController.h"
 //
-//class CImageStatic;
-//class CButton;
-//class CComboBox;
-//class CListView;
-//class CEdit;
-//class CStatic;
 //
 //class CNHomePageDlg : public CDialogController
 //{

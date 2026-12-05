@@ -1224,10 +1224,6 @@ void cltQuestManager::DrawDirectionArrow( SI32 drawX, SI32 drawY )
 	//			{
 	//				DrawDirectionArrow( drawX, drawY, DecideDirection8( charXpos, charYpos, pclClient->pclCM->CR[id]->GetX(), pclClient->pclCM->CR[id]->GetY() ) );
 
-	//			}
-	//		}
-	//	}
-	//	break;
 	}
 }
 void cltQuestManager::DrawDirectionArrow( SI32 drawX, SI32 drawY, SI32 direction )

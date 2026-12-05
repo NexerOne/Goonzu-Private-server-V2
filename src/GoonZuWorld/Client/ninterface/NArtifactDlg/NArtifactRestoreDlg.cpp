@@ -525,12 +525,6 @@ bool NArtifactRestoreDlg::IsRestoreItemType(SI32 _siItemUnique)
 		case ITEMTYPE_ARMOUR:	
 		case ITEMTYPE_BELT:	
 		case ITEMTYPE_SHOES:	return true;	
-		//case ITEMTYPE_NECK:	
-		//case ITEMTYPE_RING:		
-		//case ITEMTYPE_CRYSTAL:	
-		//case ITEMTYPE_HAT:	
-		//case ITEMTYPE_DRESS:	
-		//case ITEMTYPE_MANTLE:	
 	}
 	return false;
 }

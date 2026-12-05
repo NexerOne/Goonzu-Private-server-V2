@@ -258,10 +258,6 @@ void CNAmberBoxDlg::SetItemList( SI32* _psiItemList, SI32 _siItemNum, SI16 _siUs
 	//if(0 == _siItemNum % WIDTHNUM) MinusHeight  += 44; 
 	//	    
 	//// 리스트뷰의 크기 변경. 
-	//SI32 siHeight = 0;
-	//siHeight  = m_InterfaceFactory.GetListView(AMBER_BOX_LISTVIEW_ITEMLIST)->GetHeight();
-	//siHeight -=  MinusHeight;
-	//m_InterfaceFactory.GetListView(AMBER_BOX_LISTVIEW_ITEMLIST)->SetHeight(siHeight);
 	//
 	//// 메인창의 크기 변경.
 	//siHeight  = GetHeight();

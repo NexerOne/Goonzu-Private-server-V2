@@ -1617,20 +1617,9 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_INITSTATUS(cltMsg* pclMsg, SI32 id)
 		//		// 스테이터스 초기화시 엘릭서도 같이 초기화 시킨다.
 		//		if( pclChar->pcltElixir && pclChar->pcltElixir->IsElixir() ) 
 		//		{
-		//			cltElixir_Info  clElixirInfo;
-		//			clElixirInfo.m_siEndMinuteVary	= pclChar->pcltElixir->GetMinuteVary();
-		//			clElixirInfo.m_uiMultiple 		= pclChar->pcltElixir->GetMultiple();
-		//			clElixirInfo.m_siPoint	  		= pclChar->pcltElixir->GetTotalPoint();
 
 		//			if(pclChar->pclCI->GetPersonID() > 0)
 		//			{
-		//				sDBRequest_Elixir_Set clMsg( pclChar->GetID(), pclChar->pclCI->GetPersonID(), &clElixirInfo );
-		//				SendDBMsg(DBSELECT_BASE, (sPacketHeader *)&clMsg);
-		//			}
-		//			else
-		//				pclClient->pclLog->FilePrint(TEXT("Config\\Elixir_Error.log"), TEXT("cltServer.DoMsg_GAMEMSG_REQUEST_INITSTATUS  - 1633 Line -> [PersonID : 0]"));
-		//		}
-		//	}
 
 		//	return;
 		//}
@@ -3103,16 +3092,7 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_BLACKARMYAPPLY(cltMsg* pclMsg,SI32 id)
 			//		else
 			//		{
 			//			// 소지금이 참가비보다 많을경우에만 신청
-			//			cltBlackArmyApplyPerson clPerson(pclchar->pclCI->clBI.clPerson, pclchar->siPartyIndex, bPartyLeader);
-			//			ApplyUnique = pclBlackArmyManager->ApplyPerson(&clPerson);
-			//		}
-			//	}
-			//	else
 			//	{
-			//		Result = -1;
-			//	}
-			//}
-			//else
 			//{
 			if (UserMoney < applyfee)
 			{

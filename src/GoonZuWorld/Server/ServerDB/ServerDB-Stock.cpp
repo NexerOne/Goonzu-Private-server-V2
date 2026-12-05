@@ -634,11 +634,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_SETSTOCKBIDVILLAGE(sPacketHeader* pPacket)
 //		if(returnval)
 //		{
 //			// 클라이언트로 서버의 응답값을 보낸다. 
-//			SendServerResponseMsg(RANKTYPE_CITYHALL, returnval,  0, 0, pclCM->CR[id]->GetCharUnique());
-//		}
-//		return;
-//	}
-//	else
 //	{
 //		returnval = SRVAL_STOCK_SUCCESS_BIDDING;
 //
@@ -1030,10 +1025,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_RETURNSTOCKBIDVILLAGE(sPacketHeader* pPacke
 	//	}
 
 	//	// 시작가 갱신 필요 없음
-	//	//SI32 amount = 0;
-	//	//SI32 beginningPrice;
-	//	//beginningPrice = (int)( pclStockManager->clStockBidderManager[ pclMsg->siVillageUnique ].clStockBidder[ 0 ].siPrice * 0.007 ) * 100;
-	//	//pclinfo->clCityhallStrInfo.siBeginningPrice = beginningPrice;
 
 	//	//sDBRequest_SetBeginningPrice sendMsg( pclMsg->siVillageUnique, beginningPrice );
 	//	//pclGameDBProcess->SendMsg((sPacketHeader *)&sendMsg);

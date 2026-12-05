@@ -459,10 +459,6 @@ void	cltGuildHuntMapWarStatMgr::DrawStatus(LPDIRECTDRAWSURFACE7 lpsurface, SI32 
 		//		//{
 		//		//	if(m_siKillUserUID > 0 && m_siDeathUserUID > 0)
 		//		//	{
-		//		//		TCHAR szKillUser[256];
-		//		//		itoa(m_siKillUserUID, szKillUser, 10);
-		//		//		TCHAR szDeathUser[256];
-		//		//		itoa(m_siDeathUserUID, szDeathUser, 10);
 
 		//		//		pclClient->pclMessage->DrawMultyColorText(hdc, awayX - 50, awayY+60, szKillUser, COLOR_DIALOG_LIGHTBLUE);
 		//		//		pclClient->pclMessage->DrawMultyColorText(hdc, awayX + 50, awayY+60, szDeathUser, COLOR_DIALOG_LIGHTBLUE);

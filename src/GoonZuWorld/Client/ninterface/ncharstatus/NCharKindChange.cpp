@@ -119,12 +119,6 @@ void cltNCharKindChange::Create()
 
 void cltNCharKindChange::Close()
 {
-	//if( m_pButton_left )  delete m_pButton_left;
-	//if( m_pImagestatic_portrait )  delete m_pImagestatic_portrait;
-	//if( m_pButton_right )  delete m_pButton_right;
-	//if( m_pStatictext_name )  delete m_pStatictext_name;
-	//if( m_pButton_change )  delete m_pButton_change;
-	//if( m_pButton_cancel )  delete m_pButton_cancel;
 	
 	DeleteDialog();
 }
@@ -171,15 +165,7 @@ void CALLBACK cltNCharKindChange::NCharKindChangeProc( UINT nEvent, int nControl
 					SetPortrait();
 					//for ( SI32 i = m_siSelectedUnique - 1 ; i > 0 ; i -- )
 					//{
-					//	if ( i == pclclient->pclCM->CR[1]->pclCI->clBI.GetKind() ) continue ;
-					//	cltKindInfo *pclKindInfo = pclClient->pclKindInfoSet->pclKI[i];
-					//	if ( pclKindInfo == NULL ) continue ;
-					//	if ( pclKindInfo->IsAtb(ATB_HERO) == false ) continue ;
 
-					//	m_siSelectedUnique = i ;
-					//	SetPortrait();
-					//	break;
-					//}
 				}
 				break;
 			}
@@ -210,15 +196,7 @@ void CALLBACK cltNCharKindChange::NCharKindChangeProc( UINT nEvent, int nControl
 
 					//for ( SI32 i = m_siSelectedUnique + 1 ; i < KIND_SYSTEM ; i ++ )
 					//{
-					//	if ( i == pclclient->pclCM->CR[1]->pclCI->clBI.GetKind() ) continue ;
-					//	cltKindInfo *pclKindInfo = pclClient->pclKindInfoSet->pclKI[i];
-					//	if ( pclKindInfo == NULL ) continue ;
-					//	if ( pclKindInfo->IsAtb(ATB_HERO) == false ) continue ;
 
-					//	m_siSelectedUnique = i ;
-					//	SetPortrait();
-					//	break;
-					//}
 				}
 				break;
 			}
@@ -282,20 +260,12 @@ void CALLBACK cltNCharKindChange::NCharKindChangeProc( UINT nEvent, int nControl
 					//	TCHAR* pText = GetTxtFromMgr(557);
 					//	StringCchPrintf(buffer, 256, pText);
 					//	
-					//	pText = GetTxtFromMgr(558);
-					//	pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pText,buffer);
-					//	return;
-					//}
 
 					//if ( pclclient->pclCM->CR[1]->pclCI->clCharItem.clItem[PERSONITEM_HAT].siUnique != 0 )
 					//{
 					//	TCHAR* pText = GetTxtFromMgr(559);
 					//	StringCchPrintf(buffer, 256, pText);
 					//	
-					//	pText = GetTxtFromMgr(560);
-					//	pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pText,buffer);
-					//	return;
-					//}
 
 					TCHAR* pText = GetTxtFromMgr(561);
 

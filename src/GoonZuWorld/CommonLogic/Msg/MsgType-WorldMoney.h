@@ -322,10 +322,6 @@ public:
 //			clInfo[i].Set(&pclinfo[i]);
 //		}
 //
-//		siIndex = index ;
-//		bEnd = end ;
-//	}
-//};
 
 class cltGameMsgResponse_TradeServer_Get_ListInfo
 {

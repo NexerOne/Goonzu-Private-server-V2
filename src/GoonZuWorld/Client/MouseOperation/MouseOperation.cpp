@@ -4237,10 +4237,6 @@ bool cltClient::OperateAutoLeftOrder()
 					//{
 					//	cltClient *pclclient = (cltClient*)pclClient;
 
-					//	TCHAR *pTitle = GetTxtFromMgr(5662);
-					//	TCHAR *pText = GetTxtFromMgr(10336);
-					//	pclclient->m_pDialog[ NOTIFYMSG_DLG ]->SetText( pTitle, pText);
-					//}
 
 				}
 			}
@@ -4428,10 +4424,6 @@ bool cltClient::OperateAutoLeftOrder()
 			//	{
 			//	if(m_pDialog[ NFANPRIEST_DLG ]==NULL)
 			//	{
-			//	CreateInterface(NFANPRIEST_DLG);
-			//	((CNFanPriestDlg*)m_pDialog[ NFANPRIEST_DLG ])->Set();
-			//	}
-			//	else
 			//	{
 			//	((CNFanPriestDlg*)m_pDialog[ NFANPRIEST_DLG ])->DeleteDialog();
 
@@ -4617,10 +4609,6 @@ bool cltClient::OperateAutoLeftOrder()
 			// 러시아무역상인
 			//else if ( pclCM->CR[id]->GetKind() == GetUniqueFromHash(TEXT("KIND_RUSSIATRADER")) )
 			//{
-			//	TCHAR buffer[1024] = TEXT("") ;
-			//	TCHAR* pText1 = GetTxtFromMgr(1100);
-			//	TCHAR* pText2 = GetTxtFromMgr(1101);
-			//	TCHAR* pText3 = GetTxtFromMgr(1102);
 
 			//	StringCchPrintf(buffer, 1024, pText1);
 

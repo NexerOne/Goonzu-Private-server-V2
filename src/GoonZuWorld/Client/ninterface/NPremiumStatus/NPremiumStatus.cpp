@@ -90,10 +90,6 @@ void CNPremiumStatus::Create()
 		if(m_StatusStatic[9])	m_StatusStatic[9]->SetUseToolTip( GetTxtFromMgr( 7102 ));
 		if(m_StatusStatic[10])	m_StatusStatic[10]->SetUseToolTip( GetTxtFromMgr( 10049 ));
 		if(m_StatusStatic[11])	m_StatusStatic[11]->SetUseToolTip( GetTxtFromMgr( 10050 ));
-		//if(m_StatusStatic[12])	m_StatusStatic[12]->SetUseToolTip( GetTxtFromMgr( 0 )); 아래에서 설정한다
-		//if(m_StatusStatic[13])	m_StatusStatic[13]->SetUseToolTip( GetTxtFromMgr( 0 )); 툴팁 없음
-		//if(m_StatusStatic[14])	m_StatusStatic[14]->SetUseToolTip( GetTxtFromMgr( 0 )); 아래에서 설정한다
-		//if(m_StatusStatic[15])	m_StatusStatic[15]->SetUseToolTip( GetTxtFromMgr( 0 )); 아래에서 설정한다
 	}
 
 	SetTopMostWindow( true );

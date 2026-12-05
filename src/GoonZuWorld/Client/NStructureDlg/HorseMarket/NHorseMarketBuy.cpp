@@ -205,10 +205,6 @@ void NHorseMarketBuyDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerOb
 		break;
 		//default :
 		//	{
-		//		pHorseMarketManager->siSelectedIndex = -1;
-		//		SetEditText( EDITBOX_EXPLAIN, TEXT("") );
-		//	}
-		//	break;
 		}
 	}
 

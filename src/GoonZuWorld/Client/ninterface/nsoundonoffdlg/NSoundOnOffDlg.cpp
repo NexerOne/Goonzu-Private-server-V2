@@ -319,10 +319,6 @@ CNSoundOnOffDlg::CNSoundOnOffDlg()
 			m_bRightMouseMentAllow  = true;
 		else 
 			m_bRightMouseMentAllow  = false;
-		//if( WhisperChatReject > 0 )	
-		//	m_bWhisperChatReject  = true; 
-		//else 
-		//	m_bWhisperChatReject  = false;
 		// 시작시 귓속말 항상 허용!
 		m_bWhisperChatReject = false;
 		if( PrivateTradeReject > 0 )
@@ -333,10 +329,6 @@ CNSoundOnOffDlg::CNSoundOnOffDlg()
 			m_bJewelItemNotifyReject  = true; 
 		else 
 			m_bJewelItemNotifyReject  = false;
-		//if( PartyInviteNotifyReject > 0 )	
-		//	m_bPartyInviteNotifyReject  = true;
-		//else 
-		//	m_bPartyInviteNotifyReject  = false;
 		// 시작시 파티 초대 항상 허용!!
 		m_bPartyInviteNotifyReject  = false;
 
@@ -1156,11 +1148,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 						//{
 						//	m_pNotifyMiniGameCheckBox->SetCheck( !bTmp );
 
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 
 						m_bNotifyMinigame = bTmp;
 						g_SoundOnOffDlg.m_bNotifyMinigame = bTmp;
@@ -1187,11 +1174,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 						//{
 						//	m_pNotifyHeadChatCheckBox->SetCheck( !bTmp );
 
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 
 						m_bNotifyHeadChat = bTmp;
 						g_SoundOnOffDlg.m_bNotifyHeadChat = bTmp;
@@ -1239,11 +1221,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 						//{
 						//	m_pBackgroundCheckBox->SetCheck( !bTmp );
 						//
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 						m_bBackGroudnSound = bTmp;
 						g_SoundOnOffDlg.m_bBackGroudnSound = bTmp;
 
@@ -1292,11 +1269,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 						//{
 						//	m_pWhisperChatRejectCheckBox->SetCheck( !bTmp );
 
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 
 						if ( pclClient->GetGameStatus() == GS_GAME )
 						{
@@ -1328,12 +1300,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 					{
 						//if ( pclClient->GetGameStatus() != GS_GAME )
 						//{
-      //                      m_pPrivateTradeRejectCheckBox->SetCheck( !bTmp );
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 
 						if ( pclClient->GetGameStatus() == GS_GAME )
 						{
@@ -1365,12 +1331,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 					{
 						//if ( pclClient->GetGameStatus() != GS_GAME )
 						//{
-						//	m_pNotifyJewelItemRejectCheckBox->SetCheck( !bTmp );
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 						
 						m_bJewelItemNotifyReject = bTmp;
 						g_SoundOnOffDlg.m_bJewelItemNotifyReject = bTmp;
@@ -1397,12 +1357,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 					{
 						//if ( pclClient->GetGameStatus() != GS_GAME )
 						//{
-						//	m_pNotifySummonEvolveRejectCheckBox->SetCheck( !bTmp );
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 
 						m_bSummonEvolveNotifyReject = bTmp;
 						g_SoundOnOffDlg.m_bSummonEvolveNotifyReject = bTmp;
@@ -1427,12 +1381,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 					{
 						//if ( pclClient->GetGameStatus() != GS_GAME )
 						//{
-						//	m_pPartyInviteRejectCheckBox->SetCheck( !bTmp );
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 						
 						m_bPartyInviteNotifyReject = bTmp;
 						g_SoundOnOffDlg.m_bPartyInviteNotifyReject = bTmp;
@@ -1464,12 +1412,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 					{
 						//if ( pclClient->GetGameStatus() != GS_GAME )
 						//{
-      //                      m_pNotifyFriendAddRejectCheckBox->SetCheck( !bTmp );
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 						
 						m_bFriendAddNotifyReject = bTmp;
 						g_SoundOnOffDlg.m_bFriendAddNotifyReject = bTmp;
@@ -1501,12 +1443,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 					{
 						//if ( pclClient->GetGameStatus() != GS_GAME )
 						//{
-						//	m_pRightMouseMenuAllowCheckBox->SetCheck( !bTmp );
-						//	TCHAR* pTitle = GetTxtFromMgr(2389);
-						//	TCHAR* pText = GetTxtFromMgr(2390);
-						//	g_ErrorMsg.Set( false, pTitle, pText);
-						//	return ;
-						//}
 
 						m_bRightMouseMentAllow = bTmp;
 						g_SoundOnOffDlg.m_bRightMouseMentAllow = bTmp;
@@ -1641,11 +1577,6 @@ void CALLBACK CNSoundOnOffDlg::NSoundOnOffDlgProc( UINT nEvent, int nControlID, 
 				{
 					//if ( pclClient->GetGameStatus() != GS_GAME )
 					//{
-					//	TCHAR* pTitle = GetTxtFromMgr(2389);
-					//	TCHAR* pText = GetTxtFromMgr(2390);
-					//	g_ErrorMsg.Set( false, pTitle, pText);
-					//	return ;
-					//}
 
 					SI32 SelectedIndex = m_pSelectCaptionKindCombobox->GetSelectedIndex();
 

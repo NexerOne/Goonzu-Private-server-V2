@@ -462,12 +462,6 @@ void NSummonHeroMarketUserDlg::ShowMySummonInfo( )
 
 	//for( int i = 0; i < 13; i++ )
 	//{
-	//	stListBoxItemData stTmpListBoxItemData;
-	//	stTmpListBoxItemData.Init();
-	//	stTmpListBoxItemData.Set( 0, pText[ i ] );
-	//	pList_detailinfo->AddItem( &stTmpListBoxItemData );
-	//}	
-	//pList_detailinfo->Refresh();
 
 	if( pSummonHeroManager->siMySummonSelectedIndex < 0 ) return;
 
@@ -619,12 +613,6 @@ void NSummonHeroMarketUserDlg::ShowMyOrderInfo( )
 
 	//for( int i = 0; i < 13; i++ )
 	//{
-	//	stListBoxItemData stTmpListBoxItemData;
-	//	stTmpListBoxItemData.Init();
-	//	stTmpListBoxItemData.Set( 0, pText[ i ] );
-	//	pList_detailinfo->AddItem( &stTmpListBoxItemData );
-	//}	
-	//pList_detailinfo->Refresh();
 
 	if( pSummonHeroManager->siMyOrderSelectedIndex < 0 ) return;
 

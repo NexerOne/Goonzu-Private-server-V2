@@ -180,10 +180,6 @@ void CNChatDlg::CharacterLogin()
 	//#if defined(_DEBUG)
 	//if ( pclClient->pclCM->CR[1]->pclCI->clBI.clGuildRank.siType == cltGuildRankManager::GUILDRANK_CHIEF )
 	//{
-	//	pText = GetTxtFromMgr(5561);
-	//	ItemData.Set( pText );
-	//	m_pComboBox->AddItem( &ItemData );
-	//}
 	//#endif
 	m_pComboBox->SetCursel( 0 );
 

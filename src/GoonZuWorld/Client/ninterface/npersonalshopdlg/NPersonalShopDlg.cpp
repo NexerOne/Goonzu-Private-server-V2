@@ -1972,19 +1972,7 @@ void CNPersonalShopDlg::LoadUserInventory()
 	//				{
 	//					if ( ngt->iItem == siListViewIndex )
 	//					{
-	//						pclClient->pclItemManager->GetExplain( &m_clUserItem[ i ], ngt->pszText );
-	//						break;
-	//					}
-	//					else
 	//					{
-	//						++siListViewIndex;
-	//					}
-	//				}
-	//			}							
-	//		}
-	//	}
-	//	break;
-	//}
 
 	// ListBox ToolTip
 	//	case LVN_GETINFOTIP:
@@ -2001,23 +1989,11 @@ void CNPersonalShopDlg::LoadUserInventory()
 	//						{
 	//							cltItemManagerClient* pclitemmanager = (cltItemManagerClient*)pclClient->pclItemManager;
 	//
-	//							if(m_siShopMode == PSHOP_MODE_SELL) // 물건을 팔때는 정확한 정보를 보여주나.
-	//								pclitemmanager->GetExplain( &m_clShopData.m_clItem[ i ],          ngt->pszText );
-	//							else								// 물건을 살때는 해당 물품만 산다.
-	//								pclitemmanager->GetExplain( m_clShopData.m_clItem[ i ].siUnique,  ngt->pszText );
 	//							
 	//							break;
 	//						}
 	//						else
 	//						{
-	//							++siListViewIndex;
-	//						}
-	//					}
-	//				}							
-	//			}
-	//		}
-	//		break;
-	//	}
 
 	return;
 }
@@ -2274,12 +2250,6 @@ void CNPersonalShopDlg::LoadShopShwocase()
 						tmpListBoxItemData.siParam[0] = -1;
 						tmpListBoxItemData.Set( 3, kText );
 
-						//pText = GetTxtFromMgr(1640);
-						////g_JYLibFunction.SetNumUnit(m_clShopData.m_siCurrentPrice[i], itembuffer,"냥");
-						//StringCchPrintf(itembuffer, 128, pText,m_clShopData.m_siCurrentPrice[i]);
-						//tmpListBoxItemData.siParam[0] = -1;
-						//tmpListBoxItemData.Set( 3, itembuffer );
-						////ListViewInsertItem(m_pList_shop_showcase, -1 , i, 3, itembuffer, -1);
 					}
 
 					m_pList_shop_showcase->AddItem( &tmpListBoxItemData );
@@ -2960,10 +2930,6 @@ bool CNPersonalShopDlg::AddShopMakeItem()
 				siHandSuccess = _tcslen( HandBuffer );
 				siSkillSuccess = _tcslen( SkillBuffer );
 
-				//siAmountSuccess = GetDlgItemText( m_hDlg, m_pEdit_amount, AmountBuffer, 128 );
-				//siPriceSuccess  = GetDlgItemText( m_hDlg, m_pEdit_price,  PriceBuffer,  128 );
-				//siHandSuccess   = GetDlgItemText( m_hDlg, m_pEdit_handpoint,		HandBuffer,   128 );
-				//siSkillSuccess  = GetDlgItemText( m_hDlg, m_pEdit_skillpoint,		SkillBuffer,  128 );
 
 
 				if(siAmountSuccess <= 0 || siPriceSuccess <= 0 || siHandSuccess<=0 || siSkillSuccess <=0)

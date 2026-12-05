@@ -2407,10 +2407,6 @@ void cltMapManager::GiveItemForPartyMapClear( SI32 siPartyIndex )
 		//kExpireDate.SetDate( pclserver->sTime.wYear, pclserver->sTime.wMonth, pclserver->sTime.wDay );
 		//kExpireDate.AddMonths( 1 );
 
-		//ZeroMemory( &sExpireTime, sizeof(_SYSTEMTIME) );
-		//sExpireTime.wYear		= kExpireDate.m_uiYear;
-		//sExpireTime.wMonth		= kExpireDate.m_uiMonth;
-		//sExpireTime.wDay		= kExpireDate.m_uiDay;
 
 		// 받은 날짜
 		clInfo.m_sGiveTime		= pclserver->sTime;

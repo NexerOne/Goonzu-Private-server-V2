@@ -164,13 +164,6 @@ void NCityhallInfoDlg::Action()
 	SetEditText( EDIT_RESIDENTNUM, buf );
 	
 	//// 부모 마을을 보여준다 
-	//if( pCityhallManager->clClientStrInfo.clCityhallStrInfo.siParentVillage == 0 ) {
-	//	TCHAR* pText = GetTxtFromMgr(1561);
-	//	StringCchCopy( buf, 256, pText );
-	//} else {
-	//	StringCchCopy( buf, 256, pclClient->pclVillageManager->pclVillageInfo[ pCityhallManager->clClientStrInfo.clCityhallStrInfo.siParentVillage ]->szName );
-	//}
-	//SetEditText( EDIT_VILLAGE_SCORE, buf );
 
 	// 마을 점수를 보여준다.
 	if (pCityhallManager->siVillageUnique > 0)

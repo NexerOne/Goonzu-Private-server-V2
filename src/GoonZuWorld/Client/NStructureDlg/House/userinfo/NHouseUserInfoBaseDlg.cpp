@@ -242,17 +242,6 @@ void CALLBACK CNHouseUserInfoBaseDlg::CallBackDialogNHouseUserInfoBaseDlg( UINT 
 	//				m_pNHouseUserSecondhandDlg->SetHouseUserItem(m_pclHouseUnit); 
 	//				m_pNHouseUserSecondhandDlg->LoadWareHouseInventory1();
 
-	//				m_siTimerIndex = 2; 
-	//				SetButtonTextColor(2);
-	//				m_pNHouseUserItemDlg->Hide();
-	//				m_pNHouseUserHorseDlg->Hide();
-	//				m_pNHouseUserSecondhandDlg->Show();
-	//				m_pNHouseUserManagement->Hide();
-	//			}
-	//			break;
-	//		}
-	//	}
-	//	break;
 
 	case NHOUSEUSERINFOBASE_DIALOG_BUTTON4:	// °ü¸®
 		{

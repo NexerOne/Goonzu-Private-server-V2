@@ -1852,10 +1852,6 @@ public:
 //		packetHeader.usCmd = DBMSG_REQUEST_VILLAGE_INITIALIZATION;
 //		packetHeader.usSize = sizeof(sDBRequest_Village_Initialization);
 //
-//		siVillageUnique = villageunique;
-//		usPrevStatus = usprevstatus;
-//		usCurStatus = uscurstatus;
-//	}
 //
 //};
 //

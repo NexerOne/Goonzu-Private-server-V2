@@ -134,23 +134,12 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_UPGRADEITEM(cltMsg* pclMsg, SI32 id)
 	//	{	
 	//		if(( m_pDialog[ NWENNYMAN_DLG  ])!=NULL)	
 	//		{
-	//		(((CNWennyOldMan*)m_pDialog[NWENNYMAN_DLG ])->Wennytabdlg0)->UpgradeItemSuccess( true );			
-	//		//(((CNWennyOldMan*)m_pDialog[NWENNYMAN_DLG ])->Wennytabdlg0)->LoadUpgradeItemData();
-	//		}
-	//	}
-	//}
-	//else
 	//{  
 	//	if ( g_SoundOnOffDlg.m_bFullScreenMode )
 	//	{
 	//
 	//		if(( m_pDialog[ NWENNYMAN_DLG  ])!=NULL)	
 	//		{
-	//			(((CNWennyOldMan*)m_pDialog[NWENNYMAN_DLG ])->Wennytabdlg0)->UpgradeItemSuccess( false );			
-	//			//(((CNWennyOldMan*)m_pDialog[NWENNYMAN_DLG ])->Wennytabdlg0)->LoadUpgradeItemData();
-	//		}
-	//	}
-	//}
 
 	//pclCM->CR[id]->pclCI->clCharItem.clItem[ pclInfo->siFromPos ].Set( &pclInfo->clFromItem );
 	//pclCM->CR[id]->pclCI->clCharItem.clItem[ pclInfo->siToPos ].Set( &pclInfo->clToItem );
@@ -170,11 +159,6 @@ void cltClient::DoMsg_GAMEMSG_RESPONSE_PERFORMANCEUPGRADEITEM(cltMsg* pclMsg, SI
 	//	
 	//	if(( m_pDialog[ NWENNYMAN_DLG  ])!=NULL)	
 	//	{
-	//		(((CNWennyOldMan*)m_pDialog[NWENNYMAN_DLG ])->Wennytabdlg1)->PerformanceUpgradeItemSuccess();
-	//		if((((CNWennyOldMan*)m_pDialog[NWENNYMAN_DLG ])->Wennytabdlg1)->IsChangedInvItem())
-	//			(((CNWennyOldMan*)m_pDialog[NWENNYMAN_DLG ])->Wennytabdlg1)->LoadPerformanceUpgradeItemData();
-	//	}
-	//}
 
 	//pclCM->CR[1]->pclCI->clCharItem.clItem[ pclInfo->siItemPos ].Set( &pclInfo->clItem );
 	//pclCM->CR[1]->pclCI->clCharItem.clItem[ pclInfo->siScrollItemPos ].Set( &pclInfo->clScrollItem );

@@ -43,17 +43,7 @@ CNBossMarketDlg::CNBossMarketDlg()
 
 CNBossMarketDlg::~CNBossMarketDlg()
 {
-	//if(m_pPortraitImage)
-	//	delete m_pPortraitImage ;
-	//if(m_pExplainEdit)
-	//	delete m_pExplainEdit ;
-	//for(SI16 i=0; i<MAX_DETAIL_DLG_NUM; i++)
 	//{
-	//	if(m_pDetailButton[ i ])
-	//		delete m_pDetailButton[ i ] ;
-	//}
-	//if(m_pCloseButton)
-	//	delete m_pCloseButton ;
 
 	//// WM_TIMER 를 사용한다면
 	////SetTimerOnOff( false );
@@ -84,10 +74,6 @@ void CNBossMarketDlg::Create()
 //		SI32 siTmp = 0, siTmpWidth = 0;
 //		siTmp = file.GetInfoWithStringID( TEXT("dialog_bossmarket") );
 //
-//		if(siTmp < 0 )
-//			siTmpWidth = DLG_BIG_POS_X;
-//		else
-//			siTmpWidth = file.m_control[ siTmp ].width ;
 //
 //		// Dialog 고정 위치 지정!
 //		if(pclclient && pclclient->m_pDialog[ NSOUNDONOFF_DLG ])
@@ -132,29 +118,13 @@ void CNBossMarketDlg::Create()
 ////	#define _CNBossMarketDlg_SAMPLE_
 //		// 컨트롤 셋팅!
 ////	#if defined( _DEBUG ) && defined( _CNBossMarketDlg_SAMPLE_ )
-//		//SetPortrait(TEXT("Interface/Portrait/PortraitIcon.spr"),pclClient->GetUniqueFromHash( TEXT("KIND_WANGCHO"))-1);
-//		SetSpeech( 3220 );
-//		//SI16 tmpFontIndex[11] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-//		SI16 tmpTextIndex[11] = { 3209, 3210, 3211, 3212, 3213, 3214, 3215, 3216, 3217, 3218, 3219 };
 //
-//		m_DetailDlg[0].SetMaxScene( 11 );
-//		m_DetailDlg[0].SetTextInfo( tmpTextIndex, 11 );
-//		m_DetailDlg[0].SetPortrait(TEXT("Interface/Portrait/PortraitIcon.spr"),pclClient->GetUniqueFromHash( TEXT("KIND_WANGCHO"))-1);
-//		m_DetailDlg[0].SetImageInfo(TEXT("Interface/EventNotice/Comic01.spr"), 11);
 //
 ////	#endif
 //		TCHAR* pTitle= GetTxtFromMgr(3208);
 //		SetTitle(pTitle);
 //
-//		TCHAR* pText = GetTxtFromMgr(3706);
-//        m_pDetailButton[0]->SetText(pText, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-//		pText = GetTxtFromMgr(3303);
-//		m_pCloseButton->SetText(pText, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 //
-//		m_pDetailButton[1]->Enable( false );
-//		m_pDetailButton[2]->Enable( false );
-//		m_pDetailButton[3]->Enable( false );
-//		m_pDetailButton[4]->Enable( false );
 //		// WM_TIMER 를 사용할 때
 //		//SetTimerOnOff( true );
 //

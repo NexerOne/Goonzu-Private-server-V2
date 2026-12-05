@@ -699,10 +699,6 @@ void cltCharClient::InitCharClient()
 
 				//// 아이템 몰 아이템이 있는지 요청한다.
 				//{
-				//	pclclient->pclCM->CR[1]->pclCI->clItemMall.Init();
-				//	cltMsg clMsg(GAMEMSG_REQUEST_ITEMMALLEXISTENCE,0);
-				//	pclclient->SendMsgToServer((sPacketHeader*)&clMsg);
-				//}   // 캐릭터 선택시마다 요청할수 있도록 client-Login 으로 이사보냈습니다. [영진]
 
 			}
 		}
@@ -1972,13 +1968,6 @@ void cltCharClient::NPCMgr( )
 	//	if ( !szname || !szkind ) break ;
 	//	{
 
-	//		szindex= _tcstok(szname,TEXT(":"));
-	//		szname =_tcstok(NULL,TEXT(" ") );
-	//		StringCchCopy(m_NPCName[i], 64, szname);
-	//	}
-	//	m_NPCImgIndex[i] = _tstoi(szkind);
-	//	i ++ ;
-	//}
 
 	//fclose(fp);	
 }

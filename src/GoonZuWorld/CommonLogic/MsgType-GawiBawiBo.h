@@ -56,10 +56,6 @@ public:
 //
 //	cltGameRequest_GawiBawiBo_GawiBawiBoCount_Increase(SI08 siCount)
 //	{
-//		ZeroMemory(this, sizeof(cltGameRequest_GawiBawiBo_GawiBawiBoCount_Increase));
-//		m_siCount = siCount;
-//	}
-//};
 //
 ////	가위바위보 연승 카운트 증가
 //class cltGameResponse_GawiBawiBo_GawiBawiBoCount_Increase
@@ -69,10 +65,6 @@ public:
 //
 //	cltGameResponse_GawiBawiBo_GawiBawiBoCount_Increase(SI08 siCount)
 //	{
-//		ZeroMemory(this, sizeof(cltGameResponse_GawiBawiBo_GawiBawiBoCount_Increase));
-//		m_siCount = siCount;
-//	}
-//};
 
 
 //	보상 패킷

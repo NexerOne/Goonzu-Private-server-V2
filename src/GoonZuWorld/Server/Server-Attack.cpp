@@ -450,10 +450,6 @@ BOOL cltServer::HitOperation(SI32 myid, cltAttackDamageInfo* pcldamageinfo, SHOR
 	//				cltMsg clMsg(GAMEMSG_RESPONS_RACOONDODGE_EVENT_30SECOND_CLEAR, sizeof(clinfo), (BYTE*)&clinfo);
 	//				pclChar->SendNetMsg((sPacketHeader*)&clMsg);
 
-	//				cltGameMsgResponse_Round_Clear clinfo2( pclChar->pclCI->GetPersonID() );
-	//				cltMsg clMsg2(GAMEMSG_RESPONS_RACOONDODGE_EVENT_ROUNDCOUNT_CLEAR, sizeof(clinfo2), (BYTE*)&clinfo2);
-	//				pclChar->SendNetMsg((sPacketHeader*)&clMsg2);
-	//			}
 
 	//		}
 	//	}
@@ -594,10 +590,6 @@ BOOL cltServer::HitOperation(SI32 myid, cltAttackDamageInfo* pcldamageinfo, SHOR
 		SI16 randHit = rand() % 10000;
 		//SI32 lastHitVal = 0 ;
 
-		//if(pcltarget->siDodgeRate > 0)
-		//	lastHitVal = (pcltarget->siHitRate - (pcltarget->siDodgeRate/2));
-		//else	
-		//	lastHitVal = pcltarget->siHitRate;
 
 		//(pcltarget->siHitRate < randHitRate)||( pcltarget->siDodgeRate >randDodgeRate)
 
@@ -5975,10 +5967,6 @@ void cltServer::NewYearLuckyBox(cltItem& clfromitem)
 	//	{
 	//		ZeroMemory(&clfromitem, sizeof(clfromitem));
 
-	//		clfromitem.siUnique  = Unique;
-	//		clfromitem.siItemNum = 1;
-	//	}
-	//}
 }
 
 void cltServer::SpecialDamage(SI32 myid, SI32 enemyid, SI32* psiRealDamage, SI32* psiDisplayDamage)
@@ -6036,21 +6024,12 @@ void cltServer::SpecialDamage(SI32 myid, SI32 enemyid, SI32* psiRealDamage, SI32
 
 	//				if ( pclGuildHuntMapManager->IsGod(enemyPersonID ) )
 	//				{
-	//					*psiRealDamage = 0;
-	//					*psiDisplayDamage = 0;
-	//				}
-	//			}
-	//			else if ( IsGuildWarMap_Use_New_GuildWar(myMapIndex) && IsGuildWarMap_Use_New_GuildWar(enemyMapIndex) )
 	//			{
 	//				SI32 enemyPersonID = pclCM->CR[enemyid]->pclCI->GetPersonID();
 	//				if( IsCountrySwitch(Switch_NewGuildHuntMapWar ) )	// 변경 후
 	//				{
 	//					if ( pclGuildWarManager[GetGuildWarFieldIndexFromMapIndex_Use_New_Guild_War( enemyMapIndex )]->IsGod( enemyPersonID ) )
 	//					{
-	//						*psiRealDamage = 0;
-	//						*psiDisplayDamage = 0;
-	//					}
-	//					else
 	//					{
 	//						*psiRealDamage /= 5;
 	//						*psiRealDamage = max(1,*psiRealDamage);
@@ -6064,18 +6043,10 @@ void cltServer::SpecialDamage(SI32 myid, SI32 enemyid, SI32* psiRealDamage, SI32
 	//				{
 	//					if ( pclGuildWarManager[GetGuildWarFieldIndexFromMapIndex_Not_Use_New_Guild_War( enemyMapIndex )]->IsGod( enemyPersonID ) )
 	//					{
-	//						*psiRealDamage = 0;
-	//						*psiDisplayDamage = 0;
-	//					}
-	//					else
 	//					{
 	//						*psiRealDamage /= 5;
 	//						*psiRealDamage = max(1,*psiRealDamage);
 
-	//						*psiDisplayDamage /= 5;
-	//						*psiDisplayDamage = max(1,*psiDisplayDamage);
-	//					}
-	//				}
 
 
 	//			}
@@ -6089,10 +6060,6 @@ void cltServer::SpecialDamage(SI32 myid, SI32 enemyid, SI32* psiRealDamage, SI32
 	//				{
 	//					if ( pclGuildWarManager[GetGuildWarFieldIndexFromMapIndex_Use_New_Guild_War( enemyMapIndex )]->IsGod( enemyPersonID ) )
 	//					{
-	//						*psiRealDamage = 0;
-	//						*psiDisplayDamage = 0;
-	//					}
-	//					else
 	//					{
 	//						*psiRealDamage /= 5;
 	//						*psiRealDamage = max(1,*psiRealDamage);
@@ -6106,26 +6073,14 @@ void cltServer::SpecialDamage(SI32 myid, SI32 enemyid, SI32* psiRealDamage, SI32
 	//				{
 	//					if ( pclGuildWarManager[GetGuildWarFieldIndexFromMapIndex_Not_Use_New_Guild_War( enemyMapIndex )]->IsGod( enemyPersonID ) )
 	//					{
-	//						*psiRealDamage = 0;
-	//						*psiDisplayDamage = 0;
-	//					}
-	//					else
 	//					{
 	//						*psiRealDamage /= 5;
 	//						*psiRealDamage = max(1,*psiRealDamage);
 
-	//						*psiDisplayDamage /= 5;
-	//						*psiDisplayDamage = max(1,*psiDisplayDamage);
-	//					}
-	//				}
 
 
 	//			}
 
-	//		}
-	//	}
-	//}
-	//else	// 길드워 적용전
 	//{
 	//	SI32 myMapIndex = pclCM->CR[myid]->GetMapIndex();
 	//	SI32 enemyMapIndex = pclCM->CR[enemyid]->GetMapIndex();
@@ -6136,22 +6091,12 @@ void cltServer::SpecialDamage(SI32 myid, SI32 enemyid, SI32* psiRealDamage, SI32
 
 	//		if ( pclGuildHuntMapManager->IsGod(enemyPersonID ) )
 	//		{
-	//			*psiRealDamage = 0;
-	//			*psiDisplayDamage = 0;
-	//		}
-	//	}// 적용 전이니까 얘들 필요 없어 
-	//	else if(IsGuildWarMap_Not_Use_New_GuildWar(myMapIndex) && IsGuildWarMap_Not_Use_New_GuildWar(enemyMapIndex))
 	//	{
 	//		SI32 enemyPersonID = pclCM->CR[enemyid]->pclCI->GetPersonID();
 
 	//		SI32 siindex = GetGuildWarFieldIndexFromMapIndex_Not_Use_New_Guild_War( enemyMapIndex )	;
 	//		if ( pclGuildWarManager[siindex ]->IsGod( enemyPersonID ) )
 	//		{
-	//			*psiRealDamage = 0;
-	//			*psiDisplayDamage = 0;
-	//		}
-	//	}
-	//}
 	if (IsCountrySwitch(Switch_NewGuildHuntMapWar) )
 	{
 		SI32 myMapIndex = pclCM->CR[myid]->GetMapIndex();

@@ -533,12 +533,6 @@ void CALLBACK CNMonsterInfoDlg::NMonsterInfoDlgProc( UINT nEvent, int nControlID
 	//		m_siSelectedIndex = (SI16)SendMessage( GetDlgItem( hDlg, IDC_COMBO_MONSTER_SELECT ), CB_GETCURSEL, 0, 0 );
 	//		if ( m_siSelectedIndex > -1 )
 	//		{
-	//			TCHAR strMonsterName[ 128 ] = TEXT("");
-	//			SendMessage( GetDlgItem( hDlg, IDC_COMBO_MONSTER_SELECT ), CB_GETLBTEXT, m_siSelectedIndex, (LPARAM) strMonsterName );
-	//			ShowMonsterInfo(hDlg, strMonsterName);
-	//		}
-	//	}
-	//	return FALSE;
 
 	case COMMON_DIALOG_CLOSEBUTTON:
 		{
@@ -907,11 +901,6 @@ void CNMonsterInfoDlg::SetData( void *pData )
 //
 //	if ( m_siSelectedIndex > -1 )
 //	{
-//		TCHAR strMonsterName[ 128 ] = TEXT("");
-//		_tcscpy( strMonsterName, m_pMonsterSelectComboBox->GetText( m_siSelectedIndex ));
-//		ShowMonsterInfo( strMonsterName );
-//	}
-//}
 //#endif
 
 

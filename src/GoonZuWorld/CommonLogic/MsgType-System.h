@@ -233,20 +233,9 @@ public:
 //
 //	cltGameMsgResponse_TanGwangGirl()
 //	{
-//		siPersonID = 0;
-//		StringCchCopy(szPersonName, MAX_PLAYER_NAME,  TEXT(""));
-//		siItemUnique	= 0;
-//		siIncFameExp	= 0;
-//	}
 //
 //	cltGameMsgResponse_TanGwangGirl(TCHAR* ppersonname, SI32 personid, SI16 itemunique, SI32 incfameexp)
 //	{
-//		MStrCpy( szPersonName, ppersonname, MAX_PLAYER_NAME );
-//		siPersonID	= personid;
-//		siItemUnique	= itemunique;
-//		siIncFameExp	= incfameexp;
-//	}
-//};
 
 //KHY - 1001 - 기승동물 5마리 보유 수정.
 class cltGameMsgResponse_NoAddHorse{

@@ -438,10 +438,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GUILD_CHANGEVILLAGE(sPacketHeader* pPacket)
 		//		pclCM->CR[charID]->pclCI->clBI.clGuildRank.uiConfirm = GUILDSTATUS_CHANGEVILLAGE;
 
 		//		// 통보해준다.
-		//		cltGameMsgResponse_Guild_SetGuildStatus clinfo(&pclGuild->clStatus,&pclCM->CR[charID]->pclCI->clBI.clGuildRank,pclCM->CR[charID]->GetCharUnique());
-		//		cltMsg clMsg(GAMEMSG_RESPONSE_GUILD_SETGUILDSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-		//		((cltCharServer*)pclCM->CR[charID])->SendNeighbourMsg(&clMsg,true);
-		//	}
 
 		//	SI32 standingpersonid = pclGuild->clStandingMember[i].siPersonID ;
 		//	SI32 standingcharID = pclCM->GetIDFromPersonID(standingpersonid);
@@ -451,11 +447,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GUILD_CHANGEVILLAGE(sPacketHeader* pPacket)
 		//		pclCM->CR[standingcharID]->pclCI->clBI.clGuildRank.uiConfirm = GUILDSTATUS_CHANGEVILLAGE;
 
 		//		// 통보해준다.
-		//		cltGameMsgResponse_Guild_SetGuildStatus clinfo(&pclGuild->clStatus,&pclCM->CR[standingcharID]->pclCI->clBI.clGuildRank,pclCM->CR[standingcharID]->GetCharUnique());
-		//		cltMsg clMsg(GAMEMSG_RESPONSE_GUILD_SETGUILDSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-		//		((cltCharServer*)pclCM->CR[standingcharID])->SendNeighbourMsg(&clMsg,true);
-		//	}
-		//}
 
 		SI32 masterID = pclMsg->siCharID ;
 		if ( pclCM->IsValidID(masterID) )
@@ -772,11 +763,6 @@ void cltServer::DOMSG_DBMSG_RESPONSE_GUILD_CONFIRMCREATEGUILD(sPacketHeader* pPa
 	//					pclCM->CR[charID]->pclCI->clBI.clGuildRank.Init();
 
 	//					// 통보해준다.
-	//					cltGameMsgResponse_Guild_SetGuildStatus clinfo(&pclGuild->clStatus,&pclCM->CR[charID]->pclCI->clBI.clGuildRank,pclCM->CR[charID]->GetCharUnique());
-	//					cltMsg clMsg(GAMEMSG_RESPONSE_GUILD_SETGUILDSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-	//					((cltCharServer*)pclCM->CR[charID])->SendNeighbourMsg(&clMsg,true);
-	//				}
-	//				if ( pclGuild->clMember[i].siPersonID > 0 )
 	//				{
 	//					cltLetterMsg_Guild_ConfirmCreateGuild clletter(FALSE, MIN_GUILD_CREATE_FEE);
 	//					SendLetterMsg(  pclGuild->clMember[i].siPersonID , (cltLetterHeader*)&clletter );
@@ -788,19 +774,9 @@ void cltServer::DOMSG_DBMSG_RESPONSE_GUILD_CONFIRMCREATEGUILD(sPacketHeader* pPa
 	//					pclCM->CR[charID]->pclCI->clBI.clGuildRank.Init();
 
 	//					// 통보해준다.
-	//					cltGameMsgResponse_Guild_SetGuildStatus clinfo(&pclGuild->clStatus,&pclCM->CR[charID]->pclCI->clBI.clGuildRank,pclCM->CR[charID]->GetCharUnique());
-	//					cltMsg clMsg(GAMEMSG_RESPONSE_GUILD_SETGUILDSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-	//					((cltCharServer*)pclCM->CR[charID])->SendNeighbourMsg(&clMsg,true);
-	//				}
 
 	//				if ( pclGuild->clStandingMember[i].siPersonID > 0 )
 	//				{
-	//					cltLetterMsg_Guild_ConfirmCreateGuild clletter(FALSE, MIN_GUILD_CREATE_FEE);
-	//					SendLetterMsg(  pclGuild->clStandingMember[i].siPersonID , (cltLetterHeader*)&clletter );
-	//				}
-	//			}
-	//		}
-	//		else // 길드가 정상적으로 허가되었다.
 	//		{
 	//			SI32 masterID = pclCM->GetIDFromPersonID(pclGuild->siMasterPersonID) ;
 	//			if ( masterID > 0 )
@@ -813,22 +789,10 @@ void cltServer::DOMSG_DBMSG_RESPONSE_GUILD_CONFIRMCREATEGUILD(sPacketHeader* pPa
 
 	//					pclmaster->pclCI->clBank.SetMoney(pclMsg->siLeftMoney);
 	//					// 통보해서 업데이트해준다.
-	//					pclmaster->SetUpdateSwitch(UPDATE_BANK,true,0);
-	//				}
-	//			}
-	//			if ( pclGuild->siMasterPersonID > 0 )
 	//			{
 	//				if ( siStatus == GUILDSTATUS_STANDING )
 	//				{
-	//					cltLetterMsg_Guild_ConfirmCreateGuild clletter(TRUE, MIN_GUILD_CREATE_FEE);
-	//					SendLetterMsg(  pclGuild->siMasterPersonID , (cltLetterHeader*)&clletter );
-	//				}
-	//				else if ( siStatus == GUILDSTATUS_CHANGEVILLAGE )
 	//				{
-	//					cltLetterMsg_Guild_ConfirmCreateGuild clletter(TRUE, 0);
-	//					SendLetterMsg(  pclGuild->siMasterPersonID , (cltLetterHeader*)&clletter );
-	//				}
-	//			}
 
 	//			for ( SI32 i = 0 ; i < MAX_GUILD_MEMBER_NUM ; i ++ )
 	//			{
@@ -838,14 +802,6 @@ void cltServer::DOMSG_DBMSG_RESPONSE_GUILD_CONFIRMCREATEGUILD(sPacketHeader* pPa
 	//					pclCM->CR[charID]->pclCI->clBI.clGuildRank.uiConfirm = GUILDSTATUS_NORMAL ;
 
 	//					// 통보해준다.
-	//					cltGameMsgResponse_Guild_SetGuildStatus clinfo(&pclGuild->clStatus,&pclCM->CR[charID]->pclCI->clBI.clGuildRank,pclCM->CR[charID]->GetCharUnique());
-	//					cltMsg clMsg(GAMEMSG_RESPONSE_GUILD_SETGUILDSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-	//					((cltCharServer*)pclCM->CR[charID])->SendNeighbourMsg(&clMsg,true);
-	//				}
-	//			}
-	//		}
-	//	}
-	//	else // 불허라서 길드가 삭제될 때
 	//	{
 	//		SI32 masterID = pclCM->GetIDFromPersonID(pclGuild->siMasterPersonID) ;
 	//		if ( masterID > 0 )
@@ -857,12 +813,6 @@ void cltServer::DOMSG_DBMSG_RESPONSE_GUILD_CONFIRMCREATEGUILD(sPacketHeader* pPa
 	//					return ;
 
 	//				// 통보해서 업데이트해준다.
-	//				cltGameMsgResponse_Guild_SetGuildStatus clinfo(&pclGuild->clStatus,&pclmaster->pclCI->clBI.clGuildRank,pclmaster->GetCharUnique());
-	//				cltMsg clMsg(GAMEMSG_RESPONSE_GUILD_SETGUILDSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-	//				pclmaster->SendNeighbourMsg(&clMsg,true);
-	//			}
-	//		}
-	//		if ( pclGuild->siMasterPersonID > 0 )
 	//		{
 	//			cltLetterMsg_Guild_ConfirmCreateGuild clletter(FALSE,0);
 	//			SendLetterMsg(  pclGuild->siMasterPersonID , (cltLetterHeader*)&clletter );
@@ -875,22 +825,12 @@ void cltServer::DOMSG_DBMSG_RESPONSE_GUILD_CONFIRMCREATEGUILD(sPacketHeader* pPa
 	//			{
 	//				pclCM->CR[charID]->pclCI->clBI.clGuildRank.Init();
 	//				// 통보해준다.
-	//				cltGameMsgResponse_Guild_SetGuildStatus clinfo(&pclGuild->clStatus,&pclCM->CR[charID]->pclCI->clBI.clGuildRank,pclCM->CR[charID]->GetCharUnique());
-	//				cltMsg clMsg(GAMEMSG_RESPONSE_GUILD_SETGUILDSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-	//				((cltCharServer*)pclCM->CR[charID])->SendNeighbourMsg(&clMsg,true);
-	//			}
 
 	//			charID = pclCM->GetIDFromPersonID(pclGuild->clStandingMember[i].siPersonID);
 	//			if ( charID ) // 접속해있다면
 	//			{
 	//				pclCM->CR[charID]->pclCI->clBI.clGuildRank.Init();
 	//				// 통보해준다.
-	//				cltGameMsgResponse_Guild_SetGuildStatus clinfo(&pclGuild->clStatus,&pclCM->CR[charID]->pclCI->clBI.clGuildRank,pclCM->CR[charID]->GetCharUnique());
-	//				cltMsg clMsg(GAMEMSG_RESPONSE_GUILD_SETGUILDSTATUS, sizeof(clinfo), (BYTE*)&clinfo);
-	//				((cltCharServer*)pclCM->CR[charID])->SendNeighbourMsg(&clMsg,true);
-	//			}
-	//		}
-	//	}
 
 	//	pclGuild->Set(&pclMsg->clInfo);
 
@@ -903,12 +843,6 @@ void cltServer::DOMSG_DBMSG_RESPONSE_GUILD_CONFIRMCREATEGUILD(sPacketHeader* pPa
 
 	//		if ( pclchar->pclCI->GetPersonID() == pclMsg->siPersonID )
 	//		{
-	//			cltGameMsgResponse_Guild_ConfirmCreateGuild clinfo(pclMsg->siResult,&pclMsg->clInfo,pclMsg->bConfirm);
-	//			cltMsg clMsg(GAMEMSG_RESPONSE_GUILD_CONFIRMCREATEGUILD, sizeof(clinfo), (BYTE*)&clinfo);
-	//			pclchar->SendNetMsg((sPacketHeader*)&clMsg);
-	//		}
-	//	}
-	//}
 }
 
 void cltServer::DOMSG_DBMSG_RESPONSE_GUILD_SETSECONDMASTER(sPacketHeader* pPacket)
@@ -1837,11 +1771,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_GUILD_CHECKDESTROY_MONTH(sPacketHeader* pPa
 				cltGuildInfo* pGuildInfo = &pclMsg->clInfo[index] ;
 				if ( pGuildInfo->siUnique <= 0 ) continue ;
 				//// 모든 맴버의 탈퇴를 시킨다.
-				//for( SI16 membernum = 0; membernum < MAX_GUILD_MEMBER_NUM; membernum++){
-				//	if( pGuildInfo->clMember[ membernum ].siPersonID <= 0) continue;
-				//	sDBRequest_Guild_LeaveGuild clMsg( pGuildInfo->clMember[membernum ].siPersonID, pGuildInfo->siUnique );
-				//	pclGameDBProcess->SendMsg(DBSELECT_BASE,(sPacketHeader *)&clMsg);
-				//}
 				// 자동삭제라는 리즌을 추가 해서 날려야 겠다
 				sDBRequest_Guild_DestroyGuild clMsg( 0,0,pGuildInfo->siUnique,pGuildInfo->siVillageUnique, 4 );
 				pclGameDBProcess->SendMsg(DBSELECT_BASE,(sPacketHeader *)&clMsg);

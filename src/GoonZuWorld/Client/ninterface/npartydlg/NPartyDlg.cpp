@@ -812,10 +812,6 @@ void CALLBACK CNPartyDlg::CallBackDialogNPartyDlg( UINT nEvent, int nControlID, 
 	{
 //	case COMMON_DIALOG_CLOSEBUTTON:
 //		{
-//			DeleteDialog();
-//		}
-//		break;
-	//case COMMON_DIALOG_CLOSEBUTTON:		Minimi(TRUE);		break;
 
 	case NPARTY_DIALOG_RADIO1:
 		{
@@ -1703,13 +1699,6 @@ void CNPartyDlg::UpdatePartyQuestBtn()
 	//// 파티퀘스트 시작 버튼은 파티장이고 아직 파티퀘스트를 시작하지않은 플레이어만 활성화 됩니다. (파티매칭에 등록되어있지않아도 보이지 않습니다.)
 	//if(m_bMini == false)
 	//{
-	//	if(m_bIsPartyLeader == true && pClient->m_pPartyQuestMgr->m_PartyQuestData.m_bGoingQuest == false && pClient->m_pClient_PartyMatchingMgr->Get_Category() > -1)
-	//		m_pBtnStartQuest->Show(true);
-	//	else
-	//		m_pBtnStartQuest->Show(false);
-	//}
-	//else
-	//	m_pBtnStartQuest->Show(false);
 
 }
 

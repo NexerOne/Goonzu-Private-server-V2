@@ -604,10 +604,6 @@ bool cltBlackArmyManager::MakeWar(DWORD clock)
 		}
 
 		// 맵 할당 정보를 로그로 전송
-		// param1 = 참가자 번호
-		// param2 = 참가자 PersonID
-		// param3 = 참가 맵 인덱스
-		// param4 = 맵 할당 여부
 		cltCharServer* pclchar = pclClient->pclCM->GetCharServer(id);
 		((cltServer*)pclClient)->SendLog_WriteLogToDB(LOGCOMMAND_TYPE_BLACKARMY, LOGCOMMAND_INDEX_BLACKARMY_APPLYMAP, 0, pclchar, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 								i, clApplyList.clApplyPersonList[i].clApplyPerson.GetPersonID(), clApplyList.clApplyPersonList[i].siWarMapUnique, clApplyList.clApplyPersonList[i].bWarMapAlloc, 0,

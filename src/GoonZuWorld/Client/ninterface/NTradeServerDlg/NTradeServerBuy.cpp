@@ -455,11 +455,6 @@ void CALLBACK CNTradeServerBuyDlg::CallBackDialogNTradeServerBuyDlg( UINT nEvent
 					m_InterfaceFactory_.GetEdit(NTRADESERVERBUY_EDIT_EXPLAIN)->ClearText();
 
 					TCHAR ItemNum[16] = TEXT("");
-//					if ( m_InterfaceFactory_.GetList( NTRADESERVERBUY_LIST_ORDERLIST )->GetSelectedIndex() < 0 )
-//						break;
-//					SI32 index =  m_siListIndex[m_InterfaceFactory_.GetList( NTRADESERVERBUY_LIST_ORDERLIST )->GetSelectedIndex()];
-//					if ( index < 0 )
-//						break;
 
 					SI32 siSelectedIndex = m_InterfaceFactory_.GetList( NTRADESERVERBUY_LIST_ORDERLIST )->GetSelectedIndex();
 					if( siSelectedIndex < 0 )			break;
@@ -660,20 +655,8 @@ void CNTradeServerBuyDlg::ShowItemImage(char* pName)
 
 	//if( GIMG_ITEMIMG0 == m_siImageType)
 	//{
-	//	m_InterfaceFactory_.GetStatic( NTRADESERVERBUY_STATIC_SHOWITEM )->SetFileName("Gimg\\ItemImg0.SPR");
-	//	m_InterfaceFactory_.GetStatic( NTRADESERVERBUY_STATIC_SHOWITEM )->SetFontIndex(m_siImageIndex);
-	//}
-	//else if( GIMG_ITEMIMG1 == m_siImageType)
 	//{
-	//	m_InterfaceFactory_.GetStatic( NTRADESERVERBUY_STATIC_SHOWITEM )->SetFileName("Gimg\\ItemImg1.SPR");
-	//	m_InterfaceFactory_.GetStatic( NTRADESERVERBUY_STATIC_SHOWITEM )->SetFontIndex(m_siImageIndex);
-	//}
-	//else if( GIMG_ITEMIMG2 == m_siImageType)
 	//{
-	//	m_InterfaceFactory_.GetStatic( NTRADESERVERBUY_STATIC_SHOWITEM )->SetFileName("Gimg\\ItemImg2.SPR");
-	//	m_InterfaceFactory_.GetStatic( NTRADESERVERBUY_STATIC_SHOWITEM )->SetFontIndex(m_siImageIndex);
-	//}
-	//else if( GIMG_ITEMIMG3 == m_siImageType)
 	//{
 	//	m_InterfaceFactory_.GetStatic( NTRADESERVERBUY_STATIC_SHOWITEM )->SetFileName("Gimg\\ItemImg3.SPR");
 	//	m_InterfaceFactory_.GetStatic( NTRADESERVERBUY_STATIC_SHOWITEM )->SetFontIndex(m_siImageIndex);
@@ -692,27 +675,8 @@ void CNTradeServerBuyDlg::ShowNationFlag(SI32 index)
 	//{
 	//case 0:
 	//	{
-	//		m_InterfaceFactory_.GetImageStatic(NTRADESERVERBUY_IMAGESTATIC_NATIONFLAG)->SetFileName("Gimg\\NationFlag.spr");
-	//		m_InterfaceFactory_.GetImageStatic(NTRADESERVERBUY_IMAGESTATIC_NATIONFLAG)->SetFontIndex(0);
-	//		m_InterfaceFactory_.GetEdit(NTRADESERVERBUY_EDIT_NATIONNAME)->SetText("KOREA");
-	//	}
-	//	break;
-	//case 1:
 	//	{
-	//		m_InterfaceFactory_.GetImageStatic(NTRADESERVERBUY_IMAGESTATIC_NATIONFLAG)->SetFileName("Gimg\\NationFlag.spr");
-	//		m_InterfaceFactory_.GetImageStatic(NTRADESERVERBUY_IMAGESTATIC_NATIONFLAG)->SetFontIndex(1);
-	//		m_InterfaceFactory_.GetEdit(NTRADESERVERBUY_EDIT_NATIONNAME)->SetText("JAPAN");
-	//	}
-	//	break;
-	//case 2:
 	//	{
-	//		m_InterfaceFactory_.GetImageStatic(NTRADESERVERBUY_IMAGESTATIC_NATIONFLAG)->SetFileName("Gimg\\NationFlag.spr");
-	//		m_InterfaceFactory_.GetImageStatic(NTRADESERVERBUY_IMAGESTATIC_NATIONFLAG)->SetFontIndex(2);
-	//		m_InterfaceFactory_.GetEdit(NTRADESERVERBUY_EDIT_NATIONNAME)->SetText("GLOBAL");
-	//	}
-	//	break;
-	//default: return ; break;
-	//}
 }
 
 void CNTradeServerBuyDlg::StartComboBoxDisable()

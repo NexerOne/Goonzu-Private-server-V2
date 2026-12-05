@@ -722,25 +722,11 @@ void CNPersonalShopSearchDlg::LoadShopShwocase()
 	//							{
 	//								cltItemManagerClient* pclitemmanager = (cltItemManagerClient*)pclClient->pclItemManager;
 
-	//								if(m_clSearhShopData.m_siShopMode == PSHOP_MODE_SELL) // 물건을 팔때는 정확한 정보를 보여주나.
-	//									pclitemmanager->GetExplain( &m_clSearhShopData.m_clItem[ i ],          ngt->pszText );
-	//								else								// 물건을 살때는 해당 물품만 산다.
-	//									pclitemmanager->GetExplain( m_clSearhShopData.m_clItem[ i ].siUnique,  ngt->pszText );
 	//								
 	//								break;
 	//							}
 	//							else
 	//							{
-	//								++siListViewIndex;
-	//							}
-	//						}
-	//					}							
-	//				}
-	//			}
-	//			break;
-	//		}
-	//	}
-	//}
 
 	cltItemManagerClient* pclitemmanager = (cltItemManagerClient*)pclClient->pclItemManager;
 	TCHAR pTmpChar[ 512 ];

@@ -83,10 +83,6 @@ private:
 	cltPItemInfo			*m_pPersonItemInfo;
 	cltNPCItemInfo			*m_pNPCItemInfo;
 
-	//HWND					m_hDlg;
-	//HWND					m_hUserInventory;
-	//HWND					m_hNPCInventory;
-	//HWND					m_hNPCTradeInfoViewEdit;
 	bool					m_bShowFlag;
 
 

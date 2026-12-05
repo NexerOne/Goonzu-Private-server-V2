@@ -204,10 +204,6 @@ void NHouseNewListDlg::ShowHouseUnitList()
 
 	//			if ( ConstServiceArea_China != pclClient->siServiceArea )
 	//			{		
-	//				TCHAR* pText;
-	//				pText = GetTxtFromMgr(7532);
-	//				itemdata.Set( 2, pText );
-	//			}
 
 	//			pMyList->AddItem( &itemdata);
 	//		}
@@ -215,12 +211,6 @@ void NHouseNewListDlg::ShowHouseUnitList()
 	//		itemdata.Set( 1, (TCHAR*)pHouseManager->clClientUnit[i].clPerson.GetName() );
 	//		if ( ConstServiceArea_China != pclClient->siServiceArea )
 	//		{		
-	//			TCHAR* pText;
-	//			pText = GetTxtFromMgr(7532);
-	//			itemdata.Set( 2, pText );
-	//		}
-	//	}
-	//	else
 	//	{
 	//		TCHAR* pText = GetTxtFromMgr(1691);
 	//		itemdata.Set( 1, pText );
@@ -481,10 +471,6 @@ void NHouseNewListDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj 
 	//				((CNHouseUserInfoBaseDlg*)pclclient->m_pDialog[NHOUSEUSERINFOBASE_DLG])->InitHouse();
 	//			}
 
-	//			GameMsgRequest_HouseUnitStgInfo clinfo(pHouseManager->siVillageUnique, pHouseManager->siSelectedHouseUnitNumber);
-	//			cltMsg clMsg(GAMEMSG_REQUEST_STGINFO, sizeof(clinfo), (BYTE*)&clinfo);
-	//			pclClient->pclCM->CR[id]->SendNetMsg((sPacketHeader*)&clMsg);
-	//		}
 
 	//	}
     //±‚¡∏---------------------------------------------------------------------------------------------------------

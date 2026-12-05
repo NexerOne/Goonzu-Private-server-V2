@@ -323,15 +323,7 @@ void CChatEdit::MakeTextImgEncBuffer()
 				//			{
 				//				if ( LineCount + pChatEditData->siLineCount > CurrentScrollLine )			// CurrentScrollLine 은 0 부터 시작함으로 
 				//				{
-				//					CurrentDrawYPos -=  ( ( CurrentScrollLine - LineCount ) * m_siLineHeight );
-				//					break;
-				//				}
-				//				else
 				//				{
-				//					LineCount += pChatEditData->siLineCount;
-				//				}
-				//			}
-				//		}
 
 				//		++itr;
 				//	}

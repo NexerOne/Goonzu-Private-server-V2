@@ -364,10 +364,6 @@ void CNSelectCharDlg::Create()
 	//		TCHAR* pTitle	= GetTxtFromMgr(5614);
 	//		NTCHARString256	pBody(GetTxtFromMgr(40191));
 
-	//		stMsgBox MsgBox;
-	//		MsgBox.Set(this, pTitle, pBody, MSGBOX_TYPE_YESNO, 40);
-	//		pclclient->SetMsgBox(&MsgBox, NULL, 0);
-	//	}
 
 	//}
 }
@@ -497,12 +493,6 @@ void CALLBACK CNSelectCharDlg::CallBackDialogNSelectCharDlg( UINT nEvent, int nC
 						//	cltMsg clMsg(GAMEMSG_REQUEST_PREDELUSERCHAR, sizeof(clinfo), (BYTE*)&clinfo);
 						//	pclClient->SendMsgToServer((sPacketHeader*)&clMsg);
 
-						//	pclclient->CurrentCharInfoList = -1;
-						//	((CNSelectCharDlg*)pclclient->m_pDialog[ NSELECTCHAR_DLG ])->Show();
-						//}
-						//else{
-						//	break;
-						//}
 						
 					}
 				}				

@@ -133,17 +133,7 @@ CNPersonalInfoDlg::~CNPersonalInfoDlg()
 	//HWND hwnd = GetDlgItem( hDlg, IDC_STATIC_GOMZI_70 );
 	//if( hwnd )
 	//{
-	//	DoPageAction(hwnd, WEBPAGE_STOP);
-	//	UnEmbedBrowserObject(hwnd);
-	//}			
-	//hwnd = GetDlgItem( hDlg, IDC_STATIC_PROFILE );
-	//if( hwnd )
 	//{
-	//	DoPageAction(hwnd, WEBPAGE_STOP);
-	//	UnEmbedBrowserObject(hwnd);
-	//}			
-	//hwnd = GetDlgItem( hDlg, IDC_STATIC_INTRO );
-	//if( hwnd )
 	//{
 	//	DoPageAction(hwnd, WEBPAGE_STOP);
 	//	UnEmbedBrowserObject(hwnd);

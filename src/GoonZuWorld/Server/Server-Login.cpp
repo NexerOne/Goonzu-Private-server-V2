@@ -343,26 +343,14 @@ void cltServer::DoMsg_GAMEMSG_REQUEST_MAKENEWCHAR(cltMsg* pclMsg, SI32 id)
 		//{
 		//	// 캐릭터가 생성되야 할 위치를 설정한다. 
 		//	clbasicinfo.clPos.SetMapIndex(MAPINDEX_PALACE);	// 경복궁. 
-		//	clbasicinfo.clPos.SetX(27);
-		//	clbasicinfo.clPos.SetY(87);
-		//}
-		//else
 		//{
 		//	if ( pclKindInfoSet->pclKI[kind]->siDefaultCountry == ConstServiceArea_China )
 		//	{
 		//		// 캐릭터가 생성되야 할 위치를 설정한다. 
 		//		clbasicinfo.clPos.SetMapIndex(MAPINDEX_CHINABORDER);	// 국경선 
-		//		clbasicinfo.clPos.SetX(17);
-		//		clbasicinfo.clPos.SetY(19);
-		//	}
-		//	else
 		//	{
 //				// 캐릭터가 생성되야 할 위치를 설정한다. 
 //				clbasicinfo.clPos.SetMapIndex(MAPINDEX_PALACE);	// 경복궁. 
-//				clbasicinfo.clPos.SetX(27);
-//				clbasicinfo.clPos.SetY(87);
-		//	}
-		//}
 
 
 		// 캐릭터가 생성되야 할 위치를 설정한다. 

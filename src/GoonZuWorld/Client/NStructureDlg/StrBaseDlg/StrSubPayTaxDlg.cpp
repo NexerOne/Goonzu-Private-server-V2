@@ -44,22 +44,10 @@ void NStrSubPayTaxDlg::NDlgTabProc( UINT nEvent, int nControlID, CControllerObj 
 			//	cltSimpleRank clrank( m_pStrManager->siRankType, m_pStrManager->siVillageUnique);
 			//	if( pclCM->CR[id]->pclCI->clCharRank.IsSame(&clrank) == FALSE )
 			//	{
-			//		TCHAR* pText;
-			//		if( m_pStrManager->siRankType == RANKTYPE_CITYHALL ) pText = GetTxtFromMgr(1547);
-			//		else pText = GetTxtFromMgr(1440);
-			//		SetMainExplain(pText);
-			//		return;
-			//	}
-			//}
 
 			//TCHAR buf[ 256 ];
 			//int money = _tstoi( GetEditText( EDIT_MONEY ) );
 
-			//if( money <= 0 ) {
-			//	TCHAR* pText = GetTxtFromMgr(1438);
-			//	SetMainExplain(pText);
-			//	return;
-			//}
 
 			//cltMoney clMoney;
 

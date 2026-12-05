@@ -424,10 +424,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_TRADESERVER_CANCELORDER( sPacketHeader* pPa
 		//	//pclWorldTraderManager->clOrder[pclinfo->clOrder.siIndex].Set(&pclinfo->clOrder);
 		//	pclWorldTraderManager->clOrder[pclinfo->clOrder.siIndex].Init();
 
-		//	cltGameMsgResponse_TradeServer_Cancel_SellOrder clinfo(pclinfo->siResult,&pclinfo->clOrder,pclinfo->siPos,&pclinfo->clLeftItem);
-		//	cltMsg clMsg(GAMEMSG_RESPONSE_TRADESERVER_CANCEL_SELLORDER,sizeof(clinfo),(BYTE*)&clinfo);
-		//	pclchar->SendNetMsg((sPacketHeader*)&clMsg);
-		//}
 
 		// 남은 아이템을 설정한다.
 		pclchar->pclCI->clCharItem.clItem[pclinfo->siPos].Set(&pclinfo->clLeftItem);
@@ -484,10 +480,6 @@ void cltServer::DoMsg_DBMSG_RESPONSE_TRADESERVER_BUYITEM( sPacketHeader* pPacket
 		//	pclchar->pclCI->clWorldMoney.SetWorldMoney(pclinfo->siLeftWorldMoney);
 
 		//	cltGameMsgResponse_TradeServer_Set_BuyOrder clinfo( pclinfo->siResult,&pclinfo->clOrder,pclinfo->siPos,
-		//		&pclinfo->clLeftItem,pclinfo->siLeftWorldMoney);
-		//	cltMsg clMsg(GAMEMSG_RESPONSE_TRADESERVER_SET_BUYORDER,sizeof(clinfo),(BYTE*)&clinfo);
-		//	pclchar->SendNetMsg((sPacketHeader*)&clMsg);
-		//}
 
 		pclchar->pclCI->clCharItem.clItem[pclinfo->siPos].Set(&pclinfo->clLeftItem);
 		pclchar->pclCI->clWorldMoney.SetWorldMoney(pclinfo->siLeftWorldMoney);
