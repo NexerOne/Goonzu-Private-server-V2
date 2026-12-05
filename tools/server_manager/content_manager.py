@@ -208,7 +208,11 @@ def _sync_write_ncr(
         resolved = Path(os.path.realpath(dst))
         if resolved in written_real:
             continue
-        if dst.is_file():
+        # Keep a one-time backup of the previous file so the FIRST overwrite is
+        # reversible, but only where the file is actually live (server and
+        # client). patch_files/ is staging: backing up there means every editor
+        # save leaves a .orig.bak that the patcher would then ship to players.
+        if dst.is_file() and idx != 2:
             bak = dst.with_name(dst.name + ".orig.bak")
             if not bak.exists():
                 shutil.copy2(dst, bak)
