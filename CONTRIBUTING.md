@@ -1,4 +1,4 @@
-# Contributing to Luminary: Rise of the GoonZu — Private Server V2
+﻿# Contributing to Luminary: Rise of the GoonZu — Private Server V2
 
 Thank you for your interest in contributing!
 
@@ -18,7 +18,6 @@ Thank you for your interest in contributing!
 
 - [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md) — Full environment setup, build targets, DB provisioning, and troubleshooting
 - [`docs/FEATURE_MAP.md`](docs/FEATURE_MAP.md) — Fast lookup index of every feature area, message type, and catalog under `src/`
-- [`docs/REFACTOR_AUDIT.md`](docs/REFACTOR_AUDIT.md) & [`docs/REFACTOR_CHANGELOG.md`](docs/REFACTOR_CHANGELOG.md) — Phase 1 dead-code cleanup & safety hardening records
 
 ## Repository & Coding Rules
 

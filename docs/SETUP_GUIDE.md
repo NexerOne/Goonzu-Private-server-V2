@@ -1,4 +1,4 @@
-# Step-by-Step Setup & Reproduction Guide
+﻿# Step-by-Step Setup & Reproduction Guide
 
 This guide walks through reproducing the **Luminary: Rise of the GoonZu — Private Server V2** environment from scratch: SQL Server database provisioning, Visual Studio 2022 compilation, game asset wiring, Unified Server Manager setup, LAN client patching, and verification.
 
@@ -291,6 +291,4 @@ You can open the client's native 2D Tile & Collision Editor alongside a live cli
 
 - [`README.md`](../README.md) — Project overview, feature summary, and quick start
 - [`FEATURE_MAP.md`](FEATURE_MAP.md) — Source-level index of every feature area, protocol message, and catalog under `src/`
-- [`REFACTOR_AUDIT.md`](REFACTOR_AUDIT.md) — Phase 1 codebase refactor audit report
-- [`REFACTOR_CHANGELOG.md`](REFACTOR_CHANGELOG.md) — Verified commit ledger for dead-code cleanup & safety fixes
 - [`CONTRIBUTING.md`](../CONTRIBUTING.md) — Pull request workflow, encoding rules, and verification checklist

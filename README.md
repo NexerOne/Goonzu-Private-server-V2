@@ -1,4 +1,4 @@
-# Luminary: Rise of the GoonZu — Private Server V2
+﻿# Luminary: Rise of the GoonZu — Private Server V2
 
 A modernized **Luminary: Rise of the GoonZu (Global / English)** private server stack, standalone client build, auto-patching Win32 launcher, SQL Server provisioning suite, and web-based **Unified Server Manager**.
 
@@ -22,7 +22,6 @@ For full installation, compilation, database provisioning, LAN configuration, an
 - **Networking & Memory Fixes:** Fixed session OOM limits, eliminated 100 KB per-send stack allocations, disabled Nagle/20 ms send stalls, removed startup log/cross-thread `SendMessage` bottlenecks, and enabled automatic world unblocking (`maintenance_state: 0`).
 - **Live Telemetry:** `Goonzu_Server.exe` writes real-time metrics (FPS, DB latency, DB init completion, maintenance state, active events, Black Army timer, online player list) to `runtime/GameServer/Config/LiveTelemetry.json`.
 - **Security & Crash Hardening:** Bound internal/admin ports to localhost, blocked unauthenticated/RCE admin vectors, fixed `RichODBC` `SQLGetDiagRec` loops & retry freezes, unsigned hash indexing & CP949 `IsCorrectID`, packet/opcode/format-string/auth guards, pre-ingame opcode allowlist & `MAKENEWCHAR` validation, zombie-sprite/order/animation bounds, and chat spam/mute/DBCS/`ChatEdit`/`AbuseFilter` hardening.
-- **Phase 1 Codebase Cleanup & Hardening (`refactor/deepseek-cleanup`):** Removed 160 verified dead source files (~34.7k lines of superseded pre-NInterface/legacy dialogs & stubs) plus unused `Client/Rain`, `Client/PCRoom`, and `Feast-Chief3.cpp`; added `pclMapManager`/`pclCurrentMap` and `CR[1]` null guards, fixed a null-then-deref in `ServerAction`, bounded item/house/ASI IP copies (`StringCchCopy`/`_snprintf_s`), and replaced 61 runtime format-string `sprintf` calls in `Server-BonusTime.cpp` (see [`docs/REFACTOR_AUDIT.md`](docs/REFACTOR_AUDIT.md) and [`docs/REFACTOR_CHANGELOG.md`](docs/REFACTOR_CHANGELOG.md)).
 
 ### Standalone Client, 2D Map Editor & Auto-Patcher
 - **Standalone English Client:** Built `Goonzu_Client.exe` without Steam or Valofe launcher gates, expanded `NTextManager` (2 MB buffer / 32k hash slots), expanded `MAX_ITEM_IMAGE_NUM` (`6000` with bounds checks), and added Release `MsgBoxError.log` logging.
@@ -73,8 +72,6 @@ For full installation, compilation, database provisioning, LAN configuration, an
 ├── docs/
 │   ├── SETUP_GUIDE.md          # Complete step-by-step installation & reproduction guide
 │   ├── FEATURE_MAP.md          # Source-level lookup index of every feature area in src/
-│   ├── REFACTOR_AUDIT.md       # Phase 1 refactor audit report
-│   └── REFACTOR_CHANGELOG.md   # Review ledger for dead-code cleanup & safety fixes
 ├── scripts/
 │   ├── build.ps1               # Targeted/parallel MSBuild script (x64 Server + Win32 Client/Launcher)
 │   ├── setup_db.ps1            # Automated SQL Server Express DB provisioning script
