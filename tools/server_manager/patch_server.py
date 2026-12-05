@@ -75,6 +75,13 @@ def rebuild_manifest() -> dict[str, Any]:
             continue
         if p.resolve() in (MANIFEST_PATH.resolve(), DELETE_FILES_CONFIG.resolve()):
             continue
+        # Never ship editor backups or in-progress temp files to players.
+        # content_manager.py writes "<file>.orig.bak" next to every data file it
+        # rewrites (so the first write is reversible) and "<file>.tmp" while
+        # writing. Neither is game data: shipping them wastes the player's
+        # bandwidth and fills the client folder with .bak clutter.
+        if p.name.endswith((".orig.bak", ".bak", ".tmp")):
+            continue
         rel = p.relative_to(PATCH_DIR).as_posix()
         size = p.stat().st_size
         total_bytes += size
