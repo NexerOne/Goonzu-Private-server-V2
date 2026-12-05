@@ -22,7 +22,6 @@
 #include "dbMsg-Person.h"
 
 #include "..\Client\Interface\NPC1\NPCTradeBaseInfo.h"
-//#include "..\Client\Interface\ForeignMerchant\ForeignMerchantBaseInfo.h"
 #include "..\CommonLogic\Msg\MsgType-NPC.h"
 #include "..\CommonLogic\MsgType-Item.h"
 

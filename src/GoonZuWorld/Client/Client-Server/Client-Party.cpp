@@ -1,7 +1,5 @@
 #include "..\Client.h"
 #include "..\..\CommonLogic\Msg\MsgType-Party.h"
-//#include "..\Interface\PartyDlg\PartyDlg.h"
-//#include "..\Interface\PartyInviteDlg\PartyInviteDlg.h"
 #include "../Client/NInterface/NPartyDlg/NPartyDlg.h"
 #include "../Client/NInterface/NPartyDlg/NPartyInviteDlg.h"
 

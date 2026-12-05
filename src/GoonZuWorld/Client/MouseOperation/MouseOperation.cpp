@@ -31,7 +31,6 @@
 #include "../Inventory/ItemInventory.h"
 #include "../Interface/NPC1/NPCTradeDlg.h"
 
-//#include "../Interface/PartyDlg/PartyDlg.h"
 #include "../Interface/DailyQuestDlg/DailyQuestSelectDlg.h"
 #include "../Interface/DailyQuestDlg/DailyQuestSituationDlg.h"
 
@@ -70,8 +69,6 @@
 
 //#endif
 // 명나라 상인에게 물품 판매 관련
-//#include "../Interface/ForeignMerchant/ForeignMerchantOpenDlg.h"
-//#include "../Interface/ForeignMerchant/ForeignMerchantDlg.h"
 
 // 개인간 거래
 #include "../NInterface/NPrivateTradeDlg/NPrivateTradeDlg.h"
@@ -88,8 +85,6 @@
 #include "../NInterface/NStatusBarDlg/NStatusBarDlg.h"
 
 // 귓속말 채팅 관련. 
-//#include "../Client/Interface/PrivateChatDlg/PrivateChatBaseInfo.h"
-//#include "../Client/Interface/PrivateChatDlg/PrivateChatDlgMgr.h"
 
 #include "../CommonLogic/MagicMgr/MagicMgr.h"
 #include "../../Common/Order/Order.h"

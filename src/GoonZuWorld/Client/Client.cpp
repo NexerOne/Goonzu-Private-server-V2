@@ -51,10 +51,7 @@
 
 #include "NInterface/NMonsterInfoDlg/NMonsterInfoDlg.h"
 
-//#include "Interface/ForeignMerchant/ForeignMerchantDlg.h"
-//#include "Interface/ForeignMerchant/ForeignMerchantOpenDlg.h"
 
-//#include "Interface/PersonalShop/PersonalShopDlg.h"
 #include "NInterface/NPersonalShopDlg/NPersonalShopDlg.h"
 #include "Interface/PersonalShopSearchDlg/PersonalShopSearchDlg.h"
 #include "NInterface/NPersonalShopSearchDlg/NPersonalShopSearchDlg.h"
@@ -68,12 +65,8 @@
 #include "NStructureDlg/PostOffice/NPostOfficeGroupListDlg.h"
 
 
-//#include "Interface/PartyDlg/PartyDlg.h"
-//#include "Interface/PartyInviteDlg/PartyInviteDlg.h"
 
 
-//#include "Interface/FriendDlg/FriendDlg.h"
-//#include "Interface/FriendDlg/FriendAddAcceptDlg.h"
 #include "NInterface/NFriendDlg/NFriendDlg.h"
 #include "NInterface/NFriendDlg/NNewFriendDlg.h"
 #include "NInterface/NFriendDlg/NFriendAddAcceptDlg.h"
@@ -192,8 +185,6 @@
 
 
 // 귓속말 채팅 관련. 
-//#include "Interface/PrivateChatDlg/PrivateChatBaseInfo.h"
-//#include "Interface/PrivateChatDlg/PrivateChatDlgMgr.h"
 
 // 사운드 on off 창 // 환경 설정창
 #include "Interface/SoundOnOffDlg/SoundOnOffDlg.h"
@@ -289,7 +280,6 @@
 #include "Interface/TradeMerchantDlg/TradeMerchantDlg.h"
 #include "Interface/TradeMerchantHorse/TradeMerchantHorse.h"
 #include "Interface/TradeMerchantDish/TradeMerchantDish.h"
-#include "Interface/ForeignMerchant/ForeignMerchantBuyCashItemDlg.h"
 
 #include "Interface/NPCMenuDlg/NPCMenuDlg.h"
 

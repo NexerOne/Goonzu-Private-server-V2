@@ -1,7 +1,6 @@
 #ifndef _NPRIVATECHATDLGMGR_H_
 #define _NPRIVATECHATDLGMGR_H_
 
-//#include "../../Interface/PrivateChatDlg/PrivateChatBaseInfo.h"
 #include "../../InterfaceMgr/NMsgBoxDlg.h"
 #include "..\..\StatusBar\ChatStatusBar\ChatStatusBarBaseInfo.h"
 

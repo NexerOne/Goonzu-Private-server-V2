@@ -21,7 +21,6 @@
 //-------------------------------------
 #include "..\Client.h"
 #include "..\Music\Music.h"
-//#include "..\Interface\MonsterInfoDlg\MonsterInfoDlg.h"
 #include "NInterface/NMonsterInfoDlg/NMonsterInfoDlg.h"
 
 //#include "..\Interface\Notify_GetItem_From_Monster\NotifyGetItemFromMonsterDlg.h"

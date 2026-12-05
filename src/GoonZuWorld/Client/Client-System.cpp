@@ -41,8 +41,6 @@
 #include "Interface\DrawCharName\DrawCharName.h"
 
 // 귓속말 채팅 관련. 
-//#include "Interface\PrivateChatDlg\PrivateChatBaseInfo.h"
-//#include "Interface\PrivateChatDlg\PrivateChatDlgMgr.h"
 
 // 선물 주기
 
@@ -53,7 +51,6 @@
 
 #include "Interface/InvestmentDlg/InvestmentDlg.h"
 
-//#include "Interface/PartyDlg/PartyDlg.h"
 #include "Interface/SoundOnOffDlg/SoundOnOffDlg.h"
 #include "NInterface/NSoundOnOffDlg/NSoundOnOffDlg.h"
 

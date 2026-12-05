@@ -8,13 +8,11 @@
 #include "../../NInterface/NSoundOnOffDlg/NSoundOnOffDlg.h"
 
 #include "../../Interface/NInventory/NInventory.h"
-//#include "../../Interface/MonsterInfoDlg/MonsterInfoDlg.h"
 
 #include "../../Client.h"
 #include "../../NInterface/NMonsterInfoDlg/NMonsterInfoDlg.h"
 
 #include "../../Interface/ResidentsViewDlg/ResidentsViewDlg.h"
-#include "../../Interface/FriendDlg/FriendDlg.h"
 #include "../../NInterface/NFriendDlg/NFriendDlg.h"
 
 #include "../../Interface/NotifyMsgDlg/NotifyMsgDlg.h"

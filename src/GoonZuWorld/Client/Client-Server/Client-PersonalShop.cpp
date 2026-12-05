@@ -12,7 +12,6 @@
 #include "../Interface/DrawChat/DrawChat.h"
 #include "../Interface/ErrorMsgDlg/ErrorMsgDlg.h"
 #include "../Interface/NotifyMsgDlg/NotifyMsgDlg.h"
-//#include "../Interface/PersonalShop/PersonalShopDlg.h"
 #include "../Interface/PersonalShopSearchDlg/PersonalShopSearchDlg.h"
 #include "../Interface/SoundOnOffDlg/SoundOnOffDlg.h"
 #include "../NInterface/NSoundOnOffDlg/NSoundOnOffDlg.h"

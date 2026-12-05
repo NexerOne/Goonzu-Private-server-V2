@@ -21,7 +21,6 @@
 #include "../../../Common/SMLib/LibList/LibList.h"
 #include "../../../Common/PrivateTradeOrderMgr/PrivateTradeOrderObj.h"
 
-//#include "../../Interface/PrivateChatDlg/PrivateChatDlgMgr.h"
 
 #include "../../Interface/ErrorMsgDlg/ErrorMsgDlg.h"
 

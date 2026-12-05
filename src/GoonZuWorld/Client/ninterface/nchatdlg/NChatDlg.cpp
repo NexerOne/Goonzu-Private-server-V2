@@ -29,7 +29,6 @@
 #include "../../StatusBar/ChatStatusBar/ChatStatusBarBuffer.h"
 
 #include "../../Interface/ChatDlg/ChatDlg.h"
-//#include "../../Interface/ResidentsChatDlg/ResidentsChatDlg.h"
 #include "../../Interface/RichEditChatMgrDlg/RichEditChatMgrDlg.h"
 
 #include "../../Interface/ResidentsViewDlg/ResidentsViewDlg.h"

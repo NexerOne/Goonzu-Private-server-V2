@@ -22,7 +22,6 @@
 #include "../../Client/NInterface/NSoundOnOffDlg/NSoundOnOffDlg.h"
 
 // 파티 관련 출력 때문에...
-//#include "../../Client/Interface/PartyDlg/PartyDlg.h"
 // 경험치 표시 
 #include "../../Client/Effect/ExpCounter/ExpCounter.h"
 // 치료   표시 

@@ -4,7 +4,6 @@
 #include "../../InterfaceMgr/DialogController.h"
 #include "..\..\..\Common\PartyMgr\PartyObj.h"
 #include "..\..\..\Common\CommonHeader.h"
-//#include "../Client/Interface/PartyDlg/PartyDlg.h"
 
 #define MAX_RICHEDIT_OBJ_SIZE							500		// 최대 500 Byte를 데이터에 할당 함.
 
