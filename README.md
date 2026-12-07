@@ -4,6 +4,8 @@ A modernized **Luminary: Rise of the GoonZu (Global / English)** private server 
 
 For full installation, compilation, database provisioning, LAN configuration, and troubleshooting instructions, see the **[Step-by-Step Setup & Reproduction Guide](docs/SETUP_GUIDE.md)**. For a source-level map of every module and protocol in `src/`, see the **[Feature Map](docs/FEATURE_MAP.md)**.
 
+I am done with the development of this specific repo. You can fork it and futher develop add/change things at your own convinence. But if you use this repo for your project inline with the license i want credit to be pointed at this repo.
+
 ---
 
 ## Key Achievements & Implemented Features
